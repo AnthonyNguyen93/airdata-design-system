@@ -43,7 +43,8 @@
     "audit:combobox": "node scripts/verify-combobox.js",
     "audit:control-contrast": "node scripts/verify-control-contrast.js",
     "audit:feedback-status": "node scripts/verify-feedback-status.js",
-    "test": "node scripts/build-tokens.js --validate-only && npm run build:components && node scripts/verify-typography.js && node scripts/verify-spacing.js && node scripts/verify-radius.js && node scripts/verify-elevation.js && node scripts/verify-layout.js && node scripts/verify-motion.js && node scripts/verify-component-foundation.js && node scripts/verify-button.js && node scripts/verify-input-textarea.js && node scripts/verify-selection-controls.js && node scripts/verify-select.js && node scripts/verify-control-contrast.js && node scripts/verify-combobox.js && node scripts/verify-feedback-status.js"
+    "audit:navigation": "node scripts/verify-navigation.js",
+    "test": "node scripts/build-tokens.js --validate-only && npm run build:components && node scripts/verify-typography.js && node scripts/verify-spacing.js && node scripts/verify-radius.js && node scripts/verify-elevation.js && node scripts/verify-layout.js && node scripts/verify-motion.js && node scripts/verify-component-foundation.js && node scripts/verify-button.js && node scripts/verify-input-textarea.js && node scripts/verify-selection-controls.js && node scripts/verify-select.js && node scripts/verify-control-contrast.js && node scripts/verify-combobox.js && node scripts/verify-feedback-status.js && node scripts/verify-navigation.js"
   },
   "keywords": [
     "design-system",

@@ -24,4 +24,10 @@ export { Spinner } from './Spinner';
 export type { SpinnerProps, SpinnerSize, } from './Spinner';
 export { Progress } from './Progress';
 export type { ProgressProps, ProgressSize, ProgressVariant, } from './Progress';
+export { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
+export type { BreadcrumbProps, BreadcrumbItemProps } from './Breadcrumb';
+export { Tabs, TabsList, TabsTrigger, TabsPanel } from './Tabs';
+export type { TabsProps, TabsListProps, TabsTriggerProps, TabsPanelProps, TabsOrientation, TabsActivationMode, TabsSize, } from './Tabs';
+export { Pagination, getPaginationItems } from './Pagination';
+export type { PaginationProps, PaginationItem } from './Pagination';
 //# sourceMappingURL=index.d.ts.map

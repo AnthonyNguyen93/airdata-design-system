@@ -1,0 +1,54 @@
+{
+  "$description": "Component tokens for Tabs contextual switching navigation",
+  "component": {
+    "tabs": {
+      "font-family": { "$value": "{theme.typography.family.sans}", "$type": "fontFamily", "$description": "Tabs typography font family" },
+      "list": {
+        "border-color": { "$value": "{color.border.default}", "$type": "color", "$description": "Tablist baseline border divider color" },
+        "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Tablist baseline border divider width" },
+        "gap": { "$value": "{space.8}", "$type": "spacing", "$description": "Gap between tab triggers in tablist" }
+      },
+      "trigger": {
+        "color": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Inactive tab trigger text color" },
+        "hover-color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Hovered tab trigger text color" },
+        "active-color": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Active selected tab trigger text color" },
+        "disabled-color": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled tab trigger text color" },
+        "font-weight": { "$value": "{font.weight.medium}", "$type": "fontWeight", "$description": "Inactive tab trigger font weight" },
+        "active-font-weight": { "$value": "{font.weight.semibold}", "$type": "fontWeight", "$description": "Active tab trigger font weight" },
+        "focus-ring": { "$value": "{color.focus.ring}", "$type": "color", "$description": "Focus ring indicator color" },
+        "radius": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Focus ring border radius for tab triggers" }
+      },
+      "indicator": {
+        "color": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Active tab indicator bar color (Airdata primary)" },
+        "thickness": { "$value": "2px", "$type": "borderWidth", "$description": "Active tab indicator bar thickness" }
+      },
+      "size": {
+        "sm": {
+          "font-size": { "$value": "{font.size.xs}", "$type": "fontSize", "$description": "Small tabs font size (12px)" },
+          "line-height": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight", "$description": "Small tabs line height" },
+          "padding-x": { "$value": "{space.12}", "$type": "spacing", "$description": "Small tab horizontal padding" },
+          "padding-y": { "$value": "{space.8}", "$type": "spacing", "$description": "Small tab vertical padding" },
+          "gap": { "$value": "{space.4}", "$type": "spacing", "$description": "Small tab icon/label gap" }
+        },
+        "md": {
+          "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Standard tabs font size (14px)" },
+          "line-height": { "$value": "{font.lineHeight.normal}", "$type": "lineHeight", "$description": "Standard tabs line height" },
+          "padding-x": { "$value": "{space.16}", "$type": "spacing", "$description": "Standard tab horizontal padding" },
+          "padding-y": { "$value": "{space.8}", "$type": "spacing", "$description": "Standard tab vertical padding" },
+          "gap": { "$value": "{space.8}", "$type": "spacing", "$description": "Standard tab icon/label gap" }
+        },
+        "lg": {
+          "font-size": { "$value": "{font.size.md}", "$type": "fontSize", "$description": "Large tabs font size (16px)" },
+          "line-height": { "$value": "{font.lineHeight.normal}", "$type": "lineHeight", "$description": "Large tabs line height" },
+          "padding-x": { "$value": "{space.20}", "$type": "spacing", "$description": "Large tab horizontal padding" },
+          "padding-y": { "$value": "{space.12}", "$type": "spacing", "$description": "Large tab vertical padding" },
+          "gap": { "$value": "{space.8}", "$type": "spacing", "$description": "Large tab icon/label gap" }
+        }
+      },
+      "panel": {
+        "padding": { "$value": "{space.16}", "$type": "spacing", "$description": "Tab panel content default padding" },
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Tab panel default font size" }
+      }
+    }
+  }
+}

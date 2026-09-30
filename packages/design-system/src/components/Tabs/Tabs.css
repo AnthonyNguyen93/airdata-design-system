@@ -1,0 +1,188 @@
+/**
+ * Tabs Component Styles — Airdata Design System
+ * Token namespace: --ds-component-tabs-*
+ */
+
+.ds-tabs {
+  display: block;
+  font-family: var(--ds-component-tabs-font-family);
+  width: 100%;
+}
+
+.ds-tabs--vertical {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--ds-space-20);
+}
+
+.ds-tabs__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-color: var(--ds-component-tabs-list-border-color);
+}
+
+.ds-tabs__list--horizontal {
+  flex-direction: row;
+  border-bottom-width: var(--ds-component-tabs-list-border-width);
+  border-bottom-style: solid;
+  gap: var(--ds-component-tabs-list-gap);
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ds-tabs__list--horizontal::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-tabs__list--vertical {
+  flex-direction: column;
+  border-left-width: var(--ds-component-tabs-list-border-width);
+  border-left-style: solid;
+  gap: var(--ds-component-tabs-list-gap);
+  flex-shrink: 0;
+}
+
+/* Tab Triggers */
+.ds-tabs__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  border: none;
+  background: transparent;
+  font-family: var(--ds-component-tabs-font-family);
+  font-weight: var(--ds-component-tabs-trigger-font-weight);
+  color: var(--ds-component-tabs-trigger-color);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  outline: none;
+  transition-property: color, background-color;
+  transition-duration: var(--ds-motion-duration-fast);
+  transition-timing-function: var(--ds-motion-ease-default);
+}
+
+/* Sizing Modifiers */
+.ds-tabs__trigger--sm {
+  font-size: var(--ds-component-tabs-size-sm-font-size);
+  line-height: var(--ds-component-tabs-size-sm-line-height);
+  padding: var(--ds-component-tabs-size-sm-padding-y) var(--ds-component-tabs-size-sm-padding-x);
+  gap: var(--ds-component-tabs-size-sm-gap);
+}
+
+.ds-tabs__trigger--md {
+  font-size: var(--ds-component-tabs-size-md-font-size);
+  line-height: var(--ds-component-tabs-size-md-line-height);
+  padding: var(--ds-component-tabs-size-md-padding-y) var(--ds-component-tabs-size-md-padding-x);
+  gap: var(--ds-component-tabs-size-md-gap);
+}
+
+.ds-tabs__trigger--lg {
+  font-size: var(--ds-component-tabs-size-lg-font-size);
+  line-height: var(--ds-component-tabs-size-lg-line-height);
+  padding: var(--ds-component-tabs-size-lg-padding-y) var(--ds-component-tabs-size-lg-padding-x);
+  gap: var(--ds-component-tabs-size-lg-gap);
+}
+
+.ds-tabs__trigger:hover:not(:disabled) {
+  color: var(--ds-component-tabs-trigger-hover-color);
+}
+
+.ds-tabs__trigger:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-component-tabs-trigger-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+  border-radius: var(--ds-component-tabs-trigger-radius);
+  z-index: 1;
+}
+
+/* Active Selected State */
+.ds-tabs__trigger[aria-selected="true"] {
+  color: var(--ds-component-tabs-trigger-active-color);
+  font-weight: var(--ds-component-tabs-trigger-active-font-weight);
+}
+
+/* Active Underline Indicator — Horizontal */
+.ds-tabs__trigger--horizontal[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--ds-component-tabs-list-border-width));
+  height: var(--ds-component-tabs-indicator-thickness);
+  background-color: var(--ds-component-tabs-indicator-color);
+  border-radius: var(--ds-radius-full);
+}
+
+/* Active Indicator — Vertical (Left Bar) */
+.ds-tabs__trigger--vertical[aria-selected="true"]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--ds-component-tabs-list-border-width));
+  width: var(--ds-component-tabs-indicator-thickness);
+  background-color: var(--ds-component-tabs-indicator-color);
+  border-radius: var(--ds-radius-full);
+}
+
+/* Disabled State */
+.ds-tabs__trigger:disabled,
+.ds-tabs__trigger[aria-disabled="true"] {
+  color: var(--ds-component-tabs-trigger-disabled-color);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.ds-tabs__trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Tab Panel */
+.ds-tabs__panel {
+  padding-top: var(--ds-component-tabs-panel-padding);
+  font-size: var(--ds-component-tabs-panel-font-size);
+  outline: none;
+  flex: 1 1 auto;
+}
+
+.ds-tabs--vertical .ds-tabs__panel {
+  padding-top: 0;
+}
+
+.ds-tabs__panel:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-component-tabs-trigger-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+  border-radius: var(--ds-radius-sm);
+}
+
+/* High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  .ds-tabs__list {
+    border-color: ButtonBorder;
+  }
+
+  .ds-tabs__trigger[aria-selected="true"] {
+    color: Highlight;
+  }
+
+  .ds-tabs__trigger[aria-selected="true"]::after {
+    background-color: Highlight;
+  }
+
+  .ds-tabs__trigger:disabled,
+  .ds-tabs__trigger[aria-disabled="true"] {
+    color: GrayText;
+  }
+
+  .ds-tabs__trigger:focus-visible,
+  .ds-tabs__panel:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

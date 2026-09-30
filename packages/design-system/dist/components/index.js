@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
+exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
 var Button_1 = require("./Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var IconButton_1 = require("./IconButton");
@@ -27,4 +27,15 @@ var Spinner_1 = require("./Spinner");
 Object.defineProperty(exports, "Spinner", { enumerable: true, get: function () { return Spinner_1.Spinner; } });
 var Progress_1 = require("./Progress");
 Object.defineProperty(exports, "Progress", { enumerable: true, get: function () { return Progress_1.Progress; } });
+var Breadcrumb_1 = require("./Breadcrumb");
+Object.defineProperty(exports, "Breadcrumb", { enumerable: true, get: function () { return Breadcrumb_1.Breadcrumb; } });
+Object.defineProperty(exports, "BreadcrumbItem", { enumerable: true, get: function () { return Breadcrumb_1.BreadcrumbItem; } });
+var Tabs_1 = require("./Tabs");
+Object.defineProperty(exports, "Tabs", { enumerable: true, get: function () { return Tabs_1.Tabs; } });
+Object.defineProperty(exports, "TabsList", { enumerable: true, get: function () { return Tabs_1.TabsList; } });
+Object.defineProperty(exports, "TabsTrigger", { enumerable: true, get: function () { return Tabs_1.TabsTrigger; } });
+Object.defineProperty(exports, "TabsPanel", { enumerable: true, get: function () { return Tabs_1.TabsPanel; } });
+var Pagination_1 = require("./Pagination");
+Object.defineProperty(exports, "Pagination", { enumerable: true, get: function () { return Pagination_1.Pagination; } });
+Object.defineProperty(exports, "getPaginationItems", { enumerable: true, get: function () { return Pagination_1.getPaginationItems; } });
 //# sourceMappingURL=index.js.map

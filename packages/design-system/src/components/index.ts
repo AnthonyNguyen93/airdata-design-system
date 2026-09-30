@@ -90,6 +90,19 @@ export type {
   ProgressSize,
   ProgressVariant,
 } from './Progress';
+export { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
+export type { BreadcrumbProps, BreadcrumbItemProps } from './Breadcrumb';
 
+export { Tabs, TabsList, TabsTrigger, TabsPanel } from './Tabs';
+export type {
+  TabsProps,
+  TabsListProps,
+  TabsTriggerProps,
+  TabsPanelProps,
+  TabsOrientation,
+  TabsActivationMode,
+  TabsSize,
+} from './Tabs';
 
-
+export { Pagination, getPaginationItems } from './Pagination';
+export type { PaginationProps, PaginationItem } from './Pagination';
