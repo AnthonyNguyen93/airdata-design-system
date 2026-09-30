@@ -15,7 +15,7 @@
         "disabled-color": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled tab trigger text color" },
         "font-weight": { "$value": "{font.weight.medium}", "$type": "fontWeight", "$description": "Inactive tab trigger font weight" },
         "active-font-weight": { "$value": "{font.weight.semibold}", "$type": "fontWeight", "$description": "Active tab trigger font weight" },
-        "focus-ring": { "$value": "{theme.focus.ring.color}", "$type": "color", "$description": "Focus ring indicator color" },
+        "focus-ring": { "$value": "{color.focus.ring}", "$type": "color", "$description": "Focus ring indicator color" },
         "radius": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Focus ring border radius for tab triggers" }
       },
       "indicator": {

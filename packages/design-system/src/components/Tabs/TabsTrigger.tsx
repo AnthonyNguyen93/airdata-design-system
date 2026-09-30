@@ -36,8 +36,12 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
     const isFocused = focusedValue === value;
 
     // Roving tabindex:
-    // In manual mode, focusedValue has tabIndex=0. In automatic mode, isSelected has tabIndex=0.
-    const hasTabIndexZero = activationMode === 'manual' ? isFocused : isSelected;
+    // In manual mode, focusedValue has tabIndex=0 (falling back to isSelected if focusedValue is not yet set).
+    // In automatic mode, isSelected has tabIndex=0.
+    const effectiveFocused = focusedValue || activeValue;
+    const hasTabIndexZero = activationMode === 'manual'
+      ? (effectiveFocused ? value === effectiveFocused : isSelected)
+      : isSelected;
     const tabIndex = disabled ? -1 : hasTabIndexZero ? 0 : -1;
 
     const triggerId = getTabTriggerId(value);

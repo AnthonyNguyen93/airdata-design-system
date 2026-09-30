@@ -108,7 +108,7 @@
   --ds-component-breadcrumb-radius: var(--ds-theme-radius-sm); /* Focus ring border radius for breadcrumb interactive links */
   --ds-component-breadcrumb-link-color: var(--ds-color-text-secondary); /* Default text color for navigable breadcrumb links */
   --ds-component-breadcrumb-link-hover-color: var(--ds-color-text-primary); /* Text color on link hover */
-  --ds-component-breadcrumb-link-focus-ring: var(--ds-theme-focus-ring-color); /* Focus ring color for focused breadcrumb links */
+  --ds-component-breadcrumb-link-focus-ring: var(--ds-color-focus-ring); /* Focus ring color for focused breadcrumb links */
   --ds-component-breadcrumb-current-color: var(--ds-color-text-primary); /* Text color for current location breadcrumb item */
   --ds-component-breadcrumb-current-font-weight: var(--ds-primitive-font-weight-semibold); /* Font weight for current location breadcrumb item */
   --ds-component-breadcrumb-separator-color: var(--ds-color-text-tertiary); /* Decorative separator icon/text color */
@@ -362,12 +362,13 @@
   --ds-component-pagination-font-size: var(--ds-primitive-font-size-sm); /* Pagination button font size (14px) */
   --ds-component-pagination-font-weight: var(--ds-primitive-font-weight-medium); /* Pagination button font weight */
   --ds-component-pagination-gap: var(--ds-primitive-space-4); /* Gap between pagination items (4px) */
-  --ds-component-pagination-focus-ring: var(--ds-theme-focus-ring-color); /* Focus ring outline color for interactive pagination buttons */
+  --ds-component-pagination-focus-ring: var(--ds-color-focus-ring); /* Focus ring outline color for interactive pagination buttons */
   --ds-component-pagination-item-size: 36px; /* Minimum touch and click target size for pagination button (>= 32px standard) */
   --ds-component-pagination-item-radius: var(--ds-theme-radius-md); /* Pagination button corner radius */
   --ds-component-pagination-item-border-width: var(--ds-primitive-border-width-1); /* Pagination button border width */
   --ds-component-pagination-item-color: var(--ds-color-text-secondary); /* Standard pagination button text color */
-  --ds-component-pagination-item-border-color: var(--ds-color-border-default); /* Standard pagination button border color */
+  --ds-component-pagination-item-border-color: var(--ds-color-border-control); /* Standard pagination button border color (WCAG SC 1.4.11 compliant >= 3:1) */
+  --ds-component-pagination-item-hover-border-color: var(--ds-color-border-control-hover); /* Hovered pagination button border color (>= 3:1) */
   --ds-component-pagination-item-background: transparent; /* Standard pagination button background */
   --ds-component-pagination-item-hover-background: var(--ds-color-background-subtle); /* Hovered pagination button background */
   --ds-component-pagination-item-hover-color: var(--ds-color-text-primary); /* Hovered pagination button text color */
@@ -376,7 +377,7 @@
   --ds-component-pagination-item-active-border-color: var(--ds-theme-brand-primary); /* Active page button border color */
   --ds-component-pagination-item-disabled-color: var(--ds-color-text-disabled); /* Disabled pagination button text and icon color */
   --ds-component-pagination-item-disabled-background: transparent; /* Disabled pagination button background */
-  --ds-component-pagination-item-disabled-border-color: var(--ds-color-border-default); /* Disabled pagination button border color */
+  --ds-component-pagination-item-disabled-border-color: var(--ds-color-border-disabled); /* Disabled pagination button border color */
   --ds-component-pagination-ellipsis-color: var(--ds-color-text-tertiary); /* Pagination ellipsis text color */
   --ds-component-pagination-ellipsis-size: 36px; /* Pagination ellipsis container size */
   --ds-component-progress-track-background: var(--ds-color-background-muted); /* Passive progress track background (neutral-200) */
@@ -514,7 +515,7 @@
   --ds-component-tabs-trigger-disabled-color: var(--ds-color-text-disabled); /* Disabled tab trigger text color */
   --ds-component-tabs-trigger-font-weight: var(--ds-primitive-font-weight-medium); /* Inactive tab trigger font weight */
   --ds-component-tabs-trigger-active-font-weight: var(--ds-primitive-font-weight-semibold); /* Active tab trigger font weight */
-  --ds-component-tabs-trigger-focus-ring: var(--ds-theme-focus-ring-color); /* Focus ring indicator color */
+  --ds-component-tabs-trigger-focus-ring: var(--ds-color-focus-ring); /* Focus ring indicator color */
   --ds-component-tabs-trigger-radius: var(--ds-theme-radius-sm); /* Focus ring border radius for tab triggers */
   --ds-component-tabs-indicator-color: var(--ds-theme-brand-primary); /* Active tab indicator bar color (Airdata primary) */
   --ds-component-tabs-indicator-thickness: 2px; /* Active tab indicator bar thickness */

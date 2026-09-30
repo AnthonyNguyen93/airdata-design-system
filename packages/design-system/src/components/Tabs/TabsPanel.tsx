@@ -6,7 +6,7 @@ import { TabsPanelProps } from './Tabs.types';
 import { useTabsContext } from './TabsContext';
 
 export const TabsPanel = React.forwardRef<HTMLDivElement, TabsPanelProps>(function TabsPanel(
-  { value, children, className, ...rest },
+  { value, children, className, tabIndex, ...rest },
   ref
 ) {
   const { value: activeValue, getTabTriggerId, getTabPanelId } = useTabsContext();
@@ -25,7 +25,7 @@ export const TabsPanel = React.forwardRef<HTMLDivElement, TabsPanelProps>(functi
       role="tabpanel"
       id={panelId}
       aria-labelledby={triggerId}
-      tabIndex={0}
+      tabIndex={tabIndex}
       className={clsx('ds-tabs__panel', className)}
       {...rest}
     >

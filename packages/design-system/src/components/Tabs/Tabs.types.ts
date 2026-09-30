@@ -32,5 +32,11 @@ export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonE
 export interface TabsPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
   children: React.ReactNode;
+  /**
+   * By default, tabIndex is omitted so interactive children receive focus directly
+   * without an extra container tab stop. Provide tabIndex={0} when the panel contains
+   * static text or scrollable content that is not otherwise focusable (WAI-ARIA APG).
+   */
+  tabIndex?: number;
   className?: string;
 }

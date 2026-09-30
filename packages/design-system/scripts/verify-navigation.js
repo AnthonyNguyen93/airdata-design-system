@@ -3,11 +3,12 @@
  *
  * Verifies all criteria for:
  * 1. Breadcrumb: nav landmark, ol/li semantics, aria-current="page", decorative separator, server component compatibility
- * 2. Tabs: WAI-ARIA tablist/tab/tabpanel semantics, roving tabindex, stable instance-scoped IDs, orientation, sizes, disabled tabs
+ * 2. Tabs: WAI-ARIA tablist/tab/tabpanel semantics, roving tabindex, manual/automatic activation, stable IDs, APG tabIndex behavior
  * 3. Pagination: nav landmark, button semantics, aria-current="page", accessible prev/next labels, disabled boundaries,
- *    deterministic page-range algorithm, zero layout jump
- * 4. Component Tokens & CSS: canonical token hierarchy, zero raw hex, zero 'transition: all', forced-colors support
- * 5. Contrast Audit: WCAG 2.1 relative luminance for Tabs, Pagination, and Breadcrumb
+ *    deterministic page-range algorithm, zero layout jump, current-page callback protection
+ * 4. Component Tokens & CSS: canonical token hierarchy, zero raw hex, zero 'transition: all', forced-colors support,
+ *    locked A1 control-boundary token mapping
+ * 5. Contrast Audit: exact relative luminance matrix distinguishing normative WCAG requirements vs Airdata design-system targets
  * 6. Module boundaries: clean exports, Server/Client boundary compliance
  * 7. Git source integrity: zero drift in locked 02B-02G components
  */
@@ -27,7 +28,17 @@ const COMPONENTS_DIR = path.join(SRC_DIR, 'components');
 const TOKENS_DIR = path.join(SRC_DIR, 'tokens');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
-const { contrastRatio } = require('./contrast-util.js');
+const { contrastRatio, resolveTokenValue } = require('./contrast-util.js');
+
+// Load token maps for dynamic token resolution
+const primColors = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'primitives', 'colors.json'), 'utf8'));
+const semColors = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'semantic', 'colors.json'), 'utf8'));
+const airdataTheme = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'themes', 'airdata.json'), 'utf8'));
+const breadcrumbTokens = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'components', 'breadcrumb.json'), 'utf8'));
+const tabsTokens = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'components', 'tabs.json'), 'utf8'));
+const paginationTokens = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'components', 'pagination.json'), 'utf8'));
+
+const allTokenMaps = [primColors, semColors, airdataTheme, breadcrumbTokens, tabsTokens, paginationTokens];
 
 // Load compiled components from dist
 const { Breadcrumb, BreadcrumbItem } = require(path.join(DIST_DIR, 'components', 'Breadcrumb'));
@@ -38,7 +49,7 @@ let errors = [];
 
 function assert(condition, message) {
   if (!condition) {
-    console.error(`  ✗ FAIL: ${message}`);
+    console.error(`  ✕ FAIL: ${message}`);
     errors.push(message);
   } else {
     console.log(`  ✓ ${message}`);
@@ -122,7 +133,6 @@ assert(tabsHtml.includes('role="tablist"'), 'TabsList renders with role="tablist
 assert(tabsHtml.includes('aria-orientation="horizontal"'), 'TabsList specifies aria-orientation');
 assert(tabsHtml.includes('role="tab"'), 'TabsTrigger renders with role="tab"');
 assert(tabsHtml.includes('role="tabpanel"'), 'TabsPanel renders with role="tabpanel"');
-assert(tabsHtml.includes('tabindex="0"'), 'Active TabsPanel has tabindex="0"');
 assert(tabsHtml.includes('aria-selected="true"'), 'Active tab specifies aria-selected="true"');
 assert(tabsHtml.includes('aria-selected="false"'), 'Inactive tab specifies aria-selected="false"');
 assert(tabsHtml.includes('disabled=""') && tabsHtml.includes('aria-disabled="true"'), 'Disabled tab renders disabled and aria-disabled="true"');
@@ -153,6 +163,56 @@ const verticalTabsHtml = ReactDOMServer.renderToStaticMarkup(
 );
 assert(verticalTabsHtml.includes('ds-tabs--vertical') && verticalTabsHtml.includes('ds-tabs__list--vertical'), 'Tabs applies vertical modifier classes');
 assert(verticalTabsHtml.includes('aria-orientation="vertical"'), 'Vertical tabs sets aria-orientation="vertical"');
+
+// TabsPanel WAI-ARIA APG tabIndex behavior
+console.log('\n   Auditing TabsPanel WAI-ARIA APG tabIndex Behavior:');
+// Case A: Default panel (no tabIndex prop passed) does NOT output tabIndex attribute,
+// allowing keyboard focus to flow directly into interactive children without an extra tab stop.
+const panelDefaultHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(
+    Tabs,
+    { defaultValue: 'p1' },
+    React.createElement(TabsPanel, { value: 'p1' }, React.createElement('button', null, 'Inner Action'))
+  )
+);
+assert(!panelDefaultHtml.includes('tabindex='), 'Default TabsPanel omits tabindex attribute (prevents redundant tab stop on container when interactive content exists per APG)');
+
+// Case B: Panel with explicit tabIndex={0} outputs tabindex="0" (for static non-interactive or scrollable content)
+const panelStaticHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(
+    Tabs,
+    { defaultValue: 'p1' },
+    React.createElement(TabsPanel, { value: 'p1', tabIndex: 0 }, 'Static reading text')
+  )
+);
+assert(panelStaticHtml.includes('tabindex="0"'), 'TabsPanel with explicit tabIndex={0} renders tabindex="0" for static text scrollable regions');
+
+// Manual Activation & Roving Tabindex Audit
+console.log('\n   Auditing Tabs Manual Activation & Roving Tabindex:');
+const manualTabsHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(
+    Tabs,
+    { defaultValue: 't1', activationMode: 'manual' },
+    React.createElement(
+      TabsList,
+      null,
+      React.createElement(TabsTrigger, { value: 't1' }, 'Tab 1'),
+      React.createElement(TabsTrigger, { value: 't2' }, 'Tab 2'),
+      React.createElement(TabsTrigger, { value: 't3', disabled: true }, 'Tab 3')
+    )
+  )
+);
+const manualTabZeroCount = (manualTabsHtml.match(/tabindex="0"/g) || []).length;
+assert(manualTabZeroCount === 1, 'Manual activation tabs: exactly one tab has tabIndex="0" on render');
+assert(manualTabsHtml.includes('data-value="t1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md ds-tabs__trigger--active"'), 'Tab 1 is selected and active');
+assert(manualTabsHtml.includes('id="ds-tabs-') && !manualTabsHtml.includes('id="ds-tabs-undefined"'), 'Stable instance-scoped IDs generated via React.useId() without global counters');
+
+// Verify manual activation keyboard logic in source
+const tabsTriggerSource = fs.readFileSync(path.join(COMPONENTS_DIR, 'Tabs', 'TabsTrigger.tsx'), 'utf8');
+assert(tabsTriggerSource.includes("event.key === 'Enter' || event.key === ' '"), 'TabsTrigger supports Enter and Space keys for manual activation');
+const tabsListSource = fs.readFileSync(path.join(COMPONENTS_DIR, 'Tabs', 'TabsList.tsx'), 'utf8');
+assert(tabsListSource.includes("activationMode === 'automatic'"), 'TabsList only invokes setValue automatically in automatic activation mode; manual mode moves focus independently');
+assert(tabsListSource.includes(':not([disabled])'), 'TabsList keyboard navigation skips disabled tabs');
 
 // ==================================================
 // 3. PAGINATION AUDIT
@@ -206,6 +266,23 @@ assert(clampedNegative[0].value === 1, 'Negative page number safely clamped to 1
 const clampedOver = getPaginationItems(999, 15);
 assert(clampedOver[clampedOver.length - 1].value === 15, 'Out-of-range page safely clamped to totalPages');
 
+// Current Page Callback Protection & aria-current
+console.log('\n   Auditing Pagination Current-Page Callback Protection & aria-current:');
+const paginationP5 = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(Pagination, { page: 5, totalPages: 10 })
+);
+assert(paginationP5.includes('aria-current="page">5</button>'), 'Current page button 5 has aria-current="page"');
+assert(!paginationP5.includes('aria-current="page">4</button>'), 'Non-current page 4 does NOT have aria-current');
+assert(!paginationP5.includes('aria-current="page">6</button>'), 'Non-current page 6 does NOT have aria-current');
+
+const paginationSource = fs.readFileSync(path.join(COMPONENTS_DIR, 'Pagination', 'Pagination.tsx'), 'utf8');
+assert(paginationSource.includes('targetPage === safeCurrentPage) return'), 'Pagination component has explicit guard: clicking already-current page returns immediately with zero callback or state churn');
+
+// WCAG 2.2 AA Target Size
+console.log('\n   Auditing Target Sizing (WCAG 2.2 AA SC 2.5.8):');
+const pagItemSizeToken = paginationTokens.component.pagination.item.size.$value;
+assert(parseInt(pagItemSizeToken, 10) >= 32, `Pagination button size (${pagItemSizeToken}) meets the 24×24 CSS px minimum target-size criterion in WCAG 2.2 AA and exceeds the Airdata minimum target floor`);
+
 // ==================================================
 // 4. TOKENS & PRODUCTION CSS AUDIT
 // ==================================================
@@ -218,6 +295,15 @@ console.log('\n4. Auditing Component Tokens & Production CSS:');
   assert(!raw.match(/#[0-9a-fA-F]{3,8}/), `Token file ${filename} does not hardcode raw hex codes`);
 });
 
+// Verify Pagination item borders specifically alias locked A1 control boundary tokens
+const pagItemBorder = paginationTokens.component.pagination.item['border-color'].$value;
+const pagItemHoverBorder = paginationTokens.component.pagination.item['hover-border-color'].$value;
+const pagItemDisabledBorder = paginationTokens.component.pagination.item['disabled-border-color'].$value;
+
+assert(pagItemBorder === '{color.border.control}', `Pagination item border-color aliases locked {color.border.control} (got ${pagItemBorder})`);
+assert(pagItemHoverBorder === '{color.border.controlHover}', `Pagination item hover-border-color aliases locked {color.border.controlHover} (got ${pagItemHoverBorder})`);
+assert(pagItemDisabledBorder === '{color.border.disabled}', `Pagination item disabled-border-color aliases locked {color.border.disabled} (got ${pagItemDisabledBorder})`);
+
 ['Breadcrumb/Breadcrumb.css', 'Tabs/Tabs.css', 'Pagination/Pagination.css'].forEach((subPath) => {
   const cssPath = path.join(COMPONENTS_DIR, subPath);
   const css = fs.readFileSync(cssPath, 'utf8');
@@ -227,44 +313,99 @@ console.log('\n4. Auditing Component Tokens & Production CSS:');
 });
 
 // ==================================================
-// 5. CONTRAST AUDIT (WCAG 2.1 AA)
+// 5. RESOLVED-TOKEN CONTRAST AUDIT (WCAG 2.1 / 2.2 & AIRDATA TARGETS)
 // ==================================================
-console.log('\n5. Auditing WCAG 2.1 Relative Luminance Contrast:');
+console.log('\n5. Auditing Resolved-Token Contrast Ratios:');
 
-// Real resolved tokens in Airdata theme:
-const white = '#FFFFFF';
-const slate900 = '#0F172A'; // color.text.primary
-const slate600 = '#475569'; // color.text.secondary
-const slate500 = '#64748B'; // color.text.tertiary
-const slate400 = '#94A3B8'; // color.text.disabled
-const airdataGreen = '#16610E'; // theme.brand.primary (Airdata primary)
+// Resolve actual production colors from live token sources
+const white = resolveTokenValue('{color.neutral.0}', allTokenMaps); // #FFFFFF
+const textPrimary = resolveTokenValue('{color.text.primary}', allTokenMaps); // #0F172A
+const textSecondary = resolveTokenValue('{color.text.secondary}', allTokenMaps); // #475569
+const textTertiary = resolveTokenValue('{color.text.tertiary}', allTokenMaps); // #64748B
+const textDisabled = resolveTokenValue('{color.text.disabled}', allTokenMaps); // #94A3B8
+const brandPrimary = resolveTokenValue('{theme.brand.primary}', allTokenMaps); // #16610E
+const focusRing = resolveTokenValue('{color.focus.ring}', allTokenMaps); // #16610E
+const borderControl = resolveTokenValue('{color.border.control}', allTokenMaps); // #64748B
+const borderControlHover = resolveTokenValue('{color.border.controlHover}', allTokenMaps); // #475569
+const borderDisabled = resolveTokenValue('{color.border.disabled}', allTokenMaps); // #E2E8F0
+const bgSubtle = resolveTokenValue('{color.background.subtle}', allTokenMaps); // #F1F5F9
 
-// Tabs contrast:
-const tabsInactiveTextRatio = contrastRatio(slate600, white);
-assert(tabsInactiveTextRatio >= 4.5, `Tabs inactive text contrast (${tabsInactiveTextRatio}:1) meets WCAG AA (>= 4.5:1)`);
+console.log('   Resolved Production Tokens:');
+console.log(`     textPrimary:        ${textPrimary}`);
+console.log(`     textSecondary:      ${textSecondary}`);
+console.log(`     textTertiary:       ${textTertiary}`);
+console.log(`     textDisabled:       ${textDisabled}`);
+console.log(`     brandPrimary:       ${brandPrimary}`);
+console.log(`     borderControl:      ${borderControl}`);
+console.log(`     borderControlHover: ${borderControlHover}`);
+console.log(`     borderDisabled:     ${borderDisabled}`);
+console.log(`     bgSubtle:           ${bgSubtle}`);
 
-const tabsActiveTextRatio = contrastRatio(airdataGreen, white);
-assert(tabsActiveTextRatio >= 4.5, `Tabs active text contrast (${tabsActiveTextRatio}:1) meets WCAG AA (>= 4.5:1)`);
+// --- TABS CONTRAST ---
+console.log('\n   A. Tabs Contrast Audit:');
+const tabsInactiveTextRatio = contrastRatio(textSecondary, white);
+assert(tabsInactiveTextRatio >= 4.5, `Tabs inactive text (${textSecondary} on ${white}): ${tabsInactiveTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
 
-const tabsIndicatorRatio = contrastRatio(airdataGreen, white);
-assert(tabsIndicatorRatio >= 3.0, `Tabs active indicator contrast (${tabsIndicatorRatio}:1) meets non-text UI threshold (>= 3.0:1)`);
+const tabsHoverTextRatio = contrastRatio(textPrimary, white);
+assert(tabsHoverTextRatio >= 4.5, `Tabs hover text (${textPrimary} on ${white}): ${tabsHoverTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
 
-// Pagination contrast:
-const paginationDefaultTextRatio = contrastRatio(slate600, white);
-assert(paginationDefaultTextRatio >= 4.5, `Pagination default page text contrast (${paginationDefaultTextRatio}:1) meets WCAG AA (>= 4.5:1)`);
+const tabsActiveTextRatio = contrastRatio(brandPrimary, white);
+assert(tabsActiveTextRatio >= 4.5, `Tabs active text (${brandPrimary} on ${white}): ${tabsActiveTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
 
-const paginationActiveTextRatio = contrastRatio(white, airdataGreen);
-assert(paginationActiveTextRatio >= 4.5, `Pagination active page text contrast (${paginationActiveTextRatio}:1) meets WCAG AA (>= 4.5:1)`);
+const tabsIndicatorRatio = contrastRatio(brandPrimary, white);
+assert(tabsIndicatorRatio >= 3.0, `Tabs active indicator (${brandPrimary} on ${white}): ${tabsIndicatorRatio}:1 meets WCAG 2.1 SC 1.4.11 UI component threshold (>= 3.0:1) [PASS]`);
 
-// Breadcrumb contrast:
-const breadcrumbLinkTextRatio = contrastRatio(slate600, white);
-assert(breadcrumbLinkTextRatio >= 4.5, `Breadcrumb link text contrast (${breadcrumbLinkTextRatio}:1) meets WCAG AA (>= 4.5:1)`);
+const tabsFocusRingRatio = contrastRatio(focusRing, white);
+assert(tabsFocusRingRatio >= 3.0, `Tabs focus indicator (${focusRing} on ${white}): ${tabsFocusRingRatio}:1 meets WCAG 2.1 SC 1.4.11 non-text threshold (>= 3.0:1) [PASS]`);
 
-const breadcrumbCurrentTextRatio = contrastRatio(slate900, white);
-assert(breadcrumbCurrentTextRatio >= 4.5, `Breadcrumb current text contrast (${breadcrumbCurrentTextRatio}:1) meets WCAG AA (>= 4.5:1)`);
+const tabsDisabledTextRatio = contrastRatio(textDisabled, white);
+console.log(`     [Legibility Target] Tabs disabled text (${textDisabled} on ${white}): ${tabsDisabledTextRatio}:1 (normative WCAG 1.4.3 EXEMPT; Airdata internal design-system legibility target: distinct de-emphasis)`);
 
-const breadcrumbSeparatorRatio = contrastRatio(slate500, white);
-assert(breadcrumbSeparatorRatio >= 3.0, `Breadcrumb separator contrast (${breadcrumbSeparatorRatio}:1) meets non-text threshold (>= 3.0:1)`);
+// --- PAGINATION CONTRAST ---
+console.log('\n   B. Pagination Contrast Audit:');
+const pagDefaultTextRatio = contrastRatio(textSecondary, white);
+assert(pagDefaultTextRatio >= 4.5, `Pagination default text (${textSecondary} on ${white}): ${pagDefaultTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
+
+const pagDefaultBorderRatio = contrastRatio(borderControl, white);
+assert(pagDefaultBorderRatio >= 3.0, `Pagination default control boundary (${borderControl} on ${white}): ${pagDefaultBorderRatio}:1 meets WCAG 2.1 SC 1.4.11 Non-text Contrast (>= 3.0:1) [PASS]`);
+
+const pagHoverTextRatio = contrastRatio(textPrimary, bgSubtle);
+assert(pagHoverTextRatio >= 4.5, `Pagination hover text (${textPrimary} on ${bgSubtle}): ${pagHoverTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
+
+const pagHoverBorderRatio = contrastRatio(borderControlHover, bgSubtle);
+assert(pagHoverBorderRatio >= 3.0, `Pagination hover control boundary (${borderControlHover} on ${bgSubtle}): ${pagHoverBorderRatio}:1 meets WCAG 2.1 SC 1.4.11 Non-text Contrast (>= 3.0:1) [PASS]`);
+
+const pagActiveTextRatio = contrastRatio(white, brandPrimary);
+assert(pagActiveTextRatio >= 4.5, `Pagination active text (${white} on ${brandPrimary}): ${pagActiveTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
+
+const pagActiveBorderRatio = contrastRatio(brandPrimary, white);
+assert(pagActiveBorderRatio >= 3.0, `Pagination active boundary (${brandPrimary} on ${white}): ${pagActiveBorderRatio}:1 meets WCAG 2.1 SC 1.4.11 Non-text Contrast (>= 3.0:1) [PASS]`);
+
+const pagFocusRingRatio = contrastRatio(focusRing, white);
+assert(pagFocusRingRatio >= 3.0, `Pagination focus indicator (${focusRing} on ${white}): ${pagFocusRingRatio}:1 meets WCAG 2.1 SC 1.4.11 Non-text Contrast (>= 3.0:1) [PASS]`);
+
+const pagDisabledTextRatio = contrastRatio(textDisabled, white);
+console.log(`     [Legibility Target] Pagination disabled text (${textDisabled} on ${white}): ${pagDisabledTextRatio}:1 (normative WCAG 1.4.3 EXEMPT; Airdata legibility target: distinct de-emphasis)`);
+
+const pagDisabledBorderRatio = contrastRatio(borderDisabled, white);
+console.log(`     [Legibility Target] Pagination disabled boundary (${borderDisabled} on ${white}): ${pagDisabledBorderRatio}:1 (normative WCAG 1.4.11 EXEMPT; Airdata legibility target: muted perimeter)`);
+
+// --- BREADCRUMB CONTRAST ---
+console.log('\n   C. Breadcrumb Contrast Audit:');
+const breadcrumbLinkTextRatio = contrastRatio(textSecondary, white);
+assert(breadcrumbLinkTextRatio >= 4.5, `Breadcrumb link text (${textSecondary} on ${white}): ${breadcrumbLinkTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
+
+const breadcrumbHoverLinkRatio = contrastRatio(textPrimary, white);
+assert(breadcrumbHoverLinkRatio >= 4.5, `Breadcrumb hover link (${textPrimary} on ${white}): ${breadcrumbHoverLinkRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
+
+const breadcrumbCurrentTextRatio = contrastRatio(textPrimary, white);
+assert(breadcrumbCurrentTextRatio >= 4.5, `Breadcrumb current text (${textPrimary} on ${white}): ${breadcrumbCurrentTextRatio}:1 meets WCAG 2.1 AA text (>= 4.5:1) [PASS]`);
+
+const breadcrumbFocusRingRatio = contrastRatio(focusRing, white);
+assert(breadcrumbFocusRingRatio >= 3.0, `Breadcrumb focus ring (${focusRing} on ${white}): ${breadcrumbFocusRingRatio}:1 meets WCAG 2.1 SC 1.4.11 non-text threshold (>= 3.0:1) [PASS]`);
+
+const breadcrumbSeparatorRatio = contrastRatio(textTertiary, white);
+assert(breadcrumbSeparatorRatio >= 3.0, `Breadcrumb separator (${textTertiary} on ${white}): ${breadcrumbSeparatorRatio}:1 meets non-text threshold (>= 3.0:1) [PASS]`);
 
 // ==================================================
 // 6. MODULE BOUNDARIES & EXPORTS AUDIT
@@ -333,7 +474,7 @@ try {
 // ==================================================
 console.log('\n====================================================');
 if (errors.length > 0) {
-  console.error(`✗ PHASE 02H VERIFICATION FAILED WITH ${errors.length} ERROR(S):`);
+  console.error(`✕ PHASE 02H VERIFICATION FAILED WITH ${errors.length} ERROR(S):`);
   errors.forEach((err) => console.error(`  - ${err}`));
   process.exit(1);
 } else {

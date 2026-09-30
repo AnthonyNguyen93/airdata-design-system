@@ -50,7 +50,7 @@ function resolveTokenValue(tokenPath, allTokenMaps) {
   let cur = tokenPath.replace(/^\{|\}$/g, '');
   const visited = new Set();
 
-  while (cur.startsWith('color.') || cur.startsWith('theme.') || cur.startsWith('border.') || cur.startsWith('space.') || cur.startsWith('motion.')) {
+  while (cur.startsWith('color.') || cur.startsWith('theme.') || cur.startsWith('border.') || cur.startsWith('space.') || cur.startsWith('motion.') || cur.startsWith('brand.')) {
     if (visited.has(cur)) {
       throw new Error(`Circular reference detected in token path: ${cur}`);
     }

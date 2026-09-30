@@ -54,7 +54,7 @@
 .ds-pagination__btn:hover:not(:disabled) {
   background-color: var(--ds-component-pagination-item-hover-background);
   color: var(--ds-component-pagination-item-hover-color);
-  border-color: var(--ds-color-border-subtle);
+  border-color: var(--ds-component-pagination-item-hover-border-color);
 }
 
 .ds-pagination__btn:focus-visible {

@@ -6,13 +6,14 @@
       "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Pagination button font size (14px)" },
       "font-weight": { "$value": "{font.weight.medium}", "$type": "fontWeight", "$description": "Pagination button font weight" },
       "gap": { "$value": "{space.4}", "$type": "spacing", "$description": "Gap between pagination items (4px)" },
-      "focus-ring": { "$value": "{theme.focus.ring.color}", "$type": "color", "$description": "Focus ring outline color for interactive pagination buttons" },
+      "focus-ring": { "$value": "{color.focus.ring}", "$type": "color", "$description": "Focus ring outline color for interactive pagination buttons" },
       "item": {
         "size": { "$value": "36px", "$type": "dimension", "$description": "Minimum touch and click target size for pagination button (>= 32px standard)" },
         "radius": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Pagination button corner radius" },
         "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Pagination button border width" },
         "color": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Standard pagination button text color" },
-        "border-color": { "$value": "{color.border.default}", "$type": "color", "$description": "Standard pagination button border color" },
+        "border-color": { "$value": "{color.border.control}", "$type": "color", "$description": "Standard pagination button border color (WCAG SC 1.4.11 compliant >= 3:1)" },
+        "hover-border-color": { "$value": "{color.border.controlHover}", "$type": "color", "$description": "Hovered pagination button border color (>= 3:1)" },
         "background": { "$value": "transparent", "$type": "color", "$description": "Standard pagination button background" },
         "hover-background": { "$value": "{color.background.subtle}", "$type": "color", "$description": "Hovered pagination button background" },
         "hover-color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Hovered pagination button text color" },
@@ -21,7 +22,7 @@
         "active-border-color": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Active page button border color" },
         "disabled-color": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled pagination button text and icon color" },
         "disabled-background": { "$value": "transparent", "$type": "color", "$description": "Disabled pagination button background" },
-        "disabled-border-color": { "$value": "{color.border.default}", "$type": "color", "$description": "Disabled pagination button border color" }
+        "disabled-border-color": { "$value": "{color.border.disabled}", "$type": "color", "$description": "Disabled pagination button border color" }
       },
       "ellipsis": {
         "color": { "$value": "{color.text.tertiary}", "$type": "color", "$description": "Pagination ellipsis text color" },

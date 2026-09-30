@@ -2004,7 +2004,7 @@ export const componentTokens = {
     "$description": "Text color on link hover"
   },
   "component.breadcrumb.link.focus-ring": {
-    "$value": "{theme.focus.ring.color}",
+    "$value": "{color.focus.ring}",
     "$type": "color",
     "$description": "Focus ring color for focused breadcrumb links"
   },
@@ -3220,7 +3220,7 @@ export const componentTokens = {
     "$description": "Gap between pagination items (4px)"
   },
   "component.pagination.focus-ring": {
-    "$value": "{theme.focus.ring.color}",
+    "$value": "{color.focus.ring}",
     "$type": "color",
     "$description": "Focus ring outline color for interactive pagination buttons"
   },
@@ -3245,9 +3245,14 @@ export const componentTokens = {
     "$description": "Standard pagination button text color"
   },
   "component.pagination.item.border-color": {
-    "$value": "{color.border.default}",
+    "$value": "{color.border.control}",
     "$type": "color",
-    "$description": "Standard pagination button border color"
+    "$description": "Standard pagination button border color (WCAG SC 1.4.11 compliant >= 3:1)"
+  },
+  "component.pagination.item.hover-border-color": {
+    "$value": "{color.border.controlHover}",
+    "$type": "color",
+    "$description": "Hovered pagination button border color (>= 3:1)"
   },
   "component.pagination.item.background": {
     "$value": "transparent",
@@ -3290,7 +3295,7 @@ export const componentTokens = {
     "$description": "Disabled pagination button background"
   },
   "component.pagination.item.disabled-border-color": {
-    "$value": "{color.border.default}",
+    "$value": "{color.border.disabled}",
     "$type": "color",
     "$description": "Disabled pagination button border color"
   },
@@ -3980,7 +3985,7 @@ export const componentTokens = {
     "$description": "Active tab trigger font weight"
   },
   "component.tabs.trigger.focus-ring": {
-    "$value": "{theme.focus.ring.color}",
+    "$value": "{color.focus.ring}",
     "$type": "color",
     "$description": "Focus ring indicator color"
   },

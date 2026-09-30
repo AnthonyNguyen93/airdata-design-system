@@ -2850,7 +2850,7 @@
                 "$description": "Text color on link hover"
               },
               "focus-ring": {
-                "$value": "{theme.focus.ring.color}",
+                "$value": "{color.focus.ring}",
                 "$type": "color",
                 "$description": "Focus ring color for focused breadcrumb links"
               }
@@ -4302,7 +4302,7 @@
               "$description": "Gap between pagination items (4px)"
             },
             "focus-ring": {
-              "$value": "{theme.focus.ring.color}",
+              "$value": "{color.focus.ring}",
               "$type": "color",
               "$description": "Focus ring outline color for interactive pagination buttons"
             },
@@ -4328,9 +4328,14 @@
                 "$description": "Standard pagination button text color"
               },
               "border-color": {
-                "$value": "{color.border.default}",
+                "$value": "{color.border.control}",
                 "$type": "color",
-                "$description": "Standard pagination button border color"
+                "$description": "Standard pagination button border color (WCAG SC 1.4.11 compliant >= 3:1)"
+              },
+              "hover-border-color": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Hovered pagination button border color (>= 3:1)"
               },
               "background": {
                 "$value": "transparent",
@@ -4373,7 +4378,7 @@
                 "$description": "Disabled pagination button background"
               },
               "disabled-border-color": {
-                "$value": "{color.border.default}",
+                "$value": "{color.border.disabled}",
                 "$type": "color",
                 "$description": "Disabled pagination button border color"
               }
@@ -5228,7 +5233,7 @@
                 "$description": "Active tab trigger font weight"
               },
               "focus-ring": {
-                "$value": "{theme.focus.ring.color}",
+                "$value": "{color.focus.ring}",
                 "$type": "color",
                 "$description": "Focus ring indicator color"
               },

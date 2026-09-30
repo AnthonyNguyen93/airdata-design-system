@@ -10,7 +10,7 @@
       "link": {
         "color": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Default text color for navigable breadcrumb links" },
         "hover-color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Text color on link hover" },
-        "focus-ring": { "$value": "{theme.focus.ring.color}", "$type": "color", "$description": "Focus ring color for focused breadcrumb links" }
+        "focus-ring": { "$value": "{color.focus.ring}", "$type": "color", "$description": "Focus ring color for focused breadcrumb links" }
       },
       "current": {
         "color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Text color for current location breadcrumb item" },

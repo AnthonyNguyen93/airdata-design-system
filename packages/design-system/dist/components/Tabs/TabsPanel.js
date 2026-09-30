@@ -32,7 +32,7 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const clsx_1 = __importDefault(require("clsx"));
 const TabsContext_1 = require("./TabsContext");
-exports.TabsPanel = React.forwardRef(function TabsPanel({ value, children, className, ...rest }, ref) {
+exports.TabsPanel = React.forwardRef(function TabsPanel({ value, children, className, tabIndex, ...rest }, ref) {
     const { value: activeValue, getTabTriggerId, getTabPanelId } = (0, TabsContext_1.useTabsContext)();
     const isSelected = activeValue === value;
     if (!isSelected) {
@@ -40,7 +40,7 @@ exports.TabsPanel = React.forwardRef(function TabsPanel({ value, children, class
     }
     const triggerId = getTabTriggerId(value);
     const panelId = getTabPanelId(value);
-    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, role: "tabpanel", id: panelId, "aria-labelledby": triggerId, tabIndex: 0, className: (0, clsx_1.default)('ds-tabs__panel', className), ...rest, children: children }));
+    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, role: "tabpanel", id: panelId, "aria-labelledby": triggerId, tabIndex: tabIndex, className: (0, clsx_1.default)('ds-tabs__panel', className), ...rest, children: children }));
 });
 exports.TabsPanel.displayName = 'TabsPanel';
 //# sourceMappingURL=TabsPanel.js.map
