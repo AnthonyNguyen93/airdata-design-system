@@ -1,0 +1,124 @@
+/**
+ * Progress Component Styles
+ * Strictly consumes component and semantic design tokens.
+ * Zero hardcoded colors, strictly scoped CSS transitions.
+ */
+
+.ds-progress {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+}
+
+/* --------------------------------------------------
+   Header: Label & Percentage Value
+   -------------------------------------------------- */
+
+.ds-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--ds-component-progress-label-gap, 8px);
+}
+
+.ds-progress__label {
+  font-size: var(--ds-component-progress-label-font-size, 0.875rem);
+  font-weight: var(--ds-component-progress-label-font-weight, 500);
+  color: var(--ds-component-progress-label-text-color, var(--ds-color-text-primary));
+  line-height: 1.25;
+}
+
+.ds-progress__value {
+  font-size: var(--ds-component-progress-value-font-size, 0.875rem);
+  font-weight: 400;
+  color: var(--ds-component-progress-value-text-color, var(--ds-color-text-secondary));
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+/* --------------------------------------------------
+   Track Container
+   -------------------------------------------------- */
+
+.ds-progress__track {
+  width: 100%;
+  background-color: var(--ds-component-progress-track-background, var(--ds-color-background-muted));
+  border-radius: var(--ds-component-progress-track-radius, var(--ds-theme-radius-full, 9999px));
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* --------------------------------------------------
+   Track Sizes
+   -------------------------------------------------- */
+
+.ds-progress--sm .ds-progress__track {
+  height: var(--ds-component-progress-size-sm-height, 0.25rem);
+}
+
+.ds-progress--md .ds-progress__track {
+  height: var(--ds-component-progress-size-md-height, 0.5rem);
+}
+
+.ds-progress--lg .ds-progress__track {
+  height: var(--ds-component-progress-size-lg-height, 0.75rem);
+}
+
+/* --------------------------------------------------
+   Fill Bar & Variants
+   -------------------------------------------------- */
+
+.ds-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--ds-motion-duration-standard, 200ms) var(--ds-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.ds-progress--brand .ds-progress__fill {
+  background-color: var(--ds-component-progress-fill-brand, var(--ds-theme-brand-primary));
+}
+
+.ds-progress--success .ds-progress__fill {
+  background-color: var(--ds-component-progress-fill-success, var(--ds-color-feedback-success-default));
+}
+
+.ds-progress--warning .ds-progress__fill {
+  background-color: var(--ds-component-progress-fill-warning, var(--ds-color-feedback-warning-default));
+}
+
+.ds-progress--error .ds-progress__fill {
+  background-color: var(--ds-component-progress-fill-error, var(--ds-color-feedback-error-default));
+}
+
+/* --------------------------------------------------
+   Reduced Motion
+   -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress__fill {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------
+   Forced Colors Mode
+   -------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .ds-progress__track {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-progress__fill {
+    background-color: Highlight;
+  }
+
+  .ds-progress__label,
+  .ds-progress__value {
+    color: CanvasText;
+  }
+}

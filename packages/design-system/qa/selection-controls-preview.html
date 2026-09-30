@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02D Selection Controls QA Gallery</title>
+
+  <!-- Compiled Design System Tokens & Component Styles -->
+  <link rel="stylesheet" href="../dist/css/primitives.css">
+  <link rel="stylesheet" href="../dist/css/semantic.css">
+  <link rel="stylesheet" href="../dist/css/themes.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/_internal/SelectionShell.css">
+  <link rel="stylesheet" href="../dist/components/Checkbox/Checkbox.css">
+  <link rel="stylesheet" href="../dist/components/Radio/Radio.css">
+  <link rel="stylesheet" href="../dist/components/Switch/Switch.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: var(--ds-primitive-space-4, 0.25rem) var(--ds-primitive-space-12, 0.75rem);
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-xl-font-size, 1.875rem);
+      font-weight: var(--ds-text-heading-xl-font-weight, 700);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: var(--ds-primitive-font-size-md, 1rem);
+      color: var(--ds-color-text-secondary, #475569);
+      max-width: 800px;
+    }
+
+    .qa-disclaimer {
+      margin-top: var(--ds-primitive-space-16, 1rem);
+      padding: var(--ds-primitive-space-12, 0.75rem) var(--ds-primitive-space-16, 1rem);
+      background-color: #FEF3C7;
+      border-left: 4px solid #D97706;
+      color: #92400E;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      border-radius: 0 var(--ds-theme-radius-sm, 4px) var(--ds-theme-radius-sm, 4px) 0;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-40, 2.5rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      box-shadow: var(--ds-theme-elevation-low, 0 1px 3px rgba(15, 23, 42, 0.06));
+    }
+
+    .qa-section-title {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-md-font-size, 1.25rem);
+      font-weight: var(--ds-text-heading-md-font-weight, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-section-desc {
+      margin: 0 0 var(--ds-primitive-space-20, 1.25rem) 0;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .qa-card {
+      padding: var(--ds-primitive-space-16, 1rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-12, 0.75rem);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: var(--ds-primitive-space-16, 1rem);
+      }
+      .qa-section {
+        padding: var(--ds-primitive-space-16, 1rem);
+      }
+      .qa-grid-3 {
+        gap: var(--ds-primitive-space-16, 1rem);
+      }
+    }
+
+    .qa-card--subtle {
+      background: var(--ds-color-background-subtle, #F1F5F9);
+      border-color: var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-card-header {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-color-text-secondary, #475569);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) dashed var(--ds-color-border-default, #E2E8F0);
+      padding-bottom: var(--ds-primitive-space-4, 0.25rem);
+      margin-bottom: var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    /* Target geometry comparison overlays */
+    .qa-target-box {
+      position: relative;
+      border: 1px dashed #64748B;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .qa-target-indicator-24 {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: 1.5px dashed #0284C7;
+      background: rgba(2, 132, 199, 0.1);
+      pointer-events: none;
+    }
+
+    .qa-target-indicator-44 {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1.5px dashed #D97706;
+      background: rgba(217, 119, 6, 0.08);
+      pointer-events: none;
+    }
+
+    /* Fieldset reset for Radio Group */
+    .qa-fieldset {
+      border: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .qa-legend {
+      font-family: var(--ds-text-body-sm-font-family, inherit);
+      font-size: var(--ds-text-body-sm-font-size, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      color: var(--ds-color-text-secondary, #475569);
+      margin-bottom: var(--ds-primitive-space-4, 0.25rem);
+      padding: 0;
+    }
+
+    /* Dense Enterprise Card Specimen */
+    .qa-dense-card {
+      max-width: 600px;
+      background: #FFFFFF;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      box-shadow: var(--ds-theme-elevation-low, 0 1px 3px rgba(0,0,0,0.05));
+      overflow: hidden;
+    }
+
+    .qa-dense-header {
+      padding: 12px 16px;
+      background: var(--ds-color-background-canvas, #F8FAFC);
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qa-dense-title {
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: 600;
+      margin: 0;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-dense-body {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qa-dense-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+    }
+
+    .qa-dense-row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <div class="qa-badge">Phase 02D QA Fixture</div>
+    <h1>Selection Controls Production Visual QA Gallery</h1>
+    <p class="qa-subtitle">
+      Enterprise visual verification for <strong>Checkbox</strong>, <strong>Radio</strong>, and <strong>Switch</strong>.
+      Validates native semantic roots, size tiers (sm, md, lg), indeterminate states, invalid state composition,
+      high-contrast mode, touch targets, and multi-line Vietnamese typography.
+    </p>
+    <div class="qa-disclaimer">
+      <strong>NON-PRODUCTION VISUAL QA FIXTURE:</strong> This file exists strictly under <code>qa/</code> for visual and accessibility audit inspection.
+      It is never exported or distributed in the production package.
+    </div>
+  </header>
+
+  <!-- SECTION 1: CHECKBOX GALLERY -->
+  <section class="qa-section" id="section-checkbox">
+    <h2 class="qa-section-title">1. Checkbox — Sizes, States & Vietnamese Wrapping</h2>
+    <p class="qa-section-desc">
+      Native <code>&lt;input type="checkbox"&gt;</code> with DOM property synchronization for <code>.indeterminate</code>.
+      Indicators: sm (16px / 32px row), md (20px / 40px row), lg (24px / 48px row).
+    </p>
+
+    <div class="qa-grid-3">
+      <!-- Sizes & Resting -->
+      <div class="qa-card">
+        <div class="qa-card-header">Sizes (sm / md / lg) Unchecked</div>
+        
+        <div class="ds-selection ds-selection--sm ds-selection--has-label">
+          <label for="chk-sm-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--sm">
+                <input id="chk-sm-1" type="checkbox" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Small Checkbox (16px indicator / 32px hit)</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="chk-md-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input id="chk-md-1" type="checkbox" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Medium Checkbox (20px indicator / 40px hit)</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--lg ds-selection--has-label">
+          <label for="chk-lg-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--lg">
+                <input id="chk-lg-1" type="checkbox" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Large Checkbox (24px indicator / 48px hit)</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Checked, Indeterminate & Invalid Composition -->
+      <div class="qa-card">
+        <div class="qa-card-header">Checked, Indeterminate & Invalid Matrix</div>
+        
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="chk-chk-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input id="chk-chk-1" type="checkbox" checked class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Checked (Green Brand Fill)</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="chk-ind-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md ds-checkbox--indeterminate">
+                <input id="chk-ind-1" type="checkbox" class="ds-checkbox__input js-indeterminate">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Indeterminate (Mixed Dash)</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__helper">DOM property input.indeterminate = true</p>
+          </div>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--invalid ds-selection--has-label">
+          <label for="chk-inv-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md ds-checkbox--invalid">
+                <input id="chk-inv-1" type="checkbox" aria-invalid="true" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Invalid Unchecked</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__error">Bạn phải đồng ý với điều khoản dịch vụ</p>
+          </div>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--invalid ds-selection--has-label">
+          <label for="chk-inv-2" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md ds-checkbox--invalid">
+                <input id="chk-inv-2" type="checkbox" checked aria-invalid="true" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Invalid Checked (Red Ring Coexists)</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__error">Lựa chọn không hợp lệ cho loại chuyến bay này</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disabled & Vietnamese Multi-line -->
+      <div class="qa-card">
+        <div class="qa-card-header">Disabled & Long Vietnamese Text</div>
+        
+        <div class="ds-selection ds-selection--md ds-selection--disabled ds-selection--has-label">
+          <label for="chk-dis-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input id="chk-dis-1" type="checkbox" disabled class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Disabled Unchecked</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--disabled ds-selection--has-label">
+          <label for="chk-dis-2" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input id="chk-dis-2" type="checkbox" checked disabled class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Disabled Checked</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="chk-vn-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input id="chk-vn-1" type="checkbox" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none"><line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tôi xác nhận rằng toàn bộ thông tin hành trình và lịch bay chuyển hướng khẩn cấp ở trên là hoàn toàn chính xác.</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__helper">Văn bản dài nhiều dòng tự động wrap tự nhiên, feedback nằm ngoài label.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RADIO GALLERY & FIELDSET GROUP -->
+  <section class="qa-section" id="section-radio">
+    <h2 class="qa-section-title">2. Radio — Sizes, States & Accessible Fieldset Grouping</h2>
+    <p class="qa-section-desc">
+      Native <code>&lt;input type="radio"&gt;</code> with required <code>name</code> and <code>value</code>.
+      Demonstrates accessible group composition using <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> with native Arrow Key navigation.
+      Radio strictly omits individual invalid/error state.
+    </p>
+
+    <div class="qa-grid-3">
+      <!-- Sizes & Resting -->
+      <div class="qa-card">
+        <div class="qa-card-header">Sizes (sm / md / lg)</div>
+        
+        <div class="ds-selection ds-selection--sm ds-selection--has-label">
+          <label for="rad-sm-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--sm">
+                <input id="rad-sm-1" type="radio" name="size-demo" value="sm" class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Small Radio (16px circle / 8px dot)</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="rad-md-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input id="rad-md-1" type="radio" name="size-demo" value="md" checked class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Medium Radio (20px circle / 8px dot)</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--lg ds-selection--has-label">
+          <label for="rad-lg-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--lg">
+                <input id="rad-lg-1" type="radio" name="size-demo" value="lg" class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Large Radio (24px circle / 12px dot)</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Fieldset Group -->
+      <div class="qa-card">
+        <div class="qa-card-header">Accessible Group Pattern (&lt;fieldset&gt; + &lt;legend&gt;)</div>
+        
+        <fieldset class="qa-fieldset">
+          <legend class="qa-legend">Phương thức nhận cảnh báo an toàn bay:</legend>
+
+          <div class="ds-selection ds-selection--md ds-selection--has-label">
+            <label for="rad-grp-1" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-radio ds-radio--md">
+                  <input id="rad-grp-1" type="radio" name="delivery-method" value="email" checked class="ds-radio__input">
+                  <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Email khẩn cấp (dispatch@airdata.aero)</span></span>
+            </label>
+          </div>
+
+          <div class="ds-selection ds-selection--md ds-selection--has-label">
+            <label for="rad-grp-2" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-radio ds-radio--md">
+                  <input id="rad-grp-2" type="radio" name="delivery-method" value="sms" class="ds-radio__input">
+                  <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Tin nhắn SMS ưu tiên</span></span>
+            </label>
+          </div>
+
+          <div class="ds-selection ds-selection--md ds-selection--has-label">
+            <label for="rad-grp-3" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-radio ds-radio--md">
+                  <input id="rad-grp-3" type="radio" name="delivery-method" value="acars" class="ds-radio__input">
+                  <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Hệ thống ACARS trên buồng lái</span></span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Disabled & Required Group -->
+      <div class="qa-card">
+        <div class="qa-card-header">Disabled & Required Group States</div>
+        
+        <div class="ds-selection ds-selection--md ds-selection--disabled ds-selection--has-label">
+          <label for="rad-dis-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input id="rad-dis-1" type="radio" name="dis-demo" value="1" disabled class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Disabled Unchecked</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--disabled ds-selection--has-label">
+          <label for="rad-dis-2" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input id="rad-dis-2" type="radio" name="dis-demo" value="2" checked disabled class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Disabled Checked</span></span>
+          </label>
+        </div>
+
+        <fieldset class="qa-fieldset">
+          <legend class="qa-legend">Phương thức nhận vé <span class="ds-selection__required-marker" aria-hidden="true">*</span></legend>
+          <div class="ds-selection ds-selection--md ds-selection--has-label">
+            <label for="rad-req-1" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-radio ds-radio--md">
+                  <input id="rad-req-1" type="radio" name="ticket-delivery" value="email" required class="ds-radio__input">
+                  <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Nhận vé qua Email</span></span>
+            </label>
+          </div>
+          <div class="ds-selection ds-selection--md ds-selection--has-label">
+            <label for="rad-req-2" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-radio ds-radio--md">
+                  <input id="rad-req-2" type="radio" name="ticket-delivery" value="sms" required class="ds-radio__input">
+                  <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Nhận vé qua SMS</span></span>
+            </label>
+          </div>
+          <p style="font-size: 0.75rem; color: #64748B; margin: 4px 0 0 0;">Dấu * thuộc về legend nhóm; các mục Radio không render hoa thị riêng và không có invalid cá nhân.</p>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SWITCH GALLERY -->
+  <section class="qa-section" id="section-switch">
+    <h2 class="qa-section-title">3. Switch — Sizes, States & Native Form Semantics</h2>
+    <p class="qa-section-desc">
+      Native <code>&lt;input type="checkbox" role="switch"&gt;</code>. Submits standard <code>name=value</code> when on, omitted when off.
+      Tracks: sm (32×16px), md (40×20px), lg (48×24px). Thumbs: 12px, 16px, 20px.
+    </p>
+
+    <div class="qa-grid-3">
+      <!-- Sizes & Resting -->
+      <div class="qa-card">
+        <div class="qa-card-header">Sizes (sm / md / lg) Off</div>
+        
+        <div class="ds-selection ds-selection--sm ds-selection--has-label">
+          <label for="sw-sm-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--sm">
+                <input id="sw-sm-1" type="checkbox" role="switch" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tối ưu hóa đường bay tự động</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="sw-md-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md">
+                <input id="sw-md-1" type="checkbox" role="switch" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Đồng bộ dữ liệu thời gian thực</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--lg ds-selection--has-label">
+          <label for="sw-lg-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--lg">
+                <input id="sw-lg-1" type="checkbox" role="switch" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Kích hoạt radar tầm xa</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- On / Checked State -->
+      <div class="qa-card">
+        <div class="qa-card-header">Active / On State (Brand Fill)</div>
+        
+        <div class="ds-selection ds-selection--sm ds-selection--has-label">
+          <label for="sw-on-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--sm">
+                <input id="sw-on-1" type="checkbox" role="switch" checked class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Chế độ tự động lưu</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label for="sw-on-2" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md">
+                <input id="sw-on-2" type="checkbox" role="switch" checked class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tự động đồng bộ dữ liệu radar</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__helper">Cập nhật tọa độ máy bay mỗi 2 giây</p>
+          </div>
+        </div>
+
+        <div class="ds-selection ds-selection--lg ds-selection--has-label">
+          <label for="sw-on-3" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--lg">
+                <input id="sw-on-3" type="checkbox" role="switch" checked class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Kích hoạt cảnh báo thời tiết xấu</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Disabled & Invalid States -->
+      <div class="qa-card">
+        <div class="qa-card-header">Disabled & Invalid States (Off / On Matrix)</div>
+        
+        <div class="ds-selection ds-selection--md ds-selection--disabled ds-selection--has-label">
+          <label for="sw-dis-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md">
+                <input id="sw-dis-1" type="checkbox" role="switch" disabled class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tự động sao lưu nhật ký bay</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__helper">Tùy chọn bị vô hiệu hóa do chính sách hệ thống (Off)</p>
+          </div>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--disabled ds-selection--has-label">
+          <label for="sw-dis-2" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md">
+                <input id="sw-dis-2" type="checkbox" role="switch" checked disabled class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Chế độ ghi âm buồng lái</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__helper">Bắt buộc kích hoạt theo quy chuẩn an toàn hàng không (On)</p>
+          </div>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--invalid ds-selection--has-label">
+          <label for="sw-inv-1" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md ds-switch--invalid">
+                <input id="sw-inv-1" type="checkbox" role="switch" aria-invalid="true" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Cấu hình chuyển tiếp tự động</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__error">Cần cấp quyền quản trị để kích hoạt tính năng này</p>
+          </div>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--invalid ds-selection--has-label">
+          <label for="sw-inv-2" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md ds-switch--invalid">
+                <input id="sw-inv-2" type="checkbox" role="switch" checked aria-invalid="true" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Đồng bộ máy chủ dự phòng</span></span>
+          </label>
+          <div class="ds-selection__feedback">
+            <p class="ds-selection__error">Tính năng đang xung đột với cấu hình hiện tại</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TARGET GEOMETRY AUDIT -->
+  <section class="qa-section" id="section-target">
+    <h2 class="qa-section-title">4. Target Geometry — Indicator Size vs Interactive Hit Area</h2>
+    <p class="qa-section-desc">
+      Demonstrates separation between visual indicator size and interactive row target.
+      Overlaid against the <strong>24px design minimum reference</strong> (blue box) and <strong>44px preferred touch target</strong> (amber box).
+    </p>
+
+    <div class="qa-grid-3">
+      <div class="qa-card">
+        <div class="qa-card-header">Checkbox sm (16px) vs 32px Hit Row</div>
+        <div class="qa-target-box" style="height: 32px;">
+          <div class="qa-target-indicator-24" title="24px Reference Box"></div>
+          <div class="ds-selection ds-selection--sm ds-selection--has-label" style="padding: 0; min-height: 32px;">
+            <label class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-checkbox ds-checkbox--sm">
+                  <input type="checkbox" checked class="ds-checkbox__input">
+                  <span class="ds-checkbox__indicator" aria-hidden="true">
+                    <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </span>
+              <span class="ds-selection__label" style="margin-left: 8px;">
+                <span class="ds-selection__label-text">16px box inside 32px clickable row</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <p style="font-size: 0.75rem; color: #64748B; margin: 4px 0 0 0;">Visual box is 16px. Clicking label expands active pointer target to 32px height.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-card-header">Radio md (20px) vs 40px Hit Row</div>
+        <div class="qa-target-box" style="height: 40px;">
+          <div class="qa-target-indicator-24" title="24px Reference Box"></div>
+          <div class="ds-selection ds-selection--md ds-selection--has-label" style="padding: 0; min-height: 40px;">
+            <label class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-radio ds-radio--md">
+                  <input type="radio" checked class="ds-radio__input">
+                  <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label" style="margin-left: 8px;">
+                <span class="ds-selection__label-text">20px circle inside 40px clickable row</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <p style="font-size: 0.75rem; color: #64748B; margin: 4px 0 0 0;">Visual circle is 20px. Clicking label expands active pointer target to 40px height.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-card-header">Switch lg (48×24px) vs 48px Hit Row</div>
+        <div class="qa-target-box" style="height: 48px;">
+          <div class="qa-target-indicator-44" title="44px Touch Target Box"></div>
+          <div class="ds-selection ds-selection--lg ds-selection--has-label" style="padding: 0; min-height: 48px;">
+            <label class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-switch ds-switch--lg">
+                  <input type="checkbox" role="switch" checked class="ds-switch__input">
+                  <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label" style="margin-left: 12px;">
+                <span class="ds-selection__label-text">24px track height inside 48px touch target</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <p style="font-size: 0.75rem; color: #64748B; margin: 4px 0 0 0;">Exceeds the 44px preferred touch target standard for mobile touchscreens.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DUAL SURFACE EVALUATION -->
+  <section class="qa-section" id="section-surfaces">
+    <h2 class="qa-section-title">5. Dual Surface Evaluation — White vs Subtle Neutral</h2>
+    <p class="qa-section-desc">
+      Validates non-text border contrast (&gt; 3:1) on white canvas (#FFFFFF) and subtle neutral canvas (#F1F5F9).
+    </p>
+
+    <div class="qa-grid-3">
+      <!-- White Surface -->
+      <div class="qa-card">
+        <div class="qa-card-header">White Surface (#FFFFFF)</div>
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input type="checkbox" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Unchecked Checkbox</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input type="radio" class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Unchecked Radio</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md">
+                <input type="checkbox" role="switch" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Thông báo cập nhật thời tiết</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Subtle Neutral Surface -->
+      <div class="qa-card qa-card--subtle">
+        <div class="qa-card-header">Subtle Neutral Surface (#F1F5F9)</div>
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--md">
+                <input type="checkbox" class="ds-checkbox__input">
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Unchecked Checkbox</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input type="radio" class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Unchecked Radio</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--md ds-selection--has-label">
+          <label class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--md">
+                <input type="checkbox" role="switch" class="ds-switch__input">
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Thông báo cập nhật thời tiết</span></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Contrast Note -->
+      <div class="qa-card">
+        <div class="qa-card-header">Non-Text Contrast Analysis</div>
+        <p style="font-size: 0.8125rem; color: #475569; margin: 0 0 8px 0;">
+          <strong>Unchecked Border Token (Accessibility Amendment A1):</strong> <code>color.border.control</code> (#64748B).
+        </p>
+        <ul style="font-size: 0.8125rem; color: #475569; margin: 0; padding-left: 20px;">
+          <li>Contrast on #FFFFFF: <strong>4.76:1</strong> (&gt; 3:1 WCAG 2.1 SC 1.4.11 PASS)</li>
+          <li>Contrast on #F1F5F9: <strong>4.34:1</strong> (&gt; 3:1 WCAG 2.1 SC 1.4.11 PASS)</li>
+          <li>Airdata Green #16610E contrast on #FFFFFF: <strong>7.64:1</strong> (AAA)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DENSE ENTERPRISE SPECIMEN -->
+  <section class="qa-section" id="section-dense">
+    <h2 class="qa-section-title">6. Dense Enterprise Specimen — Flight Operations Telemetry Settings</h2>
+    <p class="qa-section-desc">
+      Enterprise settings panel demonstrating compact sm/md selection controls operating in a real flight operations interface.
+    </p>
+
+    <div class="qa-dense-card">
+      <div class="qa-dense-header">
+        <h3 class="qa-dense-title">Cấu hình giám sát không phận khẩn cấp (Airspace Safety)</h3>
+        <span style="font-size: 0.75rem; color: #16610E; font-weight: 600;">ACTIVE</span>
+      </div>
+      <div class="qa-dense-body">
+        <!-- Switch row -->
+        <div class="qa-dense-row">
+          <div class="ds-selection ds-selection--sm ds-selection--has-label" style="width: 100%;">
+            <label for="dense-sw-1" class="ds-selection__main" style="width: 100%; justify-content: space-between; flex-direction: row-reverse;">
+              <span class="ds-selection__control">
+                <span class="ds-switch ds-switch--sm">
+                  <input id="dense-sw-1" type="checkbox" role="switch" checked class="ds-switch__input">
+                  <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+                </span>
+              </span>
+              <span class="ds-selection__label">
+                <span class="ds-selection__label-text" style="font-weight: 500;">Tự động gửi cảnh báo xâm nhập vùng cấm bay</span>
+              </span>
+            </label>
+            <div class="ds-selection__feedback">
+              <p class="ds-selection__helper">Kích hoạt thông báo đẩy ngay lập tức cho kiểm soát viên không lưu</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkbox group row -->
+        <div class="qa-dense-row" style="flex-direction: column; align-items: flex-start;">
+          <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #64748B; margin-bottom: 4px;">Dữ liệu radar cần ghi nhận</span>
+          
+          <div class="ds-selection ds-selection--sm ds-selection--has-label">
+            <label for="dense-chk-1" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-checkbox ds-checkbox--sm">
+                  <input id="dense-chk-1" type="checkbox" checked class="ds-checkbox__input">
+                  <span class="ds-checkbox__indicator" aria-hidden="true">
+                    <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Độ cao khí áp (Barometric Altitude)</span></span>
+            </label>
+          </div>
+
+          <div class="ds-selection ds-selection--sm ds-selection--has-label">
+            <label for="dense-chk-2" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-checkbox ds-checkbox--sm">
+                  <input id="dense-chk-2" type="checkbox" checked class="ds-checkbox__input">
+                  <span class="ds-checkbox__indicator" aria-hidden="true">
+                    <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Vận tốc mặt đất và hướng di chuyển (Ground Speed & Track)</span></span>
+            </label>
+          </div>
+
+          <div class="ds-selection ds-selection--sm ds-selection--has-label">
+            <label for="dense-chk-3" class="ds-selection__main">
+              <span class="ds-selection__control">
+                <span class="ds-checkbox ds-checkbox--sm">
+                  <input id="dense-chk-3" type="checkbox" class="ds-checkbox__input">
+                  <span class="ds-checkbox__indicator" aria-hidden="true">
+                    <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </span>
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Tọa độ vệ tinh GNSS dự phòng</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Radio row -->
+        <div class="qa-dense-row" style="flex-direction: column; align-items: flex-start;">
+          <fieldset class="qa-fieldset">
+            <legend class="qa-legend" style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: #64748B;">Chu kỳ đồng bộ telemetry</legend>
+            <div style="display: flex; gap: 16px; margin-top: 4px;">
+              <div class="ds-selection ds-selection--sm ds-selection--has-label">
+                <label for="dense-rad-1" class="ds-selection__main">
+                  <span class="ds-selection__control">
+                    <span class="ds-radio ds-radio--sm">
+                      <input id="dense-rad-1" type="radio" name="sync-rate" value="1s" checked class="ds-radio__input">
+                      <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                    </span>
+                  </span>
+                  <span class="ds-selection__label"><span class="ds-selection__label-text">1 giây</span></span>
+                </label>
+              </div>
+              <div class="ds-selection ds-selection--sm ds-selection--has-label">
+                <label for="dense-rad-2" class="ds-selection__main">
+                  <span class="ds-selection__control">
+                    <span class="ds-radio ds-radio--sm">
+                      <input id="dense-rad-2" type="radio" name="sync-rate" value="5s" class="ds-radio__input">
+                      <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                    </span>
+                  </span>
+                  <span class="ds-selection__label"><span class="ds-selection__label-text">5 giây</span></span>
+                </label>
+              </div>
+              <div class="ds-selection ds-selection--sm ds-selection--has-label">
+                <label for="dense-rad-3" class="ds-selection__main">
+                  <span class="ds-selection__control">
+                    <span class="ds-radio ds-radio--sm">
+                      <input id="dense-rad-3" type="radio" name="sync-rate" value="10s" class="ds-radio__input">
+                      <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+                    </span>
+                  </span>
+                  <span class="ds-selection__label"><span class="ds-selection__label-text">10 giây</span></span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Initialize indeterminate state on demo checkbox
+    const indInputs = document.querySelectorAll('.js-indeterminate');
+    indInputs.forEach(input => {
+      input.indeterminate = true;
+      input.addEventListener('change', () => {
+        // When user clicks indeterminate checkbox, browser sets indeterminate = false
+        const parent = input.closest('.ds-checkbox');
+        if (parent) {
+          parent.classList.remove('ds-checkbox--indeterminate');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

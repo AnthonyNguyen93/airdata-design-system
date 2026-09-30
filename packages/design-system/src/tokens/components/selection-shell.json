@@ -1,0 +1,83 @@
+{
+  "$description": "INTERNAL PRIVATE shared selection-support infrastructure tokens for Airdata Design System. Consumed by internal SelectionShell only. Not a public Selection component.",
+  "component": {
+    "selection-shell": {
+      "gap": {
+        "sm": {
+          "$value": "{space.8}",
+          "$type": "spacing",
+          "$description": "sm gap between control indicator and label content (8px)"
+        },
+        "md": {
+          "$value": "{space.8}",
+          "$type": "spacing",
+          "$description": "md gap between control indicator and label content (8px)"
+        },
+        "lg": {
+          "$value": "{space.12}",
+          "$type": "spacing",
+          "$description": "lg gap between control indicator and label content (12px)"
+        }
+      },
+      "row": {
+        "min-height": {
+          "sm": {
+            "$value": "{space.32}",
+            "$type": "dimension",
+            "$description": "sm selection row min-height (32px hit target)"
+          },
+          "md": {
+            "$value": "{space.40}",
+            "$type": "dimension",
+            "$description": "md selection row min-height (40px hit target)"
+          },
+          "lg": {
+            "$value": "{space.48}",
+            "$type": "dimension",
+            "$description": "lg selection row min-height (48px hit target)"
+          }
+        }
+      },
+      "feedback-gap": {
+        "$value": "{space.4}",
+        "$type": "spacing",
+        "$description": "Internal gap between label and helper/error feedback (4px)"
+      },
+      "label": {
+        "text-color": {
+          "default": {
+            "$value": "{color.text.primary}",
+            "$type": "color",
+            "$description": "Selection label text color"
+          },
+          "disabled": {
+            "$value": "{color.text.disabled}",
+            "$type": "color",
+            "$description": "Disabled selection label text color"
+          }
+        }
+      },
+      "helper": {
+        "text-color": {
+          "default": {
+            "$value": "{color.text.tertiary}",
+            "$type": "color",
+            "$description": "Selection helper hint text color"
+          },
+          "disabled": {
+            "$value": "{color.text.disabled}",
+            "$type": "color",
+            "$description": "Disabled selection helper hint text color"
+          }
+        }
+      },
+      "error": {
+        "text-color": {
+          "$value": "{color.text.error}",
+          "$type": "color",
+          "$description": "Selection error text color"
+        }
+      }
+    }
+  }
+}

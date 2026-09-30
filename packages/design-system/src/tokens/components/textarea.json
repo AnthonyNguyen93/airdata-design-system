@@ -1,0 +1,49 @@
+{
+  "$description": "Component tokens for Textarea adhering to the Phase 02A token grammar: component.textarea.[variant?].[part?].<property>.[state?]",
+  "component": {
+    "textarea": {
+      "background": {
+        "default": { "$value": "{color.background.default}", "$type": "color", "$description": "Default white textarea background" },
+        "disabled": { "$value": "{color.background.disabled}", "$type": "color", "$description": "Disabled textarea background fill" },
+        "readonly": { "$value": "{color.background.subtle}", "$type": "color", "$description": "Readonly textarea background fill" }
+      },
+      "text-color": {
+        "default": { "$value": "{color.text.primary}", "$type": "color", "$description": "Entered textarea text color" },
+        "disabled": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled textarea text color" }
+      },
+      "placeholder": {
+        "text-color": { "$value": "{color.text.tertiary}", "$type": "color", "$description": "Subordinate placeholder text color (WCAG AA compliant)" }
+      },
+      "border-color": {
+        "default": { "$value": "{color.border.control}", "$type": "color", "$description": "Default resting textarea border color (WCAG 2.1 SC 1.4.11 compliant)" },
+        "hover": { "$value": "{color.border.controlHover}", "$type": "color", "$description": "Textarea hover border color" },
+        "invalid": { "$value": "{color.border.error}", "$type": "color", "$description": "Textarea error/invalid border color" },
+        "disabled": { "$value": "{color.border.disabled}", "$type": "color", "$description": "Disabled textarea border color" },
+        "readonly": { "$value": "{color.border.default}", "$type": "color", "$description": "Readonly textarea border color" }
+      },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Textarea border thickness" },
+      "min-height": {
+        "sm": { "$value": "{space.64}", "$type": "dimension", "$description": "sm textarea min-height (64px, ~2-3 rows)" },
+        "md": { "$value": "{space.80}", "$type": "dimension", "$description": "md textarea min-height (80px, ~3-4 rows baseline)" },
+        "lg": { "$value": "{space.96}", "$type": "dimension", "$description": "lg textarea min-height (96px, ~4-5 rows)" }
+      },
+      "padding-inline": {
+        "sm": { "$value": "{space.12}", "$type": "spacing", "$description": "sm textarea horizontal padding (12px)" },
+        "md": { "$value": "{space.16}", "$type": "spacing", "$description": "md textarea horizontal padding (16px)" },
+        "lg": { "$value": "{space.16}", "$type": "spacing", "$description": "lg textarea horizontal padding (16px)" }
+      },
+      "padding-block": {
+        "sm": { "$value": "{space.8}", "$type": "spacing", "$description": "sm textarea vertical padding (8px)" },
+        "md": { "$value": "{space.12}", "$type": "spacing", "$description": "md textarea vertical padding (12px)" },
+        "lg": { "$value": "{space.16}", "$type": "spacing", "$description": "lg textarea vertical padding (16px)" }
+      },
+      "radius": {
+        "sm": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "sm textarea corner radius (4px)" },
+        "md": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "md textarea corner radius (8px)" },
+        "lg": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "lg textarea corner radius (8px)" }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Color transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Color transition easing curve" }
+    }
+  }
+}

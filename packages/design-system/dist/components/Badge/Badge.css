@@ -1,0 +1,216 @@
+/**
+ * Badge Component Styles
+ * Strictly consumes component and semantic design tokens.
+ * Zero hardcoded colors, strictly scoped CSS transitions.
+ */
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: var(--ds-component-badge-font-family, var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif));
+  font-weight: var(--ds-component-badge-font-weight, 500);
+  border-radius: var(--ds-component-badge-radius-default, var(--ds-theme-radius-sm, 4px));
+  border-style: solid;
+  border-width: 1px;
+  vertical-align: middle;
+  white-space: nowrap;
+  user-select: none;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------
+   Sizes
+   -------------------------------------------------- */
+
+.ds-badge--sm {
+  font-size: var(--ds-component-badge-size-sm-font-size, 0.75rem);
+  line-height: var(--ds-component-badge-size-sm-line-height, 1.25);
+  padding: var(--ds-component-badge-size-sm-padding-y, 2px) var(--ds-component-badge-size-sm-padding-x, 8px);
+  gap: var(--ds-component-badge-size-sm-gap, 4px);
+}
+
+.ds-badge--md {
+  font-size: var(--ds-component-badge-size-md-font-size, 0.75rem);
+  line-height: var(--ds-component-badge-size-md-line-height, 1.25);
+  padding: var(--ds-component-badge-size-md-padding-y, 4px) var(--ds-component-badge-size-md-padding-x, 12px);
+  gap: var(--ds-component-badge-size-md-gap, 4px);
+}
+
+/* --------------------------------------------------
+   Variants & Appearances: Neutral
+   -------------------------------------------------- */
+
+.ds-badge--neutral.ds-badge--subtle {
+  background-color: var(--ds-component-badge-neutral-subtle-background);
+  color: var(--ds-component-badge-neutral-subtle-text);
+  border-color: var(--ds-component-badge-neutral-subtle-border);
+}
+
+.ds-badge--neutral.ds-badge--solid {
+  background-color: var(--ds-component-badge-neutral-solid-background);
+  color: var(--ds-component-badge-neutral-solid-text);
+  border-color: var(--ds-component-badge-neutral-solid-border);
+}
+
+.ds-badge--neutral.ds-badge--outline {
+  background-color: var(--ds-component-badge-neutral-outline-background);
+  color: var(--ds-component-badge-neutral-outline-text);
+  border-color: var(--ds-component-badge-neutral-outline-border);
+}
+
+/* --------------------------------------------------
+   Variants & Appearances: Brand
+   -------------------------------------------------- */
+
+.ds-badge--brand.ds-badge--subtle {
+  background-color: var(--ds-component-badge-brand-subtle-background);
+  color: var(--ds-component-badge-brand-subtle-text);
+  border-color: var(--ds-component-badge-brand-subtle-border);
+}
+
+.ds-badge--brand.ds-badge--solid {
+  background-color: var(--ds-component-badge-brand-solid-background);
+  color: var(--ds-component-badge-brand-solid-text);
+  border-color: var(--ds-component-badge-brand-solid-border);
+}
+
+.ds-badge--brand.ds-badge--outline {
+  background-color: var(--ds-component-badge-brand-outline-background);
+  color: var(--ds-component-badge-brand-outline-text);
+  border-color: var(--ds-component-badge-brand-outline-border);
+}
+
+/* --------------------------------------------------
+   Variants & Appearances: Success
+   -------------------------------------------------- */
+
+.ds-badge--success.ds-badge--subtle {
+  background-color: var(--ds-component-badge-success-subtle-background);
+  color: var(--ds-component-badge-success-subtle-text);
+  border-color: var(--ds-component-badge-success-subtle-border);
+}
+
+.ds-badge--success.ds-badge--solid {
+  background-color: var(--ds-component-badge-success-solid-background);
+  color: var(--ds-component-badge-success-solid-text);
+  border-color: var(--ds-component-badge-success-solid-border);
+}
+
+.ds-badge--success.ds-badge--outline {
+  background-color: var(--ds-component-badge-success-outline-background);
+  color: var(--ds-component-badge-success-outline-text);
+  border-color: var(--ds-component-badge-success-outline-border);
+}
+
+/* --------------------------------------------------
+   Variants & Appearances: Warning
+   -------------------------------------------------- */
+
+.ds-badge--warning.ds-badge--subtle {
+  background-color: var(--ds-component-badge-warning-subtle-background);
+  color: var(--ds-component-badge-warning-subtle-text);
+  border-color: var(--ds-component-badge-warning-subtle-border);
+}
+
+.ds-badge--warning.ds-badge--solid {
+  background-color: var(--ds-component-badge-warning-solid-background);
+  color: var(--ds-component-badge-warning-solid-text);
+  border-color: var(--ds-component-badge-warning-solid-border);
+}
+
+.ds-badge--warning.ds-badge--outline {
+  background-color: var(--ds-component-badge-warning-outline-background);
+  color: var(--ds-component-badge-warning-outline-text);
+  border-color: var(--ds-component-badge-warning-outline-border);
+}
+
+/* --------------------------------------------------
+   Variants & Appearances: Error
+   -------------------------------------------------- */
+
+.ds-badge--error.ds-badge--subtle {
+  background-color: var(--ds-component-badge-error-subtle-background);
+  color: var(--ds-component-badge-error-subtle-text);
+  border-color: var(--ds-component-badge-error-subtle-border);
+}
+
+.ds-badge--error.ds-badge--solid {
+  background-color: var(--ds-component-badge-error-solid-background);
+  color: var(--ds-component-badge-error-solid-text);
+  border-color: var(--ds-component-badge-error-solid-border);
+}
+
+.ds-badge--error.ds-badge--outline {
+  background-color: var(--ds-component-badge-error-outline-background);
+  color: var(--ds-component-badge-error-outline-text);
+  border-color: var(--ds-component-badge-error-outline-border);
+}
+
+/* --------------------------------------------------
+   Variants & Appearances: Info
+   -------------------------------------------------- */
+
+.ds-badge--info.ds-badge--subtle {
+  background-color: var(--ds-component-badge-info-subtle-background);
+  color: var(--ds-component-badge-info-subtle-text);
+  border-color: var(--ds-component-badge-info-subtle-border);
+}
+
+.ds-badge--info.ds-badge--solid {
+  background-color: var(--ds-component-badge-info-solid-background);
+  color: var(--ds-component-badge-info-solid-text);
+  border-color: var(--ds-component-badge-info-solid-border);
+}
+
+.ds-badge--info.ds-badge--outline {
+  background-color: var(--ds-component-badge-info-outline-background);
+  color: var(--ds-component-badge-info-outline-text);
+  border-color: var(--ds-component-badge-info-outline-border);
+}
+
+/* --------------------------------------------------
+   Internal Sub-elements
+   -------------------------------------------------- */
+
+.ds-badge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ds-badge--sm .ds-badge__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-badge--md .ds-badge__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ds-badge__label {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------
+   Forced Colors / Windows High Contrast
+   -------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .ds-badge {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
+  .ds-badge--solid {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$description": "Primitive border width tokens using direct-value nominal naming.",
+  "border": {
+    "width": {
+      "0": { "$value": "0px", "$type": "borderWidth", "$description": "0px - Explicit border reset for borderless elements" },
+      "1": { "$value": "1px", "$type": "borderWidth", "$description": "1px - Standard structural border for containers, dividers, and form controls" },
+      "2": { "$value": "2px", "$type": "borderWidth", "$description": "2px - Emphasized border for active states, selected elements, and strong dividers" }
+    }
+  }
+}

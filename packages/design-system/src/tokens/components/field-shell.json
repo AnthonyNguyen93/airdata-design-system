@@ -1,0 +1,38 @@
+{
+  "$description": "INTERNAL PRIVATE shared field-support infrastructure tokens for Airdata Design System. Consumed by internal FieldShell only. Not a public Field component.",
+  "component": {
+    "field-shell": {
+      "label-gap": {
+        "$value": "{space.4}",
+        "$type": "spacing",
+        "$description": "Internal gap between label and control (4px)"
+      },
+      "feedback-gap": {
+        "$value": "{space.4}",
+        "$type": "spacing",
+        "$description": "Internal gap between control and helper/error feedback (4px)"
+      },
+      "label": {
+        "text-color": {
+          "$value": "{color.text.secondary}",
+          "$type": "color",
+          "$description": "Internal field label text color"
+        }
+      },
+      "helper": {
+        "text-color": {
+          "$value": "{color.text.tertiary}",
+          "$type": "color",
+          "$description": "Internal field helper hint text color"
+        }
+      },
+      "error": {
+        "text-color": {
+          "$value": "{color.text.error}",
+          "$type": "color",
+          "$description": "Internal field error validation text color"
+        }
+      }
+    }
+  }
+}

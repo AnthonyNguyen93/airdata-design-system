@@ -1,0 +1,157 @@
+/**
+ * Airdata Design System — Radio Component Styles
+ *
+ * Production styles for Radio adhering to Phase 02A accessibility contract
+ * and Tier 4 component.radio.* token architecture.
+ */
+
+.ds-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Visually hidden native input overlaid on indicator */
+.ds-radio__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.ds-radio__input:disabled {
+  cursor: not-allowed;
+}
+
+/* Styled circular indicator */
+.ds-radio__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border-style: solid;
+  border-width: var(--ds-component-radio-indicator-border-width);
+  border-radius: var(--ds-component-radio-indicator-radius);
+  background-color: var(--ds-component-radio-background-unchecked);
+  border-color: var(--ds-component-radio-border-color-unchecked);
+  transition: border-color var(--ds-component-radio-duration) var(--ds-component-radio-easing);
+  pointer-events: none;
+}
+
+/* Sizes */
+.ds-radio--sm .ds-radio__indicator {
+  width: var(--ds-component-radio-indicator-size-sm);
+  height: var(--ds-component-radio-indicator-size-sm);
+}
+
+.ds-radio--md .ds-radio__indicator {
+  width: var(--ds-component-radio-indicator-size-md);
+  height: var(--ds-component-radio-indicator-size-md);
+}
+
+.ds-radio--lg .ds-radio__indicator {
+  width: var(--ds-component-radio-indicator-size-lg);
+  height: var(--ds-component-radio-indicator-size-lg);
+}
+
+/* Inner selected dot */
+.ds-radio__dot {
+  display: block;
+  border-radius: var(--ds-component-radio-dot-radius);
+  background-color: var(--ds-component-radio-dot-color-checked);
+  transform: scale(0);
+  transition: transform var(--ds-component-radio-duration) var(--ds-component-radio-easing);
+  flex-shrink: 0;
+}
+
+.ds-radio--sm .ds-radio__dot {
+  width: var(--ds-component-radio-dot-size-sm);
+  height: var(--ds-component-radio-dot-size-sm);
+}
+
+.ds-radio--md .ds-radio__dot {
+  width: var(--ds-component-radio-dot-size-md);
+  height: var(--ds-component-radio-dot-size-md);
+}
+
+.ds-radio--lg .ds-radio__dot {
+  width: var(--ds-component-radio-dot-size-lg);
+  height: var(--ds-component-radio-dot-size-lg);
+}
+
+/* Hover state */
+.ds-radio:hover .ds-radio__input:not(:disabled):not(:checked) + .ds-radio__indicator {
+  border-color: var(--ds-component-radio-border-color-hover);
+}
+
+/* Checked state */
+.ds-radio__input:checked + .ds-radio__indicator {
+  border-color: var(--ds-component-radio-border-color-checked);
+}
+
+.ds-radio__input:checked + .ds-radio__indicator .ds-radio__dot {
+  transform: scale(1);
+}
+
+/* Disabled states */
+.ds-radio__input:disabled + .ds-radio__indicator {
+  background-color: var(--ds-component-radio-background-disabled);
+  border-color: var(--ds-component-radio-border-color-disabled);
+}
+
+.ds-radio__input:disabled:checked + .ds-radio__indicator .ds-radio__dot {
+  background-color: var(--ds-component-radio-dot-color-disabled);
+}
+
+/* Focus-visible geometry (Locked: 2px solid, 2px offset, standard green ring) */
+.ds-radio__input:focus-visible + .ds-radio__indicator {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-radio__indicator,
+  .ds-radio__dot {
+    transition: none;
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  .ds-radio__indicator {
+    border-color: CanvasText;
+  }
+
+  .ds-radio__input:checked + .ds-radio__indicator {
+    border-color: Highlight;
+  }
+
+  .ds-radio__input:checked + .ds-radio__indicator .ds-radio__dot {
+    background-color: Highlight;
+  }
+
+  .ds-radio__input:disabled + .ds-radio__indicator {
+    border-color: GrayText;
+    background-color: Canvas;
+  }
+
+  .ds-radio__input:disabled:checked + .ds-radio__indicator .ds-radio__dot {
+    background-color: GrayText;
+  }
+
+  .ds-radio__input:focus-visible + .ds-radio__indicator {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

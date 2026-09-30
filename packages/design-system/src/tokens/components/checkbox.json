@@ -1,0 +1,46 @@
+{
+  "$description": "Component tokens for Checkbox adhering to the Phase 02A token grammar: component.checkbox.[part?].<property>.[state?]",
+  "component": {
+    "checkbox": {
+      "indicator": {
+        "size": {
+          "sm": { "$value": "{space.16}", "$type": "dimension", "$description": "sm checkbox indicator size (16px)" },
+          "md": { "$value": "{space.20}", "$type": "dimension", "$description": "md checkbox indicator size (20px)" },
+          "lg": { "$value": "{space.24}", "$type": "dimension", "$description": "lg checkbox indicator size (24px)" }
+        },
+        "radius": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Checkbox corner radius (4px)" },
+        "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Checkbox indicator border thickness (1px)" }
+      },
+      "row": {
+        "min-height": {
+          "sm": { "$value": "{space.32}", "$type": "dimension", "$description": "sm row min-height (32px hit target)" },
+          "md": { "$value": "{space.40}", "$type": "dimension", "$description": "md row min-height (40px hit target)" },
+          "lg": { "$value": "{space.48}", "$type": "dimension", "$description": "lg row min-height (48px hit target)" }
+        }
+      },
+      "background": {
+        "unchecked": { "$value": "{color.surface.default}", "$type": "color", "$description": "Unchecked checkbox background fill" },
+        "checked": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "Checked checkbox background fill" },
+        "indeterminate": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "Indeterminate checkbox background fill" },
+        "disabled": { "$value": "{color.background.disabled}", "$type": "color", "$description": "Disabled unchecked checkbox background fill" },
+        "disabled-checked": { "$value": "{color.action.primary.disabled}", "$type": "color", "$description": "Disabled checked checkbox background fill" }
+      },
+      "border-color": {
+        "unchecked": { "$value": "{color.border.control}", "$type": "color", "$description": "Resting unchecked checkbox border color (WCAG 2.1 SC 1.4.11 compliant)" },
+        "hover": { "$value": "{color.border.controlHover}", "$type": "color", "$description": "Hover unchecked checkbox border color" },
+        "checked": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "Checked checkbox border color" },
+        "indeterminate": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "Indeterminate checkbox border color" },
+        "invalid": { "$value": "{color.border.error}", "$type": "color", "$description": "Invalid checkbox border color" },
+        "disabled": { "$value": "{color.border.disabled}", "$type": "color", "$description": "Disabled checkbox border color" }
+      },
+      "mark": {
+        "text-color": {
+          "default": { "$value": "{color.text.onBrand}", "$type": "color", "$description": "Checkmark and indeterminate dash color" },
+          "disabled": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled checkmark and dash color" }
+        }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "State transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "State transition easing curve" }
+    }
+  }
+}

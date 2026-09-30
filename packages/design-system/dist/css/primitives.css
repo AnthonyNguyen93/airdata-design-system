@@ -1,0 +1,172 @@
+/**
+ * Airdata Design System - Primitives
+ * AUTO-GENERATED from src/tokens/primitives. DO NOT EDIT DIRECTLY.
+ *
+ * NOTE ON BREAKPOINTS: Breakpoint tokens (md: 768px / 48em, lg: 1024px / 64em) are emitted
+ * as JS/TS compile constants and media queries in tokens.ts, not CSS custom properties.
+ */
+:root {
+  --ds-primitive-border-width-0: 0px; /* 0px - Explicit border reset for borderless elements */
+  --ds-primitive-border-width-1: 1px; /* 1px - Standard structural border for containers, dividers, and form controls */
+  --ds-primitive-border-width-2: 2px; /* 2px - Emphasized border for active states, selected elements, and strong dividers */
+  --ds-primitive-brand-airdata-green: #16610E; /* Airdata official corporate brand green reference */
+  --ds-primitive-brand-airdata-green-50: #E8F5E5; /* Airdata UI support shade: subtle background tint */
+  --ds-primitive-brand-airdata-green-100: #C7E7BF; /* Airdata UI support shade: light container tint */
+  --ds-primitive-brand-airdata-green-200: #A1D694; /* Airdata UI support shade: light border */
+  --ds-primitive-brand-airdata-green-300: #77C265; /* Airdata UI support shade: component border */
+  --ds-primitive-brand-airdata-green-400: #4FAF3E; /* Airdata UI support shade: decorative graphic */
+  --ds-primitive-brand-airdata-green-500: #2E9A1F; /* Airdata UI support shade: mid graphic */
+  --ds-primitive-brand-airdata-green-600: #1F7D14; /* Airdata UI support shade: dark graphic */
+  --ds-primitive-brand-airdata-green-700: #16610E; /* Core corporate shade (identical to brand.airdata.green) */
+  --ds-primitive-brand-airdata-green-800: #10470A; /* Airdata UI support shade: primary hover state */
+  --ds-primitive-brand-airdata-green-900: #0A2E06; /* Airdata UI support shade: primary active/pressed state */
+  --ds-primitive-color-neutral-0: #FFFFFF; /* Pure white surface and high-contrast light text */
+  --ds-primitive-color-neutral-50: #F8FAFC; /* App canvas background behind content cards */
+  --ds-primitive-color-neutral-100: #F1F5F9; /* Subtle surface, secondary container, table header */
+  --ds-primitive-color-neutral-200: #E2E8F0; /* Default structural borders, dividers, disabled lines */
+  --ds-primitive-color-neutral-300: #CBD5E1; /* Elevated card borders, strong dividers */
+  --ds-primitive-color-neutral-400: #94A3B8; /* Disabled text, placeholder text, form input borders */
+  --ds-primitive-color-neutral-500: #64748B; /* Muted / tertiary helper text (WCAG AA 4.76:1 on white) */
+  --ds-primitive-color-neutral-600: #475569; /* Secondary body text, table row labels (WCAG AAA 7.58:1 on white) */
+  --ds-primitive-color-neutral-700: #334155; /* Emphasized secondary text, active icon fill */
+  --ds-primitive-color-neutral-800: #1E293B; /* Headings, primary button secondary text */
+  --ds-primitive-color-neutral-900: #0F172A; /* Primary high-contrast body and title text (17.85:1 on white) */
+  --ds-primitive-color-neutral-950: #020617; /* Deepest dark neutral */
+  --ds-primitive-color-alpha-neutral-900-50: rgba(15, 23, 42, 0.5); /* 50% opacity of neutral-900 for dark backdrop overlay */
+  --ds-primitive-color-blue-50: #EFF6FF;
+  --ds-primitive-color-blue-100: #DBEAFE;
+  --ds-primitive-color-blue-200: #BFDBFE;
+  --ds-primitive-color-blue-300: #93C5FD;
+  --ds-primitive-color-blue-400: #60A5FA;
+  --ds-primitive-color-blue-500: #3B82F6;
+  --ds-primitive-color-blue-600: #2563EB;
+  --ds-primitive-color-blue-700: #1D4ED8;
+  --ds-primitive-color-blue-800: #1E40AF;
+  --ds-primitive-color-blue-900: #1E3A8A;
+  --ds-primitive-color-blue-950: #172554;
+  --ds-primitive-color-emerald-50: #ECFDF5; /* Success subtle background */
+  --ds-primitive-color-emerald-100: #D1FAE5;
+  --ds-primitive-color-emerald-200: #A7F3D0; /* Success border */
+  --ds-primitive-color-emerald-300: #6EE7B7;
+  --ds-primitive-color-emerald-400: #34D399;
+  --ds-primitive-color-emerald-500: #10B981;
+  --ds-primitive-color-emerald-600: #059669; /* Success default icon and indicator */
+  --ds-primitive-color-emerald-700: #047857; /* Success emphasis */
+  --ds-primitive-color-emerald-800: #065F46; /* Success accessible text (7.29:1 on emerald-50) */
+  --ds-primitive-color-emerald-900: #064E3B;
+  --ds-primitive-color-emerald-950: #022C22;
+  --ds-primitive-color-amber-50: #FFFBEB; /* Warning subtle background */
+  --ds-primitive-color-amber-100: #FEF3C7;
+  --ds-primitive-color-amber-200: #FDE68A; /* Warning border */
+  --ds-primitive-color-amber-300: #FCD34D;
+  --ds-primitive-color-amber-400: #FBBF24;
+  --ds-primitive-color-amber-500: #F59E0B; /* Warning default icon and indicator */
+  --ds-primitive-color-amber-600: #D97706;
+  --ds-primitive-color-amber-700: #B45309; /* Warning emphasis */
+  --ds-primitive-color-amber-800: #92400E; /* Warning accessible text (6.84:1 on amber-50) */
+  --ds-primitive-color-amber-900: #78350F;
+  --ds-primitive-color-amber-950: #451A03;
+  --ds-primitive-color-rose-50: #FFF1F2; /* Error and destructive subtle background */
+  --ds-primitive-color-rose-100: #FFE4E6;
+  --ds-primitive-color-rose-200: #FECDD3; /* Error and destructive border */
+  --ds-primitive-color-rose-300: #FDA4AF;
+  --ds-primitive-color-rose-400: #FB7185;
+  --ds-primitive-color-rose-500: #F43F5E;
+  --ds-primitive-color-rose-600: #E11D48; /* Error default icon and destructive action primary */
+  --ds-primitive-color-rose-700: #BE123C; /* Destructive hover state */
+  --ds-primitive-color-rose-800: #9F1239; /* Error accessible text (7.30:1 on rose-50) and destructive active */
+  --ds-primitive-color-rose-900: #881337;
+  --ds-primitive-color-rose-950: #4C0519;
+  --ds-primitive-color-sky-50: #F0F9FF; /* Info subtle background */
+  --ds-primitive-color-sky-100: #E0F2FE;
+  --ds-primitive-color-sky-200: #BAE6FD; /* Info border */
+  --ds-primitive-color-sky-300: #7DD3FC;
+  --ds-primitive-color-sky-400: #38BDF8;
+  --ds-primitive-color-sky-500: #0EA5E9;
+  --ds-primitive-color-sky-600: #0284C7; /* Info default icon and indicator */
+  --ds-primitive-color-sky-700: #0369A1; /* Info emphasis */
+  --ds-primitive-color-sky-800: #075985; /* Info accessible text (7.09:1 on sky-50) */
+  --ds-primitive-color-sky-900: #0C4A6E;
+  --ds-primitive-color-sky-950: #082F49;
+  --ds-primitive-color-indigo-50: #EEF2FF;
+  --ds-primitive-color-indigo-100: #E0E7FF;
+  --ds-primitive-color-indigo-200: #C7D2FE;
+  --ds-primitive-color-indigo-300: #A5B4FC;
+  --ds-primitive-color-indigo-400: #818CF8;
+  --ds-primitive-color-indigo-500: #6366F1;
+  --ds-primitive-color-indigo-600: #4F46E5;
+  --ds-primitive-color-indigo-700: #4338CA;
+  --ds-primitive-color-indigo-800: #3730A3;
+  --ds-primitive-color-indigo-900: #312E81;
+  --ds-primitive-color-indigo-950: #1E1B4B;
+  --ds-primitive-shadow-0: none; /* Level 0 - Explicit zero shadow (flat / base surface reset) */
+  --ds-primitive-shadow-1: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06); /* Level 1 - Low elevation subtle lift for raised cards and sticky elements */
+  --ds-primitive-shadow-2: 0 6px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06); /* Level 2 - Medium elevation floating lift for dropdowns, popovers, and menus */
+  --ds-primitive-shadow-3: 0 16px 24px -4px rgba(15, 23, 42, 0.10), 0 4px 8px -2px rgba(15, 23, 42, 0.06); /* Level 3 - High elevation prominent lift for modal dialogs and overlay sheets */
+  --ds-primitive-motion-duration-none: 0ms; /* 0ms - Instant / no-duration capability for immediate state changes, test resets, and selective reduced-motion overrides */
+  --ds-primitive-motion-duration-fast: 100ms; /* 100ms - Rapid local feedback (illustrative examples only: hover, active press, toggle switches, icon transforms) */
+  --ds-primitive-motion-duration-standard: 200ms; /* 200ms - Ordinary state / visibility transition (illustrative examples only: dropdowns, tooltips, popovers, accordion expands) */
+  --ds-primitive-motion-duration-slow: 300ms; /* 300ms - Larger or more spatially significant transition (illustrative examples only: dialogs, slide-over drawers, sheet entries) */
+  --ds-primitive-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1); /* Balanced acceleration/deceleration for ordinary in-place state motion */
+  --ds-primitive-motion-easing-enter: cubic-bezier(0, 0, 0.2, 1); /* Decelerating arrival into a resting state (illustrative examples only: entering overlays, reveals) */
+  --ds-primitive-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1); /* Accelerating departure from a resting state (illustrative examples only: dismiss, close) */
+  --ds-primitive-opacity-0: 0;
+  --ds-primitive-opacity-10: 0.1;
+  --ds-primitive-opacity-20: 0.2;
+  --ds-primitive-opacity-40: 0.4;
+  --ds-primitive-opacity-50: 0.5; /* Standard backdrop or disabled container */
+  --ds-primitive-opacity-60: 0.6;
+  --ds-primitive-opacity-80: 0.8;
+  --ds-primitive-opacity-100: 1;
+  --ds-primitive-radius-0: 0px; /* 0px - Square / no curvature reset */
+  --ds-primitive-radius-2: 2px; /* 2px - Subtle / micro curvature for minimal edge softening */
+  --ds-primitive-radius-4: 4px; /* 4px - Restrained / compact curvature */
+  --ds-primitive-radius-8: 8px; /* 8px - Standard / balanced curvature */
+  --ds-primitive-radius-12: 12px; /* 12px - Moderately prominent curvature */
+  --ds-primitive-radius-16: 16px; /* 16px - Prominent / expressive curvature */
+  --ds-primitive-radius-full: 9999px; /* 9999px - Maximum curvature capability (capsule on rectangles, circular on square elements) */
+  --ds-primitive-space-0: 0rem; /* 0px - Explicit zero spacing for resets and overrides */
+  --ds-primitive-space-2: 0.125rem; /* 2px - Restricted optical micro-spacing (hairline alignment, tiny icon-text nudge, badge offset only. Prohibited for general layout). */
+  --ds-primitive-space-4: 0.25rem; /* 4px - Micro gaps, tight component internal padding, icon-text gap */
+  --ds-primitive-space-8: 0.5rem; /* 8px - Compact gap, compact control padding, dense table cell spacing */
+  --ds-primitive-space-12: 0.75rem; /* 12px - Medium gap, compact card element spacing, form group gap */
+  --ds-primitive-space-16: 1rem; /* 16px - Base layout spacing unit, standard control padding, standard card gap */
+  --ds-primitive-space-20: 1.25rem; /* 20px - Comfortable component spacing, table header padding, dialog elements */
+  --ds-primitive-space-24: 1.5rem; /* 24px - Standard card/panel padding, dialog inner gap, section element separation */
+  --ds-primitive-space-32: 2rem; /* 32px - Section spacing, modal layout padding, container separation */
+  --ds-primitive-space-40: 2.5rem; /* 40px - Major section gaps, dashboard widget separation */
+  --ds-primitive-space-48: 3rem; /* 48px - Large section dividers, page gutters, major content block spacing */
+  --ds-primitive-space-64: 4rem; /* 64px - Page layout block spacing, empty state padding */
+  --ds-primitive-space-80: 5rem; /* 80px - Major page layout separation, generous marketing section spacing */
+  --ds-primitive-space-96: 6rem; /* 96px - Maximum page layout breathing room, expansive section padding */
+  --ds-primitive-font-family-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif; /* Default and corporate font family for Airdata products, starting with Segoe UI system font */
+  --ds-primitive-font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; /* Monospace font stack for code, tabular numeric data, and technical metrics */
+  --ds-primitive-font-weight-regular: 400; /* Standard weight for body text, descriptions, and code */
+  --ds-primitive-font-weight-medium: 500; /* Interactive labels, form field labels, table headers */
+  --ds-primitive-font-weight-semibold: 600; /* Section titles, card headers, modal titles */
+  --ds-primitive-font-weight-bold: 700; /* Display text, primary page headlines, hero numbers */
+  --ds-primitive-font-size-xs: 0.75rem; /* 12px - Captions, metadata, compact badges, timestamps */
+  --ds-primitive-font-size-sm: 0.875rem; /* 14px - Secondary text, dense table cells, standard labels, code */
+  --ds-primitive-font-size-md: 1rem; /* 16px - Base body text baseline, prominent inputs, primary buttons */
+  --ds-primitive-font-size-lg: 1.125rem; /* 18px - Lead body paragraphs, emphasized callouts, subheadings */
+  --ds-primitive-font-size-xl: 1.25rem; /* 20px - Sub-section headers, card group titles, panel headers */
+  --ds-primitive-font-size-2xl: 1.5rem; /* 24px - Major section titles, modal headers, drawer titles */
+  --ds-primitive-font-size-3xl: 2rem; /* 32px - Primary page headlines, main dashboard view titles */
+  --ds-primitive-font-size-4xl: 2.5rem; /* 40px - Large dashboard KPI metrics, marketing titles */
+  --ds-primitive-font-size-5xl: 3rem; /* 48px - Display hero titles, high-impact splash numbers */
+  --ds-primitive-font-line-height-tight: 1.25; /* 1.25 - For display, page headings, and compact interactive labels (provides safe vertical clearance for Vietnamese diacritics) */
+  --ds-primitive-font-line-height-snug: 1.375; /* 1.375 - For medium headings and form labels */
+  --ds-primitive-font-line-height-normal: 1.5; /* 1.5 - Default line-height for body copy, captions, and code ensuring optimal paragraph readability */
+  --ds-primitive-font-line-height-relaxed: 1.625; /* 1.625 - For lead paragraphs and long-form editorial reading */
+  --ds-primitive-font-letter-spacing-tight: -0.01em; /* -0.01em - Subtle negative tracking for large display and H1 headings (>= 32px) without crowding Vietnamese diacritics */
+  --ds-primitive-font-letter-spacing-normal: 0em; /* 0em - Default tracking for all body text, labels, captions, small headings, and code */
+  --ds-primitive-z-index-hide: -1;
+  --ds-primitive-z-index-base: 0;
+  --ds-primitive-z-index-dropdown: 1000;
+  --ds-primitive-z-index-sticky: 1100;
+  --ds-primitive-z-index-fixed: 1200;
+  --ds-primitive-z-index-modal-backdrop: 1300;
+  --ds-primitive-z-index-modal: 1400;
+  --ds-primitive-z-index-popover: 1500;
+  --ds-primitive-z-index-tooltip: 1600;
+}

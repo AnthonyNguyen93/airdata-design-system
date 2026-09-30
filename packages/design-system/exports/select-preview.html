@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02E Select QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/_internal/FieldShell.css">
+  <link rel="stylesheet" href="../dist/components/_internal/SelectionShell.css">
+  <link rel="stylesheet" href="../dist/components/Select/Select.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/Input/Input.css">
+  <link rel="stylesheet" href="../dist/components/Checkbox/Checkbox.css">
+  <link rel="stylesheet" href="../dist/components/Switch/Switch.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: var(--ds-primitive-space-4, 0.25rem) var(--ds-primitive-space-12, 0.75rem);
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-xl-font-size, 1.875rem);
+      font-weight: var(--ds-text-heading-xl-font-weight, 700);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: var(--ds-primitive-font-size-md, 1rem);
+      color: var(--ds-color-text-secondary, #475569);
+      max-width: 800px;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      box-shadow: var(--ds-theme-elevation-low, 0 1px 3px rgba(15, 23, 42, 0.06));
+    }
+
+    .qa-section--subtle {
+      background: var(--ds-color-surface-subtle, #F8FAFC);
+    }
+
+    .qa-section-title {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-md-font-size, 1.25rem);
+      font-weight: var(--ds-text-heading-md-font-weight, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-section-desc {
+      margin: 0 0 var(--ds-primitive-space-20, 1.25rem) 0;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .qa-card {
+      padding: var(--ds-primitive-space-16, 1rem);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .qa-card-title {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-color-text-tertiary, #64748B);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+    }
+
+    /* Simulation classes for static visual QA */
+    .ds-select__control--sim-hover {
+      border-color: var(--ds-component-select-border-color-hover) !important;
+    }
+
+    .ds-select__control--sim-focus {
+      outline: 2px solid var(--ds-color-focus-ring) !important;
+      outline-offset: 2px !important;
+    }
+
+    .ds-select__control--sim-invalid-focus {
+      border-color: var(--ds-component-select-border-color-invalid) !important;
+      outline: 2px solid var(--ds-color-focus-ring) !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Alignment Row Specimen */
+    .qa-alignment-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--ds-primitive-space-16, 1rem);
+      margin-bottom: var(--ds-primitive-space-20, 1.25rem);
+      flex-wrap: wrap;
+    }
+
+    .qa-alignment-row > * {
+      flex: 1 1 200px;
+    }
+
+    .qa-alignment-button-wrapper {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* Mobile Frame Simulation */
+    .qa-mobile-container {
+      width: 375px;
+      max-width: 100%;
+      margin: 0 auto;
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-16, 1rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      box-shadow: var(--ds-theme-elevation-medium, 0 4px 6px -1px rgba(15, 23, 42, 0.08));
+    }
+
+    /* Dense Form Specimen */
+    .qa-dense-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--ds-primitive-space-16, 1rem);
+      padding: var(--ds-primitive-space-20, 1.25rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 8px);
+    }
+
+    .qa-dense-form-full {
+      grid-column: 1 / -1;
+    }
+
+    .qa-dense-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--ds-primitive-space-12, 0.75rem);
+      margin-top: var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    /* Forced Colors Preview Container */
+    .qa-forced-colors-sim {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      color: CanvasText;
+      border: 2px solid CanvasText;
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+    }
+    .qa-forced-colors-sim .ds-select__control {
+      border-color: ButtonBorder;
+      background-color: Field;
+      color: FieldText;
+    }
+    .qa-forced-colors-sim .ds-select__chevron {
+      color: ButtonText;
+    }
+    .qa-forced-colors-sim .ds-select__control:disabled {
+      border-color: GrayText;
+      color: GrayText;
+    }
+    .qa-forced-colors-sim .ds-select--disabled .ds-select__chevron {
+      color: GrayText;
+    }
+    .qa-forced-colors-sim .ds-field__label {
+      color: CanvasText;
+    }
+    .qa-forced-colors-sim .ds-field__helper,
+    .qa-forced-colors-sim .ds-field__error {
+      color: CanvasText;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <div class="qa-badge">Airdata Phase 02E — Select QA Gallery</div>
+    <h1>Select Component Specification & Visual Verification</h1>
+    <p class="qa-subtitle">
+      Comprehensive verification gallery for the native single-select primitive. Features sm/md/lg size alignment with Button and Input, native empty-option pattern, Vietnamese-safe layout, locked green focus ring, forced colors mode, and dense enterprise forms.
+    </p>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1: SIZES & BASIC STATES
+       ========================================================================= -->
+  <section id="qa-sizes-and-states" class="qa-section">
+    <h2 class="qa-section-title">1. Size Variants & Fundamental Interactive States</h2>
+    <p class="qa-section-desc">
+      Verifies 32px (sm), 40px (md), and 48px (lg) nominal min-height geometry, resting border, hover, active/focused, and disabled state.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Specimen 1: Size sm (32px) -->
+      <div class="qa-card" id="specimen-size-sm">
+        <div class="qa-card-title">Size sm (32px Min-Height)</div>
+        <div class="ds-field ds-field--sm">
+          <label for="select-sm" class="ds-field__label">
+            <span class="ds-field__label-text">Hạng vé máy bay</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--sm">
+              <select id="select-sm" class="ds-select__control ds-select__control--sm">
+                <option value="eco">Phổ thông (Economy)</option>
+                <option value="pre">Phổ thông đặc biệt (Premium)</option>
+                <option value="bus">Thương gia (Business)</option>
+                <option value="fst">Hạng nhất (First Class)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-sm-helper" class="ds-field__helper">Kích thước 32px cho biểu mẫu mật độ cao</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 2: Size md (40px Baseline) -->
+      <div class="qa-card" id="specimen-size-md">
+        <div class="qa-card-title">Size md (40px Baseline Min-Height)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-md" class="ds-field__label">
+            <span class="ds-field__label-text">Loại hình khai thác</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-md" class="ds-select__control ds-select__control--md">
+                <option value="commercial">Thương mại thường lệ (Scheduled Commercial)</option>
+                <option value="charter">Chuyến bay thuê chuyến (Charter)</option>
+                <option value="cargo">Vận chuyển hàng hóa (Air Cargo)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-md-helper" class="ds-field__helper">Tiêu chuẩn mặc định 40px của hệ thống</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 3: Size lg (48px) -->
+      <div class="qa-card" id="specimen-size-lg">
+        <div class="qa-card-title">Size lg (48px Min-Height)</div>
+        <div class="ds-field ds-field--lg">
+          <label for="select-lg" class="ds-field__label">
+            <span class="ds-field__label-text">Trung tâm điều hành bay (AOC)</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--lg">
+              <select id="select-lg" class="ds-select__control ds-select__control--lg">
+                <option value="han">Trung tâm Kiểm soát Đường dài Hà Nội (Hanoi ACC)</option>
+                <option value="sgn">Trung tâm Kiểm soát Đường dài Hồ Chí Minh (HCM ACC)</option>
+                <option value="dad">Trung tâm Tiếp cận Đà Nẵng (Danang APP)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-lg-helper" class="ds-field__helper">Kích thước 48px cho tác vụ cảm ứng hoặc nổi bật</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 4: Hover State Simulation -->
+      <div class="qa-card" id="specimen-hover">
+        <div class="qa-card-title">Hover State (Stronger Border)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-hover" class="ds-field__label">
+            <span class="ds-field__label-text">Cổng xuất bến (Gate)</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-hover" class="ds-select__control ds-select__control--md ds-select__control--sim-hover">
+                <option value="g1">Cổng 01 - Nhà ga T1</option>
+                <option value="g2">Cổng 02 - Nhà ga T1</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-hover-helper" class="ds-field__helper">Màu viền chuyển sang var(--ds-component-select-border-color-hover)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 5: Focus-Visible State (Locked Green Focus Ring) -->
+      <div class="qa-card" id="specimen-focus">
+        <div class="qa-card-title">Focus-Visible (2px Solid Green Ring, 2px Offset)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-focus" class="ds-field__label">
+            <span class="ds-field__label-text">Đường cất hạ cánh (Runway)</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-focus" class="ds-select__control ds-select__control--md ds-select__control--sim-focus">
+                <option value="11L">Đường băng 11L / 29R</option>
+                <option value="11R">Đường băng 11R / 29L</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-focus-helper" class="ds-field__helper">Vòng focus xanh lá chuẩn Airdata: 2px offset, 0ms</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 6: Disabled State -->
+      <div class="qa-card" id="specimen-disabled">
+        <div class="qa-card-title">Disabled State</div>
+        <div class="ds-field ds-field--md ds-field--disabled">
+          <label for="select-disabled" class="ds-field__label">
+            <span class="ds-field__label-text">Mã định danh tàu bay</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md ds-select--disabled">
+              <select id="select-disabled" disabled class="ds-select__control ds-select__control--md ds-select__control--disabled">
+                <option value="vn-a899">VN-A899 (Airbus A350-900)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-disabled-helper" class="ds-field__helper">Trường bị vô hiệu hóa; con trỏ not-allowed, không submit form</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: EMPTY-OPTION PATTERN, REQUIRED & VALIDATION
+       ========================================================================= -->
+  <section id="qa-required-invalid" class="qa-section">
+    <h2 class="qa-section-title">2. Empty-Option Pattern, Native Required & Validation States</h2>
+    <p class="qa-section-desc">
+      Native &lt;select&gt; has no placeholder attribute. Demonstrates canonical empty-option pattern (<code class="code">&lt;option value=""&gt;</code>), native valueMissing validation, invalid visual styling, and invalid + focus coexistence.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Specimen 7: Empty-Option Pattern (Placeholder Equivalent) -->
+      <div class="qa-card" id="specimen-empty-option">
+        <div class="qa-card-title">Empty-Option Pattern (Optional Filter)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-empty-opt" class="ds-field__label">
+            <span class="ds-field__label-text">Bộ lọc tình trạng chuyến bay</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-empty-opt" class="ds-select__control ds-select__control--md">
+                <option value="">Tất cả trạng thái (Mặc định)</option>
+                <option value="scheduled">Đúng giờ (On Schedule)</option>
+                <option value="delayed">Chậm chuyến (Delayed)</option>
+                <option value="cancelled">Hủy chuyến (Cancelled)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-empty-opt-helper" class="ds-field__helper">Người dùng có thể chọn lại tùy chọn rỗng để xóa bộ lọc</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 8: Required with Empty Option (valueMissing State) -->
+      <div class="qa-card" id="specimen-required-empty">
+        <div class="qa-card-title">Required Field (No Selection Yet)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-req-empty" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay khởi hành</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-req-empty" required class="ds-select__control ds-select__control--md">
+                <option value="">Chọn sân bay xuất phát...</option>
+                <option value="HAN">HAN - Sân bay Quốc tế Nội Bài</option>
+                <option value="SGN">SGN - Sân bay Quốc tế Tân Sơn Nhất</option>
+                <option value="DAD">DAD - Sân bay Quốc tế Đà Nẵng</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-req-empty-helper" class="ds-field__helper">Bắt buộc chọn; validity.valueMissing trả về true khi value=""</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 9: Required Valid Selection -->
+      <div class="qa-card" id="specimen-required-valid">
+        <div class="qa-card-title">Required Field (Valid Selection Made)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-req-valid" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay đến</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-req-valid" required class="ds-select__control ds-select__control--md">
+                <option value="">Chọn sân bay đến...</option>
+                <option value="HAN">HAN - Sân bay Quốc tế Nội Bài</option>
+                <option value="SGN" selected>SGN - Sân bay Quốc tế Tân Sơn Nhất</option>
+                <option value="DAD">DAD - Sân bay Quốc tế Đà Nẵng</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-req-valid-helper" class="ds-field__helper">Giá trị hợp lệ đã chọn; form sẵn sàng gửi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 10: Invalid / Error State -->
+      <div class="qa-card" id="specimen-invalid">
+        <div class="qa-card-title">Invalid Validation State</div>
+        <div class="ds-field ds-field--md ds-field--invalid">
+          <label for="select-invalid" class="ds-field__label">
+            <span class="ds-field__label-text">Mực bay hành trình (Cruise Flight Level)</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md ds-select--invalid">
+              <select id="select-invalid" aria-invalid="true" aria-describedby="select-invalid-error" class="ds-select__control ds-select__control--md ds-select__control--invalid">
+                <option value="">Chọn mực bay...</option>
+                <option value="fl280">FL280 (Không tương thích hướng bay)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-invalid-error" class="ds-field__error">Mực bay chẵn FL280 không hợp lệ cho hướng bay Tây - Đông (RVSM)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 11: Invalid + Focus Coexistence -->
+      <div class="qa-card" id="specimen-invalid-focus">
+        <div class="qa-card-title">Invalid + Focus Coexistence</div>
+        <div class="ds-field ds-field--md ds-field--invalid">
+          <label for="select-inv-focus" class="ds-field__label">
+            <span class="ds-field__label-text">Mực bay hành trình (Cruise FL)</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md ds-select--invalid">
+              <select id="select-inv-focus" aria-invalid="true" aria-describedby="select-inv-focus-error" class="ds-select__control ds-select__control--md ds-select__control--sim-invalid-focus">
+                <option value="">Chọn mực bay...</option>
+                <option value="fl280">FL280 (Đang được chỉnh sửa)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-inv-focus-error" class="ds-field__error">Viền trong đỏ lỗi + Vòng focus ngoài xanh lá (Không đổi focus ring sang đỏ)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 12: Disabled Option in Optgroup -->
+      <div class="qa-card" id="specimen-optgroup">
+        <div class="qa-card-title">Native Optgroup & Disabled Options</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-optgroup" class="ds-field__label">
+            <span class="ds-field__label-text">Đường bay nội địa / quốc tế</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-optgroup" class="ds-select__control ds-select__control--md">
+                <optgroup label="Khu vực miền Bắc">
+                  <option value="HAN">Hà Nội (HAN)</option>
+                  <option value="HPH">Hải Phòng (HPH)</option>
+                  <option value="VDO" disabled>Vân Đồn (VDO) - Tạm đóng cửa</option>
+                </optgroup>
+                <optgroup label="Khu vực miền Nam">
+                  <option value="SGN">TP. Hồ Chí Minh (SGN)</option>
+                  <option value="CXR">Cam Ranh (CXR)</option>
+                  <option value="PQC">Phú Quốc (PQC)</option>
+                </optgroup>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="select-optgroup-helper" class="ds-field__helper">Hỗ trợ đầy đủ native &lt;optgroup&gt; và tùy chọn bị vô hiệu hóa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: LONG VIETNAMESE STRINGS & ALIGNMENT
+       ========================================================================= -->
+  <section id="qa-alignment-and-dense-form" class="qa-section">
+    <h2 class="qa-section-title">3. Long Vietnamese Strings & Button/Input Sizing Adjacency</h2>
+    <p class="qa-section-desc">
+      Validates that long Vietnamese selected text truncates cleanly without overlapping the chevron or breaking page layout. Verifies exact baseline vertical alignment with locked Button and Input primitives.
+    </p>
+
+    <!-- Long Vietnamese Specimen -->
+    <div class="qa-card" style="margin-bottom: var(--ds-primitive-space-24, 1.5rem);" id="specimen-long-vietnamese">
+      <div class="qa-card-title">Long Vietnamese Selected Value (Ellipsis + Chevron Protection)</div>
+      <div class="ds-field ds-field--md">
+        <label for="select-long-vn" class="ds-field__label">
+          <span class="ds-field__label-text">Đơn vị quản lý điều hành bay được ủy quyền</span>
+        </label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--md">
+            <select id="select-long-vn" class="ds-select__control ds-select__control--md">
+              <option value="long1" selected>Tổng công ty Quản lý bay Việt Nam - Công ty Quản lý bay miền Nam (VATM - Southern Air Traffic Services Company)</option>
+              <option value="long2">Cục Hàng không Dân dụng Việt Nam - Phòng Quản lý Hoạt động Bay và Vận tải Hàng không</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ds-field__feedback">
+          <p id="select-long-vn-helper" class="ds-field__helper">padding-inline-end 40px ngăn chữ đè lên chevron; text-overflow: ellipsis trên closed select</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alignment Rows: sm 32px -->
+    <div class="qa-card-title">Vertical Alignment Adjacency: sm (32px Min-Height)</div>
+    <div class="qa-alignment-row" id="specimen-align-sm">
+      <div class="ds-field ds-field--sm">
+        <label for="align-input-sm" class="ds-field__label"><span class="ds-field__label-text">Mã chuyến bay</span></label>
+        <div class="ds-field__control-container">
+          <input id="align-input-sm" type="text" value="VN-214" class="ds-input ds-input--sm" />
+        </div>
+      </div>
+      <div class="ds-field ds-field--sm">
+        <label for="align-select-sm" class="ds-field__label"><span class="ds-field__label-text">Trạng thái</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="align-select-sm" class="ds-select__control ds-select__control--sm">
+              <option>Đang lên máy bay (Boarding)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="qa-alignment-button-wrapper">
+        <button type="button" class="ds-button ds-button--primary ds-button--sm">Tìm kiếm</button>
+      </div>
+    </div>
+
+    <!-- Alignment Rows: md 40px -->
+    <div class="qa-card-title" style="margin-top: 1rem;">Vertical Alignment Adjacency: md (40px Baseline)</div>
+    <div class="qa-alignment-row" id="specimen-align-md">
+      <div class="ds-field ds-field--md">
+        <label for="align-input-md" class="ds-field__label"><span class="ds-field__label-text">Số hiệu đường bay</span></label>
+        <div class="ds-field__control-container">
+          <input id="align-input-md" type="text" value="W1 / Q1" class="ds-input ds-input--md" />
+        </div>
+      </div>
+      <div class="ds-field ds-field--md">
+        <label for="align-select-md" class="ds-field__label"><span class="ds-field__label-text">Khu vực kiểm soát</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--md">
+            <select id="align-select-md" class="ds-select__control ds-select__control--md">
+              <option>Phân khu 1 - Đường dài Hồ Chí Minh</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="qa-alignment-button-wrapper">
+        <button type="button" class="ds-button ds-button--primary ds-button--md">Xác nhận</button>
+      </div>
+    </div>
+
+    <!-- Alignment Rows: lg 48px -->
+    <div class="qa-card-title" style="margin-top: 1rem;">Vertical Alignment Adjacency: lg (48px Min-Height)</div>
+    <div class="qa-alignment-row" id="specimen-align-lg">
+      <div class="ds-field ds-field--lg">
+        <label for="align-input-lg" class="ds-field__label"><span class="ds-field__label-text">Mã ICAO cơ sở</span></label>
+        <div class="ds-field__control-container">
+          <input id="align-input-lg" type="text" value="VVTS" class="ds-input ds-input--lg" />
+        </div>
+      </div>
+      <div class="ds-field ds-field--lg">
+        <label for="align-select-lg" class="ds-field__label"><span class="ds-field__label-text">Tần số liên lạc chính</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--lg">
+            <select id="align-select-lg" class="ds-select__control ds-select__control--lg">
+              <option>125.600 MHz (HCMC Radar East)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="qa-alignment-button-wrapper">
+        <button type="button" class="ds-button ds-button--primary ds-button--lg">Kích hoạt</button>
+      </div>
+    </div>
+
+    <!-- Enterprise Dense Form Specimen -->
+    <div class="qa-card-title" style="margin-top: 2rem;">Enterprise Dense Form Specimen (Cross-Component Rhythm)</div>
+    <div class="qa-dense-form" id="specimen-dense-form">
+      <div class="ds-field ds-field--sm">
+        <label for="form-flight" class="ds-field__label"><span class="ds-field__label-text">Chuyến bay</span><span class="ds-field__required-marker" aria-hidden="true">*</span></label>
+        <div class="ds-field__control-container">
+          <input id="form-flight" type="text" value="HVN128" required class="ds-input ds-input--sm" />
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--sm">
+        <label for="form-dep" class="ds-field__label"><span class="ds-field__label-text">Sân bay xuất phát</span><span class="ds-field__required-marker" aria-hidden="true">*</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="form-dep" required class="ds-select__control ds-select__control--sm">
+              <option value="HAN" selected>Nội Bài (HAN)</option>
+              <option value="SGN">Tân Sơn Nhất (SGN)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--sm">
+        <label for="form-dest" class="ds-field__label"><span class="ds-field__label-text">Sân bay đến</span><span class="ds-field__required-marker" aria-hidden="true">*</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="form-dest" required class="ds-select__control ds-select__control--sm">
+              <option value="SGN" selected>Tân Sơn Nhất (SGN)</option>
+              <option value="HAN">Nội Bài (HAN)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--sm">
+        <label for="form-fl" class="ds-field__label"><span class="ds-field__label-text">Mực bay dự kiến</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="form-fl" class="ds-select__control ds-select__control--sm">
+              <option value="fl350" selected>FL350 (35,000 ft)</option>
+              <option value="fl370">FL370 (37,000 ft)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-dense-form-full" style="display: flex; gap: 2rem; align-items: center; margin-top: 0.5rem; flex-wrap: wrap;">
+        <div class="ds-selection ds-selection--sm ds-selection--has-label">
+          <label for="form-rvsm" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-checkbox ds-checkbox--sm">
+                <input type="checkbox" id="form-rvsm" checked class="ds-checkbox__input" />
+                <span class="ds-checkbox__indicator" aria-hidden="true">
+                  <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Phê chuẩn vùng trời RVSM</span></span>
+          </label>
+        </div>
+
+        <div class="ds-selection ds-selection--sm ds-selection--has-label">
+          <label for="form-notam" class="ds-selection__main">
+            <span class="ds-selection__control">
+              <span class="ds-switch ds-switch--sm">
+                <input type="checkbox" id="form-notam" role="switch" checked class="ds-switch__input" />
+                <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+              </span>
+            </span>
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tự động cập nhật NOTAM</span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="qa-dense-actions">
+        <button type="button" class="ds-button ds-button--secondary ds-button--sm">Hủy bỏ</button>
+        <button type="submit" class="ds-button ds-button--primary ds-button--sm">Nộp kế hoạch bay</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: SURFACES, RESPONSIVE 375PX & FORCED COLORS
+       ========================================================================= -->
+  <section id="qa-surfaces-and-forced-colors" class="qa-section">
+    <h2 class="qa-section-title">4. Surface Contrast, Mobile 375px & Forced Colors Mode</h2>
+    <p class="qa-section-desc">
+      Evaluates boundary legibility against white and subtle neutral surfaces, responsive layout on narrow 375px mobile screens, and Windows High Contrast / Forced Colors Mode rendering.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Specimen 15: White Surface Container -->
+      <div class="qa-card" style="background: #FFFFFF;" id="specimen-surface-white">
+        <div class="qa-card-title">Surface Default (#FFFFFF)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-surf-white" class="ds-field__label"><span class="ds-field__label-text">Tùy chọn nền trắng</span></label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-surf-white" class="ds-select__control ds-select__control--md">
+                <option>Viền var(--ds-color-border-control) trên nền trắng</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen 16: Subtle Neutral Surface Container -->
+      <div class="qa-card" style="background: #F1F5F9;" id="specimen-surface-subtle">
+        <div class="qa-card-title">Surface Subtle (#F1F5F9 Neutral-100)</div>
+        <div class="ds-field ds-field--md">
+          <label for="select-surf-subtle" class="ds-field__label"><span class="ds-field__label-text">Tùy chọn nền xám nhẹ</span></label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="select-surf-subtle" class="ds-select__control ds-select__control--md">
+                <option>Viền var(--ds-color-border-control) trên nền subtle</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specimen 17: Mobile 375px Layout -->
+    <div class="qa-card-title" style="margin-top: 2rem;">Specimen 17: Mobile 375px Viewport Width Container</div>
+    <div class="qa-mobile-container" id="specimen-responsive-375">
+      <div style="font-size: 0.75rem; font-weight: 600; color: #64748B; margin-bottom: 0.75rem; text-align: center;">Khung thiết bị di động 375px</div>
+      <div class="ds-field ds-field--md" style="margin-bottom: 1rem;">
+        <label for="mobile-sel-1" class="ds-field__label"><span class="ds-field__label-text">Khu vực đón trả khách</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--md">
+            <select id="mobile-sel-1" class="ds-select__control ds-select__control--md">
+              <option>Tầng trệt - Làn đón xe công nghệ và taxi truyền thống</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ds-field__feedback">
+          <p id="mobile-sel-1-helper" class="ds-field__helper">Khớp hoàn toàn trong 375px, không gây cuộn ngang</p>
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--md ds-field--invalid">
+        <label for="mobile-sel-2" class="ds-field__label"><span class="ds-field__label-text">Hình thức nhận thẻ lên máy bay</span><span class="ds-field__required-marker">*</span></label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--md ds-select--invalid">
+            <select id="mobile-sel-2" aria-invalid="true" class="ds-select__control ds-select__control--md ds-select__control--invalid">
+              <option value="">Chưa chọn hình thức...</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="ds-field__feedback">
+          <p id="mobile-sel-2-error" class="ds-field__error">Vui lòng chọn hình thức nhận thẻ</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specimen 18: Forced Colors Mode Simulation -->
+    <div class="qa-card-title" style="margin-top: 2rem;">Specimen 18: Forced Colors Mode (High Contrast Simulation)</div>
+    <div class="qa-forced-colors-sim" id="specimen-forced-colors">
+      <div style="font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem;">Mô phỏng Chế độ tương phản cao (Windows High Contrast / forced-colors: active)</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        
+        <div class="ds-field ds-field--md">
+          <label for="fc-sel-normal" class="ds-field__label"><span class="ds-field__label-text">Select Bình thường</span></label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="fc-sel-normal" class="ds-select__control ds-select__control--md">
+                <option>Viền ButtonBorder, Chữ FieldText</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-field ds-field--md">
+          <label for="fc-sel-focus" class="ds-field__label"><span class="ds-field__label-text">Select Có Focus</span></label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="fc-sel-focus" style="outline: 2px solid Highlight; outline-offset: 2px;" class="ds-select__control ds-select__control--md">
+                <option>Vòng focus sử dụng hệ thống màu Highlight</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-field ds-field--md ds-field--disabled">
+          <label for="fc-sel-disabled" class="ds-field__label"><span class="ds-field__label-text">Select Bị Vô Hiệu Hóa</span></label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md ds-select--disabled">
+              <select id="fc-sel-disabled" disabled class="ds-select__control ds-select__control--md ds-select__control--disabled">
+                <option>Màu GrayText rõ ràng, không mờ ảo</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Self-checking QA Token Preflight validation
+    window.addEventListener('DOMContentLoaded', () => {
+      const computed = getComputedStyle(document.documentElement);
+      const requiredVars = [
+        '--ds-component-select-min-height-sm',
+        '--ds-component-select-min-height-md',
+        '--ds-component-select-min-height-lg',
+        '--ds-component-select-border-color-default',
+        '--ds-component-select-chevron-size-md',
+      ];
+
+      const missing = requiredVars.filter(v => !computed.getPropertyValue(v).trim());
+      if (missing.length > 0) {
+        console.error('[QA Token Preflight] FATAL: Missing component tokens:', missing);
+        document.body.insertAdjacentHTML('afterbegin', `
+          <div style="background: #FEE2E2; border: 2px solid #EF4444; color: #B91C1C; padding: 1rem; margin-bottom: 1rem; font-weight: bold;">
+            [QA Token Preflight] FATAL: Required component tokens are unresolved: ${missing.join(', ')}
+          </div>
+        `);
+      } else {
+        console.log('[QA Token Preflight] All required Select component tokens resolved successfully.');
+      }
+    });
+  </script>
+</body>
+</html>

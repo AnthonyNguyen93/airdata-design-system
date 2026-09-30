@@ -1,0 +1,15 @@
+{
+  "$description": "Primitive responsive viewport breakpoint thresholds for web media queries. Base narrow layout applies from 0px up. 320px is a future narrow-width validation target. md (768px) and lg (1024px) are the approved macro layout thresholds.",
+  "breakpoint": {
+    "md": {
+      "$value": "768px",
+      "$type": "dimension",
+      "$description": "Medium viewport threshold (768px / 48em): intermediate macro composition and additional horizontal capacity"
+    },
+    "lg": {
+      "$value": "1024px",
+      "$type": "dimension",
+      "$description": "Large viewport threshold (1024px / 64em): wide macro composition and multi-region page layout capacity"
+    }
+  }
+}

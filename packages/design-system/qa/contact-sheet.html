@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <title>Airdata Design System — Responsive / Layout Contact Sheet</title>
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--ds-theme-typography-family-sans);
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 32px;
+      line-height: 1.5;
+    }
+
+    header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      background-color: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 1000px;
+    }
+
+    .comparison-group {
+      margin-bottom: 48px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 12px;
+    }
+
+    .group-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .group-note {
+      font-size: 13px;
+      color: #cbd5e1;
+      font-family: var(--ds-theme-typography-family-mono);
+    }
+
+    .panels-row {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      align-items: flex-start;
+      padding-bottom: 8px;
+    }
+
+    .preview-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      background: #1e293b;
+      padding: 12px 16px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+      font-family: var(--ds-theme-typography-family-mono);
+    }
+
+    .card-tier {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #16610E;
+      color: #ffffff;
+    }
+
+    .tier-base { background: #0369a1; }
+    .tier-md { background: #16610E; }
+    .tier-lg { background: #7e22ce; }
+
+    .card-specs {
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 6px 16px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      gap: 16px;
+    }
+
+    iframe {
+      border: none;
+      background: #ffffff;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Airdata Design System — Phase 01G Layout Review Patch</div>
+    <h1>Responsive / Layout Macro Transition Contact Sheet</h1>
+    <p class="subtitle">
+      Comprehensive comparison artifact rendering identical abstract fixture content across all 6 review frame widths:
+      <strong>375px</strong> (Base narrow), <strong>767px vs 768px</strong> (Base &rarr; md transition),
+      <strong>1023px vs 1024px</strong> (md &rarr; lg transition), and <strong>1440px</strong> (Wide desktop workspace).
+      Demonstrates page gutter shifts (16px &rarr; 24px &rarr; 32px), reference grid tiers (4 &rarr; 8 &rarr; 12 cols),
+      and container layout rules (100% fluid, 80rem constrained, 65ch readable).
+    </p>
+  </header>
+
+  <!-- Section 1: Mobile & Narrow Composition -->
+  <div class="comparison-group">
+    <div class="group-header">
+      <div class="group-title">1. Mobile Narrow Viewport Composition</div>
+      <div class="group-note">Base Tier: &lt; 48em (&lt; 768px) &bull; Page Gutter: 16px (compact) &bull; Grid: 4 cols (gap: 16px)</div>
+    </div>
+    <div class="panels-row">
+      <div class="preview-card" style="width: 375px;">
+        <div class="card-header">
+          <span class="card-title">375px &bull; Mobile Base</span>
+          <span class="card-tier tier-base">Base Tier</span>
+        </div>
+        <div class="card-specs">
+          <span>Gutter: 16px (compact)</span>
+          <span>Grid: 4 cols (16px gap)</span>
+        </div>
+        <iframe src="layout-preview.html" style="width: 375px; height: 680px;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: md Transition Comparison -->
+  <div class="comparison-group">
+    <div class="group-header">
+      <div class="group-title">2. Medium Viewport (md) Threshold Transition Comparison</div>
+      <div class="group-note">Threshold: 48em (768px @ 16px base) &bull; Gutter shifts 16px &rarr; 24px &bull; Grid shifts 4 &rarr; 8 cols</div>
+    </div>
+    <div class="panels-row">
+      <div class="preview-card" style="width: 767px;">
+        <div class="card-header">
+          <span class="card-title">767px &bull; 1px Below md Threshold</span>
+          <span class="card-tier tier-base">Base Tier</span>
+        </div>
+        <div class="card-specs">
+          <span>Gutter: 16px (compact)</span>
+          <span>Grid: 4 cols (16px gap)</span>
+          <span>Reflow: 1-across</span>
+        </div>
+        <iframe src="layout-preview.html" style="width: 767px; height: 680px;"></iframe>
+      </div>
+
+      <div class="preview-card" style="width: 768px;">
+        <div class="card-header">
+          <span class="card-title">768px &bull; Exactly at md Threshold (48em)</span>
+          <span class="card-tier tier-md">md Tier</span>
+        </div>
+        <div class="card-specs">
+          <span>Gutter: 24px (default)</span>
+          <span>Grid: 8 cols (20px gap)</span>
+          <span>Reflow: 2-across</span>
+        </div>
+        <iframe src="layout-preview.html" style="width: 768px; height: 680px;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: lg Transition Comparison -->
+  <div class="comparison-group">
+    <div class="group-header">
+      <div class="group-title">3. Large Viewport (lg) Threshold Transition Comparison</div>
+      <div class="group-note">Threshold: 64em (1024px @ 16px base) &bull; Gutter shifts 24px &rarr; 32px &bull; Grid shifts 8 &rarr; 12 cols</div>
+    </div>
+    <div class="panels-row">
+      <div class="preview-card" style="width: 1023px;">
+        <div class="card-header">
+          <span class="card-title">1023px &bull; 1px Below lg Threshold</span>
+          <span class="card-tier tier-md">md Tier</span>
+        </div>
+        <div class="card-specs">
+          <span>Gutter: 24px (default)</span>
+          <span>Grid: 8 cols (20px gap)</span>
+          <span>Reflow: 2-across</span>
+        </div>
+        <iframe src="layout-preview.html" style="width: 1023px; height: 680px;"></iframe>
+      </div>
+
+      <div class="preview-card" style="width: 1024px;">
+        <div class="card-header">
+          <span class="card-title">1024px &bull; Exactly at lg Threshold (64em)</span>
+          <span class="card-tier tier-lg">lg Tier</span>
+        </div>
+        <div class="card-specs">
+          <span>Gutter: 32px (wide)</span>
+          <span>Grid: 12 cols (24px gap)</span>
+          <span>Reflow: 4-across</span>
+        </div>
+        <iframe src="layout-preview.html" style="width: 1024px; height: 680px;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Wide Enterprise Desktop -->
+  <div class="comparison-group">
+    <div class="group-header">
+      <div class="group-title">4. Wide Enterprise Desktop Workspace</div>
+      <div class="group-note">lg Tier &bull; Demonstrates 80rem (1280px) Constrained Rule vs 100% Fluid vs 65ch Readable Measure</div>
+    </div>
+    <div class="panels-row">
+      <div class="preview-card" style="width: 1440px;">
+        <div class="card-header">
+          <span class="card-title">1440px &bull; Standard Enterprise Widescreen Monitor</span>
+          <span class="card-tier tier-lg">lg Tier</span>
+        </div>
+        <div class="card-specs">
+          <span>Gutter: 32px (wide cap)</span>
+          <span>Grid: 12 cols (24px gap)</span>
+          <span>Container Cap: 80rem (1280px) / 100% Fluid / 65ch</span>
+        </div>
+        <iframe src="layout-preview.html" style="width: 1440px; height: 680px;"></iframe>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

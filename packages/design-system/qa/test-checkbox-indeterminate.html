@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Checkbox Indeterminate & Form Reset Test</title>
+</head>
+<body>
+  <h1>Checkbox Indeterminate & Form Reset Test</h1>
+  <form id="test-form">
+    <!-- Case A: defaultChecked = false, indeterminate = true -->
+    <div>
+      <input type="checkbox" id="chk-a" name="itemA" value="A">
+      <label for="chk-a">Case A (defaultChecked=false)</label>
+    </div>
+    
+    <!-- Case B: defaultChecked = true, indeterminate = true -->
+    <div>
+      <input type="checkbox" id="chk-b" name="itemB" value="B" checked>
+      <label for="chk-b">Case B (defaultChecked=true)</label>
+    </div>
+    
+    <button type="reset" id="reset-btn">Reset</button>
+  </form>
+
+  <script>
+    window.chkA = document.getElementById('chk-a');
+    window.chkB = document.getElementById('chk-b');
+    window.form = document.getElementById('test-form');
+    
+    // Set initial indeterminate states
+    window.chkA.indeterminate = true;
+    window.chkB.indeterminate = true;
+  </script>
+</body>
+</html>

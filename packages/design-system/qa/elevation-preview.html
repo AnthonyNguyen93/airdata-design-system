@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Elevation Foundation QA Fixture</title>
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <style>
+    /* NON-PRODUCTION VISUAL QA STYLES ONLY */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--ds-theme-typography-family-sans);
+      background-color: var(--ds-semantic-color-background-canvas);
+      color: var(--ds-semantic-color-text-default);
+      padding: var(--ds-primitive-space-40);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      margin-bottom: var(--ds-primitive-space-32);
+      border-bottom: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      padding-bottom: var(--ds-primitive-space-24);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--ds-primitive-space-2) var(--ds-primitive-space-8);
+      background-color: var(--ds-semantic-color-background-subtle);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-sm);
+      color: var(--ds-semantic-color-text-muted);
+      margin-bottom: var(--ds-primitive-space-8);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: var(--ds-primitive-space-8);
+    }
+
+    .subtitle {
+      color: var(--ds-semantic-color-text-muted);
+      font-size: 0.875rem;
+      max-width: 800px;
+    }
+
+    .section {
+      margin-bottom: var(--ds-primitive-space-40);
+      background-color: var(--ds-semantic-color-background-default);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-lg);
+      padding: var(--ds-primitive-space-24);
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: var(--ds-primitive-space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--ds-primitive-space-8);
+    }
+
+    .section-desc {
+      font-size: 0.8125rem;
+      color: var(--ds-semantic-color-text-muted);
+      margin-bottom: var(--ds-primitive-space-20);
+    }
+
+    /* Test Background Containers */
+    .bg-test-container {
+      padding: var(--ds-primitive-space-32);
+      border-radius: var(--ds-theme-radius-md);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+    }
+
+    .bg-default {
+      background-color: var(--ds-semantic-color-background-default); /* #FFFFFF */
+    }
+
+    .bg-canvas {
+      background-color: var(--ds-semantic-color-background-canvas); /* #F8FAFC */
+    }
+
+    .bg-subtle {
+      background-color: var(--ds-semantic-color-background-subtle); /* #F1F5F9 */
+    }
+
+    /* Grid of Test Blocks */
+    .elevation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--ds-primitive-space-24);
+    }
+
+    /* Abstract Labeled Test Block (Identical dimensions, radius, surface color) */
+    .test-block {
+      width: 100%;
+      min-height: 130px;
+      background-color: var(--ds-semantic-color-background-default);
+      border-radius: var(--ds-theme-radius-md);
+      padding: var(--ds-primitive-space-16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: none; /* NO ANIMATION: static depth vocabulary test */
+    }
+
+    /* Actual Design System Elevation Tokens */
+    .elev-none {
+      box-shadow: var(--ds-theme-elevation-none);
+    }
+
+    .elev-low {
+      box-shadow: var(--ds-theme-elevation-low);
+    }
+
+    .elev-medium {
+      box-shadow: var(--ds-theme-elevation-medium);
+    }
+
+    .elev-high {
+      box-shadow: var(--ds-theme-elevation-high);
+    }
+
+    /* Separation Strategy Test Variants */
+    .sep-border-only {
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      box-shadow: var(--ds-theme-elevation-none);
+    }
+
+    .sep-low-only {
+      border: var(--ds-primitive-border-width-0) solid transparent;
+      box-shadow: var(--ds-theme-elevation-low);
+    }
+
+    .sep-border-plus-low {
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      box-shadow: var(--ds-theme-elevation-low);
+    }
+
+    /* Block Typography */
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed var(--ds-semantic-color-border-default);
+      padding-bottom: var(--ds-primitive-space-8);
+      margin-bottom: var(--ds-primitive-space-8);
+    }
+
+    .block-level {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ds-semantic-color-text-default);
+    }
+
+    .block-token {
+      font-size: 0.75rem;
+      font-family: var(--ds-theme-typography-family-mono);
+      color: var(--ds-semantic-color-text-muted);
+    }
+
+    .block-details {
+      font-size: 0.6875rem;
+      color: var(--ds-semantic-color-text-muted);
+      font-family: var(--ds-theme-typography-family-mono);
+      word-break: break-all;
+    }
+
+    .block-desc {
+      font-size: 0.75rem;
+      color: var(--ds-semantic-color-text-muted);
+      font-style: italic;
+      margin-top: var(--ds-primitive-space-4);
+    }
+
+    /* Brand Accent Calibration Bar */
+    .accent-test-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-primitive-space-16);
+      margin-top: var(--ds-primitive-space-20);
+      padding: var(--ds-primitive-space-16);
+      background-color: var(--ds-semantic-color-background-canvas);
+      border-radius: var(--ds-theme-radius-md);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+    }
+
+    .accent-pill {
+      height: 36px;
+      padding: 0 var(--ds-primitive-space-16);
+      border-radius: var(--ds-theme-radius-full);
+      background-color: var(--ds-theme-brand-primary);
+      color: var(--ds-theme-brand-on-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .accent-block {
+      width: 160px;
+      height: 60px;
+      background-color: var(--ds-semantic-color-background-default);
+      border-radius: var(--ds-theme-radius-md);
+      box-shadow: var(--ds-theme-elevation-low);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-left: 4px solid var(--ds-theme-brand-primary);
+    }
+
+    .accent-desc {
+      font-size: 0.8125rem;
+      color: var(--ds-semantic-color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="qa-badge">Internal QA Fixture — Non-Production</div>
+    <h1>Airdata Design System — Elevation Foundation Visual QA</h1>
+    <p class="subtitle">
+      Isolated test environment for verifying the 4 approved candidate elevation tokens (<span style="font-family: var(--ds-theme-typography-family-mono);">shadow.0 – shadow.3</span> / <span style="font-family: var(--ds-theme-typography-family-mono);">theme.elevation.none – high</span>).
+      All test blocks use identical dimensions, radius (8px), and surface colors to isolate shadow depth evaluation across backgrounds and borders.
+    </p>
+  </header>
+
+  <!-- Section 1: Default White Background -->
+  <section class="section">
+    <div class="section-title">
+      <span>1. Elevation Levels against <code>color.background.default</code> (#FFFFFF)</span>
+    </div>
+    <div class="section-desc">
+      Tests separation capability when the surrounding container is white (#FFFFFF). Notice that Low/Medium/High provide depth even with matching background tones.
+    </div>
+    <div class="bg-test-container bg-default">
+      <div class="elevation-grid">
+        <div class="test-block elev-none" style="border: 1px dashed var(--ds-semantic-color-border-default);">
+          <div class="block-header">
+            <span class="block-level">None (Level 0)</span>
+            <span class="block-token">theme.elevation.none</span>
+          </div>
+          <div class="block-desc">No additional visual depth (flat surface reset).</div>
+          <div class="block-details">shadow.0: none</div>
+        </div>
+
+        <div class="test-block elev-low">
+          <div class="block-header">
+            <span class="block-level">Low (Level 1)</span>
+            <span class="block-token">theme.elevation.low</span>
+          </div>
+          <div class="block-desc">Subtle separation from adjacent/base surfaces.</div>
+          <div class="block-details">shadow.1: 0 1px 3px (0.06), 0 1px 2px -1px (0.06)</div>
+        </div>
+
+        <div class="test-block elev-medium">
+          <div class="block-header">
+            <span class="block-level">Medium (Level 2)</span>
+            <span class="block-token">theme.elevation.medium</span>
+          </div>
+          <div class="block-desc">Clearly floating layer.</div>
+          <div class="block-details">shadow.2: 0 6px 12px -2px (0.08), 0 2px 4px -2px (0.06)</div>
+        </div>
+
+        <div class="test-block elev-high">
+          <div class="block-header">
+            <span class="block-level">High (Level 3)</span>
+            <span class="block-token">theme.elevation.high</span>
+          </div>
+          <div class="block-desc">Prominent foreground/overlay separation.</div>
+          <div class="block-details">shadow.3: 0 16px 24px -4px (0.10), 0 4px 8px -2px (0.06)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Canvas Background -->
+  <section class="section">
+    <div class="section-title">
+      <span>2. Elevation Levels against <code>color.background.canvas</code> (#F8FAFC)</span>
+    </div>
+    <div class="section-desc">
+      Tests the primary application page background (#F8FAFC). Evaluates whether Low is visible without being harsh, and whether High remains restrained.
+    </div>
+    <div class="bg-test-container bg-canvas">
+      <div class="elevation-grid">
+        <div class="test-block elev-none" style="border: 1px dashed var(--ds-semantic-color-border-default);">
+          <div class="block-header">
+            <span class="block-level">None (Level 0)</span>
+            <span class="block-token">theme.elevation.none</span>
+          </div>
+          <div class="block-desc">No additional visual depth (flat surface reset).</div>
+          <div class="block-details">shadow.0: none</div>
+        </div>
+
+        <div class="test-block elev-low">
+          <div class="block-header">
+            <span class="block-level">Low (Level 1)</span>
+            <span class="block-token">theme.elevation.low</span>
+          </div>
+          <div class="block-desc">Subtle separation from adjacent/base surfaces.</div>
+          <div class="block-details">shadow.1: 0 1px 3px (0.06), 0 1px 2px -1px (0.06)</div>
+        </div>
+
+        <div class="test-block elev-medium">
+          <div class="block-header">
+            <span class="block-level">Medium (Level 2)</span>
+            <span class="block-token">theme.elevation.medium</span>
+          </div>
+          <div class="block-desc">Clearly floating layer.</div>
+          <div class="block-details">shadow.2: 0 6px 12px -2px (0.08), 0 2px 4px -2px (0.06)</div>
+        </div>
+
+        <div class="test-block elev-high">
+          <div class="block-header">
+            <span class="block-level">High (Level 3)</span>
+            <span class="block-token">theme.elevation.high</span>
+          </div>
+          <div class="block-desc">Prominent foreground/overlay separation.</div>
+          <div class="block-details">shadow.3: 0 16px 24px -4px (0.10), 0 4px 8px -2px (0.06)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Subtle Neutral Background -->
+  <section class="section">
+    <div class="section-title">
+      <span>3. Elevation Levels against <code>color.background.subtle</code> (#F1F5F9)</span>
+    </div>
+    <div class="section-desc">
+      Tests elevated white surfaces against secondary containers and muted toolbars (#F1F5F9).
+    </div>
+    <div class="bg-test-container bg-subtle">
+      <div class="elevation-grid">
+        <div class="test-block elev-none" style="border: 1px dashed var(--ds-semantic-color-border-default);">
+          <div class="block-header">
+            <span class="block-level">None (Level 0)</span>
+            <span class="block-token">theme.elevation.none</span>
+          </div>
+          <div class="block-desc">No additional visual depth (flat surface reset).</div>
+          <div class="block-details">shadow.0: none</div>
+        </div>
+
+        <div class="test-block elev-low">
+          <div class="block-header">
+            <span class="block-level">Low (Level 1)</span>
+            <span class="block-token">theme.elevation.low</span>
+          </div>
+          <div class="block-desc">Subtle separation from adjacent/base surfaces.</div>
+          <div class="block-details">shadow.1: 0 1px 3px (0.06), 0 1px 2px -1px (0.06)</div>
+        </div>
+
+        <div class="test-block elev-medium">
+          <div class="block-header">
+            <span class="block-level">Medium (Level 2)</span>
+            <span class="block-token">theme.elevation.medium</span>
+          </div>
+          <div class="block-desc">Clearly floating layer.</div>
+          <div class="block-details">shadow.2: 0 6px 12px -2px (0.08), 0 2px 4px -2px (0.06)</div>
+        </div>
+
+        <div class="test-block elev-high">
+          <div class="block-header">
+            <span class="block-level">High (Level 3)</span>
+            <span class="block-token">theme.elevation.high</span>
+          </div>
+          <div class="block-desc">Prominent foreground/overlay separation.</div>
+          <div class="block-details">shadow.3: 0 16px 24px -4px (0.10), 0 4px 8px -2px (0.06)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Separation Strategy Comparison -->
+  <section class="section">
+    <div class="section-title">
+      <span>4. Separation Strategy Comparison (White Surface on Canvas)</span>
+    </div>
+    <div class="section-desc">
+      <strong>VISUAL QA COMPARISON ONLY — NOT AN APPROVED COMPONENT TREATMENT.</strong> Demonstrates how border only, shadow only, and border + shadow interact. Verifies that negative spread prevents muddy shadow outlines around 1px neutral borders.
+    </div>
+    <div class="bg-test-container bg-canvas">
+      <div class="elevation-grid">
+        <div class="test-block sep-border-only">
+          <div class="block-header">
+            <span class="block-level">Strategy A</span>
+            <span class="block-token">Border Only</span>
+          </div>
+          <div class="block-desc">1px neutral border (`border.width.1`), zero elevation (`shadow.0`). Clean, crisp enterprise boundary.</div>
+          <div class="block-details">border: 1px solid #E2E8F0; shadow: none;</div>
+        </div>
+
+        <div class="test-block sep-low-only">
+          <div class="block-header">
+            <span class="block-level">Strategy B</span>
+            <span class="block-token">Low Shadow Only</span>
+          </div>
+          <div class="block-desc">Low elevation (`shadow.1`), no border. Soft, organic separation without hard edges.</div>
+          <div class="block-details">border: none; shadow: var(--ds-theme-elevation-low);</div>
+        </div>
+
+        <div class="test-block sep-border-plus-low">
+          <div class="block-header">
+            <span class="block-level">Strategy C</span>
+            <span class="block-token">Border + Low Shadow</span>
+          </div>
+          <div class="block-desc">1px border + Low shadow. Clean boundary with subtle depth. Negative spread prevents halo artifacts.</div>
+          <div class="block-details">border: 1px solid #E2E8F0; shadow: var(--ds-theme-elevation-low);</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Brand Accent & Harmony Test -->
+  <section class="section">
+    <div class="section-title">
+      <span>5. Brand Accent Calibration (Airdata Green #16610E)</span>
+    </div>
+    <div class="section-desc">
+      Tests that slate neutral shadows (RGB 15, 23, 42) remain calm, stable, and neutral when positioned beside high-contrast Airdata Green (#16610E) accents.
+    </div>
+    <div class="accent-test-strip">
+      <div class="accent-pill">Airdata Action Button</div>
+      <div class="accent-block">Elevated Card</div>
+      <div class="accent-desc">
+        Notice that low-alpha slate shadows don't compete with the saturated green accent, maintaining an authoritative, quiet enterprise visual hierarchy.
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

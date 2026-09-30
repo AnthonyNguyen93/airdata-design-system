@@ -1,0 +1,14 @@
+{
+  "$description": "Primitive stacking order (z-index) tokens with predictable intervals.",
+  "zIndex": {
+    "hide": { "$value": "-1", "$type": "zIndex" },
+    "base": { "$value": "0", "$type": "zIndex" },
+    "dropdown": { "$value": "1000", "$type": "zIndex" },
+    "sticky": { "$value": "1100", "$type": "zIndex" },
+    "fixed": { "$value": "1200", "$type": "zIndex" },
+    "modalBackdrop": { "$value": "1300", "$type": "zIndex" },
+    "modal": { "$value": "1400", "$type": "zIndex" },
+    "popover": { "$value": "1500", "$type": "zIndex" },
+    "tooltip": { "$value": "1600", "$type": "zIndex" }
+  }
+}

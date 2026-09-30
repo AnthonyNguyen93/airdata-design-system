@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata" style="zoom: 200%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Select Automated CSS 200% Layout Zoom Stress Test</title>
+
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/_internal/FieldShell.css">
+  <link rel="stylesheet" href="../dist/components/Select/Select.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/Input/Input.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+      overflow-x: hidden;
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-20, 1.25rem);
+      padding-bottom: var(--ds-primitive-space-16, 1rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: #475569;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-24, 1.5rem);
+      background: #FFFFFF;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .qa-section-title {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .qa-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .qa-card {
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .qa-card-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px dashed #E2E8F0;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* Dense Form Specimen at 200% */
+    .qa-dense-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <div class="qa-badge">Automated CSS 200% Layout Zoom Stress Test</div>
+    <h1>Select Automated CSS 200% Layout Zoom Stress Test</h1>
+    <p class="qa-subtitle">
+      Automated CSS layout stress fixture testing Vietnamese diacritics, long labels, long values, helper/error feedback, chevron clearance, and absence of horizontal page overflow under 200% layout scaling. (Actual browser zoom 200%: PENDING HUMAN QA).
+    </p>
+  </header>
+
+  <!-- SECTION 1: SIZES WITH REQUIRED MARKERS & CHEVRON SPACING -->
+  <section class="qa-section" id="section-sizes">
+    <h2 class="qa-section-title">1. sm / md / lg Sizing Tiers with Required Markers & Chevrons</h2>
+    <div class="qa-grid-3">
+      <!-- sm (32px) -->
+      <div class="qa-card" id="card-sm">
+        <div class="qa-card-header">Size sm (32px) — Required & Helper</div>
+        <div class="ds-field ds-field--sm">
+          <label for="z-sel-sm" class="ds-field__label">
+            <span class="ds-field__label-text">Hạng vé máy bay</span>
+            <span class="ds-field__required" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--sm">
+              <select id="z-sel-sm" class="ds-select__control ds-select__control--sm" required aria-describedby="z-sel-sm-help">
+                <option value="eco">Phổ thông (Economy)</option>
+                <option value="pre">Phổ thông đặc biệt (Premium)</option>
+                <option value="bus">Thương gia (Business)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="z-sel-sm-help" class="ds-field__helper">Kích thước 32px chuẩn bảng điều khiển</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- md (40px) -->
+      <div class="qa-card" id="card-md">
+        <div class="qa-card-header">Size md (40px) — Required & Helper</div>
+        <div class="ds-field ds-field--md">
+          <label for="z-sel-md" class="ds-field__label">
+            <span class="ds-field__label-text">Loại hình khai thác bay</span>
+            <span class="ds-field__required" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="z-sel-md" class="ds-select__control ds-select__control--md" required aria-describedby="z-sel-md-help">
+                <option value="commercial">Thương mại thường lệ (Scheduled)</option>
+                <option value="charter">Thuê chuyến (Charter)</option>
+                <option value="cargo">Hàng hóa (Air Cargo)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="z-sel-md-help" class="ds-field__helper">Tiêu chuẩn mặc định 40px của hệ thống</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- lg (48px) -->
+      <div class="qa-card" id="card-lg">
+        <div class="qa-card-header">Size lg (48px) — Required & Helper</div>
+        <div class="ds-field ds-field--lg">
+          <label for="z-sel-lg" class="ds-field__label">
+            <span class="ds-field__label-text">Trung tâm kiểm soát đường dài</span>
+            <span class="ds-field__required" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--lg">
+              <select id="z-sel-lg" class="ds-select__control ds-select__control--lg" required aria-describedby="z-sel-lg-help">
+                <option value="han">Hà Nội ACC (VVHM)</option>
+                <option value="sgn">Hồ Chí Minh ACC (VVTS)</option>
+                <option value="dad">Đà Nẵng APP (VVDN)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="z-sel-lg-help" class="ds-field__helper">Kích thước lớn 48px cho biểu mẫu nổi bật</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LONG VIETNAMESE LABELS & LONG SELECTED VALUES (NO OVERLAP) -->
+  <section class="qa-section" id="section-long-vn">
+    <h2 class="qa-section-title">2. Long Vietnamese Label & Ellipsis Without Chevron Overlap</h2>
+    <div class="qa-grid-3">
+      <div class="qa-card" id="card-long-label">
+        <div class="qa-card-header">Long Vietnamese Label Wrapping</div>
+        <div class="ds-field ds-field--md">
+          <label for="z-sel-long-label" class="ds-field__label">
+            <span class="ds-field__label-text">Cơ quan điều hành quản lý không lưu và cấp phép bay quốc tế khu vực miền Trung Việt Nam</span>
+            <span class="ds-field__required" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="z-sel-long-label" class="ds-select__control ds-select__control--md">
+                <option value="danang">Trung tâm Kiểm soát Tiếp cận - Tại sân Đà Nẵng</option>
+                <option value="camranh">Đài Kiểm soát Không lưu Cam Ranh</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p class="ds-field__helper">Nhãn dài nhiều dòng phải tự xuống dòng mà không bị cắt xén ký tự tiếng Việt</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card" id="card-long-val">
+        <div class="qa-card-header">Long Option Text Ellipsis & Chevron Clearance</div>
+        <div class="ds-field ds-field--md">
+          <label for="z-sel-long-val" class="ds-field__label">
+            <span class="ds-field__label-text">Hành trình bay dự kiến</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md">
+              <select id="z-sel-long-val" class="ds-select__control ds-select__control--md">
+                <option selected>Chuyến bay thường lệ VN-1234 cất cánh từ Cảng hàng không Quốc tế Nội Bài (HAN) đi Tân Sơn Nhất (SGN) qua đường hàng không W1</option>
+                <option>Đường bay quốc tế HAN - NRT (Tokyo Narita)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p class="ds-field__helper">Văn bản dài được cắt gọt tự nhiên, không đè lên biểu tượng mũi tên điều hướng</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ERROR FEEDBACK & INVALID STATE -->
+  <section class="qa-section" id="section-error">
+    <h2 class="qa-section-title">3. Invalid State & Multi-line Error Message</h2>
+    <div class="qa-grid-3">
+      <div class="qa-card" id="card-invalid">
+        <div class="qa-card-header">Select with Error Border & Error Message</div>
+        <div class="ds-field ds-field--md ds-field--invalid">
+          <label for="z-sel-error" class="ds-field__label">
+            <span class="ds-field__label-text">Mã định danh tàu bay</span>
+            <span class="ds-field__required" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-field__control-container">
+            <div class="ds-select ds-select--md ds-select--invalid">
+              <select id="z-sel-error" class="ds-select__control ds-select__control--md" aria-invalid="true" aria-describedby="z-sel-err-msg">
+                <option value="" selected>-- Chọn tàu bay --</option>
+                <option value="a321">Airbus A321 Neo (VN-A601)</option>
+                <option value="b787">Boeing 787-9 Dreamliner (VN-A861)</option>
+              </select>
+              <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="ds-field__feedback">
+            <p id="z-sel-err-msg" class="ds-field__error">Vui lòng chọn một tàu bay hợp lệ đã được phê chuẩn trong kế hoạch bay trước giờ khởi hành.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DENSE ENTERPRISE FORM -->
+  <section class="qa-section" id="section-dense">
+    <h2 class="qa-section-title">4. Dense Enterprise Form Layout</h2>
+    <div class="qa-dense-grid">
+      <div class="ds-field ds-field--sm">
+        <label for="z-df-callsign" class="ds-field__label">
+          <span class="ds-field__label-text">Số hiệu chuyến bay</span>
+        </label>
+        <div class="ds-field__control-container">
+          <input id="z-df-callsign" type="text" class="ds-input ds-input--sm" value="HVN221" style="height: 32px; width: 100%; border: 1px solid var(--ds-color-border-control); border-radius: 4px; padding: 0 12px; font-family: inherit;">
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--sm">
+        <label for="z-df-type" class="ds-field__label">
+          <span class="ds-field__label-text">Quy chế bay</span>
+        </label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="z-df-type" class="ds-select__control ds-select__control--sm">
+              <option value="ifr" selected>IFR (Bay bằng thiết bị)</option>
+              <option value="vfr">VFR (Bay bằng mắt)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--sm">
+        <label for="z-df-dep" class="ds-field__label">
+          <span class="ds-field__label-text">Sân bay khởi hành</span>
+        </label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="z-df-dep" class="ds-select__control ds-select__control--sm">
+              <option value="vvts" selected>VVTS (Tân Sơn Nhất)</option>
+              <option value="vvnb">VVNB (Nội Bài)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-field ds-field--sm">
+        <label for="z-df-dest" class="ds-field__label">
+          <span class="ds-field__label-text">Sân bay đến</span>
+        </label>
+        <div class="ds-field__control-container">
+          <div class="ds-select ds-select--sm">
+            <select id="z-df-dest" class="ds-select__control ds-select__control--sm">
+              <option value="vvnb" selected>VVNB (Nội Bài)</option>
+              <option value="vvdn">VVDN (Đà Nẵng)</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

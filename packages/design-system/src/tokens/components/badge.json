@@ -1,0 +1,133 @@
+{
+  "$description": "Component tokens for Badge adhering to Phase 02A token grammar: component.badge.[variant?].[appearance?].<property>",
+  "component": {
+    "badge": {
+      "radius": {
+        "default": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Standard restrained badge curvature (4px)" },
+        "full": { "$value": "{theme.radius.full}", "$type": "borderRadius", "$description": "Capsule curvature for status pill badges" }
+      },
+      "font": {
+        "family": { "$value": "{theme.typography.family.sans}", "$type": "fontFamily", "$description": "Badge typography family" },
+        "weight": { "$value": "{font.weight.medium}", "$type": "fontWeight", "$description": "Badge typography weight (500 medium)" }
+      },
+      "size": {
+        "sm": {
+          "font-size": { "$value": "{font.size.xs}", "$type": "fontSize", "$description": "Compact badge font size (12px)" },
+          "line-height": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight", "$description": "Compact badge line height (1.25)" },
+          "padding-x": { "$value": "{space.8}", "$type": "spacing", "$description": "Compact badge horizontal padding (8px)" },
+          "padding-y": { "$value": "{space.2}", "$type": "spacing", "$description": "Compact badge vertical padding (2px)" },
+          "gap": { "$value": "{space.4}", "$type": "spacing", "$description": "Compact badge icon-label gap (4px)" }
+        },
+        "md": {
+          "font-size": { "$value": "{font.size.xs}", "$type": "fontSize", "$description": "Standard badge font size (12px)" },
+          "line-height": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight", "$description": "Standard badge line height (1.25)" },
+          "padding-x": { "$value": "{space.12}", "$type": "spacing", "$description": "Standard badge horizontal padding (12px)" },
+          "padding-y": { "$value": "{space.4}", "$type": "spacing", "$description": "Standard badge vertical padding (4px)" },
+          "gap": { "$value": "{space.4}", "$type": "spacing", "$description": "Standard badge icon-label gap (4px)" }
+        }
+      },
+      "neutral": {
+        "subtle": {
+          "background": { "$value": "{color.background.subtle}", "$type": "color", "$description": "Neutral subtle badge background" },
+          "text": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Neutral subtle badge text color" },
+          "border": { "$value": "{color.border.default}", "$type": "color", "$description": "Neutral subtle badge border color" }
+        },
+        "solid": {
+          "background": { "$value": "{color.background.inverse}", "$type": "color", "$description": "Neutral solid badge background" },
+          "text": { "$value": "{color.text.inverse}", "$type": "color", "$description": "Neutral solid badge text color" },
+          "border": { "$value": "transparent", "$type": "color", "$description": "Neutral solid badge border color" }
+        },
+        "outline": {
+          "background": { "$value": "transparent", "$type": "color", "$description": "Neutral outline badge background" },
+          "text": { "$value": "{color.text.primary}", "$type": "color", "$description": "Neutral outline badge text color" },
+          "border": { "$value": "{color.border.default}", "$type": "color", "$description": "Neutral outline badge border color" }
+        }
+      },
+      "brand": {
+        "subtle": {
+          "background": { "$value": "{theme.brand.primarySubtle}", "$type": "color", "$description": "Brand subtle badge background" },
+          "text": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Brand subtle badge text color" },
+          "border": { "$value": "{theme.brand.primaryBorder}", "$type": "color", "$description": "Brand subtle badge border color" }
+        },
+        "solid": {
+          "background": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Brand solid badge background" },
+          "text": { "$value": "{theme.brand.onPrimary}", "$type": "color", "$description": "Brand solid badge text color" },
+          "border": { "$value": "transparent", "$type": "color", "$description": "Brand solid badge border color" }
+        },
+        "outline": {
+          "background": { "$value": "transparent", "$type": "color", "$description": "Brand outline badge background" },
+          "text": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Brand outline badge text color" },
+          "border": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Brand outline badge border color" }
+        }
+      },
+      "success": {
+        "subtle": {
+          "background": { "$value": "{color.feedback.success.subtle}", "$type": "color", "$description": "Success subtle badge background" },
+          "text": { "$value": "{color.feedback.success.text}", "$type": "color", "$description": "Success subtle badge text color" },
+          "border": { "$value": "{color.feedback.success.border}", "$type": "color", "$description": "Success subtle badge border color" }
+        },
+        "solid": {
+          "background": { "$value": "{color.feedback.success.solid}", "$type": "color", "$description": "Success solid badge background" },
+          "text": { "$value": "{color.neutral.0}", "$type": "color", "$description": "Success solid badge text color" },
+          "border": { "$value": "transparent", "$type": "color", "$description": "Success solid badge border color" }
+        },
+        "outline": {
+          "background": { "$value": "transparent", "$type": "color", "$description": "Success outline badge background" },
+          "text": { "$value": "{color.feedback.success.text}", "$type": "color", "$description": "Success outline badge text color" },
+          "border": { "$value": "{color.feedback.success.border}", "$type": "color", "$description": "Success outline badge border color" }
+        }
+      },
+      "warning": {
+        "subtle": {
+          "background": { "$value": "{color.feedback.warning.subtle}", "$type": "color", "$description": "Warning subtle badge background" },
+          "text": { "$value": "{color.feedback.warning.text}", "$type": "color", "$description": "Warning subtle badge text color" },
+          "border": { "$value": "{color.feedback.warning.border}", "$type": "color", "$description": "Warning subtle badge border color" }
+        },
+        "solid": {
+          "background": { "$value": "{color.feedback.warning.default}", "$type": "color", "$description": "Warning solid badge background" },
+          "text": { "$value": "{color.neutral.900}", "$type": "color", "$description": "Warning solid badge text color (high contrast dark on amber)" },
+          "border": { "$value": "transparent", "$type": "color", "$description": "Warning solid badge border color" }
+        },
+        "outline": {
+          "background": { "$value": "transparent", "$type": "color", "$description": "Warning outline badge background" },
+          "text": { "$value": "{color.feedback.warning.text}", "$type": "color", "$description": "Warning outline badge text color" },
+          "border": { "$value": "{color.feedback.warning.border}", "$type": "color", "$description": "Warning outline badge border color" }
+        }
+      },
+      "error": {
+        "subtle": {
+          "background": { "$value": "{color.feedback.error.subtle}", "$type": "color", "$description": "Error subtle badge background" },
+          "text": { "$value": "{color.feedback.error.text}", "$type": "color", "$description": "Error subtle badge text color" },
+          "border": { "$value": "{color.feedback.error.border}", "$type": "color", "$description": "Error subtle badge border color" }
+        },
+        "solid": {
+          "background": { "$value": "{color.feedback.error.solid}", "$type": "color", "$description": "Error solid badge background" },
+          "text": { "$value": "{color.neutral.0}", "$type": "color", "$description": "Error solid badge text color" },
+          "border": { "$value": "transparent", "$type": "color", "$description": "Error solid badge border color" }
+        },
+        "outline": {
+          "background": { "$value": "transparent", "$type": "color", "$description": "Error outline badge background" },
+          "text": { "$value": "{color.feedback.error.text}", "$type": "color", "$description": "Error outline badge text color" },
+          "border": { "$value": "{color.feedback.error.border}", "$type": "color", "$description": "Error outline badge border color" }
+        }
+      },
+      "info": {
+        "subtle": {
+          "background": { "$value": "{color.feedback.info.subtle}", "$type": "color", "$description": "Info subtle badge background" },
+          "text": { "$value": "{color.feedback.info.text}", "$type": "color", "$description": "Info subtle badge text color" },
+          "border": { "$value": "{color.feedback.info.border}", "$type": "color", "$description": "Info subtle badge border color" }
+        },
+        "solid": {
+          "background": { "$value": "{color.feedback.info.solid}", "$type": "color", "$description": "Info solid badge background" },
+          "text": { "$value": "{color.neutral.0}", "$type": "color", "$description": "Info solid badge text color" },
+          "border": { "$value": "transparent", "$type": "color", "$description": "Info solid badge border color" }
+        },
+        "outline": {
+          "background": { "$value": "transparent", "$type": "color", "$description": "Info outline badge background" },
+          "text": { "$value": "{color.feedback.info.text}", "$type": "color", "$description": "Info outline badge text color" },
+          "border": { "$value": "{color.feedback.info.border}", "$type": "color", "$description": "Info outline badge border color" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$description": "Semantic layout tokens: responsive page gutters. Spacing, radius, and elevation primitives flow directly to theme contracts without redundant pass-through layers. Container constraints are governed by layout rules rather than semantic tokens.",
+  "layout": {
+    "gutter": {
+      "compact": {
+        "$value": "{space.16}",
+        "$type": "dimension",
+        "$description": "Compact page-inline gutter (16px / 1rem) for base narrow viewports (< 768px) and dense enterprise layouts"
+      },
+      "default": {
+        "$value": "{space.24}",
+        "$type": "dimension",
+        "$description": "Default page-inline gutter (24px / 1.5rem) for intermediate viewports (768px - 1023px)"
+      },
+      "wide": {
+        "$value": "{space.32}",
+        "$type": "dimension",
+        "$description": "Wide page-inline gutter (32px / 2rem) for desktop viewports (>= 1024px)"
+      }
+    }
+  }
+}

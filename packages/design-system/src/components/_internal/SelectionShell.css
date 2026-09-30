@@ -1,0 +1,155 @@
+/**
+ * Airdata Design System — Internal Selection Shell Styles
+ *
+ * Private internal layout and typography styles for Checkbox, Radio, and Switch.
+ * Consumes strictly --ds-component-selection-shell-* tokens, locked semantic typography roles,
+ * and canonical Foundation tokens. Zero raw visual numbers.
+ */
+
+.ds-selection {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+/* Clickable main row containing control and visible label */
+.ds-selection__main {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ds-selection--disabled .ds-selection__main {
+  cursor: not-allowed;
+}
+
+/* Sizing and min-height hit target rhythm */
+.ds-selection--sm .ds-selection__main {
+  min-height: var(--ds-component-selection-shell-row-min-height-sm);
+  padding-block: calc((var(--ds-component-selection-shell-row-min-height-sm) - var(--ds-primitive-space-20)) / 2);
+  column-gap: var(--ds-component-selection-shell-gap-sm);
+}
+
+.ds-selection--md .ds-selection__main {
+  min-height: var(--ds-component-selection-shell-row-min-height-md);
+  padding-block: calc((var(--ds-component-selection-shell-row-min-height-md) - var(--ds-primitive-space-24)) / 2);
+  column-gap: var(--ds-component-selection-shell-gap-md);
+}
+
+.ds-selection--lg .ds-selection__main {
+  min-height: var(--ds-component-selection-shell-row-min-height-lg);
+  padding-block: calc((var(--ds-component-selection-shell-row-min-height-lg) - var(--ds-primitive-space-24)) / 2);
+  column-gap: var(--ds-component-selection-shell-gap-lg);
+}
+
+/* Control slot containing native input + indicator */
+.ds-selection__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.ds-selection--sm .ds-selection__control {
+  margin-top: var(--ds-primitive-space-2);
+}
+
+.ds-selection--md .ds-selection__control {
+  margin-top: var(--ds-primitive-space-2);
+}
+
+.ds-selection--lg .ds-selection__control {
+  margin-top: var(--ds-primitive-space-0);
+}
+
+/* Label text wrapper */
+.ds-selection__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ds-primitive-space-4);
+  color: var(--ds-component-selection-shell-label-text-color-default);
+  word-break: break-word;
+  flex: 1 1 auto;
+}
+
+.ds-selection--disabled .ds-selection__label {
+  color: var(--ds-component-selection-shell-label-text-color-disabled);
+}
+
+/* Locked semantic typography roles for visible labels */
+.ds-selection--sm .ds-selection__label {
+  font-family: var(--ds-text-body-sm-font-family);
+  font-size: var(--ds-text-body-sm-font-size);
+  font-weight: var(--ds-text-body-sm-font-weight);
+  line-height: var(--ds-text-body-sm-line-height);
+  letter-spacing: var(--ds-text-body-sm-letter-spacing);
+}
+
+.ds-selection--md .ds-selection__label {
+  font-family: var(--ds-text-body-md-font-family);
+  font-size: var(--ds-text-body-md-font-size);
+  font-weight: var(--ds-text-body-md-font-weight);
+  line-height: var(--ds-text-body-md-line-height);
+  letter-spacing: var(--ds-text-body-md-letter-spacing);
+}
+
+.ds-selection--lg .ds-selection__label {
+  font-family: var(--ds-text-body-md-font-family);
+  font-size: var(--ds-text-body-md-font-size);
+  font-weight: var(--ds-text-body-md-font-weight);
+  line-height: var(--ds-text-body-md-line-height);
+  letter-spacing: var(--ds-text-body-md-letter-spacing);
+}
+
+/* Required indicator marker */
+.ds-selection__required-marker {
+  color: var(--ds-color-text-error);
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* Feedback container (helper / error) */
+.ds-selection__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-component-selection-shell-feedback-gap);
+  margin-top: var(--ds-component-selection-shell-feedback-gap);
+}
+
+
+/* Locked text.caption role for helper and error */
+.ds-selection__helper {
+  margin: 0;
+  font-family: var(--ds-text-caption-font-family);
+  font-size: var(--ds-text-caption-font-size);
+  font-weight: var(--ds-text-caption-font-weight);
+  line-height: var(--ds-text-caption-line-height);
+  letter-spacing: var(--ds-text-caption-letter-spacing);
+  color: var(--ds-component-selection-shell-helper-text-color-default);
+  word-break: break-word;
+}
+
+.ds-selection--disabled .ds-selection__helper {
+  color: var(--ds-component-selection-shell-helper-text-color-disabled);
+}
+
+.ds-selection__error {
+  margin: 0;
+  font-family: var(--ds-text-caption-font-family);
+  font-size: var(--ds-text-caption-font-size);
+  font-weight: var(--ds-text-caption-font-weight);
+  line-height: var(--ds-text-caption-line-height);
+  letter-spacing: var(--ds-text-caption-letter-spacing);
+  color: var(--ds-component-selection-shell-error-text-color);
+  word-break: break-word;
+}

@@ -1,0 +1,66 @@
+{
+  "$description": "PROVISIONAL / ARCHITECTURE DEMONSTRATION ONLY. NOT AN APPROVED AIRDATA DARK MODE. Structural token mapping to validate theme inversion architecture.",
+  "mode": "dark",
+  "semanticOverrides": {
+    "color": {
+      "background": {
+        "canvas": { "$value": "{color.neutral.950}", "$type": "color" },
+        "default": { "$value": "{color.neutral.900}", "$type": "color" },
+        "subtle": { "$value": "{color.neutral.800}", "$type": "color" },
+        "muted": { "$value": "{color.neutral.700}", "$type": "color" },
+        "inverse": { "$value": "{color.neutral.50}", "$type": "color" },
+        "disabled": { "$value": "{color.neutral.800}", "$type": "color" }
+      },
+      "surface": {
+        "default": { "$value": "{color.neutral.900}", "$type": "color" },
+        "subtle": { "$value": "{color.neutral.800}", "$type": "color" },
+        "raised": { "$value": "{color.neutral.800}", "$type": "color" },
+        "overlay": { "$value": "{color.neutral.800}", "$type": "color" },
+        "sunken": { "$value": "{color.neutral.950}", "$type": "color" },
+        "brandSubtle": { "$value": "{color.neutral.800}", "$type": "color" },
+        "disabled": { "$value": "{color.neutral.800}", "$type": "color" }
+      },
+      "text": {
+        "primary": { "$value": "{color.neutral.50}", "$type": "color" },
+        "secondary": { "$value": "{color.neutral.400}", "$type": "color" },
+        "tertiary": { "$value": "{color.neutral.500}", "$type": "color" },
+        "disabled": { "$value": "{color.neutral.600}", "$type": "color" },
+        "inverse": { "$value": "{color.neutral.950}", "$type": "color" }
+      },
+      "border": {
+        "default": { "$value": "{color.neutral.800}", "$type": "color" },
+        "subtle": { "$value": "{color.neutral.800}", "$type": "color" },
+        "strong": { "$value": "{color.neutral.600}", "$type": "color" },
+        "disabled": { "$value": "{color.neutral.800}", "$type": "color" }
+      },
+      "focus": {
+        "ringOffset": { "$value": "{color.neutral.900}", "$type": "color" }
+      },
+      "action": {
+        "secondary": {
+          "default": { "$value": "{color.neutral.800}", "$type": "color" },
+          "hover": { "$value": "{color.neutral.700}", "$type": "color" },
+          "active": { "$value": "{color.neutral.600}", "$type": "color" },
+          "text": { "$value": "{color.neutral.100}", "$type": "color" },
+          "border": { "$value": "{color.neutral.700}", "$type": "color" },
+          "disabled": { "$value": "{color.neutral.800}", "$type": "color" }
+        },
+        "ghost": {
+          "hover": { "$value": "{color.neutral.800}", "$type": "color" },
+          "active": { "$value": "{color.neutral.700}", "$type": "color" },
+          "text": { "$value": "{color.neutral.200}", "$type": "color" },
+          "disabled": { "$value": "{color.neutral.600}", "$type": "color" }
+        },
+        "destructive": {
+          "subtle": { "$value": "{color.rose.950}", "$type": "color" },
+          "border": { "$value": "{color.rose.800}", "$type": "color" }
+        },
+        "disabled": {
+          "bg": { "$value": "{color.neutral.800}", "$type": "color" },
+          "text": { "$value": "{color.neutral.600}", "$type": "color" },
+          "border": { "$value": "{color.neutral.800}", "$type": "color" }
+        }
+      }
+    }
+  }
+}

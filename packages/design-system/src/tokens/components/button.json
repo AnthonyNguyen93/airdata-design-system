@@ -1,0 +1,125 @@
+{
+  "$description": "Component tokens for Button adhering to the Phase 02A token grammar: component.button.[variant?].[part?].<property>.[state?]",
+  "component": {
+    "button": {
+      "primary": {
+        "background": {
+          "default": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "Primary button fill" },
+          "hover": { "$value": "{color.action.primary.hover}", "$type": "color", "$description": "Primary button hover fill" },
+          "active": { "$value": "{color.action.primary.active}", "$type": "color", "$description": "Primary button active press fill" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.primary.text}", "$type": "color", "$description": "Primary button label text" },
+          "hover": { "$value": "{color.action.primary.text}", "$type": "color", "$description": "Primary button hover text" },
+          "active": { "$value": "{color.action.primary.text}", "$type": "color", "$description": "Primary button active press text" }
+        },
+        "border-color": {
+          "default": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "Primary button border" },
+          "hover": { "$value": "{color.action.primary.hover}", "$type": "color", "$description": "Primary button hover border" },
+          "active": { "$value": "{color.action.primary.active}", "$type": "color", "$description": "Primary button active press border" }
+        }
+      },
+      "secondary": {
+        "background": {
+          "default": { "$value": "{color.action.secondary.default}", "$type": "color", "$description": "Secondary button neutral fill" },
+          "hover": { "$value": "{color.action.secondary.hover}", "$type": "color", "$description": "Secondary button hover fill" },
+          "active": { "$value": "{color.action.secondary.active}", "$type": "color", "$description": "Secondary button active press fill" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.secondary.text}", "$type": "color", "$description": "Secondary button text" },
+          "hover": { "$value": "{color.action.secondary.text}", "$type": "color", "$description": "Secondary button hover text" },
+          "active": { "$value": "{color.action.secondary.text}", "$type": "color", "$description": "Secondary button active press text" }
+        },
+        "border-color": {
+          "default": { "$value": "{color.action.secondary.border}", "$type": "color", "$description": "Secondary button resting border" },
+          "hover": { "$value": "{color.border.strong}", "$type": "color", "$description": "Secondary button hover border" },
+          "active": { "$value": "{color.border.strong}", "$type": "color", "$description": "Secondary button active press border" }
+        }
+      },
+      "subtle": {
+        "background": {
+          "default": { "$value": "{color.background.subtle}", "$type": "color", "$description": "Subtle button resting background" },
+          "hover": { "$value": "{color.action.secondary.hover}", "$type": "color", "$description": "Subtle button hover background" },
+          "active": { "$value": "{color.action.secondary.active}", "$type": "color", "$description": "Subtle button active press background" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.text.primary}", "$type": "color", "$description": "Subtle button resting text" },
+          "hover": { "$value": "{color.text.primary}", "$type": "color", "$description": "Subtle button hover text" },
+          "active": { "$value": "{color.text.primary}", "$type": "color", "$description": "Subtle button active press text" }
+        },
+        "border-color": {
+          "default": { "$value": "transparent", "$type": "color", "$description": "Subtle button border" },
+          "hover": { "$value": "transparent", "$type": "color", "$description": "Subtle button hover border" },
+          "active": { "$value": "transparent", "$type": "color", "$description": "Subtle button active press border" }
+        }
+      },
+      "ghost": {
+        "background": {
+          "default": { "$value": "transparent", "$type": "color", "$description": "Ghost button transparent resting background" },
+          "hover": { "$value": "{color.action.ghost.hover}", "$type": "color", "$description": "Ghost button hover background" },
+          "active": { "$value": "{color.action.ghost.active}", "$type": "color", "$description": "Ghost button active press background" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.ghost.text}", "$type": "color", "$description": "Ghost button resting text" },
+          "hover": { "$value": "{color.text.primary}", "$type": "color", "$description": "Ghost button hover text" },
+          "active": { "$value": "{color.text.primary}", "$type": "color", "$description": "Ghost button active press text" }
+        },
+        "border-color": {
+          "default": { "$value": "transparent", "$type": "color", "$description": "Ghost button border" },
+          "hover": { "$value": "transparent", "$type": "color", "$description": "Ghost button hover border" },
+          "active": { "$value": "transparent", "$type": "color", "$description": "Ghost button active press border" }
+        }
+      },
+      "danger": {
+        "background": {
+          "default": { "$value": "{color.action.destructive.default}", "$type": "color", "$description": "Danger button destructive red fill" },
+          "hover": { "$value": "{color.action.destructive.hover}", "$type": "color", "$description": "Danger button hover fill" },
+          "active": { "$value": "{color.action.destructive.active}", "$type": "color", "$description": "Danger button active press fill" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.destructive.text}", "$type": "color", "$description": "Danger button label text" },
+          "hover": { "$value": "{color.action.destructive.text}", "$type": "color", "$description": "Danger button hover text" },
+          "active": { "$value": "{color.action.destructive.text}", "$type": "color", "$description": "Danger button active press text" }
+        },
+        "border-color": {
+          "default": { "$value": "{color.action.destructive.default}", "$type": "color", "$description": "Danger button border" },
+          "hover": { "$value": "{color.action.destructive.hover}", "$type": "color", "$description": "Danger button hover border" },
+          "active": { "$value": "{color.action.destructive.active}", "$type": "color", "$description": "Danger button active press border" }
+        }
+      },
+      "disabled": {
+        "background": { "$value": "{color.action.disabled.bg}", "$type": "color", "$description": "Disabled button fill" },
+        "text-color": { "$value": "{color.action.disabled.text}", "$type": "color", "$description": "Disabled button text" },
+        "border-color": { "$value": "{color.action.disabled.border}", "$type": "color", "$description": "Disabled button border" }
+      },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Universal button border thickness" },
+      "radius": {
+        "sm": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Corner radius for sm button" },
+        "md": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Corner radius for md button" },
+        "lg": { "$value": "{theme.radius.lg}", "$type": "borderRadius", "$description": "Corner radius for lg button" }
+      },
+      "height": {
+        "sm": { "$value": "{space.32}", "$type": "spacing", "$description": "Visual height for sm button (32px / 2rem)" },
+        "md": { "$value": "{space.40}", "$type": "spacing", "$description": "Visual height for md button (40px / 2.5rem)" },
+        "lg": { "$value": "{space.48}", "$type": "spacing", "$description": "Visual height for lg button (48px / 3rem)" }
+      },
+      "padding-inline": {
+        "sm": { "$value": "{space.12}", "$type": "spacing", "$description": "Horizontal internal padding for sm button" },
+        "md": { "$value": "{space.16}", "$type": "spacing", "$description": "Horizontal internal padding for md button" },
+        "lg": { "$value": "{space.24}", "$type": "spacing", "$description": "Horizontal internal padding for lg button" }
+      },
+      "gap": {
+        "sm": { "$value": "{space.8}", "$type": "spacing", "$description": "Slot gap between icons and label in sm button" },
+        "md": { "$value": "{space.8}", "$type": "spacing", "$description": "Slot gap between icons and label in md button" },
+        "lg": { "$value": "{space.12}", "$type": "spacing", "$description": "Slot gap between icons and label in lg button" }
+      },
+      "icon-size": {
+        "sm": { "$value": "{space.16}", "$type": "spacing", "$description": "Icon bounding box inside sm button (16px)" },
+        "md": { "$value": "{space.16}", "$type": "spacing", "$description": "Icon bounding box inside md button (16px)" },
+        "lg": { "$value": "{space.20}", "$type": "spacing", "$description": "Icon bounding box inside lg button (20px)" }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Button interaction transition duration (100ms)" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Button interaction transition curve" }
+    }
+  }
+}

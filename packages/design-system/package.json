@@ -1,0 +1,74 @@
+{
+  "name": "@airdata/design-system",
+  "version": "0.1.0",
+  "description": "Production-grade, multi-product token-based Design System for Airdata",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "style": "dist/css/tokens.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js",
+      "require": "./dist/components/index.js"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./css/primitives": "./dist/css/primitives.css",
+    "./css/semantic": "./dist/css/semantic.css",
+    "./css/themes": "./dist/css/themes.css",
+    "./css/components": "./dist/css/components.css",
+    "./tokens": "./dist/ts/tokens.js",
+    "./figma": "./dist/figma/figma-variables.json"
+  },
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.js",
+    "build:components": "tsc && node scripts/copy-component-css.js",
+    "build": "npm run build:tokens && npm run build:components",
+    "audit:typography": "node scripts/verify-typography.js",
+    "audit:spacing": "node scripts/verify-spacing.js",
+    "audit:radius": "node scripts/verify-radius.js",
+    "audit:elevation": "node scripts/verify-elevation.js",
+    "audit:layout": "node scripts/verify-layout.js",
+    "audit:motion": "node scripts/verify-motion.js",
+    "audit:component-foundation": "node scripts/verify-component-foundation.js",
+    "audit:button": "node scripts/verify-button.js",
+    "audit:input-textarea": "node scripts/verify-input-textarea.js",
+    "audit:selection-controls": "node scripts/verify-selection-controls.js",
+    "audit:select": "node scripts/verify-select.js",
+    "audit:combobox": "node scripts/verify-combobox.js",
+    "audit:control-contrast": "node scripts/verify-control-contrast.js",
+    "audit:feedback-status": "node scripts/verify-feedback-status.js",
+    "test": "node scripts/build-tokens.js --validate-only && npm run build:components && node scripts/verify-typography.js && node scripts/verify-spacing.js && node scripts/verify-radius.js && node scripts/verify-elevation.js && node scripts/verify-layout.js && node scripts/verify-motion.js && node scripts/verify-component-foundation.js && node scripts/verify-button.js && node scripts/verify-input-textarea.js && node scripts/verify-selection-controls.js && node scripts/verify-select.js && node scripts/verify-control-contrast.js && node scripts/verify-combobox.js && node scripts/verify-feedback-status.js"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "airdata",
+    "multi-theme",
+    "css-variables",
+    "react",
+    "button",
+    "icon-button"
+  ],
+  "author": "Airdata Architecture Team",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "clsx": "^2.1.1"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.6.2"
+  }
+}

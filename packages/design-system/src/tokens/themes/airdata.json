@@ -1,0 +1,106 @@
+{
+  "$description": "Airdata Corporate Theme. Explicitly maps corporate brand green (#16610E) to semantic brand and primary action roles.",
+  "theme": {
+    "name": "airdata",
+    "brand": {
+      "primary": {
+        "$value": "{brand.airdata.green}",
+        "$type": "color",
+        "$description": "Airdata corporate green #16610E mapped as primary brand role"
+      },
+      "primaryHover": {
+        "$value": "{brand.airdata.green-800}",
+        "$type": "color",
+        "$description": "Darker hover state for primary action"
+      },
+      "primaryActive": {
+        "$value": "{brand.airdata.green-900}",
+        "$type": "color",
+        "$description": "Pressed / active state"
+      },
+      "primarySubtle": {
+        "$value": "{brand.airdata.green-50}",
+        "$type": "color",
+        "$description": "Light brand tinted background"
+      },
+      "primaryBorder": {
+        "$value": "{brand.airdata.green-300}",
+        "$type": "color",
+        "$description": "Subtle brand border"
+      },
+      "onPrimary": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "High-contrast text on solid Airdata green surfaces"
+      },
+      "focus": {
+        "$value": "{brand.airdata.green}",
+        "$type": "color",
+        "$description": "Independent accessible keyboard focus indicator role (evaluated 7.64:1 AAA on white surfaces)"
+      }
+    },
+    "typography": {
+      "family": {
+        "sans": {
+          "$value": "{font.family.sans}",
+          "$type": "fontFamily",
+          "$description": "Airdata corporate theme primary sans-serif font role"
+        },
+        "mono": {
+          "$value": "{font.family.mono}",
+          "$type": "fontFamily",
+          "$description": "Airdata corporate theme monospace font role"
+        }
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "{radius.0}",
+        "$type": "borderRadius",
+        "$description": "Airdata corporate square / no curvature role"
+      },
+      "sm": {
+        "$value": "{radius.4}",
+        "$type": "borderRadius",
+        "$description": "Airdata corporate restrained / compact curvature role"
+      },
+      "md": {
+        "$value": "{radius.8}",
+        "$type": "borderRadius",
+        "$description": "Airdata corporate standard product curvature role"
+      },
+      "lg": {
+        "$value": "{radius.12}",
+        "$type": "borderRadius",
+        "$description": "Airdata corporate prominent / expressive curvature role"
+      },
+      "full": {
+        "$value": "{radius.full}",
+        "$type": "borderRadius",
+        "$description": "Airdata corporate maximum curvature capability (capsule on rectangles, circular on square elements)"
+      }
+    },
+    "elevation": {
+      "none": {
+        "$value": "{shadow.0}",
+        "$type": "boxShadow",
+        "$description": "Airdata corporate zero elevation / flat surface"
+      },
+      "low": {
+        "$value": "{shadow.1}",
+        "$type": "boxShadow",
+        "$description": "Airdata corporate low elevation for subtle raised surfaces"
+      },
+      "medium": {
+        "$value": "{shadow.2}",
+        "$type": "boxShadow",
+        "$description": "Airdata corporate medium elevation for floating surfaces and menus"
+      },
+      "high": {
+        "$value": "{shadow.3}",
+        "$type": "boxShadow",
+        "$description": "Airdata corporate high elevation for modal dialogs and overlay sheets"
+      }
+    }
+  }
+}

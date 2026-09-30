@@ -1,0 +1,377 @@
+{
+  "$description": "Semantic color tokens describing purpose and intent. All values reference primitives or theme contracts. Never contains raw hex codes.",
+  "color": {
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.900}",
+        "$type": "color",
+        "$description": "Primary high-contrast body and title text (17.85:1 contrast on white)"
+      },
+      "secondary": {
+        "$value": "{color.neutral.600}",
+        "$type": "color",
+        "$description": "Supporting copy, secondary descriptions, metadata (7.58:1 contrast on white - WCAG AAA)"
+      },
+      "tertiary": {
+        "$value": "{color.neutral.500}",
+        "$type": "color",
+        "$description": "Muted / tertiary helper text, hints, minor captions (4.76:1 contrast on white - WCAG AA compliant)"
+      },
+      "disabled": {
+        "$value": "{color.neutral.400}",
+        "$type": "color",
+        "$description": "Non-interactive or disabled text elements (exempt from WCAG AA, distinguishable from active text)"
+      },
+      "inverse": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "High-contrast text rendered against dark or high-contrast inverse surfaces"
+      },
+      "brand": {
+        "$value": "{theme.brand.primary}",
+        "$type": "color",
+        "$description": "Text rendered in active theme brand color (Airdata green #16610E has 7.64:1 AAA contrast on white)"
+      },
+      "onBrand": {
+        "$value": "{theme.brand.onPrimary}",
+        "$type": "color",
+        "$description": "Text placed directly on top of solid brand-colored surfaces"
+      },
+      "success": {
+        "$value": "{color.emerald.800}",
+        "$type": "color",
+        "$description": "Accessible success text for inline alerts and messages (7.29:1 on subtle, 7.94:1 on white)"
+      },
+      "warning": {
+        "$value": "{color.amber.800}",
+        "$type": "color",
+        "$description": "Accessible warning text for inline alerts and messages (6.84:1 on subtle, 7.37:1 on white)"
+      },
+      "error": {
+        "$value": "{color.rose.800}",
+        "$type": "color",
+        "$description": "Accessible error text for inline form validation and critical alerts (7.30:1 on subtle, 8.16:1 on white)"
+      },
+      "info": {
+        "$value": "{color.sky.800}",
+        "$type": "color",
+        "$description": "Accessible info text for tips and system announcements (7.09:1 on subtle, 7.76:1 on white)"
+      }
+    },
+    "background": {
+      "canvas": {
+        "$value": "{color.neutral.50}",
+        "$type": "color",
+        "$description": "App shell background behind cards and layout containers"
+      },
+      "default": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "Base full-bleed background for standard page sections"
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Subtly shaded background regions, alternating striping, or sidebar chrome"
+      },
+      "muted": {
+        "$value": "{color.neutral.200}",
+        "$type": "color",
+        "$description": "Muted and inactive content blocks"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}",
+        "$type": "color",
+        "$description": "Dark canvas regions, tooltips, high-contrast banner bars"
+      },
+      "disabled": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Background for disabled structural regions"
+      },
+      "controlOff": {
+        "$value": "{color.neutral.500}",
+        "$type": "color",
+        "$description": "Background fill for off/resting interactive controls (e.g. switch track off-state, providing >= 3:1 non-text contrast against surfaces and white thumbs)"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "Primary card, modal, or panel surface sitting on top of canvas"
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}",
+        "$type": "color",
+        "$description": "Secondary or alternating row surface within tables or list views"
+      },
+      "raised": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "Elevated card surface with shadow"
+      },
+      "overlay": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "Dropdown menus, popovers, floating dialogs"
+      },
+      "sunken": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Inset or visually recessed regions."
+      },
+      "brandSubtle": {
+        "$value": "{theme.brand.primarySubtle}",
+        "$type": "color",
+        "$description": "Tinted brand container surface for active navigation, selection highlights, and brand badges"
+      },
+      "disabled": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Disabled container surfaces"
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$value": "{color.alpha.neutral-900-50}",
+        "$type": "color",
+        "$description": "Semi-transparent backdrop overlay behind modal dialogs and slide-over drawers"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.200}",
+        "$type": "color",
+        "$description": "Standard border for cards, dividers, and structural containers"
+      },
+      "control": {
+        "$value": "{color.neutral.500}",
+        "$type": "color",
+        "$description": "Accessible resting border for interactive form-control boundaries (Input, Textarea, Select, Checkbox, Radio, Switch track)"
+      },
+      "controlHover": {
+        "$value": "{color.neutral.600}",
+        "$type": "color",
+        "$description": "Accessible hover border for interactive form-control boundaries"
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}",
+        "$type": "color",
+        "$description": "Faint inner dividers, hairline rules, and table row borders"
+      },
+      "strong": {
+        "$value": "{color.neutral.400}",
+        "$type": "color",
+        "$description": "High-emphasis borders, active tabs, header dividers, data grid column borders"
+      },
+      "focus": {
+        "$value": "{theme.brand.focus}",
+        "$type": "color",
+        "$description": "Accessible keyboard focus rings"
+      },
+      "disabled": {
+        "$value": "{color.neutral.200}",
+        "$type": "color",
+        "$description": "Border for disabled interactive elements"
+      },
+      "error": {
+        "$value": "{color.rose.600}",
+        "$type": "color",
+        "$description": "Border for invalid form inputs and failed validation states"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{theme.brand.focus}",
+        "$type": "color",
+        "$description": "Primary keyboard focus indicator ring"
+      },
+      "ringOffset": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "High-contrast separation gap between focused control and focus ring"
+      },
+      "ringInverse": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "High-contrast focus ring for interactive elements placed on dark or brand-colored surfaces"
+      }
+    },
+    "action": {
+      "primary": {
+        "default": {
+          "$value": "{theme.brand.primary}",
+          "$type": "color",
+          "$description": "Primary action fill - supplied by active theme"
+        },
+        "hover": {
+          "$value": "{theme.brand.primaryHover}",
+          "$type": "color",
+          "$description": "Primary action hover state"
+        },
+        "active": {
+          "$value": "{theme.brand.primaryActive}",
+          "$type": "color",
+          "$description": "Primary action pressed/active state"
+        },
+        "text": {
+          "$value": "{theme.brand.onPrimary}",
+          "$type": "color",
+          "$description": "Text rendered inside solid primary action button"
+        },
+        "subtle": {
+          "$value": "{theme.brand.primarySubtle}",
+          "$type": "color",
+          "$description": "Subtle brand tint for light primary button variant or chip"
+        },
+        "disabled": {
+          "$value": "{color.neutral.100}",
+          "$type": "color",
+          "$description": "Background fill for disabled primary action"
+        }
+      },
+      "secondary": {
+        "default": {
+          "$value": "{color.neutral.100}",
+          "$type": "color",
+          "$description": "Neutral secondary button fill (independent of brand color)"
+        },
+        "hover": {
+          "$value": "{color.neutral.200}",
+          "$type": "color",
+          "$description": "Secondary button hover fill"
+        },
+        "active": {
+          "$value": "{color.neutral.300}",
+          "$type": "color",
+          "$description": "Secondary button pressed fill"
+        },
+        "text": {
+          "$value": "{color.neutral.800}",
+          "$type": "color",
+          "$description": "Secondary button readable label text"
+        },
+        "border": {
+          "$value": "{color.neutral.300}",
+          "$type": "color",
+          "$description": "Secondary button subtle border"
+        },
+        "disabled": {
+          "$value": "{color.neutral.100}",
+          "$type": "color",
+          "$description": "Disabled secondary action fill"
+        }
+      },
+      "ghost": {
+        "hover": {
+          "$value": "{color.neutral.100}",
+          "$type": "color",
+          "$description": "Ghost button hover background"
+        },
+        "active": {
+          "$value": "{color.neutral.200}",
+          "$type": "color",
+          "$description": "Ghost button active background"
+        },
+        "text": {
+          "$value": "{color.neutral.700}",
+          "$type": "color",
+          "$description": "Ghost button text color"
+        },
+        "disabled": {
+          "$value": "{color.neutral.400}",
+          "$type": "color",
+          "$description": "Disabled ghost button text"
+        }
+      },
+      "destructive": {
+        "default": {
+          "$value": "{color.rose.600}",
+          "$type": "color",
+          "$description": "Destructive / dangerous action fill (independent of brand)"
+        },
+        "hover": {
+          "$value": "{color.rose.700}",
+          "$type": "color",
+          "$description": "Destructive action hover fill"
+        },
+        "active": {
+          "$value": "{color.rose.800}",
+          "$type": "color",
+          "$description": "Destructive action pressed fill"
+        },
+        "subtle": {
+          "$value": "{color.rose.50}",
+          "$type": "color",
+          "$description": "Destructive subtle tint for secondary delete buttons"
+        },
+        "text": {
+          "$value": "{color.neutral.0}",
+          "$type": "color",
+          "$description": "White text on solid destructive action (4.70:1 contrast)"
+        },
+        "border": {
+          "$value": "{color.rose.200}",
+          "$type": "color",
+          "$description": "Border for outlined destructive action"
+        },
+        "disabled": {
+          "$value": "{color.neutral.100}",
+          "$type": "color",
+          "$description": "Disabled destructive button fill"
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$value": "{color.neutral.100}",
+          "$type": "color",
+          "$description": "Universal disabled interactive background fill"
+        },
+        "text": {
+          "$value": "{color.neutral.400}",
+          "$type": "color",
+          "$description": "Universal disabled interactive text"
+        },
+        "border": {
+          "$value": "{color.neutral.200}",
+          "$type": "color",
+          "$description": "Universal disabled interactive border"
+        }
+      }
+    },
+    "feedback": {
+      "success": {
+        "default": { "$value": "{color.emerald.600}", "$type": "color", "$description": "Success icon and strong status indicator" },
+        "solid": { "$value": "{color.emerald.700}", "$type": "color", "$description": "Solid success background meeting >= 4.5:1 text contrast with white (5.48:1)" },
+        "subtle": { "$value": "{color.emerald.50}", "$type": "color", "$description": "Success banner and toast background" },
+        "text": { "$value": "{color.emerald.800}", "$type": "color", "$description": "Success message text (7.29:1 AAA contrast)" },
+        "border": { "$value": "{color.emerald.200}", "$type": "color", "$description": "Success border" },
+        "icon": { "$value": "{color.emerald.600}", "$type": "color", "$description": "Success standalone icon fill" }
+      },
+      "warning": {
+        "default": { "$value": "{color.amber.500}", "$type": "color", "$description": "Warning icon and status indicator" },
+        "subtle": { "$value": "{color.amber.50}", "$type": "color", "$description": "Warning banner and alert background" },
+        "text": { "$value": "{color.amber.800}", "$type": "color", "$description": "Warning message text (6.84:1 AA contrast)" },
+        "border": { "$value": "{color.amber.200}", "$type": "color", "$description": "Warning border" },
+        "icon": { "$value": "{color.amber.600}", "$type": "color", "$description": "Warning standalone icon fill" }
+      },
+      "error": {
+        "default": { "$value": "{color.rose.600}", "$type": "color", "$description": "Error icon and critical status indicator" },
+        "solid": { "$value": "{color.rose.700}", "$type": "color", "$description": "Solid error background meeting >= 4.5:1 text contrast with white (6.27:1)" },
+        "subtle": { "$value": "{color.rose.50}", "$type": "color", "$description": "Error banner and alert background" },
+        "text": { "$value": "{color.rose.800}", "$type": "color", "$description": "Error message text (7.30:1 AAA contrast)" },
+        "border": { "$value": "{color.rose.200}", "$type": "color", "$description": "Error border" },
+        "icon": { "$value": "{color.rose.600}", "$type": "color", "$description": "Error standalone icon fill" }
+      },
+      "info": {
+        "default": { "$value": "{color.sky.600}", "$type": "color", "$description": "Info icon and informative indicator" },
+        "solid": { "$value": "{color.sky.700}", "$type": "color", "$description": "Solid info background meeting >= 4.5:1 text contrast with white (5.93:1)" },
+        "subtle": { "$value": "{color.sky.50}", "$type": "color", "$description": "Info banner and notice background" },
+        "text": { "$value": "{color.sky.800}", "$type": "color", "$description": "Info message text (7.09:1 AAA contrast)" },
+        "border": { "$value": "{color.sky.200}", "$type": "color", "$description": "Info border" },
+        "icon": { "$value": "{color.sky.600}", "$type": "color", "$description": "Info standalone icon fill" }
+      }
+    }
+  }
+}

@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02F Combobox QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/_internal/FieldShell.css">
+  <link rel="stylesheet" href="../dist/components/Input/Input.css">
+  <link rel="stylesheet" href="../dist/components/Select/Select.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/Combobox/Combobox.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: var(--ds-primitive-space-4, 0.25rem) var(--ds-primitive-space-12, 0.75rem);
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-xl-font-size, 1.875rem);
+      font-weight: var(--ds-text-heading-xl-font-weight, 700);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: var(--ds-primitive-font-size-md, 1rem);
+      color: var(--ds-color-text-secondary, #475569);
+      max-width: 800px;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      box-shadow: var(--ds-theme-elevation-low, 0 1px 3px rgba(15, 23, 42, 0.06));
+    }
+
+    .qa-section--subtle {
+      background: var(--ds-color-surface-subtle, #F8FAFC);
+    }
+
+    .qa-section-title {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-md-font-size, 1.25rem);
+      font-weight: var(--ds-text-heading-md-font-weight, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-section-desc {
+      margin: 0 0 var(--ds-primitive-space-20, 1.25rem) 0;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--ds-primitive-space-24, 1.5rem);
+      align-items: start;
+    }
+
+    .qa-card {
+      padding: var(--ds-primitive-space-16, 1rem);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      background: var(--ds-color-surface-default, #FFFFFF);
+    }
+
+    .qa-card-title {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-color-text-tertiary, #64748B);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+    }
+
+    .qa-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-primitive-space-16, 1rem);
+      align-items: flex-end;
+      margin-bottom: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .qa-form-row > * {
+      flex: 1 1 200px;
+    }
+
+    .qa-container-375 {
+      max-width: 375px;
+      margin: 0 auto;
+      border: 2px dashed var(--ds-theme-brand-primary, #16610E);
+      padding: var(--ds-primitive-space-16, 1rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      background: var(--ds-color-surface-default, #FFFFFF);
+    }
+
+    /* Simulation of open popup in static specimens */
+    .qa-static-popup-container {
+      position: relative;
+      margin-bottom: 220px;
+    }
+
+    .qa-flipped-popup-container {
+      position: relative;
+      margin-top: 220px;
+    }
+
+    #qa-preflight-banner {
+      display: none;
+      background: #FEE2E2;
+      border: 2px solid #EF4444;
+      color: #B91C1C;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div id="qa-preflight-banner"></div>
+
+  <header class="qa-header">
+    <span class="qa-badge">Airdata Design System — Phase 02F</span>
+    <h1>Combobox / Autocomplete Component QA Gallery</h1>
+    <p class="qa-subtitle">
+      Comprehensive visual verification gallery across 21 rigorous specimens: canonical size tiers, active/selected option distinction, zero-layout-shift rings, Vietnamese NFC filtering, native constraint validation, form serialization, 375px mobile viewport, viewport-aware popup flipping, and Windows High Contrast Mode (forced-colors).
+    </p>
+  </header>
+
+  <!-- 1. SM / MD / LG Canonical Size Tiers -->
+  <section class="qa-section" id="specimen-sizes">
+    <h2 class="qa-section-title">1. Canonical Size Vocabulary (sm: 32px, md: 40px, lg: 48px)</h2>
+    <p class="qa-section-desc">Consistent height and alignment with Button, Input, and Select controls.</p>
+    <div class="qa-grid">
+      <!-- sm: 32px -->
+      <div class="qa-card">
+        <div class="qa-card-title">Size: sm (32px control, 32px options)</div>
+        <div class="ds-field ds-field--sm">
+          <label for="cb-size-sm" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay khởi hành (sm)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--sm">
+            <input
+              id="cb-size-sm"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--sm"
+              value="Hà Nội (HAN)"
+              placeholder="Chọn sân bay"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text" id="cb-size-sm-helper">Chiều cao điều khiển: 32px</p>
+        </div>
+      </div>
+
+      <!-- md: 40px -->
+      <div class="qa-card">
+        <div class="qa-card-title">Size: md (40px default)</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-size-md" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay khởi hành (md)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-size-md"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="TP. Hồ Chí Minh (SGN)"
+              placeholder="Chọn sân bay"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text" id="cb-size-md-helper">Chiều cao điều khiển: 40px (chuẩn enterprise)</p>
+        </div>
+      </div>
+
+      <!-- lg: 48px -->
+      <div class="qa-card">
+        <div class="qa-card-title">Size: lg (48px touch-friendly)</div>
+        <div class="ds-field ds-field--lg">
+          <label for="cb-size-lg" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay khởi hành (lg)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--lg">
+            <input
+              id="cb-size-lg"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--lg"
+              value="Đà Nẵng (DAD)"
+              placeholder="Chọn sân bay"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text" id="cb-size-lg-helper">Chiều cao điều khiển: 48px</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-6. Option States & Visual Differentiation -->
+  <section class="qa-section" id="specimen-states">
+    <h2 class="qa-section-title">2–6. Resting Selected, Open Popup, Active, Selected, and Active + Selected</h2>
+    <p class="qa-section-desc">Active option uses a 2px inset controlHover ring with zero layout shift. Selected option uses brand-subtle background with checkmark icon.</p>
+    <div class="qa-grid">
+      <!-- 2. Resting Selected -->
+      <div class="qa-card">
+        <div class="qa-card-title">2. Resting Selected (Popup Closed)</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-resting" class="ds-field__label">
+            <span class="ds-field__label-text">Điểm đến đã chọn</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-resting"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Hà Nội — Sân bay Quốc tế Nội Bài (HAN)"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text">Trạng thái nghỉ: hiển thị chính xác nhãn option đã chọn</p>
+        </div>
+      </div>
+
+      <!-- 3, 4. Open Popup with Selected and Active -->
+      <div class="qa-card qa-static-popup-container">
+        <div class="qa-card-title">3, 4. Open Popup: Selected (checkmark) & Active (inset ring)</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-open-states" class="ds-field__label">
+            <span class="ds-field__label-text">Chọn trạm trung chuyển (Selected & Active)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-open-states"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="cb-open-states-listbox"
+              aria-activedescendant="opt-sgn"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Hà Nội"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" style="transform: rotate(180deg);" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+
+            <!-- Popup Menu Container -->
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="cb-open-states-listbox" role="listbox" class="ds-combobox__listbox">
+                <!-- Selected only -->
+                <div role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected">
+                  <span class="ds-combobox__option-text">Hà Nội (HAN) — Trạng thái: SELECTED (Nền xanh nhạt + Checkmark)</span>
+                  <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+
+                <!-- Active only (keyboard focused) -->
+                <div id="opt-sgn" role="option" aria-selected="false" class="ds-combobox__option ds-combobox__option--active">
+                  <span class="ds-combobox__option-text">TP. Hồ Chí Minh (SGN) — Trạng thái: ACTIVE (Viền inset xám đậm)</span>
+                </div>
+
+                <!-- Normal unselected unactive -->
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Cam Ranh / Nha Trang (CXR) — Trạng thái: DEFAULT</span>
+                </div>
+
+                <!-- 8. Disabled Option -->
+                <div role="option" aria-selected="false" aria-disabled="true" class="ds-combobox__option ds-combobox__option--disabled">
+                  <span class="ds-combobox__option-text">Vân Đồn (VDO) — Trạng thái: DISABLED (Bỏ qua khi điều hướng phím)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Popup mở: hiển thị option được chọn (selected) và option đang active riêng biệt</p>
+        </div>
+      </div>
+
+      <!-- 5, 6. Open Popup with Active + Selected Combined -->
+      <div class="qa-card qa-static-popup-container">
+        <div class="qa-card-title">5, 6. Open Popup: Active + Selected Combined State</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-open-active-selected" class="ds-field__label">
+            <span class="ds-field__label-text">Chọn trạm trung chuyển (Active + Selected)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-open-active-selected"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="cb-open-active-selected-listbox"
+              aria-activedescendant="opt-active-selected-dad"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Đà Nẵng"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" style="transform: rotate(180deg);" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+
+            <!-- Popup Menu Container -->
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="cb-open-active-selected-listbox" role="listbox" class="ds-combobox__listbox">
+                <!-- Active + Selected combined -->
+                <div id="opt-active-selected-dad" role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected ds-combobox__option--active">
+                  <span class="ds-combobox__option-text">Đà Nẵng (DAD) — Trạng thái: ACTIVE + SELECTED (Nền xanh + Viền inset)</span>
+                  <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+
+                <!-- Normal unselected unactive -->
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Phú Quốc (PQC) — Trạng thái: DEFAULT</span>
+                </div>
+
+                <!-- Normal unselected unactive -->
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Hải Phòng (HPH) — Trạng thái: DEFAULT</span>
+                </div>
+
+                <!-- Disabled Option -->
+                <div role="option" aria-selected="false" aria-disabled="true" class="ds-combobox__option ds-combobox__option--disabled">
+                  <span class="ds-combobox__option-text">Điện Biên (DIN) — Trạng thái: DISABLED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Popup mở: mục vừa đang chọn vừa active duy nhất, kết hợp nền xanh và viền inset</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 & 9. Filtering and Empty Results -->
+  <section class="qa-section" id="specimen-filtering">
+    <h2 class="qa-section-title">7 & 9. Vietnamese NFC Filtering and Empty Results (role="status")</h2>
+    <p class="qa-section-desc">Hỗ trợ đầy đủ tiếng Việt có dấu chuẩn Unicode NFC; thông báo không tìm thấy kết quả đóng vai trò role="status" lịch sự.</p>
+    <div class="qa-grid">
+      <!-- 7. Filtering In Progress -->
+      <div class="qa-card qa-static-popup-container">
+        <div class="qa-card-title">7. Filtering: Gõ "phú" (NFC matches Phú Quốc)</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-filter" class="ds-field__label">
+            <span class="ds-field__label-text">Tìm kiếm đường bay nội địa</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-filter"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="cb-filter-listbox"
+              aria-activedescendant="opt-filter-pqc"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="phú"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="cb-filter-listbox" role="listbox" class="ds-combobox__listbox">
+                <div id="opt-filter-pqc" role="option" aria-selected="false" class="ds-combobox__option ds-combobox__option--active">
+                  <span class="ds-combobox__option-text">Phú Quốc (PQC)</span>
+                </div>
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Phú Bài / Huế (HUI)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Khớp chuỗi con tiếng Việt vi-VN chuẩn xác</p>
+        </div>
+      </div>
+
+      <!-- 9. Empty Results -->
+      <div class="qa-card qa-static-popup-container">
+        <div class="qa-card-title">9. Empty Results: Gõ "xyz không tồn tại"</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-empty" class="ds-field__label">
+            <span class="ds-field__label-text">Tìm kiếm mã IATA</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-empty"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="cb-empty-listbox"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="xyz không tồn tại"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="cb-empty-listbox" role="listbox" class="ds-combobox__listbox"></div>
+              <div class="ds-combobox__empty" role="status" aria-live="polite">
+                Không tìm thấy kết quả phù hợp
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Duy trì DOM listbox rỗng, hiển thị thông báo với role="status"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10, 11, 12, 13. Validation & Disabled States -->
+  <section class="qa-section" id="specimen-validation">
+    <h2 class="qa-section-title">10–13. Validation, Required, Invalid + Focus, and Disabled Combobox</h2>
+    <p class="qa-section-desc">Quản lý tính hợp lệ qua Constraint Validation API trên input trực tiếp; vòng viền xanh 2px và viền đỏ cùng tồn tại.</p>
+    <div class="qa-grid">
+      <!-- 10. Required empty before validation -->
+      <div class="qa-card">
+        <div class="qa-card-title">10. Required Empty Trước Submit (Không báo đỏ)</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-req-empty" class="ds-field__label">
+            <span class="ds-field__label-text">Điểm khởi hành bắt buộc</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-req-empty"
+              type="text"
+              role="combobox"
+              required
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md"
+              placeholder="Chọn điểm bắt buộc"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text">Chưa tương tác: viền bình thường, không hiển thị lỗi sớm</p>
+        </div>
+      </div>
+
+      <!-- 11. Native Invalid After Submit -->
+      <div class="qa-card">
+        <div class="qa-card-title">11. Native Invalid Sau Khi Submit Rỗng</div>
+        <div class="ds-field ds-field--md ds-field--invalid">
+          <label for="cb-invalid-submit" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay quá cảnh</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-invalid-submit"
+              type="text"
+              role="combobox"
+              required
+              aria-invalid="true"
+              aria-describedby="cb-invalid-submit-error"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md ds-combobox__control--invalid"
+              placeholder="Chưa chọn sân bay"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__error-message" id="cb-invalid-submit-error">Vui lòng chọn một điểm dừng trong danh sách.</p>
+        </div>
+      </div>
+
+      <!-- 12. Invalid + Focus Coexistence -->
+      <div class="qa-card">
+        <div class="qa-card-title">12. Invalid + Focus Coexistence</div>
+        <div class="ds-field ds-field--md ds-field--invalid">
+          <label for="cb-invalid-focus" class="ds-field__label">
+            <span class="ds-field__label-text">Điểm đến có lỗi nhập liệu</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-invalid-focus"
+              type="text"
+              role="combobox"
+              aria-invalid="true"
+              aria-describedby="cb-invalid-focus-error"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              style="outline: 2px solid var(--ds-color-focus-ring, #2E8540); outline-offset: 2px;"
+              class="ds-combobox__control ds-combobox__control--md ds-combobox__control--invalid"
+              value="Văn bản chưa commit"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__error-message" id="cb-invalid-focus-error">Viền đỏ cảnh báo kết hợp vòng focus xanh lá ngoài 2px</p>
+        </div>
+      </div>
+
+      <!-- 13. Disabled Combobox -->
+      <div class="qa-card">
+        <div class="qa-card-title">13. Disabled Combobox Toàn Phần</div>
+        <div class="ds-field ds-field--md ds-field--disabled">
+          <label for="cb-disabled" class="ds-field__label">
+            <span class="ds-field__label-text">Chuyến bay cố định (Bị khóa)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-disabled"
+              type="text"
+              role="combobox"
+              disabled
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md ds-combobox__control--disabled"
+              value="Hà Nội (HAN) — Không thể thay đổi"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text">Khóa hoàn toàn con trỏ, phím, click, và chevron</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 & 15. Long Labels and Options -->
+  <section class="qa-section" id="specimen-long-text">
+    <h2 class="qa-section-title">14 & 15. Vietnamese Long Labels and Option Truncation</h2>
+    <p class="qa-section-desc">Kiểm tra khả năng chịu tải nhãn tiếng Việt dài nhiều dòng và option dài có dấu chấm lửng (ellipsis) không tràn layout.</p>
+    <div class="qa-grid">
+      <div class="qa-card">
+        <div class="qa-card-title">14. Nhãn tiếng Việt chuyên ngành hàng không nhiều dòng</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-long-label" class="ds-field__label">
+            <span class="ds-field__label-text">Cảng hàng không quốc tế tiếp nhận tàu bay thân rộng chuyên chở hàng hóa nguy hiểm theo quy chuẩn Cục Hàng không Việt Nam</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-long-label"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Cảng hàng không quốc tế Nội Bài (HAN)"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text">Nhãn nhiều dòng không làm vỡ khoảng cách với control</p>
+        </div>
+      </div>
+
+      <div class="qa-card qa-static-popup-container">
+        <div class="qa-card-title">15. Option text cực dài với ellipsis và checkmark</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-long-option" class="ds-field__label">
+            <span class="ds-field__label-text">Đường bay nối chuyến</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-long-option"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="cb-long-option-listbox"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Hà Nội — London Heathrow"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="cb-long-option-listbox" role="listbox" class="ds-combobox__listbox">
+                <div role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected">
+                  <span class="ds-combobox__option-text">Chuyến bay liên danh VN-001 Hà Nội (HAN) đi London Heathrow (LHR) quá cảnh Paris Charles de Gaulle (CDG) kèm 2 kiện hành lý 32kg</span>
+                  <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Tuyến bay thương mại siêu dài TP. Hồ Chí Minh đi San Francisco (SFO)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Văn bản option tự động ellipsis, icon checkmark không bị bóp méo flex-shrink: 0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 & 17. Component Adjacency & Dense Enterprise Form -->
+  <section class="qa-section" id="specimen-adjacency">
+    <h2 class="qa-section-title">16 & 17. Component Adjacency & Dense Enterprise Form</h2>
+    <p class="qa-section-desc">Căn chỉnh chiều cao chuẩn mực tuyệt đối giữa Input, Select, Combobox và Button trên cùng một hàng ngang.</p>
+    
+    <div class="qa-card" style="margin-bottom: var(--ds-primitive-space-20, 1.25rem);">
+      <div class="qa-card-title">16. Hàng điều khiển liền kề: Input + Select + Combobox + Button (md: 40px)</div>
+      <div class="qa-form-row">
+        <!-- Input md -->
+        <div class="ds-field ds-field--md">
+          <label for="adj-input" class="ds-field__label"><span class="ds-field__label-text">Mã hành khách</span></label>
+          <input id="adj-input" type="text" class="ds-input ds-input--md" value="VN-88492" />
+        </div>
+
+        <!-- Select md -->
+        <div class="ds-field ds-field--md">
+          <label for="adj-select" class="ds-field__label"><span class="ds-field__label-text">Hạng vé máy bay</span></label>
+          <div class="ds-select ds-select--md">
+            <select id="adj-select" class="ds-select__control ds-select__control--md">
+              <option>Thương gia (Business)</option>
+              <option>Phổ thông đặc biệt</option>
+            </select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Combobox md -->
+        <div class="ds-field ds-field--md">
+          <label for="adj-combo" class="ds-field__label"><span class="ds-field__label-text">Sân bay đến</span></label>
+          <div class="ds-combobox ds-combobox--md">
+            <input id="adj-combo" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" class="ds-combobox__control ds-combobox__control--md" value="Đà Nẵng (DAD)" />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true"><svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+        <!-- Button md -->
+        <div style="flex: 0 0 auto;">
+          <button type="button" class="ds-button ds-button--primary ds-button--md">
+            Tìm chuyến bay
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Dense Enterprise Form -->
+    <div class="qa-card">
+      <div class="qa-card-title">17. Form quản trị điều phối luồng chuyến bay (Dense Enterprise Form)</div>
+      <div class="qa-grid">
+        <div class="ds-field ds-field--sm">
+          <label for="dense-callsign" class="ds-field__label"><span class="ds-field__label-text">Số hiệu chuyến bay</span></label>
+          <input id="dense-callsign" type="text" class="ds-input ds-input--sm" value="HVN-214" />
+        </div>
+        <div class="ds-field ds-field--sm">
+          <label for="dense-origin" class="ds-field__label"><span class="ds-field__label-text">Điểm khởi hành</span></label>
+          <div class="ds-combobox ds-combobox--sm">
+            <input id="dense-origin" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" class="ds-combobox__control ds-combobox__control--sm" value="Hà Nội (HAN)" />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true"><svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <div class="ds-field ds-field--sm">
+          <label for="dense-dest" class="ds-field__label"><span class="ds-field__label-text">Điểm hạ cánh</span></label>
+          <div class="ds-combobox ds-combobox--sm">
+            <input id="dense-dest" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" class="ds-combobox__control ds-combobox__control--sm" value="TP. Hồ Chí Minh (SGN)" />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true"><svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. Responsive 375px Container -->
+  <section class="qa-section" id="specimen-375">
+    <h2 class="qa-section-title">18. 375px Mobile Viewport Constraint</h2>
+    <p class="qa-section-desc">Mô phỏng màn hình di động 375px: đảm bảo không tràn viền ngang và chữ không bị đè vào chevron.</p>
+    <div class="qa-container-375">
+      <div class="ds-field ds-field--md">
+        <label for="cb-mobile" class="ds-field__label">
+          <span class="ds-field__label-text">Chọn trạm bay trên điện thoại</span>
+        </label>
+        <div class="ds-combobox ds-combobox--md">
+          <input
+            id="cb-mobile"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="ds-combobox__control ds-combobox__control--md"
+            value="Sân bay Quốc tế Tân Sơn Nhất TP.HCM"
+          />
+          <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+            <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <p class="ds-field__helper-text">Khung 375px: padding-inline-end bảo vệ chevron 100%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20. Viewport Flipping Placement -->
+  <section class="qa-section" id="specimen-flipping">
+    <h2 class="qa-section-title">20. Viewport-Aware Placement: Lật Lên Trên (Flipped Top)</h2>
+    <p class="qa-section-desc">Khi điều khiển ở sát đáy viewport, popup tự động đảo chiều lật lên trên (placement="top") để không bị che khuất.</p>
+    <div class="qa-card qa-flipped-popup-container" style="max-width: 500px;">
+      <div class="ds-field ds-field--md">
+        <label for="cb-flipped" class="ds-field__label">
+          <span class="ds-field__label-text">Combobox ở gần đáy màn hình</span>
+        </label>
+        <div class="ds-combobox ds-combobox--md">
+          <!-- Popup flipped above -->
+          <div class="ds-combobox__popup ds-combobox__popup--top" style="display: block; position: absolute; bottom: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+            <div id="cb-flipped-listbox" role="listbox" class="ds-combobox__listbox">
+              <div role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected">
+                <span class="ds-combobox__option-text">Tùy chọn hiển thị phía trên</span>
+                <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div role="option" aria-selected="false" class="ds-combobox__option">
+                <span class="ds-combobox__option-text">Không tràn đáy viewport</span>
+              </div>
+            </div>
+          </div>
+          <input
+            id="cb-flipped"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-expanded="true"
+            aria-controls="cb-flipped-listbox"
+            class="ds-combobox__control ds-combobox__control--md"
+            value="Đã tự động lật lên phía trên"
+          />
+          <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+            <svg class="ds-combobox__chevron" style="transform: rotate(180deg);" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <p class="ds-field__helper-text">bottom: calc(100% + offset) đảm bảo popup bung lên an toàn</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19. Forced Colors Mode (High Contrast) -->
+  <section class="qa-section" id="specimen-forced-colors">
+    <h2 class="qa-section-title">19. Forced Colors (Windows High Contrast Mode)</h2>
+    <p class="qa-section-desc">Sử dụng đầy đủ hệ màu hệ thống: ButtonBorder, Canvas, CanvasText, Highlight, HighlightText, GrayText, LinkText.</p>
+    <div class="qa-grid">
+      <div class="qa-card qa-static-popup-container">
+        <div class="qa-card-title">Mô phỏng hệ màu High Contrast</div>
+        <div class="ds-field ds-field--md">
+          <label for="cb-fc-demo" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay (High Contrast)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="cb-fc-demo"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="cb-fc-demo-listbox"
+              aria-activedescendant="opt-fc-active"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Hà Nội (HAN)"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="cb-fc-demo-listbox" role="listbox" class="ds-combobox__listbox">
+                <div id="opt-fc-active" role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected ds-combobox__option--active">
+                  <span class="ds-combobox__option-text">Mục đang chọn & active (Highlight / HighlightText)</span>
+                  <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div role="option" aria-selected="false" aria-disabled="true" class="ds-combobox__option ds-combobox__option--disabled">
+                  <span class="ds-combobox__option-text">Mục vô hiệu hóa (GrayText)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Sandbox Instance -->
+  <section class="qa-section qa-section--subtle" id="specimen-interactive">
+    <!-- QA Notice: The interactive HTML sandbox is a QA simulation and is NOT the authoritative production React implementation. Final physical keyboard / browser interaction QA must be performed against the real Combobox rendered in the Next.js 14 fixture. -->
+    <div class="qa-notice-box" style="margin-bottom: 1.25rem; padding: 0.875rem 1rem; background-color: #FEF3C7; border: 1px solid #F59E0B; border-radius: 6px; font-size: 0.8125rem; line-height: 1.5; color: #92400E;">
+      <strong>Lưu ý QA / Fixture Limitation:</strong> The interactive HTML sandbox is a QA simulation and is NOT the authoritative production React implementation. Final physical keyboard / browser interaction QA must be performed against the real Combobox rendered in the Next.js 14 fixture.
+    </div>
+
+    <h2 class="qa-section-title">Trải nghiệm tương tác thời gian thực (Interactive Live Specimen)</h2>
+    <p class="qa-section-desc">Gõ phím để lọc, dùng ArrowDown/ArrowUp/Enter/Escape, click chọn, form reset, hoặc click ra ngoài để bỏ chọn.</p>
+    <div style="max-width: 480px;">
+      <form id="live-demo-form">
+        <div class="ds-field ds-field--md" id="live-field">
+          <label for="live-combobox" class="ds-field__label">
+            <span class="ds-field__label-text">Tìm và chọn sân bay Việt Nam</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md" id="live-combobox-root">
+            <input
+              id="live-combobox"
+              type="text"
+              role="combobox"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              class="ds-combobox__control ds-combobox__control--md"
+              placeholder="Nhập tên thành phố hoặc mã..."
+            />
+            <span class="ds-combobox__chevron-wrapper" id="live-chevron" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <input type="hidden" name="liveAirport" id="live-hidden-val" value="" />
+            <div id="live-popup" class="ds-combobox__popup ds-combobox__popup--bottom" style="display: none;">
+              <div id="live-listbox" role="listbox" class="ds-combobox__listbox"></div>
+              <div id="live-empty" class="ds-combobox__empty" role="status" aria-live="polite" style="display: none;">
+                Không tìm thấy kết quả phù hợp
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text" id="live-helper">Giá trị serialize hiện tại: <code id="live-serialized-val">&quot;&quot;</code></p>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <button type="submit" class="ds-button ds-button--primary ds-button--sm">Gửi biểu mẫu</button>
+          <button type="reset" class="ds-button ds-button--subtle ds-button--sm">Đặt lại (Reset)</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Preflight Token Verification Script -->
+  <script>
+    const REQUIRED_COMBOBOX_TOKENS = [
+      '--ds-component-combobox-min-height-sm',
+      '--ds-component-combobox-min-height-md',
+      '--ds-component-combobox-min-height-lg',
+      '--ds-component-combobox-border-color-default',
+      '--ds-component-combobox-border-color-hover',
+      '--ds-component-combobox-border-color-invalid',
+      '--ds-component-combobox-popup-offset',
+      '--ds-component-combobox-popup-viewport-padding',
+      '--ds-component-combobox-popup-max-height',
+      '--ds-component-combobox-popup-shadow',
+      '--ds-component-combobox-popup-z-index',
+      '--ds-component-combobox-option-min-height-sm',
+      '--ds-component-combobox-option-min-height-md',
+      '--ds-component-combobox-option-min-height-lg',
+    ];
+
+    function initAll() {
+      const computed = getComputedStyle(document.documentElement);
+      const missing = REQUIRED_COMBOBOX_TOKENS.filter((v) => !computed.getPropertyValue(v).trim());
+
+      const banner = document.getElementById('qa-preflight-banner');
+      if (missing.length > 0) {
+        console.error('[QA Token Preflight] FATAL: Missing Combobox component tokens:', missing);
+        banner.style.display = 'block';
+        banner.innerHTML = `[QA Token Preflight] FATAL: Required Combobox component tokens are unresolved: <br><code>${missing.join(', ')}</code>`;
+      } else {
+        console.log('[QA Token Preflight] All required Combobox component tokens resolved successfully.');
+      }
+
+      // Initialize Interactive Live Sandbox
+      initInteractiveCombobox();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+
+    function initInteractiveCombobox() {
+      const options = [
+        { value: 'HAN', label: 'Hà Nội — Sân bay Quốc tế Nội Bài (HAN)' },
+        { value: 'SGN', label: 'TP. Hồ Chí Minh — Sân bay Quốc tế Tân Sơn Nhất (SGN)' },
+        { value: 'DAD', label: 'Đà Nẵng — Sân bay Quốc tế Đà Nẵng (DAD)' },
+        { value: 'CXR', label: 'Cam Ranh / Nha Trang (CXR)' },
+        { value: 'PQC', label: 'Phú Quốc (PQC)' },
+        { value: 'HPH', label: 'Hải Phòng — Cát Bi (HPH)' },
+        { value: 'VDO', label: 'Vân Đồn (VDO)', disabled: true },
+      ];
+
+      const input = document.getElementById('live-combobox');
+      const root = document.getElementById('live-combobox-root');
+      const popup = document.getElementById('live-popup');
+      const listbox = document.getElementById('live-listbox');
+      const emptyEl = document.getElementById('live-empty');
+      const chevron = document.getElementById('live-chevron');
+      const hiddenInput = document.getElementById('live-hidden-val');
+      const serializedCode = document.getElementById('live-serialized-val');
+      const form = document.getElementById('live-demo-form');
+
+      let isOpen = false;
+      let selectedValue = '';
+      let activeIndex = -1;
+      let filtered = [...options];
+      let isEditing = false;
+
+      function renderList() {
+        listbox.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyEl.style.display = 'block';
+          input.removeAttribute('aria-activedescendant');
+          return;
+        }
+        emptyEl.style.display = 'none';
+
+        filtered.forEach((opt, idx) => {
+          const item = document.createElement('div');
+          item.role = 'option';
+          item.id = `live-opt-${opt.value}`;
+          item.className = 'ds-combobox__option';
+          if (opt.value === selectedValue) {
+            item.classList.add('ds-combobox__option--selected');
+            item.setAttribute('aria-selected', 'true');
+          } else {
+            item.setAttribute('aria-selected', 'false');
+          }
+          if (idx === activeIndex) {
+            item.classList.add('ds-combobox__option--active');
+            input.setAttribute('aria-activedescendant', item.id);
+          }
+          if (opt.disabled) {
+            item.classList.add('ds-combobox__option--disabled');
+            item.setAttribute('aria-disabled', 'true');
+          }
+
+          const txt = document.createElement('span');
+          txt.className = 'ds-combobox__option-text';
+          txt.textContent = opt.label;
+          item.appendChild(txt);
+
+          if (opt.value === selectedValue) {
+            const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            check.setAttribute('class', 'ds-combobox__option-check');
+            check.setAttribute('aria-hidden', 'true');
+            check.setAttribute('viewBox', '0 0 16 16');
+            check.innerHTML = '<path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+            item.appendChild(check);
+          }
+
+          item.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse') e.preventDefault();
+          });
+
+          item.addEventListener('click', () => {
+            if (opt.disabled) return;
+            commitSelection(opt);
+          });
+
+          listbox.appendChild(item);
+        });
+
+        if (activeIndex < 0 || activeIndex >= filtered.length) {
+          input.removeAttribute('aria-activedescendant');
+        }
+      }
+
+      function openPopup() {
+        isOpen = true;
+        popup.style.display = 'block';
+        input.setAttribute('aria-expanded', 'true');
+        input.setAttribute('aria-controls', 'live-listbox');
+        chevron.querySelector('svg').style.transform = 'rotate(180deg)';
+
+        if (!isEditing) {
+          // When opening without editing: filter query is empty, all options shown
+          filtered = [...options];
+          activeIndex = selectedValue ? filtered.findIndex((o) => o.value === selectedValue && !o.disabled) : -1;
+          renderList();
+        } else {
+          filterOptions(input.value);
+        }
+      }
+
+      function closePopup() {
+        isOpen = false;
+        popup.style.display = 'none';
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-controls');
+        input.removeAttribute('aria-activedescendant');
+        chevron.querySelector('svg').style.transform = 'none';
+        activeIndex = -1;
+        isEditing = false;
+      }
+
+      function commitSelection(opt) {
+        selectedValue = opt.value;
+        input.value = opt.label;
+        hiddenInput.value = opt.value;
+        serializedCode.textContent = `"${opt.value}"`;
+        isEditing = false;
+        closePopup();
+      }
+
+      function filterOptions(query) {
+        const norm = query.normalize('NFC').trim().toLocaleLowerCase('vi-VN');
+        if (!norm) {
+          filtered = [...options];
+        } else {
+          filtered = options.filter((o) =>
+            o.label.normalize('NFC').trim().toLocaleLowerCase('vi-VN').includes(norm)
+          );
+        }
+        activeIndex = -1;
+        renderList();
+      }
+
+      input.addEventListener('focus', () => {
+        if (!isOpen) {
+          openPopup();
+        }
+      });
+
+      input.addEventListener('input', () => {
+        isEditing = true;
+        if (!isOpen) {
+          openPopup();
+        }
+        filterOptions(input.value);
+        hiddenInput.value = ''; // Editing dirty: suppress stale serialized value
+        serializedCode.textContent = '"" (editing dirty)';
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!isOpen) {
+            openPopup();
+            return;
+          }
+          let next = activeIndex + 1;
+          while (next < filtered.length && filtered[next].disabled) next++;
+          if (next < filtered.length) {
+            activeIndex = next;
+            renderList();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (!isOpen) {
+            openPopup();
+            return;
+          }
+          let prev = activeIndex - 1;
+          while (prev >= 0 && filtered[prev].disabled) prev--;
+          if (prev >= 0) {
+            activeIndex = prev;
+            renderList();
+          }
+        } else if (e.key === 'Enter') {
+          if (isOpen && activeIndex >= 0 && activeIndex < filtered.length) {
+            e.preventDefault();
+            const opt = filtered[activeIndex];
+            if (!opt.disabled) commitSelection(opt);
+          }
+        } else if (e.key === 'Escape') {
+          if (isOpen) {
+            e.preventDefault();
+            closePopup();
+            const curr = options.find((o) => o.value === selectedValue);
+            input.value = curr ? curr.label : '';
+            hiddenInput.value = selectedValue;
+            serializedCode.textContent = selectedValue ? `"${selectedValue}"` : '""';
+          }
+        }
+      });
+
+      chevron.addEventListener('click', () => {
+        if (isOpen) closePopup();
+        else { input.focus(); openPopup(); }
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!root.contains(e.target)) {
+          if (isOpen) {
+            closePopup();
+            const curr = options.find((o) => o.value === selectedValue);
+            input.value = curr ? curr.label : '';
+            hiddenInput.value = selectedValue;
+            serializedCode.textContent = selectedValue ? `"${selectedValue}"` : '""';
+          }
+        }
+      });
+
+      form.addEventListener('reset', () => {
+        selectedValue = '';
+        input.value = '';
+        hiddenInput.value = '';
+        serializedCode.textContent = '""';
+        isEditing = false;
+        closePopup();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert(`Form submitted! Serialized airport value: "${hiddenInput.value}"`);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/**
+ * Airdata Design System — Textarea Component Styles
+ * Consumes Tier 4 component tokens and semantic typography roles.
+ * Zero raw hex values. Zero arbitrary magic numbers. Zero transition wildcard properties.
+ */
+
+.ds-textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border-style: solid;
+  border-width: var(--ds-component-textarea-border-width);
+  border-color: var(--ds-component-textarea-border-color-default);
+  background-color: var(--ds-component-textarea-background-default);
+  color: var(--ds-component-textarea-text-color-default);
+  font-family: var(--ds-theme-typography-family-sans);
+  outline: none;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  transition-property: border-color, background-color, color, box-shadow;
+  transition-duration: var(--ds-component-textarea-duration);
+  transition-timing-function: var(--ds-component-textarea-easing);
+}
+
+/* ==========================================================================
+   Resize Direction Variants
+   ========================================================================== */
+
+.ds-textarea--resize-vertical {
+  resize: vertical;
+}
+
+.ds-textarea--resize-none {
+  resize: none;
+}
+
+.ds-textarea--resize-both {
+  resize: both;
+}
+
+.ds-textarea--resize-horizontal {
+  resize: horizontal;
+}
+
+/* ==========================================================================
+   Size Variants (Min-Height Derived From Locked Spacing Primitives)
+   ========================================================================== */
+
+.ds-textarea--sm {
+  min-height: var(--ds-component-textarea-min-height-sm);
+  padding-inline: var(--ds-component-textarea-padding-inline-sm);
+  padding-block: var(--ds-component-textarea-padding-block-sm);
+  border-radius: var(--ds-component-textarea-radius-sm);
+  font-family: var(--ds-text-body-sm-font-family);
+  font-size: var(--ds-text-body-sm-font-size);
+  font-weight: var(--ds-text-body-sm-font-weight);
+  line-height: var(--ds-text-body-sm-line-height);
+  letter-spacing: var(--ds-text-body-sm-letter-spacing);
+}
+
+.ds-textarea--md {
+  min-height: var(--ds-component-textarea-min-height-md);
+  padding-inline: var(--ds-component-textarea-padding-inline-md);
+  padding-block: var(--ds-component-textarea-padding-block-md);
+  border-radius: var(--ds-component-textarea-radius-md);
+  font-family: var(--ds-text-body-md-font-family);
+  font-size: var(--ds-text-body-md-font-size);
+  font-weight: var(--ds-text-body-md-font-weight);
+  line-height: var(--ds-text-body-md-line-height);
+  letter-spacing: var(--ds-text-body-md-letter-spacing);
+}
+
+.ds-textarea--lg {
+  min-height: var(--ds-component-textarea-min-height-lg);
+  padding-inline: var(--ds-component-textarea-padding-inline-lg);
+  padding-block: var(--ds-component-textarea-padding-block-lg);
+  border-radius: var(--ds-component-textarea-radius-lg);
+  font-family: var(--ds-text-body-lg-font-family);
+  font-size: var(--ds-text-body-lg-font-size);
+  font-weight: var(--ds-text-body-lg-font-weight);
+  line-height: var(--ds-text-body-lg-line-height);
+  letter-spacing: var(--ds-text-body-lg-letter-spacing);
+}
+
+/* ==========================================================================
+   Placeholder Styling
+   ========================================================================== */
+
+.ds-textarea::placeholder {
+  color: var(--ds-component-textarea-placeholder-text-color);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Interactive States (Hover, Focus, Invalid, Disabled, Readonly)
+   ========================================================================== */
+
+/* Hover State */
+.ds-textarea:hover:not(:disabled):not(:read-only):not(.ds-textarea--invalid) {
+  border-color: var(--ds-component-textarea-border-color-hover);
+}
+
+/* Focus-Visible State (Locked Phase 02A Contract: 2px solid, 2px offset, 0ms) */
+.ds-textarea:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Invalid State */
+.ds-textarea--invalid,
+.ds-textarea[aria-invalid="true"] {
+  border-color: var(--ds-component-textarea-border-color-invalid);
+}
+
+/* Focus + Invalid Coexistence (Inner red border + outer standard focus ring) */
+.ds-textarea--invalid:focus-visible,
+.ds-textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--ds-component-textarea-border-color-invalid);
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Disabled State */
+.ds-textarea:disabled {
+  background-color: var(--ds-component-textarea-background-disabled);
+  border-color: var(--ds-component-textarea-border-color-disabled);
+  color: var(--ds-component-textarea-text-color-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Readonly State */
+.ds-textarea:read-only {
+  background-color: var(--ds-component-textarea-background-readonly);
+  border-color: var(--ds-component-textarea-border-color-readonly);
+  cursor: default;
+}
+
+/* ==========================================================================
+   Accessibility & Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-textarea {
+    transition: none;
+  }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata" style="zoom: 200%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Automated CSS 200% Layout Zoom Stress Test</title>
+
+  <!-- Compiled Design System Tokens & Component Styles -->
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/_internal/SelectionShell.css">
+  <link rel="stylesheet" href="../dist/components/Checkbox/Checkbox.css">
+  <link rel="stylesheet" href="../dist/components/Radio/Radio.css">
+  <link rel="stylesheet" href="../dist/components/Switch/Switch.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+      overflow-x: hidden;
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-20, 1.25rem);
+      padding-bottom: var(--ds-primitive-space-16, 1rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: #475569;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .qa-section-title {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .qa-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .qa-card {
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .qa-card-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px dashed #E2E8F0;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+
+    .qa-fieldset {
+      border: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .qa-legend {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #475569;
+      margin-bottom: 4px;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <div class="qa-badge">Automated CSS 200% Layout Zoom Stress Test</div>
+    <h1>Selection Controls CSS 200% Layout Zoom Stress Test</h1>
+    <p class="qa-subtitle">
+      Automated CSS layout stress test evaluating text wrapping, Vietnamese multi-line labels, touch targets, and absence of horizontal page overflow under 200% layout scaling. (Actual browser zoom 200%: PENDING HUMAN QA).
+    </p>
+  </header>
+
+  <!-- 1. Checkbox Section -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">1. Checkbox — 200% Zoom Wrapping & Indeterminate</h2>
+    <div class="qa-grid-3">
+      <div class="qa-card">
+        <div class="qa-card-header">Resting & Checked (sm, md, lg)</div>
+        <label for="z-chk-1" class="ds-selection ds-selection--sm">
+          <div class="ds-selection__control">
+            <span class="ds-checkbox ds-checkbox--sm">
+              <input id="z-chk-1" type="checkbox" class="ds-checkbox__input">
+              <span class="ds-checkbox__indicator" aria-hidden="true">
+                <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </div>
+          <div class="ds-selection__content">
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Small (16px / 32px)</span></span>
+          </div>
+        </label>
+
+        <label for="z-chk-2" class="ds-selection ds-selection--md">
+          <div class="ds-selection__control">
+            <span class="ds-checkbox ds-checkbox--md">
+              <input id="z-chk-2" type="checkbox" checked class="ds-checkbox__input">
+              <span class="ds-checkbox__indicator" aria-hidden="true">
+                <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </div>
+          <div class="ds-selection__content">
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Medium Checked (20px / 40px)</span></span>
+          </div>
+        </label>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-card-header">Vietnamese Long Label Wrapping</div>
+        <label for="z-chk-vn" class="ds-selection ds-selection--md">
+          <div class="ds-selection__control">
+            <span class="ds-checkbox ds-checkbox--md">
+              <input id="z-chk-vn" type="checkbox" class="ds-checkbox__input">
+              <span class="ds-checkbox__indicator" aria-hidden="true">
+                <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </div>
+          <div class="ds-selection__content">
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tôi xác nhận rằng toàn bộ thông tin hành trình và lịch bay chuyển hướng khẩn cấp ở trên là hoàn toàn chính xác.</span></span>
+            <div class="ds-selection__feedback">
+              <p class="ds-selection__helper">Văn bản dài wrap tự nhiên, không bị tràn ngang.</p>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Radio Section -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">2. Radio — Required Grouping (Legend owns asterisk)</h2>
+    <div class="qa-grid-3">
+      <div class="qa-card">
+        <div class="qa-card-header">Accessible Required Group</div>
+        <fieldset class="qa-fieldset">
+          <legend class="qa-legend">Phương thức nhận vé <span class="ds-selection__required-marker" aria-hidden="true">*</span></legend>
+          <label for="z-rad-1" class="ds-selection ds-selection--md">
+            <div class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input id="z-rad-1" type="radio" name="z-ticket" value="email" required checked class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </div>
+            <div class="ds-selection__content">
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Email điện tử (không có hoa thị riêng)</span></span>
+            </div>
+          </label>
+          <label for="z-rad-2" class="ds-selection ds-selection--md">
+            <div class="ds-selection__control">
+              <span class="ds-radio ds-radio--md">
+                <input id="z-rad-2" type="radio" name="z-ticket" value="sms" required class="ds-radio__input">
+                <span class="ds-radio__indicator" aria-hidden="true"><span class="ds-radio__dot"></span></span>
+              </span>
+            </div>
+            <div class="ds-selection__content">
+              <span class="ds-selection__label"><span class="ds-selection__label-text">Tin nhắn SMS trực tiếp</span></span>
+            </div>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-card-header">Switch at 200% Zoom</div>
+        <label for="z-sw-1" class="ds-selection ds-selection--md">
+          <div class="ds-selection__control">
+            <span class="ds-switch ds-switch--md">
+              <input id="z-sw-1" type="checkbox" role="switch" checked class="ds-switch__input">
+              <span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span>
+            </span>
+          </div>
+          <div class="ds-selection__content">
+            <span class="ds-selection__label"><span class="ds-selection__label-text">Tự động đồng bộ dữ liệu radar</span></span>
+            <div class="ds-selection__feedback">
+              <p class="ds-selection__helper">Cập nhật tọa độ máy bay mỗi 2 giây</p>
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

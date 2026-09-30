@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02B Button & IconButton QA Gallery</title>
+  
+  <!-- Compiled Design System Tokens & Component Styles -->
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/IconButton/IconButton.css">
+
+  <style>
+    /* QA Gallery Page Architecture Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: var(--ds-primitive-space-4, 0.25rem) var(--ds-primitive-space-12, 0.75rem);
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-xl-font-size, 1.875rem);
+      font-weight: var(--ds-text-heading-xl-font-weight, 700);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: var(--ds-primitive-font-size-md, 1rem);
+      color: var(--ds-color-text-secondary, #475569);
+      max-width: 800px;
+    }
+
+    .qa-disclaimer {
+      margin-top: var(--ds-primitive-space-16, 1rem);
+      padding: var(--ds-primitive-space-12, 0.75rem) var(--ds-primitive-space-16, 1rem);
+      background-color: #FEF3C7;
+      border-left: 4px solid #D97706;
+      color: #92400E;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      border-radius: 0 var(--ds-theme-radius-sm, 4px) var(--ds-theme-radius-sm, 4px) 0;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-40, 2.5rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      box-shadow: var(--ds-theme-elevation-low, 0 1px 3px rgba(15, 23, 42, 0.06));
+    }
+
+    .qa-section-title {
+      margin: 0 0 var(--ds-primitive-space-8, 0.5rem) 0;
+      font-size: var(--ds-text-heading-md-font-size, 1.25rem);
+      font-weight: var(--ds-text-heading-md-font-weight, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-section-desc {
+      margin: 0 0 var(--ds-primitive-space-20, 1.25rem) 0;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--ds-primitive-space-20, 1.25rem);
+    }
+
+    .qa-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ds-primitive-space-16, 1rem);
+      margin-bottom: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .qa-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-12, 0.75rem);
+    }
+
+    .qa-label {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      color: var(--ds-color-text-tertiary, #64748B);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--ds-primitive-space-4, 0.25rem);
+    }
+
+    .qa-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--ds-primitive-space-12, 0.75rem);
+    }
+
+    .qa-table th, .qa-table td {
+      padding: var(--ds-primitive-space-12, 0.75rem) var(--ds-primitive-space-16, 1rem);
+      text-align: left;
+      border-bottom: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+      vertical-align: middle;
+    }
+
+    .qa-table th {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      color: var(--ds-color-text-tertiary, #64748B);
+      text-transform: uppercase;
+      background-color: var(--ds-color-surface-subtle, #F8FAFC);
+    }
+
+    /* Multi-surface test panels */
+    .surface-panel {
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      margin-bottom: var(--ds-primitive-space-16, 1rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .surface-white {
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .surface-subtle {
+      background-color: var(--ds-color-surface-subtle, #F8FAFC);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .surface-brand {
+      background-color: var(--ds-theme-brand-primary, #16610E);
+      color: var(--ds-color-text-inverse, #FFFFFF);
+    }
+
+    /* Simulation classes for QA inspection without requiring actual cursor interaction */
+    .sim-hover.ds-button--primary {
+      background-color: var(--ds-component-button-primary-background-hover);
+      border-color: var(--ds-component-button-primary-border-color-hover);
+      color: var(--ds-component-button-primary-text-color-hover);
+    }
+    .sim-active.ds-button--primary {
+      background-color: var(--ds-component-button-primary-background-active);
+      border-color: var(--ds-component-button-primary-border-color-active);
+      color: var(--ds-component-button-primary-text-color-active);
+    }
+    .sim-hover.ds-button--secondary {
+      background-color: var(--ds-component-button-secondary-background-hover);
+      border-color: var(--ds-component-button-secondary-border-color-hover);
+      color: var(--ds-component-button-secondary-text-color-hover);
+    }
+    .sim-active.ds-button--secondary {
+      background-color: var(--ds-component-button-secondary-background-active);
+      border-color: var(--ds-component-button-secondary-border-color-active);
+      color: var(--ds-component-button-secondary-text-color-active);
+    }
+    .sim-focus.ds-button {
+      outline: 2px solid var(--ds-color-focus-ring);
+      outline-offset: 2px;
+    }
+    .surface-brand .sim-focus.ds-button {
+      outline-color: var(--ds-color-focus-ring-inverse);
+    }
+
+    /* Touch target inspection overlays */
+    .target-box {
+      position: relative;
+      display: inline-flex;
+    }
+    .target-overlay-24 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 24px;
+      border: 1px dashed #0284C7;
+      pointer-events: none;
+    }
+    .target-overlay-44 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% + 12px);
+      height: 44px;
+      border: 1px dashed #D97706;
+      pointer-events: none;
+    }
+
+    .constrained-container {
+      width: 200px;
+      padding: var(--ds-primitive-space-12, 0.75rem);
+      border: 1px dashed var(--ds-color-border-strong, #94A3B8);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      background-color: var(--ds-color-surface-subtle, #F8FAFC);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Non-Production Disclaimer -->
+  <header class="qa-header">
+    <div class="qa-badge">Phase 02B Visual QA</div>
+    <h1>Button & IconButton Component Gallery</h1>
+    <p class="qa-subtitle">
+      Comprehensive production verification gallery for Airdata Design System <strong>Button</strong> and <strong>IconButton</strong> components across variants, sizes, states, surfaces, and internationalized Vietnamese text.
+    </p>
+    <div class="qa-disclaimer">
+      <strong>NON-PRODUCTION VISUAL QA FIXTURE:</strong> This page is strictly for internal design system validation, contrast audits, and accessibility inspection. It is unexported in production package distribution.
+    </div>
+  </header>
+
+  <!-- Section 1: Variant Hierarchy Matrix -->
+  <section class="qa-section" id="variants-matrix">
+    <h2 class="qa-section-title">1. Button Hierarchy & Size Matrix</h2>
+    <p class="qa-section-desc">
+      Five distinct hierarchy variants (Primary, Secondary, Subtle, Ghost, Danger) across three canonical size tiers (sm: 32px, md: 40px, lg: 48px). Label typography consumes locked semantic label roles.
+    </p>
+
+    <table class="qa-table">
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Small (32px / label.sm)</th>
+          <th>Medium (40px / label.md — Baseline)</th>
+          <th>Large (48px / label.lg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary</strong><br><small>High-emphasis brand</small></td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--sm">
+              <span class="ds-button__content"><span class="ds-button__label">Xác nhận</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Xác nhận</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--lg">
+              <span class="ds-button__content"><span class="ds-button__label">Xác nhận</span></span>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Secondary</strong><br><small>Neutral bordered default</small></td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--sm">
+              <span class="ds-button__content"><span class="ds-button__label">Hủy bỏ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Hủy bỏ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--lg">
+              <span class="ds-button__content"><span class="ds-button__label">Hủy bỏ</span></span>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Subtle</strong><br><small>Tinted neutral background</small></td>
+          <td>
+            <button type="button" class="ds-button ds-button--subtle ds-button--sm">
+              <span class="ds-button__content"><span class="ds-button__label">Tùy chọn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--subtle ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Tùy chọn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--subtle ds-button--lg">
+              <span class="ds-button__content"><span class="ds-button__label">Tùy chọn</span></span>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Ghost</strong><br><small>Transparent utility</small></td>
+          <td>
+            <button type="button" class="ds-button ds-button--ghost ds-button--sm">
+              <span class="ds-button__content"><span class="ds-button__label">Chi tiết</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--ghost ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Chi tiết</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--ghost ds-button--lg">
+              <span class="ds-button__content"><span class="ds-button__label">Chi tiết</span></span>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Danger</strong><br><small>Destructive action</small></td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--sm">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa dữ liệu</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa dữ liệu</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--lg">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa dữ liệu</span></span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2: Interactive States Showcase -->
+  <section class="qa-section" id="states-showcase">
+    <h2 class="qa-section-title">2. Interactive States Breakdown</h2>
+    <p class="qa-section-desc">
+      Rigorous evaluation of resting, hover, active (physical click), focus-visible, native disabled, and async loading.
+    </p>
+
+    <table class="qa-table">
+      <thead>
+        <tr>
+          <th>Variant</th>
+          <th>Default</th>
+          <th>Simulated Hover</th>
+          <th>Simulated Active</th>
+          <th>Forced Focus-Visible</th>
+          <th>Native Disabled</th>
+          <th>Loading (Activity State)</th>
+          <th>Disabled + Loading</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary</strong></td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md sim-hover">
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md sim-active">
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md sim-focus">
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md" disabled>
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md ds-button--loading" aria-busy="true">
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+              <span class="ds-button__spinner-container" aria-hidden="true">
+                <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--primary ds-button--md ds-button--loading" disabled aria-busy="true">
+              <span class="ds-button__content"><span class="ds-button__label">Lưu hồ sơ</span></span>
+              <span class="ds-button__spinner-container" aria-hidden="true">
+                <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Secondary</strong></td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md sim-hover">
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md sim-active">
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md sim-focus">
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md" disabled>
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md ds-button--loading" aria-busy="true">
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+              <span class="ds-button__spinner-container" aria-hidden="true">
+                <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--secondary ds-button--md ds-button--loading" disabled aria-busy="true">
+              <span class="ds-button__content"><span class="ds-button__label">Đặt lại</span></span>
+              <span class="ds-button__spinner-container" aria-hidden="true">
+                <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Danger</strong></td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md sim-hover">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md sim-active">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md sim-focus">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md" disabled>
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md ds-button--loading" aria-busy="true">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+              <span class="ds-button__spinner-container" aria-hidden="true">
+                <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+          </td>
+          <td>
+            <button type="button" class="ds-button ds-button--danger ds-button--md ds-button--loading" disabled aria-busy="true">
+              <span class="ds-button__content"><span class="ds-button__label">Xóa vĩnh viễn</span></span>
+              <span class="ds-button__spinner-container" aria-hidden="true">
+                <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 3: Icon Integration & Optical Alignment -->
+  <section class="qa-section" id="icon-integration">
+    <h2 class="qa-section-title">3. Icon Integration & Alignment</h2>
+    <p class="qa-section-desc">
+      Leading and trailing icons accept arbitrary ReactNode content. Bounded to 16px (sm/md) or 20px (lg) with optical centered alignment.
+    </p>
+
+    <div class="qa-row">
+      <!-- Leading Icon -->
+      <button type="button" class="ds-button ds-button--primary ds-button--md">
+        <span class="ds-button__content">
+          <span class="ds-button__icon ds-button__icon--leading" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+          <span class="ds-button__label">Tiếp tục hành trình</span>
+        </span>
+      </button>
+
+      <!-- Trailing Icon -->
+      <button type="button" class="ds-button ds-button--secondary ds-button--md">
+        <span class="ds-button__content">
+          <span class="ds-button__label">Tải xuống tệp</span>
+          <span class="ds-button__icon ds-button__icon--trailing" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- Both Leading & Trailing -->
+      <button type="button" class="ds-button ds-button--subtle ds-button--md">
+        <span class="ds-button__content">
+          <span class="ds-button__icon ds-button__icon--leading" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          </span>
+          <span class="ds-button__label">Thông tin chi tiết</span>
+          <span class="ds-button__icon ds-button__icon--trailing" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- Danger with Trash Icon -->
+      <button type="button" class="ds-button ds-button--danger ds-button--md">
+        <span class="ds-button__content">
+          <span class="ds-button__icon ds-button__icon--leading" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          </span>
+          <span class="ds-button__label">Xóa liên kết</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 4: IconButton Gallery -->
+  <section class="qa-section" id="icon-button-gallery">
+    <h2 class="qa-section-title">4. IconButton Gallery & Accessible Name Contract</h2>
+    <p class="qa-section-desc">
+      Dedicated square action button (sm: 32×32px, md: 40×40px, lg: 48×48px). Requires an accessible name via <code>aria-label</code> or <code>aria-labelledby</code>.
+    </p>
+
+    <div class="qa-row" style="align-items: flex-end;">
+      <!-- Sizes (Ghost default) -->
+      <div class="qa-col">
+        <span class="qa-label">Ghost (Default) — sm / md / lg</span>
+        <div class="qa-row" style="margin: 0;">
+          <button type="button" class="ds-button ds-icon-button ds-button--ghost ds-button--sm" aria-label="Cài đặt hệ thống">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--ghost ds-button--md" aria-label="Cài đặt hệ thống">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--ghost ds-button--lg" aria-label="Cài đặt hệ thống">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Variants (Secondary, Subtle, Primary, Danger) -->
+      <div class="qa-col">
+        <span class="qa-label">Variants (md)</span>
+        <div class="qa-row" style="margin: 0;">
+          <button type="button" class="ds-button ds-icon-button ds-button--secondary ds-button--md" aria-label="Làm mới trang">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--subtle ds-button--md" aria-label="Tìm kiếm nhanh">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--primary ds-button--md" aria-label="Thêm mục mới">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--danger ds-button--md" aria-label="Xóa bản ghi">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- States: Disabled, Loading, Disabled+Loading -->
+      <div class="qa-col">
+        <span class="qa-label">States: Disabled & Loading</span>
+        <div class="qa-row" style="margin: 0;">
+          <button type="button" class="ds-button ds-icon-button ds-button--secondary ds-button--md" disabled aria-label="Không thể tải">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--secondary ds-button--md ds-button--loading" aria-busy="true" aria-label="Đang tải dữ liệu...">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              </span>
+            </span>
+            <span class="ds-button__spinner-container" aria-hidden="true">
+              <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="ds-button ds-icon-button ds-button--secondary ds-button--md ds-button--loading" disabled aria-busy="true" aria-label="Đang tải (Vô hiệu)...">
+            <span class="ds-button__content">
+              <span class="ds-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              </span>
+            </span>
+            <span class="ds-button__spinner-container" aria-hidden="true">
+              <svg class="ds-button__spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Multi-Surface Adjacency Testing -->
+  <section class="qa-section" id="surface-adjacency">
+    <h2 class="qa-section-title">5. Multi-Surface Adjacency & Inverse Focus Ring</h2>
+    <p class="qa-section-desc">
+      Evaluating controls against White, Subtle Neutral, and Brand Green surfaces. On brand surfaces, <code>outline-color</code> automatically switches to <code>var(--ds-color-focus-ring-inverse)</code> for high contrast.
+    </p>
+
+    <div class="qa-col">
+      <!-- White Surface -->
+      <span class="qa-label">Surface 1: Default White Surface (17.85:1 contrast)</span>
+      <div class="surface-panel surface-white">
+        <button type="button" class="ds-button ds-button--primary ds-button--md">Primary</button>
+        <button type="button" class="ds-button ds-button--secondary ds-button--md">Secondary</button>
+        <button type="button" class="ds-button ds-button--danger ds-button--md">Danger</button>
+        <button type="button" class="ds-button ds-button--primary ds-button--md sim-focus">Focused Primary</button>
+        <button type="button" class="ds-button ds-button--danger ds-button--md sim-focus">Focused Danger</button>
+      </div>
+
+      <!-- Subtle Neutral Surface -->
+      <span class="qa-label">Surface 2: Subtle Neutral Surface (#F8FAFC)</span>
+      <div class="surface-panel surface-subtle">
+        <button type="button" class="ds-button ds-button--primary ds-button--md">Primary</button>
+        <button type="button" class="ds-button ds-button--secondary ds-button--md">Secondary</button>
+        <button type="button" class="ds-button ds-button--danger ds-button--md">Danger</button>
+        <button type="button" class="ds-button ds-button--secondary ds-button--md sim-focus">Focused Secondary</button>
+      </div>
+
+      <!-- Brand Green Surface -->
+      <span class="qa-label">Surface 3: Brand Green Surface (#16610E) with data-surface="brand"</span>
+      <div class="surface-panel surface-brand ds-surface--brand" data-surface="brand">
+        <button type="button" class="ds-button ds-button--secondary ds-button--md">White Button</button>
+        <button type="button" class="ds-button ds-button--ghost ds-button--md" style="color: #FFFFFF;">Ghost Inverse</button>
+        <button type="button" class="ds-button ds-button--secondary ds-button--md sim-focus">Inverse Focus Ring</button>
+        <button type="button" class="ds-button ds-icon-button ds-button--secondary ds-button--md sim-focus" aria-label="Tìm kiếm">
+          <span class="ds-button__content">
+            <span class="ds-button__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Vietnamese Typography & Long Label Wrap -->
+  <section class="qa-section" id="vietnamese-typography">
+    <h2 class="qa-section-title">6. Vietnamese Typography & Long Label Wrap Handling</h2>
+    <p class="qa-section-desc">
+      Testing multi-word Vietnamese strings with diacritics, fullWidth button form layout, and narrow constrained containers. Action text is NEVER truncated with ellipsis.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Standard & Long Labels -->
+      <div class="qa-col">
+        <span class="qa-label">Vietnamese Action Strings (sm / md / lg)</span>
+        <button type="button" class="ds-button ds-button--primary ds-button--sm">
+          <span class="ds-button__content"><span class="ds-button__label">Cập nhật hồ sơ phi công</span></span>
+        </button>
+        <button type="button" class="ds-button ds-button--secondary ds-button--md">
+          <span class="ds-button__content"><span class="ds-button__label">Xác nhận lịch bay và hành trình thông minh</span></span>
+        </button>
+        <button type="button" class="ds-button ds-button--subtle ds-button--lg">
+          <span class="ds-button__content"><span class="ds-button__label">Đăng ký tài khoản doanh nghiệp trực tuyến ngay</span></span>
+        </button>
+      </div>
+
+      <!-- Constrained Width Wrap -->
+      <div class="qa-col">
+        <span class="qa-label">Constrained Container (200px Width — Wrap vs Truncate)</span>
+        <div class="constrained-container">
+          <button type="button" class="ds-button ds-button--full-width ds-button--primary ds-button--md">
+            <span class="ds-button__content">
+              <span class="ds-button__label">Đăng ký tài khoản doanh nghiệp</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Width Layout -->
+      <div class="qa-col">
+        <span class="qa-label">Full-Width Form Action (100% Container Span)</span>
+        <div style="background-color: var(--ds-color-surface-subtle); padding: 1rem; border-radius: 8px;">
+          <button type="button" class="ds-button ds-button--full-width ds-button--primary ds-button--md" style="margin-bottom: 0.5rem;">
+            <span class="ds-button__content"><span class="ds-button__label">Tiến hành thanh toán đơn hàng</span></span>
+          </button>
+          <button type="button" class="ds-button ds-button--full-width ds-button--secondary ds-button--md">
+            <span class="ds-button__content"><span class="ds-button__label">Quay lại giỏ hàng</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Target Geometry Inspection (24px Minimum / 44px Preferred) -->
+  <section class="qa-section" id="target-geometry">
+    <h2 class="qa-section-title">7. Target Geometry & Touch Reference Overlays</h2>
+    <p class="qa-section-desc">
+      Visual comparison of Button and IconButton physical dimensions against the <strong>24px minimum design reference</strong> (blue dashed) and <strong>44px preferred touch target reference</strong> (orange dashed).
+    </p>
+
+    <div class="qa-row" style="gap: 3rem; align-items: center; padding-top: 1rem; padding-bottom: 1rem;">
+      <div class="target-box">
+        <div class="target-overlay-24" title="24px minimum reference"></div>
+        <button type="button" class="ds-button ds-button--secondary ds-button--sm">
+          <span class="ds-button__content"><span class="ds-button__label">32px Button</span></span>
+        </button>
+      </div>
+
+      <div class="target-box">
+        <div class="target-overlay-44" title="44px touch target reference"></div>
+        <button type="button" class="ds-button ds-button--primary ds-button--md">
+          <span class="ds-button__content"><span class="ds-button__label">40px Baseline</span></span>
+        </button>
+      </div>
+
+      <div class="target-box">
+        <button type="button" class="ds-button ds-button--primary ds-button--lg">
+          <span class="ds-button__content"><span class="ds-button__label">48px Touch-First</span></span>
+        </button>
+      </div>
+
+      <div class="target-box">
+        <div class="target-overlay-24" title="24px minimum reference"></div>
+        <button type="button" class="ds-button ds-icon-button ds-button--secondary ds-button--sm" aria-label="32px Icon">
+          <span class="ds-button__content">
+            <span class="ds-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="target-box">
+        <div class="target-overlay-44" title="44px touch target reference"></div>
+        <button type="button" class="ds-button ds-icon-button ds-button--primary ds-button--md" aria-label="40px Icon">
+          <span class="ds-button__content">
+            <span class="ds-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="qa-computed-results" style="display:none;"></div>
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const btn = document.querySelector('.ds-button--primary');
+      const brandSurface = document.querySelector('.surface-brand');
+      const results = {
+        themeBrandPrimary: getComputedStyle(root).getPropertyValue('--ds-theme-brand-primary').trim(),
+        colorActionPrimaryDefault: getComputedStyle(root).getPropertyValue('--ds-color-action-primary-default').trim(),
+        componentButtonPrimaryBg: getComputedStyle(root).getPropertyValue('--ds-component-button-primary-background-default').trim(),
+        buttonComputedBg: btn ? getComputedStyle(btn).backgroundColor : null,
+        brandSurfaceComputedBg: brandSurface ? getComputedStyle(brandSurface).backgroundColor : null
+      };
+      const el = document.getElementById('qa-computed-results');
+      if (el) el.textContent = JSON.stringify(results);
+      console.log('COMPUTED_RESULTS:', JSON.stringify(results));
+    })();
+  </script>
+</body>
+</html>

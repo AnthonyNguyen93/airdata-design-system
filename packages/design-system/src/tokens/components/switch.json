@@ -1,0 +1,57 @@
+{
+  "$description": "Component tokens for Switch adhering to the Phase 02A token grammar: component.switch.[part?].<property>.[state?]",
+  "component": {
+    "switch": {
+      "track": {
+        "width": {
+          "sm": { "$value": "{space.32}", "$type": "dimension", "$description": "sm switch track width (32px)" },
+          "md": { "$value": "{space.40}", "$type": "dimension", "$description": "md switch track width (40px)" },
+          "lg": { "$value": "{space.48}", "$type": "dimension", "$description": "lg switch track width (48px)" }
+        },
+        "height": {
+          "sm": { "$value": "{space.16}", "$type": "dimension", "$description": "sm switch track height (16px)" },
+          "md": { "$value": "{space.20}", "$type": "dimension", "$description": "md switch track height (20px)" },
+          "lg": { "$value": "{space.24}", "$type": "dimension", "$description": "lg switch track height (24px)" }
+        },
+        "radius": { "$value": "{theme.radius.full}", "$type": "borderRadius", "$description": "Switch track pill radius" },
+        "background": {
+          "off": { "$value": "{color.background.controlOff}", "$type": "color", "$description": "Off/resting switch track background (WCAG 2.1 SC 1.4.11 compliant)" },
+          "on": { "$value": "{color.action.primary.default}", "$type": "color", "$description": "On/active switch track background" },
+          "disabled-off": { "$value": "{color.background.disabled}", "$type": "color", "$description": "Disabled off switch track background" },
+          "disabled-on": { "$value": "{color.action.primary.disabled}", "$type": "color", "$description": "Disabled on switch track background" }
+        },
+        "border-color": {
+          "invalid": { "$value": "{color.border.error}", "$type": "color", "$description": "Invalid switch track border/outline" }
+        }
+      },
+      "thumb": {
+        "size": {
+          "sm": { "$value": "{space.12}", "$type": "dimension", "$description": "sm switch thumb size (12px)" },
+          "md": { "$value": "{space.16}", "$type": "dimension", "$description": "md switch thumb size (16px)" },
+          "lg": { "$value": "{space.20}", "$type": "dimension", "$description": "lg switch thumb size (20px)" }
+        },
+        "radius": { "$value": "{theme.radius.full}", "$type": "borderRadius", "$description": "Switch thumb circular radius" },
+        "background": {
+          "default": { "$value": "{color.surface.default}", "$type": "color", "$description": "Switch thumb background" },
+          "disabled": { "$value": "{color.surface.default}", "$type": "color", "$description": "Disabled switch thumb background" }
+        },
+        "offset": { "$value": "{space.2}", "$type": "spacing", "$description": "Switch thumb resting inset (2px)" },
+        "shadow": { "$value": "{theme.elevation.low}", "$type": "boxShadow", "$description": "Switch thumb resting elevation shadow" },
+        "travel": {
+          "sm": { "$value": "{space.16}", "$type": "dimension", "$description": "sm thumb travel distance (16px)" },
+          "md": { "$value": "{space.20}", "$type": "dimension", "$description": "md thumb travel distance (20px)" },
+          "lg": { "$value": "{space.24}", "$type": "dimension", "$description": "lg thumb travel distance (24px)" }
+        }
+      },
+      "row": {
+        "min-height": {
+          "sm": { "$value": "{space.32}", "$type": "dimension", "$description": "sm row min-height (32px hit target)" },
+          "md": { "$value": "{space.40}", "$type": "dimension", "$description": "md row min-height (40px hit target)" },
+          "lg": { "$value": "{space.48}", "$type": "dimension", "$description": "lg row min-height (48px hit target)" }
+        }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Switch thumb and track transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Switch transition easing curve" }
+    }
+  }
+}

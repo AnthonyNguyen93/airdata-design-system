@@ -1,0 +1,160 @@
+/**
+ * Airdata Design System - Semantic Tokens
+ * AUTO-GENERATED from src/tokens/semantic. DO NOT EDIT DIRECTLY.
+ */
+:root {
+  --ds-color-text-primary: var(--ds-primitive-color-neutral-900); /* Primary high-contrast body and title text (17.85:1 contrast on white) */
+  --ds-color-text-secondary: var(--ds-primitive-color-neutral-600); /* Supporting copy, secondary descriptions, metadata (7.58:1 contrast on white - WCAG AAA) */
+  --ds-color-text-tertiary: var(--ds-primitive-color-neutral-500); /* Muted / tertiary helper text, hints, minor captions (4.76:1 contrast on white - WCAG AA compliant) */
+  --ds-color-text-disabled: var(--ds-primitive-color-neutral-400); /* Non-interactive or disabled text elements (exempt from WCAG AA, distinguishable from active text) */
+  --ds-color-text-inverse: var(--ds-primitive-color-neutral-0); /* High-contrast text rendered against dark or high-contrast inverse surfaces */
+  --ds-color-text-brand: var(--ds-theme-brand-primary); /* Text rendered in active theme brand color (Airdata green #16610E has 7.64:1 AAA contrast on white) */
+  --ds-color-text-on-brand: var(--ds-theme-brand-on-primary); /* Text placed directly on top of solid brand-colored surfaces */
+  --ds-color-text-success: var(--ds-primitive-color-emerald-800); /* Accessible success text for inline alerts and messages (7.29:1 on subtle, 7.94:1 on white) */
+  --ds-color-text-warning: var(--ds-primitive-color-amber-800); /* Accessible warning text for inline alerts and messages (6.84:1 on subtle, 7.37:1 on white) */
+  --ds-color-text-error: var(--ds-primitive-color-rose-800); /* Accessible error text for inline form validation and critical alerts (7.30:1 on subtle, 8.16:1 on white) */
+  --ds-color-text-info: var(--ds-primitive-color-sky-800); /* Accessible info text for tips and system announcements (7.09:1 on subtle, 7.76:1 on white) */
+  --ds-color-background-canvas: var(--ds-primitive-color-neutral-50); /* App shell background behind cards and layout containers */
+  --ds-color-background-default: var(--ds-primitive-color-neutral-0); /* Base full-bleed background for standard page sections */
+  --ds-color-background-subtle: var(--ds-primitive-color-neutral-100); /* Subtly shaded background regions, alternating striping, or sidebar chrome */
+  --ds-color-background-muted: var(--ds-primitive-color-neutral-200); /* Muted and inactive content blocks */
+  --ds-color-background-inverse: var(--ds-primitive-color-neutral-900); /* Dark canvas regions, tooltips, high-contrast banner bars */
+  --ds-color-background-disabled: var(--ds-primitive-color-neutral-100); /* Background for disabled structural regions */
+  --ds-color-background-control-off: var(--ds-primitive-color-neutral-500); /* Background fill for off/resting interactive controls (e.g. switch track off-state, providing >= 3:1 non-text contrast against surfaces and white thumbs) */
+  --ds-color-surface-default: var(--ds-primitive-color-neutral-0); /* Primary card, modal, or panel surface sitting on top of canvas */
+  --ds-color-surface-subtle: var(--ds-primitive-color-neutral-50); /* Secondary or alternating row surface within tables or list views */
+  --ds-color-surface-raised: var(--ds-primitive-color-neutral-0); /* Elevated card surface with shadow */
+  --ds-color-surface-overlay: var(--ds-primitive-color-neutral-0); /* Dropdown menus, popovers, floating dialogs */
+  --ds-color-surface-sunken: var(--ds-primitive-color-neutral-100); /* Inset or visually recessed regions. */
+  --ds-color-surface-brand-subtle: var(--ds-theme-brand-primary-subtle); /* Tinted brand container surface for active navigation, selection highlights, and brand badges */
+  --ds-color-surface-disabled: var(--ds-primitive-color-neutral-100); /* Disabled container surfaces */
+  --ds-color-overlay-scrim: var(--ds-primitive-color-alpha-neutral-900-50); /* Semi-transparent backdrop overlay behind modal dialogs and slide-over drawers */
+  --ds-color-border-default: var(--ds-primitive-color-neutral-200); /* Standard border for cards, dividers, and structural containers */
+  --ds-color-border-control: var(--ds-primitive-color-neutral-500); /* Accessible resting border for interactive form-control boundaries (Input, Textarea, Select, Checkbox, Radio, Switch track) */
+  --ds-color-border-control-hover: var(--ds-primitive-color-neutral-600); /* Accessible hover border for interactive form-control boundaries */
+  --ds-color-border-subtle: var(--ds-primitive-color-neutral-100); /* Faint inner dividers, hairline rules, and table row borders */
+  --ds-color-border-strong: var(--ds-primitive-color-neutral-400); /* High-emphasis borders, active tabs, header dividers, data grid column borders */
+  --ds-color-border-focus: var(--ds-theme-brand-focus); /* Accessible keyboard focus rings */
+  --ds-color-border-disabled: var(--ds-primitive-color-neutral-200); /* Border for disabled interactive elements */
+  --ds-color-border-error: var(--ds-primitive-color-rose-600); /* Border for invalid form inputs and failed validation states */
+  --ds-color-focus-ring: var(--ds-theme-brand-focus); /* Primary keyboard focus indicator ring */
+  --ds-color-focus-ring-offset: var(--ds-primitive-color-neutral-0); /* High-contrast separation gap between focused control and focus ring */
+  --ds-color-focus-ring-inverse: var(--ds-primitive-color-neutral-0); /* High-contrast focus ring for interactive elements placed on dark or brand-colored surfaces */
+  --ds-color-action-primary-default: var(--ds-theme-brand-primary); /* Primary action fill - supplied by active theme */
+  --ds-color-action-primary-hover: var(--ds-theme-brand-primary-hover); /* Primary action hover state */
+  --ds-color-action-primary-active: var(--ds-theme-brand-primary-active); /* Primary action pressed/active state */
+  --ds-color-action-primary-text: var(--ds-theme-brand-on-primary); /* Text rendered inside solid primary action button */
+  --ds-color-action-primary-subtle: var(--ds-theme-brand-primary-subtle); /* Subtle brand tint for light primary button variant or chip */
+  --ds-color-action-primary-disabled: var(--ds-primitive-color-neutral-100); /* Background fill for disabled primary action */
+  --ds-color-action-secondary-default: var(--ds-primitive-color-neutral-100); /* Neutral secondary button fill (independent of brand color) */
+  --ds-color-action-secondary-hover: var(--ds-primitive-color-neutral-200); /* Secondary button hover fill */
+  --ds-color-action-secondary-active: var(--ds-primitive-color-neutral-300); /* Secondary button pressed fill */
+  --ds-color-action-secondary-text: var(--ds-primitive-color-neutral-800); /* Secondary button readable label text */
+  --ds-color-action-secondary-border: var(--ds-primitive-color-neutral-300); /* Secondary button subtle border */
+  --ds-color-action-secondary-disabled: var(--ds-primitive-color-neutral-100); /* Disabled secondary action fill */
+  --ds-color-action-ghost-hover: var(--ds-primitive-color-neutral-100); /* Ghost button hover background */
+  --ds-color-action-ghost-active: var(--ds-primitive-color-neutral-200); /* Ghost button active background */
+  --ds-color-action-ghost-text: var(--ds-primitive-color-neutral-700); /* Ghost button text color */
+  --ds-color-action-ghost-disabled: var(--ds-primitive-color-neutral-400); /* Disabled ghost button text */
+  --ds-color-action-destructive-default: var(--ds-primitive-color-rose-600); /* Destructive / dangerous action fill (independent of brand) */
+  --ds-color-action-destructive-hover: var(--ds-primitive-color-rose-700); /* Destructive action hover fill */
+  --ds-color-action-destructive-active: var(--ds-primitive-color-rose-800); /* Destructive action pressed fill */
+  --ds-color-action-destructive-subtle: var(--ds-primitive-color-rose-50); /* Destructive subtle tint for secondary delete buttons */
+  --ds-color-action-destructive-text: var(--ds-primitive-color-neutral-0); /* White text on solid destructive action (4.70:1 contrast) */
+  --ds-color-action-destructive-border: var(--ds-primitive-color-rose-200); /* Border for outlined destructive action */
+  --ds-color-action-destructive-disabled: var(--ds-primitive-color-neutral-100); /* Disabled destructive button fill */
+  --ds-color-action-disabled-bg: var(--ds-primitive-color-neutral-100); /* Universal disabled interactive background fill */
+  --ds-color-action-disabled-text: var(--ds-primitive-color-neutral-400); /* Universal disabled interactive text */
+  --ds-color-action-disabled-border: var(--ds-primitive-color-neutral-200); /* Universal disabled interactive border */
+  --ds-color-feedback-success-default: var(--ds-primitive-color-emerald-600); /* Success icon and strong status indicator */
+  --ds-color-feedback-success-solid: var(--ds-primitive-color-emerald-700); /* Solid success background meeting >= 4.5:1 text contrast with white (5.48:1) */
+  --ds-color-feedback-success-subtle: var(--ds-primitive-color-emerald-50); /* Success banner and toast background */
+  --ds-color-feedback-success-text: var(--ds-primitive-color-emerald-800); /* Success message text (7.29:1 AAA contrast) */
+  --ds-color-feedback-success-border: var(--ds-primitive-color-emerald-200); /* Success border */
+  --ds-color-feedback-success-icon: var(--ds-primitive-color-emerald-600); /* Success standalone icon fill */
+  --ds-color-feedback-warning-default: var(--ds-primitive-color-amber-500); /* Warning icon and status indicator */
+  --ds-color-feedback-warning-subtle: var(--ds-primitive-color-amber-50); /* Warning banner and alert background */
+  --ds-color-feedback-warning-text: var(--ds-primitive-color-amber-800); /* Warning message text (6.84:1 AA contrast) */
+  --ds-color-feedback-warning-border: var(--ds-primitive-color-amber-200); /* Warning border */
+  --ds-color-feedback-warning-icon: var(--ds-primitive-color-amber-600); /* Warning standalone icon fill */
+  --ds-color-feedback-error-default: var(--ds-primitive-color-rose-600); /* Error icon and critical status indicator */
+  --ds-color-feedback-error-solid: var(--ds-primitive-color-rose-700); /* Solid error background meeting >= 4.5:1 text contrast with white (6.27:1) */
+  --ds-color-feedback-error-subtle: var(--ds-primitive-color-rose-50); /* Error banner and alert background */
+  --ds-color-feedback-error-text: var(--ds-primitive-color-rose-800); /* Error message text (7.30:1 AAA contrast) */
+  --ds-color-feedback-error-border: var(--ds-primitive-color-rose-200); /* Error border */
+  --ds-color-feedback-error-icon: var(--ds-primitive-color-rose-600); /* Error standalone icon fill */
+  --ds-color-feedback-info-default: var(--ds-primitive-color-sky-600); /* Info icon and informative indicator */
+  --ds-color-feedback-info-solid: var(--ds-primitive-color-sky-700); /* Solid info background meeting >= 4.5:1 text contrast with white (5.93:1) */
+  --ds-color-feedback-info-subtle: var(--ds-primitive-color-sky-50); /* Info banner and notice background */
+  --ds-color-feedback-info-text: var(--ds-primitive-color-sky-800); /* Info message text (7.09:1 AAA contrast) */
+  --ds-color-feedback-info-border: var(--ds-primitive-color-sky-200); /* Info border */
+  --ds-color-feedback-info-icon: var(--ds-primitive-color-sky-600); /* Info standalone icon fill */
+  --ds-layout-gutter-compact: var(--ds-primitive-space-16); /* Compact page-inline gutter (16px / 1rem) for base narrow viewports (< 768px) and dense enterprise layouts */
+  --ds-layout-gutter-default: var(--ds-primitive-space-24); /* Default page-inline gutter (24px / 1.5rem) for intermediate viewports (768px - 1023px) */
+  --ds-layout-gutter-wide: var(--ds-primitive-space-32); /* Wide page-inline gutter (32px / 2rem) for desktop viewports (>= 1024px) */
+  --ds-text-display-lg-font-size: var(--ds-primitive-font-size-5xl);
+  --ds-text-display-lg-font-weight: var(--ds-primitive-font-weight-bold);
+  --ds-text-display-lg-line-height: var(--ds-primitive-font-line-height-tight);
+  --ds-text-display-lg-letter-spacing: var(--ds-primitive-font-letter-spacing-tight);
+  --ds-text-display-lg-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-heading-xl-font-size: var(--ds-primitive-font-size-3xl);
+  --ds-text-heading-xl-font-weight: var(--ds-primitive-font-weight-bold);
+  --ds-text-heading-xl-line-height: var(--ds-primitive-font-line-height-tight);
+  --ds-text-heading-xl-letter-spacing: var(--ds-primitive-font-letter-spacing-tight);
+  --ds-text-heading-xl-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-heading-lg-font-size: var(--ds-primitive-font-size-2xl);
+  --ds-text-heading-lg-font-weight: var(--ds-primitive-font-weight-semibold);
+  --ds-text-heading-lg-line-height: var(--ds-primitive-font-line-height-snug);
+  --ds-text-heading-lg-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-heading-lg-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-heading-md-font-size: var(--ds-primitive-font-size-xl);
+  --ds-text-heading-md-font-weight: var(--ds-primitive-font-weight-semibold);
+  --ds-text-heading-md-line-height: var(--ds-primitive-font-line-height-snug);
+  --ds-text-heading-md-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-heading-md-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-heading-sm-font-size: var(--ds-primitive-font-size-md);
+  --ds-text-heading-sm-font-weight: var(--ds-primitive-font-weight-semibold);
+  --ds-text-heading-sm-line-height: var(--ds-primitive-font-line-height-snug);
+  --ds-text-heading-sm-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-heading-sm-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-body-lg-font-size: var(--ds-primitive-font-size-lg);
+  --ds-text-body-lg-font-weight: var(--ds-primitive-font-weight-regular);
+  --ds-text-body-lg-line-height: var(--ds-primitive-font-line-height-relaxed);
+  --ds-text-body-lg-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-body-lg-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-body-md-font-size: var(--ds-primitive-font-size-md);
+  --ds-text-body-md-font-weight: var(--ds-primitive-font-weight-regular);
+  --ds-text-body-md-line-height: var(--ds-primitive-font-line-height-normal);
+  --ds-text-body-md-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-body-md-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-body-sm-font-size: var(--ds-primitive-font-size-sm);
+  --ds-text-body-sm-font-weight: var(--ds-primitive-font-weight-regular);
+  --ds-text-body-sm-line-height: var(--ds-primitive-font-line-height-normal);
+  --ds-text-body-sm-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-body-sm-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-label-lg-font-size: var(--ds-primitive-font-size-md);
+  --ds-text-label-lg-font-weight: var(--ds-primitive-font-weight-medium);
+  --ds-text-label-lg-line-height: var(--ds-primitive-font-line-height-tight);
+  --ds-text-label-lg-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-label-lg-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-label-md-font-size: var(--ds-primitive-font-size-sm);
+  --ds-text-label-md-font-weight: var(--ds-primitive-font-weight-medium);
+  --ds-text-label-md-line-height: var(--ds-primitive-font-line-height-tight);
+  --ds-text-label-md-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-label-md-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-label-sm-font-size: var(--ds-primitive-font-size-xs);
+  --ds-text-label-sm-font-weight: var(--ds-primitive-font-weight-medium);
+  --ds-text-label-sm-line-height: var(--ds-primitive-font-line-height-tight);
+  --ds-text-label-sm-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-label-sm-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-caption-font-size: var(--ds-primitive-font-size-xs);
+  --ds-text-caption-font-weight: var(--ds-primitive-font-weight-regular);
+  --ds-text-caption-line-height: var(--ds-primitive-font-line-height-normal);
+  --ds-text-caption-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-caption-font-family: var(--ds-theme-typography-family-sans);
+  --ds-text-code-font-size: var(--ds-primitive-font-size-sm);
+  --ds-text-code-font-weight: var(--ds-primitive-font-weight-regular);
+  --ds-text-code-line-height: var(--ds-primitive-font-line-height-normal);
+  --ds-text-code-letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  --ds-text-code-font-family: var(--ds-theme-typography-family-mono);
+}

@@ -1,0 +1,136 @@
+/**
+ * Airdata Design System - Themes & Overrides
+ * AUTO-GENERATED from src/tokens/themes. DO NOT EDIT DIRECTLY.
+ */
+
+/* Baseline Brand-Neutral Theme */
+:root,
+[data-theme="core"] {
+  --ds-theme-brand-primary: var(--ds-primitive-color-neutral-900);
+  --ds-theme-brand-primary-hover: var(--ds-primitive-color-neutral-800);
+  --ds-theme-brand-primary-active: var(--ds-primitive-color-neutral-950);
+  --ds-theme-brand-primary-subtle: var(--ds-primitive-color-neutral-100);
+  --ds-theme-brand-primary-border: var(--ds-primitive-color-neutral-300);
+  --ds-theme-brand-on-primary: var(--ds-primitive-color-neutral-0);
+  --ds-theme-brand-focus: var(--ds-primitive-color-neutral-900);
+  --ds-theme-typography-family-sans: var(--ds-primitive-font-family-sans);
+  --ds-theme-typography-family-mono: var(--ds-primitive-font-family-mono);
+  --ds-theme-radius-none: var(--ds-primitive-radius-0);
+  --ds-theme-radius-sm: var(--ds-primitive-radius-4);
+  --ds-theme-radius-md: var(--ds-primitive-radius-8);
+  --ds-theme-radius-lg: var(--ds-primitive-radius-12);
+  --ds-theme-radius-full: var(--ds-primitive-radius-full);
+  --ds-theme-elevation-none: var(--ds-primitive-shadow-0);
+  --ds-theme-elevation-low: var(--ds-primitive-shadow-1);
+  --ds-theme-elevation-medium: var(--ds-primitive-shadow-2);
+  --ds-theme-elevation-high: var(--ds-primitive-shadow-3);
+}
+
+/* Airdata Corporate Theme (Approved Corporate Mapping: brand.airdata.green = #16610E) */
+[data-theme="airdata"] {
+  --ds-theme-brand-primary: var(--ds-primitive-brand-airdata-green);
+  --ds-theme-brand-primary-hover: var(--ds-primitive-brand-airdata-green-800);
+  --ds-theme-brand-primary-active: var(--ds-primitive-brand-airdata-green-900);
+  --ds-theme-brand-primary-subtle: var(--ds-primitive-brand-airdata-green-50);
+  --ds-theme-brand-primary-border: var(--ds-primitive-brand-airdata-green-300);
+  --ds-theme-brand-on-primary: var(--ds-primitive-color-neutral-0);
+  --ds-theme-brand-focus: var(--ds-primitive-brand-airdata-green);
+  --ds-theme-typography-family-sans: var(--ds-primitive-font-family-sans);
+  --ds-theme-typography-family-mono: var(--ds-primitive-font-family-mono);
+  --ds-theme-radius-none: var(--ds-primitive-radius-0);
+  --ds-theme-radius-sm: var(--ds-primitive-radius-4);
+  --ds-theme-radius-md: var(--ds-primitive-radius-8);
+  --ds-theme-radius-lg: var(--ds-primitive-radius-12);
+  --ds-theme-radius-full: var(--ds-primitive-radius-full);
+  --ds-theme-elevation-none: var(--ds-primitive-shadow-0);
+  --ds-theme-elevation-low: var(--ds-primitive-shadow-1);
+  --ds-theme-elevation-medium: var(--ds-primitive-shadow-2);
+  --ds-theme-elevation-high: var(--ds-primitive-shadow-3);
+}
+
+/* EXAMPLE ONLY — NOT AN APPROVED PRODUCT THEME. FOR ARCHITECTURE VALIDATION ONLY. */
+[data-theme="product-a"] {
+  --ds-theme-brand-primary: var(--ds-primitive-color-blue-600);
+  --ds-theme-brand-primary-hover: var(--ds-primitive-color-blue-700);
+  --ds-theme-brand-primary-active: var(--ds-primitive-color-blue-800);
+  --ds-theme-brand-primary-subtle: var(--ds-primitive-color-blue-50);
+  --ds-theme-brand-primary-border: var(--ds-primitive-color-blue-200);
+  --ds-theme-brand-on-primary: var(--ds-primitive-color-neutral-0);
+  --ds-theme-brand-focus: var(--ds-primitive-color-blue-600);
+  --ds-theme-typography-family-sans: var(--ds-primitive-font-family-sans);
+  --ds-theme-typography-family-mono: var(--ds-primitive-font-family-mono);
+  --ds-theme-radius-none: var(--ds-primitive-radius-0);
+  --ds-theme-radius-sm: var(--ds-primitive-radius-2);
+  --ds-theme-radius-md: var(--ds-primitive-radius-4);
+  --ds-theme-radius-lg: var(--ds-primitive-radius-8);
+  --ds-theme-radius-full: var(--ds-primitive-radius-full);
+  --ds-theme-elevation-none: var(--ds-primitive-shadow-0);
+  --ds-theme-elevation-low: var(--ds-primitive-shadow-1);
+  --ds-theme-elevation-medium: var(--ds-primitive-shadow-2);
+  --ds-theme-elevation-high: var(--ds-primitive-shadow-3);
+}
+
+/* EXAMPLE ONLY — NOT AN APPROVED PRODUCT THEME. FOR ARCHITECTURE VALIDATION ONLY. */
+[data-theme="product-b"] {
+  --ds-theme-brand-primary: var(--ds-primitive-color-indigo-600);
+  --ds-theme-brand-primary-hover: var(--ds-primitive-color-indigo-700);
+  --ds-theme-brand-primary-active: var(--ds-primitive-color-indigo-800);
+  --ds-theme-brand-primary-subtle: var(--ds-primitive-color-indigo-50);
+  --ds-theme-brand-primary-border: var(--ds-primitive-color-indigo-200);
+  --ds-theme-brand-on-primary: var(--ds-primitive-color-neutral-0);
+  --ds-theme-brand-focus: var(--ds-primitive-color-indigo-600);
+  --ds-theme-typography-family-sans: var(--ds-primitive-font-family-sans);
+  --ds-theme-typography-family-mono: var(--ds-primitive-font-family-mono);
+  --ds-theme-radius-none: var(--ds-primitive-radius-0);
+  --ds-theme-radius-sm: var(--ds-primitive-radius-4);
+  --ds-theme-radius-md: var(--ds-primitive-radius-12);
+  --ds-theme-radius-lg: var(--ds-primitive-radius-16);
+  --ds-theme-radius-full: var(--ds-primitive-radius-full);
+  --ds-theme-elevation-none: var(--ds-primitive-shadow-0);
+  --ds-theme-elevation-low: var(--ds-primitive-shadow-1);
+  --ds-theme-elevation-medium: var(--ds-primitive-shadow-2);
+  --ds-theme-elevation-high: var(--ds-primitive-shadow-3);
+}
+
+/* PROVISIONAL / ARCHITECTURE DEMONSTRATION ONLY. NOT AN APPROVED AIRDATA DARK MODE. */
+[data-color-scheme="dark"],
+[data-theme="dark"] {
+  --ds-color-background-canvas: var(--ds-primitive-color-neutral-950);
+  --ds-color-background-default: var(--ds-primitive-color-neutral-900);
+  --ds-color-background-subtle: var(--ds-primitive-color-neutral-800);
+  --ds-color-background-muted: var(--ds-primitive-color-neutral-700);
+  --ds-color-background-inverse: var(--ds-primitive-color-neutral-50);
+  --ds-color-background-disabled: var(--ds-primitive-color-neutral-800);
+  --ds-color-surface-default: var(--ds-primitive-color-neutral-900);
+  --ds-color-surface-subtle: var(--ds-primitive-color-neutral-800);
+  --ds-color-surface-raised: var(--ds-primitive-color-neutral-800);
+  --ds-color-surface-overlay: var(--ds-primitive-color-neutral-800);
+  --ds-color-surface-sunken: var(--ds-primitive-color-neutral-950);
+  --ds-color-surface-brand-subtle: var(--ds-primitive-color-neutral-800);
+  --ds-color-surface-disabled: var(--ds-primitive-color-neutral-800);
+  --ds-color-text-primary: var(--ds-primitive-color-neutral-50);
+  --ds-color-text-secondary: var(--ds-primitive-color-neutral-400);
+  --ds-color-text-tertiary: var(--ds-primitive-color-neutral-500);
+  --ds-color-text-disabled: var(--ds-primitive-color-neutral-600);
+  --ds-color-text-inverse: var(--ds-primitive-color-neutral-950);
+  --ds-color-border-default: var(--ds-primitive-color-neutral-800);
+  --ds-color-border-subtle: var(--ds-primitive-color-neutral-800);
+  --ds-color-border-strong: var(--ds-primitive-color-neutral-600);
+  --ds-color-border-disabled: var(--ds-primitive-color-neutral-800);
+  --ds-color-focus-ring-offset: var(--ds-primitive-color-neutral-900);
+  --ds-color-action-secondary-default: var(--ds-primitive-color-neutral-800);
+  --ds-color-action-secondary-hover: var(--ds-primitive-color-neutral-700);
+  --ds-color-action-secondary-active: var(--ds-primitive-color-neutral-600);
+  --ds-color-action-secondary-text: var(--ds-primitive-color-neutral-100);
+  --ds-color-action-secondary-border: var(--ds-primitive-color-neutral-700);
+  --ds-color-action-secondary-disabled: var(--ds-primitive-color-neutral-800);
+  --ds-color-action-ghost-hover: var(--ds-primitive-color-neutral-800);
+  --ds-color-action-ghost-active: var(--ds-primitive-color-neutral-700);
+  --ds-color-action-ghost-text: var(--ds-primitive-color-neutral-200);
+  --ds-color-action-ghost-disabled: var(--ds-primitive-color-neutral-600);
+  --ds-color-action-destructive-subtle: var(--ds-primitive-color-rose-950);
+  --ds-color-action-destructive-border: var(--ds-primitive-color-rose-800);
+  --ds-color-action-disabled-bg: var(--ds-primitive-color-neutral-800);
+  --ds-color-action-disabled-text: var(--ds-primitive-color-neutral-600);
+  --ds-color-action-disabled-border: var(--ds-primitive-color-neutral-800);
+}

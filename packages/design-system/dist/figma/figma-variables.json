@@ -1,0 +1,5139 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Exchange/generated token artifact intended for later Figma Variables mapping/import validation. Actual Figma collections, modes, aliases, and library structure will be validated in a later phase.",
+  "collections": {
+    "01-Primitives": {
+      "borders": {
+        "$description": "Primitive border width tokens using direct-value nominal naming.",
+        "border": {
+          "width": {
+            "0": {
+              "$value": "0px",
+              "$type": "borderWidth",
+              "$description": "0px - Explicit border reset for borderless elements"
+            },
+            "1": {
+              "$value": "1px",
+              "$type": "borderWidth",
+              "$description": "1px - Standard structural border for containers, dividers, and form controls"
+            },
+            "2": {
+              "$value": "2px",
+              "$type": "borderWidth",
+              "$description": "2px - Emphasized border for active states, selected elements, and strong dividers"
+            }
+          }
+        }
+      },
+      "breakpoints": {
+        "$description": "Primitive responsive viewport breakpoint thresholds for web media queries. Base narrow layout applies from 0px up. 320px is a future narrow-width validation target. md (768px) and lg (1024px) are the approved macro layout thresholds.",
+        "breakpoint": {
+          "md": {
+            "$value": "768px",
+            "$type": "dimension",
+            "$description": "Medium viewport threshold (768px / 48em): intermediate macro composition and additional horizontal capacity"
+          },
+          "lg": {
+            "$value": "1024px",
+            "$type": "dimension",
+            "$description": "Large viewport threshold (1024px / 64em): wide macro composition and multi-region page layout capacity"
+          }
+        }
+      },
+      "colors": {
+        "$description": "Primitive raw color tokens. Raw values live ONLY here and should never be used directly in components.",
+        "brand": {
+          "airdata": {
+            "green": {
+              "$value": "#16610E",
+              "$type": "color",
+              "$description": "Airdata official corporate brand green reference"
+            },
+            "green-50": {
+              "$value": "#E8F5E5",
+              "$type": "color",
+              "$description": "Airdata UI support shade: subtle background tint"
+            },
+            "green-100": {
+              "$value": "#C7E7BF",
+              "$type": "color",
+              "$description": "Airdata UI support shade: light container tint"
+            },
+            "green-200": {
+              "$value": "#A1D694",
+              "$type": "color",
+              "$description": "Airdata UI support shade: light border"
+            },
+            "green-300": {
+              "$value": "#77C265",
+              "$type": "color",
+              "$description": "Airdata UI support shade: component border"
+            },
+            "green-400": {
+              "$value": "#4FAF3E",
+              "$type": "color",
+              "$description": "Airdata UI support shade: decorative graphic"
+            },
+            "green-500": {
+              "$value": "#2E9A1F",
+              "$type": "color",
+              "$description": "Airdata UI support shade: mid graphic"
+            },
+            "green-600": {
+              "$value": "#1F7D14",
+              "$type": "color",
+              "$description": "Airdata UI support shade: dark graphic"
+            },
+            "green-700": {
+              "$value": "#16610E",
+              "$type": "color",
+              "$description": "Core corporate shade (identical to brand.airdata.green)"
+            },
+            "green-800": {
+              "$value": "#10470A",
+              "$type": "color",
+              "$description": "Airdata UI support shade: primary hover state"
+            },
+            "green-900": {
+              "$value": "#0A2E06",
+              "$type": "color",
+              "$description": "Airdata UI support shade: primary active/pressed state"
+            }
+          }
+        },
+        "color": {
+          "neutral": {
+            "0": {
+              "$value": "#FFFFFF",
+              "$type": "color",
+              "$description": "Pure white surface and high-contrast light text"
+            },
+            "50": {
+              "$value": "#F8FAFC",
+              "$type": "color",
+              "$description": "App canvas background behind content cards"
+            },
+            "100": {
+              "$value": "#F1F5F9",
+              "$type": "color",
+              "$description": "Subtle surface, secondary container, table header"
+            },
+            "200": {
+              "$value": "#E2E8F0",
+              "$type": "color",
+              "$description": "Default structural borders, dividers, disabled lines"
+            },
+            "300": {
+              "$value": "#CBD5E1",
+              "$type": "color",
+              "$description": "Elevated card borders, strong dividers"
+            },
+            "400": {
+              "$value": "#94A3B8",
+              "$type": "color",
+              "$description": "Disabled text, placeholder text, form input borders"
+            },
+            "500": {
+              "$value": "#64748B",
+              "$type": "color",
+              "$description": "Muted / tertiary helper text (WCAG AA 4.76:1 on white)"
+            },
+            "600": {
+              "$value": "#475569",
+              "$type": "color",
+              "$description": "Secondary body text, table row labels (WCAG AAA 7.58:1 on white)"
+            },
+            "700": {
+              "$value": "#334155",
+              "$type": "color",
+              "$description": "Emphasized secondary text, active icon fill"
+            },
+            "800": {
+              "$value": "#1E293B",
+              "$type": "color",
+              "$description": "Headings, primary button secondary text"
+            },
+            "900": {
+              "$value": "#0F172A",
+              "$type": "color",
+              "$description": "Primary high-contrast body and title text (17.85:1 on white)"
+            },
+            "950": {
+              "$value": "#020617",
+              "$type": "color",
+              "$description": "Deepest dark neutral"
+            }
+          },
+          "alpha": {
+            "neutral-900-50": {
+              "$value": "rgba(15, 23, 42, 0.5)",
+              "$type": "color",
+              "$description": "50% opacity of neutral-900 for dark backdrop overlay"
+            }
+          },
+          "blue": {
+            "50": {
+              "$value": "#EFF6FF",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#DBEAFE",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#BFDBFE",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#93C5FD",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#60A5FA",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#3B82F6",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#2563EB",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#1D4ED8",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#1E40AF",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#1E3A8A",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#172554",
+              "$type": "color"
+            }
+          },
+          "emerald": {
+            "50": {
+              "$value": "#ECFDF5",
+              "$type": "color",
+              "$description": "Success subtle background"
+            },
+            "100": {
+              "$value": "#D1FAE5",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#A7F3D0",
+              "$type": "color",
+              "$description": "Success border"
+            },
+            "300": {
+              "$value": "#6EE7B7",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#34D399",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#10B981",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#059669",
+              "$type": "color",
+              "$description": "Success default icon and indicator"
+            },
+            "700": {
+              "$value": "#047857",
+              "$type": "color",
+              "$description": "Success emphasis"
+            },
+            "800": {
+              "$value": "#065F46",
+              "$type": "color",
+              "$description": "Success accessible text (7.29:1 on emerald-50)"
+            },
+            "900": {
+              "$value": "#064E3B",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#022C22",
+              "$type": "color"
+            }
+          },
+          "amber": {
+            "50": {
+              "$value": "#FFFBEB",
+              "$type": "color",
+              "$description": "Warning subtle background"
+            },
+            "100": {
+              "$value": "#FEF3C7",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#FDE68A",
+              "$type": "color",
+              "$description": "Warning border"
+            },
+            "300": {
+              "$value": "#FCD34D",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#FBBF24",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#F59E0B",
+              "$type": "color",
+              "$description": "Warning default icon and indicator"
+            },
+            "600": {
+              "$value": "#D97706",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#B45309",
+              "$type": "color",
+              "$description": "Warning emphasis"
+            },
+            "800": {
+              "$value": "#92400E",
+              "$type": "color",
+              "$description": "Warning accessible text (6.84:1 on amber-50)"
+            },
+            "900": {
+              "$value": "#78350F",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#451A03",
+              "$type": "color"
+            }
+          },
+          "rose": {
+            "50": {
+              "$value": "#FFF1F2",
+              "$type": "color",
+              "$description": "Error and destructive subtle background"
+            },
+            "100": {
+              "$value": "#FFE4E6",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#FECDD3",
+              "$type": "color",
+              "$description": "Error and destructive border"
+            },
+            "300": {
+              "$value": "#FDA4AF",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#FB7185",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#F43F5E",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#E11D48",
+              "$type": "color",
+              "$description": "Error default icon and destructive action primary"
+            },
+            "700": {
+              "$value": "#BE123C",
+              "$type": "color",
+              "$description": "Destructive hover state"
+            },
+            "800": {
+              "$value": "#9F1239",
+              "$type": "color",
+              "$description": "Error accessible text (7.30:1 on rose-50) and destructive active"
+            },
+            "900": {
+              "$value": "#881337",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#4C0519",
+              "$type": "color"
+            }
+          },
+          "sky": {
+            "50": {
+              "$value": "#F0F9FF",
+              "$type": "color",
+              "$description": "Info subtle background"
+            },
+            "100": {
+              "$value": "#E0F2FE",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#BAE6FD",
+              "$type": "color",
+              "$description": "Info border"
+            },
+            "300": {
+              "$value": "#7DD3FC",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#38BDF8",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#0EA5E9",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#0284C7",
+              "$type": "color",
+              "$description": "Info default icon and indicator"
+            },
+            "700": {
+              "$value": "#0369A1",
+              "$type": "color",
+              "$description": "Info emphasis"
+            },
+            "800": {
+              "$value": "#075985",
+              "$type": "color",
+              "$description": "Info accessible text (7.09:1 on sky-50)"
+            },
+            "900": {
+              "$value": "#0C4A6E",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#082F49",
+              "$type": "color"
+            }
+          },
+          "indigo": {
+            "50": {
+              "$value": "#EEF2FF",
+              "$type": "color"
+            },
+            "100": {
+              "$value": "#E0E7FF",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "#C7D2FE",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "#A5B4FC",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "#818CF8",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "#6366F1",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "#4F46E5",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "#4338CA",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "#3730A3",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "#312E81",
+              "$type": "color"
+            },
+            "950": {
+              "$value": "#1E1B4B",
+              "$type": "color"
+            }
+          }
+        }
+      },
+      "elevation": {
+        "$description": "Primitive box-shadow tokens using direct nominal depth indexing. Defines multi-layered, restrained light-mode shadow implementations using slate neutral rgba(15, 23, 42, *) compatible with color.neutral.900.",
+        "shadow": {
+          "0": {
+            "$value": "none",
+            "$type": "boxShadow",
+            "$description": "Level 0 - Explicit zero shadow (flat / base surface reset)"
+          },
+          "1": {
+            "$value": "0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06)",
+            "$type": "boxShadow",
+            "$description": "Level 1 - Low elevation subtle lift for raised cards and sticky elements"
+          },
+          "2": {
+            "$value": "0 6px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06)",
+            "$type": "boxShadow",
+            "$description": "Level 2 - Medium elevation floating lift for dropdowns, popovers, and menus"
+          },
+          "3": {
+            "$value": "0 16px 24px -4px rgba(15, 23, 42, 0.10), 0 4px 8px -2px rgba(15, 23, 42, 0.06)",
+            "$type": "boxShadow",
+            "$description": "Level 3 - High elevation prominent lift for modal dialogs and overlay sheets"
+          }
+        }
+      },
+      "motion": {
+        "$description": "Primitive motion duration and easing curve tokens for the Airdata Design System. Restrained, purposeful motion vocabulary designed for responsive, calm, and predictable enterprise interfaces.",
+        "motion": {
+          "duration": {
+            "none": {
+              "$value": "0ms",
+              "$type": "duration",
+              "$description": "0ms - Instant / no-duration capability for immediate state changes, test resets, and selective reduced-motion overrides"
+            },
+            "fast": {
+              "$value": "100ms",
+              "$type": "duration",
+              "$description": "100ms - Rapid local feedback (illustrative examples only: hover, active press, toggle switches, icon transforms)"
+            },
+            "standard": {
+              "$value": "200ms",
+              "$type": "duration",
+              "$description": "200ms - Ordinary state / visibility transition (illustrative examples only: dropdowns, tooltips, popovers, accordion expands)"
+            },
+            "slow": {
+              "$value": "300ms",
+              "$type": "duration",
+              "$description": "300ms - Larger or more spatially significant transition (illustrative examples only: dialogs, slide-over drawers, sheet entries)"
+            }
+          },
+          "easing": {
+            "standard": {
+              "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+              "$type": "cubicBezier",
+              "$description": "Balanced acceleration/deceleration for ordinary in-place state motion"
+            },
+            "enter": {
+              "$value": "cubic-bezier(0, 0, 0.2, 1)",
+              "$type": "cubicBezier",
+              "$description": "Decelerating arrival into a resting state (illustrative examples only: entering overlays, reveals)"
+            },
+            "exit": {
+              "$value": "cubic-bezier(0.4, 0, 1, 1)",
+              "$type": "cubicBezier",
+              "$description": "Accelerating departure from a resting state (illustrative examples only: dismiss, close)"
+            }
+          }
+        }
+      },
+      "opacity": {
+        "$description": "Primitive opacity tokens for hover overlays, disabled states, and backdrops.",
+        "opacity": {
+          "0": {
+            "$value": "0",
+            "$type": "opacity"
+          },
+          "10": {
+            "$value": "0.1",
+            "$type": "opacity"
+          },
+          "20": {
+            "$value": "0.2",
+            "$type": "opacity"
+          },
+          "40": {
+            "$value": "0.4",
+            "$type": "opacity"
+          },
+          "50": {
+            "$value": "0.5",
+            "$type": "opacity",
+            "$description": "Standard backdrop or disabled container"
+          },
+          "60": {
+            "$value": "0.6",
+            "$type": "opacity"
+          },
+          "80": {
+            "$value": "0.8",
+            "$type": "opacity"
+          },
+          "100": {
+            "$value": "1",
+            "$type": "opacity"
+          }
+        }
+      },
+      "radius": {
+        "$description": "Primitive corner radius tokens using direct-value nominal naming. Establishes clean geometric roundness options from square to maximum curvature.",
+        "radius": {
+          "0": {
+            "$value": "0px",
+            "$type": "borderRadius",
+            "$description": "0px - Square / no curvature reset"
+          },
+          "2": {
+            "$value": "2px",
+            "$type": "borderRadius",
+            "$description": "2px - Subtle / micro curvature for minimal edge softening"
+          },
+          "4": {
+            "$value": "4px",
+            "$type": "borderRadius",
+            "$description": "4px - Restrained / compact curvature"
+          },
+          "8": {
+            "$value": "8px",
+            "$type": "borderRadius",
+            "$description": "8px - Standard / balanced curvature"
+          },
+          "12": {
+            "$value": "12px",
+            "$type": "borderRadius",
+            "$description": "12px - Moderately prominent curvature"
+          },
+          "16": {
+            "$value": "16px",
+            "$type": "borderRadius",
+            "$description": "16px - Prominent / expressive curvature"
+          },
+          "full": {
+            "$value": "9999px",
+            "$type": "borderRadius",
+            "$description": "9999px - Maximum curvature capability (capsule on rectangles, circular on square elements)"
+          }
+        }
+      },
+      "spacing": {
+        "$description": "Primitive spacing tokens based on a 4px baseline rhythm using nominal design-reference naming and scalable rem units for web output.",
+        "space": {
+          "0": {
+            "$value": "0rem",
+            "$type": "spacing",
+            "$description": "0px - Explicit zero spacing for resets and overrides"
+          },
+          "2": {
+            "$value": "0.125rem",
+            "$type": "spacing",
+            "$description": "2px - Restricted optical micro-spacing (hairline alignment, tiny icon-text nudge, badge offset only. Prohibited for general layout)."
+          },
+          "4": {
+            "$value": "0.25rem",
+            "$type": "spacing",
+            "$description": "4px - Micro gaps, tight component internal padding, icon-text gap"
+          },
+          "8": {
+            "$value": "0.5rem",
+            "$type": "spacing",
+            "$description": "8px - Compact gap, compact control padding, dense table cell spacing"
+          },
+          "12": {
+            "$value": "0.75rem",
+            "$type": "spacing",
+            "$description": "12px - Medium gap, compact card element spacing, form group gap"
+          },
+          "16": {
+            "$value": "1rem",
+            "$type": "spacing",
+            "$description": "16px - Base layout spacing unit, standard control padding, standard card gap"
+          },
+          "20": {
+            "$value": "1.25rem",
+            "$type": "spacing",
+            "$description": "20px - Comfortable component spacing, table header padding, dialog elements"
+          },
+          "24": {
+            "$value": "1.5rem",
+            "$type": "spacing",
+            "$description": "24px - Standard card/panel padding, dialog inner gap, section element separation"
+          },
+          "32": {
+            "$value": "2rem",
+            "$type": "spacing",
+            "$description": "32px - Section spacing, modal layout padding, container separation"
+          },
+          "40": {
+            "$value": "2.5rem",
+            "$type": "spacing",
+            "$description": "40px - Major section gaps, dashboard widget separation"
+          },
+          "48": {
+            "$value": "3rem",
+            "$type": "spacing",
+            "$description": "48px - Large section dividers, page gutters, major content block spacing"
+          },
+          "64": {
+            "$value": "4rem",
+            "$type": "spacing",
+            "$description": "64px - Page layout block spacing, empty state padding"
+          },
+          "80": {
+            "$value": "5rem",
+            "$type": "spacing",
+            "$description": "80px - Major page layout separation, generous marketing section spacing"
+          },
+          "96": {
+            "$value": "6rem",
+            "$type": "spacing",
+            "$description": "96px - Maximum page layout breathing room, expansive section padding"
+          }
+        }
+      },
+      "typography": {
+        "$description": "Primitive typography tokens. Defines raw font family, weight, size, line-height, and letter-spacing scales for product UI.",
+        "font": {
+          "family": {
+            "sans": {
+              "$value": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+              "$type": "fontFamily",
+              "$description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+            },
+            "mono": {
+              "$value": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+              "$type": "fontFamily",
+              "$description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+            }
+          },
+          "weight": {
+            "regular": {
+              "$value": "400",
+              "$type": "fontWeight",
+              "$description": "Standard weight for body text, descriptions, and code"
+            },
+            "medium": {
+              "$value": "500",
+              "$type": "fontWeight",
+              "$description": "Interactive labels, form field labels, table headers"
+            },
+            "semibold": {
+              "$value": "600",
+              "$type": "fontWeight",
+              "$description": "Section titles, card headers, modal titles"
+            },
+            "bold": {
+              "$value": "700",
+              "$type": "fontWeight",
+              "$description": "Display text, primary page headlines, hero numbers"
+            }
+          },
+          "size": {
+            "xs": {
+              "$value": "0.75rem",
+              "$type": "fontSize",
+              "$description": "12px - Captions, metadata, compact badges, timestamps"
+            },
+            "sm": {
+              "$value": "0.875rem",
+              "$type": "fontSize",
+              "$description": "14px - Secondary text, dense table cells, standard labels, code"
+            },
+            "md": {
+              "$value": "1rem",
+              "$type": "fontSize",
+              "$description": "16px - Base body text baseline, prominent inputs, primary buttons"
+            },
+            "lg": {
+              "$value": "1.125rem",
+              "$type": "fontSize",
+              "$description": "18px - Lead body paragraphs, emphasized callouts, subheadings"
+            },
+            "xl": {
+              "$value": "1.25rem",
+              "$type": "fontSize",
+              "$description": "20px - Sub-section headers, card group titles, panel headers"
+            },
+            "2xl": {
+              "$value": "1.5rem",
+              "$type": "fontSize",
+              "$description": "24px - Major section titles, modal headers, drawer titles"
+            },
+            "3xl": {
+              "$value": "2rem",
+              "$type": "fontSize",
+              "$description": "32px - Primary page headlines, main dashboard view titles"
+            },
+            "4xl": {
+              "$value": "2.5rem",
+              "$type": "fontSize",
+              "$description": "40px - Large dashboard KPI metrics, marketing titles"
+            },
+            "5xl": {
+              "$value": "3rem",
+              "$type": "fontSize",
+              "$description": "48px - Display hero titles, high-impact splash numbers"
+            }
+          },
+          "lineHeight": {
+            "tight": {
+              "$value": "1.25",
+              "$type": "lineHeight",
+              "$description": "1.25 - For display, page headings, and compact interactive labels (provides safe vertical clearance for Vietnamese diacritics)"
+            },
+            "snug": {
+              "$value": "1.375",
+              "$type": "lineHeight",
+              "$description": "1.375 - For medium headings and form labels"
+            },
+            "normal": {
+              "$value": "1.5",
+              "$type": "lineHeight",
+              "$description": "1.5 - Default line-height for body copy, captions, and code ensuring optimal paragraph readability"
+            },
+            "relaxed": {
+              "$value": "1.625",
+              "$type": "lineHeight",
+              "$description": "1.625 - For lead paragraphs and long-form editorial reading"
+            }
+          },
+          "letterSpacing": {
+            "tight": {
+              "$value": "-0.01em",
+              "$type": "letterSpacing",
+              "$description": "-0.01em - Subtle negative tracking for large display and H1 headings (>= 32px) without crowding Vietnamese diacritics"
+            },
+            "normal": {
+              "$value": "0em",
+              "$type": "letterSpacing",
+              "$description": "0em - Default tracking for all body text, labels, captions, small headings, and code"
+            }
+          }
+        }
+      },
+      "z-index": {
+        "$description": "Primitive stacking order (z-index) tokens with predictable intervals.",
+        "zIndex": {
+          "hide": {
+            "$value": "-1",
+            "$type": "zIndex"
+          },
+          "base": {
+            "$value": "0",
+            "$type": "zIndex"
+          },
+          "dropdown": {
+            "$value": "1000",
+            "$type": "zIndex"
+          },
+          "sticky": {
+            "$value": "1100",
+            "$type": "zIndex"
+          },
+          "fixed": {
+            "$value": "1200",
+            "$type": "zIndex"
+          },
+          "modalBackdrop": {
+            "$value": "1300",
+            "$type": "zIndex"
+          },
+          "modal": {
+            "$value": "1400",
+            "$type": "zIndex"
+          },
+          "popover": {
+            "$value": "1500",
+            "$type": "zIndex"
+          },
+          "tooltip": {
+            "$value": "1600",
+            "$type": "zIndex"
+          }
+        }
+      }
+    },
+    "02-Semantic": {
+      "colors": {
+        "$description": "Semantic color tokens describing purpose and intent. All values reference primitives or theme contracts. Never contains raw hex codes.",
+        "color": {
+          "text": {
+            "primary": {
+              "$value": "{color.neutral.900}",
+              "$type": "color",
+              "$description": "Primary high-contrast body and title text (17.85:1 contrast on white)"
+            },
+            "secondary": {
+              "$value": "{color.neutral.600}",
+              "$type": "color",
+              "$description": "Supporting copy, secondary descriptions, metadata (7.58:1 contrast on white - WCAG AAA)"
+            },
+            "tertiary": {
+              "$value": "{color.neutral.500}",
+              "$type": "color",
+              "$description": "Muted / tertiary helper text, hints, minor captions (4.76:1 contrast on white - WCAG AA compliant)"
+            },
+            "disabled": {
+              "$value": "{color.neutral.400}",
+              "$type": "color",
+              "$description": "Non-interactive or disabled text elements (exempt from WCAG AA, distinguishable from active text)"
+            },
+            "inverse": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "High-contrast text rendered against dark or high-contrast inverse surfaces"
+            },
+            "brand": {
+              "$value": "{theme.brand.primary}",
+              "$type": "color",
+              "$description": "Text rendered in active theme brand color (Airdata green #16610E has 7.64:1 AAA contrast on white)"
+            },
+            "onBrand": {
+              "$value": "{theme.brand.onPrimary}",
+              "$type": "color",
+              "$description": "Text placed directly on top of solid brand-colored surfaces"
+            },
+            "success": {
+              "$value": "{color.emerald.800}",
+              "$type": "color",
+              "$description": "Accessible success text for inline alerts and messages (7.29:1 on subtle, 7.94:1 on white)"
+            },
+            "warning": {
+              "$value": "{color.amber.800}",
+              "$type": "color",
+              "$description": "Accessible warning text for inline alerts and messages (6.84:1 on subtle, 7.37:1 on white)"
+            },
+            "error": {
+              "$value": "{color.rose.800}",
+              "$type": "color",
+              "$description": "Accessible error text for inline form validation and critical alerts (7.30:1 on subtle, 8.16:1 on white)"
+            },
+            "info": {
+              "$value": "{color.sky.800}",
+              "$type": "color",
+              "$description": "Accessible info text for tips and system announcements (7.09:1 on subtle, 7.76:1 on white)"
+            }
+          },
+          "background": {
+            "canvas": {
+              "$value": "{color.neutral.50}",
+              "$type": "color",
+              "$description": "App shell background behind cards and layout containers"
+            },
+            "default": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "Base full-bleed background for standard page sections"
+            },
+            "subtle": {
+              "$value": "{color.neutral.100}",
+              "$type": "color",
+              "$description": "Subtly shaded background regions, alternating striping, or sidebar chrome"
+            },
+            "muted": {
+              "$value": "{color.neutral.200}",
+              "$type": "color",
+              "$description": "Muted and inactive content blocks"
+            },
+            "inverse": {
+              "$value": "{color.neutral.900}",
+              "$type": "color",
+              "$description": "Dark canvas regions, tooltips, high-contrast banner bars"
+            },
+            "disabled": {
+              "$value": "{color.neutral.100}",
+              "$type": "color",
+              "$description": "Background for disabled structural regions"
+            },
+            "controlOff": {
+              "$value": "{color.neutral.500}",
+              "$type": "color",
+              "$description": "Background fill for off/resting interactive controls (e.g. switch track off-state, providing >= 3:1 non-text contrast against surfaces and white thumbs)"
+            }
+          },
+          "surface": {
+            "default": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "Primary card, modal, or panel surface sitting on top of canvas"
+            },
+            "subtle": {
+              "$value": "{color.neutral.50}",
+              "$type": "color",
+              "$description": "Secondary or alternating row surface within tables or list views"
+            },
+            "raised": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "Elevated card surface with shadow"
+            },
+            "overlay": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "Dropdown menus, popovers, floating dialogs"
+            },
+            "sunken": {
+              "$value": "{color.neutral.100}",
+              "$type": "color",
+              "$description": "Inset or visually recessed regions."
+            },
+            "brandSubtle": {
+              "$value": "{theme.brand.primarySubtle}",
+              "$type": "color",
+              "$description": "Tinted brand container surface for active navigation, selection highlights, and brand badges"
+            },
+            "disabled": {
+              "$value": "{color.neutral.100}",
+              "$type": "color",
+              "$description": "Disabled container surfaces"
+            }
+          },
+          "overlay": {
+            "scrim": {
+              "$value": "{color.alpha.neutral-900-50}",
+              "$type": "color",
+              "$description": "Semi-transparent backdrop overlay behind modal dialogs and slide-over drawers"
+            }
+          },
+          "border": {
+            "default": {
+              "$value": "{color.neutral.200}",
+              "$type": "color",
+              "$description": "Standard border for cards, dividers, and structural containers"
+            },
+            "control": {
+              "$value": "{color.neutral.500}",
+              "$type": "color",
+              "$description": "Accessible resting border for interactive form-control boundaries (Input, Textarea, Select, Checkbox, Radio, Switch track)"
+            },
+            "controlHover": {
+              "$value": "{color.neutral.600}",
+              "$type": "color",
+              "$description": "Accessible hover border for interactive form-control boundaries"
+            },
+            "subtle": {
+              "$value": "{color.neutral.100}",
+              "$type": "color",
+              "$description": "Faint inner dividers, hairline rules, and table row borders"
+            },
+            "strong": {
+              "$value": "{color.neutral.400}",
+              "$type": "color",
+              "$description": "High-emphasis borders, active tabs, header dividers, data grid column borders"
+            },
+            "focus": {
+              "$value": "{theme.brand.focus}",
+              "$type": "color",
+              "$description": "Accessible keyboard focus rings"
+            },
+            "disabled": {
+              "$value": "{color.neutral.200}",
+              "$type": "color",
+              "$description": "Border for disabled interactive elements"
+            },
+            "error": {
+              "$value": "{color.rose.600}",
+              "$type": "color",
+              "$description": "Border for invalid form inputs and failed validation states"
+            }
+          },
+          "focus": {
+            "ring": {
+              "$value": "{theme.brand.focus}",
+              "$type": "color",
+              "$description": "Primary keyboard focus indicator ring"
+            },
+            "ringOffset": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "High-contrast separation gap between focused control and focus ring"
+            },
+            "ringInverse": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "High-contrast focus ring for interactive elements placed on dark or brand-colored surfaces"
+            }
+          },
+          "action": {
+            "primary": {
+              "default": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Primary action fill - supplied by active theme"
+              },
+              "hover": {
+                "$value": "{theme.brand.primaryHover}",
+                "$type": "color",
+                "$description": "Primary action hover state"
+              },
+              "active": {
+                "$value": "{theme.brand.primaryActive}",
+                "$type": "color",
+                "$description": "Primary action pressed/active state"
+              },
+              "text": {
+                "$value": "{theme.brand.onPrimary}",
+                "$type": "color",
+                "$description": "Text rendered inside solid primary action button"
+              },
+              "subtle": {
+                "$value": "{theme.brand.primarySubtle}",
+                "$type": "color",
+                "$description": "Subtle brand tint for light primary button variant or chip"
+              },
+              "disabled": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Background fill for disabled primary action"
+              }
+            },
+            "secondary": {
+              "default": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Neutral secondary button fill (independent of brand color)"
+              },
+              "hover": {
+                "$value": "{color.neutral.200}",
+                "$type": "color",
+                "$description": "Secondary button hover fill"
+              },
+              "active": {
+                "$value": "{color.neutral.300}",
+                "$type": "color",
+                "$description": "Secondary button pressed fill"
+              },
+              "text": {
+                "$value": "{color.neutral.800}",
+                "$type": "color",
+                "$description": "Secondary button readable label text"
+              },
+              "border": {
+                "$value": "{color.neutral.300}",
+                "$type": "color",
+                "$description": "Secondary button subtle border"
+              },
+              "disabled": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Disabled secondary action fill"
+              }
+            },
+            "ghost": {
+              "hover": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Ghost button hover background"
+              },
+              "active": {
+                "$value": "{color.neutral.200}",
+                "$type": "color",
+                "$description": "Ghost button active background"
+              },
+              "text": {
+                "$value": "{color.neutral.700}",
+                "$type": "color",
+                "$description": "Ghost button text color"
+              },
+              "disabled": {
+                "$value": "{color.neutral.400}",
+                "$type": "color",
+                "$description": "Disabled ghost button text"
+              }
+            },
+            "destructive": {
+              "default": {
+                "$value": "{color.rose.600}",
+                "$type": "color",
+                "$description": "Destructive / dangerous action fill (independent of brand)"
+              },
+              "hover": {
+                "$value": "{color.rose.700}",
+                "$type": "color",
+                "$description": "Destructive action hover fill"
+              },
+              "active": {
+                "$value": "{color.rose.800}",
+                "$type": "color",
+                "$description": "Destructive action pressed fill"
+              },
+              "subtle": {
+                "$value": "{color.rose.50}",
+                "$type": "color",
+                "$description": "Destructive subtle tint for secondary delete buttons"
+              },
+              "text": {
+                "$value": "{color.neutral.0}",
+                "$type": "color",
+                "$description": "White text on solid destructive action (4.70:1 contrast)"
+              },
+              "border": {
+                "$value": "{color.rose.200}",
+                "$type": "color",
+                "$description": "Border for outlined destructive action"
+              },
+              "disabled": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Disabled destructive button fill"
+              }
+            },
+            "disabled": {
+              "bg": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Universal disabled interactive background fill"
+              },
+              "text": {
+                "$value": "{color.neutral.400}",
+                "$type": "color",
+                "$description": "Universal disabled interactive text"
+              },
+              "border": {
+                "$value": "{color.neutral.200}",
+                "$type": "color",
+                "$description": "Universal disabled interactive border"
+              }
+            }
+          },
+          "feedback": {
+            "success": {
+              "default": {
+                "$value": "{color.emerald.600}",
+                "$type": "color",
+                "$description": "Success icon and strong status indicator"
+              },
+              "solid": {
+                "$value": "{color.emerald.700}",
+                "$type": "color",
+                "$description": "Solid success background meeting >= 4.5:1 text contrast with white (5.48:1)"
+              },
+              "subtle": {
+                "$value": "{color.emerald.50}",
+                "$type": "color",
+                "$description": "Success banner and toast background"
+              },
+              "text": {
+                "$value": "{color.emerald.800}",
+                "$type": "color",
+                "$description": "Success message text (7.29:1 AAA contrast)"
+              },
+              "border": {
+                "$value": "{color.emerald.200}",
+                "$type": "color",
+                "$description": "Success border"
+              },
+              "icon": {
+                "$value": "{color.emerald.600}",
+                "$type": "color",
+                "$description": "Success standalone icon fill"
+              }
+            },
+            "warning": {
+              "default": {
+                "$value": "{color.amber.500}",
+                "$type": "color",
+                "$description": "Warning icon and status indicator"
+              },
+              "subtle": {
+                "$value": "{color.amber.50}",
+                "$type": "color",
+                "$description": "Warning banner and alert background"
+              },
+              "text": {
+                "$value": "{color.amber.800}",
+                "$type": "color",
+                "$description": "Warning message text (6.84:1 AA contrast)"
+              },
+              "border": {
+                "$value": "{color.amber.200}",
+                "$type": "color",
+                "$description": "Warning border"
+              },
+              "icon": {
+                "$value": "{color.amber.600}",
+                "$type": "color",
+                "$description": "Warning standalone icon fill"
+              }
+            },
+            "error": {
+              "default": {
+                "$value": "{color.rose.600}",
+                "$type": "color",
+                "$description": "Error icon and critical status indicator"
+              },
+              "solid": {
+                "$value": "{color.rose.700}",
+                "$type": "color",
+                "$description": "Solid error background meeting >= 4.5:1 text contrast with white (6.27:1)"
+              },
+              "subtle": {
+                "$value": "{color.rose.50}",
+                "$type": "color",
+                "$description": "Error banner and alert background"
+              },
+              "text": {
+                "$value": "{color.rose.800}",
+                "$type": "color",
+                "$description": "Error message text (7.30:1 AAA contrast)"
+              },
+              "border": {
+                "$value": "{color.rose.200}",
+                "$type": "color",
+                "$description": "Error border"
+              },
+              "icon": {
+                "$value": "{color.rose.600}",
+                "$type": "color",
+                "$description": "Error standalone icon fill"
+              }
+            },
+            "info": {
+              "default": {
+                "$value": "{color.sky.600}",
+                "$type": "color",
+                "$description": "Info icon and informative indicator"
+              },
+              "solid": {
+                "$value": "{color.sky.700}",
+                "$type": "color",
+                "$description": "Solid info background meeting >= 4.5:1 text contrast with white (5.93:1)"
+              },
+              "subtle": {
+                "$value": "{color.sky.50}",
+                "$type": "color",
+                "$description": "Info banner and notice background"
+              },
+              "text": {
+                "$value": "{color.sky.800}",
+                "$type": "color",
+                "$description": "Info message text (7.09:1 AAA contrast)"
+              },
+              "border": {
+                "$value": "{color.sky.200}",
+                "$type": "color",
+                "$description": "Info border"
+              },
+              "icon": {
+                "$value": "{color.sky.600}",
+                "$type": "color",
+                "$description": "Info standalone icon fill"
+              }
+            }
+          }
+        }
+      },
+      "layout": {
+        "$description": "Semantic layout tokens: responsive page gutters. Spacing, radius, and elevation primitives flow directly to theme contracts without redundant pass-through layers. Container constraints are governed by layout rules rather than semantic tokens.",
+        "layout": {
+          "gutter": {
+            "compact": {
+              "$value": "{space.16}",
+              "$type": "dimension",
+              "$description": "Compact page-inline gutter (16px / 1rem) for base narrow viewports (< 768px) and dense enterprise layouts"
+            },
+            "default": {
+              "$value": "{space.24}",
+              "$type": "dimension",
+              "$description": "Default page-inline gutter (24px / 1.5rem) for intermediate viewports (768px - 1023px)"
+            },
+            "wide": {
+              "$value": "{space.32}",
+              "$type": "dimension",
+              "$description": "Wide page-inline gutter (32px / 2rem) for desktop viewports (>= 1024px)"
+            }
+          }
+        }
+      },
+      "typography": {
+        "$description": "Semantic typography text styles. Composes font family, size, weight, line-height, and letter-spacing primitives into consistent hierarchy roles.",
+        "text": {
+          "display": {
+            "lg": {
+              "fontSize": {
+                "$value": "{font.size.5xl}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.bold}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.tight}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.tight}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            }
+          },
+          "heading": {
+            "xl": {
+              "fontSize": {
+                "$value": "{font.size.3xl}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.bold}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.tight}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.tight}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "lg": {
+              "fontSize": {
+                "$value": "{font.size.2xl}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.snug}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "md": {
+              "fontSize": {
+                "$value": "{font.size.xl}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.snug}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "sm": {
+              "fontSize": {
+                "$value": "{font.size.md}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.snug}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            }
+          },
+          "body": {
+            "lg": {
+              "fontSize": {
+                "$value": "{font.size.lg}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.regular}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.relaxed}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "md": {
+              "fontSize": {
+                "$value": "{font.size.md}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.regular}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.normal}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "sm": {
+              "fontSize": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.regular}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.normal}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            }
+          },
+          "label": {
+            "lg": {
+              "fontSize": {
+                "$value": "{font.size.md}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.medium}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.tight}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "md": {
+              "fontSize": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.medium}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.tight}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            },
+            "sm": {
+              "fontSize": {
+                "$value": "{font.size.xs}",
+                "$type": "fontSize"
+              },
+              "fontWeight": {
+                "$value": "{font.weight.medium}",
+                "$type": "fontWeight"
+              },
+              "lineHeight": {
+                "$value": "{font.lineHeight.tight}",
+                "$type": "lineHeight"
+              },
+              "letterSpacing": {
+                "$value": "{font.letterSpacing.normal}",
+                "$type": "letterSpacing"
+              },
+              "fontFamily": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily"
+              }
+            }
+          },
+          "caption": {
+            "fontSize": {
+              "$value": "{font.size.xs}",
+              "$type": "fontSize"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            },
+            "letterSpacing": {
+              "$value": "{font.letterSpacing.normal}",
+              "$type": "letterSpacing"
+            },
+            "fontFamily": {
+              "$value": "{theme.typography.family.sans}",
+              "$type": "fontFamily"
+            }
+          },
+          "code": {
+            "fontSize": {
+              "$value": "{font.size.sm}",
+              "$type": "fontSize"
+            },
+            "fontWeight": {
+              "$value": "{font.weight.regular}",
+              "$type": "fontWeight"
+            },
+            "lineHeight": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight"
+            },
+            "letterSpacing": {
+              "$value": "{font.letterSpacing.normal}",
+              "$type": "letterSpacing"
+            },
+            "fontFamily": {
+              "$value": "{theme.typography.family.mono}",
+              "$type": "fontFamily"
+            }
+          }
+        }
+      }
+    },
+    "03-Themes": {
+      "airdata": {
+        "$description": "Airdata Corporate Theme. Explicitly maps corporate brand green (#16610E) to semantic brand and primary action roles.",
+        "theme": {
+          "name": "airdata",
+          "brand": {
+            "primary": {
+              "$value": "{brand.airdata.green}",
+              "$type": "color",
+              "$description": "Airdata corporate green #16610E mapped as primary brand role"
+            },
+            "primaryHover": {
+              "$value": "{brand.airdata.green-800}",
+              "$type": "color",
+              "$description": "Darker hover state for primary action"
+            },
+            "primaryActive": {
+              "$value": "{brand.airdata.green-900}",
+              "$type": "color",
+              "$description": "Pressed / active state"
+            },
+            "primarySubtle": {
+              "$value": "{brand.airdata.green-50}",
+              "$type": "color",
+              "$description": "Light brand tinted background"
+            },
+            "primaryBorder": {
+              "$value": "{brand.airdata.green-300}",
+              "$type": "color",
+              "$description": "Subtle brand border"
+            },
+            "onPrimary": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "High-contrast text on solid Airdata green surfaces"
+            },
+            "focus": {
+              "$value": "{brand.airdata.green}",
+              "$type": "color",
+              "$description": "Independent accessible keyboard focus indicator role (evaluated 7.64:1 AAA on white surfaces)"
+            }
+          },
+          "typography": {
+            "family": {
+              "sans": {
+                "$value": "{font.family.sans}",
+                "$type": "fontFamily",
+                "$description": "Airdata corporate theme primary sans-serif font role"
+              },
+              "mono": {
+                "$value": "{font.family.mono}",
+                "$type": "fontFamily",
+                "$description": "Airdata corporate theme monospace font role"
+              }
+            }
+          },
+          "radius": {
+            "none": {
+              "$value": "{radius.0}",
+              "$type": "borderRadius",
+              "$description": "Airdata corporate square / no curvature role"
+            },
+            "sm": {
+              "$value": "{radius.4}",
+              "$type": "borderRadius",
+              "$description": "Airdata corporate restrained / compact curvature role"
+            },
+            "md": {
+              "$value": "{radius.8}",
+              "$type": "borderRadius",
+              "$description": "Airdata corporate standard product curvature role"
+            },
+            "lg": {
+              "$value": "{radius.12}",
+              "$type": "borderRadius",
+              "$description": "Airdata corporate prominent / expressive curvature role"
+            },
+            "full": {
+              "$value": "{radius.full}",
+              "$type": "borderRadius",
+              "$description": "Airdata corporate maximum curvature capability (capsule on rectangles, circular on square elements)"
+            }
+          },
+          "elevation": {
+            "none": {
+              "$value": "{shadow.0}",
+              "$type": "boxShadow",
+              "$description": "Airdata corporate zero elevation / flat surface"
+            },
+            "low": {
+              "$value": "{shadow.1}",
+              "$type": "boxShadow",
+              "$description": "Airdata corporate low elevation for subtle raised surfaces"
+            },
+            "medium": {
+              "$value": "{shadow.2}",
+              "$type": "boxShadow",
+              "$description": "Airdata corporate medium elevation for floating surfaces and menus"
+            },
+            "high": {
+              "$value": "{shadow.3}",
+              "$type": "boxShadow",
+              "$description": "Airdata corporate high elevation for modal dialogs and overlay sheets"
+            }
+          }
+        }
+      },
+      "core": {
+        "$description": "Core baseline theme. 100% brand-neutral. Provides fallback values for brand tokens without assuming any specific product identity.",
+        "theme": {
+          "name": "core",
+          "brand": {
+            "primary": {
+              "$value": "{color.neutral.900}",
+              "$type": "color",
+              "$description": "Neutral fallback primary action color"
+            },
+            "primaryHover": {
+              "$value": "{color.neutral.800}",
+              "$type": "color"
+            },
+            "primaryActive": {
+              "$value": "{color.neutral.950}",
+              "$type": "color"
+            },
+            "primarySubtle": {
+              "$value": "{color.neutral.100}",
+              "$type": "color"
+            },
+            "primaryBorder": {
+              "$value": "{color.neutral.300}",
+              "$type": "color"
+            },
+            "onPrimary": {
+              "$value": "{color.neutral.0}",
+              "$type": "color",
+              "$description": "High-contrast text on primary brand color"
+            },
+            "focus": {
+              "$value": "{color.neutral.900}",
+              "$type": "color"
+            }
+          },
+          "typography": {
+            "family": {
+              "sans": {
+                "$value": "{font.family.sans}",
+                "$type": "fontFamily",
+                "$description": "Theme primary sans-serif product font role, resolving to corporate Segoe UI primitive"
+              },
+              "mono": {
+                "$value": "{font.family.mono}",
+                "$type": "fontFamily",
+                "$description": "Theme monospace font role for code and technical data"
+              }
+            }
+          },
+          "radius": {
+            "none": {
+              "$value": "{radius.0}",
+              "$type": "borderRadius",
+              "$description": "Square / no curvature role"
+            },
+            "sm": {
+              "$value": "{radius.4}",
+              "$type": "borderRadius",
+              "$description": "Restrained / compact curvature role"
+            },
+            "md": {
+              "$value": "{radius.8}",
+              "$type": "borderRadius",
+              "$description": "Standard product curvature role"
+            },
+            "lg": {
+              "$value": "{radius.12}",
+              "$type": "borderRadius",
+              "$description": "Prominent / expressive curvature role"
+            },
+            "full": {
+              "$value": "{radius.full}",
+              "$type": "borderRadius",
+              "$description": "Maximum curvature capability (capsule on rectangles, circular on square elements)"
+            }
+          },
+          "elevation": {
+            "none": {
+              "$value": "{shadow.0}",
+              "$type": "boxShadow",
+              "$description": "Core baseline zero elevation / flat surface"
+            },
+            "low": {
+              "$value": "{shadow.1}",
+              "$type": "boxShadow",
+              "$description": "Core baseline low elevation for subtle raised surfaces"
+            },
+            "medium": {
+              "$value": "{shadow.2}",
+              "$type": "boxShadow",
+              "$description": "Core baseline medium elevation for floating surfaces and menus"
+            },
+            "high": {
+              "$value": "{shadow.3}",
+              "$type": "boxShadow",
+              "$description": "Core baseline high elevation for modal dialogs and overlay sheets"
+            }
+          }
+        }
+      },
+      "dark-mode": {
+        "$description": "PROVISIONAL / ARCHITECTURE DEMONSTRATION ONLY. NOT AN APPROVED AIRDATA DARK MODE. Structural token mapping to validate theme inversion architecture.",
+        "mode": "dark",
+        "semanticOverrides": {
+          "color": {
+            "background": {
+              "canvas": {
+                "$value": "{color.neutral.950}",
+                "$type": "color"
+              },
+              "default": {
+                "$value": "{color.neutral.900}",
+                "$type": "color"
+              },
+              "subtle": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "muted": {
+                "$value": "{color.neutral.700}",
+                "$type": "color"
+              },
+              "inverse": {
+                "$value": "{color.neutral.50}",
+                "$type": "color"
+              },
+              "disabled": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              }
+            },
+            "surface": {
+              "default": {
+                "$value": "{color.neutral.900}",
+                "$type": "color"
+              },
+              "subtle": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "raised": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "overlay": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "sunken": {
+                "$value": "{color.neutral.950}",
+                "$type": "color"
+              },
+              "brandSubtle": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "disabled": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              }
+            },
+            "text": {
+              "primary": {
+                "$value": "{color.neutral.50}",
+                "$type": "color"
+              },
+              "secondary": {
+                "$value": "{color.neutral.400}",
+                "$type": "color"
+              },
+              "tertiary": {
+                "$value": "{color.neutral.500}",
+                "$type": "color"
+              },
+              "disabled": {
+                "$value": "{color.neutral.600}",
+                "$type": "color"
+              },
+              "inverse": {
+                "$value": "{color.neutral.950}",
+                "$type": "color"
+              }
+            },
+            "border": {
+              "default": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "subtle": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              },
+              "strong": {
+                "$value": "{color.neutral.600}",
+                "$type": "color"
+              },
+              "disabled": {
+                "$value": "{color.neutral.800}",
+                "$type": "color"
+              }
+            },
+            "focus": {
+              "ringOffset": {
+                "$value": "{color.neutral.900}",
+                "$type": "color"
+              }
+            },
+            "action": {
+              "secondary": {
+                "default": {
+                  "$value": "{color.neutral.800}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.neutral.700}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.neutral.600}",
+                  "$type": "color"
+                },
+                "text": {
+                  "$value": "{color.neutral.100}",
+                  "$type": "color"
+                },
+                "border": {
+                  "$value": "{color.neutral.700}",
+                  "$type": "color"
+                },
+                "disabled": {
+                  "$value": "{color.neutral.800}",
+                  "$type": "color"
+                }
+              },
+              "ghost": {
+                "hover": {
+                  "$value": "{color.neutral.800}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.neutral.700}",
+                  "$type": "color"
+                },
+                "text": {
+                  "$value": "{color.neutral.200}",
+                  "$type": "color"
+                },
+                "disabled": {
+                  "$value": "{color.neutral.600}",
+                  "$type": "color"
+                }
+              },
+              "destructive": {
+                "subtle": {
+                  "$value": "{color.rose.950}",
+                  "$type": "color"
+                },
+                "border": {
+                  "$value": "{color.rose.800}",
+                  "$type": "color"
+                }
+              },
+              "disabled": {
+                "bg": {
+                  "$value": "{color.neutral.800}",
+                  "$type": "color"
+                },
+                "text": {
+                  "$value": "{color.neutral.600}",
+                  "$type": "color"
+                },
+                "border": {
+                  "$value": "{color.neutral.800}",
+                  "$type": "color"
+                }
+              }
+            }
+          }
+        }
+      },
+      "product-a": {
+        "$description": "EXAMPLE ONLY — NOT AN APPROVED PRODUCT THEME. Demonstrates multi-product architecture and brand.primary replacement.",
+        "theme": {
+          "name": "product-a",
+          "brand": {
+            "primary": {
+              "$value": "{color.blue.600}",
+              "$type": "color",
+              "$description": "Product A primary brand color"
+            },
+            "primaryHover": {
+              "$value": "{color.blue.700}",
+              "$type": "color"
+            },
+            "primaryActive": {
+              "$value": "{color.blue.800}",
+              "$type": "color"
+            },
+            "primarySubtle": {
+              "$value": "{color.blue.50}",
+              "$type": "color"
+            },
+            "primaryBorder": {
+              "$value": "{color.blue.200}",
+              "$type": "color"
+            },
+            "onPrimary": {
+              "$value": "{color.neutral.0}",
+              "$type": "color"
+            },
+            "focus": {
+              "$value": "{color.blue.600}",
+              "$type": "color",
+              "$description": "Explicit independent focus role for Product A"
+            }
+          },
+          "typography": {
+            "family": {
+              "sans": {
+                "$value": "{font.family.sans}",
+                "$type": "fontFamily"
+              },
+              "mono": {
+                "$value": "{font.family.mono}",
+                "$type": "fontFamily"
+              }
+            }
+          },
+          "radius": {
+            "none": {
+              "$value": "{radius.0}",
+              "$type": "borderRadius",
+              "$description": "Square / no curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "sm": {
+              "$value": "{radius.2}",
+              "$type": "borderRadius",
+              "$description": "Restrained / compact curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "md": {
+              "$value": "{radius.4}",
+              "$type": "borderRadius",
+              "$description": "Standard product curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "lg": {
+              "$value": "{radius.8}",
+              "$type": "borderRadius",
+              "$description": "Prominent / expressive curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "full": {
+              "$value": "{radius.full}",
+              "$type": "borderRadius",
+              "$description": "Maximum curvature capability (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            }
+          },
+          "elevation": {
+            "none": {
+              "$value": "{shadow.0}",
+              "$type": "boxShadow",
+              "$description": "Product A zero elevation / flat surface (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "low": {
+              "$value": "{shadow.1}",
+              "$type": "boxShadow",
+              "$description": "Product A low elevation for subtle raised surfaces (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "medium": {
+              "$value": "{shadow.2}",
+              "$type": "boxShadow",
+              "$description": "Product A medium elevation for floating surfaces and menus (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "high": {
+              "$value": "{shadow.3}",
+              "$type": "boxShadow",
+              "$description": "Product A high elevation for modal dialogs and overlay sheets (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            }
+          }
+        }
+      },
+      "product-b": {
+        "$description": "EXAMPLE ONLY — NOT AN APPROVED PRODUCT THEME. Demonstrates multi-product architecture and brand.primary replacement.",
+        "theme": {
+          "name": "product-b",
+          "brand": {
+            "primary": {
+              "$value": "{color.indigo.600}",
+              "$type": "color",
+              "$description": "Product B primary brand color"
+            },
+            "primaryHover": {
+              "$value": "{color.indigo.700}",
+              "$type": "color"
+            },
+            "primaryActive": {
+              "$value": "{color.indigo.800}",
+              "$type": "color"
+            },
+            "primarySubtle": {
+              "$value": "{color.indigo.50}",
+              "$type": "color"
+            },
+            "primaryBorder": {
+              "$value": "{color.indigo.200}",
+              "$type": "color"
+            },
+            "onPrimary": {
+              "$value": "{color.neutral.0}",
+              "$type": "color"
+            },
+            "focus": {
+              "$value": "{color.indigo.600}",
+              "$type": "color",
+              "$description": "Explicit independent focus role for Product B"
+            }
+          },
+          "typography": {
+            "family": {
+              "sans": {
+                "$value": "{font.family.sans}",
+                "$type": "fontFamily"
+              },
+              "mono": {
+                "$value": "{font.family.mono}",
+                "$type": "fontFamily"
+              }
+            }
+          },
+          "radius": {
+            "none": {
+              "$value": "{radius.0}",
+              "$type": "borderRadius",
+              "$description": "Square / no curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "sm": {
+              "$value": "{radius.4}",
+              "$type": "borderRadius",
+              "$description": "Restrained / compact curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "md": {
+              "$value": "{radius.12}",
+              "$type": "borderRadius",
+              "$description": "Standard product curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "lg": {
+              "$value": "{radius.16}",
+              "$type": "borderRadius",
+              "$description": "Prominent / expressive curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "full": {
+              "$value": "{radius.full}",
+              "$type": "borderRadius",
+              "$description": "Maximum curvature capability (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            }
+          },
+          "elevation": {
+            "none": {
+              "$value": "{shadow.0}",
+              "$type": "boxShadow",
+              "$description": "Product B zero elevation / flat surface (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "low": {
+              "$value": "{shadow.1}",
+              "$type": "boxShadow",
+              "$description": "Product B low elevation for subtle raised surfaces (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "medium": {
+              "$value": "{shadow.2}",
+              "$type": "boxShadow",
+              "$description": "Product B medium elevation for floating surfaces and menus (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            },
+            "high": {
+              "$value": "{shadow.3}",
+              "$type": "boxShadow",
+              "$description": "Product B high elevation for modal dialogs and overlay sheets (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+            }
+          }
+        }
+      }
+    },
+    "04-Components": {
+      "alert": {
+        "$description": "Component tokens for Alert adhering to Phase 02A token grammar: component.alert.[variant?].[part?].<property>",
+        "component": {
+          "alert": {
+            "radius": {
+              "$value": "{theme.radius.md}",
+              "$type": "borderRadius",
+              "$description": "Standard alert border radius (8px)"
+            },
+            "padding": {
+              "$value": "{space.16}",
+              "$type": "spacing",
+              "$description": "Alert internal padding (16px)"
+            },
+            "gap": {
+              "$value": "{space.12}",
+              "$type": "spacing",
+              "$description": "Alert elements horizontal gap (12px)"
+            },
+            "icon-size": {
+              "$value": "{font.size.xl}",
+              "$type": "dimension",
+              "$description": "Alert status icon diameter (20px)"
+            },
+            "title": {
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Alert headline font size (14px)"
+              },
+              "font-weight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight",
+                "$description": "Alert headline font weight (600)"
+              },
+              "line-height": {
+                "$value": "{font.lineHeight.snug}",
+                "$type": "lineHeight",
+                "$description": "Alert headline line height (1.375)"
+              }
+            },
+            "body": {
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Alert message body font size (14px)"
+              },
+              "font-weight": {
+                "$value": "{font.weight.regular}",
+                "$type": "fontWeight",
+                "$description": "Alert message body font weight (400)"
+              },
+              "line-height": {
+                "$value": "{font.lineHeight.normal}",
+                "$type": "lineHeight",
+                "$description": "Alert message body line height (1.5)"
+              }
+            },
+            "dismiss": {
+              "size": {
+                "$value": "1.75rem",
+                "$type": "dimension",
+                "$description": "Dismiss button minimum target size (28px >= 24px WCAG)"
+              },
+              "radius": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "Dismiss button focus/hover radius (4px)"
+              },
+              "hover-background": {
+                "$value": "rgba(15, 23, 42, 0.08)",
+                "$type": "color",
+                "$description": "Subtle dark overlay on dismiss hover"
+              },
+              "active-background": {
+                "$value": "rgba(15, 23, 42, 0.14)",
+                "$type": "color",
+                "$description": "Subtle dark overlay on dismiss active"
+              }
+            },
+            "info": {
+              "background": {
+                "$value": "{color.feedback.info.subtle}",
+                "$type": "color",
+                "$description": "Info alert background"
+              },
+              "text": {
+                "$value": "{color.feedback.info.text}",
+                "$type": "color",
+                "$description": "Info alert text"
+              },
+              "border": {
+                "$value": "{color.feedback.info.border}",
+                "$type": "color",
+                "$description": "Info alert border"
+              },
+              "icon": {
+                "$value": "{color.feedback.info.icon}",
+                "$type": "color",
+                "$description": "Info alert icon fill"
+              }
+            },
+            "success": {
+              "background": {
+                "$value": "{color.feedback.success.subtle}",
+                "$type": "color",
+                "$description": "Success alert background"
+              },
+              "text": {
+                "$value": "{color.feedback.success.text}",
+                "$type": "color",
+                "$description": "Success alert text"
+              },
+              "border": {
+                "$value": "{color.feedback.success.border}",
+                "$type": "color",
+                "$description": "Success alert border"
+              },
+              "icon": {
+                "$value": "{color.feedback.success.icon}",
+                "$type": "color",
+                "$description": "Success alert icon fill"
+              }
+            },
+            "warning": {
+              "background": {
+                "$value": "{color.feedback.warning.subtle}",
+                "$type": "color",
+                "$description": "Warning alert background"
+              },
+              "text": {
+                "$value": "{color.feedback.warning.text}",
+                "$type": "color",
+                "$description": "Warning alert text"
+              },
+              "border": {
+                "$value": "{color.feedback.warning.border}",
+                "$type": "color",
+                "$description": "Warning alert border"
+              },
+              "icon": {
+                "$value": "{color.feedback.warning.icon}",
+                "$type": "color",
+                "$description": "Warning alert icon fill"
+              }
+            },
+            "error": {
+              "background": {
+                "$value": "{color.feedback.error.subtle}",
+                "$type": "color",
+                "$description": "Error alert background"
+              },
+              "text": {
+                "$value": "{color.feedback.error.text}",
+                "$type": "color",
+                "$description": "Error alert text"
+              },
+              "border": {
+                "$value": "{color.feedback.error.border}",
+                "$type": "color",
+                "$description": "Error alert border"
+              },
+              "icon": {
+                "$value": "{color.feedback.error.icon}",
+                "$type": "color",
+                "$description": "Error alert icon fill"
+              }
+            }
+          }
+        }
+      },
+      "badge": {
+        "$description": "Component tokens for Badge adhering to Phase 02A token grammar: component.badge.[variant?].[appearance?].<property>",
+        "component": {
+          "badge": {
+            "radius": {
+              "default": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "Standard restrained badge curvature (4px)"
+              },
+              "full": {
+                "$value": "{theme.radius.full}",
+                "$type": "borderRadius",
+                "$description": "Capsule curvature for status pill badges"
+              }
+            },
+            "font": {
+              "family": {
+                "$value": "{theme.typography.family.sans}",
+                "$type": "fontFamily",
+                "$description": "Badge typography family"
+              },
+              "weight": {
+                "$value": "{font.weight.medium}",
+                "$type": "fontWeight",
+                "$description": "Badge typography weight (500 medium)"
+              }
+            },
+            "size": {
+              "sm": {
+                "font-size": {
+                  "$value": "{font.size.xs}",
+                  "$type": "fontSize",
+                  "$description": "Compact badge font size (12px)"
+                },
+                "line-height": {
+                  "$value": "{font.lineHeight.tight}",
+                  "$type": "lineHeight",
+                  "$description": "Compact badge line height (1.25)"
+                },
+                "padding-x": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "Compact badge horizontal padding (8px)"
+                },
+                "padding-y": {
+                  "$value": "{space.2}",
+                  "$type": "spacing",
+                  "$description": "Compact badge vertical padding (2px)"
+                },
+                "gap": {
+                  "$value": "{space.4}",
+                  "$type": "spacing",
+                  "$description": "Compact badge icon-label gap (4px)"
+                }
+              },
+              "md": {
+                "font-size": {
+                  "$value": "{font.size.xs}",
+                  "$type": "fontSize",
+                  "$description": "Standard badge font size (12px)"
+                },
+                "line-height": {
+                  "$value": "{font.lineHeight.tight}",
+                  "$type": "lineHeight",
+                  "$description": "Standard badge line height (1.25)"
+                },
+                "padding-x": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "Standard badge horizontal padding (12px)"
+                },
+                "padding-y": {
+                  "$value": "{space.4}",
+                  "$type": "spacing",
+                  "$description": "Standard badge vertical padding (4px)"
+                },
+                "gap": {
+                  "$value": "{space.4}",
+                  "$type": "spacing",
+                  "$description": "Standard badge icon-label gap (4px)"
+                }
+              }
+            },
+            "neutral": {
+              "subtle": {
+                "background": {
+                  "$value": "{color.background.subtle}",
+                  "$type": "color",
+                  "$description": "Neutral subtle badge background"
+                },
+                "text": {
+                  "$value": "{color.text.secondary}",
+                  "$type": "color",
+                  "$description": "Neutral subtle badge text color"
+                },
+                "border": {
+                  "$value": "{color.border.default}",
+                  "$type": "color",
+                  "$description": "Neutral subtle badge border color"
+                }
+              },
+              "solid": {
+                "background": {
+                  "$value": "{color.background.inverse}",
+                  "$type": "color",
+                  "$description": "Neutral solid badge background"
+                },
+                "text": {
+                  "$value": "{color.text.inverse}",
+                  "$type": "color",
+                  "$description": "Neutral solid badge text color"
+                },
+                "border": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Neutral solid badge border color"
+                }
+              },
+              "outline": {
+                "background": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Neutral outline badge background"
+                },
+                "text": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Neutral outline badge text color"
+                },
+                "border": {
+                  "$value": "{color.border.default}",
+                  "$type": "color",
+                  "$description": "Neutral outline badge border color"
+                }
+              }
+            },
+            "brand": {
+              "subtle": {
+                "background": {
+                  "$value": "{theme.brand.primarySubtle}",
+                  "$type": "color",
+                  "$description": "Brand subtle badge background"
+                },
+                "text": {
+                  "$value": "{theme.brand.primary}",
+                  "$type": "color",
+                  "$description": "Brand subtle badge text color"
+                },
+                "border": {
+                  "$value": "{theme.brand.primaryBorder}",
+                  "$type": "color",
+                  "$description": "Brand subtle badge border color"
+                }
+              },
+              "solid": {
+                "background": {
+                  "$value": "{theme.brand.primary}",
+                  "$type": "color",
+                  "$description": "Brand solid badge background"
+                },
+                "text": {
+                  "$value": "{theme.brand.onPrimary}",
+                  "$type": "color",
+                  "$description": "Brand solid badge text color"
+                },
+                "border": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Brand solid badge border color"
+                }
+              },
+              "outline": {
+                "background": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Brand outline badge background"
+                },
+                "text": {
+                  "$value": "{theme.brand.primary}",
+                  "$type": "color",
+                  "$description": "Brand outline badge text color"
+                },
+                "border": {
+                  "$value": "{theme.brand.primary}",
+                  "$type": "color",
+                  "$description": "Brand outline badge border color"
+                }
+              }
+            },
+            "success": {
+              "subtle": {
+                "background": {
+                  "$value": "{color.feedback.success.subtle}",
+                  "$type": "color",
+                  "$description": "Success subtle badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.success.text}",
+                  "$type": "color",
+                  "$description": "Success subtle badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.success.border}",
+                  "$type": "color",
+                  "$description": "Success subtle badge border color"
+                }
+              },
+              "solid": {
+                "background": {
+                  "$value": "{color.feedback.success.solid}",
+                  "$type": "color",
+                  "$description": "Success solid badge background"
+                },
+                "text": {
+                  "$value": "{color.neutral.0}",
+                  "$type": "color",
+                  "$description": "Success solid badge text color"
+                },
+                "border": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Success solid badge border color"
+                }
+              },
+              "outline": {
+                "background": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Success outline badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.success.text}",
+                  "$type": "color",
+                  "$description": "Success outline badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.success.border}",
+                  "$type": "color",
+                  "$description": "Success outline badge border color"
+                }
+              }
+            },
+            "warning": {
+              "subtle": {
+                "background": {
+                  "$value": "{color.feedback.warning.subtle}",
+                  "$type": "color",
+                  "$description": "Warning subtle badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.warning.text}",
+                  "$type": "color",
+                  "$description": "Warning subtle badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.warning.border}",
+                  "$type": "color",
+                  "$description": "Warning subtle badge border color"
+                }
+              },
+              "solid": {
+                "background": {
+                  "$value": "{color.feedback.warning.default}",
+                  "$type": "color",
+                  "$description": "Warning solid badge background"
+                },
+                "text": {
+                  "$value": "{color.neutral.900}",
+                  "$type": "color",
+                  "$description": "Warning solid badge text color (high contrast dark on amber)"
+                },
+                "border": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Warning solid badge border color"
+                }
+              },
+              "outline": {
+                "background": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Warning outline badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.warning.text}",
+                  "$type": "color",
+                  "$description": "Warning outline badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.warning.border}",
+                  "$type": "color",
+                  "$description": "Warning outline badge border color"
+                }
+              }
+            },
+            "error": {
+              "subtle": {
+                "background": {
+                  "$value": "{color.feedback.error.subtle}",
+                  "$type": "color",
+                  "$description": "Error subtle badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.error.text}",
+                  "$type": "color",
+                  "$description": "Error subtle badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.error.border}",
+                  "$type": "color",
+                  "$description": "Error subtle badge border color"
+                }
+              },
+              "solid": {
+                "background": {
+                  "$value": "{color.feedback.error.solid}",
+                  "$type": "color",
+                  "$description": "Error solid badge background"
+                },
+                "text": {
+                  "$value": "{color.neutral.0}",
+                  "$type": "color",
+                  "$description": "Error solid badge text color"
+                },
+                "border": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Error solid badge border color"
+                }
+              },
+              "outline": {
+                "background": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Error outline badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.error.text}",
+                  "$type": "color",
+                  "$description": "Error outline badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.error.border}",
+                  "$type": "color",
+                  "$description": "Error outline badge border color"
+                }
+              }
+            },
+            "info": {
+              "subtle": {
+                "background": {
+                  "$value": "{color.feedback.info.subtle}",
+                  "$type": "color",
+                  "$description": "Info subtle badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.info.text}",
+                  "$type": "color",
+                  "$description": "Info subtle badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.info.border}",
+                  "$type": "color",
+                  "$description": "Info subtle badge border color"
+                }
+              },
+              "solid": {
+                "background": {
+                  "$value": "{color.feedback.info.solid}",
+                  "$type": "color",
+                  "$description": "Info solid badge background"
+                },
+                "text": {
+                  "$value": "{color.neutral.0}",
+                  "$type": "color",
+                  "$description": "Info solid badge text color"
+                },
+                "border": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Info solid badge border color"
+                }
+              },
+              "outline": {
+                "background": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Info outline badge background"
+                },
+                "text": {
+                  "$value": "{color.feedback.info.text}",
+                  "$type": "color",
+                  "$description": "Info outline badge text color"
+                },
+                "border": {
+                  "$value": "{color.feedback.info.border}",
+                  "$type": "color",
+                  "$description": "Info outline badge border color"
+                }
+              }
+            }
+          }
+        }
+      },
+      "button": {
+        "$description": "Component tokens for Button adhering to the Phase 02A token grammar: component.button.[variant?].[part?].<property>.[state?]",
+        "component": {
+          "button": {
+            "primary": {
+              "background": {
+                "default": {
+                  "$value": "{color.action.primary.default}",
+                  "$type": "color",
+                  "$description": "Primary button fill"
+                },
+                "hover": {
+                  "$value": "{color.action.primary.hover}",
+                  "$type": "color",
+                  "$description": "Primary button hover fill"
+                },
+                "active": {
+                  "$value": "{color.action.primary.active}",
+                  "$type": "color",
+                  "$description": "Primary button active press fill"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.primary.text}",
+                  "$type": "color",
+                  "$description": "Primary button label text"
+                },
+                "hover": {
+                  "$value": "{color.action.primary.text}",
+                  "$type": "color",
+                  "$description": "Primary button hover text"
+                },
+                "active": {
+                  "$value": "{color.action.primary.text}",
+                  "$type": "color",
+                  "$description": "Primary button active press text"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "{color.action.primary.default}",
+                  "$type": "color",
+                  "$description": "Primary button border"
+                },
+                "hover": {
+                  "$value": "{color.action.primary.hover}",
+                  "$type": "color",
+                  "$description": "Primary button hover border"
+                },
+                "active": {
+                  "$value": "{color.action.primary.active}",
+                  "$type": "color",
+                  "$description": "Primary button active press border"
+                }
+              }
+            },
+            "secondary": {
+              "background": {
+                "default": {
+                  "$value": "{color.action.secondary.default}",
+                  "$type": "color",
+                  "$description": "Secondary button neutral fill"
+                },
+                "hover": {
+                  "$value": "{color.action.secondary.hover}",
+                  "$type": "color",
+                  "$description": "Secondary button hover fill"
+                },
+                "active": {
+                  "$value": "{color.action.secondary.active}",
+                  "$type": "color",
+                  "$description": "Secondary button active press fill"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.secondary.text}",
+                  "$type": "color",
+                  "$description": "Secondary button text"
+                },
+                "hover": {
+                  "$value": "{color.action.secondary.text}",
+                  "$type": "color",
+                  "$description": "Secondary button hover text"
+                },
+                "active": {
+                  "$value": "{color.action.secondary.text}",
+                  "$type": "color",
+                  "$description": "Secondary button active press text"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "{color.action.secondary.border}",
+                  "$type": "color",
+                  "$description": "Secondary button resting border"
+                },
+                "hover": {
+                  "$value": "{color.border.strong}",
+                  "$type": "color",
+                  "$description": "Secondary button hover border"
+                },
+                "active": {
+                  "$value": "{color.border.strong}",
+                  "$type": "color",
+                  "$description": "Secondary button active press border"
+                }
+              }
+            },
+            "subtle": {
+              "background": {
+                "default": {
+                  "$value": "{color.background.subtle}",
+                  "$type": "color",
+                  "$description": "Subtle button resting background"
+                },
+                "hover": {
+                  "$value": "{color.action.secondary.hover}",
+                  "$type": "color",
+                  "$description": "Subtle button hover background"
+                },
+                "active": {
+                  "$value": "{color.action.secondary.active}",
+                  "$type": "color",
+                  "$description": "Subtle button active press background"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Subtle button resting text"
+                },
+                "hover": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Subtle button hover text"
+                },
+                "active": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Subtle button active press text"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Subtle button border"
+                },
+                "hover": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Subtle button hover border"
+                },
+                "active": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Subtle button active press border"
+                }
+              }
+            },
+            "ghost": {
+              "background": {
+                "default": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Ghost button transparent resting background"
+                },
+                "hover": {
+                  "$value": "{color.action.ghost.hover}",
+                  "$type": "color",
+                  "$description": "Ghost button hover background"
+                },
+                "active": {
+                  "$value": "{color.action.ghost.active}",
+                  "$type": "color",
+                  "$description": "Ghost button active press background"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.ghost.text}",
+                  "$type": "color",
+                  "$description": "Ghost button resting text"
+                },
+                "hover": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Ghost button hover text"
+                },
+                "active": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Ghost button active press text"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Ghost button border"
+                },
+                "hover": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Ghost button hover border"
+                },
+                "active": {
+                  "$value": "transparent",
+                  "$type": "color",
+                  "$description": "Ghost button active press border"
+                }
+              }
+            },
+            "danger": {
+              "background": {
+                "default": {
+                  "$value": "{color.action.destructive.default}",
+                  "$type": "color",
+                  "$description": "Danger button destructive red fill"
+                },
+                "hover": {
+                  "$value": "{color.action.destructive.hover}",
+                  "$type": "color",
+                  "$description": "Danger button hover fill"
+                },
+                "active": {
+                  "$value": "{color.action.destructive.active}",
+                  "$type": "color",
+                  "$description": "Danger button active press fill"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.destructive.text}",
+                  "$type": "color",
+                  "$description": "Danger button label text"
+                },
+                "hover": {
+                  "$value": "{color.action.destructive.text}",
+                  "$type": "color",
+                  "$description": "Danger button hover text"
+                },
+                "active": {
+                  "$value": "{color.action.destructive.text}",
+                  "$type": "color",
+                  "$description": "Danger button active press text"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "{color.action.destructive.default}",
+                  "$type": "color",
+                  "$description": "Danger button border"
+                },
+                "hover": {
+                  "$value": "{color.action.destructive.hover}",
+                  "$type": "color",
+                  "$description": "Danger button hover border"
+                },
+                "active": {
+                  "$value": "{color.action.destructive.active}",
+                  "$type": "color",
+                  "$description": "Danger button active press border"
+                }
+              }
+            },
+            "disabled": {
+              "background": {
+                "$value": "{color.action.disabled.bg}",
+                "$type": "color",
+                "$description": "Disabled button fill"
+              },
+              "text-color": {
+                "$value": "{color.action.disabled.text}",
+                "$type": "color",
+                "$description": "Disabled button text"
+              },
+              "border-color": {
+                "$value": "{color.action.disabled.border}",
+                "$type": "color",
+                "$description": "Disabled button border"
+              }
+            },
+            "border-width": {
+              "$value": "{border.width.1}",
+              "$type": "borderWidth",
+              "$description": "Universal button border thickness"
+            },
+            "radius": {
+              "sm": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "Corner radius for sm button"
+              },
+              "md": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "Corner radius for md button"
+              },
+              "lg": {
+                "$value": "{theme.radius.lg}",
+                "$type": "borderRadius",
+                "$description": "Corner radius for lg button"
+              }
+            },
+            "height": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "spacing",
+                "$description": "Visual height for sm button (32px / 2rem)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "spacing",
+                "$description": "Visual height for md button (40px / 2.5rem)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "spacing",
+                "$description": "Visual height for lg button (48px / 3rem)"
+              }
+            },
+            "padding-inline": {
+              "sm": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "Horizontal internal padding for sm button"
+              },
+              "md": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Horizontal internal padding for md button"
+              },
+              "lg": {
+                "$value": "{space.24}",
+                "$type": "spacing",
+                "$description": "Horizontal internal padding for lg button"
+              }
+            },
+            "gap": {
+              "sm": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Slot gap between icons and label in sm button"
+              },
+              "md": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Slot gap between icons and label in md button"
+              },
+              "lg": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "Slot gap between icons and label in lg button"
+              }
+            },
+            "icon-size": {
+              "sm": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Icon bounding box inside sm button (16px)"
+              },
+              "md": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Icon bounding box inside md button (16px)"
+              },
+              "lg": {
+                "$value": "{space.20}",
+                "$type": "spacing",
+                "$description": "Icon bounding box inside lg button (20px)"
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "Button interaction transition duration (100ms)"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "Button interaction transition curve"
+            }
+          }
+        }
+      },
+      "checkbox": {
+        "$description": "Component tokens for Checkbox adhering to the Phase 02A token grammar: component.checkbox.[part?].<property>.[state?]",
+        "component": {
+          "checkbox": {
+            "indicator": {
+              "size": {
+                "sm": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "sm checkbox indicator size (16px)"
+                },
+                "md": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "md checkbox indicator size (20px)"
+                },
+                "lg": {
+                  "$value": "{space.24}",
+                  "$type": "dimension",
+                  "$description": "lg checkbox indicator size (24px)"
+                }
+              },
+              "radius": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "Checkbox corner radius (4px)"
+              },
+              "border-width": {
+                "$value": "{border.width.1}",
+                "$type": "borderWidth",
+                "$description": "Checkbox indicator border thickness (1px)"
+              }
+            },
+            "row": {
+              "min-height": {
+                "sm": {
+                  "$value": "{space.32}",
+                  "$type": "dimension",
+                  "$description": "sm row min-height (32px hit target)"
+                },
+                "md": {
+                  "$value": "{space.40}",
+                  "$type": "dimension",
+                  "$description": "md row min-height (40px hit target)"
+                },
+                "lg": {
+                  "$value": "{space.48}",
+                  "$type": "dimension",
+                  "$description": "lg row min-height (48px hit target)"
+                }
+              }
+            },
+            "background": {
+              "unchecked": {
+                "$value": "{color.surface.default}",
+                "$type": "color",
+                "$description": "Unchecked checkbox background fill"
+              },
+              "checked": {
+                "$value": "{color.action.primary.default}",
+                "$type": "color",
+                "$description": "Checked checkbox background fill"
+              },
+              "indeterminate": {
+                "$value": "{color.action.primary.default}",
+                "$type": "color",
+                "$description": "Indeterminate checkbox background fill"
+              },
+              "disabled": {
+                "$value": "{color.background.disabled}",
+                "$type": "color",
+                "$description": "Disabled unchecked checkbox background fill"
+              },
+              "disabled-checked": {
+                "$value": "{color.action.primary.disabled}",
+                "$type": "color",
+                "$description": "Disabled checked checkbox background fill"
+              }
+            },
+            "border-color": {
+              "unchecked": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Resting unchecked checkbox border color (WCAG 2.1 SC 1.4.11 compliant)"
+              },
+              "hover": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Hover unchecked checkbox border color"
+              },
+              "checked": {
+                "$value": "{color.action.primary.default}",
+                "$type": "color",
+                "$description": "Checked checkbox border color"
+              },
+              "indeterminate": {
+                "$value": "{color.action.primary.default}",
+                "$type": "color",
+                "$description": "Indeterminate checkbox border color"
+              },
+              "invalid": {
+                "$value": "{color.border.error}",
+                "$type": "color",
+                "$description": "Invalid checkbox border color"
+              },
+              "disabled": {
+                "$value": "{color.border.disabled}",
+                "$type": "color",
+                "$description": "Disabled checkbox border color"
+              }
+            },
+            "mark": {
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.onBrand}",
+                  "$type": "color",
+                  "$description": "Checkmark and indeterminate dash color"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled checkmark and dash color"
+                }
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "State transition duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "State transition easing curve"
+            }
+          }
+        }
+      },
+      "combobox": {
+        "$description": "Component tokens for Combobox adhering to Phase 02A token grammar: component.combobox.[part?].<property>.[state?]",
+        "component": {
+          "combobox": {
+            "background": {
+              "default": {
+                "$value": "{color.background.default}",
+                "$type": "color",
+                "$description": "Default white combobox control background"
+              },
+              "disabled": {
+                "$value": "{color.background.disabled}",
+                "$type": "color",
+                "$description": "Disabled combobox control background fill"
+              }
+            },
+            "text-color": {
+              "default": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Combobox input text color"
+              },
+              "disabled": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled combobox input text color"
+              },
+              "placeholder": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Placeholder text color (WCAG AA compliant)"
+              }
+            },
+            "border-color": {
+              "default": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Default resting combobox border color (WCAG 2.1 SC 1.4.11 compliant >= 3:1)"
+              },
+              "hover": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Combobox hover border color (>= 3:1)"
+              },
+              "invalid": {
+                "$value": "{color.border.error}",
+                "$type": "color",
+                "$description": "Combobox error/invalid border color"
+              },
+              "disabled": {
+                "$value": "{color.border.disabled}",
+                "$type": "color",
+                "$description": "Disabled combobox border color"
+              }
+            },
+            "border-width": {
+              "$value": "{border.width.1}",
+              "$type": "borderWidth",
+              "$description": "Combobox border thickness"
+            },
+            "min-height": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "dimension",
+                "$description": "sm combobox control nominal min-height (32px)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "dimension",
+                "$description": "md combobox control nominal baseline min-height (40px)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "dimension",
+                "$description": "lg combobox control nominal min-height (48px)"
+              }
+            },
+            "padding-inline-start": {
+              "sm": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "sm combobox start horizontal padding (12px)"
+              },
+              "md": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "md combobox start horizontal padding (16px)"
+              },
+              "lg": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "lg combobox start horizontal padding (16px)"
+              }
+            },
+            "padding-inline-end": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "spacing",
+                "$description": "sm combobox end horizontal padding reserving room for chevron (32px)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "spacing",
+                "$description": "md combobox end horizontal padding reserving room for chevron (40px)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "spacing",
+                "$description": "lg combobox end horizontal padding reserving room for chevron (48px)"
+              }
+            },
+            "padding-block": {
+              "sm": {
+                "$value": "{space.4}",
+                "$type": "spacing",
+                "$description": "sm combobox vertical padding (4px)"
+              },
+              "md": {
+                "$value": "{space.4}",
+                "$type": "spacing",
+                "$description": "md combobox vertical padding (4px)"
+              },
+              "lg": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "lg combobox vertical padding (8px)"
+              }
+            },
+            "radius": {
+              "sm": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "sm combobox control corner radius (4px)"
+              },
+              "md": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "md combobox control corner radius (8px)"
+              },
+              "lg": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "lg combobox control corner radius (8px)"
+              }
+            },
+            "chevron": {
+              "size": {
+                "sm": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "sm chevron dimension (16px)"
+                },
+                "md": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "md chevron dimension (16px)"
+                },
+                "lg": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "lg chevron dimension (20px)"
+                }
+              },
+              "offset-inline-end": {
+                "sm": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "sm chevron distance from inline end (8px)"
+                },
+                "md": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "md chevron distance from inline end (12px)"
+                },
+                "lg": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "lg chevron distance from inline end (12px)"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.secondary}",
+                  "$type": "color",
+                  "$description": "Resting chevron stroke color"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled chevron stroke color"
+                }
+              }
+            },
+            "popup": {
+              "background": {
+                "$value": "{color.background.default}",
+                "$type": "color",
+                "$description": "Popup listbox surface fill"
+              },
+              "border-color": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Popup listbox border boundary (>= 3:1)"
+              },
+              "radius": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "Popup container corner radius (8px)"
+              },
+              "offset": {
+                "$value": "{space.4}",
+                "$type": "spacing",
+                "$description": "Vertical gap between control and popup container (4px)"
+              },
+              "viewport-padding": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Minimum safety padding from viewport boundaries (8px)"
+              },
+              "max-height": {
+                "$value": "16rem",
+                "$type": "dimension",
+                "$description": "Nominal popup viewport capacity constraint (256px / 16rem)"
+              },
+              "shadow": {
+                "$value": "{theme.elevation.medium}",
+                "$type": "boxShadow",
+                "$description": "Popup floating elevation shadow"
+              },
+              "z-index": {
+                "$value": "{zIndex.dropdown}",
+                "$type": "zIndex",
+                "$description": "Popup stacking context layer (1000)"
+              }
+            },
+            "option": {
+              "min-height": {
+                "sm": {
+                  "$value": "{space.32}",
+                  "$type": "dimension",
+                  "$description": "sm option min-height (32px)"
+                },
+                "md": {
+                  "$value": "{space.40}",
+                  "$type": "dimension",
+                  "$description": "md option min-height (40px)"
+                },
+                "lg": {
+                  "$value": "{space.48}",
+                  "$type": "dimension",
+                  "$description": "lg option min-height (48px)"
+                }
+              },
+              "padding-inline": {
+                "sm": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "sm option horizontal padding (12px)"
+                },
+                "md": {
+                  "$value": "{space.16}",
+                  "$type": "spacing",
+                  "$description": "md option horizontal padding (16px)"
+                },
+                "lg": {
+                  "$value": "{space.16}",
+                  "$type": "spacing",
+                  "$description": "lg option horizontal padding (16px)"
+                }
+              },
+              "padding-block": {
+                "sm": {
+                  "$value": "{space.4}",
+                  "$type": "spacing",
+                  "$description": "sm option vertical padding (4px)"
+                },
+                "md": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "md option vertical padding (8px)"
+                },
+                "lg": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "lg option vertical padding (12px)"
+                }
+              },
+              "background": {
+                "default": {
+                  "$value": "{color.background.default}",
+                  "$type": "color",
+                  "$description": "Default resting option background"
+                },
+                "active": {
+                  "$value": "{color.background.subtle}",
+                  "$type": "color",
+                  "$description": "Keyboard active / hovered option background"
+                },
+                "selected": {
+                  "$value": "{color.surface.brandSubtle}",
+                  "$type": "color",
+                  "$description": "Selected option background fill"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Default option label text color"
+                },
+                "selected": {
+                  "$value": "{theme.brand.primary}",
+                  "$type": "color",
+                  "$description": "Selected option label text color (Airdata Green #16610E)"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled option label text color"
+                }
+              },
+              "active-ring": {
+                "color": {
+                  "$value": "{color.border.controlHover}",
+                  "$type": "color",
+                  "$description": "Active option 2px inset indicator ring color"
+                },
+                "width": {
+                  "$value": "{border.width.2}",
+                  "$type": "borderWidth",
+                  "$description": "Active option inset ring thickness (2px)"
+                }
+              },
+              "check": {
+                "size": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "Selected trailing checkmark icon size (16px)"
+                },
+                "color": {
+                  "$value": "{theme.brand.primary}",
+                  "$type": "color",
+                  "$description": "Selected checkmark stroke color (#16610E)"
+                }
+              }
+            },
+            "empty": {
+              "text-color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Informational empty results message text color"
+              },
+              "padding-block": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Empty state vertical padding (16px)"
+              },
+              "padding-inline": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Empty state horizontal padding (16px)"
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "Color transition duration (100ms)"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "Color transition easing curve"
+            }
+          }
+        }
+      },
+      "field-shell": {
+        "$description": "INTERNAL PRIVATE shared field-support infrastructure tokens for Airdata Design System. Consumed by internal FieldShell only. Not a public Field component.",
+        "component": {
+          "field-shell": {
+            "label-gap": {
+              "$value": "{space.4}",
+              "$type": "spacing",
+              "$description": "Internal gap between label and control (4px)"
+            },
+            "feedback-gap": {
+              "$value": "{space.4}",
+              "$type": "spacing",
+              "$description": "Internal gap between control and helper/error feedback (4px)"
+            },
+            "label": {
+              "text-color": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Internal field label text color"
+              }
+            },
+            "helper": {
+              "text-color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Internal field helper hint text color"
+              }
+            },
+            "error": {
+              "text-color": {
+                "$value": "{color.text.error}",
+                "$type": "color",
+                "$description": "Internal field error validation text color"
+              }
+            }
+          }
+        }
+      },
+      "icon-button": {
+        "$description": "Component tokens for IconButton adhering to the Phase 02A token grammar: component.icon-button.[variant?].[part?].<property>.[state?]",
+        "component": {
+          "icon-button": {
+            "primary": {
+              "background": {
+                "default": {
+                  "$value": "{color.action.primary.default}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.primary.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.primary.active}",
+                  "$type": "color"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.primary.text}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.primary.text}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.primary.text}",
+                  "$type": "color"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "{color.action.primary.default}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.primary.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.primary.active}",
+                  "$type": "color"
+                }
+              }
+            },
+            "secondary": {
+              "background": {
+                "default": {
+                  "$value": "{color.action.secondary.default}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.secondary.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.secondary.active}",
+                  "$type": "color"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.secondary.text}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.secondary.text}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.secondary.text}",
+                  "$type": "color"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "{color.action.secondary.border}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.border.strong}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.border.strong}",
+                  "$type": "color"
+                }
+              }
+            },
+            "subtle": {
+              "background": {
+                "default": {
+                  "$value": "{color.background.subtle}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.secondary.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.secondary.active}",
+                  "$type": "color"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "transparent",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "transparent",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "transparent",
+                  "$type": "color"
+                }
+              }
+            },
+            "ghost": {
+              "background": {
+                "default": {
+                  "$value": "transparent",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.ghost.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.ghost.active}",
+                  "$type": "color"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.ghost.text}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "transparent",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "transparent",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "transparent",
+                  "$type": "color"
+                }
+              }
+            },
+            "danger": {
+              "background": {
+                "default": {
+                  "$value": "{color.action.destructive.default}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.destructive.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.destructive.active}",
+                  "$type": "color"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.action.destructive.text}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.destructive.text}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.destructive.text}",
+                  "$type": "color"
+                }
+              },
+              "border-color": {
+                "default": {
+                  "$value": "{color.action.destructive.default}",
+                  "$type": "color"
+                },
+                "hover": {
+                  "$value": "{color.action.destructive.hover}",
+                  "$type": "color"
+                },
+                "active": {
+                  "$value": "{color.action.destructive.active}",
+                  "$type": "color"
+                }
+              }
+            },
+            "disabled": {
+              "background": {
+                "$value": "{color.action.disabled.bg}",
+                "$type": "color"
+              },
+              "text-color": {
+                "$value": "{color.action.disabled.text}",
+                "$type": "color"
+              },
+              "border-color": {
+                "$value": "{color.action.disabled.border}",
+                "$type": "color"
+              }
+            },
+            "border-width": {
+              "$value": "{border.width.1}",
+              "$type": "borderWidth"
+            },
+            "radius": {
+              "sm": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius"
+              },
+              "md": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius"
+              },
+              "lg": {
+                "$value": "{theme.radius.lg}",
+                "$type": "borderRadius"
+              }
+            },
+            "size": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "spacing",
+                "$description": "Square dimension for sm icon button (32×32px)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "spacing",
+                "$description": "Square dimension for md icon button (40×40px)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "spacing",
+                "$description": "Square dimension for lg icon button (48×48px)"
+              }
+            },
+            "icon-size": {
+              "sm": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Icon bounding box inside sm icon button (16px)"
+              },
+              "md": {
+                "$value": "{space.20}",
+                "$type": "spacing",
+                "$description": "Icon bounding box inside md icon button (20px)"
+              },
+              "lg": {
+                "$value": "{space.24}",
+                "$type": "spacing",
+                "$description": "Icon bounding box inside lg icon button (24px)"
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier"
+            }
+          }
+        }
+      },
+      "input": {
+        "$description": "Component tokens for Input adhering to the Phase 02A token grammar: component.input.[variant?].[part?].<property>.[state?]",
+        "component": {
+          "input": {
+            "background": {
+              "default": {
+                "$value": "{color.background.default}",
+                "$type": "color",
+                "$description": "Default white input background"
+              },
+              "disabled": {
+                "$value": "{color.background.disabled}",
+                "$type": "color",
+                "$description": "Disabled input background fill"
+              },
+              "readonly": {
+                "$value": "{color.background.subtle}",
+                "$type": "color",
+                "$description": "Readonly input background fill"
+              }
+            },
+            "text-color": {
+              "default": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Entered input text color"
+              },
+              "disabled": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled input text color"
+              }
+            },
+            "placeholder": {
+              "text-color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Subordinate placeholder text color (WCAG AA compliant)"
+              }
+            },
+            "border-color": {
+              "default": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Default resting input border color (WCAG 2.1 SC 1.4.11 compliant)"
+              },
+              "hover": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Input hover border color"
+              },
+              "invalid": {
+                "$value": "{color.border.error}",
+                "$type": "color",
+                "$description": "Input error/invalid border color"
+              },
+              "disabled": {
+                "$value": "{color.border.disabled}",
+                "$type": "color",
+                "$description": "Disabled input border color"
+              },
+              "readonly": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Readonly input border color"
+              }
+            },
+            "border-width": {
+              "$value": "{border.width.1}",
+              "$type": "borderWidth",
+              "$description": "Input border thickness"
+            },
+            "min-height": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "dimension",
+                "$description": "sm input nominal min-height (32px)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "dimension",
+                "$description": "md input nominal baseline min-height (40px)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "dimension",
+                "$description": "lg input nominal min-height (48px)"
+              }
+            },
+            "padding-inline": {
+              "sm": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "sm input horizontal padding (12px)"
+              },
+              "md": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "md input horizontal padding (16px)"
+              },
+              "lg": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "lg input horizontal padding (16px)"
+              }
+            },
+            "padding-block": {
+              "sm": {
+                "$value": "{space.4}",
+                "$type": "spacing",
+                "$description": "sm input vertical padding (4px)"
+              },
+              "md": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "md input vertical padding (8px)"
+              },
+              "lg": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "lg input vertical padding (12px)"
+              }
+            },
+            "radius": {
+              "sm": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "sm input corner radius (4px)"
+              },
+              "md": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "md input corner radius (8px)"
+              },
+              "lg": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "lg input corner radius (8px)"
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "Color transition duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "Color transition easing curve"
+            }
+          }
+        }
+      },
+      "progress": {
+        "$description": "Component tokens for Progress adhering to Phase 02A token grammar: component.progress.[part?].[variant?].<property>",
+        "component": {
+          "progress": {
+            "track": {
+              "background": {
+                "$value": "{color.background.muted}",
+                "$type": "color",
+                "$description": "Passive progress track background (neutral-200)"
+              },
+              "radius": {
+                "$value": "{theme.radius.full}",
+                "$type": "borderRadius",
+                "$description": "Progress bar track border radius"
+              }
+            },
+            "size": {
+              "sm": {
+                "height": {
+                  "$value": "0.25rem",
+                  "$type": "dimension",
+                  "$description": "Compact progress bar height (4px)"
+                }
+              },
+              "md": {
+                "height": {
+                  "$value": "0.5rem",
+                  "$type": "dimension",
+                  "$description": "Standard progress bar height (8px)"
+                }
+              },
+              "lg": {
+                "height": {
+                  "$value": "0.75rem",
+                  "$type": "dimension",
+                  "$description": "Large prominent progress bar height (12px)"
+                }
+              }
+            },
+            "fill": {
+              "brand": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Brand primary progress fill (Airdata green)"
+              },
+              "success": {
+                "$value": "{color.feedback.success.default}",
+                "$type": "color",
+                "$description": "Success state progress fill (emerald-600)"
+              },
+              "warning": {
+                "$value": "{color.feedback.warning.default}",
+                "$type": "color",
+                "$description": "Warning state progress fill (amber-500)"
+              },
+              "error": {
+                "$value": "{color.feedback.error.default}",
+                "$type": "color",
+                "$description": "Error state progress fill (rose-600)"
+              }
+            },
+            "label": {
+              "text-color": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Progress label text color"
+              },
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Progress label font size (14px)"
+              },
+              "font-weight": {
+                "$value": "{font.weight.medium}",
+                "$type": "fontWeight",
+                "$description": "Progress label font weight (500)"
+              },
+              "gap": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Gap between progress label and bar (8px)"
+              }
+            },
+            "value": {
+              "text-color": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Progress percentage value text color"
+              },
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Progress percentage value font size (14px)"
+              }
+            }
+          }
+        }
+      },
+      "radio": {
+        "$description": "Component tokens for Radio adhering to the Phase 02A token grammar: component.radio.[part?].<property>.[state?]",
+        "component": {
+          "radio": {
+            "indicator": {
+              "size": {
+                "sm": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "sm radio indicator outer size (16px)"
+                },
+                "md": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "md radio indicator outer size (20px)"
+                },
+                "lg": {
+                  "$value": "{space.24}",
+                  "$type": "dimension",
+                  "$description": "lg radio indicator outer size (24px)"
+                }
+              },
+              "radius": {
+                "$value": "{theme.radius.full}",
+                "$type": "borderRadius",
+                "$description": "Radio outer circular radius"
+              },
+              "border-width": {
+                "$value": "{border.width.1}",
+                "$type": "borderWidth",
+                "$description": "Radio indicator border thickness (1px)"
+              }
+            },
+            "dot": {
+              "size": {
+                "sm": {
+                  "$value": "{space.8}",
+                  "$type": "dimension",
+                  "$description": "sm radio inner dot size (8px)"
+                },
+                "md": {
+                  "$value": "{space.8}",
+                  "$type": "dimension",
+                  "$description": "md radio inner dot size (8px)"
+                },
+                "lg": {
+                  "$value": "{space.12}",
+                  "$type": "dimension",
+                  "$description": "lg radio inner dot size (12px)"
+                }
+              },
+              "radius": {
+                "$value": "{theme.radius.full}",
+                "$type": "borderRadius",
+                "$description": "Radio inner dot circular radius"
+              },
+              "color": {
+                "checked": {
+                  "$value": "{color.action.primary.default}",
+                  "$type": "color",
+                  "$description": "Checked radio inner dot color"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled checked radio inner dot color"
+                }
+              }
+            },
+            "row": {
+              "min-height": {
+                "sm": {
+                  "$value": "{space.32}",
+                  "$type": "dimension",
+                  "$description": "sm row min-height (32px hit target)"
+                },
+                "md": {
+                  "$value": "{space.40}",
+                  "$type": "dimension",
+                  "$description": "md row min-height (40px hit target)"
+                },
+                "lg": {
+                  "$value": "{space.48}",
+                  "$type": "dimension",
+                  "$description": "lg row min-height (48px hit target)"
+                }
+              }
+            },
+            "background": {
+              "unchecked": {
+                "$value": "{color.surface.default}",
+                "$type": "color",
+                "$description": "Unchecked radio background fill"
+              },
+              "checked": {
+                "$value": "{color.surface.default}",
+                "$type": "color",
+                "$description": "Checked radio background fill"
+              },
+              "disabled": {
+                "$value": "{color.background.disabled}",
+                "$type": "color",
+                "$description": "Disabled radio background fill"
+              }
+            },
+            "border-color": {
+              "unchecked": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Resting unchecked radio border color (WCAG 2.1 SC 1.4.11 compliant)"
+              },
+              "hover": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Hover unchecked radio border color"
+              },
+              "checked": {
+                "$value": "{color.action.primary.default}",
+                "$type": "color",
+                "$description": "Checked radio border color"
+              },
+              "disabled": {
+                "$value": "{color.border.disabled}",
+                "$type": "color",
+                "$description": "Disabled radio border color"
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "State transition duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "State transition easing curve"
+            }
+          }
+        }
+      },
+      "select": {
+        "$description": "Component tokens for Select adhering to the Phase 02A token grammar: component.select.[variant?].[part?].<property>.[state?]",
+        "component": {
+          "select": {
+            "background": {
+              "default": {
+                "$value": "{color.background.default}",
+                "$type": "color",
+                "$description": "Default white select background"
+              },
+              "disabled": {
+                "$value": "{color.background.disabled}",
+                "$type": "color",
+                "$description": "Disabled select background fill"
+              }
+            },
+            "text-color": {
+              "default": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Selected select text color"
+              },
+              "disabled": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled select text color"
+              }
+            },
+            "border-color": {
+              "default": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Default resting select border color (WCAG 2.1 SC 1.4.11 compliant)"
+              },
+              "hover": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Select hover border color"
+              },
+              "invalid": {
+                "$value": "{color.border.error}",
+                "$type": "color",
+                "$description": "Select error/invalid border color"
+              },
+              "disabled": {
+                "$value": "{color.border.disabled}",
+                "$type": "color",
+                "$description": "Disabled select border color"
+              }
+            },
+            "border-width": {
+              "$value": "{border.width.1}",
+              "$type": "borderWidth",
+              "$description": "Select border thickness"
+            },
+            "min-height": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "dimension",
+                "$description": "sm select nominal min-height (32px)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "dimension",
+                "$description": "md select nominal baseline min-height (40px)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "dimension",
+                "$description": "lg select nominal min-height (48px)"
+              }
+            },
+            "padding-inline-start": {
+              "sm": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "sm select start horizontal padding (12px)"
+              },
+              "md": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "md select start horizontal padding (16px)"
+              },
+              "lg": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "lg select start horizontal padding (16px)"
+              }
+            },
+            "padding-inline-end": {
+              "sm": {
+                "$value": "{space.32}",
+                "$type": "spacing",
+                "$description": "sm select end horizontal padding reserving room for chevron (32px)"
+              },
+              "md": {
+                "$value": "{space.40}",
+                "$type": "spacing",
+                "$description": "md select end horizontal padding reserving room for chevron (40px)"
+              },
+              "lg": {
+                "$value": "{space.48}",
+                "$type": "spacing",
+                "$description": "lg select end horizontal padding reserving room for chevron (48px)"
+              }
+            },
+            "padding-block": {
+              "sm": {
+                "$value": "{space.4}",
+                "$type": "spacing",
+                "$description": "sm select vertical padding (4px)"
+              },
+              "md": {
+                "$value": "{space.4}",
+                "$type": "spacing",
+                "$description": "md select vertical padding (4px)"
+              },
+              "lg": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "lg select vertical padding (8px)"
+              }
+            },
+            "radius": {
+              "sm": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "sm select corner radius (4px)"
+              },
+              "md": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "md select corner radius (8px)"
+              },
+              "lg": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "lg select corner radius (8px)"
+              }
+            },
+            "chevron": {
+              "size": {
+                "sm": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "sm chevron dimension (16px)"
+                },
+                "md": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "md chevron dimension (16px)"
+                },
+                "lg": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "lg chevron dimension (20px)"
+                }
+              },
+              "offset-inline-end": {
+                "sm": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "sm chevron distance from inline end (8px)"
+                },
+                "md": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "md chevron distance from inline end (12px)"
+                },
+                "lg": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "lg chevron distance from inline end (12px)"
+                }
+              },
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.secondary}",
+                  "$type": "color",
+                  "$description": "Resting chevron stroke color"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled chevron stroke color"
+                }
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "Color transition duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "Color transition easing curve"
+            }
+          }
+        }
+      },
+      "selection-shell": {
+        "$description": "INTERNAL PRIVATE shared selection-support infrastructure tokens for Airdata Design System. Consumed by internal SelectionShell only. Not a public Selection component.",
+        "component": {
+          "selection-shell": {
+            "gap": {
+              "sm": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "sm gap between control indicator and label content (8px)"
+              },
+              "md": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "md gap between control indicator and label content (8px)"
+              },
+              "lg": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "lg gap between control indicator and label content (12px)"
+              }
+            },
+            "row": {
+              "min-height": {
+                "sm": {
+                  "$value": "{space.32}",
+                  "$type": "dimension",
+                  "$description": "sm selection row min-height (32px hit target)"
+                },
+                "md": {
+                  "$value": "{space.40}",
+                  "$type": "dimension",
+                  "$description": "md selection row min-height (40px hit target)"
+                },
+                "lg": {
+                  "$value": "{space.48}",
+                  "$type": "dimension",
+                  "$description": "lg selection row min-height (48px hit target)"
+                }
+              }
+            },
+            "feedback-gap": {
+              "$value": "{space.4}",
+              "$type": "spacing",
+              "$description": "Internal gap between label and helper/error feedback (4px)"
+            },
+            "label": {
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.primary}",
+                  "$type": "color",
+                  "$description": "Selection label text color"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled selection label text color"
+                }
+              }
+            },
+            "helper": {
+              "text-color": {
+                "default": {
+                  "$value": "{color.text.tertiary}",
+                  "$type": "color",
+                  "$description": "Selection helper hint text color"
+                },
+                "disabled": {
+                  "$value": "{color.text.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled selection helper hint text color"
+                }
+              }
+            },
+            "error": {
+              "text-color": {
+                "$value": "{color.text.error}",
+                "$type": "color",
+                "$description": "Selection error text color"
+              }
+            }
+          }
+        }
+      },
+      "spinner": {
+        "$description": "Component tokens for Spinner adhering to Phase 02A token grammar: component.spinner.[part?].<property>",
+        "component": {
+          "spinner": {
+            "color": {
+              "indicator": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Active spinning segment color (Airdata brand green)"
+              },
+              "track": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Passive background track ring color"
+              },
+              "label": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Loading label text color"
+              }
+            },
+            "size": {
+              "sm": {
+                "dimension": {
+                  "$value": "1rem",
+                  "$type": "dimension",
+                  "$description": "Small spinner diameter (16px)"
+                },
+                "stroke": {
+                  "$value": "2px",
+                  "$type": "dimension",
+                  "$description": "Small spinner stroke width (2px)"
+                }
+              },
+              "md": {
+                "dimension": {
+                  "$value": "1.5rem",
+                  "$type": "dimension",
+                  "$description": "Medium standard spinner diameter (24px)"
+                },
+                "stroke": {
+                  "$value": "2.5px",
+                  "$type": "dimension",
+                  "$description": "Medium standard spinner stroke width (2.5px)"
+                }
+              },
+              "lg": {
+                "dimension": {
+                  "$value": "2.25rem",
+                  "$type": "dimension",
+                  "$description": "Large prominent spinner diameter (36px)"
+                },
+                "stroke": {
+                  "$value": "3px",
+                  "$type": "dimension",
+                  "$description": "Large prominent spinner stroke width (3px)"
+                }
+              }
+            },
+            "label": {
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Spinner status label font size (14px)"
+              },
+              "font-weight": {
+                "$value": "{font.weight.regular}",
+                "$type": "fontWeight",
+                "$description": "Spinner status label font weight (400)"
+              },
+              "gap": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Gap between spinner and label text (8px)"
+              }
+            },
+            "animation": {
+              "duration": {
+                "$value": "750ms",
+                "$type": "duration",
+                "$description": "Full 360-degree rotation cycle duration"
+              }
+            }
+          }
+        }
+      },
+      "switch": {
+        "$description": "Component tokens for Switch adhering to the Phase 02A token grammar: component.switch.[part?].<property>.[state?]",
+        "component": {
+          "switch": {
+            "track": {
+              "width": {
+                "sm": {
+                  "$value": "{space.32}",
+                  "$type": "dimension",
+                  "$description": "sm switch track width (32px)"
+                },
+                "md": {
+                  "$value": "{space.40}",
+                  "$type": "dimension",
+                  "$description": "md switch track width (40px)"
+                },
+                "lg": {
+                  "$value": "{space.48}",
+                  "$type": "dimension",
+                  "$description": "lg switch track width (48px)"
+                }
+              },
+              "height": {
+                "sm": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "sm switch track height (16px)"
+                },
+                "md": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "md switch track height (20px)"
+                },
+                "lg": {
+                  "$value": "{space.24}",
+                  "$type": "dimension",
+                  "$description": "lg switch track height (24px)"
+                }
+              },
+              "radius": {
+                "$value": "{theme.radius.full}",
+                "$type": "borderRadius",
+                "$description": "Switch track pill radius"
+              },
+              "background": {
+                "off": {
+                  "$value": "{color.background.controlOff}",
+                  "$type": "color",
+                  "$description": "Off/resting switch track background (WCAG 2.1 SC 1.4.11 compliant)"
+                },
+                "on": {
+                  "$value": "{color.action.primary.default}",
+                  "$type": "color",
+                  "$description": "On/active switch track background"
+                },
+                "disabled-off": {
+                  "$value": "{color.background.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled off switch track background"
+                },
+                "disabled-on": {
+                  "$value": "{color.action.primary.disabled}",
+                  "$type": "color",
+                  "$description": "Disabled on switch track background"
+                }
+              },
+              "border-color": {
+                "invalid": {
+                  "$value": "{color.border.error}",
+                  "$type": "color",
+                  "$description": "Invalid switch track border/outline"
+                }
+              }
+            },
+            "thumb": {
+              "size": {
+                "sm": {
+                  "$value": "{space.12}",
+                  "$type": "dimension",
+                  "$description": "sm switch thumb size (12px)"
+                },
+                "md": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "md switch thumb size (16px)"
+                },
+                "lg": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "lg switch thumb size (20px)"
+                }
+              },
+              "radius": {
+                "$value": "{theme.radius.full}",
+                "$type": "borderRadius",
+                "$description": "Switch thumb circular radius"
+              },
+              "background": {
+                "default": {
+                  "$value": "{color.surface.default}",
+                  "$type": "color",
+                  "$description": "Switch thumb background"
+                },
+                "disabled": {
+                  "$value": "{color.surface.default}",
+                  "$type": "color",
+                  "$description": "Disabled switch thumb background"
+                }
+              },
+              "offset": {
+                "$value": "{space.2}",
+                "$type": "spacing",
+                "$description": "Switch thumb resting inset (2px)"
+              },
+              "shadow": {
+                "$value": "{theme.elevation.low}",
+                "$type": "boxShadow",
+                "$description": "Switch thumb resting elevation shadow"
+              },
+              "travel": {
+                "sm": {
+                  "$value": "{space.16}",
+                  "$type": "dimension",
+                  "$description": "sm thumb travel distance (16px)"
+                },
+                "md": {
+                  "$value": "{space.20}",
+                  "$type": "dimension",
+                  "$description": "md thumb travel distance (20px)"
+                },
+                "lg": {
+                  "$value": "{space.24}",
+                  "$type": "dimension",
+                  "$description": "lg thumb travel distance (24px)"
+                }
+              }
+            },
+            "row": {
+              "min-height": {
+                "sm": {
+                  "$value": "{space.32}",
+                  "$type": "dimension",
+                  "$description": "sm row min-height (32px hit target)"
+                },
+                "md": {
+                  "$value": "{space.40}",
+                  "$type": "dimension",
+                  "$description": "md row min-height (40px hit target)"
+                },
+                "lg": {
+                  "$value": "{space.48}",
+                  "$type": "dimension",
+                  "$description": "lg row min-height (48px hit target)"
+                }
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "Switch thumb and track transition duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "Switch transition easing curve"
+            }
+          }
+        }
+      },
+      "textarea": {
+        "$description": "Component tokens for Textarea adhering to the Phase 02A token grammar: component.textarea.[variant?].[part?].<property>.[state?]",
+        "component": {
+          "textarea": {
+            "background": {
+              "default": {
+                "$value": "{color.background.default}",
+                "$type": "color",
+                "$description": "Default white textarea background"
+              },
+              "disabled": {
+                "$value": "{color.background.disabled}",
+                "$type": "color",
+                "$description": "Disabled textarea background fill"
+              },
+              "readonly": {
+                "$value": "{color.background.subtle}",
+                "$type": "color",
+                "$description": "Readonly textarea background fill"
+              }
+            },
+            "text-color": {
+              "default": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Entered textarea text color"
+              },
+              "disabled": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled textarea text color"
+              }
+            },
+            "placeholder": {
+              "text-color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Subordinate placeholder text color (WCAG AA compliant)"
+              }
+            },
+            "border-color": {
+              "default": {
+                "$value": "{color.border.control}",
+                "$type": "color",
+                "$description": "Default resting textarea border color (WCAG 2.1 SC 1.4.11 compliant)"
+              },
+              "hover": {
+                "$value": "{color.border.controlHover}",
+                "$type": "color",
+                "$description": "Textarea hover border color"
+              },
+              "invalid": {
+                "$value": "{color.border.error}",
+                "$type": "color",
+                "$description": "Textarea error/invalid border color"
+              },
+              "disabled": {
+                "$value": "{color.border.disabled}",
+                "$type": "color",
+                "$description": "Disabled textarea border color"
+              },
+              "readonly": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Readonly textarea border color"
+              }
+            },
+            "border-width": {
+              "$value": "{border.width.1}",
+              "$type": "borderWidth",
+              "$description": "Textarea border thickness"
+            },
+            "min-height": {
+              "sm": {
+                "$value": "{space.64}",
+                "$type": "dimension",
+                "$description": "sm textarea min-height (64px, ~2-3 rows)"
+              },
+              "md": {
+                "$value": "{space.80}",
+                "$type": "dimension",
+                "$description": "md textarea min-height (80px, ~3-4 rows baseline)"
+              },
+              "lg": {
+                "$value": "{space.96}",
+                "$type": "dimension",
+                "$description": "lg textarea min-height (96px, ~4-5 rows)"
+              }
+            },
+            "padding-inline": {
+              "sm": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "sm textarea horizontal padding (12px)"
+              },
+              "md": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "md textarea horizontal padding (16px)"
+              },
+              "lg": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "lg textarea horizontal padding (16px)"
+              }
+            },
+            "padding-block": {
+              "sm": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "sm textarea vertical padding (8px)"
+              },
+              "md": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "md textarea vertical padding (12px)"
+              },
+              "lg": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "lg textarea vertical padding (16px)"
+              }
+            },
+            "radius": {
+              "sm": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "sm textarea corner radius (4px)"
+              },
+              "md": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "md textarea corner radius (8px)"
+              },
+              "lg": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "lg textarea corner radius (8px)"
+              }
+            },
+            "duration": {
+              "$value": "{motion.duration.fast}",
+              "$type": "duration",
+              "$description": "Color transition duration"
+            },
+            "easing": {
+              "$value": "{motion.easing.standard}",
+              "$type": "cubicBezier",
+              "$description": "Color transition easing curve"
+            }
+          }
+        }
+      }
+    }
+  }
+}

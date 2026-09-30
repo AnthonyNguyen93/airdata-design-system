@@ -1,0 +1,105 @@
+/**
+ * Spinner Component Styles
+ * Strictly consumes component and semantic design tokens.
+ * Zero hardcoded colors, strictly scoped CSS transitions.
+ */
+
+.ds-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-component-spinner-label-gap, 8px);
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.ds-spinner__ring {
+  display: inline-block;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--ds-component-spinner-color-track, var(--ds-color-border-default));
+  border-top-color: var(--ds-component-spinner-color-indicator, var(--ds-theme-brand-primary));
+  animation: ds-spinner-spin var(--ds-component-spinner-animation-duration, 750ms) linear infinite;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------
+   Sizes
+   -------------------------------------------------- */
+
+.ds-spinner--sm .ds-spinner__ring {
+  width: var(--ds-component-spinner-size-sm-dimension, 1rem);
+  height: var(--ds-component-spinner-size-sm-dimension, 1rem);
+  border-width: var(--ds-component-spinner-size-sm-stroke, 2px);
+}
+
+.ds-spinner--md .ds-spinner__ring {
+  width: var(--ds-component-spinner-size-md-dimension, 1.5rem);
+  height: var(--ds-component-spinner-size-md-dimension, 1.5rem);
+  border-width: var(--ds-component-spinner-size-md-stroke, 2.5px);
+}
+
+.ds-spinner--lg .ds-spinner__ring {
+  width: var(--ds-component-spinner-size-lg-dimension, 2.25rem);
+  height: var(--ds-component-spinner-size-lg-dimension, 2.25rem);
+  border-width: var(--ds-component-spinner-size-lg-stroke, 3px);
+}
+
+/* --------------------------------------------------
+   Label Text
+   -------------------------------------------------- */
+
+.ds-spinner__label {
+  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  font-size: var(--ds-component-spinner-label-font-size, 0.875rem);
+  font-weight: var(--ds-component-spinner-label-font-weight, 400);
+  color: var(--ds-component-spinner-color-label, var(--ds-color-text-secondary));
+  line-height: 1.5;
+}
+
+/* Screen-reader only text utility for accessible label */
+.ds-spinner__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* --------------------------------------------------
+   Keyframes & Reduced Motion
+   -------------------------------------------------- */
+
+@keyframes ds-spinner-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-spinner__ring {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------
+   Forced Colors Mode
+   -------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .ds-spinner__ring {
+    border-color: Canvas;
+    border-top-color: Highlight;
+  }
+  .ds-spinner__label {
+    color: CanvasText;
+  }
+}

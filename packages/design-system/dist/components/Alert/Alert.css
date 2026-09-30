@@ -1,0 +1,178 @@
+/**
+ * Alert Component Styles
+ * Strictly consumes component and semantic design tokens.
+ * Zero hardcoded colors, strictly scoped CSS transitions.
+ */
+
+.ds-alert {
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--ds-component-alert-radius, var(--ds-theme-radius-md, 8px));
+  border-style: solid;
+  border-width: 1px;
+  padding: var(--ds-component-alert-padding, 16px);
+  gap: var(--ds-component-alert-gap, 12px);
+  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  position: relative;
+}
+
+/* --------------------------------------------------
+   Variants: Background, Text, Border
+   -------------------------------------------------- */
+
+.ds-alert--info {
+  background-color: var(--ds-component-alert-info-background);
+  color: var(--ds-component-alert-info-text);
+  border-color: var(--ds-component-alert-info-border);
+}
+
+.ds-alert--info .ds-alert__icon {
+  color: var(--ds-component-alert-info-icon);
+}
+
+.ds-alert--success {
+  background-color: var(--ds-component-alert-success-background);
+  color: var(--ds-component-alert-success-text);
+  border-color: var(--ds-component-alert-success-border);
+}
+
+.ds-alert--success .ds-alert__icon {
+  color: var(--ds-component-alert-success-icon);
+}
+
+.ds-alert--warning {
+  background-color: var(--ds-component-alert-warning-background);
+  color: var(--ds-component-alert-warning-text);
+  border-color: var(--ds-component-alert-warning-border);
+}
+
+.ds-alert--warning .ds-alert__icon {
+  color: var(--ds-component-alert-warning-icon);
+}
+
+.ds-alert--error {
+  background-color: var(--ds-component-alert-error-background);
+  color: var(--ds-component-alert-error-text);
+  border-color: var(--ds-component-alert-error-border);
+}
+
+.ds-alert--error .ds-alert__icon {
+  color: var(--ds-component-alert-error-icon);
+}
+
+/* --------------------------------------------------
+   Icon Container
+   -------------------------------------------------- */
+
+.ds-alert__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ds-component-alert-icon-size, 20px);
+  height: var(--ds-component-alert-icon-size, 20px);
+  margin-top: 1px;
+}
+
+.ds-alert__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------
+   Content Block
+   -------------------------------------------------- */
+
+.ds-alert__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-alert__title {
+  font-size: var(--ds-component-alert-title-font-size, 0.875rem);
+  font-weight: var(--ds-component-alert-title-font-weight, 600);
+  line-height: var(--ds-component-alert-title-line-height, 1.375);
+  color: inherit;
+}
+
+.ds-alert__title + .ds-alert__body {
+  margin-top: 4px;
+}
+
+.ds-alert__body {
+  font-size: var(--ds-component-alert-body-font-size, 0.875rem);
+  font-weight: var(--ds-component-alert-body-font-weight, 400);
+  line-height: var(--ds-component-alert-body-line-height, 1.5);
+  color: inherit;
+}
+
+.ds-alert__action {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --------------------------------------------------
+   Dismiss Button
+   -------------------------------------------------- */
+
+.ds-alert__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ds-component-alert-dismiss-size, 28px);
+  height: var(--ds-component-alert-dismiss-size, 28px);
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: var(--ds-component-alert-dismiss-radius, var(--ds-theme-radius-sm, 4px));
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin: -4px -4px -4px 0;
+  transition: background-color var(--ds-motion-duration-fast, 100ms) var(--ds-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.ds-alert__dismiss:hover {
+  background-color: var(--ds-component-alert-dismiss-hover-background, rgba(15, 23, 42, 0.08));
+}
+
+.ds-alert__dismiss:active {
+  background-color: var(--ds-component-alert-dismiss-active-background, rgba(15, 23, 42, 0.14));
+}
+
+.ds-alert__dismiss:focus-visible {
+  outline: 2px solid var(--ds-theme-brand-focus);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------
+   Forced Colors Mode
+   -------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .ds-alert {
+    border-color: CanvasText;
+    color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .ds-alert__icon {
+    color: CanvasText;
+  }
+
+  .ds-alert__dismiss {
+    color: CanvasText;
+  }
+
+  .ds-alert__dismiss:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

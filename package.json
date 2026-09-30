@@ -1,0 +1,13 @@
+{
+  "name": "airdata-design-system-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Airdata Multi-Product Design System Monorepo",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build:tokens": "npm --prefix packages/design-system run build:tokens",
+    "test:tokens": "npm --prefix packages/design-system test"
+  }
+}

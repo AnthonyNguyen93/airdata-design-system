@@ -1,0 +1,44 @@
+{
+  "$description": "Primitive motion duration and easing curve tokens for the Airdata Design System. Restrained, purposeful motion vocabulary designed for responsive, calm, and predictable enterprise interfaces.",
+  "motion": {
+    "duration": {
+      "none": {
+        "$value": "0ms",
+        "$type": "duration",
+        "$description": "0ms - Instant / no-duration capability for immediate state changes, test resets, and selective reduced-motion overrides"
+      },
+      "fast": {
+        "$value": "100ms",
+        "$type": "duration",
+        "$description": "100ms - Rapid local feedback (illustrative examples only: hover, active press, toggle switches, icon transforms)"
+      },
+      "standard": {
+        "$value": "200ms",
+        "$type": "duration",
+        "$description": "200ms - Ordinary state / visibility transition (illustrative examples only: dropdowns, tooltips, popovers, accordion expands)"
+      },
+      "slow": {
+        "$value": "300ms",
+        "$type": "duration",
+        "$description": "300ms - Larger or more spatially significant transition (illustrative examples only: dialogs, slide-over drawers, sheet entries)"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "$type": "cubicBezier",
+        "$description": "Balanced acceleration/deceleration for ordinary in-place state motion"
+      },
+      "enter": {
+        "$value": "cubic-bezier(0, 0, 0.2, 1)",
+        "$type": "cubicBezier",
+        "$description": "Decelerating arrival into a resting state (illustrative examples only: entering overlays, reveals)"
+      },
+      "exit": {
+        "$value": "cubic-bezier(0.4, 0, 1, 1)",
+        "$type": "cubicBezier",
+        "$description": "Accelerating departure from a resting state (illustrative examples only: dismiss, close)"
+      }
+    }
+  }
+}

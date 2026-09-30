@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Accessibility Tree Verification</title>
+</head>
+<body>
+  <h1>Accessibility Tree Verification</h1>
+  
+  <!-- Checkbox unchecked -->
+  <div>
+    <label>
+      <input type="checkbox" id="ax-chk-un" value="1">
+      <span>Unchecked Checkbox</span>
+    </label>
+  </div>
+
+  <!-- Checkbox checked -->
+  <div>
+    <label>
+      <input type="checkbox" id="ax-chk-ch" checked value="2">
+      <span>Checked Checkbox</span>
+    </label>
+  </div>
+
+  <!-- Checkbox indeterminate -->
+  <div>
+    <label>
+      <input type="checkbox" id="ax-chk-ind" value="3">
+      <span>Indeterminate Checkbox</span>
+    </label>
+  </div>
+
+  <!-- Radio in Fieldset -->
+  <fieldset>
+    <legend>Phương thức nhận vé</legend>
+    <div>
+      <label>
+        <input type="radio" id="ax-rad-1" name="rad-grp" value="email" checked>
+        <span>Nhận vé qua Email</span>
+      </label>
+    </div>
+    <div>
+      <label>
+        <input type="radio" id="ax-rad-2" name="rad-grp" value="sms">
+        <span>Nhận vé qua SMS</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <!-- Switch off & on -->
+  <div>
+    <label>
+      <input type="checkbox" id="ax-sw-off" role="switch" value="off">
+      <span>Chế độ ban đêm</span>
+    </label>
+  </div>
+  <div>
+    <label>
+      <input type="checkbox" id="ax-sw-on" role="switch" checked value="on">
+      <span>Chế độ ban đêm</span>
+    </label>
+  </div>
+
+  <script>
+    document.getElementById('ax-chk-ind').indeterminate = true;
+  </script>
+</body>
+</html>

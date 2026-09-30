@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata" style="zoom: 200%;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Combobox Automated CSS 200% Layout Stress</title>
+
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/_internal/FieldShell.css">
+  <link rel="stylesheet" href="../dist/components/Combobox/Combobox.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/Input/Input.css">
+  <link rel="stylesheet" href="../dist/components/Select/Select.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+      overflow-x: hidden;
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-20, 1.25rem);
+      padding-bottom: var(--ds-primitive-space-16, 1rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: #475569;
+    }
+
+    .qa-section {
+      margin-bottom: var(--ds-primitive-space-24, 1.5rem);
+      background: #FFFFFF;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .qa-section-title {
+      margin: 0 0 8px 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .qa-card {
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .qa-card-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px dashed #E2E8F0;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+    }
+
+    .qa-static-popup {
+      position: relative;
+      margin-bottom: 220px;
+    }
+
+    .qa-static-popup-top {
+      position: relative;
+      margin-top: 220px;
+    }
+  </style>
+</head>
+<body>
+  <header class="qa-header">
+    <span class="qa-badge">WCAG 1.4.4 / SC 1.4.10 Synthetic Fixture</span>
+    <h1>Automated CSS 200% Layout Stress Test — Combobox</h1>
+    <p class="qa-subtitle">
+      Thử nghiệm áp lực phóng to CSS 200% nhân tạo (style="zoom: 200%"): kiểm tra open popup, nhãn dài, option dài, error/helper, checkmark đã chọn, vòng viền active, kết quả rỗng và vị trí lật ngược. Đảm bảo không xảy ra tràn trang ngang, không đè chữ lên chevron, không lệch icon checkmark.
+    </p>
+  </header>
+
+  <!-- Open Popup with Long Labels, Long Options, Checkmark, Active Ring -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">1. Open Popup & Option Visual Elements (Zoom 200%)</h2>
+    <div class="qa-grid">
+      <!-- Open Popup with active ring, checkmark, long text -->
+      <div class="qa-card qa-static-popup" style="grid-column: span 2;">
+        <div class="qa-card-header">Open Popup: Active Ring + Selected Checkmark + Long Option Truncation</div>
+        <div class="ds-field ds-field--md">
+          <label for="z200-open-cb" class="ds-field__label">
+            <span class="ds-field__label-text">Sân bay quá cảnh chặng bay quốc tế chặng dài Hà Nội đi Châu Âu</span>
+            <span class="ds-field__required-marker" aria-hidden="true">*</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="z200-open-cb"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="z200-open-listbox"
+              aria-activedescendant="z200-opt-active"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Hà Nội"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="z200-open-listbox" role="listbox" class="ds-combobox__listbox">
+                <!-- Unselected option -->
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Hà Nội (HAN) — Tuyến bay chính</span>
+                </div>
+                <!-- Normal unselected -->
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">TP. Hồ Chí Minh (SGN) — Đang duyệt phím</span>
+                </div>
+                <!-- Active + Selected with very long option text (single selected option in listbox) -->
+                <div id="z200-opt-active" role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected ds-combobox__option--active">
+                  <span class="ds-combobox__option-text">Đường bay siêu dài quá cảnh qua Paris CDG rồi tiếp tục tới London LHR với 2 kiện hành lý 32kg</span>
+                  <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <!-- Normal -->
+                <div role="option" aria-selected="false" class="ds-combobox__option">
+                  <span class="ds-combobox__option-text">Đà Nẵng (DAD)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Zoom 200%: Inset ring không gây giật pixel, checkmark không vỡ tỷ lệ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty Result and Flipped Placement Under Zoom 200% -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">2. Empty Result & Flipped Top Placement (Zoom 200%)</h2>
+    <div class="qa-grid">
+      <!-- Empty Result -->
+      <div class="qa-card qa-static-popup">
+        <div class="qa-card-header">Empty Result (role="status")</div>
+        <div class="ds-field ds-field--md">
+          <label for="z200-empty-cb" class="ds-field__label">
+            <span class="ds-field__label-text">Tìm kiếm đường bay</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <input
+              id="z200-empty-cb"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="z200-empty-listbox"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Tuyến bay không tồn tại"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="ds-combobox__popup ds-combobox__popup--bottom" style="display: block; position: absolute; top: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="z200-empty-listbox" role="listbox" class="ds-combobox__listbox"></div>
+              <div class="ds-combobox__empty" role="status" aria-live="polite">
+                Không tìm thấy kết quả phù hợp
+              </div>
+            </div>
+          </div>
+          <p class="ds-field__helper-text">Khung thông báo rỗng co giãn an toàn</p>
+        </div>
+      </div>
+
+      <!-- Flipped Top Placement -->
+      <div class="qa-card qa-static-popup-top">
+        <div class="qa-card-header">Flipped Placement (placement="top")</div>
+        <div class="ds-field ds-field--md">
+          <label for="z200-flip-cb" class="ds-field__label">
+            <span class="ds-field__label-text">Combobox đáy trang (Lật lên)</span>
+          </label>
+          <div class="ds-combobox ds-combobox--md">
+            <div class="ds-combobox__popup ds-combobox__popup--top" style="display: block; position: absolute; bottom: calc(100% + var(--ds-component-combobox-popup-offset, 0.25rem)); width: 100%;">
+              <div id="z200-flip-listbox" role="listbox" class="ds-combobox__listbox">
+                <div role="option" aria-selected="true" class="ds-combobox__option ds-combobox__option--selected">
+                  <span class="ds-combobox__option-text">Tùy chọn phía trên (Flipped)</span>
+                  <svg class="ds-combobox__option-check" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+            </div>
+            <input
+              id="z200-flip-cb"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+              aria-expanded="true"
+              aria-controls="z200-flip-listbox"
+              class="ds-combobox__control ds-combobox__control--md"
+              value="Đã lật lên trên an toàn"
+            />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+              <svg class="ds-combobox__chevron" style="transform: rotate(180deg);" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <p class="ds-field__helper-text">bottom: calc(100% + offset) không bị vỡ khi zoom</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error & Helper Text and Field Adjacency Under Zoom 200% -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">3. Error, Helper, and Adjacency (Zoom 200%)</h2>
+    <div class="qa-card" style="margin-bottom: 16px;">
+      <div class="qa-card-header">Invalid Combobox with Multi-line Error</div>
+      <div class="ds-field ds-field--md ds-field--invalid">
+        <label for="z200-err-cb" class="ds-field__label">
+          <span class="ds-field__label-text">Sân bay đích đến với lỗi xác thực nhập liệu</span>
+          <span class="ds-field__required-marker" aria-hidden="true">*</span>
+        </label>
+        <div class="ds-combobox ds-combobox--md">
+          <input
+            id="z200-err-cb"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-invalid="true"
+            aria-describedby="z200-err-msg"
+            class="ds-combobox__control ds-combobox__control--md ds-combobox__control--invalid"
+            value="Mã không đúng"
+          />
+          <span class="ds-combobox__chevron-wrapper" aria-hidden="true">
+            <svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <p class="ds-field__error-message" id="z200-err-msg">
+          Mã sân bay IATA không khớp với bất kỳ trạm bay nào đã đăng ký trong hệ thống hàng không dân dụng Việt Nam.
+        </p>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-card-header">Adjacency: Input + Select + Combobox + Button (md: 40px) Under Zoom 200%</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;">
+        <div class="ds-field ds-field--md" style="flex: 1 1 180px;">
+          <label for="z200-adj-inp" class="ds-field__label"><span class="ds-field__label-text">Mã vé</span></label>
+          <input id="z200-adj-inp" type="text" class="ds-input ds-input--md" value="VN-9921" />
+        </div>
+        <div class="ds-field ds-field--md" style="flex: 1 1 180px;">
+          <label for="z200-adj-sel" class="ds-field__label"><span class="ds-field__label-text">Hạng vé</span></label>
+          <div class="ds-select ds-select--md">
+            <select id="z200-adj-sel" class="ds-select__control ds-select__control--md"><option>Thương gia</option></select>
+            <svg class="ds-select__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="ds-field ds-field--md" style="flex: 1 1 180px;">
+          <label for="z200-adj-cmb" class="ds-field__label"><span class="ds-field__label-text">Điểm đến</span></label>
+          <div class="ds-combobox ds-combobox--md">
+            <input id="z200-adj-cmb" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" class="ds-combobox__control ds-combobox__control--md" value="Hà Nội (HAN)" />
+            <span class="ds-combobox__chevron-wrapper" aria-hidden="true"><svg class="ds-combobox__chevron" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <div style="flex: 0 0 auto;">
+          <button type="button" class="ds-button ds-button--primary ds-button--md">Xác nhận</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

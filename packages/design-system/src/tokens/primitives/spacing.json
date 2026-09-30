@@ -1,0 +1,19 @@
+{
+  "$description": "Primitive spacing tokens based on a 4px baseline rhythm using nominal design-reference naming and scalable rem units for web output.",
+  "space": {
+    "0": { "$value": "0rem", "$type": "spacing", "$description": "0px - Explicit zero spacing for resets and overrides" },
+    "2": { "$value": "0.125rem", "$type": "spacing", "$description": "2px - Restricted optical micro-spacing (hairline alignment, tiny icon-text nudge, badge offset only. Prohibited for general layout)." },
+    "4": { "$value": "0.25rem", "$type": "spacing", "$description": "4px - Micro gaps, tight component internal padding, icon-text gap" },
+    "8": { "$value": "0.5rem", "$type": "spacing", "$description": "8px - Compact gap, compact control padding, dense table cell spacing" },
+    "12": { "$value": "0.75rem", "$type": "spacing", "$description": "12px - Medium gap, compact card element spacing, form group gap" },
+    "16": { "$value": "1rem", "$type": "spacing", "$description": "16px - Base layout spacing unit, standard control padding, standard card gap" },
+    "20": { "$value": "1.25rem", "$type": "spacing", "$description": "20px - Comfortable component spacing, table header padding, dialog elements" },
+    "24": { "$value": "1.5rem", "$type": "spacing", "$description": "24px - Standard card/panel padding, dialog inner gap, section element separation" },
+    "32": { "$value": "2rem", "$type": "spacing", "$description": "32px - Section spacing, modal layout padding, container separation" },
+    "40": { "$value": "2.5rem", "$type": "spacing", "$description": "40px - Major section gaps, dashboard widget separation" },
+    "48": { "$value": "3rem", "$type": "spacing", "$description": "48px - Large section dividers, page gutters, major content block spacing" },
+    "64": { "$value": "4rem", "$type": "spacing", "$description": "64px - Page layout block spacing, empty state padding" },
+    "80": { "$value": "5rem", "$type": "spacing", "$description": "80px - Major page layout separation, generous marketing section spacing" },
+    "96": { "$value": "6rem", "$type": "spacing", "$description": "96px - Maximum page layout breathing room, expansive section padding" }
+  }
+}

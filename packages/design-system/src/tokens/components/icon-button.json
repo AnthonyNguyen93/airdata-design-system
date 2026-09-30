@@ -1,0 +1,115 @@
+{
+  "$description": "Component tokens for IconButton adhering to the Phase 02A token grammar: component.icon-button.[variant?].[part?].<property>.[state?]",
+  "component": {
+    "icon-button": {
+      "primary": {
+        "background": {
+          "default": { "$value": "{color.action.primary.default}", "$type": "color" },
+          "hover": { "$value": "{color.action.primary.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.primary.active}", "$type": "color" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.primary.text}", "$type": "color" },
+          "hover": { "$value": "{color.action.primary.text}", "$type": "color" },
+          "active": { "$value": "{color.action.primary.text}", "$type": "color" }
+        },
+        "border-color": {
+          "default": { "$value": "{color.action.primary.default}", "$type": "color" },
+          "hover": { "$value": "{color.action.primary.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.primary.active}", "$type": "color" }
+        }
+      },
+      "secondary": {
+        "background": {
+          "default": { "$value": "{color.action.secondary.default}", "$type": "color" },
+          "hover": { "$value": "{color.action.secondary.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.secondary.active}", "$type": "color" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.secondary.text}", "$type": "color" },
+          "hover": { "$value": "{color.action.secondary.text}", "$type": "color" },
+          "active": { "$value": "{color.action.secondary.text}", "$type": "color" }
+        },
+        "border-color": {
+          "default": { "$value": "{color.action.secondary.border}", "$type": "color" },
+          "hover": { "$value": "{color.border.strong}", "$type": "color" },
+          "active": { "$value": "{color.border.strong}", "$type": "color" }
+        }
+      },
+      "subtle": {
+        "background": {
+          "default": { "$value": "{color.background.subtle}", "$type": "color" },
+          "hover": { "$value": "{color.action.secondary.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.secondary.active}", "$type": "color" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.text.primary}", "$type": "color" },
+          "hover": { "$value": "{color.text.primary}", "$type": "color" },
+          "active": { "$value": "{color.text.primary}", "$type": "color" }
+        },
+        "border-color": {
+          "default": { "$value": "transparent", "$type": "color" },
+          "hover": { "$value": "transparent", "$type": "color" },
+          "active": { "$value": "transparent", "$type": "color" }
+        }
+      },
+      "ghost": {
+        "background": {
+          "default": { "$value": "transparent", "$type": "color" },
+          "hover": { "$value": "{color.action.ghost.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.ghost.active}", "$type": "color" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.ghost.text}", "$type": "color" },
+          "hover": { "$value": "{color.text.primary}", "$type": "color" },
+          "active": { "$value": "{color.text.primary}", "$type": "color" }
+        },
+        "border-color": {
+          "default": { "$value": "transparent", "$type": "color" },
+          "hover": { "$value": "transparent", "$type": "color" },
+          "active": { "$value": "transparent", "$type": "color" }
+        }
+      },
+      "danger": {
+        "background": {
+          "default": { "$value": "{color.action.destructive.default}", "$type": "color" },
+          "hover": { "$value": "{color.action.destructive.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.destructive.active}", "$type": "color" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.action.destructive.text}", "$type": "color" },
+          "hover": { "$value": "{color.action.destructive.text}", "$type": "color" },
+          "active": { "$value": "{color.action.destructive.text}", "$type": "color" }
+        },
+        "border-color": {
+          "default": { "$value": "{color.action.destructive.default}", "$type": "color" },
+          "hover": { "$value": "{color.action.destructive.hover}", "$type": "color" },
+          "active": { "$value": "{color.action.destructive.active}", "$type": "color" }
+        }
+      },
+      "disabled": {
+        "background": { "$value": "{color.action.disabled.bg}", "$type": "color" },
+        "text-color": { "$value": "{color.action.disabled.text}", "$type": "color" },
+        "border-color": { "$value": "{color.action.disabled.border}", "$type": "color" }
+      },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth" },
+      "radius": {
+        "sm": { "$value": "{theme.radius.md}", "$type": "borderRadius" },
+        "md": { "$value": "{theme.radius.md}", "$type": "borderRadius" },
+        "lg": { "$value": "{theme.radius.lg}", "$type": "borderRadius" }
+      },
+      "size": {
+        "sm": { "$value": "{space.32}", "$type": "spacing", "$description": "Square dimension for sm icon button (32×32px)" },
+        "md": { "$value": "{space.40}", "$type": "spacing", "$description": "Square dimension for md icon button (40×40px)" },
+        "lg": { "$value": "{space.48}", "$type": "spacing", "$description": "Square dimension for lg icon button (48×48px)" }
+      },
+      "icon-size": {
+        "sm": { "$value": "{space.16}", "$type": "spacing", "$description": "Icon bounding box inside sm icon button (16px)" },
+        "md": { "$value": "{space.20}", "$type": "spacing", "$description": "Icon bounding box inside md icon button (20px)" },
+        "lg": { "$value": "{space.24}", "$type": "spacing", "$description": "Icon bounding box inside lg icon button (24px)" }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier" }
+    }
+  }
+}

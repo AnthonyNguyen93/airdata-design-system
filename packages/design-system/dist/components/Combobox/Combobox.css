@@ -1,0 +1,392 @@
+/**
+ * Airdata Design System — Combobox Component Styles
+ *
+ * Adheres to Phase 02A accessibility & architecture contract.
+ * Reuses locked FieldShell for outer layout, label, helper, and error feedback.
+ * Strictly consumes component.combobox.* tokens. Zero raw hex, zero wildcard transitions.
+ */
+
+.ds-combobox {
+  position: relative;
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   CONTROL ROOT (<input role="combobox">)
+   ========================================================================= */
+
+.ds-combobox__control {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--ds-theme-typography-family-sans);
+  background-color: var(--ds-component-combobox-background-default);
+  color: var(--ds-component-combobox-text-color-default);
+  border: var(--ds-component-combobox-border-width) solid var(--ds-component-combobox-border-color-default);
+  transition-property: border-color, background-color, color, box-shadow;
+  transition-duration: var(--ds-component-combobox-duration);
+  transition-timing-function: var(--ds-component-combobox-easing);
+  text-overflow: ellipsis;
+}
+
+.ds-combobox__control::placeholder {
+  color: var(--ds-component-combobox-text-color-placeholder);
+  opacity: 1;
+}
+
+/* =========================================================================
+   SIZE TIERS (sm: 32px, md: 40px, lg: 48px)
+   ========================================================================= */
+
+.ds-combobox__control--sm {
+  min-height: var(--ds-component-combobox-min-height-sm);
+  padding-block: var(--ds-component-combobox-padding-block-sm);
+  padding-inline-start: var(--ds-component-combobox-padding-inline-start-sm);
+  padding-inline-end: var(--ds-component-combobox-padding-inline-end-sm);
+  font-size: var(--ds-text-body-sm-font-size);
+  line-height: var(--ds-text-body-sm-line-height);
+  border-radius: var(--ds-component-combobox-radius-sm);
+}
+
+.ds-combobox__control--md {
+  min-height: var(--ds-component-combobox-min-height-md);
+  padding-block: var(--ds-component-combobox-padding-block-md);
+  padding-inline-start: var(--ds-component-combobox-padding-inline-start-md);
+  padding-inline-end: var(--ds-component-combobox-padding-inline-end-md);
+  font-size: var(--ds-text-body-md-font-size);
+  line-height: var(--ds-text-body-md-line-height);
+  border-radius: var(--ds-component-combobox-radius-md);
+}
+
+.ds-combobox__control--lg {
+  min-height: var(--ds-component-combobox-min-height-lg);
+  padding-block: var(--ds-component-combobox-padding-block-lg);
+  padding-inline-start: var(--ds-component-combobox-padding-inline-start-lg);
+  padding-inline-end: var(--ds-component-combobox-padding-inline-end-lg);
+  font-size: var(--ds-text-body-lg-font-size);
+  line-height: var(--ds-text-body-lg-line-height);
+  border-radius: var(--ds-component-combobox-radius-lg);
+}
+
+/* =========================================================================
+   INTERACTIVE STATES: HOVER, FOCUS, INVALID, DISABLED
+   ========================================================================= */
+
+.ds-combobox__control:hover:not(:disabled) {
+  border-color: var(--ds-component-combobox-border-color-hover);
+}
+
+.ds-combobox__control:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-combobox__control--invalid {
+  border-color: var(--ds-component-combobox-border-color-invalid);
+}
+
+.ds-combobox__control--invalid:hover:not(:disabled) {
+  border-color: var(--ds-component-combobox-border-color-invalid);
+}
+
+/* Coexistence: Error border + Green focus ring */
+.ds-combobox__control--invalid:focus-visible {
+  border-color: var(--ds-component-combobox-border-color-invalid);
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-combobox__control:disabled {
+  background-color: var(--ds-component-combobox-background-disabled);
+  color: var(--ds-component-combobox-text-color-disabled);
+  border-color: var(--ds-component-combobox-border-color-disabled);
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   DECORATIVE NON-INTERACTIVE CHEVRON
+   ========================================================================= */
+
+.ds-combobox__chevron-wrapper {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  color: var(--ds-component-combobox-chevron-text-color-default);
+  transition-property: color, transform;
+  transition-duration: var(--ds-component-combobox-duration);
+  transition-timing-function: var(--ds-component-combobox-easing);
+}
+
+.ds-combobox--sm .ds-combobox__chevron-wrapper {
+  inset-inline-end: var(--ds-component-combobox-chevron-offset-inline-end-sm);
+  width: var(--ds-component-combobox-chevron-size-sm);
+  height: var(--ds-component-combobox-chevron-size-sm);
+}
+
+.ds-combobox--md .ds-combobox__chevron-wrapper {
+  inset-inline-end: var(--ds-component-combobox-chevron-offset-inline-end-md);
+  width: var(--ds-component-combobox-chevron-size-md);
+  height: var(--ds-component-combobox-chevron-size-md);
+}
+
+.ds-combobox--lg .ds-combobox__chevron-wrapper {
+  inset-inline-end: var(--ds-component-combobox-chevron-offset-inline-end-lg);
+  width: var(--ds-component-combobox-chevron-size-lg);
+  height: var(--ds-component-combobox-chevron-size-lg);
+}
+
+.ds-combobox__chevron {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ds-combobox--open .ds-combobox__chevron-wrapper {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.ds-combobox--disabled .ds-combobox__chevron-wrapper {
+  color: var(--ds-component-combobox-chevron-text-color-disabled);
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   POPUP CONTAINER & PLACEMENT
+   ========================================================================= */
+
+.ds-combobox__popup {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: var(--ds-component-combobox-popup-z-index);
+  background-color: var(--ds-component-combobox-popup-background);
+  border: var(--ds-component-combobox-border-width) solid var(--ds-component-combobox-popup-border-color);
+  border-radius: var(--ds-component-combobox-popup-radius);
+  box-shadow: var(--ds-component-combobox-popup-shadow);
+  overflow-y: auto;
+  overflow-x: hidden;
+  --ds-combobox-available-height: var(--ds-component-combobox-popup-max-height);
+  max-height: min(var(--ds-component-combobox-popup-max-height), var(--ds-combobox-available-height));
+}
+
+.ds-combobox__popup--bottom {
+  inset-block-start: 100%;
+  margin-top: var(--ds-component-combobox-popup-offset);
+}
+
+.ds-combobox__popup--top {
+  inset-block-end: 100%;
+  margin-bottom: var(--ds-component-combobox-popup-offset);
+}
+
+/* =========================================================================
+   LISTBOX & OPTIONS
+   ========================================================================= */
+
+.ds-combobox__listbox {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-combobox__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--ds-component-combobox-option-background-default);
+  color: var(--ds-component-combobox-option-text-color-default);
+  font-family: var(--ds-theme-typography-family-sans);
+  transition-property: background-color, color, box-shadow;
+  transition-duration: var(--ds-component-combobox-duration);
+  transition-timing-function: var(--ds-component-combobox-easing);
+}
+
+.ds-combobox--sm .ds-combobox__option {
+  min-height: var(--ds-component-combobox-option-min-height-sm);
+  padding-block: var(--ds-component-combobox-option-padding-block-sm);
+  padding-inline: var(--ds-component-combobox-option-padding-inline-sm);
+  font-size: var(--ds-text-body-sm-font-size);
+  line-height: var(--ds-text-body-sm-line-height);
+}
+
+.ds-combobox--md .ds-combobox__option {
+  min-height: var(--ds-component-combobox-option-min-height-md);
+  padding-block: var(--ds-component-combobox-option-padding-block-md);
+  padding-inline: var(--ds-component-combobox-option-padding-inline-md);
+  font-size: var(--ds-text-body-md-font-size);
+  line-height: var(--ds-text-body-md-line-height);
+}
+
+.ds-combobox--lg .ds-combobox__option {
+  min-height: var(--ds-component-combobox-option-min-height-lg);
+  padding-block: var(--ds-component-combobox-option-padding-block-lg);
+  padding-inline: var(--ds-component-combobox-option-padding-inline-lg);
+  font-size: var(--ds-text-body-lg-font-size);
+  line-height: var(--ds-text-body-lg-line-height);
+}
+
+.ds-combobox__option-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Active State (Keyboard Navigation / Mouse Hover) */
+.ds-combobox__option--active {
+  background-color: var(--ds-component-combobox-option-background-active);
+  color: var(--ds-component-combobox-option-text-color-default);
+  font-weight: var(--ds-primitive-font-weight-regular);
+  box-shadow: inset 0 0 0 var(--ds-component-combobox-option-active-ring-width) var(--ds-component-combobox-option-active-ring-color);
+}
+
+/* Selected State */
+.ds-combobox__option--selected {
+  background-color: var(--ds-component-combobox-option-background-selected);
+  color: var(--ds-component-combobox-option-text-color-selected);
+  font-weight: var(--ds-primitive-font-weight-semibold);
+}
+
+/* Active + Selected State */
+.ds-combobox__option--selected.ds-combobox__option--active {
+  background-color: var(--ds-component-combobox-option-background-selected);
+  color: var(--ds-component-combobox-option-text-color-selected);
+  font-weight: var(--ds-primitive-font-weight-semibold);
+  box-shadow: inset 0 0 0 var(--ds-component-combobox-option-active-ring-width) var(--ds-theme-brand-primary);
+}
+
+/* Trailing Checkmark */
+.ds-combobox__option-check {
+  width: var(--ds-component-combobox-option-check-size);
+  height: var(--ds-component-combobox-option-check-size);
+  color: currentColor;
+  flex-shrink: 0;
+  margin-inline-start: var(--ds-primitive-space-8);
+}
+
+/* Disabled Option */
+.ds-combobox__option--disabled {
+  color: var(--ds-component-combobox-option-text-color-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ds-combobox__option--disabled.ds-combobox__option--active {
+  box-shadow: none;
+  background-color: transparent;
+}
+
+/* =========================================================================
+   EMPTY RESULTS STATUS ROW
+   ========================================================================= */
+
+.ds-combobox__empty {
+  box-sizing: border-box;
+  padding-block: var(--ds-component-combobox-empty-padding-block);
+  padding-inline: var(--ds-component-combobox-empty-padding-inline);
+  color: var(--ds-component-combobox-empty-text-color);
+  font-family: var(--ds-theme-typography-family-sans);
+  font-size: var(--ds-text-body-sm-font-size);
+  line-height: var(--ds-text-body-sm-line-height);
+  text-align: center;
+}
+
+/* =========================================================================
+   REDUCED MOTION
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-combobox__control,
+  .ds-combobox__chevron-wrapper,
+  .ds-combobox__option {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   FORCED COLORS (Windows High Contrast Mode)
+   ========================================================================= */
+
+@media (forced-colors: active) {
+  .ds-combobox__control {
+    border-color: ButtonBorder;
+    background-color: Field;
+    color: FieldText;
+  }
+
+  .ds-combobox__control:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .ds-combobox__control--invalid {
+    border-color: LinkText;
+  }
+
+  .ds-combobox__control:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .ds-combobox__chevron-wrapper {
+    color: ButtonText;
+  }
+
+  .ds-combobox--disabled .ds-combobox__chevron-wrapper {
+    color: GrayText;
+  }
+
+  .ds-combobox__popup {
+    border-color: ButtonBorder;
+    background-color: Canvas;
+  }
+
+  .ds-combobox__option {
+    color: CanvasText;
+  }
+
+  .ds-combobox__option--active {
+    background-color: Highlight;
+    color: HighlightText;
+    outline: 2px solid Highlight;
+  }
+
+  .ds-combobox__option--selected {
+    color: Highlight;
+    font-weight: bold;
+  }
+
+  .ds-combobox__option--selected.ds-combobox__option--active {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ds-combobox__option-check {
+    color: currentColor;
+  }
+
+  .ds-combobox__option--disabled {
+    color: GrayText;
+  }
+
+  .ds-combobox__empty {
+    color: GrayText;
+  }
+}

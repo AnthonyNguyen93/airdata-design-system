@@ -1,0 +1,44 @@
+{
+  "$description": "Primitive typography tokens. Defines raw font family, weight, size, line-height, and letter-spacing scales for product UI.",
+  "font": {
+    "family": {
+      "sans": {
+        "$value": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "$type": "fontFamily",
+        "$description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+      },
+      "mono": {
+        "$value": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+        "$type": "fontFamily",
+        "$description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+      }
+    },
+    "weight": {
+      "regular": { "$value": "400", "$type": "fontWeight", "$description": "Standard weight for body text, descriptions, and code" },
+      "medium": { "$value": "500", "$type": "fontWeight", "$description": "Interactive labels, form field labels, table headers" },
+      "semibold": { "$value": "600", "$type": "fontWeight", "$description": "Section titles, card headers, modal titles" },
+      "bold": { "$value": "700", "$type": "fontWeight", "$description": "Display text, primary page headlines, hero numbers" }
+    },
+    "size": {
+      "xs": { "$value": "0.75rem", "$type": "fontSize", "$description": "12px - Captions, metadata, compact badges, timestamps" },
+      "sm": { "$value": "0.875rem", "$type": "fontSize", "$description": "14px - Secondary text, dense table cells, standard labels, code" },
+      "md": { "$value": "1rem", "$type": "fontSize", "$description": "16px - Base body text baseline, prominent inputs, primary buttons" },
+      "lg": { "$value": "1.125rem", "$type": "fontSize", "$description": "18px - Lead body paragraphs, emphasized callouts, subheadings" },
+      "xl": { "$value": "1.25rem", "$type": "fontSize", "$description": "20px - Sub-section headers, card group titles, panel headers" },
+      "2xl": { "$value": "1.5rem", "$type": "fontSize", "$description": "24px - Major section titles, modal headers, drawer titles" },
+      "3xl": { "$value": "2rem", "$type": "fontSize", "$description": "32px - Primary page headlines, main dashboard view titles" },
+      "4xl": { "$value": "2.5rem", "$type": "fontSize", "$description": "40px - Large dashboard KPI metrics, marketing titles" },
+      "5xl": { "$value": "3rem", "$type": "fontSize", "$description": "48px - Display hero titles, high-impact splash numbers" }
+    },
+    "lineHeight": {
+      "tight": { "$value": "1.25", "$type": "lineHeight", "$description": "1.25 - For display, page headings, and compact interactive labels (provides safe vertical clearance for Vietnamese diacritics)" },
+      "snug": { "$value": "1.375", "$type": "lineHeight", "$description": "1.375 - For medium headings and form labels" },
+      "normal": { "$value": "1.5", "$type": "lineHeight", "$description": "1.5 - Default line-height for body copy, captions, and code ensuring optimal paragraph readability" },
+      "relaxed": { "$value": "1.625", "$type": "lineHeight", "$description": "1.625 - For lead paragraphs and long-form editorial reading" }
+    },
+    "letterSpacing": {
+      "tight": { "$value": "-0.01em", "$type": "letterSpacing", "$description": "-0.01em - Subtle negative tracking for large display and H1 headings (>= 32px) without crowding Vietnamese diacritics" },
+      "normal": { "$value": "0em", "$type": "letterSpacing", "$description": "0em - Default tracking for all body text, labels, captions, small headings, and code" }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+/**
+ * Airdata Design System — Internal Field Shell Styles
+ * Private field layout wrapper for label, control, and feedback messages.
+ * Consumes Tier 4 private field-shell component tokens and semantic typography roles.
+ * Decoupled from component.input.* and component.textarea.* tokens.
+ * Zero raw hex values. Zero transition wildcard properties.
+ */
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  gap: var(--ds-component-field-shell-label-gap);
+}
+
+/* Label Styling */
+.ds-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  color: var(--ds-component-field-shell-label-text-color);
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+}
+
+.ds-field--sm .ds-field__label {
+  font-family: var(--ds-text-label-sm-font-family);
+  font-size: var(--ds-text-label-sm-font-size);
+  font-weight: var(--ds-text-label-sm-font-weight);
+  line-height: var(--ds-text-label-sm-line-height);
+  letter-spacing: var(--ds-text-label-sm-letter-spacing);
+}
+
+.ds-field--md .ds-field__label,
+.ds-field--lg .ds-field__label {
+  font-family: var(--ds-text-label-md-font-family);
+  font-size: var(--ds-text-label-md-font-size);
+  font-weight: var(--ds-text-label-md-font-weight);
+  line-height: var(--ds-text-label-md-line-height);
+  letter-spacing: var(--ds-text-label-md-letter-spacing);
+}
+
+.ds-field__label-text {
+  display: inline;
+}
+
+/* Required Indicator Marker (Inherits label typography; avoids magic line-height) */
+.ds-field__required-marker {
+  color: var(--ds-color-text-error);
+  font-weight: inherit;
+  line-height: inherit;
+  user-select: none;
+}
+
+/* Control Container Wrapper */
+.ds-field__control-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+}
+
+/* Feedback Row (Helper & Error Messages) */
+.ds-field__feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-component-field-shell-feedback-gap);
+  margin-top: var(--ds-component-field-shell-feedback-gap);
+}
+
+.ds-field__helper,
+.ds-field__error {
+  margin: 0;
+  box-sizing: border-box;
+  font-family: var(--ds-text-caption-font-family);
+  font-size: var(--ds-text-caption-font-size);
+  font-weight: var(--ds-text-caption-font-weight);
+  line-height: var(--ds-text-caption-line-height);
+  letter-spacing: var(--ds-text-caption-letter-spacing);
+}
+
+.ds-field__helper {
+  color: var(--ds-component-field-shell-helper-text-color);
+}
+
+.ds-field__error {
+  color: var(--ds-component-field-shell-error-text-color);
+}
+
+/* Disabled Field State */
+.ds-field--disabled .ds-field__label {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-field--disabled .ds-field__helper {
+  color: var(--ds-color-text-disabled);
+}

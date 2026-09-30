@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02G Feedback & Status QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/Badge/Badge.css">
+  <link rel="stylesheet" href="../dist/components/Alert/Alert.css">
+  <link rel="stylesheet" href="../dist/components/Spinner/Spinner.css">
+  <link rel="stylesheet" href="../dist/components/Progress/Progress.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-space-32, 2rem);
+      padding-bottom: var(--ds-space-24, 1.5rem);
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-section {
+      background: var(--ds-color-background-surface, #FFFFFF);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-space-24, 1.5rem);
+      margin-bottom: var(--ds-space-32, 2rem);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .qa-section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+      color: var(--ds-color-text-primary, #0F172A);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qa-section-desc {
+      margin: 0 0 1.5rem 0;
+      font-size: 0.875rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .qa-card {
+      background: var(--ds-color-background-muted, #F8FAFC);
+      border: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .qa-card-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ds-color-text-tertiary, #64748B);
+    }
+
+    .qa-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .qa-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .qa-narrow-container {
+      width: 320px;
+      padding: 1rem;
+      background: var(--ds-color-background-muted, #F1F5F9);
+      border: 1px dashed var(--ds-color-border-default, #CBD5E1);
+      border-radius: var(--ds-theme-radius-md, 8px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <span class="qa-badge">Airdata Design System • Phase 02G</span>
+    <h1>Feedback &amp; Status Components</h1>
+    <p class="qa-subtitle">
+      Production verification gallery for Badge, Alert, Spinner, and Progress.
+      Strict unidirectional token hierarchy (Primitive → Brand/Theme → Semantic → Component).
+    </p>
+  </header>
+
+  <!-- ================================================== -->
+  <!-- 1. BADGE GALLERY -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="qa-badge-section">
+    <h2 class="qa-section-title">1. Badge Component</h2>
+    <p class="qa-section-desc">
+      Non-interactive compact status/category indicators with neutral, brand, success, warning, error, and info variants.
+      Supported appearances: subtle (default), solid, outline. Sizes: sm, md.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Subtle (Default) -->
+      <div class="qa-card">
+        <div class="qa-card-title">Subtle Appearance (Default) — md</div>
+        <div class="qa-row">
+          <span class="ds-badge ds-badge--neutral ds-badge--subtle ds-badge--md"><span class="ds-badge__label">Draft #402</span></span>
+          <span class="ds-badge ds-badge--brand ds-badge--subtle ds-badge--md"><span class="ds-badge__label">Airdata VIP</span></span>
+          <span class="ds-badge ds-badge--success ds-badge--subtle ds-badge--md"><span class="ds-badge__label">On Schedule</span></span>
+          <span class="ds-badge ds-badge--warning ds-badge--subtle ds-badge--md"><span class="ds-badge__label">ATC Delay 15m</span></span>
+          <span class="ds-badge ds-badge--error ds-badge--subtle ds-badge--md"><span class="ds-badge__label">Grounded</span></span>
+          <span class="ds-badge ds-badge--info ds-badge--subtle ds-badge--md"><span class="ds-badge__label">Radar Active</span></span>
+        </div>
+      </div>
+
+      <!-- Solid Appearance -->
+      <div class="qa-card">
+        <div class="qa-card-title">Solid Appearance — md</div>
+        <div class="qa-row">
+          <span class="ds-badge ds-badge--neutral ds-badge--solid ds-badge--md"><span class="ds-badge__label">Neutral</span></span>
+          <span class="ds-badge ds-badge--brand ds-badge--solid ds-badge--md"><span class="ds-badge__label">Airdata Pro</span></span>
+          <span class="ds-badge ds-badge--success ds-badge--solid ds-badge--md"><span class="ds-badge__label">Cleared</span></span>
+          <span class="ds-badge ds-badge--warning ds-badge--solid ds-badge--md"><span class="ds-badge__label">Wind Shear</span></span>
+          <span class="ds-badge ds-badge--error ds-badge--solid ds-badge--md"><span class="ds-badge__label">Emergency</span></span>
+          <span class="ds-badge ds-badge--info ds-badge--solid ds-badge--md"><span class="ds-badge__label">Telemetry</span></span>
+        </div>
+      </div>
+
+      <!-- Outline Appearance -->
+      <div class="qa-card">
+        <div class="qa-card-title">Outline Appearance — md</div>
+        <div class="qa-row">
+          <span class="ds-badge ds-badge--neutral ds-badge--outline ds-badge--md"><span class="ds-badge__label">Unassigned</span></span>
+          <span class="ds-badge ds-badge--brand ds-badge--outline ds-badge--md"><span class="ds-badge__label">Direct Route</span></span>
+          <span class="ds-badge ds-badge--success ds-badge--outline ds-badge--md"><span class="ds-badge__label">Fuel Valid</span></span>
+          <span class="ds-badge ds-badge--warning ds-badge--outline ds-badge--md"><span class="ds-badge__label">Holding Pattern</span></span>
+          <span class="ds-badge ds-badge--error ds-badge--outline ds-badge--md"><span class="ds-badge__label">No Slot</span></span>
+          <span class="ds-badge ds-badge--info ds-badge--outline ds-badge--md"><span class="ds-badge__label">Sector 12</span></span>
+        </div>
+      </div>
+
+      <!-- Compact Size (sm) -->
+      <div class="qa-card">
+        <div class="qa-card-title">Compact Size (sm) — All Appearances</div>
+        <div class="qa-row">
+          <span class="ds-badge ds-badge--brand ds-badge--subtle ds-badge--sm"><span class="ds-badge__label">Subtle sm</span></span>
+          <span class="ds-badge ds-badge--brand ds-badge--solid ds-badge--sm"><span class="ds-badge__label">Solid sm</span></span>
+          <span class="ds-badge ds-badge--brand ds-badge--outline ds-badge--sm"><span class="ds-badge__label">Outline sm</span></span>
+          <span class="ds-badge ds-badge--success ds-badge--subtle ds-badge--sm"><span class="ds-badge__label">Gate 04</span></span>
+          <span class="ds-badge ds-badge--error ds-badge--solid ds-badge--sm"><span class="ds-badge__label">Critical</span></span>
+        </div>
+      </div>
+
+      <!-- With Decorative Icons -->
+      <div class="qa-card">
+        <div class="qa-card-title">Decorative Icon Integration</div>
+        <div class="qa-row">
+          <span class="ds-badge ds-badge--success ds-badge--subtle ds-badge--md">
+            <span class="ds-badge__icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>
+            </span>
+            <span class="ds-badge__label">Transponder Synced</span>
+          </span>
+          <span class="ds-badge ds-badge--warning ds-badge--subtle ds-badge--md">
+            <span class="ds-badge__icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM8 10.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+            </span>
+            <span class="ds-badge__label">Turbulence Level 2</span>
+          </span>
+          <span class="ds-badge ds-badge--brand ds-badge--outline ds-badge--sm">
+            <span class="ds-badge__icon" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>
+            </span>
+            <span class="ds-badge__label">Live Radar</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Long Label & Truncation Safety -->
+      <div class="qa-card">
+        <div class="qa-card-title">Stress Specimen: Long Label</div>
+        <div class="qa-row">
+          <span class="ds-badge ds-badge--neutral ds-badge--subtle ds-badge--md" style="max-width: 240px;">
+            <span class="ds-badge__label" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+              Sân bay Quốc tế Nội Bài - Nhà ga T2 Mở rộng Quốc tế
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- 2. ALERT GALLERY -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="qa-alert-section">
+    <h2 class="qa-section-title">2. Alert Component</h2>
+    <p class="qa-section-desc">
+      Contextual inline messaging with restrained enterprise aesthetics.
+      Default alerts render as standard semantic containers without live-region roles.
+      Dynamic live-region roles (e.g. role="alert" or role="status" + aria-live="polite") are provided explicitly when dynamically announced.
+    </p>
+
+    <div class="qa-stack">
+      <!-- Info Alert: Title + Body + Action + Dismiss (Static Semantic Container) -->
+      <div class="ds-alert ds-alert--info">
+        <span class="ds-alert__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .247.25v3.5a.75.75 0 0 0 1.5 0v-3.5A1.75 1.75 0 0 0 9.25 9H9Z" clip-rule="evenodd"/></svg>
+        </span>
+        <div class="ds-alert__content">
+          <h3 class="ds-alert__title">Runway 25L CAT III ILS Calibration in Progress</h3>
+          <div class="ds-alert__body">
+            Instrument landing system calibration flights are scheduled between 04:00 and 07:30 UTC. Expect potential radar separation adjustments for arriving traffic on Sector East.
+          </div>
+          <div class="ds-alert__action">
+            <button type="button" class="ds-button ds-button--secondary ds-button--sm">View NOTAM Advisory</button>
+          </div>
+        </div>
+        <button type="button" class="ds-alert__dismiss" aria-label="Dismiss alert" onclick="this.closest('.ds-alert').remove()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+        </button>
+      </div>
+
+      <!-- Success Alert: Title + Body -->
+      <div class="ds-alert ds-alert--success">
+        <span class="ds-alert__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+        </span>
+        <div class="ds-alert__content">
+          <h3 class="ds-alert__title">Flight Plan SGN-DAD 482 Dispatched &amp; Approved</h3>
+          <div class="ds-alert__body">
+            Air traffic operations approved the optimum FL340 cruise profile. Fuel reserve compliance verified at 124% minimum regulatory requirement.
+          </div>
+        </div>
+      </div>
+
+      <!-- Warning Alert: Body Only with Dismiss -->
+      <div class="ds-alert ds-alert--warning">
+        <span class="ds-alert__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd"/></svg>
+        </span>
+        <div class="ds-alert__content">
+          <div class="ds-alert__body">
+            Wind shear advisory in effect for Approach Corridor South. Moderate gusts to 28 knots reported by preceding B787 arrival.
+          </div>
+        </div>
+        <button type="button" class="ds-alert__dismiss" aria-label="Dismiss alert" onclick="this.closest('.ds-alert').remove()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+        </button>
+      </div>
+
+      <!-- Error Alert: Urgent role="alert" -->
+      <div class="ds-alert ds-alert--error" role="alert">
+        <span class="ds-alert__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd"/></svg>
+        </span>
+        <div class="ds-alert__content">
+          <h3 class="ds-alert__title">Telemetry Stream Disconnected</h3>
+          <div class="ds-alert__body">
+            Real-time transponder uplink lost for Sector 04. Re-establishing secure satellite handshake...
+          </div>
+          <div class="ds-alert__action">
+            <button type="button" class="ds-button ds-button--secondary ds-button--sm">Force Reconnect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Title Only Alert -->
+      <div class="ds-alert ds-alert--info">
+        <span class="ds-alert__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .247.25v3.5a.75.75 0 0 0 1.5 0v-3.5A1.75 1.75 0 0 0 9.25 9H9Z" clip-rule="evenodd"/></svg>
+        </span>
+        <div class="ds-alert__content">
+          <h3 class="ds-alert__title">System Maintenance Scheduled for 02:00 UTC Tomorrow</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- 3. SPINNER GALLERY -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="qa-spinner-section">
+    <h2 class="qa-section-title">3. Spinner Component</h2>
+    <p class="qa-section-desc">
+      Indeterminate loading indicator consuming locked motion tokens.
+      Provides polite live region semantics when labeled, and clean aria-hidden="true" when decorative.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Standard Sizes (Decorative) -->
+      <div class="qa-card">
+        <div class="qa-card-title">Sizes (Decorative aria-hidden="true")</div>
+        <div class="qa-row" style="align-items: center;">
+          <div style="text-align: center;">
+            <span class="ds-spinner ds-spinner--sm" aria-hidden="true">
+              <span class="ds-spinner__ring" aria-hidden="true"></span>
+            </span>
+            <div style="font-size: 0.75rem; color: var(--ds-color-text-secondary); margin-top: 0.5rem;">sm (16px)</div>
+          </div>
+
+          <div style="text-align: center; margin-left: 1.5rem;">
+            <span class="ds-spinner ds-spinner--md" aria-hidden="true">
+              <span class="ds-spinner__ring" aria-hidden="true"></span>
+            </span>
+            <div style="font-size: 0.75rem; color: var(--ds-color-text-secondary); margin-top: 0.5rem;">md (24px)</div>
+          </div>
+
+          <div style="text-align: center; margin-left: 1.5rem;">
+            <span class="ds-spinner ds-spinner--lg" aria-hidden="true">
+              <span class="ds-spinner__ring" aria-hidden="true"></span>
+            </span>
+            <div style="font-size: 0.75rem; color: var(--ds-color-text-secondary); margin-top: 0.5rem;">lg (36px)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accessible Labeled Spinner (Screen Reader Live Region) -->
+      <div class="qa-card">
+        <div class="qa-card-title">Accessible Labeled Spinner (Screen Reader)</div>
+        <div class="qa-row">
+          <span class="ds-spinner ds-spinner--md" role="status" aria-live="polite">
+            <span class="ds-spinner__ring" aria-hidden="true"></span>
+            <span class="ds-spinner__sr-only">Updating live airspace radar feed...</span>
+          </span>
+          <span style="font-size: 0.875rem; color: var(--ds-color-text-secondary);">
+            Screen reader announces: "Updating live airspace radar feed..."
+          </span>
+        </div>
+      </div>
+
+      <!-- Composed Visible Label (Consumer Composition) -->
+      <div class="qa-card">
+        <div class="qa-card-title">Composed Visible Label (Consumer Composition)</div>
+        <div class="qa-stack">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="ds-spinner ds-spinner--sm" aria-hidden="true">
+              <span class="ds-spinner__ring" aria-hidden="true"></span>
+            </span>
+            <span style="font-size: 0.875rem; color: var(--ds-color-text-secondary);">Syncing flight telemetry...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="ds-spinner ds-spinner--md" aria-hidden="true">
+              <span class="ds-spinner__ring" aria-hidden="true"></span>
+            </span>
+            <span style="font-size: 0.875rem; color: var(--ds-color-text-secondary);">Calculating weight &amp; balance...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Context Button Loading -->
+      <div class="qa-card">
+        <div class="qa-card-title">In-Context Usage: Loading Button</div>
+        <div class="qa-row">
+          <button type="button" class="ds-button ds-button--primary ds-button--md" disabled style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <span class="ds-spinner ds-spinner--sm" aria-hidden="true">
+              <span class="ds-spinner__ring" aria-hidden="true" style="border-top-color: white; border-color: rgba(255,255,255,0.3);"></span>
+            </span>
+            <span>Dispatching Flight...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- 4. PROGRESS GALLERY -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="qa-progress-section">
+    <h2 class="qa-section-title">4. Progress Component</h2>
+    <p class="qa-section-desc">
+      Determinate progress indicator with full ARIA semantics (role="progressbar", aria-valuenow, aria-valuemin, aria-valuemax).
+      Features automatic clamping, label binding, and four semantic variants.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Standard Progress Steps -->
+      <div class="qa-card">
+        <div class="qa-card-title">Step Progress (0%, 25%, 50%, 75%, 100%)</div>
+        <div class="qa-stack">
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Initial Initialization</span>
+              <span class="ds-progress__value">0%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Baggage Ingestion</span>
+              <span class="ds-progress__value">25%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Aircraft Refueling</span>
+              <span class="ds-progress__value">50%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 50%;"></div>
+            </div>
+          </div>
+
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Passenger Boarding</span>
+              <span class="ds-progress__value">75%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Cabin Check Complete</span>
+              <span class="ds-progress__value">100%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variants: Brand, Success, Warning, Error -->
+      <div class="qa-card">
+        <div class="qa-card-title">Semantic Variants (md)</div>
+        <div class="qa-stack">
+          <!-- Brand -->
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Brand (Flight Route Synced)</span>
+              <span class="ds-progress__value">64%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 64%;"></div>
+            </div>
+          </div>
+
+          <!-- Success -->
+          <div class="ds-progress ds-progress--success ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Success (Pre-Flight Diagnostics Passed)</span>
+              <span class="ds-progress__value">100%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Warning -->
+          <div class="ds-progress ds-progress--warning ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Warning (Fuel Pressure Threshold)</span>
+              <span class="ds-progress__value">85%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Error -->
+          <div class="ds-progress ds-progress--error ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Error (Hydraulic Deviation Limit)</span>
+              <span class="ds-progress__value">92%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 92%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sizes: sm, md, lg -->
+      <div class="qa-card">
+        <div class="qa-card-title">Track Sizes (sm: 4px, md: 8px, lg: 12px)</div>
+        <div class="qa-stack">
+          <div class="ds-progress ds-progress--brand ds-progress--sm">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Compact (sm - 4px)</span>
+              <span class="ds-progress__value">40%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 40%;"></div>
+            </div>
+          </div>
+
+          <div class="ds-progress ds-progress--brand ds-progress--md">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Standard (md - 8px)</span>
+              <span class="ds-progress__value">60%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 60%;"></div>
+            </div>
+          </div>
+
+          <div class="ds-progress ds-progress--brand ds-progress--lg">
+            <div class="ds-progress__header">
+              <span class="ds-progress__label">Prominent (lg - 12px)</span>
+              <span class="ds-progress__value">80%</span>
+            </div>
+            <div class="ds-progress__track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+              <div class="ds-progress__fill" style="width: 80%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clamping Verification (Negative & Overflow) -->
+      <div class="qa-card">
+        <div class="qa-card-title">Clamping Safety Specimen</div>
+        <div class="qa-stack">
+          <div>
+            <div style="font-size: 0.75rem; color: var(--ds-color-text-secondary); margin-bottom: 0.25rem;">value="-20" → Clamped to 0%</div>
+            <div class="ds-progress ds-progress--brand ds-progress--sm">
+              <div class="ds-progress__track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="ds-progress__fill" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 0.75rem; color: var(--ds-color-text-secondary); margin-bottom: 0.25rem;">value="150", max="100" → Clamped to 100%</div>
+            <div class="ds-progress ds-progress--brand ds-progress--sm">
+              <div class="ds-progress__track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                <div class="ds-progress__fill" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- 5. STRESS SPECIMENS & ACCESSIBILITY -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="qa-stress-section">
+    <h2 class="qa-section-title">5. Responsive &amp; Stress Specimens</h2>
+    <p class="qa-section-desc">
+      Verification of narrow containers (320px), long Vietnamese diacritic text, and zoom resilience.
+    </p>
+
+    <div class="qa-grid">
+      <!-- 320px Narrow Container -->
+      <div class="qa-card">
+        <div class="qa-card-title">Narrow Container Specimen (320px)</div>
+        <div class="qa-narrow-container">
+          <div class="qa-stack">
+            <span class="ds-badge ds-badge--brand ds-badge--subtle ds-badge--md">
+              <span class="ds-badge__label">Đang nạp nhiên liệu</span>
+            </span>
+
+            <div class="ds-alert ds-alert--warning" role="status">
+              <span class="ds-alert__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clip-rule="evenodd"/></svg>
+              </span>
+              <div class="ds-alert__content">
+                <div class="ds-alert__body" style="font-size: 0.8125rem;">
+                  Đường băng 25L đóng cửa bảo trì đột xuất.
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-progress ds-progress--brand ds-progress--sm">
+              <div class="ds-progress__header">
+                <span class="ds-progress__label">Tiến trình</span>
+                <span class="ds-progress__value">45%</span>
+              </div>
+              <div class="ds-progress__track" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+                <div class="ds-progress__fill" style="width: 45%;"></div>
+              </div>
+            </div>
+
+            <span class="ds-spinner ds-spinner--sm" role="status" aria-live="polite">
+              <span class="ds-spinner__ring" aria-hidden="true"></span>
+              <span class="ds-spinner__label" style="font-size: 0.8125rem;">Đang đồng bộ vệ tinh...</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Long Vietnamese Diacritics Alert -->
+      <div class="qa-card" style="grid-column: 1 / -1;">
+        <div class="qa-card-title">Stress Specimen: Multi-Line Vietnamese Diacritics</div>
+        <div class="ds-alert ds-alert--info" role="status">
+          <span class="ds-alert__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .247.25v3.5a.75.75 0 0 0 1.5 0v-3.5A1.75 1.75 0 0 0 9.25 9H9Z" clip-rule="evenodd"/></svg>
+          </span>
+          <div class="ds-alert__content">
+            <h3 class="ds-alert__title">Thông báo điều chỉnh vùng kiểm soát không lưu miền Trung (Đà Nẵng ACC)</h3>
+            <div class="ds-alert__body">
+              Do ảnh hưởng của hoàn lưu bão số 4, Trung tâm Quản lý bay miền Trung kích hoạt phương thức bay tránh bão cho toàn bộ các chặng bay qua phân khu 1 và phân khu 2. Các tổ bay cần kiểm tra kỹ lượng dầu dự phòng, liên tục duy trì liên lạc thoại tần số 120.1 MHz và thực hiện huấn lệnh chuyển hướng kịp thời để bảo đảm an toàn tuyệt đối.
+            </div>
+            <div class="ds-alert__action">
+              <button type="button" class="ds-button ds-button--secondary ds-button--sm">Tải Văn bản Điều hành</button>
+            </div>
+          </div>
+          <button type="button" class="ds-alert__dismiss" aria-label="Dismiss alert" onclick="this.closest('.ds-alert').remove()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

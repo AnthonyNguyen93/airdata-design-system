@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Radio Group Required Validation Test</title>
+</head>
+<body>
+  <h1>Radio Group Required Validation Test</h1>
+  <form id="rg-form">
+    <fieldset>
+      <legend id="rg-legend">Phương thức nhận vé <span aria-hidden="true">*</span></legend>
+      <div>
+        <input type="radio" id="rg-email" name="ticket-delivery" value="email" required>
+        <label for="rg-email">Nhận qua Email</label>
+      </div>
+      <div>
+        <input type="radio" id="rg-sms" name="ticket-delivery" value="sms" required>
+        <label for="rg-sms">Nhận qua SMS</label>
+      </div>
+    </fieldset>
+    <button type="submit" id="rg-submit">Xác nhận</button>
+  </form>
+</body>
+</html>

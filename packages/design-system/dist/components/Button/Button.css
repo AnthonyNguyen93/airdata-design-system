@@ -1,0 +1,287 @@
+/**
+ * Airdata Design System — Button Component Styles
+ * Consumes generated Tier 4 component tokens and semantic focus/text roles.
+ * Zero raw hex values. Zero arbitrary magic numbers.
+ */
+
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  border-style: solid;
+  border-width: var(--ds-component-button-border-width);
+  text-decoration: none;
+  font-family: var(--ds-theme-typography-family-sans);
+  white-space: nowrap;
+  user-select: none;
+  vertical-align: middle;
+  cursor: pointer;
+  outline: none;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--ds-component-button-duration);
+  transition-timing-function: var(--ds-component-button-easing);
+}
+
+/* ==========================================================================
+   Size Variants (Consuming Locked Semantic Typography Roles)
+   ========================================================================== */
+
+.ds-button--sm {
+  height: var(--ds-component-button-height-sm);
+  padding-inline: var(--ds-component-button-padding-inline-sm);
+  gap: var(--ds-component-button-gap-sm);
+  border-radius: var(--ds-component-button-radius-sm);
+  font-family: var(--ds-text-label-sm-font-family);
+  font-size: var(--ds-text-label-sm-font-size);
+  font-weight: var(--ds-text-label-sm-font-weight);
+  line-height: var(--ds-text-label-sm-line-height);
+  letter-spacing: var(--ds-text-label-sm-letter-spacing);
+}
+
+.ds-button--md {
+  height: var(--ds-component-button-height-md);
+  padding-inline: var(--ds-component-button-padding-inline-md);
+  gap: var(--ds-component-button-gap-md);
+  border-radius: var(--ds-component-button-radius-md);
+  font-family: var(--ds-text-label-md-font-family);
+  font-size: var(--ds-text-label-md-font-size);
+  font-weight: var(--ds-text-label-md-font-weight);
+  line-height: var(--ds-text-label-md-line-height);
+  letter-spacing: var(--ds-text-label-md-letter-spacing);
+}
+
+.ds-button--lg {
+  height: var(--ds-component-button-height-lg);
+  padding-inline: var(--ds-component-button-padding-inline-lg);
+  gap: var(--ds-component-button-gap-lg);
+  border-radius: var(--ds-component-button-radius-lg);
+  font-family: var(--ds-text-label-lg-font-family);
+  font-size: var(--ds-text-label-lg-font-size);
+  font-weight: var(--ds-text-label-lg-font-weight);
+  line-height: var(--ds-text-label-lg-line-height);
+  letter-spacing: var(--ds-text-label-lg-letter-spacing);
+}
+
+/* Full Width Modifier */
+.ds-button--full-width {
+  width: 100%;
+  white-space: normal;
+}
+
+.ds-button--full-width .ds-button__label {
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   Hierarchy Variants
+   ========================================================================== */
+
+/* Primary (Key action) */
+.ds-button--primary {
+  background-color: var(--ds-component-button-primary-background-default);
+  color: var(--ds-component-button-primary-text-color-default);
+  border-color: var(--ds-component-button-primary-border-color-default);
+}
+.ds-button--primary:hover:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-primary-background-hover);
+  border-color: var(--ds-component-button-primary-border-color-hover);
+  color: var(--ds-component-button-primary-text-color-hover);
+}
+.ds-button--primary:active:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-primary-background-active);
+  border-color: var(--ds-component-button-primary-border-color-active);
+  color: var(--ds-component-button-primary-text-color-active);
+}
+
+/* Secondary (Baseline Neutral) */
+.ds-button--secondary {
+  background-color: var(--ds-component-button-secondary-background-default);
+  color: var(--ds-component-button-secondary-text-color-default);
+  border-color: var(--ds-component-button-secondary-border-color-default);
+}
+.ds-button--secondary:hover:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-secondary-background-hover);
+  border-color: var(--ds-component-button-secondary-border-color-hover);
+  color: var(--ds-component-button-secondary-text-color-hover);
+}
+.ds-button--secondary:active:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-secondary-background-active);
+  border-color: var(--ds-component-button-secondary-border-color-active);
+  color: var(--ds-component-button-secondary-text-color-active);
+}
+
+/* Subtle */
+.ds-button--subtle {
+  background-color: var(--ds-component-button-subtle-background-default);
+  color: var(--ds-component-button-subtle-text-color-default);
+  border-color: var(--ds-component-button-subtle-border-color-default);
+}
+.ds-button--subtle:hover:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-subtle-background-hover);
+  border-color: var(--ds-component-button-subtle-border-color-hover);
+  color: var(--ds-component-button-subtle-text-color-hover);
+}
+.ds-button--subtle:active:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-subtle-background-active);
+  border-color: var(--ds-component-button-subtle-border-color-active);
+  color: var(--ds-component-button-subtle-text-color-active);
+}
+
+/* Ghost */
+.ds-button--ghost {
+  background-color: var(--ds-component-button-ghost-background-default);
+  color: var(--ds-component-button-ghost-text-color-default);
+  border-color: var(--ds-component-button-ghost-border-color-default);
+}
+.ds-button--ghost:hover:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-ghost-background-hover);
+  border-color: var(--ds-component-button-ghost-border-color-hover);
+  color: var(--ds-component-button-ghost-text-color-hover);
+}
+.ds-button--ghost:active:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-ghost-background-active);
+  border-color: var(--ds-component-button-ghost-border-color-active);
+  color: var(--ds-component-button-ghost-text-color-active);
+}
+
+/* Danger / Destructive */
+.ds-button--danger {
+  background-color: var(--ds-component-button-danger-background-default);
+  color: var(--ds-component-button-danger-text-color-default);
+  border-color: var(--ds-component-button-danger-border-color-default);
+}
+.ds-button--danger:hover:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-danger-background-hover);
+  border-color: var(--ds-component-button-danger-border-color-hover);
+  color: var(--ds-component-button-danger-text-color-hover);
+}
+.ds-button--danger:active:not(:disabled):not(.ds-button--loading) {
+  background-color: var(--ds-component-button-danger-background-active);
+  border-color: var(--ds-component-button-danger-border-color-active);
+  color: var(--ds-component-button-danger-text-color-active);
+}
+
+/* ==========================================================================
+   Focus-Visible Geometry (2px Solid / 2px Offset) — LOCKED
+   ========================================================================== */
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+  /* Focus outline appears instantly with 0ms transition */
+  transition-property: background-color, border-color, color;
+}
+
+/* High contrast focus ring when rendered on brand-colored surfaces */
+[data-surface="brand"] .ds-button:focus-visible {
+  outline-color: var(--ds-color-focus-ring-inverse);
+}
+
+/* ==========================================================================
+   Disabled State (Supplementary visual feedback; native disabled handles semantics)
+   ========================================================================== */
+
+.ds-button:disabled:not(.ds-button--loading) {
+  background-color: var(--ds-component-button-disabled-background);
+  color: var(--ds-component-button-disabled-text-color);
+  border-color: var(--ds-component-button-disabled-border-color);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Loading State (Activity state: preserves dimensions, distinct from disabled)
+   ========================================================================== */
+
+.ds-button--loading {
+  cursor: wait;
+}
+
+.ds-button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  transition: opacity var(--ds-component-button-duration) var(--ds-component-button-easing);
+}
+
+.ds-button--loading .ds-button__content {
+  opacity: 0;
+}
+
+.ds-button__spinner-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+
+.ds-button__spinner {
+  width: 1em;
+  height: 1em;
+  animation: ds-btn-spin 750ms linear infinite;
+}
+
+@keyframes ds-btn-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Icon Alignment
+   ========================================================================== */
+
+.ds-button__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ds-button--sm .ds-button__icon {
+  width: var(--ds-component-button-icon-size-sm);
+  height: var(--ds-component-button-icon-size-sm);
+}
+
+.ds-button--md .ds-button__icon {
+  width: var(--ds-component-button-icon-size-md);
+  height: var(--ds-component-button-icon-size-md);
+}
+
+.ds-button--lg .ds-button__icon {
+  width: var(--ds-component-button-icon-size-lg);
+  height: var(--ds-component-button-icon-size-lg);
+}
+
+.ds-button__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Accessibility & Motion Discipline
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-button {
+    transition: none;
+  }
+
+  .ds-button__content {
+    transition: none;
+  }
+
+  .ds-button__spinner {
+    animation: none;
+  }
+}

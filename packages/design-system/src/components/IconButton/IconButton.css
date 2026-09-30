@@ -1,0 +1,58 @@
+/**
+ * Airdata Design System — IconButton Component Styles
+ * Consumes Tier 4 icon-button tokens and inherits Button visual variants.
+ * Zero raw hex values. Zero arbitrary magic numbers.
+ */
+
+.ds-icon-button {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Square Dimension Overrides */
+.ds-icon-button.ds-button--sm {
+  width: var(--ds-component-icon-button-size-sm);
+  height: var(--ds-component-icon-button-size-sm);
+  border-radius: var(--ds-component-icon-button-radius-sm);
+}
+
+.ds-icon-button.ds-button--md {
+  width: var(--ds-component-icon-button-size-md);
+  height: var(--ds-component-icon-button-size-md);
+  border-radius: var(--ds-component-icon-button-radius-md);
+}
+
+.ds-icon-button.ds-button--lg {
+  width: var(--ds-component-icon-button-size-lg);
+  height: var(--ds-component-icon-button-size-lg);
+  border-radius: var(--ds-component-icon-button-radius-lg);
+}
+
+/* Icon Sizing inside IconButton */
+.ds-icon-button.ds-button--sm .ds-button__icon {
+  width: var(--ds-component-icon-button-icon-size-sm);
+  height: var(--ds-component-icon-button-icon-size-sm);
+}
+
+.ds-icon-button.ds-button--md .ds-button__icon {
+  width: var(--ds-component-icon-button-icon-size-md);
+  height: var(--ds-component-icon-button-icon-size-md);
+}
+
+.ds-icon-button.ds-button--lg .ds-button__icon {
+  width: var(--ds-component-icon-button-icon-size-lg);
+  height: var(--ds-component-icon-button-icon-size-lg);
+}
+
+/* Visually Hidden Screen Reader Helper */
+.ds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

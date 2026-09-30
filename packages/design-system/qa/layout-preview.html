@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Responsive / Layout Foundation QA</title>
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <style>
+    /* NON-PRODUCTION RESPONSIVE QA FIXTURE ONLY */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--ds-theme-typography-family-sans);
+      background-color: var(--ds-semantic-color-background-canvas);
+      color: var(--ds-semantic-color-text-default);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      /* Dynamic responsive page gutter via canonical media queries */
+      padding: var(--ds-layout-gutter-compact);
+      min-width: 320px;
+    }
+
+    /* md transition: 48em ≈ 768px @ 16px browser base */
+    @media (min-width: 48em) {
+      body {
+        padding: var(--ds-layout-gutter-default);
+      }
+    }
+
+    /* lg transition: 64em ≈ 1024px @ 16px browser base */
+    @media (min-width: 64em) {
+      body {
+        padding: var(--ds-layout-gutter-wide);
+      }
+    }
+
+    header {
+      margin-bottom: var(--ds-primitive-space-24);
+      border-bottom: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      padding-bottom: var(--ds-primitive-space-16);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--ds-primitive-space-2) var(--ds-primitive-space-8);
+      background-color: var(--ds-semantic-color-background-subtle);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-sm);
+      color: var(--ds-semantic-color-text-muted);
+      margin-bottom: var(--ds-primitive-space-8);
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: var(--ds-primitive-space-4);
+    }
+
+    .subtitle {
+      color: var(--ds-semantic-color-text-muted);
+      font-size: 0.8125rem;
+      max-width: 900px;
+    }
+
+    /* Live Breakpoint Indicator Strip */
+    .bp-indicator-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-primitive-space-8);
+      align-items: center;
+      background-color: var(--ds-semantic-color-background-default);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-md);
+      padding: var(--ds-primitive-space-12) var(--ds-primitive-space-16);
+      margin-bottom: var(--ds-primitive-space-24);
+    }
+
+    .bp-pill {
+      padding: var(--ds-primitive-space-4) var(--ds-primitive-space-8);
+      border-radius: var(--ds-theme-radius-sm);
+      font-size: 0.6875rem;
+      font-family: var(--ds-theme-typography-family-mono);
+      font-weight: 600;
+      background-color: var(--ds-semantic-color-background-subtle);
+      color: var(--ds-semantic-color-text-muted);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      opacity: 0.45;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    /* Active state indicated purely via canonical em media queries */
+    .bp-base {
+      opacity: 1;
+      background-color: var(--ds-theme-brand-primary);
+      color: var(--ds-theme-brand-on-primary);
+      border-color: var(--ds-theme-brand-primary);
+    }
+
+    @media (min-width: 48em) {
+      .bp-base {
+        opacity: 0.45;
+        background-color: var(--ds-semantic-color-background-subtle);
+        color: var(--ds-semantic-color-text-muted);
+        border-color: var(--ds-semantic-color-border-default);
+      }
+      .bp-md {
+        opacity: 1;
+        background-color: var(--ds-theme-brand-primary);
+        color: var(--ds-theme-brand-on-primary);
+        border-color: var(--ds-theme-brand-primary);
+      }
+    }
+
+    @media (min-width: 64em) {
+      .bp-md {
+        opacity: 0.45;
+        background-color: var(--ds-semantic-color-background-subtle);
+        color: var(--ds-semantic-color-text-muted);
+        border-color: var(--ds-semantic-color-border-default);
+      }
+      .bp-lg {
+        opacity: 1;
+        background-color: var(--ds-theme-brand-primary);
+        color: var(--ds-theme-brand-on-primary);
+        border-color: var(--ds-theme-brand-primary);
+      }
+    }
+
+    .viewport-meter {
+      margin-left: auto;
+      font-family: var(--ds-theme-typography-family-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ds-theme-brand-primary);
+      background-color: var(--ds-theme-brand-primary-subtle);
+      padding: var(--ds-primitive-space-4) var(--ds-primitive-space-8);
+      border-radius: var(--ds-theme-radius-sm);
+      border: 1px solid var(--ds-theme-brand-primary-border);
+      white-space: nowrap;
+    }
+
+    /* Section Containers */
+    .section {
+      background-color: var(--ds-semantic-color-background-default);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-lg);
+      padding: var(--ds-primitive-space-16);
+      margin-bottom: var(--ds-primitive-space-20);
+      overflow-wrap: break-word;
+    }
+
+    .section-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: var(--ds-primitive-space-4);
+    }
+
+    .section-desc {
+      font-size: 0.75rem;
+      color: var(--ds-semantic-color-text-muted);
+      margin-bottom: var(--ds-primitive-space-16);
+      overflow-wrap: break-word;
+    }
+
+    .illustrative-notice {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--ds-semantic-color-text-warning);
+      background-color: var(--ds-primitive-color-amber-50);
+      border: 1px solid var(--ds-primitive-color-amber-200);
+      padding: 2px 6px;
+      border-radius: var(--ds-theme-radius-sm);
+      margin-bottom: var(--ds-primitive-space-8);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: normal;
+    }
+
+    /* Section 1: Page Gutter Visualizer */
+    .gutter-demo-bar {
+      background-color: var(--ds-semantic-color-background-subtle);
+      border: 1px dashed var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-md);
+      padding: var(--ds-primitive-space-12);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-primitive-space-8);
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-family: var(--ds-theme-typography-family-mono);
+    }
+
+    .gutter-status-tag {
+      font-weight: 700;
+      color: var(--ds-theme-brand-primary);
+    }
+
+    .show-base { display: inline; }
+    .show-md { display: none; }
+    .show-lg { display: none; }
+
+    @media (min-width: 48em) {
+      .show-base { display: none; }
+      .show-md { display: inline; }
+      .show-lg { display: none; }
+    }
+
+    @media (min-width: 64em) {
+      .show-base { display: none; }
+      .show-md { display: none; }
+      .show-lg { display: inline; }
+    }
+
+    /* Section 2: Reference 4 / 8 / 12 Column Grid */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--ds-primitive-space-16);
+      background-color: var(--ds-semantic-color-background-canvas);
+      padding: var(--ds-primitive-space-16);
+      border-radius: var(--ds-theme-radius-md);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+    }
+
+    @media (min-width: 48em) {
+      .grid-container {
+        grid-template-columns: repeat(8, 1fr);
+        gap: var(--ds-primitive-space-20);
+      }
+    }
+
+    @media (min-width: 64em) {
+      .grid-container {
+        grid-template-columns: repeat(12, 1fr);
+        gap: var(--ds-primitive-space-24);
+      }
+    }
+
+    .grid-col {
+      background-color: var(--ds-theme-brand-primary-subtle);
+      border: 1px solid var(--ds-theme-brand-primary-border);
+      border-radius: var(--ds-theme-radius-sm);
+      height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--ds-theme-brand-primary);
+      text-align: center;
+    }
+
+    /* Hide extra columns on smaller viewports to reflect 4 / 8 / 12 candidate grid */
+    .col-md, .col-lg { display: none; }
+    @media (min-width: 48em) {
+      .col-md { display: flex; }
+    }
+    @media (min-width: 64em) {
+      .col-lg { display: flex; }
+    }
+
+    /* Section 3: Container Width Rules */
+    .container-demo {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-16);
+    }
+
+    .container-box {
+      border-radius: var(--ds-theme-radius-md);
+      padding: var(--ds-primitive-space-16);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+    }
+
+    /* Rule A: Fluid Container */
+    .box-fluid {
+      inline-size: 100%;
+      background-color: var(--ds-semantic-color-background-subtle);
+    }
+
+    /* Rule B: Constrained Container (80rem ≈ 1280px @ 16px) */
+    .box-constrained {
+      max-inline-size: 80rem;
+      background-color: var(--ds-semantic-color-background-default);
+      box-shadow: var(--ds-theme-elevation-low);
+    }
+
+    /* Rule C: Readable Prose Measure (65ch) */
+    .box-readable {
+      max-inline-size: 65ch;
+      background-color: var(--ds-semantic-color-background-canvas);
+      border: 1px dashed var(--ds-semantic-color-border-default);
+    }
+
+    .box-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-bottom: var(--ds-primitive-space-4);
+    }
+
+    .box-spec {
+      font-size: 0.6875rem;
+      font-family: var(--ds-theme-typography-family-mono);
+      color: var(--ds-semantic-color-text-muted);
+    }
+
+    /* Section 4: Responsive Abstract Cards Reflow */
+    .cards-reflow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--ds-primitive-space-16);
+    }
+
+    @media (min-width: 48em) {
+      .cards-reflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 64em) {
+      .cards-reflow-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--ds-primitive-space-20);
+      }
+    }
+
+    .abstract-card {
+      background-color: var(--ds-semantic-color-background-default);
+      border: var(--ds-primitive-border-width-1) solid var(--ds-semantic-color-border-default);
+      border-radius: var(--ds-theme-radius-md);
+      box-shadow: var(--ds-theme-elevation-low);
+      padding: var(--ds-primitive-space-16);
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .card-bar {
+      height: 8px;
+      background-color: var(--ds-semantic-color-background-subtle);
+      border-radius: var(--ds-theme-radius-full);
+      margin: var(--ds-primitive-space-8) 0;
+      width: 75%;
+    }
+
+    .card-meta {
+      font-size: 0.6875rem;
+      color: var(--ds-semantic-color-text-muted);
+      font-family: var(--ds-theme-typography-family-mono);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="qa-badge">Internal QA Fixture — Non-Production</div>
+    <h1>Airdata Design System — Responsive / Layout Foundation QA</h1>
+    <p class="subtitle">
+      Isolated test environment for verifying macro breakpoint thresholds (<span style="font-family: var(--ds-theme-typography-family-mono);">Base &lt; 48em, md &ge; 48em / 768px, lg &ge; 64em / 1024px</span>),
+      semantic page gutters (<span style="font-family: var(--ds-theme-typography-family-mono);">compact, default, wide</span>),
+      candidate reference grid (<span style="font-family: var(--ds-theme-typography-family-mono);">4 / 8 / 12 cols</span>),
+      and container layout rules (<span style="font-family: var(--ds-theme-typography-family-mono);">100%, 80rem, 65ch</span>).
+    </p>
+  </header>
+
+  <!-- Live Breakpoint Active State Indicator -->
+  <div class="bp-indicator-strip">
+    <span style="font-size: 0.8125rem; font-weight: 700;">Macro Layout Tier:</span>
+    <span class="bp-pill bp-base">Base (&lt; 48em)</span>
+    <span class="bp-pill bp-md">md (&ge; 48em)</span>
+    <span class="bp-pill bp-lg">lg (&ge; 64em)</span>
+    <span class="viewport-meter" id="viewport-meter">Width: <span id="vw-display">---</span>px</span>
+  </div>
+
+  <!-- Section 1: Responsive Page Gutters -->
+  <section class="section">
+    <div class="section-title">1. Responsive Page Gutter &amp; Edge Separation</div>
+    <div class="section-desc">
+      Evaluates page-inline padding: <strong>compact</strong> (16px / 1rem via <span style="font-family: var(--ds-theme-typography-family-mono);">layout.gutter.compact</span>) on base narrow viewports,
+      <strong>default</strong> (24px / 1.5rem via <span style="font-family: var(--ds-theme-typography-family-mono);">layout.gutter.default</span>) on intermediate viewports (&ge; 48em),
+      and <strong>wide</strong> (32px / 2rem via <span style="font-family: var(--ds-theme-typography-family-mono);">layout.gutter.wide</span>) on wide desktop viewports (&ge; 64em).
+      Desktop gutter caps at 32px to maximize usable workspace for data tables and dense consoles.
+    </div>
+    <div class="gutter-demo-bar">
+      <span>Active Semantic Page Gutter:</span>
+      <span class="gutter-status-tag">
+        <span class="show-base">16px (layout.gutter.compact)</span>
+        <span class="show-md">24px (layout.gutter.default)</span>
+        <span class="show-lg">32px (layout.gutter.wide)</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- Section 2: Reference 4 / 8 / 12 Column Grid -->
+  <section class="section">
+    <div class="illustrative-notice">Illustrative Only — Candidate Macro Grid Guidance, Not a Component Rule</div>
+    <div class="section-title">2. Reference Column Grid (4 / 8 / 12 Candidate)</div>
+    <div class="section-desc">
+      Macro page layout reference grid: 4 columns on narrow viewports (&lt; 48em, gap: space.16), 8 columns on intermediate viewports (48em – 63.99em, gap: space.20),
+      and 12 columns on wide viewports (&ge; 64em, gap: space.24). Internal components are not required to align to this macro grid.
+    </div>
+    <div class="grid-container">
+      <div class="grid-col">Col 1</div>
+      <div class="grid-col">Col 2</div>
+      <div class="grid-col">Col 3</div>
+      <div class="grid-col">Col 4</div>
+      <div class="grid-col col-md">Col 5</div>
+      <div class="grid-col col-md">Col 6</div>
+      <div class="grid-col col-md">Col 7</div>
+      <div class="grid-col col-md">Col 8</div>
+      <div class="grid-col col-lg">Col 9</div>
+      <div class="grid-col col-lg">Col 10</div>
+      <div class="grid-col col-lg">Col 11</div>
+      <div class="grid-col col-lg">Col 12</div>
+    </div>
+  </section>
+
+  <!-- Section 3: Container Width Rules -->
+  <section class="section">
+    <div class="section-title">3. Content Container Width Rules &amp; Capabilities</div>
+    <div class="section-desc">
+      Approved layout rules (not semantic tokens): Rule A Fluid 100% (monitoring/data grids), Rule B Constrained 80rem / 1280px (settings/forms), and Rule C Readable 65ch (prose/documentation).
+    </div>
+    <div class="container-demo">
+      <div class="container-box box-fluid">
+        <div class="box-label">Rule A: Fluid Application Container (inline-size: 100%)</div>
+        <div class="box-spec">Spans full available page width. No universal max-width cap. For enterprise monitoring, maps, high-column data tables.</div>
+      </div>
+
+      <div class="container-box box-constrained">
+        <div class="box-label">Rule B: Constrained Content Container (max-inline-size: 80rem ≈ 1280px @ 16px)</div>
+        <div class="box-spec">Restrains horizontal stretch on ultra-wide screens. Applied only where unlimited stretching harms usability (forms, settings).</div>
+      </div>
+
+      <div class="container-box box-readable">
+        <div class="box-label">Rule C: Readable Prose Measure (max-inline-size: 65ch)</div>
+        <div class="box-spec">Restrains editorial, policy, and long-form prose to 60-75 characters per line for reading ergonomics. Not for dashboards/grids.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Responsive Card Reflow -->
+  <section class="section">
+    <div class="illustrative-notice">Illustrative Only — Not an Approved Component or Template Rule</div>
+    <div class="section-title">4. Responsive Abstract Card Reflow Demonstration</div>
+    <div class="section-desc">
+      Demonstrates fluid composition reflow: stacked 1-across on narrow viewports (&lt; 48em), 2-across on intermediate viewports (&ge; 48em), and 4-across on wide viewports (&ge; 64em).
+    </div>
+    <div class="cards-reflow-grid">
+      <div class="abstract-card">
+        <div class="card-top">
+          <span>Abstract Block A</span>
+          <span style="color: var(--ds-theme-brand-primary);">Active</span>
+        </div>
+        <div class="card-bar"></div>
+        <div class="card-meta">width: fluid (1fr)</div>
+      </div>
+
+      <div class="abstract-card">
+        <div class="card-top">
+          <span>Abstract Block B</span>
+          <span style="color: var(--ds-semantic-color-text-muted);">Queued</span>
+        </div>
+        <div class="card-bar"></div>
+        <div class="card-meta">width: fluid (1fr)</div>
+      </div>
+
+      <div class="abstract-card">
+        <div class="card-top">
+          <span>Abstract Block C</span>
+          <span style="color: var(--ds-theme-brand-primary);">Active</span>
+        </div>
+        <div class="card-bar"></div>
+        <div class="card-meta">width: fluid (1fr)</div>
+      </div>
+
+      <div class="abstract-card">
+        <div class="card-top">
+          <span>Abstract Block D</span>
+          <span style="color: var(--ds-semantic-color-text-muted);">Idle</span>
+        </div>
+        <div class="card-bar"></div>
+        <div class="card-meta">width: fluid (1fr)</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function updateMeter() {
+      const w = window.innerWidth;
+      const el = document.getElementById('vw-display');
+      if (el) el.textContent = w;
+    }
+    window.addEventListener('resize', updateMeter);
+    window.addEventListener('DOMContentLoaded', updateMeter);
+    updateMeter();
+  </script>
+</body>
+</html>

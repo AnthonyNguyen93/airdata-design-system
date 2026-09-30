@@ -1,0 +1,12 @@
+{
+  "$description": "Primitive corner radius tokens using direct-value nominal naming. Establishes clean geometric roundness options from square to maximum curvature.",
+  "radius": {
+    "0": { "$value": "0px", "$type": "borderRadius", "$description": "0px - Square / no curvature reset" },
+    "2": { "$value": "2px", "$type": "borderRadius", "$description": "2px - Subtle / micro curvature for minimal edge softening" },
+    "4": { "$value": "4px", "$type": "borderRadius", "$description": "4px - Restrained / compact curvature" },
+    "8": { "$value": "8px", "$type": "borderRadius", "$description": "8px - Standard / balanced curvature" },
+    "12": { "$value": "12px", "$type": "borderRadius", "$description": "12px - Moderately prominent curvature" },
+    "16": { "$value": "16px", "$type": "borderRadius", "$description": "16px - Prominent / expressive curvature" },
+    "full": { "$value": "9999px", "$type": "borderRadius", "$description": "9999px - Maximum curvature capability (capsule on rectangles, circular on square elements)" }
+  }
+}

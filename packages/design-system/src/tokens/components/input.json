@@ -1,0 +1,49 @@
+{
+  "$description": "Component tokens for Input adhering to the Phase 02A token grammar: component.input.[variant?].[part?].<property>.[state?]",
+  "component": {
+    "input": {
+      "background": {
+        "default": { "$value": "{color.background.default}", "$type": "color", "$description": "Default white input background" },
+        "disabled": { "$value": "{color.background.disabled}", "$type": "color", "$description": "Disabled input background fill" },
+        "readonly": { "$value": "{color.background.subtle}", "$type": "color", "$description": "Readonly input background fill" }
+      },
+      "text-color": {
+        "default": { "$value": "{color.text.primary}", "$type": "color", "$description": "Entered input text color" },
+        "disabled": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled input text color" }
+      },
+      "placeholder": {
+        "text-color": { "$value": "{color.text.tertiary}", "$type": "color", "$description": "Subordinate placeholder text color (WCAG AA compliant)" }
+      },
+      "border-color": {
+        "default": { "$value": "{color.border.control}", "$type": "color", "$description": "Default resting input border color (WCAG 2.1 SC 1.4.11 compliant)" },
+        "hover": { "$value": "{color.border.controlHover}", "$type": "color", "$description": "Input hover border color" },
+        "invalid": { "$value": "{color.border.error}", "$type": "color", "$description": "Input error/invalid border color" },
+        "disabled": { "$value": "{color.border.disabled}", "$type": "color", "$description": "Disabled input border color" },
+        "readonly": { "$value": "{color.border.default}", "$type": "color", "$description": "Readonly input border color" }
+      },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Input border thickness" },
+      "min-height": {
+        "sm": { "$value": "{space.32}", "$type": "dimension", "$description": "sm input nominal min-height (32px)" },
+        "md": { "$value": "{space.40}", "$type": "dimension", "$description": "md input nominal baseline min-height (40px)" },
+        "lg": { "$value": "{space.48}", "$type": "dimension", "$description": "lg input nominal min-height (48px)" }
+      },
+      "padding-inline": {
+        "sm": { "$value": "{space.12}", "$type": "spacing", "$description": "sm input horizontal padding (12px)" },
+        "md": { "$value": "{space.16}", "$type": "spacing", "$description": "md input horizontal padding (16px)" },
+        "lg": { "$value": "{space.16}", "$type": "spacing", "$description": "lg input horizontal padding (16px)" }
+      },
+      "padding-block": {
+        "sm": { "$value": "{space.4}", "$type": "spacing", "$description": "sm input vertical padding (4px)" },
+        "md": { "$value": "{space.8}", "$type": "spacing", "$description": "md input vertical padding (8px)" },
+        "lg": { "$value": "{space.12}", "$type": "spacing", "$description": "lg input vertical padding (12px)" }
+      },
+      "radius": {
+        "sm": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "sm input corner radius (4px)" },
+        "md": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "md input corner radius (8px)" },
+        "lg": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "lg input corner radius (8px)" }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Color transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Color transition easing curve" }
+    }
+  }
+}

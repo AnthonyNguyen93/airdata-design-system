@@ -1,0 +1,99 @@
+{
+  "$description": "EXAMPLE ONLY — NOT AN APPROVED PRODUCT THEME. Demonstrates multi-product architecture and brand.primary replacement.",
+  "theme": {
+    "name": "product-a",
+    "brand": {
+      "primary": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$description": "Product A primary brand color"
+      },
+      "primaryHover": {
+        "$value": "{color.blue.700}",
+        "$type": "color"
+      },
+      "primaryActive": {
+        "$value": "{color.blue.800}",
+        "$type": "color"
+      },
+      "primarySubtle": {
+        "$value": "{color.blue.50}",
+        "$type": "color"
+      },
+      "primaryBorder": {
+        "$value": "{color.blue.200}",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "{color.neutral.0}",
+        "$type": "color"
+      },
+      "focus": {
+        "$value": "{color.blue.600}",
+        "$type": "color",
+        "$description": "Explicit independent focus role for Product A"
+      }
+    },
+    "typography": {
+      "family": {
+        "sans": {
+          "$value": "{font.family.sans}",
+          "$type": "fontFamily"
+        },
+        "mono": {
+          "$value": "{font.family.mono}",
+          "$type": "fontFamily"
+        }
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "{radius.0}",
+        "$type": "borderRadius",
+        "$description": "Square / no curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "sm": {
+        "$value": "{radius.2}",
+        "$type": "borderRadius",
+        "$description": "Restrained / compact curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "md": {
+        "$value": "{radius.4}",
+        "$type": "borderRadius",
+        "$description": "Standard product curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "lg": {
+        "$value": "{radius.8}",
+        "$type": "borderRadius",
+        "$description": "Prominent / expressive curvature role (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "full": {
+        "$value": "{radius.full}",
+        "$type": "borderRadius",
+        "$description": "Maximum curvature capability (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      }
+    },
+    "elevation": {
+      "none": {
+        "$value": "{shadow.0}",
+        "$type": "boxShadow",
+        "$description": "Product A zero elevation / flat surface (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "low": {
+        "$value": "{shadow.1}",
+        "$type": "boxShadow",
+        "$description": "Product A low elevation for subtle raised surfaces (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "medium": {
+        "$value": "{shadow.2}",
+        "$type": "boxShadow",
+        "$description": "Product A medium elevation for floating surfaces and menus (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      },
+      "high": {
+        "$value": "{shadow.3}",
+        "$type": "boxShadow",
+        "$description": "Product A high elevation for modal dialogs and overlay sheets (EXAMPLE ONLY — NOT APPROVED PRODUCT DESIGN DECISIONS)"
+      }
+    }
+  }
+}

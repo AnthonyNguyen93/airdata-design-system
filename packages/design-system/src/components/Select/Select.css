@@ -1,0 +1,192 @@
+/**
+ * Airdata Design System — Select Component Styles
+ * Consumes Tier 4 component tokens and semantic typography roles.
+ * Zero raw hex values. Zero arbitrary magic numbers. Zero transition wildcard properties.
+ */
+
+.ds-select {
+  position: relative;
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ds-select__control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border-style: solid;
+  border-width: var(--ds-component-select-border-width);
+  border-color: var(--ds-component-select-border-color-default);
+  background-color: var(--ds-component-select-background-default);
+  color: var(--ds-component-select-text-color-default);
+  font-family: var(--ds-theme-typography-family-sans);
+  outline: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  transition-property: border-color, background-color, color, box-shadow;
+  transition-duration: var(--ds-component-select-duration);
+  transition-timing-function: var(--ds-component-select-easing);
+}
+
+/* ==========================================================================
+   Size Variants (Min-Height Geometry Matching Button and Input Systems)
+   ========================================================================== */
+
+.ds-select__control--sm {
+  min-height: var(--ds-component-select-min-height-sm);
+  padding-inline-start: var(--ds-component-select-padding-inline-start-sm);
+  padding-inline-end: var(--ds-component-select-padding-inline-end-sm);
+  padding-block: var(--ds-component-select-padding-block-sm);
+  border-radius: var(--ds-component-select-radius-sm);
+  font-family: var(--ds-text-body-sm-font-family);
+  font-size: var(--ds-text-body-sm-font-size);
+  font-weight: var(--ds-text-body-sm-font-weight);
+  line-height: var(--ds-text-body-sm-line-height);
+  letter-spacing: var(--ds-text-body-sm-letter-spacing);
+}
+
+.ds-select__control--md {
+  min-height: var(--ds-component-select-min-height-md);
+  padding-inline-start: var(--ds-component-select-padding-inline-start-md);
+  padding-inline-end: var(--ds-component-select-padding-inline-end-md);
+  padding-block: var(--ds-component-select-padding-block-md);
+  border-radius: var(--ds-component-select-radius-md);
+  font-family: var(--ds-text-body-md-font-family);
+  font-size: var(--ds-text-body-md-font-size);
+  font-weight: var(--ds-text-body-md-font-weight);
+  line-height: var(--ds-text-body-md-line-height);
+  letter-spacing: var(--ds-text-body-md-letter-spacing);
+}
+
+.ds-select__control--lg {
+  min-height: var(--ds-component-select-min-height-lg);
+  padding-inline-start: var(--ds-component-select-padding-inline-start-lg);
+  padding-inline-end: var(--ds-component-select-padding-inline-end-lg);
+  padding-block: var(--ds-component-select-padding-block-lg);
+  border-radius: var(--ds-component-select-radius-lg);
+  font-family: var(--ds-text-body-md-font-family);
+  font-size: var(--ds-text-body-md-font-size);
+  font-weight: var(--ds-text-body-md-font-weight);
+  line-height: var(--ds-text-body-md-line-height);
+  letter-spacing: var(--ds-text-body-md-letter-spacing);
+}
+
+/* ==========================================================================
+   Decorative Inline Chevron
+   ========================================================================== */
+
+.ds-select__chevron {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: block;
+  color: var(--ds-component-select-chevron-text-color-default);
+  box-sizing: border-box;
+}
+
+.ds-select--sm .ds-select__chevron {
+  width: var(--ds-component-select-chevron-size-sm);
+  height: var(--ds-component-select-chevron-size-sm);
+  inset-inline-end: var(--ds-component-select-chevron-offset-inline-end-sm);
+}
+
+.ds-select--md .ds-select__chevron {
+  width: var(--ds-component-select-chevron-size-md);
+  height: var(--ds-component-select-chevron-size-md);
+  inset-inline-end: var(--ds-component-select-chevron-offset-inline-end-md);
+}
+
+.ds-select--lg .ds-select__chevron {
+  width: var(--ds-component-select-chevron-size-lg);
+  height: var(--ds-component-select-chevron-size-lg);
+  inset-inline-end: var(--ds-component-select-chevron-offset-inline-end-lg);
+}
+
+/* ==========================================================================
+   Interactive States (Hover, Focus, Invalid, Disabled)
+   ========================================================================== */
+
+/* Hover State */
+.ds-select__control:hover:not(:disabled):not(.ds-select__control--invalid) {
+  border-color: var(--ds-component-select-border-color-hover);
+}
+
+/* Focus-Visible State (Locked Phase 02A Contract: 2px solid, 2px offset, 0ms) */
+.ds-select__control:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Invalid State */
+.ds-select__control--invalid,
+.ds-select__control[aria-invalid="true"] {
+  border-color: var(--ds-component-select-border-color-invalid);
+}
+
+/* Focus + Invalid Coexistence (Inner red border + outer standard focus ring) */
+.ds-select__control--invalid:focus-visible,
+.ds-select__control[aria-invalid="true"]:focus-visible {
+  border-color: var(--ds-component-select-border-color-invalid);
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Disabled State */
+.ds-select__control:disabled {
+  background-color: var(--ds-component-select-background-disabled);
+  border-color: var(--ds-component-select-border-color-disabled);
+  color: var(--ds-component-select-text-color-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ds-select--disabled .ds-select__chevron,
+.ds-select__control:disabled ~ .ds-select__chevron {
+  color: var(--ds-component-select-chevron-text-color-disabled);
+}
+
+/* ==========================================================================
+   Accessibility & Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-select__control {
+    transition: none;
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  .ds-select__control {
+    border-color: ButtonBorder;
+    color: FieldText;
+    background-color: Field;
+  }
+
+  .ds-select__control:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .ds-select__control:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .ds-select__chevron {
+    color: ButtonText;
+  }
+
+  .ds-select--disabled .ds-select__chevron,
+  .ds-select__control:disabled ~ .ds-select__chevron {
+    color: GrayText;
+  }
+}

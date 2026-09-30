@@ -1,0 +1,51 @@
+{
+  "$description": "Component tokens for Alert adhering to Phase 02A token grammar: component.alert.[variant?].[part?].<property>",
+  "component": {
+    "alert": {
+      "radius": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Standard alert border radius (8px)" },
+      "padding": { "$value": "{space.16}", "$type": "spacing", "$description": "Alert internal padding (16px)" },
+      "gap": { "$value": "{space.12}", "$type": "spacing", "$description": "Alert elements horizontal gap (12px)" },
+      "icon-size": { "$value": "{font.size.xl}", "$type": "dimension", "$description": "Alert status icon diameter (20px)" },
+      "title": {
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Alert headline font size (14px)" },
+        "font-weight": { "$value": "{font.weight.semibold}", "$type": "fontWeight", "$description": "Alert headline font weight (600)" },
+        "line-height": { "$value": "{font.lineHeight.snug}", "$type": "lineHeight", "$description": "Alert headline line height (1.375)" }
+      },
+      "body": {
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Alert message body font size (14px)" },
+        "font-weight": { "$value": "{font.weight.regular}", "$type": "fontWeight", "$description": "Alert message body font weight (400)" },
+        "line-height": { "$value": "{font.lineHeight.normal}", "$type": "lineHeight", "$description": "Alert message body line height (1.5)" }
+      },
+      "dismiss": {
+        "size": { "$value": "1.75rem", "$type": "dimension", "$description": "Dismiss button minimum target size (28px >= 24px WCAG)" },
+        "radius": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Dismiss button focus/hover radius (4px)" },
+        "hover-background": { "$value": "rgba(15, 23, 42, 0.08)", "$type": "color", "$description": "Subtle dark overlay on dismiss hover" },
+        "active-background": { "$value": "rgba(15, 23, 42, 0.14)", "$type": "color", "$description": "Subtle dark overlay on dismiss active" }
+      },
+      "info": {
+        "background": { "$value": "{color.feedback.info.subtle}", "$type": "color", "$description": "Info alert background" },
+        "text": { "$value": "{color.feedback.info.text}", "$type": "color", "$description": "Info alert text" },
+        "border": { "$value": "{color.feedback.info.border}", "$type": "color", "$description": "Info alert border" },
+        "icon": { "$value": "{color.feedback.info.icon}", "$type": "color", "$description": "Info alert icon fill" }
+      },
+      "success": {
+        "background": { "$value": "{color.feedback.success.subtle}", "$type": "color", "$description": "Success alert background" },
+        "text": { "$value": "{color.feedback.success.text}", "$type": "color", "$description": "Success alert text" },
+        "border": { "$value": "{color.feedback.success.border}", "$type": "color", "$description": "Success alert border" },
+        "icon": { "$value": "{color.feedback.success.icon}", "$type": "color", "$description": "Success alert icon fill" }
+      },
+      "warning": {
+        "background": { "$value": "{color.feedback.warning.subtle}", "$type": "color", "$description": "Warning alert background" },
+        "text": { "$value": "{color.feedback.warning.text}", "$type": "color", "$description": "Warning alert text" },
+        "border": { "$value": "{color.feedback.warning.border}", "$type": "color", "$description": "Warning alert border" },
+        "icon": { "$value": "{color.feedback.warning.icon}", "$type": "color", "$description": "Warning alert icon fill" }
+      },
+      "error": {
+        "background": { "$value": "{color.feedback.error.subtle}", "$type": "color", "$description": "Error alert background" },
+        "text": { "$value": "{color.feedback.error.text}", "$type": "color", "$description": "Error alert text" },
+        "border": { "$value": "{color.feedback.error.border}", "$type": "color", "$description": "Error alert border" },
+        "icon": { "$value": "{color.feedback.error.icon}", "$type": "color", "$description": "Error alert icon fill" }
+      }
+    }
+  }
+}

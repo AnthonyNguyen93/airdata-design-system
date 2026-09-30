@@ -1,0 +1,177 @@
+/**
+ * Airdata Design System — Switch Component Styles
+ *
+ * Production styles for Switch adhering to Phase 02A accessibility contract
+ * and Tier 4 component.switch.* token architecture.
+ */
+
+.ds-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Visually hidden native input overlaid on track */
+.ds-switch__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.ds-switch__input:disabled {
+  cursor: not-allowed;
+}
+
+/* Track container */
+.ds-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border-radius: var(--ds-component-switch-track-radius);
+  background-color: var(--ds-component-switch-track-background-off);
+  transition:
+    background-color var(--ds-component-switch-duration) var(--ds-component-switch-easing),
+    box-shadow var(--ds-component-switch-duration) var(--ds-component-switch-easing);
+  pointer-events: none;
+}
+
+/* Track sizes */
+.ds-switch--sm .ds-switch__track {
+  width: var(--ds-component-switch-track-width-sm);
+  height: var(--ds-component-switch-track-height-sm);
+}
+
+.ds-switch--md .ds-switch__track {
+  width: var(--ds-component-switch-track-width-md);
+  height: var(--ds-component-switch-track-height-md);
+}
+
+.ds-switch--lg .ds-switch__track {
+  width: var(--ds-component-switch-track-width-lg);
+  height: var(--ds-component-switch-track-height-lg);
+}
+
+/* Sliding thumb */
+.ds-switch__thumb {
+  position: absolute;
+  left: var(--ds-component-switch-thumb-offset);
+  border-radius: var(--ds-component-switch-thumb-radius);
+  background-color: var(--ds-component-switch-thumb-background-default);
+  box-shadow: var(--ds-component-switch-thumb-shadow);
+  transition: transform var(--ds-component-switch-duration) var(--ds-component-switch-easing);
+  flex-shrink: 0;
+}
+
+.ds-switch--sm .ds-switch__thumb {
+  width: var(--ds-component-switch-thumb-size-sm);
+  height: var(--ds-component-switch-thumb-size-sm);
+}
+
+.ds-switch--md .ds-switch__thumb {
+  width: var(--ds-component-switch-thumb-size-md);
+  height: var(--ds-component-switch-thumb-size-md);
+}
+
+.ds-switch--lg .ds-switch__thumb {
+  width: var(--ds-component-switch-thumb-size-lg);
+  height: var(--ds-component-switch-thumb-size-lg);
+}
+
+/* On / Checked state */
+.ds-switch__input:checked + .ds-switch__track {
+  background-color: var(--ds-component-switch-track-background-on);
+}
+
+.ds-switch--sm .ds-switch__input:checked + .ds-switch__track .ds-switch__thumb {
+  transform: translateX(var(--ds-component-switch-thumb-travel-sm));
+}
+
+.ds-switch--md .ds-switch__input:checked + .ds-switch__track .ds-switch__thumb {
+  transform: translateX(var(--ds-component-switch-thumb-travel-md));
+}
+
+.ds-switch--lg .ds-switch__input:checked + .ds-switch__track .ds-switch__thumb {
+  transform: translateX(var(--ds-component-switch-thumb-travel-lg));
+}
+
+/* Invalid state (visual error cues coexisting across off and on states) */
+.ds-switch--invalid .ds-switch__track {
+  box-shadow: 0 0 0 var(--ds-primitive-border-width-1) var(--ds-component-switch-track-border-color-invalid);
+}
+
+.ds-switch--invalid .ds-switch__input:checked + .ds-switch__track {
+  box-shadow: 0 0 0 var(--ds-primitive-border-width-2) var(--ds-component-switch-track-border-color-invalid);
+}
+
+/* Disabled states */
+.ds-switch__input:disabled + .ds-switch__track {
+  background-color: var(--ds-component-switch-track-background-disabled-off);
+}
+
+.ds-switch__input:disabled:checked + .ds-switch__track {
+  background-color: var(--ds-component-switch-track-background-disabled-on);
+}
+
+.ds-switch__input:disabled + .ds-switch__track .ds-switch__thumb {
+  background-color: var(--ds-component-switch-thumb-background-disabled);
+  box-shadow: none;
+}
+
+/* Focus-visible geometry (Locked: 2px solid, 2px offset, standard green ring) */
+.ds-switch__input:focus-visible + .ds-switch__track {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch__track,
+  .ds-switch__thumb {
+    transition: none;
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  .ds-switch__track {
+    border: 1px solid CanvasText;
+  }
+
+  .ds-switch__thumb {
+    background-color: CanvasText;
+  }
+
+  .ds-switch__input:checked + .ds-switch__track {
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+
+  .ds-switch__input:checked + .ds-switch__track .ds-switch__thumb {
+    background-color: HighlightText;
+  }
+
+  .ds-switch__input:disabled + .ds-switch__track {
+    border-color: GrayText;
+  }
+
+  .ds-switch__input:disabled + .ds-switch__track .ds-switch__thumb {
+    background-color: GrayText;
+  }
+
+  .ds-switch__input:focus-visible + .ds-switch__track {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

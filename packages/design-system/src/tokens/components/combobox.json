@@ -1,0 +1,116 @@
+{
+  "$description": "Component tokens for Combobox adhering to Phase 02A token grammar: component.combobox.[part?].<property>.[state?]",
+  "component": {
+    "combobox": {
+      "background": {
+        "default": { "$value": "{color.background.default}", "$type": "color", "$description": "Default white combobox control background" },
+        "disabled": { "$value": "{color.background.disabled}", "$type": "color", "$description": "Disabled combobox control background fill" }
+      },
+      "text-color": {
+        "default": { "$value": "{color.text.primary}", "$type": "color", "$description": "Combobox input text color" },
+        "disabled": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled combobox input text color" },
+        "placeholder": { "$value": "{color.text.tertiary}", "$type": "color", "$description": "Placeholder text color (WCAG AA compliant)" }
+      },
+      "border-color": {
+        "default": { "$value": "{color.border.control}", "$type": "color", "$description": "Default resting combobox border color (WCAG 2.1 SC 1.4.11 compliant >= 3:1)" },
+        "hover": { "$value": "{color.border.controlHover}", "$type": "color", "$description": "Combobox hover border color (>= 3:1)" },
+        "invalid": { "$value": "{color.border.error}", "$type": "color", "$description": "Combobox error/invalid border color" },
+        "disabled": { "$value": "{color.border.disabled}", "$type": "color", "$description": "Disabled combobox border color" }
+      },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Combobox border thickness" },
+      "min-height": {
+        "sm": { "$value": "{space.32}", "$type": "dimension", "$description": "sm combobox control nominal min-height (32px)" },
+        "md": { "$value": "{space.40}", "$type": "dimension", "$description": "md combobox control nominal baseline min-height (40px)" },
+        "lg": { "$value": "{space.48}", "$type": "dimension", "$description": "lg combobox control nominal min-height (48px)" }
+      },
+      "padding-inline-start": {
+        "sm": { "$value": "{space.12}", "$type": "spacing", "$description": "sm combobox start horizontal padding (12px)" },
+        "md": { "$value": "{space.16}", "$type": "spacing", "$description": "md combobox start horizontal padding (16px)" },
+        "lg": { "$value": "{space.16}", "$type": "spacing", "$description": "lg combobox start horizontal padding (16px)" }
+      },
+      "padding-inline-end": {
+        "sm": { "$value": "{space.32}", "$type": "spacing", "$description": "sm combobox end horizontal padding reserving room for chevron (32px)" },
+        "md": { "$value": "{space.40}", "$type": "spacing", "$description": "md combobox end horizontal padding reserving room for chevron (40px)" },
+        "lg": { "$value": "{space.48}", "$type": "spacing", "$description": "lg combobox end horizontal padding reserving room for chevron (48px)" }
+      },
+      "padding-block": {
+        "sm": { "$value": "{space.4}", "$type": "spacing", "$description": "sm combobox vertical padding (4px)" },
+        "md": { "$value": "{space.4}", "$type": "spacing", "$description": "md combobox vertical padding (4px)" },
+        "lg": { "$value": "{space.8}", "$type": "spacing", "$description": "lg combobox vertical padding (8px)" }
+      },
+      "radius": {
+        "sm": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "sm combobox control corner radius (4px)" },
+        "md": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "md combobox control corner radius (8px)" },
+        "lg": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "lg combobox control corner radius (8px)" }
+      },
+      "chevron": {
+        "size": {
+          "sm": { "$value": "{space.16}", "$type": "dimension", "$description": "sm chevron dimension (16px)" },
+          "md": { "$value": "{space.16}", "$type": "dimension", "$description": "md chevron dimension (16px)" },
+          "lg": { "$value": "{space.20}", "$type": "dimension", "$description": "lg chevron dimension (20px)" }
+        },
+        "offset-inline-end": {
+          "sm": { "$value": "{space.8}", "$type": "spacing", "$description": "sm chevron distance from inline end (8px)" },
+          "md": { "$value": "{space.12}", "$type": "spacing", "$description": "md chevron distance from inline end (12px)" },
+          "lg": { "$value": "{space.12}", "$type": "spacing", "$description": "lg chevron distance from inline end (12px)" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Resting chevron stroke color" },
+          "disabled": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled chevron stroke color" }
+        }
+      },
+      "popup": {
+        "background": { "$value": "{color.background.default}", "$type": "color", "$description": "Popup listbox surface fill" },
+        "border-color": { "$value": "{color.border.control}", "$type": "color", "$description": "Popup listbox border boundary (>= 3:1)" },
+        "radius": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Popup container corner radius (8px)" },
+        "offset": { "$value": "{space.4}", "$type": "spacing", "$description": "Vertical gap between control and popup container (4px)" },
+        "viewport-padding": { "$value": "{space.8}", "$type": "spacing", "$description": "Minimum safety padding from viewport boundaries (8px)" },
+        "max-height": { "$value": "16rem", "$type": "dimension", "$description": "Nominal popup viewport capacity constraint (256px / 16rem)" },
+        "shadow": { "$value": "{theme.elevation.medium}", "$type": "boxShadow", "$description": "Popup floating elevation shadow" },
+        "z-index": { "$value": "{zIndex.dropdown}", "$type": "zIndex", "$description": "Popup stacking context layer (1000)" }
+      },
+      "option": {
+        "min-height": {
+          "sm": { "$value": "{space.32}", "$type": "dimension", "$description": "sm option min-height (32px)" },
+          "md": { "$value": "{space.40}", "$type": "dimension", "$description": "md option min-height (40px)" },
+          "lg": { "$value": "{space.48}", "$type": "dimension", "$description": "lg option min-height (48px)" }
+        },
+        "padding-inline": {
+          "sm": { "$value": "{space.12}", "$type": "spacing", "$description": "sm option horizontal padding (12px)" },
+          "md": { "$value": "{space.16}", "$type": "spacing", "$description": "md option horizontal padding (16px)" },
+          "lg": { "$value": "{space.16}", "$type": "spacing", "$description": "lg option horizontal padding (16px)" }
+        },
+        "padding-block": {
+          "sm": { "$value": "{space.4}", "$type": "spacing", "$description": "sm option vertical padding (4px)" },
+          "md": { "$value": "{space.8}", "$type": "spacing", "$description": "md option vertical padding (8px)" },
+          "lg": { "$value": "{space.12}", "$type": "spacing", "$description": "lg option vertical padding (12px)" }
+        },
+        "background": {
+          "default": { "$value": "{color.background.default}", "$type": "color", "$description": "Default resting option background" },
+          "active": { "$value": "{color.background.subtle}", "$type": "color", "$description": "Keyboard active / hovered option background" },
+          "selected": { "$value": "{color.surface.brandSubtle}", "$type": "color", "$description": "Selected option background fill" }
+        },
+        "text-color": {
+          "default": { "$value": "{color.text.primary}", "$type": "color", "$description": "Default option label text color" },
+          "selected": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Selected option label text color (Airdata Green #16610E)" },
+          "disabled": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Disabled option label text color" }
+        },
+        "active-ring": {
+          "color": { "$value": "{color.border.controlHover}", "$type": "color", "$description": "Active option 2px inset indicator ring color" },
+          "width": { "$value": "{border.width.2}", "$type": "borderWidth", "$description": "Active option inset ring thickness (2px)" }
+        },
+        "check": {
+          "size": { "$value": "{space.16}", "$type": "dimension", "$description": "Selected trailing checkmark icon size (16px)" },
+          "color": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Selected checkmark stroke color (#16610E)" }
+        }
+      },
+      "empty": {
+        "text-color": { "$value": "{color.text.tertiary}", "$type": "color", "$description": "Informational empty results message text color" },
+        "padding-block": { "$value": "{space.16}", "$type": "spacing", "$description": "Empty state vertical padding (16px)" },
+        "padding-inline": { "$value": "{space.16}", "$type": "spacing", "$description": "Empty state horizontal padding (16px)" }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Color transition duration (100ms)" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Color transition easing curve" }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$description": "Core baseline theme. 100% brand-neutral. Provides fallback values for brand tokens without assuming any specific product identity.",
+  "theme": {
+    "name": "core",
+    "brand": {
+      "primary": {
+        "$value": "{color.neutral.900}",
+        "$type": "color",
+        "$description": "Neutral fallback primary action color"
+      },
+      "primaryHover": {
+        "$value": "{color.neutral.800}",
+        "$type": "color"
+      },
+      "primaryActive": {
+        "$value": "{color.neutral.950}",
+        "$type": "color"
+      },
+      "primarySubtle": {
+        "$value": "{color.neutral.100}",
+        "$type": "color"
+      },
+      "primaryBorder": {
+        "$value": "{color.neutral.300}",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "{color.neutral.0}",
+        "$type": "color",
+        "$description": "High-contrast text on primary brand color"
+      },
+      "focus": {
+        "$value": "{color.neutral.900}",
+        "$type": "color"
+      }
+    },
+    "typography": {
+      "family": {
+        "sans": {
+          "$value": "{font.family.sans}",
+          "$type": "fontFamily",
+          "$description": "Theme primary sans-serif product font role, resolving to corporate Segoe UI primitive"
+        },
+        "mono": {
+          "$value": "{font.family.mono}",
+          "$type": "fontFamily",
+          "$description": "Theme monospace font role for code and technical data"
+        }
+      }
+    },
+    "radius": {
+      "none": {
+        "$value": "{radius.0}",
+        "$type": "borderRadius",
+        "$description": "Square / no curvature role"
+      },
+      "sm": {
+        "$value": "{radius.4}",
+        "$type": "borderRadius",
+        "$description": "Restrained / compact curvature role"
+      },
+      "md": {
+        "$value": "{radius.8}",
+        "$type": "borderRadius",
+        "$description": "Standard product curvature role"
+      },
+      "lg": {
+        "$value": "{radius.12}",
+        "$type": "borderRadius",
+        "$description": "Prominent / expressive curvature role"
+      },
+      "full": {
+        "$value": "{radius.full}",
+        "$type": "borderRadius",
+        "$description": "Maximum curvature capability (capsule on rectangles, circular on square elements)"
+      }
+    },
+    "elevation": {
+      "none": {
+        "$value": "{shadow.0}",
+        "$type": "boxShadow",
+        "$description": "Core baseline zero elevation / flat surface"
+      },
+      "low": {
+        "$value": "{shadow.1}",
+        "$type": "boxShadow",
+        "$description": "Core baseline low elevation for subtle raised surfaces"
+      },
+      "medium": {
+        "$value": "{shadow.2}",
+        "$type": "boxShadow",
+        "$description": "Core baseline medium elevation for floating surfaces and menus"
+      },
+      "high": {
+        "$value": "{shadow.3}",
+        "$type": "boxShadow",
+        "$description": "Core baseline high elevation for modal dialogs and overlay sheets"
+      }
+    }
+  }
+}

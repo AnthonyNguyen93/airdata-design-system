@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-09-24T07:29:41.205Z",
+  "comboboxCount": 21,
+  "listboxCount": 6,
+  "optionCount": 15,
+  "selectedOptionFound": true,
+  "disabledOptionFound": true,
+  "statusRoleFound": true,
+  "sampleExpandedNode": {
+    "role": "combobox",
+    "name": "Chọn trạm trung chuyển hàng không",
+    "properties": [
+      {
+        "name": "invalid",
+        "value": "false"
+      },
+      {
+        "name": "focusable",
+        "value": true
+      },
+      {
+        "name": "editable",
+        "value": "plaintext"
+      },
+      {
+        "name": "settable",
+        "value": true
+      },
+      {
+        "name": "autocomplete",
+        "value": "list"
+      },
+      {
+        "name": "hasPopup",
+        "value": "listbox"
+      },
+      {
+        "name": "required",
+        "value": false
+      },
+      {
+        "name": "expanded",
+        "value": true
+      },
+      {
+        "name": "activedescendant"
+      },
+      {
+        "name": "controls",
+        "value": "cb-open-states-listbox"
+      },
+      {
+        "name": "labelledby"
+      }
+    ]
+  },
+  "sampleSelectedOption": {
+    "role": "option",
+    "name": "Thương gia (Business)",
+    "properties": [
+      {
+        "name": "focusable",
+        "value": true
+      },
+      {
+        "name": "selected",
+        "value": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Component Foundation & Accessibility QA Fixture (Phase 02A)</title>
+  <link rel="stylesheet" href="../dist/css/primitives.css">
+  <link rel="stylesheet" href="../dist/css/themes.css">
+  <link rel="stylesheet" href="../dist/css/semantic.css">
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <style>
+    /* NON-PRODUCTION VISUAL QA STYLES ONLY */
+    /* Abstract native HTML specimens. ZERO production UI components are exported. */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      padding: var(--ds-primitive-space-40, 2.5rem);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--ds-primitive-space-2, 0.125rem) var(--ds-primitive-space-8, 0.5rem);
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+      color: var(--ds-color-text-secondary, #475569);
+      margin-bottom: var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    h1 {
+      font-size: var(--ds-primitive-font-size-3xl, 2rem);
+      font-weight: var(--ds-primitive-font-weight-bold, 700);
+      margin-bottom: var(--ds-primitive-space-8, 0.5rem);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .subtitle {
+      color: var(--ds-color-text-secondary, #475569);
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      max-width: 920px;
+      margin-bottom: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .section {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .section-header {
+      margin-bottom: var(--ds-primitive-space-20, 1.25rem);
+      padding-bottom: var(--ds-primitive-space-12, 0.75rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+    }
+
+    .section-title {
+      font-size: var(--ds-primitive-font-size-lg, 1.125rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+      margin-bottom: var(--ds-primitive-space-4, 0.25rem);
+    }
+
+    .section-desc {
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    /* SPECIMEN TEST STYLES (Framework-neutral native HTML elements) */
+    .qa-specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--ds-primitive-space-20, 1.25rem);
+    }
+
+    .qa-surface-card {
+      padding: var(--ds-primitive-space-20, 1.25rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .surface-white {
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+    }
+
+    .surface-subtle {
+      background-color: var(--ds-color-surface-subtle, #F8FAFC);
+    }
+
+    .surface-muted {
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+    }
+
+    .surface-brand {
+      background-color: var(--ds-color-action-primary-default, #16610E);
+      color: var(--ds-color-text-inverse, #FFFFFF);
+    }
+
+    .surface-brand .card-label {
+      color: var(--ds-color-text-inverse, #FFFFFF);
+    }
+
+    .card-label {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    /* Focus-Visible Rules Under Test */
+    .qa-focus-target {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--ds-primitive-space-8, 0.5rem) var(--ds-primitive-space-16, 1rem);
+      font-family: inherit;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-medium, 500);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      cursor: pointer;
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+      color: var(--ds-color-text-primary, #0F172A);
+      transition: none; /* Focus appearance is instant 0ms */
+    }
+
+    /* Universal Focus-Visible Geometry: 2px solid ring, 2px offset */
+    .qa-focus-target:focus-visible,
+    .qa-focus-target.force-focus {
+      outline: 2px solid var(--ds-color-focus-ring, #16610E);
+      outline-offset: 2px;
+    }
+
+    /* High contrast inverse focus ring on brand surface */
+    .surface-brand .qa-focus-target {
+      background-color: var(--ds-color-text-inverse, #FFFFFF);
+      color: var(--ds-color-action-primary-default, #16610E);
+      border-color: var(--ds-color-text-inverse, #FFFFFF);
+    }
+
+    .surface-brand .qa-focus-target:focus-visible,
+    .surface-brand .qa-focus-target.force-focus {
+      outline: 2px solid var(--ds-color-focus-ring-inverse, #FFFFFF);
+      outline-offset: 2px;
+    }
+
+    /* Focus vs Invalid Coexistence */
+    .qa-invalid-input {
+      display: block;
+      width: 100%;
+      padding: var(--ds-primitive-space-8, 0.5rem) var(--ds-primitive-space-12, 0.75rem);
+      font-family: inherit;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-error, #E11D48);
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-invalid-input:focus-visible,
+    .qa-invalid-input.force-focus {
+      outline: 2px solid var(--ds-color-focus-ring, #16610E);
+      outline-offset: 2px;
+      border-color: var(--ds-color-border-error, #E11D48);
+    }
+
+    /* Availability Specimens (Enabled, Disabled, Readonly) */
+    .qa-control-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .qa-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-4, 0.25rem);
+    }
+
+    .qa-field-group label {
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-medium, 500);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-helper-text {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      color: var(--ds-color-text-tertiary, #64748B);
+    }
+
+    .qa-error-text {
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      color: var(--ds-color-text-error, #9F1239);
+      font-weight: var(--ds-primitive-font-weight-medium, 500);
+    }
+
+    .qa-input-base {
+      padding: var(--ds-primitive-space-8, 0.5rem) var(--ds-primitive-space-12, 0.75rem);
+      font-family: inherit;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-input-base:focus-visible {
+      outline: 2px solid var(--ds-color-focus-ring, #16610E);
+      outline-offset: 2px;
+    }
+
+    /* Disabled Specimen */
+    .qa-input-base:disabled,
+    .qa-focus-target:disabled {
+      background-color: var(--ds-color-background-disabled, #F1F5F9);
+      color: var(--ds-color-text-disabled, #94A3B8);
+      border-color: var(--ds-color-border-disabled, #E2E8F0);
+      cursor: not-allowed;
+    }
+
+    /* Readonly Specimen */
+    .qa-input-base:read-only:not(:disabled) {
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      color: var(--ds-color-text-primary, #0F172A);
+      border-color: var(--ds-color-border-default, #E2E8F0);
+      cursor: default;
+    }
+
+    /* Aria-Disabled Specimen */
+    .qa-aria-disabled {
+      background-color: var(--ds-color-background-disabled, #F1F5F9);
+      color: var(--ds-color-text-disabled, #94A3B8);
+      border-color: var(--ds-color-border-disabled, #E2E8F0);
+      cursor: not-allowed;
+    }
+
+    /* Target Size Demonstration Overlays */
+    .qa-target-demo-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-16, 1rem);
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      padding: var(--ds-primitive-space-20, 1.25rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .target-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      margin: var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    /* Visual Control Box */
+    .visual-box-compact {
+      width: 80px;
+      height: 28px;
+      background-color: var(--ds-color-action-primary-default, #16610E);
+      color: var(--ds-color-text-inverse, #FFFFFF);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      z-index: 2;
+    }
+
+    .visual-box-standard {
+      width: 100px;
+      height: 36px;
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      color: var(--ds-color-text-primary, #0F172A);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-medium, 500);
+      z-index: 2;
+    }
+
+    /* Actual Interactive Hit Area (Expanded via pseudo or intrinsic hit box) */
+    .hit-area-overlay-24 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 28px; /* >= 24px minimum design reference */
+      border: 2px dashed #0284C7; /* Sky 600 outline */
+      background-color: rgba(2, 132, 199, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hit-area-overlay-44 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 108px;
+      height: 44px; /* >= 44px preferred touch target reference */
+      border: 2px dashed #D97706; /* Amber 600 outline */
+      background-color: rgba(217, 119, 6, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-primitive-space-16, 1rem);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+    }
+
+    /* Checkbox Group Fieldset Specimen */
+    fieldset {
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      padding: var(--ds-primitive-space-16, 1rem);
+      margin-top: var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    legend {
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+      padding: 0 var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-primitive-space-8, 0.5rem);
+      margin-top: var(--ds-primitive-space-8, 0.5rem);
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ds-color-action-primary-default, #16610E);
+    }
+
+    .checkbox-item input[type="checkbox"]:focus-visible {
+      outline: 2px solid var(--ds-color-focus-ring, #16610E);
+      outline-offset: 2px;
+    }
+
+    /* Icon-only Button Test */
+    .icon-only-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--ds-theme-radius-md, 8px);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      background-color: var(--ds-color-surface-default, #FFFFFF);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-only-btn:focus-visible,
+    .icon-only-btn.force-focus {
+      outline: 2px solid var(--ds-color-focus-ring, #16610E);
+      outline-offset: 2px;
+    }
+
+    /* Vietnamese Content Specimens */
+    .vn-sample-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-8, 0.5rem);
+      padding: var(--ds-primitive-space-12, 0.75rem);
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+    }
+
+    .vn-label {
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-medium, 500);
+      line-height: var(--ds-primitive-line-height-normal, 1.5);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="qa-badge">NON-PRODUCTION VISUAL QA FIXTURE — PHASE 02A</div>
+    <h1>Component Architecture & Accessibility Contract Review</h1>
+    <p class="subtitle">
+      Demonstrating shared accessibility contracts, candidate focus-visible geometry (2px solid / 2px offset pending human review), focus vs invalid coexistence,
+      target-size reference geometry, and state composition across surfaces. Contains abstract native HTML controls only. Zero production UI components are exported.
+    </p>
+  </header>
+
+  <!-- SECTION 1: CANDIDATE FOCUS-VISIBLE GEOMETRY ACROSS SURFACES -->
+  <section class="section" id="section-focus-geometry">
+    <div class="section-header">
+      <h2 class="section-title">1. Candidate Focus-Visible Geometry (2px Solid / 2px Offset) Across Surfaces</h2>
+      <p class="section-desc">
+        Candidate geometry evaluated on White Default Surface, Subtle Neutral Surface, Light Canvas, and Brand Green Surface (showing high-contrast inverse ring).
+        Note: The 2px outline-offset creates a transparent gap exposing the underlying surface; it does not render an independent offset color.
+      </p>
+    </div>
+
+    <div class="qa-specimen-grid">
+      <!-- 1.1 White Surface -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">1. White Default Surface (#FFFFFF)</div>
+        <p style="font-size: 13px; color: var(--ds-color-text-secondary); margin-bottom: 12px;">
+          Focus ring: Airdata Green (<code>#16610E</code>). Measured contrast ratio: 7.64:1 against surface, exceeding the 3:1 non-text/focus target.
+        </p>
+        <button class="qa-focus-target force-focus" id="focus-specimen-white">
+          Focused Specimen
+        </button>
+      </div>
+
+      <!-- 1.2 Subtle Neutral Surface -->
+      <div class="qa-surface-card surface-muted">
+        <div class="card-label">2. Subtle Neutral Surface (#F1F5F9)</div>
+        <p style="font-size: 13px; color: var(--ds-color-text-secondary); margin-bottom: 12px;">
+          Focus ring: Airdata Green (<code>#16610E</code>). Measured contrast ratio: 6.95:1 against surface, exceeding the 3:1 non-text/focus target.
+        </p>
+        <button class="qa-focus-target force-focus" id="focus-specimen-subtle">
+          Focused Specimen
+        </button>
+      </div>
+
+      <!-- 1.3 Light Canvas Surface -->
+      <div class="qa-surface-card surface-subtle">
+        <div class="card-label">3. Light Canvas Surface (#F8FAFC)</div>
+        <p style="font-size: 13px; color: var(--ds-color-text-secondary); margin-bottom: 12px;">
+          Focus ring: Airdata Green (<code>#16610E</code>). Measured contrast ratio: 7.29:1 against surface, exceeding the 3:1 non-text/focus target.
+        </p>
+        <button class="qa-focus-target force-focus" id="focus-specimen-canvas">
+          Focused Specimen
+        </button>
+      </div>
+
+      <!-- 1.4 Solid Brand Green Surface -->
+      <div class="qa-surface-card surface-brand">
+        <div class="card-label">4. Brand Action Surface (#16610E)</div>
+        <p style="font-size: 13px; opacity: 0.9; margin-bottom: 12px;">
+          Inverse Focus ring: Inverse White (<code>#FFFFFF</code>). Measured contrast ratio: 7.64:1 against brand surface, exceeding the 3:1 non-text/focus target.
+        </p>
+        <button class="qa-focus-target force-focus" id="focus-specimen-brand">
+          Inverse Focus
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: FOCUS VS INVALID COEXISTENCE -->
+  <section class="section" id="section-focus-invalid">
+    <div class="section-header">
+      <h2 class="section-title">2. Focus vs Invalid Coexistence Contract</h2>
+      <p class="section-desc">
+        Demonstrates that keyboard focus-visible and invalid error states coexist simultaneously without masking each other.
+        Validation messages are programmatically associated with the input (demonstrated via <code>aria-describedby</code>).
+      </p>
+    </div>
+
+    <div class="qa-specimen-grid">
+      <!-- 2.1 Rest / Invalid -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">Invalid State (Default / Unfocused)</div>
+        <div class="qa-field-group">
+          <label for="input-invalid-rest">Email Address (Invalid)</label>
+          <input type="text" id="input-invalid-rest" class="qa-invalid-input" value="operator@domain" aria-invalid="true" aria-describedby="err-invalid-rest">
+          <span id="err-invalid-rest" class="qa-error-text">Please enter a complete and valid domain name.</span>
+        </div>
+      </div>
+
+      <!-- 2.2 Invalid + Focus-Visible Coexistence -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">Invalid + Focus-Visible (Simultaneous)</div>
+        <div class="qa-field-group">
+          <label for="input-invalid-focused">Email Address (Invalid + Focused)</label>
+          <input type="text" id="input-invalid-focused" class="qa-invalid-input force-focus" value="operator@domain" aria-invalid="true" aria-describedby="err-invalid-focused">
+          <span id="err-invalid-focused" class="qa-error-text">Inner border: Error Red (#E11D48); Outer ring: Focus Green (#16610E) at 2px offset exposing canvas.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AVAILABILITY MATRIX (Enabled, Disabled, Readonly, Aria-Disabled) -->
+  <section class="section" id="section-availability">
+    <div class="section-header">
+      <h2 class="section-title">3. Availability Matrix: Enabled vs Disabled vs Readonly vs Aria-Disabled</h2>
+      <p class="section-desc">
+        Demonstrates distinct styling and behavioral semantics. Readonly is distinct from disabled (remains focusable without forced tabindex="0").
+        aria-disabled does NOT automatically remove or add elements from tab order; focusability must be explicitly designed per component.
+      </p>
+    </div>
+
+    <div class="qa-specimen-grid">
+      <!-- 3.1 Enabled -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">1. Enabled Control</div>
+        <div class="qa-field-group">
+          <label for="input-enabled">System Code (Enabled)</label>
+          <input type="text" id="input-enabled" class="qa-input-base" value="AIR-9842">
+          <span class="qa-helper-text">Fully editable, interactive, focusable.</span>
+        </div>
+      </div>
+
+      <!-- 3.2 Native Disabled -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">2. Native Disabled (`disabled`)</div>
+        <div class="qa-field-group">
+          <label for="input-disabled">System Code (Disabled)</label>
+          <input type="text" id="input-disabled" class="qa-input-base" value="AIR-9842" disabled>
+          <span class="qa-helper-text">Not focusable, not editable, not submitted. Cursor treatment is supplementary.</span>
+        </div>
+      </div>
+
+      <!-- 3.3 Readonly -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">3. Readonly (`readonly`)</div>
+        <div class="qa-field-group">
+          <label for="input-readonly">System Code (Readonly)</label>
+          <input type="text" id="input-readonly" class="qa-input-base" value="AIR-9842" readonly>
+          <span class="qa-helper-text">Focusable, selectable, copyable, submitted where supported by control semantics, non-editable.</span>
+        </div>
+      </div>
+
+      <!-- 3.4 Aria-Disabled -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">4. Aria-Disabled (`aria-disabled="true"`)</div>
+        <div class="qa-field-group">
+          <label for="btn-aria-disabled">Action Dispatch</label>
+          <button id="btn-aria-disabled" class="qa-focus-target qa-aria-disabled" aria-disabled="true" aria-describedby="tip-aria-disabled" onclick="event.preventDefault()">
+            Transmit Packet
+          </button>
+          <span id="tip-aria-disabled" class="qa-helper-text">aria-disabled communicates disabled semantics without automatic browser behavior; designed focusability allows tooltip discovery.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ACCESSIBLE NAME & GROUP SEMANTICS -->
+  <section class="section" id="section-accessible-names">
+    <div class="section-header">
+      <h2 class="section-title">4. Accessible Name & Group Description Contracts</h2>
+      <p class="section-desc">
+        Every interactive control exposes an accessible name (via visible text, associated &lt;label&gt;, visually hidden text, aria-label, or aria-labelledby).
+        Decorative icons are excluded with aria-hidden="true". Groups use semantic fieldset/legend or appropriate accessible relationships.
+      </p>
+    </div>
+
+    <div class="qa-specimen-grid">
+      <!-- 4.1 Icon-only Button with aria-label -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">Icon-Only Action (Mandatory Accessible Name)</div>
+        <p style="font-size: 13px; color: var(--ds-color-text-secondary); margin-bottom: 12px;">
+          Accessible name provided via <code>aria-label="Filter data table"</code>; decorative SVG excluded via <code>aria-hidden="true"</code>.
+        </p>
+        <button class="icon-only-btn force-focus" aria-label="Filter data table" id="btn-icon-filter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4.2 Form Group with fieldset and legend -->
+      <div class="qa-surface-card surface-white">
+        <div class="card-label">Fieldset / Legend Group Context</div>
+        <fieldset>
+          <legend>Telemetry Reporting Channels</legend>
+          <div class="checkbox-item">
+            <input type="checkbox" id="chk-sat" checked>
+            <label for="chk-sat">Satellite Uplink</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="chk-vhf">
+            <label for="chk-vhf">VHF Data Broadcast</label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TARGET SIZE DEMONSTRATION (Visual Control Size != Hit Target Size) -->
+  <section class="section" id="section-target-size">
+    <div class="section-header">
+      <h2 class="section-title">5. Interactive Target Size Strategy: Visual Control Size vs Interactive Target Geometry</h2>
+      <p class="section-desc">
+        Demonstrates proposed geometry and reference targets. WCAG 2.2 SC 2.5.8 establishes a 24 CSS px requirement with defined exceptions/spacing conditions;
+        Airdata uses 24px as a minimum design reference, with a preferred 44×44px ergonomic touch target.
+        This fixture demonstrates proposed geometry; actual compliance is validated per component.
+      </p>
+    </div>
+
+    <div class="qa-specimen-grid">
+      <!-- 5.1 Compact Desktop Control (28px visual height) -->
+      <div class="qa-target-demo-card">
+        <div class="card-label">A. Compact Enterprise Control Geometry (Visual: 80×28px)</div>
+        <div class="target-wrapper">
+          <div class="visual-box-compact">EDIT</div>
+          <!-- 24px Reference Box Overlay -->
+          <div class="hit-area-overlay-24" title="24×24px Minimum Design Reference Target (WCAG 2.2 SC 2.5.8)"></div>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch" style="background-color: var(--ds-color-action-primary-default);"></span>
+          <span>Solid: Visual Box (80×28px)</span>
+          <span class="legend-swatch" style="background-color: #0284C7; border: 1px dashed #0284C7;"></span>
+          <span>Blue Dash: 24×24px Reference Target Area</span>
+        </div>
+      </div>
+
+      <!-- 5.2 Touch-Expanded Target (44px preferred hit height) -->
+      <div class="qa-target-demo-card">
+        <div class="card-label">B. Touch-Oriented Context Geometry (Reference: 108×44px)</div>
+        <div class="target-wrapper">
+          <div class="visual-box-compact">SAVE</div>
+          <!-- 44px Touch Target Overlay -->
+          <div class="hit-area-overlay-44" title="44×44px Ergonomic Touch Target Reference"></div>
+        </div>
+        <div class="legend-row">
+          <span class="legend-swatch" style="background-color: var(--ds-color-action-primary-default);"></span>
+          <span>Solid: Visual Box (80×28px)</span>
+          <span class="legend-swatch" style="background-color: #D97706; border: 1px dashed #D97706;"></span>
+          <span>Amber Dash: 44×44px Preferred Touch Target Reference</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: VIETNAMESE CONTENT DIACRITIC TOLERANCE -->
+  <section class="section" id="section-vietnamese">
+    <div class="section-header">
+      <h2 class="section-title">6. Vietnamese Content Diacritic & Wrap Tolerance</h2>
+      <p class="section-desc">
+        Ensures multi-accented Vietnamese strings render clearly without diacritic clipping, text truncation, or line-height collapse.
+      </p>
+    </div>
+
+    <div class="qa-specimen-grid">
+      <div class="vn-sample-row">
+        <div class="card-label">Sample 1: Form Confirmation</div>
+        <div class="vn-label">Đăng ký tài khoản thành công — Chào mừng bạn đến với Airdata</div>
+        <div class="qa-helper-text">Kiểm tra dấu ngã, hỏi, nặng, móc và mũ (đ, ắ, ế, ổ, ự).</div>
+      </div>
+
+      <div class="vn-sample-row">
+        <div class="card-label">Sample 2: Error Notification</div>
+        <div class="vn-label" style="color: var(--ds-color-text-error, #9F1239);">
+          Mật khẩu phải chứa ít nhất 8 ký tự và bao gồm chữ số hoặc ký hiệu đặc biệt.
+        </div>
+        <div class="qa-helper-text">Thông báo lỗi nhiều dòng kiểm tra độ giãn dòng an toàn.</div>
+      </div>
+
+      <div class="vn-sample-row">
+        <div class="card-label">Sample 3: Action Buttons</div>
+        <div style="display: flex; gap: 8px;">
+          <button class="qa-focus-target">Thử lại ngay</button>
+          <button class="qa-focus-target" style="background-color: var(--ds-color-action-primary-default); color: white;">Xác nhận thông tin</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

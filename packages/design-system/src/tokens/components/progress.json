@@ -1,0 +1,38 @@
+{
+  "$description": "Component tokens for Progress adhering to Phase 02A token grammar: component.progress.[part?].[variant?].<property>",
+  "component": {
+    "progress": {
+      "track": {
+        "background": { "$value": "{color.background.muted}", "$type": "color", "$description": "Passive progress track background (neutral-200)" },
+        "radius": { "$value": "{theme.radius.full}", "$type": "borderRadius", "$description": "Progress bar track border radius" }
+      },
+      "size": {
+        "sm": {
+          "height": { "$value": "0.25rem", "$type": "dimension", "$description": "Compact progress bar height (4px)" }
+        },
+        "md": {
+          "height": { "$value": "0.5rem", "$type": "dimension", "$description": "Standard progress bar height (8px)" }
+        },
+        "lg": {
+          "height": { "$value": "0.75rem", "$type": "dimension", "$description": "Large prominent progress bar height (12px)" }
+        }
+      },
+      "fill": {
+        "brand": { "$value": "{theme.brand.primary}", "$type": "color", "$description": "Brand primary progress fill (Airdata green)" },
+        "success": { "$value": "{color.feedback.success.default}", "$type": "color", "$description": "Success state progress fill (emerald-600)" },
+        "warning": { "$value": "{color.feedback.warning.default}", "$type": "color", "$description": "Warning state progress fill (amber-500)" },
+        "error": { "$value": "{color.feedback.error.default}", "$type": "color", "$description": "Error state progress fill (rose-600)" }
+      },
+      "label": {
+        "text-color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Progress label text color" },
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Progress label font size (14px)" },
+        "font-weight": { "$value": "{font.weight.medium}", "$type": "fontWeight", "$description": "Progress label font weight (500)" },
+        "gap": { "$value": "{space.8}", "$type": "spacing", "$description": "Gap between progress label and bar (8px)" }
+      },
+      "value": {
+        "text-color": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Progress percentage value text color" },
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Progress percentage value font size (14px)" }
+      }
+    }
+  }
+}

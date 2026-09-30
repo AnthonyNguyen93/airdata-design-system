@@ -1,0 +1,25 @@
+{
+  "$description": "Primitive box-shadow tokens using direct nominal depth indexing. Defines multi-layered, restrained light-mode shadow implementations using slate neutral rgba(15, 23, 42, *) compatible with color.neutral.900.",
+  "shadow": {
+    "0": {
+      "$value": "none",
+      "$type": "boxShadow",
+      "$description": "Level 0 - Explicit zero shadow (flat / base surface reset)"
+    },
+    "1": {
+      "$value": "0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06)",
+      "$type": "boxShadow",
+      "$description": "Level 1 - Low elevation subtle lift for raised cards and sticky elements"
+    },
+    "2": {
+      "$value": "0 6px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06)",
+      "$type": "boxShadow",
+      "$description": "Level 2 - Medium elevation floating lift for dropdowns, popovers, and menus"
+    },
+    "3": {
+      "$value": "0 16px 24px -4px rgba(15, 23, 42, 0.10), 0 4px 8px -2px rgba(15, 23, 42, 0.06)",
+      "$type": "boxShadow",
+      "$description": "Level 3 - High elevation prominent lift for modal dialogs and overlay sheets"
+    }
+  }
+}

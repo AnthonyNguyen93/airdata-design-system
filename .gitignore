@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Editor and IDE directories
+.vscode/
+.idea/
+
+# Temporary and diagnostic directories
+.temp*/
+.temp-chrome-profile*
+tmp/
+temp/
+scratch/
+
+# Testing and coverage caches
+.nyc_output
+coverage/
+
+# Note: dist/ is intentionally kept tracked for this initial baseline
+# per design system baseline and source-integrity requirements.

@@ -1,0 +1,500 @@
+/**
+ * Airdata Design System - Component Tokens (Tier 4)
+ * AUTO-GENERATED from src/tokens/components. DO NOT EDIT DIRECTLY.
+ */
+:root {
+  --ds-component-alert-radius: var(--ds-theme-radius-md); /* Standard alert border radius (8px) */
+  --ds-component-alert-padding: var(--ds-primitive-space-16); /* Alert internal padding (16px) */
+  --ds-component-alert-gap: var(--ds-primitive-space-12); /* Alert elements horizontal gap (12px) */
+  --ds-component-alert-icon-size: var(--ds-primitive-font-size-xl); /* Alert status icon diameter (20px) */
+  --ds-component-alert-title-font-size: var(--ds-primitive-font-size-sm); /* Alert headline font size (14px) */
+  --ds-component-alert-title-font-weight: var(--ds-primitive-font-weight-semibold); /* Alert headline font weight (600) */
+  --ds-component-alert-title-line-height: var(--ds-primitive-font-line-height-snug); /* Alert headline line height (1.375) */
+  --ds-component-alert-body-font-size: var(--ds-primitive-font-size-sm); /* Alert message body font size (14px) */
+  --ds-component-alert-body-font-weight: var(--ds-primitive-font-weight-regular); /* Alert message body font weight (400) */
+  --ds-component-alert-body-line-height: var(--ds-primitive-font-line-height-normal); /* Alert message body line height (1.5) */
+  --ds-component-alert-dismiss-size: 1.75rem; /* Dismiss button minimum target size (28px >= 24px WCAG) */
+  --ds-component-alert-dismiss-radius: var(--ds-theme-radius-sm); /* Dismiss button focus/hover radius (4px) */
+  --ds-component-alert-dismiss-hover-background: rgba(15, 23, 42, 0.08); /* Subtle dark overlay on dismiss hover */
+  --ds-component-alert-dismiss-active-background: rgba(15, 23, 42, 0.14); /* Subtle dark overlay on dismiss active */
+  --ds-component-alert-info-background: var(--ds-color-feedback-info-subtle); /* Info alert background */
+  --ds-component-alert-info-text: var(--ds-color-feedback-info-text); /* Info alert text */
+  --ds-component-alert-info-border: var(--ds-color-feedback-info-border); /* Info alert border */
+  --ds-component-alert-info-icon: var(--ds-color-feedback-info-icon); /* Info alert icon fill */
+  --ds-component-alert-success-background: var(--ds-color-feedback-success-subtle); /* Success alert background */
+  --ds-component-alert-success-text: var(--ds-color-feedback-success-text); /* Success alert text */
+  --ds-component-alert-success-border: var(--ds-color-feedback-success-border); /* Success alert border */
+  --ds-component-alert-success-icon: var(--ds-color-feedback-success-icon); /* Success alert icon fill */
+  --ds-component-alert-warning-background: var(--ds-color-feedback-warning-subtle); /* Warning alert background */
+  --ds-component-alert-warning-text: var(--ds-color-feedback-warning-text); /* Warning alert text */
+  --ds-component-alert-warning-border: var(--ds-color-feedback-warning-border); /* Warning alert border */
+  --ds-component-alert-warning-icon: var(--ds-color-feedback-warning-icon); /* Warning alert icon fill */
+  --ds-component-alert-error-background: var(--ds-color-feedback-error-subtle); /* Error alert background */
+  --ds-component-alert-error-text: var(--ds-color-feedback-error-text); /* Error alert text */
+  --ds-component-alert-error-border: var(--ds-color-feedback-error-border); /* Error alert border */
+  --ds-component-alert-error-icon: var(--ds-color-feedback-error-icon); /* Error alert icon fill */
+  --ds-component-badge-radius-default: var(--ds-theme-radius-sm); /* Standard restrained badge curvature (4px) */
+  --ds-component-badge-radius-full: var(--ds-theme-radius-full); /* Capsule curvature for status pill badges */
+  --ds-component-badge-font-family: var(--ds-theme-typography-family-sans); /* Badge typography family */
+  --ds-component-badge-font-weight: var(--ds-primitive-font-weight-medium); /* Badge typography weight (500 medium) */
+  --ds-component-badge-size-sm-font-size: var(--ds-primitive-font-size-xs); /* Compact badge font size (12px) */
+  --ds-component-badge-size-sm-line-height: var(--ds-primitive-font-line-height-tight); /* Compact badge line height (1.25) */
+  --ds-component-badge-size-sm-padding-x: var(--ds-primitive-space-8); /* Compact badge horizontal padding (8px) */
+  --ds-component-badge-size-sm-padding-y: var(--ds-primitive-space-2); /* Compact badge vertical padding (2px) */
+  --ds-component-badge-size-sm-gap: var(--ds-primitive-space-4); /* Compact badge icon-label gap (4px) */
+  --ds-component-badge-size-md-font-size: var(--ds-primitive-font-size-xs); /* Standard badge font size (12px) */
+  --ds-component-badge-size-md-line-height: var(--ds-primitive-font-line-height-tight); /* Standard badge line height (1.25) */
+  --ds-component-badge-size-md-padding-x: var(--ds-primitive-space-12); /* Standard badge horizontal padding (12px) */
+  --ds-component-badge-size-md-padding-y: var(--ds-primitive-space-4); /* Standard badge vertical padding (4px) */
+  --ds-component-badge-size-md-gap: var(--ds-primitive-space-4); /* Standard badge icon-label gap (4px) */
+  --ds-component-badge-neutral-subtle-background: var(--ds-color-background-subtle); /* Neutral subtle badge background */
+  --ds-component-badge-neutral-subtle-text: var(--ds-color-text-secondary); /* Neutral subtle badge text color */
+  --ds-component-badge-neutral-subtle-border: var(--ds-color-border-default); /* Neutral subtle badge border color */
+  --ds-component-badge-neutral-solid-background: var(--ds-color-background-inverse); /* Neutral solid badge background */
+  --ds-component-badge-neutral-solid-text: var(--ds-color-text-inverse); /* Neutral solid badge text color */
+  --ds-component-badge-neutral-solid-border: transparent; /* Neutral solid badge border color */
+  --ds-component-badge-neutral-outline-background: transparent; /* Neutral outline badge background */
+  --ds-component-badge-neutral-outline-text: var(--ds-color-text-primary); /* Neutral outline badge text color */
+  --ds-component-badge-neutral-outline-border: var(--ds-color-border-default); /* Neutral outline badge border color */
+  --ds-component-badge-brand-subtle-background: var(--ds-theme-brand-primary-subtle); /* Brand subtle badge background */
+  --ds-component-badge-brand-subtle-text: var(--ds-theme-brand-primary); /* Brand subtle badge text color */
+  --ds-component-badge-brand-subtle-border: var(--ds-theme-brand-primary-border); /* Brand subtle badge border color */
+  --ds-component-badge-brand-solid-background: var(--ds-theme-brand-primary); /* Brand solid badge background */
+  --ds-component-badge-brand-solid-text: var(--ds-theme-brand-on-primary); /* Brand solid badge text color */
+  --ds-component-badge-brand-solid-border: transparent; /* Brand solid badge border color */
+  --ds-component-badge-brand-outline-background: transparent; /* Brand outline badge background */
+  --ds-component-badge-brand-outline-text: var(--ds-theme-brand-primary); /* Brand outline badge text color */
+  --ds-component-badge-brand-outline-border: var(--ds-theme-brand-primary); /* Brand outline badge border color */
+  --ds-component-badge-success-subtle-background: var(--ds-color-feedback-success-subtle); /* Success subtle badge background */
+  --ds-component-badge-success-subtle-text: var(--ds-color-feedback-success-text); /* Success subtle badge text color */
+  --ds-component-badge-success-subtle-border: var(--ds-color-feedback-success-border); /* Success subtle badge border color */
+  --ds-component-badge-success-solid-background: var(--ds-color-feedback-success-solid); /* Success solid badge background */
+  --ds-component-badge-success-solid-text: var(--ds-primitive-color-neutral-0); /* Success solid badge text color */
+  --ds-component-badge-success-solid-border: transparent; /* Success solid badge border color */
+  --ds-component-badge-success-outline-background: transparent; /* Success outline badge background */
+  --ds-component-badge-success-outline-text: var(--ds-color-feedback-success-text); /* Success outline badge text color */
+  --ds-component-badge-success-outline-border: var(--ds-color-feedback-success-border); /* Success outline badge border color */
+  --ds-component-badge-warning-subtle-background: var(--ds-color-feedback-warning-subtle); /* Warning subtle badge background */
+  --ds-component-badge-warning-subtle-text: var(--ds-color-feedback-warning-text); /* Warning subtle badge text color */
+  --ds-component-badge-warning-subtle-border: var(--ds-color-feedback-warning-border); /* Warning subtle badge border color */
+  --ds-component-badge-warning-solid-background: var(--ds-color-feedback-warning-default); /* Warning solid badge background */
+  --ds-component-badge-warning-solid-text: var(--ds-primitive-color-neutral-900); /* Warning solid badge text color (high contrast dark on amber) */
+  --ds-component-badge-warning-solid-border: transparent; /* Warning solid badge border color */
+  --ds-component-badge-warning-outline-background: transparent; /* Warning outline badge background */
+  --ds-component-badge-warning-outline-text: var(--ds-color-feedback-warning-text); /* Warning outline badge text color */
+  --ds-component-badge-warning-outline-border: var(--ds-color-feedback-warning-border); /* Warning outline badge border color */
+  --ds-component-badge-error-subtle-background: var(--ds-color-feedback-error-subtle); /* Error subtle badge background */
+  --ds-component-badge-error-subtle-text: var(--ds-color-feedback-error-text); /* Error subtle badge text color */
+  --ds-component-badge-error-subtle-border: var(--ds-color-feedback-error-border); /* Error subtle badge border color */
+  --ds-component-badge-error-solid-background: var(--ds-color-feedback-error-solid); /* Error solid badge background */
+  --ds-component-badge-error-solid-text: var(--ds-primitive-color-neutral-0); /* Error solid badge text color */
+  --ds-component-badge-error-solid-border: transparent; /* Error solid badge border color */
+  --ds-component-badge-error-outline-background: transparent; /* Error outline badge background */
+  --ds-component-badge-error-outline-text: var(--ds-color-feedback-error-text); /* Error outline badge text color */
+  --ds-component-badge-error-outline-border: var(--ds-color-feedback-error-border); /* Error outline badge border color */
+  --ds-component-badge-info-subtle-background: var(--ds-color-feedback-info-subtle); /* Info subtle badge background */
+  --ds-component-badge-info-subtle-text: var(--ds-color-feedback-info-text); /* Info subtle badge text color */
+  --ds-component-badge-info-subtle-border: var(--ds-color-feedback-info-border); /* Info subtle badge border color */
+  --ds-component-badge-info-solid-background: var(--ds-color-feedback-info-solid); /* Info solid badge background */
+  --ds-component-badge-info-solid-text: var(--ds-primitive-color-neutral-0); /* Info solid badge text color */
+  --ds-component-badge-info-solid-border: transparent; /* Info solid badge border color */
+  --ds-component-badge-info-outline-background: transparent; /* Info outline badge background */
+  --ds-component-badge-info-outline-text: var(--ds-color-feedback-info-text); /* Info outline badge text color */
+  --ds-component-badge-info-outline-border: var(--ds-color-feedback-info-border); /* Info outline badge border color */
+  --ds-component-button-primary-background-default: var(--ds-color-action-primary-default); /* Primary button fill */
+  --ds-component-button-primary-background-hover: var(--ds-color-action-primary-hover); /* Primary button hover fill */
+  --ds-component-button-primary-background-active: var(--ds-color-action-primary-active); /* Primary button active press fill */
+  --ds-component-button-primary-text-color-default: var(--ds-color-action-primary-text); /* Primary button label text */
+  --ds-component-button-primary-text-color-hover: var(--ds-color-action-primary-text); /* Primary button hover text */
+  --ds-component-button-primary-text-color-active: var(--ds-color-action-primary-text); /* Primary button active press text */
+  --ds-component-button-primary-border-color-default: var(--ds-color-action-primary-default); /* Primary button border */
+  --ds-component-button-primary-border-color-hover: var(--ds-color-action-primary-hover); /* Primary button hover border */
+  --ds-component-button-primary-border-color-active: var(--ds-color-action-primary-active); /* Primary button active press border */
+  --ds-component-button-secondary-background-default: var(--ds-color-action-secondary-default); /* Secondary button neutral fill */
+  --ds-component-button-secondary-background-hover: var(--ds-color-action-secondary-hover); /* Secondary button hover fill */
+  --ds-component-button-secondary-background-active: var(--ds-color-action-secondary-active); /* Secondary button active press fill */
+  --ds-component-button-secondary-text-color-default: var(--ds-color-action-secondary-text); /* Secondary button text */
+  --ds-component-button-secondary-text-color-hover: var(--ds-color-action-secondary-text); /* Secondary button hover text */
+  --ds-component-button-secondary-text-color-active: var(--ds-color-action-secondary-text); /* Secondary button active press text */
+  --ds-component-button-secondary-border-color-default: var(--ds-color-action-secondary-border); /* Secondary button resting border */
+  --ds-component-button-secondary-border-color-hover: var(--ds-color-border-strong); /* Secondary button hover border */
+  --ds-component-button-secondary-border-color-active: var(--ds-color-border-strong); /* Secondary button active press border */
+  --ds-component-button-subtle-background-default: var(--ds-color-background-subtle); /* Subtle button resting background */
+  --ds-component-button-subtle-background-hover: var(--ds-color-action-secondary-hover); /* Subtle button hover background */
+  --ds-component-button-subtle-background-active: var(--ds-color-action-secondary-active); /* Subtle button active press background */
+  --ds-component-button-subtle-text-color-default: var(--ds-color-text-primary); /* Subtle button resting text */
+  --ds-component-button-subtle-text-color-hover: var(--ds-color-text-primary); /* Subtle button hover text */
+  --ds-component-button-subtle-text-color-active: var(--ds-color-text-primary); /* Subtle button active press text */
+  --ds-component-button-subtle-border-color-default: transparent; /* Subtle button border */
+  --ds-component-button-subtle-border-color-hover: transparent; /* Subtle button hover border */
+  --ds-component-button-subtle-border-color-active: transparent; /* Subtle button active press border */
+  --ds-component-button-ghost-background-default: transparent; /* Ghost button transparent resting background */
+  --ds-component-button-ghost-background-hover: var(--ds-color-action-ghost-hover); /* Ghost button hover background */
+  --ds-component-button-ghost-background-active: var(--ds-color-action-ghost-active); /* Ghost button active press background */
+  --ds-component-button-ghost-text-color-default: var(--ds-color-action-ghost-text); /* Ghost button resting text */
+  --ds-component-button-ghost-text-color-hover: var(--ds-color-text-primary); /* Ghost button hover text */
+  --ds-component-button-ghost-text-color-active: var(--ds-color-text-primary); /* Ghost button active press text */
+  --ds-component-button-ghost-border-color-default: transparent; /* Ghost button border */
+  --ds-component-button-ghost-border-color-hover: transparent; /* Ghost button hover border */
+  --ds-component-button-ghost-border-color-active: transparent; /* Ghost button active press border */
+  --ds-component-button-danger-background-default: var(--ds-color-action-destructive-default); /* Danger button destructive red fill */
+  --ds-component-button-danger-background-hover: var(--ds-color-action-destructive-hover); /* Danger button hover fill */
+  --ds-component-button-danger-background-active: var(--ds-color-action-destructive-active); /* Danger button active press fill */
+  --ds-component-button-danger-text-color-default: var(--ds-color-action-destructive-text); /* Danger button label text */
+  --ds-component-button-danger-text-color-hover: var(--ds-color-action-destructive-text); /* Danger button hover text */
+  --ds-component-button-danger-text-color-active: var(--ds-color-action-destructive-text); /* Danger button active press text */
+  --ds-component-button-danger-border-color-default: var(--ds-color-action-destructive-default); /* Danger button border */
+  --ds-component-button-danger-border-color-hover: var(--ds-color-action-destructive-hover); /* Danger button hover border */
+  --ds-component-button-danger-border-color-active: var(--ds-color-action-destructive-active); /* Danger button active press border */
+  --ds-component-button-disabled-background: var(--ds-color-action-disabled-bg); /* Disabled button fill */
+  --ds-component-button-disabled-text-color: var(--ds-color-action-disabled-text); /* Disabled button text */
+  --ds-component-button-disabled-border-color: var(--ds-color-action-disabled-border); /* Disabled button border */
+  --ds-component-button-border-width: var(--ds-primitive-border-width-1); /* Universal button border thickness */
+  --ds-component-button-radius-sm: var(--ds-theme-radius-md); /* Corner radius for sm button */
+  --ds-component-button-radius-md: var(--ds-theme-radius-md); /* Corner radius for md button */
+  --ds-component-button-radius-lg: var(--ds-theme-radius-lg); /* Corner radius for lg button */
+  --ds-component-button-height-sm: var(--ds-primitive-space-32); /* Visual height for sm button (32px / 2rem) */
+  --ds-component-button-height-md: var(--ds-primitive-space-40); /* Visual height for md button (40px / 2.5rem) */
+  --ds-component-button-height-lg: var(--ds-primitive-space-48); /* Visual height for lg button (48px / 3rem) */
+  --ds-component-button-padding-inline-sm: var(--ds-primitive-space-12); /* Horizontal internal padding for sm button */
+  --ds-component-button-padding-inline-md: var(--ds-primitive-space-16); /* Horizontal internal padding for md button */
+  --ds-component-button-padding-inline-lg: var(--ds-primitive-space-24); /* Horizontal internal padding for lg button */
+  --ds-component-button-gap-sm: var(--ds-primitive-space-8); /* Slot gap between icons and label in sm button */
+  --ds-component-button-gap-md: var(--ds-primitive-space-8); /* Slot gap between icons and label in md button */
+  --ds-component-button-gap-lg: var(--ds-primitive-space-12); /* Slot gap between icons and label in lg button */
+  --ds-component-button-icon-size-sm: var(--ds-primitive-space-16); /* Icon bounding box inside sm button (16px) */
+  --ds-component-button-icon-size-md: var(--ds-primitive-space-16); /* Icon bounding box inside md button (16px) */
+  --ds-component-button-icon-size-lg: var(--ds-primitive-space-20); /* Icon bounding box inside lg button (20px) */
+  --ds-component-button-duration: var(--ds-primitive-motion-duration-fast); /* Button interaction transition duration (100ms) */
+  --ds-component-button-easing: var(--ds-primitive-motion-easing-standard); /* Button interaction transition curve */
+  --ds-component-checkbox-indicator-size-sm: var(--ds-primitive-space-16); /* sm checkbox indicator size (16px) */
+  --ds-component-checkbox-indicator-size-md: var(--ds-primitive-space-20); /* md checkbox indicator size (20px) */
+  --ds-component-checkbox-indicator-size-lg: var(--ds-primitive-space-24); /* lg checkbox indicator size (24px) */
+  --ds-component-checkbox-indicator-radius: var(--ds-theme-radius-sm); /* Checkbox corner radius (4px) */
+  --ds-component-checkbox-indicator-border-width: var(--ds-primitive-border-width-1); /* Checkbox indicator border thickness (1px) */
+  --ds-component-checkbox-row-min-height-sm: var(--ds-primitive-space-32); /* sm row min-height (32px hit target) */
+  --ds-component-checkbox-row-min-height-md: var(--ds-primitive-space-40); /* md row min-height (40px hit target) */
+  --ds-component-checkbox-row-min-height-lg: var(--ds-primitive-space-48); /* lg row min-height (48px hit target) */
+  --ds-component-checkbox-background-unchecked: var(--ds-color-surface-default); /* Unchecked checkbox background fill */
+  --ds-component-checkbox-background-checked: var(--ds-color-action-primary-default); /* Checked checkbox background fill */
+  --ds-component-checkbox-background-indeterminate: var(--ds-color-action-primary-default); /* Indeterminate checkbox background fill */
+  --ds-component-checkbox-background-disabled: var(--ds-color-background-disabled); /* Disabled unchecked checkbox background fill */
+  --ds-component-checkbox-background-disabled-checked: var(--ds-color-action-primary-disabled); /* Disabled checked checkbox background fill */
+  --ds-component-checkbox-border-color-unchecked: var(--ds-color-border-control); /* Resting unchecked checkbox border color (WCAG 2.1 SC 1.4.11 compliant) */
+  --ds-component-checkbox-border-color-hover: var(--ds-color-border-control-hover); /* Hover unchecked checkbox border color */
+  --ds-component-checkbox-border-color-checked: var(--ds-color-action-primary-default); /* Checked checkbox border color */
+  --ds-component-checkbox-border-color-indeterminate: var(--ds-color-action-primary-default); /* Indeterminate checkbox border color */
+  --ds-component-checkbox-border-color-invalid: var(--ds-color-border-error); /* Invalid checkbox border color */
+  --ds-component-checkbox-border-color-disabled: var(--ds-color-border-disabled); /* Disabled checkbox border color */
+  --ds-component-checkbox-mark-text-color-default: var(--ds-color-text-on-brand); /* Checkmark and indeterminate dash color */
+  --ds-component-checkbox-mark-text-color-disabled: var(--ds-color-text-disabled); /* Disabled checkmark and dash color */
+  --ds-component-checkbox-duration: var(--ds-primitive-motion-duration-fast); /* State transition duration */
+  --ds-component-checkbox-easing: var(--ds-primitive-motion-easing-standard); /* State transition easing curve */
+  --ds-component-combobox-background-default: var(--ds-color-background-default); /* Default white combobox control background */
+  --ds-component-combobox-background-disabled: var(--ds-color-background-disabled); /* Disabled combobox control background fill */
+  --ds-component-combobox-text-color-default: var(--ds-color-text-primary); /* Combobox input text color */
+  --ds-component-combobox-text-color-disabled: var(--ds-color-text-disabled); /* Disabled combobox input text color */
+  --ds-component-combobox-text-color-placeholder: var(--ds-color-text-tertiary); /* Placeholder text color (WCAG AA compliant) */
+  --ds-component-combobox-border-color-default: var(--ds-color-border-control); /* Default resting combobox border color (WCAG 2.1 SC 1.4.11 compliant >= 3:1) */
+  --ds-component-combobox-border-color-hover: var(--ds-color-border-control-hover); /* Combobox hover border color (>= 3:1) */
+  --ds-component-combobox-border-color-invalid: var(--ds-color-border-error); /* Combobox error/invalid border color */
+  --ds-component-combobox-border-color-disabled: var(--ds-color-border-disabled); /* Disabled combobox border color */
+  --ds-component-combobox-border-width: var(--ds-primitive-border-width-1); /* Combobox border thickness */
+  --ds-component-combobox-min-height-sm: var(--ds-primitive-space-32); /* sm combobox control nominal min-height (32px) */
+  --ds-component-combobox-min-height-md: var(--ds-primitive-space-40); /* md combobox control nominal baseline min-height (40px) */
+  --ds-component-combobox-min-height-lg: var(--ds-primitive-space-48); /* lg combobox control nominal min-height (48px) */
+  --ds-component-combobox-padding-inline-start-sm: var(--ds-primitive-space-12); /* sm combobox start horizontal padding (12px) */
+  --ds-component-combobox-padding-inline-start-md: var(--ds-primitive-space-16); /* md combobox start horizontal padding (16px) */
+  --ds-component-combobox-padding-inline-start-lg: var(--ds-primitive-space-16); /* lg combobox start horizontal padding (16px) */
+  --ds-component-combobox-padding-inline-end-sm: var(--ds-primitive-space-32); /* sm combobox end horizontal padding reserving room for chevron (32px) */
+  --ds-component-combobox-padding-inline-end-md: var(--ds-primitive-space-40); /* md combobox end horizontal padding reserving room for chevron (40px) */
+  --ds-component-combobox-padding-inline-end-lg: var(--ds-primitive-space-48); /* lg combobox end horizontal padding reserving room for chevron (48px) */
+  --ds-component-combobox-padding-block-sm: var(--ds-primitive-space-4); /* sm combobox vertical padding (4px) */
+  --ds-component-combobox-padding-block-md: var(--ds-primitive-space-4); /* md combobox vertical padding (4px) */
+  --ds-component-combobox-padding-block-lg: var(--ds-primitive-space-8); /* lg combobox vertical padding (8px) */
+  --ds-component-combobox-radius-sm: var(--ds-theme-radius-sm); /* sm combobox control corner radius (4px) */
+  --ds-component-combobox-radius-md: var(--ds-theme-radius-md); /* md combobox control corner radius (8px) */
+  --ds-component-combobox-radius-lg: var(--ds-theme-radius-md); /* lg combobox control corner radius (8px) */
+  --ds-component-combobox-chevron-size-sm: var(--ds-primitive-space-16); /* sm chevron dimension (16px) */
+  --ds-component-combobox-chevron-size-md: var(--ds-primitive-space-16); /* md chevron dimension (16px) */
+  --ds-component-combobox-chevron-size-lg: var(--ds-primitive-space-20); /* lg chevron dimension (20px) */
+  --ds-component-combobox-chevron-offset-inline-end-sm: var(--ds-primitive-space-8); /* sm chevron distance from inline end (8px) */
+  --ds-component-combobox-chevron-offset-inline-end-md: var(--ds-primitive-space-12); /* md chevron distance from inline end (12px) */
+  --ds-component-combobox-chevron-offset-inline-end-lg: var(--ds-primitive-space-12); /* lg chevron distance from inline end (12px) */
+  --ds-component-combobox-chevron-text-color-default: var(--ds-color-text-secondary); /* Resting chevron stroke color */
+  --ds-component-combobox-chevron-text-color-disabled: var(--ds-color-text-disabled); /* Disabled chevron stroke color */
+  --ds-component-combobox-popup-background: var(--ds-color-background-default); /* Popup listbox surface fill */
+  --ds-component-combobox-popup-border-color: var(--ds-color-border-control); /* Popup listbox border boundary (>= 3:1) */
+  --ds-component-combobox-popup-radius: var(--ds-theme-radius-md); /* Popup container corner radius (8px) */
+  --ds-component-combobox-popup-offset: var(--ds-primitive-space-4); /* Vertical gap between control and popup container (4px) */
+  --ds-component-combobox-popup-viewport-padding: var(--ds-primitive-space-8); /* Minimum safety padding from viewport boundaries (8px) */
+  --ds-component-combobox-popup-max-height: 16rem; /* Nominal popup viewport capacity constraint (256px / 16rem) */
+  --ds-component-combobox-popup-shadow: var(--ds-theme-elevation-medium); /* Popup floating elevation shadow */
+  --ds-component-combobox-popup-z-index: var(--ds-primitive-z-index-dropdown); /* Popup stacking context layer (1000) */
+  --ds-component-combobox-option-min-height-sm: var(--ds-primitive-space-32); /* sm option min-height (32px) */
+  --ds-component-combobox-option-min-height-md: var(--ds-primitive-space-40); /* md option min-height (40px) */
+  --ds-component-combobox-option-min-height-lg: var(--ds-primitive-space-48); /* lg option min-height (48px) */
+  --ds-component-combobox-option-padding-inline-sm: var(--ds-primitive-space-12); /* sm option horizontal padding (12px) */
+  --ds-component-combobox-option-padding-inline-md: var(--ds-primitive-space-16); /* md option horizontal padding (16px) */
+  --ds-component-combobox-option-padding-inline-lg: var(--ds-primitive-space-16); /* lg option horizontal padding (16px) */
+  --ds-component-combobox-option-padding-block-sm: var(--ds-primitive-space-4); /* sm option vertical padding (4px) */
+  --ds-component-combobox-option-padding-block-md: var(--ds-primitive-space-8); /* md option vertical padding (8px) */
+  --ds-component-combobox-option-padding-block-lg: var(--ds-primitive-space-12); /* lg option vertical padding (12px) */
+  --ds-component-combobox-option-background-default: var(--ds-color-background-default); /* Default resting option background */
+  --ds-component-combobox-option-background-active: var(--ds-color-background-subtle); /* Keyboard active / hovered option background */
+  --ds-component-combobox-option-background-selected: var(--ds-color-surface-brand-subtle); /* Selected option background fill */
+  --ds-component-combobox-option-text-color-default: var(--ds-color-text-primary); /* Default option label text color */
+  --ds-component-combobox-option-text-color-selected: var(--ds-theme-brand-primary); /* Selected option label text color (Airdata Green #16610E) */
+  --ds-component-combobox-option-text-color-disabled: var(--ds-color-text-disabled); /* Disabled option label text color */
+  --ds-component-combobox-option-active-ring-color: var(--ds-color-border-control-hover); /* Active option 2px inset indicator ring color */
+  --ds-component-combobox-option-active-ring-width: var(--ds-primitive-border-width-2); /* Active option inset ring thickness (2px) */
+  --ds-component-combobox-option-check-size: var(--ds-primitive-space-16); /* Selected trailing checkmark icon size (16px) */
+  --ds-component-combobox-option-check-color: var(--ds-theme-brand-primary); /* Selected checkmark stroke color (#16610E) */
+  --ds-component-combobox-empty-text-color: var(--ds-color-text-tertiary); /* Informational empty results message text color */
+  --ds-component-combobox-empty-padding-block: var(--ds-primitive-space-16); /* Empty state vertical padding (16px) */
+  --ds-component-combobox-empty-padding-inline: var(--ds-primitive-space-16); /* Empty state horizontal padding (16px) */
+  --ds-component-combobox-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration (100ms) */
+  --ds-component-combobox-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-field-shell-label-gap: var(--ds-primitive-space-4); /* Internal gap between label and control (4px) */
+  --ds-component-field-shell-feedback-gap: var(--ds-primitive-space-4); /* Internal gap between control and helper/error feedback (4px) */
+  --ds-component-field-shell-label-text-color: var(--ds-color-text-secondary); /* Internal field label text color */
+  --ds-component-field-shell-helper-text-color: var(--ds-color-text-tertiary); /* Internal field helper hint text color */
+  --ds-component-field-shell-error-text-color: var(--ds-color-text-error); /* Internal field error validation text color */
+  --ds-component-icon-button-primary-background-default: var(--ds-color-action-primary-default);
+  --ds-component-icon-button-primary-background-hover: var(--ds-color-action-primary-hover);
+  --ds-component-icon-button-primary-background-active: var(--ds-color-action-primary-active);
+  --ds-component-icon-button-primary-text-color-default: var(--ds-color-action-primary-text);
+  --ds-component-icon-button-primary-text-color-hover: var(--ds-color-action-primary-text);
+  --ds-component-icon-button-primary-text-color-active: var(--ds-color-action-primary-text);
+  --ds-component-icon-button-primary-border-color-default: var(--ds-color-action-primary-default);
+  --ds-component-icon-button-primary-border-color-hover: var(--ds-color-action-primary-hover);
+  --ds-component-icon-button-primary-border-color-active: var(--ds-color-action-primary-active);
+  --ds-component-icon-button-secondary-background-default: var(--ds-color-action-secondary-default);
+  --ds-component-icon-button-secondary-background-hover: var(--ds-color-action-secondary-hover);
+  --ds-component-icon-button-secondary-background-active: var(--ds-color-action-secondary-active);
+  --ds-component-icon-button-secondary-text-color-default: var(--ds-color-action-secondary-text);
+  --ds-component-icon-button-secondary-text-color-hover: var(--ds-color-action-secondary-text);
+  --ds-component-icon-button-secondary-text-color-active: var(--ds-color-action-secondary-text);
+  --ds-component-icon-button-secondary-border-color-default: var(--ds-color-action-secondary-border);
+  --ds-component-icon-button-secondary-border-color-hover: var(--ds-color-border-strong);
+  --ds-component-icon-button-secondary-border-color-active: var(--ds-color-border-strong);
+  --ds-component-icon-button-subtle-background-default: var(--ds-color-background-subtle);
+  --ds-component-icon-button-subtle-background-hover: var(--ds-color-action-secondary-hover);
+  --ds-component-icon-button-subtle-background-active: var(--ds-color-action-secondary-active);
+  --ds-component-icon-button-subtle-text-color-default: var(--ds-color-text-primary);
+  --ds-component-icon-button-subtle-text-color-hover: var(--ds-color-text-primary);
+  --ds-component-icon-button-subtle-text-color-active: var(--ds-color-text-primary);
+  --ds-component-icon-button-subtle-border-color-default: transparent;
+  --ds-component-icon-button-subtle-border-color-hover: transparent;
+  --ds-component-icon-button-subtle-border-color-active: transparent;
+  --ds-component-icon-button-ghost-background-default: transparent;
+  --ds-component-icon-button-ghost-background-hover: var(--ds-color-action-ghost-hover);
+  --ds-component-icon-button-ghost-background-active: var(--ds-color-action-ghost-active);
+  --ds-component-icon-button-ghost-text-color-default: var(--ds-color-action-ghost-text);
+  --ds-component-icon-button-ghost-text-color-hover: var(--ds-color-text-primary);
+  --ds-component-icon-button-ghost-text-color-active: var(--ds-color-text-primary);
+  --ds-component-icon-button-ghost-border-color-default: transparent;
+  --ds-component-icon-button-ghost-border-color-hover: transparent;
+  --ds-component-icon-button-ghost-border-color-active: transparent;
+  --ds-component-icon-button-danger-background-default: var(--ds-color-action-destructive-default);
+  --ds-component-icon-button-danger-background-hover: var(--ds-color-action-destructive-hover);
+  --ds-component-icon-button-danger-background-active: var(--ds-color-action-destructive-active);
+  --ds-component-icon-button-danger-text-color-default: var(--ds-color-action-destructive-text);
+  --ds-component-icon-button-danger-text-color-hover: var(--ds-color-action-destructive-text);
+  --ds-component-icon-button-danger-text-color-active: var(--ds-color-action-destructive-text);
+  --ds-component-icon-button-danger-border-color-default: var(--ds-color-action-destructive-default);
+  --ds-component-icon-button-danger-border-color-hover: var(--ds-color-action-destructive-hover);
+  --ds-component-icon-button-danger-border-color-active: var(--ds-color-action-destructive-active);
+  --ds-component-icon-button-disabled-background: var(--ds-color-action-disabled-bg);
+  --ds-component-icon-button-disabled-text-color: var(--ds-color-action-disabled-text);
+  --ds-component-icon-button-disabled-border-color: var(--ds-color-action-disabled-border);
+  --ds-component-icon-button-border-width: var(--ds-primitive-border-width-1);
+  --ds-component-icon-button-radius-sm: var(--ds-theme-radius-md);
+  --ds-component-icon-button-radius-md: var(--ds-theme-radius-md);
+  --ds-component-icon-button-radius-lg: var(--ds-theme-radius-lg);
+  --ds-component-icon-button-size-sm: var(--ds-primitive-space-32); /* Square dimension for sm icon button (32×32px) */
+  --ds-component-icon-button-size-md: var(--ds-primitive-space-40); /* Square dimension for md icon button (40×40px) */
+  --ds-component-icon-button-size-lg: var(--ds-primitive-space-48); /* Square dimension for lg icon button (48×48px) */
+  --ds-component-icon-button-icon-size-sm: var(--ds-primitive-space-16); /* Icon bounding box inside sm icon button (16px) */
+  --ds-component-icon-button-icon-size-md: var(--ds-primitive-space-20); /* Icon bounding box inside md icon button (20px) */
+  --ds-component-icon-button-icon-size-lg: var(--ds-primitive-space-24); /* Icon bounding box inside lg icon button (24px) */
+  --ds-component-icon-button-duration: var(--ds-primitive-motion-duration-fast);
+  --ds-component-icon-button-easing: var(--ds-primitive-motion-easing-standard);
+  --ds-component-input-background-default: var(--ds-color-background-default); /* Default white input background */
+  --ds-component-input-background-disabled: var(--ds-color-background-disabled); /* Disabled input background fill */
+  --ds-component-input-background-readonly: var(--ds-color-background-subtle); /* Readonly input background fill */
+  --ds-component-input-text-color-default: var(--ds-color-text-primary); /* Entered input text color */
+  --ds-component-input-text-color-disabled: var(--ds-color-text-disabled); /* Disabled input text color */
+  --ds-component-input-placeholder-text-color: var(--ds-color-text-tertiary); /* Subordinate placeholder text color (WCAG AA compliant) */
+  --ds-component-input-border-color-default: var(--ds-color-border-control); /* Default resting input border color (WCAG 2.1 SC 1.4.11 compliant) */
+  --ds-component-input-border-color-hover: var(--ds-color-border-control-hover); /* Input hover border color */
+  --ds-component-input-border-color-invalid: var(--ds-color-border-error); /* Input error/invalid border color */
+  --ds-component-input-border-color-disabled: var(--ds-color-border-disabled); /* Disabled input border color */
+  --ds-component-input-border-color-readonly: var(--ds-color-border-default); /* Readonly input border color */
+  --ds-component-input-border-width: var(--ds-primitive-border-width-1); /* Input border thickness */
+  --ds-component-input-min-height-sm: var(--ds-primitive-space-32); /* sm input nominal min-height (32px) */
+  --ds-component-input-min-height-md: var(--ds-primitive-space-40); /* md input nominal baseline min-height (40px) */
+  --ds-component-input-min-height-lg: var(--ds-primitive-space-48); /* lg input nominal min-height (48px) */
+  --ds-component-input-padding-inline-sm: var(--ds-primitive-space-12); /* sm input horizontal padding (12px) */
+  --ds-component-input-padding-inline-md: var(--ds-primitive-space-16); /* md input horizontal padding (16px) */
+  --ds-component-input-padding-inline-lg: var(--ds-primitive-space-16); /* lg input horizontal padding (16px) */
+  --ds-component-input-padding-block-sm: var(--ds-primitive-space-4); /* sm input vertical padding (4px) */
+  --ds-component-input-padding-block-md: var(--ds-primitive-space-8); /* md input vertical padding (8px) */
+  --ds-component-input-padding-block-lg: var(--ds-primitive-space-12); /* lg input vertical padding (12px) */
+  --ds-component-input-radius-sm: var(--ds-theme-radius-sm); /* sm input corner radius (4px) */
+  --ds-component-input-radius-md: var(--ds-theme-radius-md); /* md input corner radius (8px) */
+  --ds-component-input-radius-lg: var(--ds-theme-radius-md); /* lg input corner radius (8px) */
+  --ds-component-input-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration */
+  --ds-component-input-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-progress-track-background: var(--ds-color-background-muted); /* Passive progress track background (neutral-200) */
+  --ds-component-progress-track-radius: var(--ds-theme-radius-full); /* Progress bar track border radius */
+  --ds-component-progress-size-sm-height: 0.25rem; /* Compact progress bar height (4px) */
+  --ds-component-progress-size-md-height: 0.5rem; /* Standard progress bar height (8px) */
+  --ds-component-progress-size-lg-height: 0.75rem; /* Large prominent progress bar height (12px) */
+  --ds-component-progress-fill-brand: var(--ds-theme-brand-primary); /* Brand primary progress fill (Airdata green) */
+  --ds-component-progress-fill-success: var(--ds-color-feedback-success-default); /* Success state progress fill (emerald-600) */
+  --ds-component-progress-fill-warning: var(--ds-color-feedback-warning-default); /* Warning state progress fill (amber-500) */
+  --ds-component-progress-fill-error: var(--ds-color-feedback-error-default); /* Error state progress fill (rose-600) */
+  --ds-component-progress-label-text-color: var(--ds-color-text-primary); /* Progress label text color */
+  --ds-component-progress-label-font-size: var(--ds-primitive-font-size-sm); /* Progress label font size (14px) */
+  --ds-component-progress-label-font-weight: var(--ds-primitive-font-weight-medium); /* Progress label font weight (500) */
+  --ds-component-progress-label-gap: var(--ds-primitive-space-8); /* Gap between progress label and bar (8px) */
+  --ds-component-progress-value-text-color: var(--ds-color-text-secondary); /* Progress percentage value text color */
+  --ds-component-progress-value-font-size: var(--ds-primitive-font-size-sm); /* Progress percentage value font size (14px) */
+  --ds-component-radio-indicator-size-sm: var(--ds-primitive-space-16); /* sm radio indicator outer size (16px) */
+  --ds-component-radio-indicator-size-md: var(--ds-primitive-space-20); /* md radio indicator outer size (20px) */
+  --ds-component-radio-indicator-size-lg: var(--ds-primitive-space-24); /* lg radio indicator outer size (24px) */
+  --ds-component-radio-indicator-radius: var(--ds-theme-radius-full); /* Radio outer circular radius */
+  --ds-component-radio-indicator-border-width: var(--ds-primitive-border-width-1); /* Radio indicator border thickness (1px) */
+  --ds-component-radio-dot-size-sm: var(--ds-primitive-space-8); /* sm radio inner dot size (8px) */
+  --ds-component-radio-dot-size-md: var(--ds-primitive-space-8); /* md radio inner dot size (8px) */
+  --ds-component-radio-dot-size-lg: var(--ds-primitive-space-12); /* lg radio inner dot size (12px) */
+  --ds-component-radio-dot-radius: var(--ds-theme-radius-full); /* Radio inner dot circular radius */
+  --ds-component-radio-dot-color-checked: var(--ds-color-action-primary-default); /* Checked radio inner dot color */
+  --ds-component-radio-dot-color-disabled: var(--ds-color-text-disabled); /* Disabled checked radio inner dot color */
+  --ds-component-radio-row-min-height-sm: var(--ds-primitive-space-32); /* sm row min-height (32px hit target) */
+  --ds-component-radio-row-min-height-md: var(--ds-primitive-space-40); /* md row min-height (40px hit target) */
+  --ds-component-radio-row-min-height-lg: var(--ds-primitive-space-48); /* lg row min-height (48px hit target) */
+  --ds-component-radio-background-unchecked: var(--ds-color-surface-default); /* Unchecked radio background fill */
+  --ds-component-radio-background-checked: var(--ds-color-surface-default); /* Checked radio background fill */
+  --ds-component-radio-background-disabled: var(--ds-color-background-disabled); /* Disabled radio background fill */
+  --ds-component-radio-border-color-unchecked: var(--ds-color-border-control); /* Resting unchecked radio border color (WCAG 2.1 SC 1.4.11 compliant) */
+  --ds-component-radio-border-color-hover: var(--ds-color-border-control-hover); /* Hover unchecked radio border color */
+  --ds-component-radio-border-color-checked: var(--ds-color-action-primary-default); /* Checked radio border color */
+  --ds-component-radio-border-color-disabled: var(--ds-color-border-disabled); /* Disabled radio border color */
+  --ds-component-radio-duration: var(--ds-primitive-motion-duration-fast); /* State transition duration */
+  --ds-component-radio-easing: var(--ds-primitive-motion-easing-standard); /* State transition easing curve */
+  --ds-component-select-background-default: var(--ds-color-background-default); /* Default white select background */
+  --ds-component-select-background-disabled: var(--ds-color-background-disabled); /* Disabled select background fill */
+  --ds-component-select-text-color-default: var(--ds-color-text-primary); /* Selected select text color */
+  --ds-component-select-text-color-disabled: var(--ds-color-text-disabled); /* Disabled select text color */
+  --ds-component-select-border-color-default: var(--ds-color-border-control); /* Default resting select border color (WCAG 2.1 SC 1.4.11 compliant) */
+  --ds-component-select-border-color-hover: var(--ds-color-border-control-hover); /* Select hover border color */
+  --ds-component-select-border-color-invalid: var(--ds-color-border-error); /* Select error/invalid border color */
+  --ds-component-select-border-color-disabled: var(--ds-color-border-disabled); /* Disabled select border color */
+  --ds-component-select-border-width: var(--ds-primitive-border-width-1); /* Select border thickness */
+  --ds-component-select-min-height-sm: var(--ds-primitive-space-32); /* sm select nominal min-height (32px) */
+  --ds-component-select-min-height-md: var(--ds-primitive-space-40); /* md select nominal baseline min-height (40px) */
+  --ds-component-select-min-height-lg: var(--ds-primitive-space-48); /* lg select nominal min-height (48px) */
+  --ds-component-select-padding-inline-start-sm: var(--ds-primitive-space-12); /* sm select start horizontal padding (12px) */
+  --ds-component-select-padding-inline-start-md: var(--ds-primitive-space-16); /* md select start horizontal padding (16px) */
+  --ds-component-select-padding-inline-start-lg: var(--ds-primitive-space-16); /* lg select start horizontal padding (16px) */
+  --ds-component-select-padding-inline-end-sm: var(--ds-primitive-space-32); /* sm select end horizontal padding reserving room for chevron (32px) */
+  --ds-component-select-padding-inline-end-md: var(--ds-primitive-space-40); /* md select end horizontal padding reserving room for chevron (40px) */
+  --ds-component-select-padding-inline-end-lg: var(--ds-primitive-space-48); /* lg select end horizontal padding reserving room for chevron (48px) */
+  --ds-component-select-padding-block-sm: var(--ds-primitive-space-4); /* sm select vertical padding (4px) */
+  --ds-component-select-padding-block-md: var(--ds-primitive-space-4); /* md select vertical padding (4px) */
+  --ds-component-select-padding-block-lg: var(--ds-primitive-space-8); /* lg select vertical padding (8px) */
+  --ds-component-select-radius-sm: var(--ds-theme-radius-sm); /* sm select corner radius (4px) */
+  --ds-component-select-radius-md: var(--ds-theme-radius-md); /* md select corner radius (8px) */
+  --ds-component-select-radius-lg: var(--ds-theme-radius-md); /* lg select corner radius (8px) */
+  --ds-component-select-chevron-size-sm: var(--ds-primitive-space-16); /* sm chevron dimension (16px) */
+  --ds-component-select-chevron-size-md: var(--ds-primitive-space-16); /* md chevron dimension (16px) */
+  --ds-component-select-chevron-size-lg: var(--ds-primitive-space-20); /* lg chevron dimension (20px) */
+  --ds-component-select-chevron-offset-inline-end-sm: var(--ds-primitive-space-8); /* sm chevron distance from inline end (8px) */
+  --ds-component-select-chevron-offset-inline-end-md: var(--ds-primitive-space-12); /* md chevron distance from inline end (12px) */
+  --ds-component-select-chevron-offset-inline-end-lg: var(--ds-primitive-space-12); /* lg chevron distance from inline end (12px) */
+  --ds-component-select-chevron-text-color-default: var(--ds-color-text-secondary); /* Resting chevron stroke color */
+  --ds-component-select-chevron-text-color-disabled: var(--ds-color-text-disabled); /* Disabled chevron stroke color */
+  --ds-component-select-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration */
+  --ds-component-select-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-selection-shell-gap-sm: var(--ds-primitive-space-8); /* sm gap between control indicator and label content (8px) */
+  --ds-component-selection-shell-gap-md: var(--ds-primitive-space-8); /* md gap between control indicator and label content (8px) */
+  --ds-component-selection-shell-gap-lg: var(--ds-primitive-space-12); /* lg gap between control indicator and label content (12px) */
+  --ds-component-selection-shell-row-min-height-sm: var(--ds-primitive-space-32); /* sm selection row min-height (32px hit target) */
+  --ds-component-selection-shell-row-min-height-md: var(--ds-primitive-space-40); /* md selection row min-height (40px hit target) */
+  --ds-component-selection-shell-row-min-height-lg: var(--ds-primitive-space-48); /* lg selection row min-height (48px hit target) */
+  --ds-component-selection-shell-feedback-gap: var(--ds-primitive-space-4); /* Internal gap between label and helper/error feedback (4px) */
+  --ds-component-selection-shell-label-text-color-default: var(--ds-color-text-primary); /* Selection label text color */
+  --ds-component-selection-shell-label-text-color-disabled: var(--ds-color-text-disabled); /* Disabled selection label text color */
+  --ds-component-selection-shell-helper-text-color-default: var(--ds-color-text-tertiary); /* Selection helper hint text color */
+  --ds-component-selection-shell-helper-text-color-disabled: var(--ds-color-text-disabled); /* Disabled selection helper hint text color */
+  --ds-component-selection-shell-error-text-color: var(--ds-color-text-error); /* Selection error text color */
+  --ds-component-spinner-color-indicator: var(--ds-theme-brand-primary); /* Active spinning segment color (Airdata brand green) */
+  --ds-component-spinner-color-track: var(--ds-color-border-default); /* Passive background track ring color */
+  --ds-component-spinner-color-label: var(--ds-color-text-secondary); /* Loading label text color */
+  --ds-component-spinner-size-sm-dimension: 1rem; /* Small spinner diameter (16px) */
+  --ds-component-spinner-size-sm-stroke: 2px; /* Small spinner stroke width (2px) */
+  --ds-component-spinner-size-md-dimension: 1.5rem; /* Medium standard spinner diameter (24px) */
+  --ds-component-spinner-size-md-stroke: 2.5px; /* Medium standard spinner stroke width (2.5px) */
+  --ds-component-spinner-size-lg-dimension: 2.25rem; /* Large prominent spinner diameter (36px) */
+  --ds-component-spinner-size-lg-stroke: 3px; /* Large prominent spinner stroke width (3px) */
+  --ds-component-spinner-label-font-size: var(--ds-primitive-font-size-sm); /* Spinner status label font size (14px) */
+  --ds-component-spinner-label-font-weight: var(--ds-primitive-font-weight-regular); /* Spinner status label font weight (400) */
+  --ds-component-spinner-label-gap: var(--ds-primitive-space-8); /* Gap between spinner and label text (8px) */
+  --ds-component-spinner-animation-duration: 750ms; /* Full 360-degree rotation cycle duration */
+  --ds-component-switch-track-width-sm: var(--ds-primitive-space-32); /* sm switch track width (32px) */
+  --ds-component-switch-track-width-md: var(--ds-primitive-space-40); /* md switch track width (40px) */
+  --ds-component-switch-track-width-lg: var(--ds-primitive-space-48); /* lg switch track width (48px) */
+  --ds-component-switch-track-height-sm: var(--ds-primitive-space-16); /* sm switch track height (16px) */
+  --ds-component-switch-track-height-md: var(--ds-primitive-space-20); /* md switch track height (20px) */
+  --ds-component-switch-track-height-lg: var(--ds-primitive-space-24); /* lg switch track height (24px) */
+  --ds-component-switch-track-radius: var(--ds-theme-radius-full); /* Switch track pill radius */
+  --ds-component-switch-track-background-off: var(--ds-color-background-control-off); /* Off/resting switch track background (WCAG 2.1 SC 1.4.11 compliant) */
+  --ds-component-switch-track-background-on: var(--ds-color-action-primary-default); /* On/active switch track background */
+  --ds-component-switch-track-background-disabled-off: var(--ds-color-background-disabled); /* Disabled off switch track background */
+  --ds-component-switch-track-background-disabled-on: var(--ds-color-action-primary-disabled); /* Disabled on switch track background */
+  --ds-component-switch-track-border-color-invalid: var(--ds-color-border-error); /* Invalid switch track border/outline */
+  --ds-component-switch-thumb-size-sm: var(--ds-primitive-space-12); /* sm switch thumb size (12px) */
+  --ds-component-switch-thumb-size-md: var(--ds-primitive-space-16); /* md switch thumb size (16px) */
+  --ds-component-switch-thumb-size-lg: var(--ds-primitive-space-20); /* lg switch thumb size (20px) */
+  --ds-component-switch-thumb-radius: var(--ds-theme-radius-full); /* Switch thumb circular radius */
+  --ds-component-switch-thumb-background-default: var(--ds-color-surface-default); /* Switch thumb background */
+  --ds-component-switch-thumb-background-disabled: var(--ds-color-surface-default); /* Disabled switch thumb background */
+  --ds-component-switch-thumb-offset: var(--ds-primitive-space-2); /* Switch thumb resting inset (2px) */
+  --ds-component-switch-thumb-shadow: var(--ds-theme-elevation-low); /* Switch thumb resting elevation shadow */
+  --ds-component-switch-thumb-travel-sm: var(--ds-primitive-space-16); /* sm thumb travel distance (16px) */
+  --ds-component-switch-thumb-travel-md: var(--ds-primitive-space-20); /* md thumb travel distance (20px) */
+  --ds-component-switch-thumb-travel-lg: var(--ds-primitive-space-24); /* lg thumb travel distance (24px) */
+  --ds-component-switch-row-min-height-sm: var(--ds-primitive-space-32); /* sm row min-height (32px hit target) */
+  --ds-component-switch-row-min-height-md: var(--ds-primitive-space-40); /* md row min-height (40px hit target) */
+  --ds-component-switch-row-min-height-lg: var(--ds-primitive-space-48); /* lg row min-height (48px hit target) */
+  --ds-component-switch-duration: var(--ds-primitive-motion-duration-fast); /* Switch thumb and track transition duration */
+  --ds-component-switch-easing: var(--ds-primitive-motion-easing-standard); /* Switch transition easing curve */
+  --ds-component-textarea-background-default: var(--ds-color-background-default); /* Default white textarea background */
+  --ds-component-textarea-background-disabled: var(--ds-color-background-disabled); /* Disabled textarea background fill */
+  --ds-component-textarea-background-readonly: var(--ds-color-background-subtle); /* Readonly textarea background fill */
+  --ds-component-textarea-text-color-default: var(--ds-color-text-primary); /* Entered textarea text color */
+  --ds-component-textarea-text-color-disabled: var(--ds-color-text-disabled); /* Disabled textarea text color */
+  --ds-component-textarea-placeholder-text-color: var(--ds-color-text-tertiary); /* Subordinate placeholder text color (WCAG AA compliant) */
+  --ds-component-textarea-border-color-default: var(--ds-color-border-control); /* Default resting textarea border color (WCAG 2.1 SC 1.4.11 compliant) */
+  --ds-component-textarea-border-color-hover: var(--ds-color-border-control-hover); /* Textarea hover border color */
+  --ds-component-textarea-border-color-invalid: var(--ds-color-border-error); /* Textarea error/invalid border color */
+  --ds-component-textarea-border-color-disabled: var(--ds-color-border-disabled); /* Disabled textarea border color */
+  --ds-component-textarea-border-color-readonly: var(--ds-color-border-default); /* Readonly textarea border color */
+  --ds-component-textarea-border-width: var(--ds-primitive-border-width-1); /* Textarea border thickness */
+  --ds-component-textarea-min-height-sm: var(--ds-primitive-space-64); /* sm textarea min-height (64px, ~2-3 rows) */
+  --ds-component-textarea-min-height-md: var(--ds-primitive-space-80); /* md textarea min-height (80px, ~3-4 rows baseline) */
+  --ds-component-textarea-min-height-lg: var(--ds-primitive-space-96); /* lg textarea min-height (96px, ~4-5 rows) */
+  --ds-component-textarea-padding-inline-sm: var(--ds-primitive-space-12); /* sm textarea horizontal padding (12px) */
+  --ds-component-textarea-padding-inline-md: var(--ds-primitive-space-16); /* md textarea horizontal padding (16px) */
+  --ds-component-textarea-padding-inline-lg: var(--ds-primitive-space-16); /* lg textarea horizontal padding (16px) */
+  --ds-component-textarea-padding-block-sm: var(--ds-primitive-space-8); /* sm textarea vertical padding (8px) */
+  --ds-component-textarea-padding-block-md: var(--ds-primitive-space-12); /* md textarea vertical padding (12px) */
+  --ds-component-textarea-padding-block-lg: var(--ds-primitive-space-16); /* lg textarea vertical padding (16px) */
+  --ds-component-textarea-radius-sm: var(--ds-theme-radius-sm); /* sm textarea corner radius (4px) */
+  --ds-component-textarea-radius-md: var(--ds-theme-radius-md); /* md textarea corner radius (8px) */
+  --ds-component-textarea-radius-lg: var(--ds-theme-radius-md); /* lg textarea corner radius (8px) */
+  --ds-component-textarea-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration */
+  --ds-component-textarea-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+}

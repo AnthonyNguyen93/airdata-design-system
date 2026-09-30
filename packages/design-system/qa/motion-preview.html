@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Motion Foundation QA Fixture (Phase 01H)</title>
+  <link rel="stylesheet" href="../dist/css/primitives.css">
+  <link rel="stylesheet" href="../dist/css/themes.css">
+  <link rel="stylesheet" href="../dist/css/semantic.css">
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <style>
+    /* NON-PRODUCTION VISUAL QA STYLES ONLY */
+    /* Demonstrates abstract geometric motion blocks. NO production UI components. */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      padding: var(--ds-primitive-space-40, 2.5rem);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--ds-primitive-space-2, 0.125rem) var(--ds-primitive-space-8, 0.5rem);
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+      color: var(--ds-color-text-secondary, #475569);
+      margin-bottom: var(--ds-primitive-space-8, 0.5rem);
+    }
+
+    h1 {
+      font-size: var(--ds-primitive-font-size-3xl, 2rem);
+      font-weight: var(--ds-primitive-font-weight-bold, 700);
+      margin-bottom: var(--ds-primitive-space-8, 0.5rem);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .subtitle {
+      color: var(--ds-color-text-secondary, #475569);
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      max-width: 860px;
+      margin-bottom: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ds-primitive-space-12, 0.75rem);
+      align-items: center;
+      background-color: var(--ds-color-background-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      padding: var(--ds-primitive-space-16, 1rem);
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+    }
+
+    .control-btn {
+      font-family: inherit;
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      font-weight: var(--ds-primitive-font-weight-medium, 500);
+      padding: var(--ds-primitive-space-8, 0.5rem) var(--ds-primitive-space-16, 1rem);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      cursor: pointer;
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      background-color: var(--ds-color-background-default, #FFFFFF);
+      color: var(--ds-color-text-primary, #0F172A);
+      transition: background-color var(--ds-primitive-motion-duration-fast, 100ms) var(--ds-primitive-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1)),
+                  border-color var(--ds-primitive-motion-duration-fast, 100ms) var(--ds-primitive-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1));
+    }
+
+    .control-btn:hover {
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+    }
+
+    .control-btn.active-btn {
+      background-color: var(--ds-color-action-primary-default, #16610E);
+      color: var(--ds-color-text-inverse, #FFFFFF);
+      border-color: var(--ds-color-action-primary-default, #16610E);
+    }
+
+    .section {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-default, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 12px);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    .section-header {
+      margin-bottom: var(--ds-primitive-space-20, 1.25rem);
+      padding-bottom: var(--ds-primitive-space-12, 0.75rem);
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+    }
+
+    .section-title {
+      font-size: var(--ds-primitive-font-size-lg, 1.125rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      color: var(--ds-color-text-primary, #0F172A);
+      margin-bottom: var(--ds-primitive-space-4, 0.25rem);
+    }
+
+    .section-desc {
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    /* Motion Grid Comparison */
+    .motion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--ds-primitive-space-20, 1.25rem);
+    }
+
+    .motion-card {
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      padding: var(--ds-primitive-space-16, 1rem);
+    }
+
+    .motion-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+    }
+
+    .motion-token-name {
+      font-family: var(--ds-theme-typography-family-mono, monospace);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      color: var(--ds-color-action-primary-default, #16610E);
+    }
+
+    .motion-token-val {
+      font-family: var(--ds-theme-typography-family-mono, monospace);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .motion-arena {
+      position: relative;
+      height: 96px;
+      background-color: var(--ds-primitive-color-neutral-0, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+      display: flex;
+      align-items: center;
+      padding: var(--ds-primitive-space-16, 1rem);
+      overflow: hidden;
+    }
+
+    /* ABSTRACT GEOMETRIC BLOCKS ONLY — NO UI COMPONENTS */
+    .abstract-block {
+      width: 48px;
+      height: 48px;
+      background-color: var(--ds-color-action-primary-default, #16610E);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-family: var(--ds-theme-typography-family-mono, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      user-select: none;
+      box-shadow: var(--ds-theme-elevation-low, 0 1px 3px 0 rgba(15, 23, 42, 0.06));
+    }
+
+    /* Duration Variants */
+    .dur-none {
+      transition-duration: var(--ds-primitive-motion-duration-none, 0ms);
+    }
+    .dur-fast {
+      transition-duration: var(--ds-primitive-motion-duration-fast, 100ms);
+    }
+    .dur-standard {
+      transition-duration: var(--ds-primitive-motion-duration-standard, 200ms);
+    }
+    .dur-slow {
+      transition-duration: var(--ds-primitive-motion-duration-slow, 300ms);
+    }
+
+    /* Easing Variants */
+    .ease-standard {
+      transition-timing-function: var(--ds-primitive-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1));
+    }
+    .ease-enter {
+      transition-timing-function: var(--ds-primitive-motion-easing-enter, cubic-bezier(0, 0, 0.2, 1));
+    }
+    .ease-exit {
+      transition-timing-function: var(--ds-primitive-motion-easing-exit, cubic-bezier(0.4, 0, 1, 1));
+    }
+
+    /* Interaction Property Tests */
+    /* 1. Translation: 120px horizontal travel */
+    .test-translate .abstract-block {
+      transition-property: transform;
+      transform: translateX(0);
+    }
+    .triggered .test-translate .abstract-block,
+    .test-translate.triggered-item .abstract-block {
+      transform: translateX(120px);
+    }
+
+    /* 2. Opacity: 0.2 to 1.0 */
+    .test-opacity .abstract-block {
+      transition-property: opacity;
+      opacity: 0.2;
+    }
+    .triggered .test-opacity .abstract-block,
+    .test-opacity.triggered-item .abstract-block {
+      opacity: 1.0;
+    }
+
+    /* 3. Micro Scale: 0.92 to 1.0 */
+    .test-scale .abstract-block {
+      transition-property: transform;
+      transform: scale(0.92);
+    }
+    .triggered .test-scale .abstract-block,
+    .test-scale.triggered-item .abstract-block {
+      transform: scale(1.0);
+    }
+
+    /* 4. Combined State */
+    .test-dialog-entry .abstract-block {
+      transition-property: opacity, transform;
+      opacity: 0.2;
+      transform: scale(0.95);
+    }
+    .triggered .test-dialog-entry .abstract-block,
+    .test-dialog-entry.triggered-item .abstract-block {
+      opacity: 1.0;
+      transform: scale(1.0);
+    }
+
+    /* Easing Comparison Arena */
+    .easing-track {
+      position: relative;
+      width: 100%;
+      height: 60px;
+      background-color: var(--ds-primitive-color-neutral-0, #FFFFFF);
+      border: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-sm, 4px);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--ds-primitive-space-12, 0.75rem);
+      margin-bottom: var(--ds-primitive-space-12, 0.75rem);
+    }
+
+    .easing-track .abstract-block {
+      transition-property: transform;
+      transform: translateX(0);
+      width: 40px;
+      height: 40px;
+    }
+
+    .triggered .easing-track .abstract-block,
+    .easing-track.triggered-item .abstract-block {
+      transform: translateX(200px);
+    }
+
+    /* REDUCED MOTION SUPPORT DEMONSTRATION */
+    /* Native media query rule */
+    @media (prefers-reduced-motion: reduce) {
+      .reduced-motion-live .abstract-block {
+        transition-duration: var(--ds-primitive-motion-duration-none, 0ms) !important;
+        transform: none !important;
+      }
+      .reduced-motion-indicator {
+        background-color: var(--ds-primitive-color-emerald-50, #ECFDF5);
+        border-color: var(--ds-primitive-color-emerald-500, #10B981);
+        color: var(--ds-primitive-color-emerald-800, #065F46);
+      }
+      .reduced-motion-indicator::after {
+        content: "ACTIVE (prefers-reduced-motion: reduce detected)";
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reduced-motion-indicator::after {
+        content: "INACTIVE (prefers-reduced-motion: no-preference)";
+      }
+    }
+
+    /* Explicit emulation mode via attribute for deterministic inspection */
+    [data-reduced-motion-mode="true"] .reduced-motion-live .abstract-block {
+      transition-duration: var(--ds-primitive-motion-duration-none, 0ms) !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    .token-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--ds-primitive-space-16, 1rem);
+      font-size: var(--ds-primitive-font-size-sm, 0.875rem);
+    }
+
+    .token-table th,
+    .token-table td {
+      padding: var(--ds-primitive-space-8, 0.5rem) var(--ds-primitive-space-12, 0.75rem);
+      text-align: left;
+      border-bottom: var(--ds-primitive-border-width-1, 1px) solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .token-table th {
+      font-weight: var(--ds-primitive-font-weight-semibold, 600);
+      background-color: var(--ds-color-background-subtle, #F1F5F9);
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .mono {
+      font-family: var(--ds-theme-typography-family-mono, monospace);
+      font-size: var(--ds-primitive-font-size-xs, 0.75rem);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="qa-badge">NON-PRODUCTION VISUAL QA FIXTURE — PHASE 01H</div>
+    <h1>Motion Foundation Review & Comparison</h1>
+    <p class="subtitle">
+      Evaluating candidate motion duration tokens (none, fast, standard, slow) and easing curves (standard, enter, exit).
+      Demonstrates abstract geometric blocks only. No production UI components, modals, menus, or cards are created.
+    </p>
+  </header>
+
+  <!-- Interactive Controls -->
+  <div class="controls-bar">
+    <button class="control-btn active-btn" id="btn-trigger" onclick="toggleMotion()">
+      Trigger Motion (Toggle State)
+    </button>
+    <button class="control-btn" id="btn-loop" onclick="toggleLoop()">
+      Start Auto-Loop (2s Cycle)
+    </button>
+    <button class="control-btn" id="btn-reduced" onclick="toggleReducedMotion()">
+      Simulate prefers-reduced-motion
+    </button>
+    <span style="margin-left: auto; font-size: 12px; color: var(--ds-semantic-color-text-muted);">
+      State: <strong id="state-label">REST (INITIAL)</strong>
+    </span>
+  </div>
+
+  <!-- SECTION 1: DURATION SCALE COMPARISON (Translation) -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">1. Duration Scale Comparison: Translation (120px, Standard Easing)</h2>
+      <p class="section-desc">
+        Identical abstract blocks translating horizontally with identical distance.
+        Only duration differs across columns.
+      </p>
+    </div>
+
+    <div class="motion-grid">
+      <!-- None (0ms) -->
+      <div class="motion-card test-translate">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.none</span>
+          <span class="motion-token-val">0ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-none ease-standard">0ms</div>
+        </div>
+        <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569); margin-top: 8px;">
+          Instant / no-duration capability. Zero movement delay. Used for immediate state changes, test resets, and selective reduced motion.
+        </p>
+      </div>
+
+      <!-- Fast (100ms) -->
+      <div class="motion-card test-translate">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.fast</span>
+          <span class="motion-token-val">100ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-fast ease-standard">100ms</div>
+        </div>
+        <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569); margin-top: 8px;">
+          Rapid local feedback. (Illustrative examples only: hover, active press, switch toggles, small icon nudges).
+        </p>
+      </div>
+
+      <!-- Standard (200ms) -->
+      <div class="motion-card test-translate">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.standard</span>
+          <span class="motion-token-val">200ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-standard ease-standard">200ms</div>
+        </div>
+        <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569); margin-top: 8px;">
+          Ordinary state / visibility transition. (Illustrative examples only: dropdowns, tooltips, popovers, accordion expands).
+        </p>
+      </div>
+
+      <!-- Slow (300ms) -->
+      <div class="motion-card test-translate">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.slow</span>
+          <span class="motion-token-val">300ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-slow ease-standard">300ms</div>
+        </div>
+        <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569); margin-top: 8px;">
+          Larger or more spatially significant transition. (Illustrative examples only: modal dialog entries, slide-over navigation drawers).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DURATION SCALE COMPARISON (Opacity) -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">2. Duration Scale Comparison: Opacity Cross-Fade (0.2 → 1.0)</h2>
+      <p class="section-desc">
+        Identical abstract blocks fading opacity. Generally preferred property for non-spatial state changes.
+      </p>
+    </div>
+
+    <div class="motion-grid">
+      <!-- None (0ms) -->
+      <div class="motion-card test-opacity">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.none</span>
+          <span class="motion-token-val">0ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-none ease-standard">0ms</div>
+        </div>
+      </div>
+
+      <!-- Fast (100ms) -->
+      <div class="motion-card test-opacity">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.fast</span>
+          <span class="motion-token-val">100ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-fast ease-standard">100ms</div>
+        </div>
+      </div>
+
+      <!-- Standard (200ms) -->
+      <div class="motion-card test-opacity">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.standard</span>
+          <span class="motion-token-val">200ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-standard ease-standard">200ms</div>
+        </div>
+      </div>
+
+      <!-- Slow (300ms) -->
+      <div class="motion-card test-opacity">
+        <div class="motion-card-header">
+          <span class="motion-token-name">motion.duration.slow</span>
+          <span class="motion-token-val">300ms</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-slow ease-standard">300ms</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EASING CURVES SIDE-BY-SIDE -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">3. Easing Scale Comparison (Standard Duration 200ms)</h2>
+      <p class="section-desc">
+        Comparing velocity curves: Standard (Balanced Acceleration/Deceleration), Enter (Deceleration), and Exit (Acceleration).
+        Zero bounce or elastic overshoot.
+      </p>
+    </div>
+
+    <!-- Standard Easing -->
+    <div style="margin-bottom: var(--ds-primitive-space-16, 1rem);">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+        <strong style="font-size: 13px;">Standard Curve: <span class="mono">motion.easing.standard</span></strong>
+        <span class="mono" style="color: var(--ds-color-text-secondary, #475569);">cubic-bezier(0.4, 0, 0.2, 1)</span>
+      </div>
+      <div class="easing-track">
+        <div class="abstract-block dur-standard ease-standard">STD</div>
+      </div>
+      <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569);">
+        Balanced acceleration/deceleration for ordinary in-place state motion.
+      </p>
+    </div>
+
+    <!-- Enter Easing -->
+    <div style="margin-bottom: var(--ds-primitive-space-16, 1rem);">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+        <strong style="font-size: 13px;">Enter Curve: <span class="mono">motion.easing.enter</span></strong>
+        <span class="mono" style="color: var(--ds-color-text-secondary, #475569);">cubic-bezier(0, 0, 0.2, 1)</span>
+      </div>
+      <div class="easing-track">
+        <div class="abstract-block dur-standard ease-enter">ENT</div>
+      </div>
+      <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569);">
+        Decelerating arrival into a resting state. Arrives with deliberate speed and gently settles.
+      </p>
+    </div>
+
+    <!-- Exit Easing -->
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+        <strong style="font-size: 13px;">Exit Curve: <span class="mono">motion.easing.exit</span></strong>
+        <span class="mono" style="color: var(--ds-color-text-secondary, #475569);">cubic-bezier(0.4, 0, 1, 1)</span>
+      </div>
+      <div class="easing-track">
+        <div class="abstract-block dur-standard ease-exit">EXT</div>
+      </div>
+      <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569);">
+        Accelerating departure from a resting state. Starts smoothly and leaves briskly without lingering.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: REDUCED MOTION DEMONSTRATION -->
+  <section class="section" id="reduced-motion-section">
+    <div class="section-header">
+      <h2 class="section-title">4. Reduced Motion Strategy & Accessibility Policy</h2>
+      <p class="section-desc">
+        Airdata Design System requires a reduced-motion strategy as an accessibility policy.
+        <span class="mono">prefers-reduced-motion</span> is the primary web mechanism for respecting a user's motion preference.
+        Actual accessibility compliance must be validated at component and product levels.
+      </p>
+    </div>
+
+    <div style="margin-bottom: 16px;">
+      <div class="qa-badge reduced-motion-indicator" style="padding: 6px 12px; font-size: 11px;">
+        OS MEDIA STATUS: 
+      </div>
+    </div>
+
+    <div class="motion-grid reduced-motion-live">
+      <div class="motion-card test-translate">
+        <div class="motion-card-header">
+          <span class="motion-token-name">Spatial Move (Reduced)</span>
+          <span class="motion-token-val">Selective Suppression</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-standard ease-standard">SAFE</div>
+        </div>
+        <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569); margin-top: 8px;">
+          Non-essential spatial movement is removed or substantially reduced to avoid vestibular disorientation.
+        </p>
+      </div>
+
+      <div class="motion-card test-opacity">
+        <div class="motion-card-header">
+          <span class="motion-token-name">Opacity Change (Reduced)</span>
+          <span class="motion-token-val">Calm / Immediate</span>
+        </div>
+        <div class="motion-arena">
+          <div class="abstract-block dur-standard ease-standard">SAFE</div>
+        </div>
+        <p style="font-size: 11px; color: var(--ds-color-text-secondary, #475569); margin-top: 8px;">
+          Essential state communication (such as opacity, color, or immediate change) is retained.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; background-color: var(--ds-color-background-subtle, #F1F5F9); padding: 16px; border-radius: 6px;">
+      <strong style="font-size: 13px;">Manual Browser Testing Instructions:</strong>
+      <ol style="margin-left: 20px; margin-top: 8px; font-size: 12px; color: var(--ds-color-text-secondary, #475569); line-height: 1.6;">
+        <li>In Google Chrome / Edge: Press <kbd>F12</kbd> &rarr; Press <kbd>Ctrl+Shift+P</kbd> &rarr; Type "Emulate CSS prefers-reduced-motion: reduce" &rarr; Press Enter.</li>
+        <li>On Windows 11: Open Settings &rarr; Accessibility &rarr; Visual Effects &rarr; Toggle "Animation effects" to OFF.</li>
+        <li>Alternatively, click the <strong>"Simulate prefers-reduced-motion"</strong> button in the control bar above to test behavior deterministically in this fixture.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 5: APPROVED FOUNDATION VALUES SUMMARY -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">5. Motion Foundation Approved Token Inventory</h2>
+      <p class="section-desc">
+        Exact primitive duration and easing tokens compiled into Airdata Design System.
+      </p>
+    </div>
+
+    <table class="token-table">
+      <thead>
+        <tr>
+          <th>Token Name</th>
+          <th>Type</th>
+          <th>Raw Value</th>
+          <th>CSS Custom Property</th>
+          <th>Target Interaction Scope</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono">motion.duration.none</td>
+          <td><span class="mono">duration</span></td>
+          <td class="mono">0ms</td>
+          <td class="mono">--ds-primitive-motion-duration-none</td>
+          <td>Instant / no-duration capability for immediate state changes, test resets, and selective reduced-motion overrides</td>
+        </tr>
+        <tr>
+          <td class="mono">motion.duration.fast</td>
+          <td><span class="mono">duration</span></td>
+          <td class="mono">100ms</td>
+          <td class="mono">--ds-primitive-motion-duration-fast</td>
+          <td>Rapid local feedback (illustrative examples only: hover, active press, switch toggle, icon rotate)</td>
+        </tr>
+        <tr>
+          <td class="mono">motion.duration.standard</td>
+          <td><span class="mono">duration</span></td>
+          <td class="mono">200ms</td>
+          <td class="mono">--ds-primitive-motion-duration-standard</td>
+          <td>Ordinary state / visibility transition (illustrative examples only: dropdowns, tooltips, popovers, accordions)</td>
+        </tr>
+        <tr>
+          <td class="mono">motion.duration.slow</td>
+          <td><span class="mono">duration</span></td>
+          <td class="mono">300ms</td>
+          <td class="mono">--ds-primitive-motion-duration-slow</td>
+          <td>Larger or more spatially significant transition (illustrative examples only: modal dialogs, drawers, sheets)</td>
+        </tr>
+        <tr>
+          <td class="mono">motion.easing.standard</td>
+          <td><span class="mono">cubicBezier</span></td>
+          <td class="mono">cubic-bezier(0.4, 0, 0.2, 1)</td>
+          <td class="mono">--ds-primitive-motion-easing-standard</td>
+          <td>Balanced acceleration/deceleration for ordinary in-place state motion</td>
+        </tr>
+        <tr>
+          <td class="mono">motion.easing.enter</td>
+          <td><span class="mono">cubicBezier</span></td>
+          <td class="mono">cubic-bezier(0, 0, 0.2, 1)</td>
+          <td class="mono">--ds-primitive-motion-easing-enter</td>
+          <td>Decelerating arrival into a resting state (illustrative examples only: entering overlays, reveals)</td>
+        </tr>
+        <tr>
+          <td class="mono">motion.easing.exit</td>
+          <td><span class="mono">cubicBezier</span></td>
+          <td class="mono">cubic-bezier(0.4, 0, 1, 1)</td>
+          <td class="mono">--ds-primitive-motion-easing-exit</td>
+          <td>Accelerating departure from a resting state (illustrative examples only: dismiss, close)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    let isTriggered = false;
+    let loopInterval = null;
+    let isSimulatedReduced = false;
+
+    function updateStateUI() {
+      const label = document.getElementById('state-label');
+      label.textContent = isTriggered ? 'TRIGGERED (ACTIVE)' : 'REST (INITIAL)';
+      label.style.color = isTriggered ? 'var(--ds-primitive-brand-airdata-green)' : 'inherit';
+
+      if (isTriggered) {
+        document.body.classList.add('triggered');
+      } else {
+        document.body.classList.remove('triggered');
+      }
+    }
+
+    function toggleMotion() {
+      isTriggered = !isTriggered;
+      updateStateUI();
+    }
+
+    function toggleLoop() {
+      const btn = document.getElementById('btn-loop');
+      if (loopInterval) {
+        clearInterval(loopInterval);
+        loopInterval = null;
+        btn.textContent = 'Start Auto-Loop (2s Cycle)';
+        btn.classList.remove('active-btn');
+      } else {
+        loopInterval = setInterval(() => {
+          isTriggered = !isTriggered;
+          updateStateUI();
+        }, 2000);
+        btn.textContent = 'Stop Auto-Loop';
+        btn.classList.add('active-btn');
+      }
+    }
+
+    function toggleReducedMotion() {
+      const btn = document.getElementById('btn-reduced');
+      isSimulatedReduced = !isSimulatedReduced;
+      if (isSimulatedReduced) {
+        document.documentElement.setAttribute('data-reduced-motion-mode', 'true');
+        btn.classList.add('active-btn');
+        btn.textContent = 'Disable Simulated Reduced Motion';
+      } else {
+        document.documentElement.removeAttribute('data-reduced-motion-mode');
+        btn.classList.remove('active-btn');
+        btn.textContent = 'Simulate prefers-reduced-motion';
+      }
+    }
+
+    // Support URL hash or query param for automated static capture
+    if (window.location.search.includes('state=active') || window.location.hash.includes('active')) {
+      isTriggered = true;
+      updateStateUI();
+    }
+    if (window.location.search.includes('reduced=true') || window.location.hash.includes('reduced')) {
+      toggleReducedMotion();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/**
+ * Airdata Design System — Checkbox Component Styles
+ *
+ * Production styles for Checkbox adhering to Phase 02A accessibility contract
+ * and Tier 4 component.checkbox.* token architecture.
+ */
+
+.ds-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Visually hidden native input overlaid on indicator */
+.ds-checkbox__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.ds-checkbox__input:disabled {
+  cursor: not-allowed;
+}
+
+/* Styled visual indicator */
+.ds-checkbox__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border-style: solid;
+  border-width: var(--ds-component-checkbox-indicator-border-width);
+  border-radius: var(--ds-component-checkbox-indicator-radius);
+  background-color: var(--ds-component-checkbox-background-unchecked);
+  border-color: var(--ds-component-checkbox-border-color-unchecked);
+  color: var(--ds-component-checkbox-mark-text-color-default);
+  transition:
+    background-color var(--ds-component-checkbox-duration) var(--ds-component-checkbox-easing),
+    border-color var(--ds-component-checkbox-duration) var(--ds-component-checkbox-easing);
+  pointer-events: none;
+}
+
+/* Sizes */
+.ds-checkbox--sm .ds-checkbox__indicator {
+  width: var(--ds-component-checkbox-indicator-size-sm);
+  height: var(--ds-component-checkbox-indicator-size-sm);
+}
+
+.ds-checkbox--md .ds-checkbox__indicator {
+  width: var(--ds-component-checkbox-indicator-size-md);
+  height: var(--ds-component-checkbox-indicator-size-md);
+}
+
+.ds-checkbox--lg .ds-checkbox__indicator {
+  width: var(--ds-component-checkbox-indicator-size-lg);
+  height: var(--ds-component-checkbox-indicator-size-lg);
+}
+
+/* Marks (checkmark and dash) */
+.ds-checkbox__mark {
+  display: none;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.ds-checkbox--sm .ds-checkbox__mark {
+  width: calc(var(--ds-component-checkbox-indicator-size-sm) - var(--ds-primitive-space-4) - var(--ds-primitive-space-2));
+  height: calc(var(--ds-component-checkbox-indicator-size-sm) - var(--ds-primitive-space-4) - var(--ds-primitive-space-2));
+}
+
+.ds-checkbox--md .ds-checkbox__mark {
+  width: var(--ds-primitive-space-12);
+  height: var(--ds-primitive-space-12);
+}
+
+.ds-checkbox--lg .ds-checkbox__mark {
+  width: calc(var(--ds-component-checkbox-indicator-size-lg) - var(--ds-primitive-space-8) - var(--ds-primitive-space-2));
+  height: calc(var(--ds-component-checkbox-indicator-size-lg) - var(--ds-primitive-space-8) - var(--ds-primitive-space-2));
+}
+
+/* Hover state */
+.ds-checkbox:hover .ds-checkbox__input:not(:disabled):not(:checked):not(:indeterminate) + .ds-checkbox__indicator {
+  border-color: var(--ds-component-checkbox-border-color-hover);
+}
+
+/* Checked state */
+.ds-checkbox__input:checked + .ds-checkbox__indicator {
+  background-color: var(--ds-component-checkbox-background-checked);
+  border-color: var(--ds-component-checkbox-border-color-checked);
+}
+
+.ds-checkbox__input:checked + .ds-checkbox__indicator .ds-checkbox__mark--check {
+  display: block;
+}
+
+/* Indeterminate state */
+.ds-checkbox__input:indeterminate + .ds-checkbox__indicator {
+  background-color: var(--ds-component-checkbox-background-indeterminate);
+  border-color: var(--ds-component-checkbox-border-color-indeterminate);
+}
+
+.ds-checkbox__input:indeterminate + .ds-checkbox__indicator .ds-checkbox__mark--check {
+  display: none;
+}
+
+.ds-checkbox__input:indeterminate + .ds-checkbox__indicator .ds-checkbox__mark--dash {
+  display: block;
+}
+
+/* Invalid state (visual error cues coexisting across unchecked, checked, and indeterminate states) */
+.ds-checkbox--invalid .ds-checkbox__indicator {
+  border-color: var(--ds-component-checkbox-border-color-invalid);
+}
+
+.ds-checkbox--invalid .ds-checkbox__input:checked + .ds-checkbox__indicator,
+.ds-checkbox--invalid .ds-checkbox__input:indeterminate + .ds-checkbox__indicator {
+  border-color: var(--ds-component-checkbox-border-color-invalid);
+  box-shadow: 0 0 0 var(--ds-primitive-border-width-1) var(--ds-component-checkbox-border-color-invalid);
+}
+
+/* Disabled states */
+.ds-checkbox__input:disabled + .ds-checkbox__indicator {
+  background-color: var(--ds-component-checkbox-background-disabled);
+  border-color: var(--ds-component-checkbox-border-color-disabled);
+}
+
+.ds-checkbox__input:disabled:checked + .ds-checkbox__indicator,
+.ds-checkbox__input:disabled:indeterminate + .ds-checkbox__indicator {
+  background-color: var(--ds-component-checkbox-background-disabled-checked);
+  border-color: var(--ds-component-checkbox-border-color-disabled);
+  color: var(--ds-component-checkbox-mark-text-color-disabled);
+}
+
+/* Focus-visible geometry (Locked: 2px solid, 2px offset, standard green ring) */
+.ds-checkbox__input:focus-visible + .ds-checkbox__indicator {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-checkbox__indicator {
+    transition: none;
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  .ds-checkbox__indicator {
+    border-color: CanvasText;
+  }
+
+  .ds-checkbox__input:checked + .ds-checkbox__indicator,
+  .ds-checkbox__input:indeterminate + .ds-checkbox__indicator {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .ds-checkbox__input:disabled + .ds-checkbox__indicator {
+    border-color: GrayText;
+    background-color: Canvas;
+  }
+
+  .ds-checkbox__input:disabled:checked + .ds-checkbox__indicator,
+  .ds-checkbox__input:disabled:indeterminate + .ds-checkbox__indicator {
+    background-color: GrayText;
+    border-color: GrayText;
+    color: Canvas;
+  }
+
+  .ds-checkbox__input:focus-visible + .ds-checkbox__indicator {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
