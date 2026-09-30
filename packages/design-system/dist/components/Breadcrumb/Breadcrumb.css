@@ -1,0 +1,102 @@
+/**
+ * Breadcrumb Component Styles — Airdata Design System
+ * Token namespace: --ds-component-breadcrumb-*
+ */
+
+.ds-breadcrumb {
+  display: block;
+  font-family: var(--ds-component-breadcrumb-font-family);
+  font-size: var(--ds-component-breadcrumb-font-size);
+  line-height: var(--ds-component-breadcrumb-line-height);
+  width: 100%;
+}
+
+.ds-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--ds-component-breadcrumb-gap);
+}
+
+.ds-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-component-breadcrumb-gap);
+}
+
+.ds-breadcrumb__link,
+.ds-breadcrumb__text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-4);
+  color: var(--ds-component-breadcrumb-link-color);
+  text-decoration: none;
+  border-radius: var(--ds-component-breadcrumb-radius);
+  transition-property: color, background-color;
+  transition-duration: var(--ds-motion-duration-fast);
+  transition-timing-function: var(--ds-motion-ease-default);
+  outline: none;
+}
+
+.ds-breadcrumb__link[href]:hover {
+  color: var(--ds-component-breadcrumb-link-hover-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ds-breadcrumb__link:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-component-breadcrumb-link-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.ds-breadcrumb__link--current {
+  color: var(--ds-component-breadcrumb-current-color);
+  font-weight: var(--ds-component-breadcrumb-current-font-weight);
+  cursor: default;
+  pointer-events: none;
+  text-decoration: none !important;
+}
+
+.ds-breadcrumb__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+.ds-breadcrumb__separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-component-breadcrumb-separator-color);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ds-breadcrumb__separator-icon {
+  display: block;
+}
+
+@media (forced-colors: active) {
+  .ds-breadcrumb__link[href] {
+    color: LinkText;
+  }
+
+  .ds-breadcrumb__link--current {
+    color: CanvasText;
+    font-weight: 700;
+  }
+
+  .ds-breadcrumb__separator {
+    color: GrayText;
+  }
+
+  .ds-breadcrumb__link:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

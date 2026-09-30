@@ -2809,6 +2809,79 @@
           }
         }
       },
+      "breadcrumb": {
+        "$description": "Component tokens for Breadcrumb hierarchical navigation",
+        "component": {
+          "breadcrumb": {
+            "font-family": {
+              "$value": "{theme.typography.family.sans}",
+              "$type": "fontFamily",
+              "$description": "Breadcrumb typography font family"
+            },
+            "font-size": {
+              "$value": "{font.size.sm}",
+              "$type": "fontSize",
+              "$description": "Breadcrumb base font size (14px)"
+            },
+            "line-height": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight",
+              "$description": "Breadcrumb base line height (1.5)"
+            },
+            "gap": {
+              "$value": "{space.8}",
+              "$type": "spacing",
+              "$description": "Horizontal gap between breadcrumb item elements (8px)"
+            },
+            "radius": {
+              "$value": "{theme.radius.sm}",
+              "$type": "borderRadius",
+              "$description": "Focus ring border radius for breadcrumb interactive links"
+            },
+            "link": {
+              "color": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Default text color for navigable breadcrumb links"
+              },
+              "hover-color": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Text color on link hover"
+              },
+              "focus-ring": {
+                "$value": "{theme.focus.ring.color}",
+                "$type": "color",
+                "$description": "Focus ring color for focused breadcrumb links"
+              }
+            },
+            "current": {
+              "color": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Text color for current location breadcrumb item"
+              },
+              "font-weight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight",
+                "$description": "Font weight for current location breadcrumb item"
+              }
+            },
+            "separator": {
+              "color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Decorative separator icon/text color"
+              },
+              "gap": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Horizontal spacing surrounding the separator"
+              }
+            }
+          }
+        }
+      },
       "button": {
         "$description": "Component tokens for Button adhering to the Phase 02A token grammar: component.button.[variant?].[part?].<property>.[state?]",
         "component": {
@@ -4204,6 +4277,122 @@
           }
         }
       },
+      "pagination": {
+        "$description": "Component tokens for Pagination dataset navigation",
+        "component": {
+          "pagination": {
+            "font-family": {
+              "$value": "{theme.typography.family.sans}",
+              "$type": "fontFamily",
+              "$description": "Pagination font family"
+            },
+            "font-size": {
+              "$value": "{font.size.sm}",
+              "$type": "fontSize",
+              "$description": "Pagination button font size (14px)"
+            },
+            "font-weight": {
+              "$value": "{font.weight.medium}",
+              "$type": "fontWeight",
+              "$description": "Pagination button font weight"
+            },
+            "gap": {
+              "$value": "{space.4}",
+              "$type": "spacing",
+              "$description": "Gap between pagination items (4px)"
+            },
+            "focus-ring": {
+              "$value": "{theme.focus.ring.color}",
+              "$type": "color",
+              "$description": "Focus ring outline color for interactive pagination buttons"
+            },
+            "item": {
+              "size": {
+                "$value": "36px",
+                "$type": "dimension",
+                "$description": "Minimum touch and click target size for pagination button (>= 32px standard)"
+              },
+              "radius": {
+                "$value": "{theme.radius.md}",
+                "$type": "borderRadius",
+                "$description": "Pagination button corner radius"
+              },
+              "border-width": {
+                "$value": "{border.width.1}",
+                "$type": "borderWidth",
+                "$description": "Pagination button border width"
+              },
+              "color": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Standard pagination button text color"
+              },
+              "border-color": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Standard pagination button border color"
+              },
+              "background": {
+                "$value": "transparent",
+                "$type": "color",
+                "$description": "Standard pagination button background"
+              },
+              "hover-background": {
+                "$value": "{color.background.subtle}",
+                "$type": "color",
+                "$description": "Hovered pagination button background"
+              },
+              "hover-color": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Hovered pagination button text color"
+              },
+              "active-background": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Active page button background (Airdata primary)"
+              },
+              "active-color": {
+                "$value": "{color.neutral.0}",
+                "$type": "color",
+                "$description": "Active page button text color (White)"
+              },
+              "active-border-color": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Active page button border color"
+              },
+              "disabled-color": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled pagination button text and icon color"
+              },
+              "disabled-background": {
+                "$value": "transparent",
+                "$type": "color",
+                "$description": "Disabled pagination button background"
+              },
+              "disabled-border-color": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Disabled pagination button border color"
+              }
+            },
+            "ellipsis": {
+              "color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Pagination ellipsis text color"
+              },
+              "size": {
+                "$value": "36px",
+                "$type": "dimension",
+                "$description": "Pagination ellipsis container size"
+              }
+            }
+          }
+        }
+      },
       "progress": {
         "$description": "Component tokens for Progress adhering to Phase 02A token grammar: component.progress.[part?].[variant?].<property>",
         "component": {
@@ -4977,6 +5166,184 @@
               "$value": "{motion.easing.standard}",
               "$type": "cubicBezier",
               "$description": "Switch transition easing curve"
+            }
+          }
+        }
+      },
+      "tabs": {
+        "$description": "Component tokens for Tabs contextual switching navigation",
+        "component": {
+          "tabs": {
+            "font-family": {
+              "$value": "{theme.typography.family.sans}",
+              "$type": "fontFamily",
+              "$description": "Tabs typography font family"
+            },
+            "list": {
+              "border-color": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Tablist baseline border divider color"
+              },
+              "border-width": {
+                "$value": "{border.width.1}",
+                "$type": "borderWidth",
+                "$description": "Tablist baseline border divider width"
+              },
+              "gap": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Gap between tab triggers in tablist"
+              }
+            },
+            "trigger": {
+              "color": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Inactive tab trigger text color"
+              },
+              "hover-color": {
+                "$value": "{color.text.primary}",
+                "$type": "color",
+                "$description": "Hovered tab trigger text color"
+              },
+              "active-color": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Active selected tab trigger text color"
+              },
+              "disabled-color": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled tab trigger text color"
+              },
+              "font-weight": {
+                "$value": "{font.weight.medium}",
+                "$type": "fontWeight",
+                "$description": "Inactive tab trigger font weight"
+              },
+              "active-font-weight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight",
+                "$description": "Active tab trigger font weight"
+              },
+              "focus-ring": {
+                "$value": "{theme.focus.ring.color}",
+                "$type": "color",
+                "$description": "Focus ring indicator color"
+              },
+              "radius": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "Focus ring border radius for tab triggers"
+              }
+            },
+            "indicator": {
+              "color": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Active tab indicator bar color (Airdata primary)"
+              },
+              "thickness": {
+                "$value": "2px",
+                "$type": "borderWidth",
+                "$description": "Active tab indicator bar thickness"
+              }
+            },
+            "size": {
+              "sm": {
+                "font-size": {
+                  "$value": "{font.size.xs}",
+                  "$type": "fontSize",
+                  "$description": "Small tabs font size (12px)"
+                },
+                "line-height": {
+                  "$value": "{font.lineHeight.tight}",
+                  "$type": "lineHeight",
+                  "$description": "Small tabs line height"
+                },
+                "padding-x": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "Small tab horizontal padding"
+                },
+                "padding-y": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "Small tab vertical padding"
+                },
+                "gap": {
+                  "$value": "{space.4}",
+                  "$type": "spacing",
+                  "$description": "Small tab icon/label gap"
+                }
+              },
+              "md": {
+                "font-size": {
+                  "$value": "{font.size.sm}",
+                  "$type": "fontSize",
+                  "$description": "Standard tabs font size (14px)"
+                },
+                "line-height": {
+                  "$value": "{font.lineHeight.normal}",
+                  "$type": "lineHeight",
+                  "$description": "Standard tabs line height"
+                },
+                "padding-x": {
+                  "$value": "{space.16}",
+                  "$type": "spacing",
+                  "$description": "Standard tab horizontal padding"
+                },
+                "padding-y": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "Standard tab vertical padding"
+                },
+                "gap": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "Standard tab icon/label gap"
+                }
+              },
+              "lg": {
+                "font-size": {
+                  "$value": "{font.size.md}",
+                  "$type": "fontSize",
+                  "$description": "Large tabs font size (16px)"
+                },
+                "line-height": {
+                  "$value": "{font.lineHeight.normal}",
+                  "$type": "lineHeight",
+                  "$description": "Large tabs line height"
+                },
+                "padding-x": {
+                  "$value": "{space.20}",
+                  "$type": "spacing",
+                  "$description": "Large tab horizontal padding"
+                },
+                "padding-y": {
+                  "$value": "{space.12}",
+                  "$type": "spacing",
+                  "$description": "Large tab vertical padding"
+                },
+                "gap": {
+                  "$value": "{space.8}",
+                  "$type": "spacing",
+                  "$description": "Large tab icon/label gap"
+                }
+              }
+            },
+            "panel": {
+              "padding": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Tab panel content default padding"
+              },
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Tab panel default font size"
+              }
             }
           }
         }

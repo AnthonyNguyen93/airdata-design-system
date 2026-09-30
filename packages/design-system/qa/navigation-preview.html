@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02H Navigation QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/Breadcrumb/Breadcrumb.css">
+  <link rel="stylesheet" href="../dist/components/Tabs/Tabs.css">
+  <link rel="stylesheet" href="../dist/components/Pagination/Pagination.css">
+  <link rel="stylesheet" href="../dist/components/Badge/Badge.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-space-32, 2rem);
+      padding-bottom: var(--ds-space-24, 1.5rem);
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-section {
+      background: var(--ds-color-background-surface, #FFFFFF);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 8px);
+      padding: var(--ds-space-24, 1.5rem);
+      margin-bottom: var(--ds-space-32, 2rem);
+      box-shadow: var(--ds-elevation-subtle, 0 1px 2px rgba(0, 0, 0, 0.05));
+    }
+
+    .qa-section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-section-desc {
+      font-size: 0.875rem;
+      color: var(--ds-color-text-secondary, #475569);
+      margin: 0 0 var(--ds-space-20, 1.25rem) 0;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: var(--ds-space-20, 1.25rem);
+    }
+
+    .qa-card {
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      border: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+      border-radius: var(--ds-theme-radius-md, 6px);
+      padding: var(--ds-space-16, 1rem);
+    }
+
+    .qa-card-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-color-text-tertiary, #64748B);
+      margin: 0 0 var(--ds-space-12, 0.75rem) 0;
+    }
+
+    .qa-narrow-container {
+      max-width: 320px;
+      border: 1px dashed var(--ds-color-border-default, #CBD5E1);
+      padding: var(--ds-space-12, 0.75rem);
+      background-color: var(--ds-color-neutral-0, #FFFFFF);
+      border-radius: var(--ds-radius-sm, 4px);
+    }
+
+    .qa-panel-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--ds-color-neutral-0, #FFFFFF);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-radius-sm, 4px);
+      font-size: 0.875rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+
+    .qa-table th, .qa-table td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-table th {
+      background-color: var(--ds-color-neutral-100, #F1F5F9);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <div class="qa-badge">Airdata Design System • Phase 02H</div>
+    <h1>Navigation Components</h1>
+    <p class="qa-subtitle">
+      Enterprise navigation verification gallery for Breadcrumb, Tabs, and Pagination.
+      Strict unidirectional token hierarchy (Primitive → Brand/Theme → Semantic → Component).
+    </p>
+  </header>
+
+  <!-- ================================================== -->
+  <!-- 1. BREADCRUMB COMPONENT -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="breadcrumb-section">
+    <h2 class="qa-section-title">1. Breadcrumb Component</h2>
+    <p class="qa-section-desc">
+      Hierarchical navigation indicating current location. Follows WAI-ARIA breadcrumb pattern with nav landmark,
+      semantic ol/li structure, aria-current="page", and decorative non-text separators.
+    </p>
+
+    <div class="qa-grid">
+      <!-- 2 Levels Specimen -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Basic (2 Levels)</h3>
+        <nav aria-label="Breadcrumb" class="ds-breadcrumb">
+          <ol class="ds-breadcrumb__list">
+            <li class="ds-breadcrumb__item">
+              <a href="#home" class="ds-breadcrumb__link">Airdata Control</a>
+              <span class="ds-breadcrumb__separator" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-breadcrumb__separator-icon"><path d="M6 12l4-4-4-4"/></svg>
+              </span>
+            </li>
+            <li class="ds-breadcrumb__item">
+              <span class="ds-breadcrumb__link ds-breadcrumb__link--current" aria-current="page">Flight Overview</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- 4+ Levels Deep Hierarchy -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Deep Hierarchy (5 Levels)</h3>
+        <nav aria-label="Breadcrumb" class="ds-breadcrumb">
+          <ol class="ds-breadcrumb__list">
+            <li class="ds-breadcrumb__item">
+              <a href="#root" class="ds-breadcrumb__link">Airdata</a>
+              <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+            </li>
+            <li class="ds-breadcrumb__item">
+              <a href="#airspace" class="ds-breadcrumb__link">Airspace</a>
+              <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+            </li>
+            <li class="ds-breadcrumb__item">
+              <a href="#fir" class="ds-breadcrumb__link">VVHN FIR</a>
+              <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+            </li>
+            <li class="ds-breadcrumb__item">
+              <a href="#sector" class="ds-breadcrumb__link">Sector 04</a>
+              <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+            </li>
+            <li class="ds-breadcrumb__item">
+              <span class="ds-breadcrumb__link ds-breadcrumb__link--current" aria-current="page">Waypoint Navigation</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Icon-Assisted Specimen -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Icons Integration</h3>
+        <nav aria-label="Breadcrumb" class="ds-breadcrumb">
+          <ol class="ds-breadcrumb__list">
+            <li class="ds-breadcrumb__item">
+              <a href="#radar" class="ds-breadcrumb__link">
+                <span class="ds-breadcrumb__icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-8.4 8.4"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+                </span>
+                Radar Surveillance
+              </a>
+              <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+            </li>
+            <li class="ds-breadcrumb__item">
+              <span class="ds-breadcrumb__link ds-breadcrumb__link--current" aria-current="page">
+                <span class="ds-breadcrumb__icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                </span>
+                Active Transponders (ADS-B)
+              </span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Long Vietnamese Labels & Narrow Container -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Vietnamese Diacritics & Narrow Container (320px)</h3>
+        <div class="qa-narrow-container">
+          <nav aria-label="Điều hướng phân cấp không lưu" class="ds-breadcrumb">
+            <ol class="ds-breadcrumb__list">
+              <li class="ds-breadcrumb__item">
+                <a href="#vatsim" class="ds-breadcrumb__link">Quản lý Không lưu</a>
+                <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+              </li>
+              <li class="ds-breadcrumb__item">
+                <a href="#noibai" class="ds-breadcrumb__link">Đài kiểm soát Nội Bài</a>
+                <span class="ds-breadcrumb__separator" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg></span>
+              </li>
+              <li class="ds-breadcrumb__item">
+                <span class="ds-breadcrumb__link ds-breadcrumb__link--current" aria-current="page">Kế hoạch bay đường dài quốc tế</span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- 2. TABS COMPONENT -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="tabs-section">
+    <h2 class="qa-section-title">2. Tabs Component</h2>
+    <p class="qa-section-desc">
+      Contextual view switching adhering strictly to the WAI-ARIA Tabs pattern: tablist, tab, tabpanel,
+      roving tabindex (0 for active, -1 for inactive), arrow key navigation with wrapping, automatic and manual activation modes.
+    </p>
+
+    <!-- Sizing Matrix -->
+    <div class="qa-card" style="margin-bottom: 1.5rem;">
+      <h3 class="qa-card-title">Size Scale (SM: 12px, MD: 14px, LG: 16px) — Horizontal Underline</h3>
+      
+      <!-- SM -->
+      <div style="margin-bottom: 1rem;">
+        <span style="font-size: 0.75rem; color: var(--ds-color-text-tertiary); font-weight: 600;">COMPACT (SM)</span>
+        <div class="ds-tabs ds-tabs--horizontal ds-tabs--sm">
+          <div role="tablist" aria-label="Compact flight controls" class="ds-tabs__list ds-tabs__list--horizontal ds-tabs__list--sm">
+            <button type="button" role="tab" aria-selected="true" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--sm ds-tabs__trigger--active">Radar 01</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--sm">Sector Log</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--sm">NOTAM Alerts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MD -->
+      <div style="margin-bottom: 1rem;">
+        <span style="font-size: 0.75rem; color: var(--ds-color-text-tertiary); font-weight: 600;">STANDARD (MD) — DEFAULT</span>
+        <div class="ds-tabs ds-tabs--horizontal ds-tabs--md">
+          <div role="tablist" aria-label="Standard flight controls" class="ds-tabs__list ds-tabs__list--horizontal ds-tabs__list--md">
+            <button type="button" role="tab" aria-selected="true" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md ds-tabs__trigger--active">Live Telemetry</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md">Flight Plans</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md">Fuel Calculations</button>
+            <button type="button" role="tab" aria-selected="false" aria-disabled="true" disabled tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md">Direct Datalink (Disabled)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LG -->
+      <div>
+        <span style="font-size: 0.75rem; color: var(--ds-color-text-tertiary); font-weight: 600;">PROMINENT (LG)</span>
+        <div class="ds-tabs ds-tabs--horizontal ds-tabs--lg">
+          <div role="tablist" aria-label="Prominent airport overview" class="ds-tabs__list ds-tabs__list--horizontal ds-tabs__list--lg">
+            <button type="button" role="tab" aria-selected="true" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--lg ds-tabs__trigger--active">Hà Nội (VVNB / HAN)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--lg">Đà Nẵng (VVDN / DAD)</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--lg">Tân Sơn Nhất (VVTS / SGN)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-grid">
+      <!-- Interactive Horizontal Underline Tabs -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Interactive Automatic Mode (Horizontal)</h3>
+        <div class="ds-tabs ds-tabs--horizontal ds-tabs--md" id="interactive-tabs-auto">
+          <div role="tablist" aria-label="Chế độ giám sát tự động" class="ds-tabs__list ds-tabs__list--horizontal ds-tabs__list--md">
+            <button type="button" role="tab" id="tab-auto-1" aria-selected="true" aria-controls="panel-auto-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md ds-tabs__trigger--active" data-target="panel-auto-1">Giám sát Vùng trời</button>
+            <button type="button" role="tab" id="tab-auto-2" aria-selected="false" aria-controls="panel-auto-2" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md" data-target="panel-auto-2">Cảnh báo Va chạm</button>
+            <button type="button" role="tab" id="tab-auto-3" aria-selected="false" aria-controls="panel-auto-3" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md" data-target="panel-auto-3">Độ cao Khẩn cấp</button>
+            <button type="button" role="tab" id="tab-auto-4" aria-selected="false" aria-disabled="true" disabled tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--horizontal ds-tabs__trigger--md">Quân sự (Bị khóa)</button>
+          </div>
+          <div role="tabpanel" id="panel-auto-1" aria-labelledby="tab-auto-1" tabindex="0" class="ds-tabs__panel qa-panel-box">
+            <strong>Giám sát Vùng trời:</strong> Hiển thị 128 chuyến bay đang hoạt động trong Phân khu 01 và 02 của FIR Hà Nội. Tín hiệu ADS-B đạt 99.8% khả dụng.
+          </div>
+          <div role="tabpanel" id="panel-auto-2" aria-labelledby="tab-auto-2" tabindex="0" class="ds-tabs__panel qa-panel-box" style="display: none;">
+            <strong>Cảnh báo Va chạm (TCAS/STCA):</strong> Không phát hiện xung đột cự ly trong phạm vi 15 phút tới.
+          </div>
+          <div role="tabpanel" id="panel-auto-3" aria-labelledby="tab-auto-3" tabindex="0" class="ds-tabs__panel qa-panel-box" style="display: none;">
+            <strong>Cảnh báo Độ cao An toàn (MSAW):</strong> Tất cả tàu bay tuân thủ đúng trần bay và độ cao chuyển tiếp đã chỉ định.
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical Tabs Specimen -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Vertical Tabs (Left Indicator)</h3>
+        <div class="ds-tabs ds-tabs--vertical ds-tabs--md" id="interactive-tabs-vert">
+          <div role="tablist" aria-orientation="vertical" aria-label="Thông số kỹ thuật" class="ds-tabs__list ds-tabs__list--vertical ds-tabs__list--md">
+            <button type="button" role="tab" id="tab-vert-1" aria-selected="true" aria-controls="panel-vert-1" class="ds-tabs__trigger ds-tabs__trigger--vertical ds-tabs__trigger--md ds-tabs__trigger--active" data-target="panel-vert-1">Đường cất hạ cánh 11R/29L</button>
+            <button type="button" role="tab" id="tab-vert-2" aria-selected="false" aria-controls="panel-vert-2" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--vertical ds-tabs__trigger--md" data-target="panel-vert-2">Đài D-VOR/DME Nội Bài</button>
+            <button type="button" role="tab" id="tab-vert-3" aria-selected="false" aria-controls="panel-vert-3" tabindex="-1" class="ds-tabs__trigger ds-tabs__trigger--vertical ds-tabs__trigger--md" data-target="panel-vert-3">Hệ thống Đèn tiếp cận ILS</button>
+          </div>
+          <div role="tabpanel" id="panel-vert-1" aria-labelledby="tab-vert-1" tabindex="0" class="ds-tabs__panel qa-panel-box" style="margin-top: 0; min-height: 120px;">
+            <strong>Đường cất hạ cánh 11R/29L:</strong> Chiều dài 3,800m, bề rộng 45m. Mặt đường phủ bê tông nhựa polymer, hệ số ma sát đạt chuẩn ICAO Cat III.
+          </div>
+          <div role="tabpanel" id="panel-vert-2" aria-labelledby="tab-vert-2" tabindex="0" class="ds-tabs__panel qa-panel-box" style="display: none; margin-top: 0; min-height: 120px;">
+            <strong>Đài D-VOR/DME Nội Bài (NOB - 116.1 MHz):</strong> Hoạt động ổn định liên tục 24/7. Tọa độ 21°13'12"N 105°48'28"E.
+          </div>
+          <div role="tabpanel" id="panel-vert-3" aria-labelledby="tab-vert-3" tabindex="0" class="ds-tabs__panel qa-panel-box" style="display: none; margin-top: 0; min-height: 120px;">
+            <strong>Hệ thống Đèn tiếp cận ILS Cat II:</strong> Đã kiểm tra hiệu chuẩn bay ngày hôm nay, độ rọi đạt 100% tiêu chuẩn hàng không dân dụng.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== -->
+  <!-- 3. PAGINATION COMPONENT -->
+  <!-- ================================================== -->
+  <section class="qa-section" id="pagination-section">
+    <h2 class="qa-section-title">3. Pagination Component</h2>
+    <p class="qa-section-desc">
+      Dataset page navigation with deterministic range algorithm. Features nav landmark, accessible prev/next labels,
+      boundary disabled state handling, non-interactive ellipses, and zero layout shift.
+    </p>
+
+    <!-- Realistic Aviation Dataset Specimen -->
+    <div class="qa-card" style="margin-bottom: 1.5rem;">
+      <h3 class="qa-card-title">Live Context: Danh Sách Chuyến Bay Trong Vùng Thông Báo Bay (FIR)</h3>
+      <table class="qa-table">
+        <thead>
+          <tr>
+            <th>Số hiệu</th>
+            <th>Hãng hàng không</th>
+            <th>Hành trình</th>
+            <th>Mực bay (FL)</th>
+            <th>Tốc độ (Kts)</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody id="flight-table-body">
+          <tr>
+            <td><strong>HVN 214</strong></td>
+            <td>Vietnam Airlines</td>
+            <td>VVTS → VVNB</td>
+            <td>FL360</td>
+            <td>460 kts</td>
+            <td><span class="ds-badge ds-badge--success ds-badge--subtle ds-badge--sm"><span class="ds-badge__label">Đúng lịch</span></span></td>
+          </tr>
+          <tr>
+            <td><strong>VJC 162</strong></td>
+            <td>Vietjet Air</td>
+            <td>VVDN → VVNB</td>
+            <td>FL280</td>
+            <td>420 kts</td>
+            <td><span class="ds-badge ds-badge--brand ds-badge--subtle ds-badge--sm"><span class="ds-badge__label">Đang tiếp cận</span></span></td>
+          </tr>
+          <tr>
+            <td><strong>BAV 248</strong></td>
+            <td>Bamboo Airways</td>
+            <td>VVCR → VVNB</td>
+            <td>FL320</td>
+            <td>440 kts</td>
+            <td><span class="ds-badge ds-badge--warning ds-badge--subtle ds-badge--sm"><span class="ds-badge__label">Chờ lượn</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Active Interactive Pagination Specimen -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+        <nav role="navigation" aria-label="Phân trang danh sách chuyến bay" class="ds-pagination" id="demo-pagination">
+          <ul class="ds-pagination__list">
+            <li class="ds-pagination__item">
+              <button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--prev" aria-label="Previous page">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M10 12l-4-4 4-4"/></svg>
+              </button>
+            </li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 1">1</button></li>
+            <li class="ds-pagination__item"><span class="ds-pagination__ellipsis" aria-hidden="true">&#8230;</span></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 9">9</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page ds-pagination__btn--active" aria-label="Page 10" aria-current="page">10</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 11">11</button></li>
+            <li class="ds-pagination__item"><span class="ds-pagination__ellipsis" aria-hidden="true">&#8230;</span></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 20">20</button></li>
+            <li class="ds-pagination__item">
+              <button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--next" aria-label="Next page">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M6 12l4-4-4-4"/></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div style="font-size: 0.75rem; color: var(--ds-color-text-tertiary);">Trang 10 trên tổng số 20 trang (194 chuyến bay)</div>
+      </div>
+    </div>
+
+    <!-- Edge Cases & Algorithms Specimen Grid -->
+    <div class="qa-grid">
+      <!-- Page 1 Boundary -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Initial Page (Page 1 of 20) — Prev Disabled</h3>
+        <nav role="navigation" aria-label="Pagination Initial" class="ds-pagination">
+          <ul class="ds-pagination__list">
+            <li class="ds-pagination__item">
+              <button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--prev" aria-label="Previous page" disabled aria-disabled="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M10 12l-4-4 4-4"/></svg>
+              </button>
+            </li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page ds-pagination__btn--active" aria-label="Page 1" aria-current="page">1</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 2">2</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 3">3</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 4">4</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 5">5</button></li>
+            <li class="ds-pagination__item"><span class="ds-pagination__ellipsis" aria-hidden="true">&#8230;</span></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 20">20</button></li>
+            <li class="ds-pagination__item">
+              <button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--next" aria-label="Next page">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M6 12l4-4-4-4"/></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Final Page Boundary -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Final Page (Page 20 of 20) — Next Disabled</h3>
+        <nav role="navigation" aria-label="Pagination Final" class="ds-pagination">
+          <ul class="ds-pagination__list">
+            <li class="ds-pagination__item">
+              <button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--prev" aria-label="Previous page">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M10 12l-4-4 4-4"/></svg>
+              </button>
+            </li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 1">1</button></li>
+            <li class="ds-pagination__item"><span class="ds-pagination__ellipsis" aria-hidden="true">&#8230;</span></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 16">16</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 17">17</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 18">18</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 19">19</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page ds-pagination__btn--active" aria-label="Page 20" aria-current="page">20</button></li>
+            <li class="ds-pagination__item">
+              <button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--next" aria-label="Next page" disabled aria-disabled="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M6 12l4-4-4-4"/></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Few Pages (No Ellipsis) -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Few Pages (3 of 4) — No Ellipsis Needed</h3>
+        <nav role="navigation" aria-label="Pagination Few" class="ds-pagination">
+          <ul class="ds-pagination__list">
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--prev" aria-label="Previous page"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M10 12l-4-4 4-4"/></svg></button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 1">1</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 2">2</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page ds-pagination__btn--active" aria-label="Page 3" aria-current="page">3</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" aria-label="Page 4">4</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--next" aria-label="Next page"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M6 12l4-4-4-4"/></svg></button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Completely Disabled Pagination -->
+      <div class="qa-card">
+        <h3 class="qa-card-title">Disabled Pagination State</h3>
+        <nav role="navigation" aria-label="Pagination Disabled" class="ds-pagination">
+          <ul class="ds-pagination__list">
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--prev" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M10 12l-4-4 4-4"/></svg></button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" disabled aria-disabled="true">1</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page ds-pagination__btn--active" aria-current="page" disabled aria-disabled="true">2</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--page" disabled aria-disabled="true">3</button></li>
+            <li class="ds-pagination__item"><button type="button" class="ds-pagination__btn ds-pagination__btn--nav ds-pagination__btn--next" disabled aria-disabled="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ds-pagination__icon"><path d="M6 12l4-4-4-4"/></svg></button></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive JavaScript for Live Gallery Switching -->
+  <script>
+    // Tab switching for interactive preview demo
+    function setupTabs(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const triggers = container.querySelectorAll('[role="tab"]');
+      const panels = container.querySelectorAll('[role="tabpanel"]');
+
+      triggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          if (trigger.disabled) return;
+          const targetId = trigger.getAttribute('data-target');
+
+          triggers.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('ds-tabs__trigger--active');
+          });
+
+          trigger.setAttribute('aria-selected', 'true');
+          trigger.setAttribute('tabindex', '0');
+          trigger.classList.add('ds-tabs__trigger--active');
+
+          panels.forEach((p) => {
+            if (p.id === targetId) {
+              p.style.display = 'block';
+            } else {
+              p.style.display = 'none';
+            }
+          });
+        });
+      });
+    }
+
+    setupTabs('interactive-tabs-auto');
+    setupTabs('interactive-tabs-vert');
+  </script>
+
+</body>
+</html>

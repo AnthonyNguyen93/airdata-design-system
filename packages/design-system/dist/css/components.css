@@ -101,6 +101,18 @@
   --ds-component-badge-info-outline-background: transparent; /* Info outline badge background */
   --ds-component-badge-info-outline-text: var(--ds-color-feedback-info-text); /* Info outline badge text color */
   --ds-component-badge-info-outline-border: var(--ds-color-feedback-info-border); /* Info outline badge border color */
+  --ds-component-breadcrumb-font-family: var(--ds-theme-typography-family-sans); /* Breadcrumb typography font family */
+  --ds-component-breadcrumb-font-size: var(--ds-primitive-font-size-sm); /* Breadcrumb base font size (14px) */
+  --ds-component-breadcrumb-line-height: var(--ds-primitive-font-line-height-normal); /* Breadcrumb base line height (1.5) */
+  --ds-component-breadcrumb-gap: var(--ds-primitive-space-8); /* Horizontal gap between breadcrumb item elements (8px) */
+  --ds-component-breadcrumb-radius: var(--ds-theme-radius-sm); /* Focus ring border radius for breadcrumb interactive links */
+  --ds-component-breadcrumb-link-color: var(--ds-color-text-secondary); /* Default text color for navigable breadcrumb links */
+  --ds-component-breadcrumb-link-hover-color: var(--ds-color-text-primary); /* Text color on link hover */
+  --ds-component-breadcrumb-link-focus-ring: var(--ds-theme-focus-ring-color); /* Focus ring color for focused breadcrumb links */
+  --ds-component-breadcrumb-current-color: var(--ds-color-text-primary); /* Text color for current location breadcrumb item */
+  --ds-component-breadcrumb-current-font-weight: var(--ds-primitive-font-weight-semibold); /* Font weight for current location breadcrumb item */
+  --ds-component-breadcrumb-separator-color: var(--ds-color-text-tertiary); /* Decorative separator icon/text color */
+  --ds-component-breadcrumb-separator-gap: var(--ds-primitive-space-8); /* Horizontal spacing surrounding the separator */
   --ds-component-button-primary-background-default: var(--ds-color-action-primary-default); /* Primary button fill */
   --ds-component-button-primary-background-hover: var(--ds-color-action-primary-hover); /* Primary button hover fill */
   --ds-component-button-primary-background-active: var(--ds-color-action-primary-active); /* Primary button active press fill */
@@ -346,6 +358,27 @@
   --ds-component-input-radius-lg: var(--ds-theme-radius-md); /* lg input corner radius (8px) */
   --ds-component-input-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration */
   --ds-component-input-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-pagination-font-family: var(--ds-theme-typography-family-sans); /* Pagination font family */
+  --ds-component-pagination-font-size: var(--ds-primitive-font-size-sm); /* Pagination button font size (14px) */
+  --ds-component-pagination-font-weight: var(--ds-primitive-font-weight-medium); /* Pagination button font weight */
+  --ds-component-pagination-gap: var(--ds-primitive-space-4); /* Gap between pagination items (4px) */
+  --ds-component-pagination-focus-ring: var(--ds-theme-focus-ring-color); /* Focus ring outline color for interactive pagination buttons */
+  --ds-component-pagination-item-size: 36px; /* Minimum touch and click target size for pagination button (>= 32px standard) */
+  --ds-component-pagination-item-radius: var(--ds-theme-radius-md); /* Pagination button corner radius */
+  --ds-component-pagination-item-border-width: var(--ds-primitive-border-width-1); /* Pagination button border width */
+  --ds-component-pagination-item-color: var(--ds-color-text-secondary); /* Standard pagination button text color */
+  --ds-component-pagination-item-border-color: var(--ds-color-border-default); /* Standard pagination button border color */
+  --ds-component-pagination-item-background: transparent; /* Standard pagination button background */
+  --ds-component-pagination-item-hover-background: var(--ds-color-background-subtle); /* Hovered pagination button background */
+  --ds-component-pagination-item-hover-color: var(--ds-color-text-primary); /* Hovered pagination button text color */
+  --ds-component-pagination-item-active-background: var(--ds-theme-brand-primary); /* Active page button background (Airdata primary) */
+  --ds-component-pagination-item-active-color: var(--ds-primitive-color-neutral-0); /* Active page button text color (White) */
+  --ds-component-pagination-item-active-border-color: var(--ds-theme-brand-primary); /* Active page button border color */
+  --ds-component-pagination-item-disabled-color: var(--ds-color-text-disabled); /* Disabled pagination button text and icon color */
+  --ds-component-pagination-item-disabled-background: transparent; /* Disabled pagination button background */
+  --ds-component-pagination-item-disabled-border-color: var(--ds-color-border-default); /* Disabled pagination button border color */
+  --ds-component-pagination-ellipsis-color: var(--ds-color-text-tertiary); /* Pagination ellipsis text color */
+  --ds-component-pagination-ellipsis-size: 36px; /* Pagination ellipsis container size */
   --ds-component-progress-track-background: var(--ds-color-background-muted); /* Passive progress track background (neutral-200) */
   --ds-component-progress-track-radius: var(--ds-theme-radius-full); /* Progress bar track border radius */
   --ds-component-progress-size-sm-height: 0.25rem; /* Compact progress bar height (4px) */
@@ -471,6 +504,37 @@
   --ds-component-switch-row-min-height-lg: var(--ds-primitive-space-48); /* lg row min-height (48px hit target) */
   --ds-component-switch-duration: var(--ds-primitive-motion-duration-fast); /* Switch thumb and track transition duration */
   --ds-component-switch-easing: var(--ds-primitive-motion-easing-standard); /* Switch transition easing curve */
+  --ds-component-tabs-font-family: var(--ds-theme-typography-family-sans); /* Tabs typography font family */
+  --ds-component-tabs-list-border-color: var(--ds-color-border-default); /* Tablist baseline border divider color */
+  --ds-component-tabs-list-border-width: var(--ds-primitive-border-width-1); /* Tablist baseline border divider width */
+  --ds-component-tabs-list-gap: var(--ds-primitive-space-8); /* Gap between tab triggers in tablist */
+  --ds-component-tabs-trigger-color: var(--ds-color-text-secondary); /* Inactive tab trigger text color */
+  --ds-component-tabs-trigger-hover-color: var(--ds-color-text-primary); /* Hovered tab trigger text color */
+  --ds-component-tabs-trigger-active-color: var(--ds-theme-brand-primary); /* Active selected tab trigger text color */
+  --ds-component-tabs-trigger-disabled-color: var(--ds-color-text-disabled); /* Disabled tab trigger text color */
+  --ds-component-tabs-trigger-font-weight: var(--ds-primitive-font-weight-medium); /* Inactive tab trigger font weight */
+  --ds-component-tabs-trigger-active-font-weight: var(--ds-primitive-font-weight-semibold); /* Active tab trigger font weight */
+  --ds-component-tabs-trigger-focus-ring: var(--ds-theme-focus-ring-color); /* Focus ring indicator color */
+  --ds-component-tabs-trigger-radius: var(--ds-theme-radius-sm); /* Focus ring border radius for tab triggers */
+  --ds-component-tabs-indicator-color: var(--ds-theme-brand-primary); /* Active tab indicator bar color (Airdata primary) */
+  --ds-component-tabs-indicator-thickness: 2px; /* Active tab indicator bar thickness */
+  --ds-component-tabs-size-sm-font-size: var(--ds-primitive-font-size-xs); /* Small tabs font size (12px) */
+  --ds-component-tabs-size-sm-line-height: var(--ds-primitive-font-line-height-tight); /* Small tabs line height */
+  --ds-component-tabs-size-sm-padding-x: var(--ds-primitive-space-12); /* Small tab horizontal padding */
+  --ds-component-tabs-size-sm-padding-y: var(--ds-primitive-space-8); /* Small tab vertical padding */
+  --ds-component-tabs-size-sm-gap: var(--ds-primitive-space-4); /* Small tab icon/label gap */
+  --ds-component-tabs-size-md-font-size: var(--ds-primitive-font-size-sm); /* Standard tabs font size (14px) */
+  --ds-component-tabs-size-md-line-height: var(--ds-primitive-font-line-height-normal); /* Standard tabs line height */
+  --ds-component-tabs-size-md-padding-x: var(--ds-primitive-space-16); /* Standard tab horizontal padding */
+  --ds-component-tabs-size-md-padding-y: var(--ds-primitive-space-8); /* Standard tab vertical padding */
+  --ds-component-tabs-size-md-gap: var(--ds-primitive-space-8); /* Standard tab icon/label gap */
+  --ds-component-tabs-size-lg-font-size: var(--ds-primitive-font-size-md); /* Large tabs font size (16px) */
+  --ds-component-tabs-size-lg-line-height: var(--ds-primitive-font-line-height-normal); /* Large tabs line height */
+  --ds-component-tabs-size-lg-padding-x: var(--ds-primitive-space-20); /* Large tab horizontal padding */
+  --ds-component-tabs-size-lg-padding-y: var(--ds-primitive-space-12); /* Large tab vertical padding */
+  --ds-component-tabs-size-lg-gap: var(--ds-primitive-space-8); /* Large tab icon/label gap */
+  --ds-component-tabs-panel-padding: var(--ds-primitive-space-16); /* Tab panel content default padding */
+  --ds-component-tabs-panel-font-size: var(--ds-primitive-font-size-sm); /* Tab panel default font size */
   --ds-component-textarea-background-default: var(--ds-color-background-default); /* Default white textarea background */
   --ds-component-textarea-background-disabled: var(--ds-color-background-disabled); /* Disabled textarea background fill */
   --ds-component-textarea-background-readonly: var(--ds-color-background-subtle); /* Readonly textarea background fill */

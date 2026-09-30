@@ -16,6 +16,13 @@ import {
   Alert,
   Spinner,
   Progress,
+  Breadcrumb,
+  BreadcrumbItem,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsPanel,
+  Pagination,
 } from '@airdata/design-system';
 
 // Realistic Vietnamese Airport Dataset for enterprise aviation operations
@@ -36,6 +43,7 @@ export default function ReviewShowcasePage() {
   const [selectedAirport, setSelectedAirport] = React.useState<string | undefined>('HAN');
   const [formSubmitted, setFormSubmitted] = React.useState(false);
   const [submittedData, setSubmittedData] = React.useState<Record<string, string> | null>(null);
+  const [reviewNavPage, setReviewNavPage] = React.useState(3);
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -2071,7 +2079,157 @@ export default function ReviewShowcasePage() {
         </section>
 
         {/* ==================================================
-            9. ACCESSIBILITY / PRINCIPLES
+            9. NAVIGATION COMPONENTS (Phase 02H)
+            ================================================== */}
+        <section
+          id="navigation"
+          style={{
+            marginBottom: '4rem',
+            paddingBottom: '3.5rem',
+            borderBottom: '1px solid var(--ds-color-border-default, #E2E8F0)',
+          }}
+        >
+          <div style={{ marginBottom: '1.5rem' }}>
+            <span
+              style={{
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#16610E',
+                display: 'block',
+                marginBottom: '0.25rem',
+              }}
+            >
+              Component Family 02H
+            </span>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.5rem 0', color: '#0F172A' }}>
+              Navigation Components
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.9375rem', color: '#64748B' }}>
+              WAI-ARIA compliant hierarchical breadcrumbs, compound underline tabs, and deterministic dataset pagination.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gap: '1.5rem',
+            }}
+          >
+            {/* Breadcrumb Showcase */}
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+                borderRadius: 'var(--ds-theme-radius-md, 8px)',
+                padding: '1.5rem',
+                boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+              }}
+            >
+              <div style={{ fontWeight: 600, fontSize: '0.9375rem', color: '#0F172A', marginBottom: '0.25rem' }}>
+                Breadcrumb
+              </div>
+              <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.8125rem', color: '#64748B' }}>
+                Semantic hierarchical location tracking with aria-current="page".
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <Breadcrumb aria-label="Flight operation path">
+                  <BreadcrumbItem href="#airdata">Airdata</BreadcrumbItem>
+                  <BreadcrumbItem href="#flight-ops">Flight Ops</BreadcrumbItem>
+                  <BreadcrumbItem href="#fir">VVNB FIR</BreadcrumbItem>
+                  <BreadcrumbItem current>Sector 04 Control</BreadcrumbItem>
+                </Breadcrumb>
+
+                <div style={{ fontSize: '0.75rem', color: '#64748B', backgroundColor: '#F8FAFC', padding: '8px 12px', borderRadius: '4px', border: '1px solid #E2E8F0' }}>
+                  Current page is non-interactive with 17.85:1 AAA contrast and bold Segoe UI typography.
+                </div>
+              </div>
+            </div>
+
+            {/* Tabs Showcase */}
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+                borderRadius: 'var(--ds-theme-radius-md, 8px)',
+                padding: '1.5rem',
+                boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+              }}
+            >
+              <div style={{ fontWeight: 600, fontSize: '0.9375rem', color: '#0F172A', marginBottom: '0.25rem' }}>
+                Tabs (Compound Underline)
+              </div>
+              <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.8125rem', color: '#64748B' }}>
+                WAI-ARIA roving tabindex with Airdata green (#16610E) active indicator.
+              </p>
+
+              <Tabs defaultValue="radar" orientation="horizontal" size="sm">
+                <TabsList aria-label="Airport radar feeds">
+                  <TabsTrigger value="radar">Live Radar</TabsTrigger>
+                  <TabsTrigger value="routes">Corridors</TabsTrigger>
+                  <TabsTrigger value="weather">METAR/TAF</TabsTrigger>
+                  <TabsTrigger value="secure" disabled>Tactical (Off)</TabsTrigger>
+                </TabsList>
+                <TabsPanel value="radar">
+                  <div style={{ fontSize: '0.8125rem', color: '#475569', paddingTop: '0.5rem' }}>
+                    14 active aircraft in terminal area. Secondary surveillance transponders synchronized.
+                  </div>
+                </TabsPanel>
+                <TabsPanel value="routes">
+                  <div style={{ fontSize: '0.8125rem', color: '#475569', paddingTop: '0.5rem' }}>
+                    Airways W1, W2, and A202 operational with standard separation minimums.
+                  </div>
+                </TabsPanel>
+                <TabsPanel value="weather">
+                  <div style={{ fontSize: '0.8125rem', color: '#475569', paddingTop: '0.5rem' }}>
+                    VVNB 300800Z 12004MPS 9999 FEW020 28/22 Q1012 NOSIG.
+                  </div>
+                </TabsPanel>
+              </Tabs>
+            </div>
+
+            {/* Pagination Showcase */}
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+                borderRadius: 'var(--ds-theme-radius-md, 8px)',
+                padding: '1.5rem',
+                boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+                gridColumn: '1 / -1',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9375rem', color: '#0F172A' }}>
+                    Pagination (Deterministic Page Range)
+                  </div>
+                  <div style={{ fontSize: '0.8125rem', color: '#64748B' }}>
+                    36px touch targets, accessible prev/next labels, zero layout jump, and solid Airdata brand active state.
+                  </div>
+                </div>
+                <div style={{ fontSize: '0.75rem', color: '#16610E', fontWeight: 600, backgroundColor: '#E8F5E5', padding: '4px 10px', borderRadius: '9999px' }}>
+                  Interactive: Page {reviewNavPage} of 10
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'center', padding: '1rem 0' }}>
+                <Pagination
+                  page={reviewNavPage}
+                  totalPages={10}
+                  onPageChange={(p) => setReviewNavPage(p)}
+                  aria-label="Review showcase pagination"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================
+            10. ACCESSIBILITY / PRINCIPLES
             ================================================== */}
         <section
           id="accessibility"
@@ -2164,7 +2322,7 @@ export default function ReviewShowcasePage() {
                 borderRadius: '9999px',
               }}
             >
-              8 Phases Locked &amp; Accepted
+              9 Component Batches Integrated
             </span>
           </div>
 
@@ -2179,6 +2337,7 @@ export default function ReviewShowcasePage() {
               '02E Select',
               '02F Combobox / Autocomplete',
               '02G Feedback & Status',
+              '02H Navigation Components',
             ].map((milestone, idx) => (
               <span
                 key={idx}

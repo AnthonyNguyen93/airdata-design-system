@@ -1,0 +1,148 @@
+/**
+ * Pagination Component Styles — Airdata Design System
+ * Token namespace: --ds-component-pagination-*
+ */
+
+.ds-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ds-component-pagination-font-family);
+  font-size: var(--ds-component-pagination-font-size);
+  user-select: none;
+}
+
+.ds-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--ds-component-pagination-gap);
+}
+
+.ds-pagination__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ds-component-pagination-item-size);
+  height: var(--ds-component-pagination-item-size);
+  padding: 0 var(--ds-space-8);
+  border-radius: var(--ds-component-pagination-item-radius);
+  border-width: var(--ds-component-pagination-item-border-width);
+  border-style: solid;
+  border-color: var(--ds-component-pagination-item-border-color);
+  background-color: var(--ds-component-pagination-item-background);
+  color: var(--ds-component-pagination-item-color);
+  font-family: var(--ds-component-pagination-font-family);
+  font-size: var(--ds-component-pagination-font-size);
+  font-weight: var(--ds-component-pagination-font-weight);
+  cursor: pointer;
+  outline: none;
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--ds-motion-duration-fast);
+  transition-timing-function: var(--ds-motion-ease-default);
+}
+
+.ds-pagination__btn:hover:not(:disabled) {
+  background-color: var(--ds-component-pagination-item-hover-background);
+  color: var(--ds-component-pagination-item-hover-color);
+  border-color: var(--ds-color-border-subtle);
+}
+
+.ds-pagination__btn:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-component-pagination-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+  z-index: 1;
+}
+
+/* Active Page State */
+.ds-pagination__btn--active,
+.ds-pagination__btn[aria-current="page"] {
+  background-color: var(--ds-component-pagination-item-active-background);
+  color: var(--ds-component-pagination-item-active-color);
+  border-color: var(--ds-component-pagination-item-active-border-color);
+  font-weight: var(--ds-font-weight-semibold);
+  cursor: default;
+}
+
+.ds-pagination__btn--active:hover,
+.ds-pagination__btn[aria-current="page"]:hover {
+  background-color: var(--ds-component-pagination-item-active-background);
+  color: var(--ds-component-pagination-item-active-color);
+  border-color: var(--ds-component-pagination-item-active-border-color);
+}
+
+/* Disabled State (Boundary Buttons and Disabled Prop) */
+.ds-pagination__btn:disabled,
+.ds-pagination__btn[aria-disabled="true"] {
+  color: var(--ds-component-pagination-item-disabled-color);
+  background-color: var(--ds-component-pagination-item-disabled-background);
+  border-color: var(--ds-component-pagination-item-disabled-border-color);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Navigation Arrows (Prev / Next) */
+.ds-pagination__btn--nav {
+  padding: 0 var(--ds-space-8);
+  gap: var(--ds-space-4);
+}
+
+.ds-pagination__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Non-interactive Ellipsis */
+.ds-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-component-pagination-ellipsis-size);
+  height: var(--ds-component-pagination-ellipsis-size);
+  color: var(--ds-component-pagination-ellipsis-color);
+  font-size: var(--ds-component-pagination-font-size);
+  letter-spacing: 2px;
+  user-select: none;
+  cursor: default;
+}
+
+/* High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  .ds-pagination__btn {
+    border-color: ButtonBorder;
+  }
+
+  .ds-pagination__btn--active,
+  .ds-pagination__btn[aria-current="page"] {
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .ds-pagination__btn:disabled,
+  .ds-pagination__btn[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .ds-pagination__ellipsis {
+    color: GrayText;
+  }
+
+  .ds-pagination__btn:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

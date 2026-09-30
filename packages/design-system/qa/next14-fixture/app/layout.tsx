@@ -19,6 +19,9 @@ import '@airdata/design-system/components/Badge/Badge.css';
 import '@airdata/design-system/components/Alert/Alert.css';
 import '@airdata/design-system/components/Spinner/Spinner.css';
 import '@airdata/design-system/components/Progress/Progress.css';
+import '@airdata/design-system/components/Breadcrumb/Breadcrumb.css';
+import '@airdata/design-system/components/Tabs/Tabs.css';
+import '@airdata/design-system/components/Pagination/Pagination.css';
 
 export const metadata = {
   title: 'Next 14 RSC Compatibility Test',
