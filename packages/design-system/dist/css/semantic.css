@@ -89,6 +89,11 @@
   --ds-color-feedback-info-text: var(--ds-primitive-color-sky-800); /* Info message text (7.09:1 AAA contrast) */
   --ds-color-feedback-info-border: var(--ds-primitive-color-sky-200); /* Info border */
   --ds-color-feedback-info-icon: var(--ds-primitive-color-sky-600); /* Info standalone icon fill */
+  --ds-layer-dropdown: var(--ds-primitive-z-index-dropdown); /* Dropdown and action menu floating layer (1000) */
+  --ds-layer-modal-backdrop: var(--ds-primitive-z-index-modal-backdrop); /* Modal dialog scrim overlay backdrop layer (1300) */
+  --ds-layer-modal: var(--ds-primitive-z-index-modal); /* Modal dialog and sheet surface layer (1400) */
+  --ds-layer-popover: var(--ds-primitive-z-index-popover); /* Popover floating surface layer (1500) */
+  --ds-layer-tooltip: var(--ds-primitive-z-index-tooltip); /* Tooltip top-most floating hint layer (1600) */
   --ds-layout-gutter-compact: var(--ds-primitive-space-16); /* Compact page-inline gutter (16px / 1rem) for base narrow viewports (< 768px) and dense enterprise layouts */
   --ds-layout-gutter-default: var(--ds-primitive-space-24); /* Default page-inline gutter (24px / 1.5rem) for intermediate viewports (768px - 1023px) */
   --ds-layout-gutter-wide: var(--ds-primitive-space-32); /* Wide page-inline gutter (32px / 2rem) for desktop viewports (>= 1024px) */

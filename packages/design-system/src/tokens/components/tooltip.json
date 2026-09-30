@@ -1,0 +1,21 @@
+{
+  "$description": "Component tokens for Tooltip floating contextual explanation",
+  "component": {
+    "tooltip": {
+      "background": { "$value": "{color.background.inverse}", "$type": "color", "$description": "Tooltip surface fill" },
+      "color": { "$value": "{color.text.inverse}", "$type": "color", "$description": "Tooltip text color" },
+      "font-family": { "$value": "{theme.typography.family.sans}", "$type": "fontFamily", "$description": "Tooltip typography family" },
+      "font-size": { "$value": "{font.size.xs}", "$type": "fontSize", "$description": "Tooltip font size (12px)" },
+      "line-height": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight", "$description": "Tooltip line height" },
+      "font-weight": { "$value": "{font.weight.medium}", "$type": "fontWeight", "$description": "Tooltip font weight" },
+      "padding-x": { "$value": "{space.8}", "$type": "spacing", "$description": "Tooltip horizontal padding" },
+      "padding-y": { "$value": "{space.4}", "$type": "spacing", "$description": "Tooltip vertical padding" },
+      "radius": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Tooltip border radius" },
+      "elevation": { "$value": "{theme.elevation.low}", "$type": "boxShadow", "$description": "Tooltip shadow elevation" },
+      "layer": { "$value": "{layer.tooltip}", "$type": "zIndex", "$description": "Tooltip floating z-index" },
+      "max-width": { "$value": "260px", "$type": "dimension", "$description": "Tooltip maximum readable width" },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Tooltip enter/exit transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Tooltip transition easing curve" }
+    }
+  }
+}

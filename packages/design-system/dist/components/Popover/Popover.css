@@ -1,0 +1,55 @@
+/* Airdata Design System - Popover Component */
+.ds-popover-trigger {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ds-popover-content {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: var(--ds-component-popover-layer, var(--ds-layer-popover));
+  background-color: var(--ds-component-popover-background, var(--ds-color-surface-overlay));
+  color: var(--ds-component-popover-color, var(--ds-color-text-primary));
+  font-family: var(--ds-component-popover-font-family, var(--ds-theme-typography-family-sans));
+  border: var(--ds-component-popover-border-width, var(--ds-primitive-border-width-1)) solid var(--ds-component-popover-border-color, var(--ds-color-border-default));
+  border-radius: var(--ds-component-popover-radius, var(--ds-theme-radius-md));
+  box-shadow: var(--ds-component-popover-elevation, var(--ds-theme-elevation-medium));
+  padding: var(--ds-component-popover-padding, var(--ds-primitive-space-16));
+  min-width: var(--ds-component-popover-min-width, 200px);
+  max-width: var(--ds-component-popover-max-width, 360px);
+  outline: none;
+  animation: ds-popover-fade-in var(--ds-component-popover-duration, var(--ds-primitive-motion-duration-fast)) var(--ds-component-popover-easing, var(--ds-primitive-motion-easing-standard));
+}
+
+@keyframes ds-popover-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-popover-content {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-popover-content {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02I Overlay Components QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/Tooltip/Tooltip.css">
+  <link rel="stylesheet" href="../dist/components/Popover/Popover.css">
+  <link rel="stylesheet" href="../dist/components/Menu/Menu.css">
+  <link rel="stylesheet" href="../dist/components/Dialog/Dialog.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/Badge/Badge.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-font-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-section {
+      background-color: #FFFFFF;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 8px);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+    }
+
+    .qa-section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qa-section-desc {
+      font-size: 0.875rem;
+      color: #64748B;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .qa-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 1.25rem;
+      background-color: #F8FAFC;
+    }
+
+    .qa-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Embedded specimens position overrides for static gallery display */
+    .qa-specimen-box {
+      position: relative;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .qa-static-overlay {
+      position: static !important;
+      display: block !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <span class="qa-badge">Airdata QA Gallery — Phase 02I</span>
+    <h1>Overlay Components Specification Gallery</h1>
+    <p class="qa-subtitle">
+      Automated and human-verified visual compliance evidence for Tooltip, Popover, Menu, and Dialog components consuming Tier 4 design tokens.
+    </p>
+  </header>
+
+  <!-- ==================================================
+       1. TOOLTIP SPECIMENS
+       ================================================== -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">1. Tooltip Components (Short Contextual Explanations)</h2>
+    <p class="qa-section-desc">
+      High-contrast inverse surface (#0F172A) with white text (17.85:1 AAA contrast), stable ID relationships, and non-interactive pointer-events suppression.
+    </p>
+
+    <div class="qa-grid">
+      <!-- 4 Sides Specimen -->
+      <div class="qa-card">
+        <div class="qa-card-title">Placement Sides (Top / Right / Bottom / Left)</div>
+        <div class="qa-specimen-box" style="flex-direction: column; gap: 1rem;">
+          <div class="ds-tooltip-content qa-static-overlay" role="tooltip">
+            Side Top: Radar Sector 04
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <div class="ds-tooltip-content qa-static-overlay" role="tooltip">
+              Left
+            </div>
+            <div class="ds-tooltip-content qa-static-overlay" role="tooltip">
+              Right
+            </div>
+          </div>
+          <div class="ds-tooltip-content qa-static-overlay" role="tooltip">
+            Side Bottom: Runway 25R Active
+          </div>
+        </div>
+      </div>
+
+      <!-- Long Label & Vietnamese Diacritics -->
+      <div class="qa-card">
+        <div class="qa-card-title">Vietnamese Diacritics &amp; Max Width Wrapping</div>
+        <div class="qa-specimen-box">
+          <div class="ds-tooltip-content qa-static-overlay" role="tooltip" style="max-width: 250px;">
+            Đài kiểm soát không lưu Nội Bài: Tần số tiếp cận 124.7 MHz đang hoạt động bình thường.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive & Disabled Triggers -->
+      <div class="qa-card">
+        <div class="qa-card-title">Triggers (Icon &amp; Disabled Contract)</div>
+        <div class="qa-specimen-box" style="gap: 1rem;">
+          <button type="button" class="ds-button ds-button--secondary ds-button--sm">
+            <span aria-hidden="true">✈</span> Bay quốc tế
+          </button>
+          <button type="button" class="ds-button ds-button--secondary ds-button--sm" disabled>
+            Hệ thống khóa
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================
+       2. POPOVER SPECIMENS
+       ================================================== -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">2. Popover Components (Interactive Floating Surfaces)</h2>
+    <p class="qa-section-desc">
+      Viewport-aware positioning with interactive child controls, accessible dialog semantics, and focus return.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Interactive Form Inside Popover -->
+      <div class="qa-card">
+        <div class="qa-card-title">Interactive Configuration Form</div>
+        <div class="qa-specimen-box">
+          <div class="ds-popover-content qa-static-overlay" role="dialog" style="width: 100%; max-width: 320px;">
+            <div style="font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.5rem; color: #0F172A;">
+              Cấu hình đường bay
+            </div>
+            <p style="font-size: 0.8125rem; color: #64748B; margin: 0 0 1rem 0;">
+              Điều chỉnh độ cao hành trình và tốc độ chỉ định.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <input type="text" value="FL350 (35,000 ft)" style="padding: 6px 10px; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.8125rem;" />
+              <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                <button type="button" class="ds-button ds-button--ghost ds-button--sm">Hủy</button>
+                <button type="button" class="ds-button ds-button--primary ds-button--sm">Cập nhật</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Narrow Viewport Edge Specimen -->
+      <div class="qa-card">
+        <div class="qa-card-title">Narrow Boundary &amp; Collision Handling</div>
+        <div class="qa-specimen-box" style="justify-content: flex-start;">
+          <div class="ds-popover-content qa-static-overlay" role="dialog" style="max-width: 240px;">
+            <div style="font-weight: 600; font-size: 0.875rem; color: #0F172A; margin-bottom: 0.25rem;">
+              Biên giới hạn FIR
+            </div>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0;">
+              Tự động neo sát lề viewport và đảo hướng khi chạm ngưỡng an toàn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================
+       3. MENU SPECIMENS
+       ================================================== -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">3. Menu / Dropdown Menu Components (Action Lists)</h2>
+    <p class="qa-section-desc">
+      WAI-ARIA menu/menuitem semantics, roving tabindex, keyboard navigation (ArrowDown/Up, Home/End), disabled skipping, and destructive actions.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Standard Action Menu -->
+      <div class="qa-card">
+        <div class="qa-card-title">Standard Aircraft Actions &amp; Shortcuts</div>
+        <div class="qa-specimen-box">
+          <div class="ds-menu-content qa-static-overlay" role="menu" style="width: 240px;">
+            <div class="ds-menu-label">VẬN HÀNH CHUYẾN BAY</div>
+            <button type="button" class="ds-menu-item" role="menuitem">
+              <span class="ds-menu-item__icon">🗺</span>
+              <span class="ds-menu-item__label">Tạo lộ trình mới</span>
+              <span class="ds-menu-item__shortcut">⌘N</span>
+            </button>
+            <button type="button" class="ds-menu-item ds-menu-item--focused" role="menuitem">
+              <span class="ds-menu-item__icon">📡</span>
+              <span class="ds-menu-item__label">Cập nhật Telemetry</span>
+              <span class="ds-menu-item__shortcut">⌘U</span>
+            </button>
+            <button type="button" class="ds-menu-item" role="menuitem" disabled aria-disabled="true">
+              <span class="ds-menu-item__icon">🔒</span>
+              <span class="ds-menu-item__label">Ghi đè thủ công</span>
+            </button>
+            <div class="ds-menu-separator" role="separator"></div>
+            <div class="ds-menu-label">KHẨN NGUY</div>
+            <button type="button" class="ds-menu-item ds-menu-item--destructive" role="menuitem">
+              <span class="ds-menu-item__icon">⚠️</span>
+              <span class="ds-menu-item__label">Hạ cánh khẩn cấp</span>
+              <span class="ds-menu-item__shortcut">⇧⌘E</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Long Vietnamese Labels in Menu -->
+      <div class="qa-card">
+        <div class="qa-card-title">Long Vietnamese Labels &amp; High Contrast</div>
+        <div class="qa-specimen-box">
+          <div class="ds-menu-content qa-static-overlay" role="menu" style="width: 280px;">
+            <div class="ds-menu-label">ĐIỀU HÀNH VÙNG TRỜI</div>
+            <button type="button" class="ds-menu-item" role="menuitem">
+              <span class="ds-menu-item__label">Đường bay dự phòng Hồ Chí Minh – Đà Nẵng</span>
+            </button>
+            <button type="button" class="ds-menu-item" role="menuitem">
+              <span class="ds-menu-item__label">Khởi tạo kế hoạch tiếp cận hạ cánh đường băng 25R</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================
+       4. DIALOG / MODAL SPECIMENS
+       ================================================== -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">4. Dialog / Modal Components (Focused Workflows)</h2>
+    <p class="qa-section-desc">
+      Modal dialogs with aria-modal="true", labelledby/describedby linkages, focus trapping, scroll locking, and accessible backdrop dismissals.
+    </p>
+
+    <div class="qa-grid">
+      <!-- Standard Confirmation Modal -->
+      <div class="qa-card">
+        <div class="qa-card-title">Confirmation Workflow (Airdata Green Focus)</div>
+        <div class="qa-specimen-box" style="padding: 1.5rem; background-color: #0F172A1A;">
+          <div class="ds-dialog-content qa-static-overlay" role="dialog" style="max-width: 440px;">
+            <div class="ds-dialog-header">
+              <h2 class="ds-dialog-title">Phê chuẩn kế hoạch cất cánh</h2>
+              <p class="ds-dialog-description">
+                Xác nhận máy bay VN-A892 đủ điều kiện lăn vào đường cất cánh 11L tại Nội Bài.
+              </p>
+            </div>
+            <div style="font-size: 0.8125rem; color: #475569; padding: 0.75rem; background-color: #F1F5F9; border-radius: 4px; margin-bottom: 1rem;">
+              Dữ liệu khí tượng: Gió 120° 12 kts, trần mây 3,000 ft, tầm nhìn > 10 km.
+            </div>
+            <div class="ds-dialog-footer">
+              <button type="button" class="ds-button ds-button--secondary ds-button--sm">Hủy bỏ</button>
+              <button type="button" class="ds-button ds-button--primary ds-button--sm">Xác nhận cấp phép</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Destructive Confirmation Modal -->
+      <div class="qa-card">
+        <div class="qa-card-title">Destructive Cancellation Modal</div>
+        <div class="qa-specimen-box" style="padding: 1.5rem; background-color: #0F172A1A;">
+          <div class="ds-dialog-content qa-static-overlay" role="dialog" style="max-width: 440px;">
+            <div class="ds-dialog-header">
+              <h2 class="ds-dialog-title" style="color: #9F1239;">Hủy bỏ chuyến bay VN-218</h2>
+              <p class="ds-dialog-description">
+                Hành động này sẽ thông báo tới toàn bộ hệ thống kiểm soát không lưu và không thể hoàn tác.
+              </p>
+            </div>
+            <div class="ds-dialog-footer">
+              <button type="button" class="ds-button ds-button--secondary ds-button--sm">Quay lại</button>
+              <button type="button" class="ds-button ds-button--danger ds-button--sm">Xác nhận hủy chuyến</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================
+       5. ACCESSIBILITY & SYSTEM STRESS
+       ================================================== -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">5. Accessibility &amp; System Stress (200% Zoom, Reduced Motion, Forced Colors)</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+      <div style="padding: 1rem; background-color: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px;">
+        <strong style="color: #16610E; font-size: 0.875rem;">WCAG 2.1 AAA Contrast:</strong>
+        <p style="margin: 0.25rem 0 0 0; font-size: 0.8125rem; color: #15803D;">
+          Tooltip: 17.85:1 AAA on inverse surface.<br>
+          Menu: 17.85:1 default text, 8.02:1 destructive text.<br>
+          Dialog: 17.85:1 title, 7.64:1 focus indicator.
+        </p>
+      </div>
+
+      <div style="padding: 1rem; background-color: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 6px;">
+        <strong style="color: #1D4ED8; font-size: 0.875rem;">prefers-reduced-motion:</strong>
+        <p style="margin: 0.25rem 0 0 0; font-size: 0.8125rem; color: #1E40AF;">
+          All transforms, scale-ins, and transitions disabled via CSS media query override.
+        </p>
+      </div>
+
+      <div style="padding: 1rem; background-color: #FAF5FF; border: 1px solid #E9D5FF; border-radius: 6px;">
+        <strong style="color: #7E22CE; font-size: 0.875rem;">forced-colors (High Contrast):</strong>
+        <p style="margin: 0.25rem 0 0 0; font-size: 0.8125rem; color: #6B21A8;">
+          Explicit CanvasText borders and Canvas surface backgrounds ensuring zero clipping.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

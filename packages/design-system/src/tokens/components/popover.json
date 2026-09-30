@@ -1,0 +1,20 @@
+{
+  "$description": "Component tokens for Popover interactive floating surface",
+  "component": {
+    "popover": {
+      "background": { "$value": "{color.surface.overlay}", "$type": "color", "$description": "Popover surface background" },
+      "color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Popover body text color" },
+      "border-color": { "$value": "{color.border.default}", "$type": "color", "$description": "Popover perimeter border color" },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Popover border width" },
+      "radius": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Popover border radius" },
+      "elevation": { "$value": "{theme.elevation.medium}", "$type": "boxShadow", "$description": "Popover floating shadow" },
+      "layer": { "$value": "{layer.popover}", "$type": "zIndex", "$description": "Popover floating z-index" },
+      "font-family": { "$value": "{theme.typography.family.sans}", "$type": "fontFamily", "$description": "Popover typography family" },
+      "padding": { "$value": "{space.16}", "$type": "spacing", "$description": "Popover default internal padding" },
+      "min-width": { "$value": "200px", "$type": "dimension", "$description": "Popover minimum content width" },
+      "max-width": { "$value": "360px", "$type": "dimension", "$description": "Popover maximum content width" },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Popover open/close transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Popover animation easing" }
+    }
+  }
+}

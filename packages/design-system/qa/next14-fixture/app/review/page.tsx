@@ -23,6 +23,26 @@ import {
   TabsTrigger,
   TabsPanel,
   Pagination,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  Menu,
+  MenuTrigger,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuLabel,
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
 } from '@airdata/design-system';
 
 // Realistic Vietnamese Airport Dataset for enterprise aviation operations
@@ -44,6 +64,8 @@ export default function ReviewShowcasePage() {
   const [formSubmitted, setFormSubmitted] = React.useState(false);
   const [submittedData, setSubmittedData] = React.useState<Record<string, string> | null>(null);
   const [reviewNavPage, setReviewNavPage] = React.useState(3);
+  const [reviewDialogOpen, setReviewDialogOpen] = React.useState(false);
+  const [reviewFlightAction, setReviewFlightAction] = React.useState<string | null>(null);
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -2338,6 +2360,7 @@ export default function ReviewShowcasePage() {
               '02F Combobox / Autocomplete',
               '02G Feedback & Status',
               '02H Navigation Components',
+              '02I Overlay Components',
             ].map((milestone, idx) => (
               <span
                 key={idx}

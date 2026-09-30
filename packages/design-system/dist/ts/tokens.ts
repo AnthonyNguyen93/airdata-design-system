@@ -1200,6 +1200,31 @@ export const semanticTokens = {
     "$type": "color",
     "$description": "Info standalone icon fill"
   },
+  "layer.dropdown": {
+    "$value": "{zIndex.dropdown}",
+    "$type": "zIndex",
+    "$description": "Dropdown and action menu floating layer (1000)"
+  },
+  "layer.modalBackdrop": {
+    "$value": "{zIndex.modalBackdrop}",
+    "$type": "zIndex",
+    "$description": "Modal dialog scrim overlay backdrop layer (1300)"
+  },
+  "layer.modal": {
+    "$value": "{zIndex.modal}",
+    "$type": "zIndex",
+    "$description": "Modal dialog and sheet surface layer (1400)"
+  },
+  "layer.popover": {
+    "$value": "{zIndex.popover}",
+    "$type": "zIndex",
+    "$description": "Popover floating surface layer (1500)"
+  },
+  "layer.tooltip": {
+    "$value": "{zIndex.tooltip}",
+    "$type": "zIndex",
+    "$description": "Tooltip top-most floating hint layer (1600)"
+  },
   "layout.gutter.compact": {
     "$value": "{space.16}",
     "$type": "dimension",
@@ -2798,6 +2823,121 @@ export const componentTokens = {
     "$type": "cubicBezier",
     "$description": "Color transition easing curve"
   },
+  "component.dialog.background": {
+    "$value": "{color.surface.default}",
+    "$type": "color",
+    "$description": "Dialog modal surface background"
+  },
+  "component.dialog.color": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Dialog modal body text color"
+  },
+  "component.dialog.border-color": {
+    "$value": "{color.border.default}",
+    "$type": "color",
+    "$description": "Dialog modal border color"
+  },
+  "component.dialog.border-width": {
+    "$value": "{border.width.1}",
+    "$type": "borderWidth",
+    "$description": "Dialog border width"
+  },
+  "component.dialog.radius": {
+    "$value": "{theme.radius.lg}",
+    "$type": "borderRadius",
+    "$description": "Dialog modal border radius"
+  },
+  "component.dialog.elevation": {
+    "$value": "{theme.elevation.high}",
+    "$type": "boxShadow",
+    "$description": "Dialog modal prominent elevation shadow"
+  },
+  "component.dialog.layer": {
+    "$value": "{layer.modal}",
+    "$type": "zIndex",
+    "$description": "Dialog modal surface layer"
+  },
+  "component.dialog.backdrop-background": {
+    "$value": "{color.overlay.scrim}",
+    "$type": "color",
+    "$description": "Dialog backdrop scrim fill"
+  },
+  "component.dialog.backdrop-layer": {
+    "$value": "{layer.modalBackdrop}",
+    "$type": "zIndex",
+    "$description": "Dialog backdrop scrim layer"
+  },
+  "component.dialog.font-family": {
+    "$value": "{theme.typography.family.sans}",
+    "$type": "fontFamily",
+    "$description": "Dialog typography family"
+  },
+  "component.dialog.padding": {
+    "$value": "{space.24}",
+    "$type": "spacing",
+    "$description": "Dialog container default padding"
+  },
+  "component.dialog.header-gap": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Dialog title and description gap"
+  },
+  "component.dialog.footer-gap": {
+    "$value": "{space.12}",
+    "$type": "spacing",
+    "$description": "Dialog footer action button gap"
+  },
+  "component.dialog.max-width": {
+    "$value": "520px",
+    "$type": "dimension",
+    "$description": "Dialog modal standard maximum width"
+  },
+  "component.dialog.title.color": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Dialog heading text color"
+  },
+  "component.dialog.title.font-size": {
+    "$value": "{font.size.lg}",
+    "$type": "fontSize",
+    "$description": "Dialog heading font size (18px)"
+  },
+  "component.dialog.title.font-weight": {
+    "$value": "{font.weight.semibold}",
+    "$type": "fontWeight",
+    "$description": "Dialog heading font weight"
+  },
+  "component.dialog.title.line-height": {
+    "$value": "{font.lineHeight.tight}",
+    "$type": "lineHeight",
+    "$description": "Dialog heading line height"
+  },
+  "component.dialog.description.color": {
+    "$value": "{color.text.secondary}",
+    "$type": "color",
+    "$description": "Dialog description supporting text color"
+  },
+  "component.dialog.description.font-size": {
+    "$value": "{font.size.sm}",
+    "$type": "fontSize",
+    "$description": "Dialog description font size (14px)"
+  },
+  "component.dialog.description.line-height": {
+    "$value": "{font.lineHeight.normal}",
+    "$type": "lineHeight",
+    "$description": "Dialog description line height"
+  },
+  "component.dialog.duration": {
+    "$value": "{motion.duration.standard}",
+    "$type": "duration",
+    "$description": "Dialog entry/exit duration"
+  },
+  "component.dialog.easing": {
+    "$value": "{motion.easing.enter}",
+    "$type": "cubicBezier",
+    "$description": "Dialog entry easing curve"
+  },
   "component.field-shell.label-gap": {
     "$value": "{space.4}",
     "$type": "spacing",
@@ -3199,6 +3339,161 @@ export const componentTokens = {
     "$type": "cubicBezier",
     "$description": "Color transition easing curve"
   },
+  "component.menu.background": {
+    "$value": "{color.surface.overlay}",
+    "$type": "color",
+    "$description": "Menu container background"
+  },
+  "component.menu.border-color": {
+    "$value": "{color.border.default}",
+    "$type": "color",
+    "$description": "Menu container border color"
+  },
+  "component.menu.border-width": {
+    "$value": "{border.width.1}",
+    "$type": "borderWidth",
+    "$description": "Menu border width"
+  },
+  "component.menu.radius": {
+    "$value": "{theme.radius.md}",
+    "$type": "borderRadius",
+    "$description": "Menu container border radius"
+  },
+  "component.menu.elevation": {
+    "$value": "{theme.elevation.medium}",
+    "$type": "boxShadow",
+    "$description": "Menu floating shadow"
+  },
+  "component.menu.layer": {
+    "$value": "{layer.dropdown}",
+    "$type": "zIndex",
+    "$description": "Menu floating z-index"
+  },
+  "component.menu.font-family": {
+    "$value": "{theme.typography.family.sans}",
+    "$type": "fontFamily",
+    "$description": "Menu typography family"
+  },
+  "component.menu.padding": {
+    "$value": "{space.4}",
+    "$type": "spacing",
+    "$description": "Menu container inner padding"
+  },
+  "component.menu.min-width": {
+    "$value": "180px",
+    "$type": "dimension",
+    "$description": "Menu container minimum width"
+  },
+  "component.menu.item.color": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Menu item default text color"
+  },
+  "component.menu.item.hover-background": {
+    "$value": "{color.action.ghost.hover}",
+    "$type": "color",
+    "$description": "Menu item hover/focused background"
+  },
+  "component.menu.item.hover-color": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Menu item hover/focused text color"
+  },
+  "component.menu.item.disabled-color": {
+    "$value": "{color.text.disabled}",
+    "$type": "color",
+    "$description": "Menu item disabled text color"
+  },
+  "component.menu.item.destructive-color": {
+    "$value": "{color.text.error}",
+    "$type": "color",
+    "$description": "Menu item destructive text color"
+  },
+  "component.menu.item.destructive-hover-background": {
+    "$value": "{color.action.destructive.subtle}",
+    "$type": "color",
+    "$description": "Menu item destructive hover background"
+  },
+  "component.menu.item.font-size": {
+    "$value": "{font.size.sm}",
+    "$type": "fontSize",
+    "$description": "Menu item font size"
+  },
+  "component.menu.item.line-height": {
+    "$value": "{font.lineHeight.normal}",
+    "$type": "lineHeight",
+    "$description": "Menu item line height"
+  },
+  "component.menu.item.padding-x": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Menu item horizontal padding"
+  },
+  "component.menu.item.padding-y": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Menu item vertical padding"
+  },
+  "component.menu.item.radius": {
+    "$value": "{theme.radius.sm}",
+    "$type": "borderRadius",
+    "$description": "Menu item corner radius"
+  },
+  "component.menu.item.gap": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Menu item icon/label/shortcut gap"
+  },
+  "component.menu.label.color": {
+    "$value": "{color.text.tertiary}",
+    "$type": "color",
+    "$description": "Menu section label text color"
+  },
+  "component.menu.label.font-size": {
+    "$value": "{font.size.xs}",
+    "$type": "fontSize",
+    "$description": "Menu section label font size"
+  },
+  "component.menu.label.font-weight": {
+    "$value": "{font.weight.semibold}",
+    "$type": "fontWeight",
+    "$description": "Menu section label font weight"
+  },
+  "component.menu.label.padding-x": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Menu section label horizontal padding"
+  },
+  "component.menu.label.padding-y": {
+    "$value": "{space.4}",
+    "$type": "spacing",
+    "$description": "Menu section label vertical padding"
+  },
+  "component.menu.separator.color": {
+    "$value": "{color.border.subtle}",
+    "$type": "color",
+    "$description": "Menu item divider line color"
+  },
+  "component.menu.separator.thickness": {
+    "$value": "{border.width.1}",
+    "$type": "borderWidth",
+    "$description": "Menu item divider thickness"
+  },
+  "component.menu.separator.margin-y": {
+    "$value": "{space.4}",
+    "$type": "spacing",
+    "$description": "Menu item divider vertical margin"
+  },
+  "component.menu.duration": {
+    "$value": "{motion.duration.fast}",
+    "$type": "duration",
+    "$description": "Menu enter/exit transition duration"
+  },
+  "component.menu.easing": {
+    "$value": "{motion.easing.standard}",
+    "$type": "cubicBezier",
+    "$description": "Menu transition easing"
+  },
   "component.pagination.font-family": {
     "$value": "{theme.typography.family.sans}",
     "$type": "fontFamily",
@@ -3308,6 +3603,71 @@ export const componentTokens = {
     "$value": "36px",
     "$type": "dimension",
     "$description": "Pagination ellipsis container size"
+  },
+  "component.popover.background": {
+    "$value": "{color.surface.overlay}",
+    "$type": "color",
+    "$description": "Popover surface background"
+  },
+  "component.popover.color": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Popover body text color"
+  },
+  "component.popover.border-color": {
+    "$value": "{color.border.default}",
+    "$type": "color",
+    "$description": "Popover perimeter border color"
+  },
+  "component.popover.border-width": {
+    "$value": "{border.width.1}",
+    "$type": "borderWidth",
+    "$description": "Popover border width"
+  },
+  "component.popover.radius": {
+    "$value": "{theme.radius.md}",
+    "$type": "borderRadius",
+    "$description": "Popover border radius"
+  },
+  "component.popover.elevation": {
+    "$value": "{theme.elevation.medium}",
+    "$type": "boxShadow",
+    "$description": "Popover floating shadow"
+  },
+  "component.popover.layer": {
+    "$value": "{layer.popover}",
+    "$type": "zIndex",
+    "$description": "Popover floating z-index"
+  },
+  "component.popover.font-family": {
+    "$value": "{theme.typography.family.sans}",
+    "$type": "fontFamily",
+    "$description": "Popover typography family"
+  },
+  "component.popover.padding": {
+    "$value": "{space.16}",
+    "$type": "spacing",
+    "$description": "Popover default internal padding"
+  },
+  "component.popover.min-width": {
+    "$value": "200px",
+    "$type": "dimension",
+    "$description": "Popover minimum content width"
+  },
+  "component.popover.max-width": {
+    "$value": "360px",
+    "$type": "dimension",
+    "$description": "Popover maximum content width"
+  },
+  "component.popover.duration": {
+    "$value": "{motion.duration.fast}",
+    "$type": "duration",
+    "$description": "Popover open/close transition duration"
+  },
+  "component.popover.easing": {
+    "$value": "{motion.easing.standard}",
+    "$type": "cubicBezier",
+    "$description": "Popover animation easing"
   },
   "component.progress.track.background": {
     "$value": "{color.background.muted}",
@@ -4218,6 +4578,76 @@ export const componentTokens = {
     "$value": "{motion.easing.standard}",
     "$type": "cubicBezier",
     "$description": "Color transition easing curve"
+  },
+  "component.tooltip.background": {
+    "$value": "{color.background.inverse}",
+    "$type": "color",
+    "$description": "Tooltip surface fill"
+  },
+  "component.tooltip.color": {
+    "$value": "{color.text.inverse}",
+    "$type": "color",
+    "$description": "Tooltip text color"
+  },
+  "component.tooltip.font-family": {
+    "$value": "{theme.typography.family.sans}",
+    "$type": "fontFamily",
+    "$description": "Tooltip typography family"
+  },
+  "component.tooltip.font-size": {
+    "$value": "{font.size.xs}",
+    "$type": "fontSize",
+    "$description": "Tooltip font size (12px)"
+  },
+  "component.tooltip.line-height": {
+    "$value": "{font.lineHeight.tight}",
+    "$type": "lineHeight",
+    "$description": "Tooltip line height"
+  },
+  "component.tooltip.font-weight": {
+    "$value": "{font.weight.medium}",
+    "$type": "fontWeight",
+    "$description": "Tooltip font weight"
+  },
+  "component.tooltip.padding-x": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Tooltip horizontal padding"
+  },
+  "component.tooltip.padding-y": {
+    "$value": "{space.4}",
+    "$type": "spacing",
+    "$description": "Tooltip vertical padding"
+  },
+  "component.tooltip.radius": {
+    "$value": "{theme.radius.sm}",
+    "$type": "borderRadius",
+    "$description": "Tooltip border radius"
+  },
+  "component.tooltip.elevation": {
+    "$value": "{theme.elevation.low}",
+    "$type": "boxShadow",
+    "$description": "Tooltip shadow elevation"
+  },
+  "component.tooltip.layer": {
+    "$value": "{layer.tooltip}",
+    "$type": "zIndex",
+    "$description": "Tooltip floating z-index"
+  },
+  "component.tooltip.max-width": {
+    "$value": "260px",
+    "$type": "dimension",
+    "$description": "Tooltip maximum readable width"
+  },
+  "component.tooltip.duration": {
+    "$value": "{motion.duration.fast}",
+    "$type": "duration",
+    "$description": "Tooltip enter/exit transition duration"
+  },
+  "component.tooltip.easing": {
+    "$value": "{motion.easing.standard}",
+    "$type": "cubicBezier",
+    "$description": "Tooltip transition easing curve"
   }
 } as const;
 

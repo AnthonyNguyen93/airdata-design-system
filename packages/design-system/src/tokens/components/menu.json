@@ -1,0 +1,44 @@
+{
+  "$description": "Component tokens for Menu / Dropdown Menu compact action lists",
+  "component": {
+    "menu": {
+      "background": { "$value": "{color.surface.overlay}", "$type": "color", "$description": "Menu container background" },
+      "border-color": { "$value": "{color.border.default}", "$type": "color", "$description": "Menu container border color" },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Menu border width" },
+      "radius": { "$value": "{theme.radius.md}", "$type": "borderRadius", "$description": "Menu container border radius" },
+      "elevation": { "$value": "{theme.elevation.medium}", "$type": "boxShadow", "$description": "Menu floating shadow" },
+      "layer": { "$value": "{layer.dropdown}", "$type": "zIndex", "$description": "Menu floating z-index" },
+      "font-family": { "$value": "{theme.typography.family.sans}", "$type": "fontFamily", "$description": "Menu typography family" },
+      "padding": { "$value": "{space.4}", "$type": "spacing", "$description": "Menu container inner padding" },
+      "min-width": { "$value": "180px", "$type": "dimension", "$description": "Menu container minimum width" },
+      "item": {
+        "color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Menu item default text color" },
+        "hover-background": { "$value": "{color.action.ghost.hover}", "$type": "color", "$description": "Menu item hover/focused background" },
+        "hover-color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Menu item hover/focused text color" },
+        "disabled-color": { "$value": "{color.text.disabled}", "$type": "color", "$description": "Menu item disabled text color" },
+        "destructive-color": { "$value": "{color.text.error}", "$type": "color", "$description": "Menu item destructive text color" },
+        "destructive-hover-background": { "$value": "{color.action.destructive.subtle}", "$type": "color", "$description": "Menu item destructive hover background" },
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Menu item font size" },
+        "line-height": { "$value": "{font.lineHeight.normal}", "$type": "lineHeight", "$description": "Menu item line height" },
+        "padding-x": { "$value": "{space.8}", "$type": "spacing", "$description": "Menu item horizontal padding" },
+        "padding-y": { "$value": "{space.8}", "$type": "spacing", "$description": "Menu item vertical padding" },
+        "radius": { "$value": "{theme.radius.sm}", "$type": "borderRadius", "$description": "Menu item corner radius" },
+        "gap": { "$value": "{space.8}", "$type": "spacing", "$description": "Menu item icon/label/shortcut gap" }
+      },
+      "label": {
+        "color": { "$value": "{color.text.tertiary}", "$type": "color", "$description": "Menu section label text color" },
+        "font-size": { "$value": "{font.size.xs}", "$type": "fontSize", "$description": "Menu section label font size" },
+        "font-weight": { "$value": "{font.weight.semibold}", "$type": "fontWeight", "$description": "Menu section label font weight" },
+        "padding-x": { "$value": "{space.8}", "$type": "spacing", "$description": "Menu section label horizontal padding" },
+        "padding-y": { "$value": "{space.4}", "$type": "spacing", "$description": "Menu section label vertical padding" }
+      },
+      "separator": {
+        "color": { "$value": "{color.border.subtle}", "$type": "color", "$description": "Menu item divider line color" },
+        "thickness": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Menu item divider thickness" },
+        "margin-y": { "$value": "{space.4}", "$type": "spacing", "$description": "Menu item divider vertical margin" }
+      },
+      "duration": { "$value": "{motion.duration.fast}", "$type": "duration", "$description": "Menu enter/exit transition duration" },
+      "easing": { "$value": "{motion.easing.standard}", "$type": "cubicBezier", "$description": "Menu transition easing" }
+    }
+  }
+}
