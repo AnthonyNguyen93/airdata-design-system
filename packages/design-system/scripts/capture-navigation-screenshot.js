@@ -9,7 +9,7 @@ const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const QA_DIR = path.join(ROOT_DIR, 'qa');
 const EXPORTS_DIR = path.join(ROOT_DIR, 'exports');
-const CURRENT_ARTIFACTS_DIR = 'C:\\Users\\ADMIN\\.gemini\\antigravity-ide\\brain\\f7e603b5-ebff-4573-9325-cec0e5fae838';
+const CURRENT_ARTIFACTS_DIR = 'C:\\Users\\ADMIN\\.gemini\\antigravity-ide\\brain\\6b0b3684-ce5f-4de3-8850-affb1dd282c6';
 
 if (!fs.existsSync(EXPORTS_DIR)) {
   fs.mkdirSync(EXPORTS_DIR, { recursive: true });
