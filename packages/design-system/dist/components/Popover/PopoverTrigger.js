@@ -42,7 +42,6 @@ exports.PopoverTrigger = React.forwardRef(function PopoverTrigger({ asChild = fa
     const triggerProps = {
         ...restProps,
         ref: mergedRef,
-        'aria-haspopup': 'dialog',
         'aria-expanded': isOpen,
         'aria-controls': isOpen ? contentId : undefined,
         onClick: handleClick,
@@ -53,7 +52,6 @@ exports.PopoverTrigger = React.forwardRef(function PopoverTrigger({ asChild = fa
             ...triggerProps,
             ref: (0, Slot_1.mergeRefs)(mergedRef, children.ref),
             className: (0, clsx_1.default)(childProps.className, className),
-            'aria-haspopup': 'dialog',
             'aria-expanded': isOpen,
             'aria-controls': isOpen ? contentId : undefined,
             onClick: (0, Slot_1.composeEventHandlers)(childProps.onClick, handleClick),

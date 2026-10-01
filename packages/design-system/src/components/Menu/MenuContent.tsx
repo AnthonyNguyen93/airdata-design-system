@@ -31,16 +31,21 @@ export const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
       items,
       focusedIndex,
       setFocusedIndex,
+      close,
       closeAndRestoreFocus,
     } = useMenuContext();
 
     useOutsidePointer({
       enabled: isOpen,
       refs: [triggerRef, contentRef],
-      onOutsidePointer: closeAndRestoreFocus,
+      onOutsidePointer: () => {
+        close();
+      },
     });
 
-    useEscapeKey(isOpen, closeAndRestoreFocus);
+    useEscapeKey(isOpen, () => {
+      closeAndRestoreFocus();
+    });
 
     const position = usePositioning({
       triggerRef,

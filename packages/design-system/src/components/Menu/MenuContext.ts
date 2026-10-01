@@ -20,6 +20,7 @@ export interface MenuContextValue {
   items: MenuItemRegistration[];
   registerItem: (item: MenuItemRegistration) => void;
   unregisterItem: (id: string) => void;
+  close: () => void;
   closeAndRestoreFocus: () => void;
 }
 

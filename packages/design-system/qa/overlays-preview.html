@@ -132,7 +132,7 @@
     <span class="qa-badge">Airdata QA Gallery — Phase 02I</span>
     <h1>Overlay Components Specification Gallery</h1>
     <p class="qa-subtitle">
-      Automated and human-verified visual compliance evidence for Tooltip, Popover, Menu, and Dialog components consuming Tier 4 design tokens.
+      Implemented against WAI-ARIA/APG patterns and verified through automated and manual QA for Tooltip, Popover, Menu, and Dialog components consuming Tier 4 design tokens.
     </p>
   </header>
 
@@ -198,15 +198,15 @@
   <section class="qa-section">
     <h2 class="qa-section-title">2. Popover Components (Interactive Floating Surfaces)</h2>
     <p class="qa-section-desc">
-      Viewport-aware positioning with interactive child controls, accessible dialog semantics, and focus return.
+      Generic floating container by default with optional non-modal dialog semantics, viewport-aware positioning, and dismiss focus separation.
     </p>
 
     <div class="qa-grid">
-      <!-- Interactive Form Inside Popover -->
+      <!-- Interactive Form Inside Popover with role="dialog" and accessible name -->
       <div class="qa-card">
-        <div class="qa-card-title">Interactive Configuration Form</div>
+        <div class="qa-card-title">Interactive Configuration Form (Non-Modal Dialog)</div>
         <div class="qa-specimen-box">
-          <div class="ds-popover-content qa-static-overlay" role="dialog" style="width: 100%; max-width: 320px;">
+          <div class="ds-popover-content qa-static-overlay" role="dialog" aria-label="Cấu hình đường bay" style="width: 100%; max-width: 320px;">
             <div style="font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.5rem; color: #0F172A;">
               Cấu hình đường bay
             </div>
@@ -224,11 +224,11 @@
         </div>
       </div>
 
-      <!-- Narrow Viewport Edge Specimen -->
+      <!-- Generic Floating Surface Container Specimen -->
       <div class="qa-card">
-        <div class="qa-card-title">Narrow Boundary &amp; Collision Handling</div>
+        <div class="qa-card-title">Generic Floating Surface (Default Container)</div>
         <div class="qa-specimen-box" style="justify-content: flex-start;">
-          <div class="ds-popover-content qa-static-overlay" role="dialog" style="max-width: 240px;">
+          <div class="ds-popover-content qa-static-overlay" style="max-width: 240px;">
             <div style="font-weight: 600; font-size: 0.875rem; color: #0F172A; margin-bottom: 0.25rem;">
               Biên giới hạn FIR
             </div>

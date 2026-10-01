@@ -18,6 +18,7 @@ export function Dialog({
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const titleId = React.useId();
   const descriptionId = React.useId();
+  const [hasTitle, setHasTitle] = React.useState(false);
   const [hasDescription, setHasDescription] = React.useState(false);
 
   const setIsOpen = React.useCallback(
@@ -43,10 +44,12 @@ export function Dialog({
       contentRef,
       titleId,
       descriptionId,
+      hasTitle,
+      setHasTitle,
       hasDescription,
       setHasDescription,
     }),
-    [isOpen, setIsOpen, toggleOpen, titleId, descriptionId, hasDescription]
+    [isOpen, setIsOpen, toggleOpen, titleId, descriptionId, hasTitle, hasDescription]
   );
 
   return (

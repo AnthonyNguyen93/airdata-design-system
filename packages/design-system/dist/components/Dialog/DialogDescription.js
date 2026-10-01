@@ -40,4 +40,5 @@ function DialogDescription({ children, className, id, ...restProps }) {
     }, [setHasDescription]);
     return ((0, jsx_runtime_1.jsx)("p", { id: id || descriptionId, className: (0, clsx_1.default)('ds-dialog-description', className), ...restProps, children: children }));
 }
+DialogDescription.displayName = 'DialogDescription';
 //# sourceMappingURL=DialogDescription.js.map

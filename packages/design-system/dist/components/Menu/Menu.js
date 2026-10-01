@@ -49,6 +49,9 @@ function Menu({ open: controlledOpen, defaultOpen = false, onOpenChange, childre
     const toggleOpen = React.useCallback(() => {
         setIsOpen(!isOpen);
     }, [isOpen, setIsOpen]);
+    const close = React.useCallback(() => {
+        setIsOpen(false);
+    }, [setIsOpen]);
     const closeAndRestoreFocus = React.useCallback(() => {
         setIsOpen(false);
         triggerRef.current?.focus();
@@ -94,6 +97,7 @@ function Menu({ open: controlledOpen, defaultOpen = false, onOpenChange, childre
         items,
         registerItem,
         unregisterItem,
+        close,
         closeAndRestoreFocus,
     }), [
         isOpen,
@@ -104,6 +108,7 @@ function Menu({ open: controlledOpen, defaultOpen = false, onOpenChange, childre
         items,
         registerItem,
         unregisterItem,
+        close,
         closeAndRestoreFocus,
     ]);
     return ((0, jsx_runtime_1.jsx)(MenuContext_1.MenuContext.Provider, { value: contextValue, children: children }));

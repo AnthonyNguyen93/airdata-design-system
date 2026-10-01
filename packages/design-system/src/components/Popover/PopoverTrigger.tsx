@@ -22,7 +22,6 @@ export const PopoverTrigger = React.forwardRef<HTMLElement, PopoverTriggerProps>
     const triggerProps = {
       ...restProps,
       ref: mergedRef,
-      'aria-haspopup': 'dialog' as const,
       'aria-expanded': isOpen,
       'aria-controls': isOpen ? contentId : undefined,
       onClick: handleClick,
@@ -34,7 +33,6 @@ export const PopoverTrigger = React.forwardRef<HTMLElement, PopoverTriggerProps>
         ...triggerProps,
         ref: mergeRefs(mergedRef, (children as unknown as { ref?: React.Ref<HTMLElement> }).ref),
         className: clsx(childProps.className as string | undefined, className),
-        'aria-haspopup': 'dialog',
         'aria-expanded': isOpen,
         'aria-controls': isOpen ? contentId : undefined,
         onClick: composeEventHandlers(childProps.onClick as ((event: React.MouseEvent) => void) | undefined, handleClick),

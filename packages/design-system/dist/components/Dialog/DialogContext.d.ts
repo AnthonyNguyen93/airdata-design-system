@@ -7,6 +7,8 @@ export interface DialogContextValue {
     contentRef: React.RefObject<HTMLDivElement | null>;
     titleId: string;
     descriptionId: string;
+    hasTitle: boolean;
+    setHasTitle: (has: boolean) => void;
     hasDescription: boolean;
     setHasDescription: (has: boolean) => void;
 }

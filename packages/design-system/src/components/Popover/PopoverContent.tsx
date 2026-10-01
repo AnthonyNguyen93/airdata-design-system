@@ -10,6 +10,9 @@ import { useOutsidePointer } from '../_internal/useOutsidePointer';
 import { useEscapeKey } from '../_internal/useEscapeKey';
 import { mergeRefs } from '../_internal/Slot';
 
+const FOCUSABLE_SELECTOR =
+  'a[href], area[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, object, embed, [tabindex]:not([tabindex="-1"]), [contenteditable]';
+
 export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
     {
@@ -25,20 +28,19 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
     },
     forwardedRef
   ) {
-    const { isOpen, setIsOpen, triggerRef, contentRef, contentId } = usePopoverContext();
-
-    const handleClose = React.useCallback(() => {
-      setIsOpen(false);
-      triggerRef.current?.focus();
-    }, [setIsOpen, triggerRef]);
+    const { isOpen, close, closeAndRestoreFocus, triggerRef, contentRef, contentId } = usePopoverContext();
 
     useOutsidePointer({
       enabled: isOpen,
       refs: [triggerRef, contentRef],
-      onOutsidePointer: handleClose,
+      onOutsidePointer: () => {
+        close();
+      },
     });
 
-    useEscapeKey(isOpen, handleClose);
+    useEscapeKey(isOpen, () => {
+      closeAndRestoreFocus();
+    });
 
     const position = usePositioning({
       triggerRef,
@@ -51,16 +53,28 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
 
     React.useEffect(() => {
       if (isOpen && autoFocus && contentRef.current) {
-        const firstFocusable = contentRef.current.querySelector<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        const focusable = contentRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+        const firstInteractive = Array.from(focusable).find(
+          el => el.offsetParent !== null || el === document.activeElement
         );
-        if (firstFocusable) {
-          firstFocusable.focus();
+        if (firstInteractive) {
+          firstInteractive.focus();
         } else {
           contentRef.current.focus();
         }
       }
     }, [isOpen, autoFocus, contentRef]);
+
+    if (process.env.NODE_ENV !== 'production') {
+      if (restProps.role === 'dialog') {
+        const hasName = Boolean(restProps['aria-label'] || restProps['aria-labelledby']);
+        if (!hasName) {
+          console.warn(
+            'Airdata Popover: When role="dialog" is explicitly supplied to PopoverContent, an accessible name must be provided via aria-label or aria-labelledby.'
+          );
+        }
+      }
+    }
 
     if (!isOpen) return null;
 
@@ -71,8 +85,6 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
         <div
           ref={mergedRef}
           id={contentId}
-          role="dialog"
-          aria-modal="false"
           tabIndex={tabIndex}
           className={clsx(
             'ds-popover-content',

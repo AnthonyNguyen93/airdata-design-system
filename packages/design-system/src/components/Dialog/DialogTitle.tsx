@@ -6,7 +6,13 @@ import { DialogTitleProps } from './Dialog.types';
 import { useDialogContext } from './DialogContext';
 
 export function DialogTitle({ children, className, id, ...restProps }: DialogTitleProps) {
-  const { titleId } = useDialogContext();
+  const { titleId, setHasTitle } = useDialogContext();
+
+  React.useEffect(() => {
+    setHasTitle(true);
+    return () => setHasTitle(false);
+  }, [setHasTitle]);
+
   return (
     <h2
       id={id || titleId}
@@ -17,3 +23,5 @@ export function DialogTitle({ children, className, id, ...restProps }: DialogTit
     </h2>
   );
 }
+
+DialogTitle.displayName = 'DialogTitle';

@@ -9,6 +9,12 @@ export interface DialogTriggerProps extends React.HTMLAttributes<HTMLElement> {
     asChild?: boolean;
     children: React.ReactNode;
 }
+/**
+ * DialogContent properties.
+ * Requires an accessible name via <DialogTitle>, aria-label, or aria-labelledby.
+ * Automatically links aria-labelledby when <DialogTitle> is present and aria-describedby when <DialogDescription> is present,
+ * preventing dangling ARIA references when omitted.
+ */
 export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
     closeOnOutsideClick?: boolean;
     closeOnEscape?: boolean;

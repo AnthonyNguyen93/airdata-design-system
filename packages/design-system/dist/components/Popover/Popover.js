@@ -44,14 +44,23 @@ function Popover({ open: controlledOpen, defaultOpen = false, onOpenChange, chil
     const toggleOpen = React.useCallback(() => {
         setIsOpen(!isOpen);
     }, [isOpen, setIsOpen]);
+    const close = React.useCallback(() => {
+        setIsOpen(false);
+    }, [setIsOpen]);
+    const closeAndRestoreFocus = React.useCallback(() => {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+    }, [setIsOpen]);
     const contextValue = React.useMemo(() => ({
         isOpen,
         setIsOpen,
         toggleOpen,
+        close,
+        closeAndRestoreFocus,
         triggerRef,
         contentRef,
         contentId,
-    }), [isOpen, setIsOpen, toggleOpen, contentId]);
+    }), [isOpen, setIsOpen, toggleOpen, close, closeAndRestoreFocus, contentId]);
     return ((0, jsx_runtime_1.jsx)(PopoverContext_1.PopoverContext.Provider, { value: contextValue, children: children }));
 }
 //# sourceMappingURL=Popover.js.map

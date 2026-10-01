@@ -36,6 +36,7 @@ function Dialog({ open: controlledOpen, defaultOpen = false, onOpenChange, child
     const contentRef = React.useRef(null);
     const titleId = React.useId();
     const descriptionId = React.useId();
+    const [hasTitle, setHasTitle] = React.useState(false);
     const [hasDescription, setHasDescription] = React.useState(false);
     const setIsOpen = React.useCallback((nextOpen) => {
         if (!isControlled) {
@@ -54,9 +55,11 @@ function Dialog({ open: controlledOpen, defaultOpen = false, onOpenChange, child
         contentRef,
         titleId,
         descriptionId,
+        hasTitle,
+        setHasTitle,
         hasDescription,
         setHasDescription,
-    }), [isOpen, setIsOpen, toggleOpen, titleId, descriptionId, hasDescription]);
+    }), [isOpen, setIsOpen, toggleOpen, titleId, descriptionId, hasTitle, hasDescription]);
     return ((0, jsx_runtime_1.jsx)(DialogContext_1.DialogContext.Provider, { value: contextValue, children: children }));
 }
 //# sourceMappingURL=Dialog.js.map

@@ -38,13 +38,17 @@ const useOutsidePointer_1 = require("../_internal/useOutsidePointer");
 const useEscapeKey_1 = require("../_internal/useEscapeKey");
 const Slot_1 = require("../_internal/Slot");
 exports.MenuContent = React.forwardRef(function MenuContent({ side = 'bottom', align = 'start', offset = 4, children, className, style, ...restProps }, forwardedRef) {
-    const { isOpen, triggerRef, contentRef, contentId, items, focusedIndex, setFocusedIndex, closeAndRestoreFocus, } = (0, MenuContext_1.useMenuContext)();
+    const { isOpen, triggerRef, contentRef, contentId, items, focusedIndex, setFocusedIndex, close, closeAndRestoreFocus, } = (0, MenuContext_1.useMenuContext)();
     (0, useOutsidePointer_1.useOutsidePointer)({
         enabled: isOpen,
         refs: [triggerRef, contentRef],
-        onOutsidePointer: closeAndRestoreFocus,
+        onOutsidePointer: () => {
+            close();
+        },
     });
-    (0, useEscapeKey_1.useEscapeKey)(isOpen, closeAndRestoreFocus);
+    (0, useEscapeKey_1.useEscapeKey)(isOpen, () => {
+        closeAndRestoreFocus();
+    });
     const position = (0, usePositioning_1.usePositioning)({
         triggerRef,
         contentRef,

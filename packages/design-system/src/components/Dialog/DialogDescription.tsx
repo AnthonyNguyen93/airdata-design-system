@@ -23,3 +23,5 @@ export function DialogDescription({ children, className, id, ...restProps }: Dia
     </p>
   );
 }
+
+DialogDescription.displayName = 'DialogDescription';

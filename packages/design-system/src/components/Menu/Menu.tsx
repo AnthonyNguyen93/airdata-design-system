@@ -38,6 +38,10 @@ export function Menu({
     setIsOpen(!isOpen);
   }, [isOpen, setIsOpen]);
 
+  const close = React.useCallback(() => {
+    setIsOpen(false);
+  }, [setIsOpen]);
+
   const closeAndRestoreFocus = React.useCallback(() => {
     setIsOpen(false);
     triggerRef.current?.focus();
@@ -89,6 +93,7 @@ export function Menu({
       items,
       registerItem,
       unregisterItem,
+      close,
       closeAndRestoreFocus,
     }),
     [
@@ -100,6 +105,7 @@ export function Menu({
       items,
       registerItem,
       unregisterItem,
+      close,
       closeAndRestoreFocus,
     ]
   );

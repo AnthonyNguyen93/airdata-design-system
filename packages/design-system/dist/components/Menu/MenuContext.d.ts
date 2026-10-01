@@ -16,6 +16,7 @@ export interface MenuContextValue {
     items: MenuItemRegistration[];
     registerItem: (item: MenuItemRegistration) => void;
     unregisterItem: (id: string) => void;
+    close: () => void;
     closeAndRestoreFocus: () => void;
 }
 export declare const MenuContext: React.Context<MenuContextValue | null>;
