@@ -366,6 +366,20 @@
   --ds-component-icon-button-icon-size-lg: var(--ds-primitive-space-24); /* Icon bounding box inside lg icon button (24px) */
   --ds-component-icon-button-duration: var(--ds-primitive-motion-duration-fast);
   --ds-component-icon-button-easing: var(--ds-primitive-motion-easing-standard);
+  --ds-component-icon-size-xs: var(--ds-primitive-space-12); /* Extra small icon size (12px) */
+  --ds-component-icon-size-sm: var(--ds-primitive-space-16); /* Small icon size (16px) */
+  --ds-component-icon-size-md: var(--ds-primitive-space-20); /* Medium default icon size (20px) */
+  --ds-component-icon-size-lg: var(--ds-primitive-space-24); /* Large icon size (24px) */
+  --ds-component-icon-size-xl: var(--ds-primitive-space-32); /* Extra large icon size (32px) */
+  --ds-component-icon-stroke-width: var(--ds-primitive-border-width-2); /* Base icon stroke width (2px) */
+  --ds-component-icon-color-default: var(--ds-color-text-primary); /* Default icon color resolving to primary text */
+  --ds-component-icon-color-muted: var(--ds-color-text-tertiary); /* Muted icon color resolving to tertiary text */
+  --ds-component-icon-color-brand: var(--ds-theme-brand-primary); /* Brand tone icon color resolving to Airdata primary brand */
+  --ds-component-icon-color-success: var(--ds-color-text-success); /* Success tone icon color resolving to accessible success text */
+  --ds-component-icon-color-warning: var(--ds-color-text-warning); /* Warning tone icon color resolving to accessible warning text */
+  --ds-component-icon-color-error: var(--ds-color-text-error); /* Error tone icon color resolving to accessible error text */
+  --ds-component-icon-color-info: var(--ds-color-text-info); /* Info tone icon color resolving to accessible info text */
+  --ds-component-icon-accent: var(--ds-theme-brand-primary); /* Controlled accent layer color for signature aviation icons resolving to Airdata primary brand */
   --ds-component-input-background-default: var(--ds-color-background-default); /* Default white input background */
   --ds-component-input-background-disabled: var(--ds-color-background-disabled); /* Disabled input background fill */
   --ds-component-input-background-readonly: var(--ds-color-background-subtle); /* Readonly input background fill */
