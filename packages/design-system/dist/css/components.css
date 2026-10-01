@@ -267,6 +267,17 @@
   --ds-component-combobox-empty-padding-inline: var(--ds-primitive-space-16); /* Empty state horizontal padding (16px) */
   --ds-component-combobox-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration (100ms) */
   --ds-component-combobox-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-data-table-empty-padding-y: var(--ds-primitive-space-32); /* Empty state container vertical padding */
+  --ds-component-data-table-empty-text-color: var(--ds-color-text-secondary); /* Empty state message text color */
+  --ds-component-data-table-empty-font-size: var(--ds-primitive-font-size-sm); /* Empty state font size */
+  --ds-component-data-table-loading-skeleton-bg: var(--ds-primitive-color-neutral-200); /* Skeleton base surface color */
+  --ds-component-data-table-loading-skeleton-shimmer: var(--ds-primitive-color-neutral-100); /* Skeleton highlight shimmer color */
+  --ds-component-data-table-loading-skeleton-radius: var(--ds-theme-radius-sm); /* Skeleton corner radius */
+  --ds-component-data-table-selection-column-width: 48px; /* Selection checkbox column width */
+  --ds-component-data-table-sort-indicator-color: var(--ds-color-text-tertiary); /* Inactive sort indicator color */
+  --ds-component-data-table-sort-indicator-active-color: var(--ds-theme-brand-primary); /* Active sort indicator color */
+  --ds-component-data-table-pagination-padding-y: var(--ds-primitive-space-12); /* Pagination bar vertical padding */
+  --ds-component-data-table-pagination-border-color: var(--ds-color-border-default); /* Pagination separator border divider color */
   --ds-component-dialog-background: var(--ds-color-surface-default); /* Dialog modal surface background */
   --ds-component-dialog-color: var(--ds-color-text-primary); /* Dialog modal body text color */
   --ds-component-dialog-border-color: var(--ds-color-border-default); /* Dialog modal border color */
@@ -572,6 +583,28 @@
   --ds-component-switch-row-min-height-lg: var(--ds-primitive-space-48); /* lg row min-height (48px hit target) */
   --ds-component-switch-duration: var(--ds-primitive-motion-duration-fast); /* Switch thumb and track transition duration */
   --ds-component-switch-easing: var(--ds-primitive-motion-easing-standard); /* Switch transition easing curve */
+  --ds-component-table-surface: var(--ds-color-surface-default); /* Base table surface background */
+  --ds-component-table-text: var(--ds-color-text-primary); /* Table primary text color */
+  --ds-component-table-font-family: var(--ds-theme-typography-family-sans); /* Table typography font family */
+  --ds-component-table-font-size: var(--ds-primitive-font-size-sm); /* Table body font size (14px) */
+  --ds-component-table-line-height: var(--ds-primitive-font-line-height-normal); /* Table line height */
+  --ds-component-table-border-color: var(--ds-color-border-default); /* Table border and divider color */
+  --ds-component-table-border-subtle: var(--ds-color-border-subtle); /* Table internal row border color */
+  --ds-component-table-header-background: var(--ds-color-surface-subtle); /* Table header row background */
+  --ds-component-table-header-text: var(--ds-color-text-secondary); /* Table header text color */
+  --ds-component-table-header-font-weight: var(--ds-primitive-font-weight-semibold); /* Table header font weight */
+  --ds-component-table-header-font-size: var(--ds-primitive-font-size-xs); /* Table header font size (12px) */
+  --ds-component-table-row-hover-background: var(--ds-color-action-ghost-hover); /* Table row hover background */
+  --ds-component-table-row-selected-background: var(--ds-color-surface-brand-subtle); /* Table row selected background tint */
+  --ds-component-table-row-striped-background: var(--ds-color-surface-subtle); /* Table alternating striped row background */
+  --ds-component-table-row-disabled-opacity: var(--ds-primitive-opacity-50); /* Disabled row container opacity */
+  --ds-component-table-row-disabled-text: var(--ds-color-text-disabled); /* Disabled row text color */
+  --ds-component-table-cell-padding-compact-x: var(--ds-primitive-space-12); /* Compact table cell horizontal padding */
+  --ds-component-table-cell-padding-compact-y: var(--ds-primitive-space-8); /* Compact table cell vertical padding */
+  --ds-component-table-cell-padding-comfortable-x: var(--ds-primitive-space-16); /* Comfortable table cell horizontal padding */
+  --ds-component-table-cell-padding-comfortable-y: var(--ds-primitive-space-12); /* Comfortable table cell vertical padding */
+  --ds-component-table-sticky-z-index: var(--ds-layer-sticky); /* Sticky table header stacking layer */
+  --ds-component-table-focus-ring: var(--ds-color-focus-ring); /* Focus ring indicator color for table interactive elements */
   --ds-component-tabs-font-family: var(--ds-theme-typography-family-sans); /* Tabs typography font family */
   --ds-component-tabs-list-border-color: var(--ds-color-border-default); /* Tablist baseline border divider color */
   --ds-component-tabs-list-border-width: var(--ds-primitive-border-width-1); /* Tablist baseline border divider width */

@@ -38,4 +38,8 @@ export { Menu, MenuTrigger, MenuContent, MenuItem, MenuSeparator, MenuLabel, } f
 export type { MenuProps, MenuTriggerProps, MenuContentProps, MenuItemProps, MenuSeparatorProps, MenuLabelProps, } from './Menu';
 export { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose, } from './Dialog';
 export type { DialogProps, DialogTriggerProps, DialogContentProps, DialogHeaderProps, DialogTitleProps, DialogDescriptionProps, DialogFooterProps, DialogCloseProps, } from './Dialog';
+export { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption, TableContainer, useTableContext, } from './Table';
+export type { TableProps, TableHeaderProps, TableBodyProps, TableFooterProps, TableRowProps, TableHeadProps, TableCellProps, TableCaptionProps, TableContainerProps, TableSize, TableDensity, TableAlign, TableSortDirection, } from './Table';
+export { DataTable } from './DataTable';
+export type { DataTableProps, DataTableColumn, DataTableSorting, DataTableSortMode, } from './DataTable';
 //# sourceMappingURL=index.d.ts.map

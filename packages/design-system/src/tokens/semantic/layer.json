@@ -1,6 +1,11 @@
 {
   "$description": "Semantic layering and z-index tokens for overlay components.",
   "layer": {
+    "sticky": {
+      "$value": "{zIndex.sticky}",
+      "$type": "zIndex",
+      "$description": "Sticky table header and pinned element layer (1100)"
+    },
     "dropdown": {
       "$value": "{zIndex.dropdown}",
       "$type": "zIndex",

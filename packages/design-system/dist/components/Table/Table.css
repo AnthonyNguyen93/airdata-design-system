@@ -1,0 +1,242 @@
+/**
+ * Table Component Styles
+ * Built strictly with Airdata Design Tokens.
+ * Zero hardcoded hex colors, zero wildcard transitions.
+ */
+
+/* Responsive Table Container */
+.ds-table-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--ds-component-table-surface);
+  border: 1px solid var(--ds-component-table-border-color);
+  border-radius: var(--ds-theme-radius-md);
+  outline: none;
+}
+
+.ds-table-container:focus-visible {
+  outline: 2px solid var(--ds-component-table-focus-ring);
+  outline-offset: -1px;
+}
+
+/* Base Table Primitive */
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  caption-side: top;
+  font-family: var(--ds-component-table-font-family);
+  font-size: var(--ds-component-table-font-size);
+  line-height: var(--ds-component-table-line-height);
+  color: var(--ds-component-table-text);
+  background-color: var(--ds-component-table-surface);
+  text-align: left;
+}
+
+/* Table Caption */
+.ds-table-caption {
+  padding-block: var(--ds-primitive-space-8);
+  padding-inline: var(--ds-primitive-space-16);
+  font-size: var(--ds-primitive-font-size-xs);
+  color: var(--ds-color-text-secondary);
+  text-align: left;
+}
+
+.ds-table-caption.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Header & Cell Common Styles */
+.ds-table-head,
+.ds-table-cell {
+  border-bottom: 1px solid var(--ds-component-table-border-subtle);
+  vertical-align: middle;
+  transition-property: background-color, color;
+  transition-duration: var(--ds-primitive-motion-duration-fast, 150ms);
+  transition-timing-function: var(--ds-primitive-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Header Specific Styles */
+.ds-table-head {
+  background-color: var(--ds-component-table-header-background);
+  color: var(--ds-component-table-header-text);
+  font-size: var(--ds-component-table-header-font-size);
+  font-weight: var(--ds-component-table-header-font-weight);
+  letter-spacing: var(--ds-primitive-font-letter-spacing-normal);
+  border-bottom: 1px solid var(--ds-component-table-border-color);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Sticky Header */
+.ds-table--sticky-header .ds-table-head {
+  position: sticky;
+  top: 0;
+  z-index: var(--ds-component-table-sticky-z-index, var(--ds-layer-sticky));
+  box-shadow: 0 1px 0 var(--ds-component-table-border-color);
+}
+
+/* Sortable Header */
+.ds-table-head--sortable {
+  cursor: pointer;
+}
+
+.ds-table-head-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-primitive-space-6, 6px);
+  background: transparent;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  text-align: inherit;
+  border-radius: var(--ds-theme-radius-sm);
+  outline: none;
+}
+
+.ds-table-head-sort-button:focus-visible {
+  outline: 2px solid var(--ds-component-table-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-table-head-sort-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-component-data-table-sort-indicator-color, var(--ds-color-text-tertiary));
+}
+
+.ds-table-head--sorted .ds-table-head-sort-indicator {
+  color: var(--ds-component-data-table-sort-indicator-active-color, var(--ds-theme-brand-primary));
+}
+
+/* Density: Comfortable (~40-48px row height) */
+.ds-table--comfortable .ds-table-head,
+.ds-table--comfortable .ds-table-cell {
+  padding-inline: var(--ds-component-table-cell-padding-comfortable-x);
+  padding-block: var(--ds-component-table-cell-padding-comfortable-y);
+  min-height: 44px;
+}
+
+/* Density: Compact (~32-36px row height) */
+.ds-table--compact .ds-table-head,
+.ds-table--compact .ds-table-cell {
+  padding-inline: var(--ds-component-table-cell-padding-compact-x);
+  padding-block: var(--ds-component-table-cell-padding-compact-y);
+  min-height: 34px;
+}
+
+/* Size Variants */
+.ds-table--sm {
+  font-size: var(--ds-primitive-font-size-xs);
+}
+
+.ds-table--md {
+  font-size: var(--ds-primitive-font-size-sm);
+}
+
+.ds-table--lg {
+  font-size: var(--ds-primitive-font-size-md);
+}
+
+/* Cell Alignment */
+.ds-table-cell--align-start {
+  text-align: left;
+}
+
+.ds-table-cell--align-center {
+  text-align: center;
+}
+
+.ds-table-cell--align-end {
+  text-align: right;
+}
+
+/* Row Visual States */
+.ds-table-row {
+  background-color: var(--ds-component-table-surface);
+  transition-property: background-color;
+  transition-duration: var(--ds-primitive-motion-duration-fast, 150ms);
+  transition-timing-function: var(--ds-primitive-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Striped Rows */
+.ds-table--striped .ds-table-body .ds-table-row:nth-child(even) {
+  background-color: var(--ds-component-table-row-striped-background);
+}
+
+/* Hoverable Rows */
+.ds-table--hoverable .ds-table-body .ds-table-row:hover:not(.ds-table-row--disabled) {
+  background-color: var(--ds-component-table-row-hover-background);
+}
+
+/* Selected Row */
+.ds-table-row--selected,
+.ds-table--striped .ds-table-body .ds-table-row--selected:nth-child(even),
+.ds-table--hoverable .ds-table-body .ds-table-row--selected:hover {
+  background-color: var(--ds-component-table-row-selected-background);
+}
+
+/* Disabled Row */
+.ds-table-row--disabled {
+  opacity: var(--ds-component-table-row-disabled-opacity, 0.5);
+  cursor: not-allowed;
+}
+
+.ds-table-row--disabled .ds-table-cell {
+  color: var(--ds-component-table-row-disabled-text);
+}
+
+/* Footer */
+.ds-table-footer .ds-table-cell {
+  border-top: 2px solid var(--ds-component-table-border-color);
+  border-bottom: none;
+  font-weight: var(--ds-primitive-font-weight-medium);
+  background-color: var(--ds-component-table-header-background);
+}
+
+/* Forced Colors (High Contrast) Mode */
+@media (forced-colors: active) {
+  .ds-table-container,
+  .ds-table,
+  .ds-table-head,
+  .ds-table-cell,
+  .ds-table-footer .ds-table-cell {
+    border-color: CanvasText;
+  }
+
+  .ds-table-row--selected {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .ds-table-head-sort-button:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .ds-table-head-sort-indicator {
+    forced-color-adjust: none;
+  }
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .ds-table-head,
+  .ds-table-cell,
+  .ds-table-row {
+    transition: none;
+  }
+}

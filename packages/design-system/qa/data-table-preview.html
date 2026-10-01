@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 02J Data Display / Table QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/Table/Table.css">
+  <link rel="stylesheet" href="../dist/components/DataTable/DataTable.css">
+  <link rel="stylesheet" href="../dist/components/Checkbox/Checkbox.css">
+  <link rel="stylesheet" href="../dist/components/Pagination/Pagination.css">
+  <link rel="stylesheet" href="../dist/components/Badge/Badge.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-font-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-section {
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 0.75rem);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+    }
+
+    .qa-section-title {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ds-color-text-primary, #0F172A);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qa-section-desc {
+      margin: 0 0 1.5rem 0;
+      font-size: 0.875rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--ds-primitive-space-24, 1.5rem);
+    }
+
+    @media (max-width: 900px) {
+      .qa-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qa-specimen {
+      background: var(--ds-color-background-canvas, #F8FAFC);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 0.5rem);
+      padding: var(--ds-primitive-space-16, 1rem);
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-primitive-space-12, 0.75rem);
+    }
+
+    .qa-specimen-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ds-color-text-secondary, #475569);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sticky-scroll-container {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 0.5rem);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- QA HEADER -->
+  <header class="qa-header">
+    <div class="qa-badge">Phase 02J — Authoritative QA Preview</div>
+    <h1>Data Display / Table Components</h1>
+    <p class="qa-subtitle">
+      Comprehensive technical and visual QA gallery for semantic Table primitives and higher-level DataTable composition.
+      Implemented against native HTML table & WAI-ARIA patterns and verified through automated and manual QA.
+    </p>
+  </header>
+
+  <!-- SECTION 1: TABLE PRIMITIVE SPECIMENS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">1. Table Primitive (Semantic Compound Components)</h2>
+    <p class="qa-section-desc">
+      Native HTML table semantics: <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th scope="col"&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;caption&gt;</code>.
+    </p>
+
+    <div class="qa-grid-2">
+      <!-- Specimen A: Comfortable Density & Striped -->
+      <div class="qa-specimen">
+        <div class="qa-specimen-title">A. Comfortable Density (~44px) + Striped + Hoverable</div>
+        <div class="ds-table-container" role="region" aria-label="Bảng điều độ chuyến bay quốc tế" tabindex="0">
+          <table class="ds-table ds-table--md ds-table--comfortable ds-table--striped ds-table--hoverable">
+            <caption class="ds-table-caption">Lịch bay khu vực miền Bắc — Đường bay trục Hà Nội (HAN)</caption>
+            <thead class="ds-table-header">
+              <tr class="ds-table-row">
+                <th scope="col" class="ds-table-head ds-table-cell--align-start">Chuyến bay</th>
+                <th scope="col" class="ds-table-head ds-table-cell--align-start">Điểm đến</th>
+                <th scope="col" class="ds-table-head ds-table-cell--align-center">Trạng thái</th>
+                <th scope="col" class="ds-table-head ds-table-cell--align-end">Cao độ (FL)</th>
+              </tr>
+            </thead>
+            <tbody class="ds-table-body">
+              <tr class="ds-table-row">
+                <td class="ds-table-cell ds-table-cell--align-start"><strong>VN-210</strong></td>
+                <td class="ds-table-cell ds-table-cell--align-start">Tân Sơn Nhất (SGN)</td>
+                <td class="ds-table-cell ds-table-cell--align-center"><span class="ds-badge ds-badge--success ds-badge--sm ds-badge--subtle">Đang bay</span></td>
+                <td class="ds-table-cell ds-table-cell--align-end">FL360 (36,000 ft)</td>
+              </tr>
+              <tr class="ds-table-row ds-table-row--selected" aria-selected="true">
+                <td class="ds-table-cell ds-table-cell--align-start"><strong>VN-115</strong></td>
+                <td class="ds-table-cell ds-table-cell--align-start">Đà Nẵng (DAD) — Miền Trung</td>
+                <td class="ds-table-cell ds-table-cell--align-center"><span class="ds-badge ds-badge--info ds-badge--sm ds-badge--subtle">Tiếp cận</span></td>
+                <td class="ds-table-cell ds-table-cell--align-end">FL240 (24,000 ft)</td>
+              </tr>
+              <tr class="ds-table-row">
+                <td class="ds-table-cell ds-table-cell--align-start"><strong>VJ-302</strong></td>
+                <td class="ds-table-cell ds-table-cell--align-start">Phú Quốc (PQC) — Kiên Giang</td>
+                <td class="ds-table-cell ds-table-cell--align-center"><span class="ds-badge ds-badge--warning ds-badge--sm ds-badge--subtle">Chờ lệnh</span></td>
+                <td class="ds-table-cell ds-table-cell--align-end">Mặt đất</td>
+              </tr>
+              <tr class="ds-table-row ds-table-row--disabled">
+                <td class="ds-table-cell ds-table-cell--align-start"><strong>QH-152</strong></td>
+                <td class="ds-table-cell ds-table-cell--align-start">Cát Bi (HPH) — Hải Phòng</td>
+                <td class="ds-table-cell ds-table-cell--align-center"><span class="ds-badge ds-badge--neutral ds-badge--sm ds-badge--subtle">Đã hủy</span></td>
+                <td class="ds-table-cell ds-table-cell--align-end">—</td>
+              </tr>
+            </tbody>
+            <tfoot class="ds-table-footer">
+              <tr class="ds-table-row">
+                <td class="ds-table-cell" colspan="3">Tổng số chuyến theo dõi trực tiếp</td>
+                <td class="ds-table-cell ds-table-cell--align-end">4 chuyến</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Specimen B: Compact Density & Sticky Header -->
+      <div class="qa-specimen">
+        <div class="qa-specimen-title">B. Compact Density (~34px) + Sticky Header</div>
+        <div class="sticky-scroll-container">
+          <table class="ds-table ds-table--sm ds-table--compact ds-table--sticky-header ds-table--hoverable">
+            <thead class="ds-table-header">
+              <tr class="ds-table-row">
+                <th scope="col" class="ds-table-head ds-table-cell--align-start">Mã ICAO</th>
+                <th scope="col" class="ds-table-head ds-table-cell--align-start">Cảng hàng không</th>
+                <th scope="col" class="ds-table-head ds-table-cell--align-end">Đường băng</th>
+                <th scope="col" class="ds-table-head ds-table-cell--align-end">Năng lực</th>
+              </tr>
+            </thead>
+            <tbody class="ds-table-body">
+              <tr class="ds-table-row">
+                <td class="ds-table-cell">VVNB</td>
+                <td class="ds-table-cell">Nội Bài International (Hà Nội)</td>
+                <td class="ds-table-cell ds-table-cell--align-end">11L/29R, 11R/29L</td>
+                <td class="ds-table-cell ds-table-cell--align-end">30 tr/năm</td>
+              </tr>
+              <tr class="ds-table-row">
+                <td class="ds-table-cell">VVTS</td>
+                <td class="ds-table-cell">Tân Sơn Nhất International (TP.HCM)</td>
+                <td class="ds-table-cell ds-table-cell--align-end">07L/25R, 07R/25L</td>
+                <td class="ds-table-cell ds-table-cell--align-end">40 tr/năm</td>
+              </tr>
+              <tr class="ds-table-row">
+                <td class="ds-table-cell">VVDN</td>
+                <td class="ds-table-cell">Đà Nẵng International (Đà Nẵng)</td>
+                <td class="ds-table-cell ds-table-cell--align-end">17L/35R, 17R/35L</td>
+                <td class="ds-table-cell ds-table-cell--align-end">15 tr/năm</td>
+              </tr>
+              <tr class="ds-table-row">
+                <td class="ds-table-cell">VVCR</td>
+                <td class="ds-table-cell">Cam Ranh International (Khánh Hòa)</td>
+                <td class="ds-table-cell ds-table-cell--align-end">02L/20R, 02R/20L</td>
+                <td class="ds-table-cell ds-table-cell--align-end">10 tr/năm</td>
+              </tr>
+              <tr class="ds-table-row">
+                <td class="ds-table-cell">VVPQ</td>
+                <td class="ds-table-cell">Phú Quốc International (Kiên Giang)</td>
+                <td class="ds-table-cell ds-table-cell--align-end">10/28</td>
+                <td class="ds-table-cell ds-table-cell--align-end">5 tr/năm</td>
+              </tr>
+              <tr class="ds-table-row">
+                <td class="ds-table-cell">VVCI</td>
+                <td class="ds-table-cell">Cát Bi International (Hải Phòng)</td>
+                <td class="ds-table-cell ds-table-cell--align-end">07/25</td>
+                <td class="ds-table-cell ds-table-cell--align-end">4 tr/năm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DATATABLE COMPOSITION SPECIMENS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">2. DataTable Composition (High-Level Enterprise Data Component)</h2>
+    <p class="qa-section-desc">
+      Combines sorting cycle (none → asc → desc → none), row selection with locked Checkbox, loading skeleton states with <code>aria-busy="true"</code>, empty state fallback, and locked Pagination integration.
+    </p>
+
+    <!-- Specimen C: Full Interactive DataTable -->
+    <div class="qa-specimen" style="margin-bottom: var(--ds-primitive-space-24, 1.5rem);">
+      <div class="qa-specimen-title">C. Full DataTable: Sortable + Row Selection + Indeterminate + Pagination</div>
+      
+      <div class="ds-data-table-root">
+        <div class="ds-table-container" role="region" aria-label="Bảng quản lý phi đội máy bay thương mại" tabindex="0">
+          <table class="ds-table ds-table--md ds-table--comfortable ds-table--hoverable">
+            <thead class="ds-table-header">
+              <tr class="ds-table-row">
+                <!-- Selection Column Header -->
+                <th scope="col" class="ds-table-head ds-table-cell--align-start ds-table-head--selection" style="width: 48px;">
+                  <div class="ds-selection ds-selection--sm">
+                    <div class="ds-selection__main">
+                      <span class="ds-selection__control">
+                        <span class="ds-checkbox ds-checkbox--sm">
+                          <input type="checkbox" id="qa-select-all" class="ds-checkbox__input" aria-label="Select all rows">
+                          <span class="ds-checkbox__indicator" aria-hidden="true">
+                            <svg class="ds-checkbox__mark ds-checkbox__mark--dash" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display: block;">
+                              <line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                            </svg>
+                          </span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </th>
+
+                <!-- Sortable Column 1: Ascending -->
+                <th scope="col" class="ds-table-head ds-table-cell--align-start ds-table-head--sortable ds-table-head--sorted" aria-sort="ascending">
+                  <button type="button" class="ds-table-head-sort-button">
+                    <span class="ds-table-head-label">Số hiệu đăng bạ</span>
+                    <span class="ds-table-head-sort-indicator" aria-hidden="true">
+                      <!-- TEMPORARY SORT INDICATOR — Pending Phase 03A Iconography -->
+                      <svg class="ds-table-sort-icon ds-table-sort-icon--asc" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 4l4 5H4l4-5z" />
+                      </svg>
+                    </span>
+                  </button>
+                </th>
+
+                <!-- Sortable Column 2: Neutral / Unsorted -->
+                <th scope="col" class="ds-table-head ds-table-cell--align-start ds-table-head--sortable" aria-sort="none">
+                  <button type="button" class="ds-table-head-sort-button">
+                    <span class="ds-table-head-label">Dòng máy bay</span>
+                    <span class="ds-table-head-sort-indicator" aria-hidden="true">
+                      <svg class="ds-table-sort-icon ds-table-sort-icon--none" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 2.5l3 3.5H5l3-3.5zm0 11l-3-3.5h6l-3 3.5z" />
+                      </svg>
+                    </span>
+                  </button>
+                </th>
+
+                <!-- Column 3: Unsortable -->
+                <th scope="col" class="ds-table-head ds-table-cell--align-start">Đơn vị vận hành</th>
+
+                <!-- Sortable Column 4: Descending -->
+                <th scope="col" class="ds-table-head ds-table-cell--align-end ds-table-head--sortable ds-table-head--sorted" aria-sort="descending">
+                  <button type="button" class="ds-table-head-sort-button">
+                    <span class="ds-table-head-label">Số ghế</span>
+                    <span class="ds-table-head-sort-indicator" aria-hidden="true">
+                      <svg class="ds-table-sort-icon ds-table-sort-icon--desc" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 12L4 7h8l-4 5z" />
+                      </svg>
+                    </span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="ds-table-body">
+              <!-- Row 1: Selected -->
+              <tr class="ds-table-row ds-table-row--selected" aria-selected="true">
+                <td class="ds-table-cell ds-table-cell--selection">
+                  <div class="ds-selection ds-selection--sm">
+                    <div class="ds-selection__main">
+                      <span class="ds-selection__control">
+                        <span class="ds-checkbox ds-checkbox--sm ds-checkbox--checked">
+                          <input type="checkbox" checked class="ds-checkbox__input" aria-label="Select row VN-A861">
+                          <span class="ds-checkbox__indicator" aria-hidden="true">
+                            <svg class="ds-checkbox__mark ds-checkbox__mark--check" viewBox="0 0 16 16" fill="none">
+                              <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                          </span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </td>
+                <td class="ds-table-cell"><strong>VN-A861</strong></td>
+                <td class="ds-table-cell">Boeing 787-9 Dreamliner</td>
+                <td class="ds-table-cell">Vietnam Airlines</td>
+                <td class="ds-table-cell ds-table-cell--align-end">274 ghế</td>
+              </tr>
+
+              <!-- Row 2: Unselected -->
+              <tr class="ds-table-row">
+                <td class="ds-table-cell ds-table-cell--selection">
+                  <div class="ds-selection ds-selection--sm">
+                    <div class="ds-selection__main">
+                      <span class="ds-selection__control">
+                        <span class="ds-checkbox ds-checkbox--sm">
+                          <input type="checkbox" class="ds-checkbox__input" aria-label="Select row VN-A888">
+                          <span class="ds-checkbox__indicator" aria-hidden="true"></span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </td>
+                <td class="ds-table-cell"><strong>VN-A888</strong></td>
+                <td class="ds-table-cell">Airbus A350-900 XWB</td>
+                <td class="ds-table-cell">Vietnam Airlines</td>
+                <td class="ds-table-cell ds-table-cell--align-end">305 ghế</td>
+              </tr>
+
+              <!-- Row 3: Disabled Selection (Maintenance) -->
+              <tr class="ds-table-row ds-table-row--disabled">
+                <td class="ds-table-cell ds-table-cell--selection">
+                  <div class="ds-selection ds-selection--sm ds-selection--disabled">
+                    <div class="ds-selection__main">
+                      <span class="ds-selection__control">
+                        <span class="ds-checkbox ds-checkbox--sm ds-checkbox--disabled">
+                          <input type="checkbox" disabled class="ds-checkbox__input" aria-label="Select row VN-A690">
+                          <span class="ds-checkbox__indicator" aria-hidden="true"></span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </td>
+                <td class="ds-table-cell"><strong>VN-A690</strong></td>
+                <td class="ds-table-cell">Airbus A321-200 (Bảo dưỡng định kỳ C-Check)</td>
+                <td class="ds-table-cell">Vietjet Air</td>
+                <td class="ds-table-cell ds-table-cell--align-end">230 ghế</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Locked Pagination Integration -->
+          <div class="ds-data-table-pagination-wrapper">
+            <nav class="ds-pagination" aria-label="Pagination">
+              <ul class="ds-pagination__list">
+                <li class="ds-pagination__item">
+                  <button type="button" class="ds-pagination__button ds-pagination__button--prev" aria-label="Go to previous page">Trước</button>
+                </li>
+                <li class="ds-pagination__item">
+                  <button type="button" class="ds-pagination__button ds-pagination__button--current" aria-current="page">1</button>
+                </li>
+                <li class="ds-pagination__item">
+                  <button type="button" class="ds-pagination__button">2</button>
+                </li>
+                <li class="ds-pagination__item">
+                  <button type="button" class="ds-pagination__button">3</button>
+                </li>
+                <li class="ds-pagination__item">
+                  <button type="button" class="ds-pagination__button ds-pagination__button--next" aria-label="Go to next page">Sau</button>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specimen D: Loading & Empty States -->
+    <div class="qa-grid-2">
+      <!-- Loading State -->
+      <div class="qa-specimen">
+        <div class="qa-specimen-title">D1. Loading State (Skeleton Rows with aria-busy="true")</div>
+        <div class="ds-data-table-root">
+          <div class="ds-table-container" tabindex="0">
+            <table class="ds-table ds-table--md ds-table--comfortable" aria-busy="true">
+              <thead class="ds-table-header">
+                <tr class="ds-table-row">
+                  <th scope="col" class="ds-table-head ds-table-cell--selection" style="width: 48px;"></th>
+                  <th scope="col" class="ds-table-head">Mã chuyến bay</th>
+                  <th scope="col" class="ds-table-head">Tuyến bay</th>
+                  <th scope="col" class="ds-table-head ds-table-cell--align-end">Thời gian khởi hành</th>
+                </tr>
+              </thead>
+              <tbody class="ds-table-body">
+                <tr class="ds-table-row">
+                  <td class="ds-table-cell ds-table-cell--selection"><div class="ds-data-table-skeleton ds-data-table-skeleton--checkbox"></div></td>
+                  <td class="ds-table-cell"><div class="ds-data-table-skeleton ds-data-table-skeleton--short"></div></td>
+                  <td class="ds-table-cell"><div class="ds-data-table-skeleton ds-data-table-skeleton--full"></div></td>
+                  <td class="ds-table-cell ds-table-cell--align-end"><div class="ds-data-table-skeleton ds-data-table-skeleton--short" style="margin-left: auto;"></div></td>
+                </tr>
+                <tr class="ds-table-row">
+                  <td class="ds-table-cell ds-table-cell--selection"><div class="ds-data-table-skeleton ds-data-table-skeleton--checkbox"></div></td>
+                  <td class="ds-table-cell"><div class="ds-data-table-skeleton ds-data-table-skeleton--short"></div></td>
+                  <td class="ds-table-cell"><div class="ds-data-table-skeleton ds-data-table-skeleton--full"></div></td>
+                  <td class="ds-table-cell ds-table-cell--align-end"><div class="ds-data-table-skeleton ds-data-table-skeleton--short" style="margin-left: auto;"></div></td>
+                </tr>
+                <tr class="ds-table-row">
+                  <td class="ds-table-cell ds-table-cell--selection"><div class="ds-data-table-skeleton ds-data-table-skeleton--checkbox"></div></td>
+                  <td class="ds-table-cell"><div class="ds-data-table-skeleton ds-data-table-skeleton--short"></div></td>
+                  <td class="ds-table-cell"><div class="ds-data-table-skeleton ds-data-table-skeleton--full"></div></td>
+                  <td class="ds-table-cell ds-table-cell--align-end"><div class="ds-data-table-skeleton ds-data-table-skeleton--short" style="margin-left: auto;"></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="qa-specimen">
+        <div class="qa-specimen-title">D2. Empty State (Single Cell with colSpan)</div>
+        <div class="ds-data-table-root">
+          <div class="ds-table-container" tabindex="0">
+            <table class="ds-table ds-table--md ds-table--comfortable">
+              <thead class="ds-table-header">
+                <tr class="ds-table-row">
+                  <th scope="col" class="ds-table-head ds-table-cell--selection" style="width: 48px;"></th>
+                  <th scope="col" class="ds-table-head">Mã chuyến bay</th>
+                  <th scope="col" class="ds-table-head">Tuyến bay</th>
+                  <th scope="col" class="ds-table-head ds-table-cell--align-end">Thời gian khởi hành</th>
+                </tr>
+              </thead>
+              <tbody class="ds-table-body">
+                <tr class="ds-table-row">
+                  <td class="ds-table-cell ds-data-table-empty-cell" colspan="4">
+                    <div class="ds-data-table-empty-content">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="opacity: 0.5;">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="8" y1="12" x2="16" y2="12" />
+                      </svg>
+                      <div>Không có dữ liệu chuyến bay nào trong khung giờ đã chọn.</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: WCAG & RESPONSIVE STRESS TESTS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">3. WCAG & Enterprise Stress Testing (200% Zoom & Diacritics)</h2>
+    <p class="qa-section-desc">
+      Validates that text wraps cleanly, horizontal container scrolling prevents layout clipping, and Vietnamese diacritics maintain clear vertical clearance.
+    </p>
+
+    <div class="qa-specimen">
+      <div class="qa-specimen-title">Narrow Viewport & Long Vietnamese Labels</div>
+      <div class="ds-table-container" role="region" aria-label="Bảng theo dõi trạm kiểm soát không lưu" tabindex="0" style="max-width: 650px;">
+        <table class="ds-table ds-table--md ds-table--comfortable ds-table--hoverable" style="min-width: 780px;">
+          <thead class="ds-table-header">
+            <tr class="ds-table-row">
+              <th scope="col" class="ds-table-head">Mã phân khu</th>
+              <th scope="col" class="ds-table-head">Tên cơ sở điều hành bay</th>
+              <th scope="col" class="ds-table-head">Phạm vi trách nhiệm không lưu</th>
+              <th scope="col" class="ds-table-head ds-table-cell--align-end">Tần số chính (VHF)</th>
+            </tr>
+          </thead>
+          <tbody class="ds-table-body">
+            <tr class="ds-table-row">
+              <td class="ds-table-cell"><strong>ACC-HAN-S1</strong></td>
+              <td class="ds-table-cell">Trung tâm Kiểm soát Đường dài Hà Nội (ACC Hà Nội)</td>
+              <td class="ds-table-cell">Vùng thông báo bay Hà Nội (FIR Hà Nội) — Phân khu 1 Bắc Bộ</td>
+              <td class="ds-table-cell ds-table-cell--align-end">126.900 MHz</td>
+            </tr>
+            <tr class="ds-table-row">
+              <td class="ds-table-cell"><strong>ACC-SGN-S2</strong></td>
+              <td class="ds-table-cell">Trung tâm Kiểm soát Đường dài Hồ Chí Minh (ACC HCM)</td>
+              <td class="ds-table-cell">Vùng thông báo bay Hồ Chí Minh (FIR Hồ Chí Minh) — Phân khu Biển Đông</td>
+              <td class="ds-table-cell ds-table-cell--align-end">120.700 MHz</td>
+            </tr>
+            <tr class="ds-table-row">
+              <td class="ds-table-cell"><strong>APP-DAD</strong></td>
+              <td class="ds-table-cell">Đài Kiểm soát Tiếp cận — Tại sân Đà Nẵng</td>
+              <td class="ds-table-cell">Vùng trời kiểm soát tiếp cận Cảng HKQT Đà Nẵng</td>
+              <td class="ds-table-cell ds-table-cell--align-end">119.500 MHz</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

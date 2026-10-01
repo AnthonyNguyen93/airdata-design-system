@@ -1200,6 +1200,11 @@ export const semanticTokens = {
     "$type": "color",
     "$description": "Info standalone icon fill"
   },
+  "layer.sticky": {
+    "$value": "{zIndex.sticky}",
+    "$type": "zIndex",
+    "$description": "Sticky table header and pinned element layer (1100)"
+  },
   "layer.dropdown": {
     "$value": "{zIndex.dropdown}",
     "$type": "zIndex",
@@ -2823,6 +2828,61 @@ export const componentTokens = {
     "$type": "cubicBezier",
     "$description": "Color transition easing curve"
   },
+  "component.data-table.empty.padding-y": {
+    "$value": "{space.32}",
+    "$type": "spacing",
+    "$description": "Empty state container vertical padding"
+  },
+  "component.data-table.empty.text-color": {
+    "$value": "{color.text.secondary}",
+    "$type": "color",
+    "$description": "Empty state message text color"
+  },
+  "component.data-table.empty.font-size": {
+    "$value": "{font.size.sm}",
+    "$type": "fontSize",
+    "$description": "Empty state font size"
+  },
+  "component.data-table.loading.skeleton-bg": {
+    "$value": "{color.neutral.200}",
+    "$type": "color",
+    "$description": "Skeleton base surface color"
+  },
+  "component.data-table.loading.skeleton-shimmer": {
+    "$value": "{color.neutral.100}",
+    "$type": "color",
+    "$description": "Skeleton highlight shimmer color"
+  },
+  "component.data-table.loading.skeleton-radius": {
+    "$value": "{theme.radius.sm}",
+    "$type": "borderRadius",
+    "$description": "Skeleton corner radius"
+  },
+  "component.data-table.selection.column-width": {
+    "$value": "48px",
+    "$type": "dimension",
+    "$description": "Selection checkbox column width"
+  },
+  "component.data-table.sort.indicator-color": {
+    "$value": "{color.text.tertiary}",
+    "$type": "color",
+    "$description": "Inactive sort indicator color"
+  },
+  "component.data-table.sort.indicator-active-color": {
+    "$value": "{theme.brand.primary}",
+    "$type": "color",
+    "$description": "Active sort indicator color"
+  },
+  "component.data-table.pagination.padding-y": {
+    "$value": "{space.12}",
+    "$type": "spacing",
+    "$description": "Pagination bar vertical padding"
+  },
+  "component.data-table.pagination.border-color": {
+    "$value": "{color.border.default}",
+    "$type": "color",
+    "$description": "Pagination separator border divider color"
+  },
   "component.dialog.background": {
     "$value": "{color.surface.default}",
     "$type": "color",
@@ -4293,6 +4353,116 @@ export const componentTokens = {
     "$value": "{motion.easing.standard}",
     "$type": "cubicBezier",
     "$description": "Switch transition easing curve"
+  },
+  "component.table.surface": {
+    "$value": "{color.surface.default}",
+    "$type": "color",
+    "$description": "Base table surface background"
+  },
+  "component.table.text": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Table primary text color"
+  },
+  "component.table.font-family": {
+    "$value": "{theme.typography.family.sans}",
+    "$type": "fontFamily",
+    "$description": "Table typography font family"
+  },
+  "component.table.font-size": {
+    "$value": "{font.size.sm}",
+    "$type": "fontSize",
+    "$description": "Table body font size (14px)"
+  },
+  "component.table.line-height": {
+    "$value": "{font.lineHeight.normal}",
+    "$type": "lineHeight",
+    "$description": "Table line height"
+  },
+  "component.table.border-color": {
+    "$value": "{color.border.default}",
+    "$type": "color",
+    "$description": "Table border and divider color"
+  },
+  "component.table.border-subtle": {
+    "$value": "{color.border.subtle}",
+    "$type": "color",
+    "$description": "Table internal row border color"
+  },
+  "component.table.header.background": {
+    "$value": "{color.surface.subtle}",
+    "$type": "color",
+    "$description": "Table header row background"
+  },
+  "component.table.header.text": {
+    "$value": "{color.text.secondary}",
+    "$type": "color",
+    "$description": "Table header text color"
+  },
+  "component.table.header.font-weight": {
+    "$value": "{font.weight.semibold}",
+    "$type": "fontWeight",
+    "$description": "Table header font weight"
+  },
+  "component.table.header.font-size": {
+    "$value": "{font.size.xs}",
+    "$type": "fontSize",
+    "$description": "Table header font size (12px)"
+  },
+  "component.table.row.hover-background": {
+    "$value": "{color.action.ghost.hover}",
+    "$type": "color",
+    "$description": "Table row hover background"
+  },
+  "component.table.row.selected-background": {
+    "$value": "{color.surface.brandSubtle}",
+    "$type": "color",
+    "$description": "Table row selected background tint"
+  },
+  "component.table.row.striped-background": {
+    "$value": "{color.surface.subtle}",
+    "$type": "color",
+    "$description": "Table alternating striped row background"
+  },
+  "component.table.row.disabled-opacity": {
+    "$value": "{opacity.50}",
+    "$type": "opacity",
+    "$description": "Disabled row container opacity"
+  },
+  "component.table.row.disabled-text": {
+    "$value": "{color.text.disabled}",
+    "$type": "color",
+    "$description": "Disabled row text color"
+  },
+  "component.table.cell.padding-compact-x": {
+    "$value": "{space.12}",
+    "$type": "spacing",
+    "$description": "Compact table cell horizontal padding"
+  },
+  "component.table.cell.padding-compact-y": {
+    "$value": "{space.8}",
+    "$type": "spacing",
+    "$description": "Compact table cell vertical padding"
+  },
+  "component.table.cell.padding-comfortable-x": {
+    "$value": "{space.16}",
+    "$type": "spacing",
+    "$description": "Comfortable table cell horizontal padding"
+  },
+  "component.table.cell.padding-comfortable-y": {
+    "$value": "{space.12}",
+    "$type": "spacing",
+    "$description": "Comfortable table cell vertical padding"
+  },
+  "component.table.sticky.z-index": {
+    "$value": "{layer.sticky}",
+    "$type": "zIndex",
+    "$description": "Sticky table header stacking layer"
+  },
+  "component.table.focus.ring": {
+    "$value": "{color.focus.ring}",
+    "$type": "color",
+    "$description": "Focus ring indicator color for table interactive elements"
   },
   "component.tabs.font-family": {
     "$value": "{theme.typography.family.sans}",
