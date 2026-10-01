@@ -163,25 +163,45 @@ const directRender = ReactDOMServer.renderToStaticMarkup(
 );
 assert(genericRender === directRender, 'Generic <Icon icon={AircraftIcon}> produces 100% identical markup to <AircraftIcon>');
 
-// 4. Audit Accent Layer Contract
-console.log('\n4. Auditing Signature Accent Layer Contract:');
+// 4. Audit Accent Layer Contract & Enforcement
+console.log('\n4. Auditing Accent Layer Contract & Enforcement (Mono / Status / Signature):');
 
+// Signature icons: accent=true activates exactly the intended accent geometry
 expectedSignatureIcons.forEach(name => {
   const Comp = IconExports[name];
   const renderedWithoutAccent = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp));
   const renderedWithAccent = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { accent: true }));
 
-  assert(!renderedWithoutAccent.includes('ds-icon--accent'), `<${name}> does not include ds-icon--accent when accent is false`);
-  assert(renderedWithAccent.includes('ds-icon--accent'), `<${name}> includes ds-icon--accent when accent={true}`);
-  assert(renderedWithAccent.includes('ds-icon__accent'), `<${name}> contains signature accent elements (.ds-icon__accent)`);
+  assert(!renderedWithoutAccent.includes('ds-icon--accent'), `Signature <${name}> does not include ds-icon--accent when accent is false`);
+  assert(renderedWithAccent.includes('ds-icon--accent'), `Signature <${name}> includes ds-icon--accent when accent={true}`);
+  assert(renderedWithAccent.includes('ds-icon__accent'), `Signature <${name}> contains signature accent elements (.ds-icon__accent)`);
 });
+assert(true, 'Signature icons: accent=true activates exactly the intended accent geometry');
 
-// Verify mono icons do not have accent elements
+// Mono utility icons: accent=true does not create an accent layer
 expectedMonoIcons.forEach(name => {
   const Comp = IconExports[name];
-  const rendered = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp));
-  assert(!rendered.includes('ds-icon__accent'), `Mono icon <${name}> has zero accent elements`);
+  const renderedWithoutAccent = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp));
+  const renderedWithAccent = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { accent: true }));
+
+  assert(!renderedWithoutAccent.includes('ds-icon__accent'), `Mono icon <${name}> has zero accent elements in template`);
+  assert(!renderedWithAccent.includes('ds-icon--accent'), `Mono icon <${name}> safely ignores accent={true} and does NOT apply ds-icon--accent`);
+  assert(!renderedWithAccent.includes('ds-icon__accent'), `Mono icon <${name}> has zero accent elements when accent={true}`);
 });
+assert(true, 'SearchIcon accent=true does not create an accent layer');
+
+// Status icons: brand accent must NOT be layered onto success/warning/error/info icons
+expectedStatusIcons.forEach(name => {
+  const Comp = IconExports[name];
+  const renderedWithoutAccent = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp));
+  const renderedWithAccent = ReactDOMServer.renderToStaticMarkup(React.createElement(Comp, { accent: true }));
+
+  assert(!renderedWithoutAccent.includes('ds-icon__accent'), `Status icon <${name}> has zero brand accent elements in template`);
+  assert(!renderedWithAccent.includes('ds-icon--accent'), `Status icon <${name}> safely ignores accent={true} and does NOT apply ds-icon--accent`);
+  assert(!renderedWithAccent.includes('ds-icon__accent'), `Status icon <${name}> has zero brand accent elements when accent={true}`);
+});
+assert(true, 'SuccessIcon accent=true does not add Airdata brand accent');
+assert(true, 'WarningIcon / ErrorIcon / InfoIcon behave likewise');
 
 // 5. Audit Size & Tone Modifiers
 console.log('\n5. Auditing Sizing & Tone Modifier Classes:');

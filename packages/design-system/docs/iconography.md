@@ -120,6 +120,8 @@ The Airdata signature accent layer is designed to provide proprietary brand dist
 2. **Never with Status Colors**: Do not combine Airdata brand green with error, warning, or info icons.
 3. **Never as Pure Decoration**: Accent must only highlight purposeful domain semantics (e.g. heading, glideslope beacon, detected radar target, waypoint fix).
 
+> **Enforcement in Code**: The `createIcon` factory enforces this via `options.isSignature`. Only signature icons evaluate `effectiveAccent = isSignature && accent`. For mono and status icons, passing `accent={true}` is safely ignored with zero DOM or visual effect.
+
 ---
 
 ## 6. React Icon Architecture & API

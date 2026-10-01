@@ -8,10 +8,23 @@ import './Icon.css';
  * Enforces canonical 24×24 viewBox, stroke-linecap="round", stroke-linejoin="round",
  * stroke="currentColor", fill="none", and WCAG accessibility contracts.
  */
+export interface CreateIconOptions {
+  /**
+   * Indicates whether this icon belongs to the proprietary Airdata Signature Aviation family.
+   * Only signature icons are permitted to activate the brand accent layer (`theme.brand.primary`).
+   * Mono utility icons and Status feedback icons strictly ignore `accent={true}`.
+   * @default false
+   */
+  isSignature?: boolean;
+}
+
 export function createIcon(
   displayName: string,
-  renderPaths: (props: { accent?: boolean }) => React.ReactNode
+  renderPaths: (props: { accent?: boolean }) => React.ReactNode,
+  options?: CreateIconOptions
 ) {
+  const isSignature = options?.isSignature ?? false;
+
   const IconComponent = React.forwardRef<SVGSVGElement, IconProps>(function (props, ref) {
     const {
       size = 'md',
@@ -24,6 +37,10 @@ export function createIcon(
       style,
       ...rest
     } = props;
+
+    // Strict Design System Enforcement: Accent layer is strictly reserved for Signature aviation icons.
+    // Mono utility and Status icons safely ignore `accent={true}`.
+    const effectiveAccent = isSignature && accent;
 
     const generatedId = React.useId();
     const titleId = `ds-icon-title-${generatedId.replace(/:/g, '')}`;
@@ -42,7 +59,7 @@ export function createIcon(
       `ds-icon--size-${size}`,
       `ds-icon--tone-${tone}`,
       {
-        'ds-icon--accent': accent,
+        'ds-icon--accent': effectiveAccent,
       },
       className
     );
@@ -66,7 +83,7 @@ export function createIcon(
         {...rest}
       >
         {!isDecorative && title ? <title id={titleId}>{title}</title> : null}
-        {renderPaths({ accent })}
+        {renderPaths({ accent: effectiveAccent })}
       </svg>
     );
   });

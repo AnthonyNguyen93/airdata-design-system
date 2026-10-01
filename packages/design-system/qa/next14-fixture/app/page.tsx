@@ -1,5 +1,23 @@
 import * as React from 'react';
-import { Button, IconButton, Input, Textarea, Checkbox, Radio, Switch, Select, Combobox } from '@airdata/design-system';
+import {
+  Button,
+  IconButton,
+  Input,
+  Textarea,
+  Checkbox,
+  Radio,
+  Switch,
+  Select,
+  Combobox,
+  Icon,
+  AircraftIcon,
+  AirportIcon,
+  RouteIcon,
+  MapIcon,
+  RadarIcon,
+  FlightAnalyticsIcon,
+  SearchIcon,
+} from '@airdata/design-system';
 import { ClientAction } from './client-action';
 
 // Server Action for form submission test
@@ -70,6 +88,21 @@ export default function Page() {
       {/* Test C & D: Client Component with onClick and loading=true */}
       <section style={{ marginBottom: '1.5rem' }}>
         <ClientAction />
+      </section>
+
+      {/* Test E: Iconography in Server Component */}
+      <section style={{ marginBottom: '1.5rem' }}>
+        <h2>Test E: Server Component Iconography (Universal RSC)</h2>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <AircraftIcon size="lg" accent />
+          <AirportIcon size="lg" accent />
+          <RouteIcon size="lg" accent />
+          <MapIcon size="lg" accent />
+          <RadarIcon size="lg" accent />
+          <FlightAnalyticsIcon size="lg" accent />
+          <SearchIcon size="md" />
+          <Icon icon={AircraftIcon} size="sm" />
+        </div>
       </section>
     </main>
   );

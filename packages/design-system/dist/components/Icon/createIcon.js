@@ -28,14 +28,13 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const clsx_1 = require("clsx");
 require("./Icon.css");
-/**
- * Higher-order factory function to create typed, accessible Airdata SVG Icon components.
- * Enforces canonical 24×24 viewBox, stroke-linecap="round", stroke-linejoin="round",
- * stroke="currentColor", fill="none", and WCAG accessibility contracts.
- */
-function createIcon(displayName, renderPaths) {
+function createIcon(displayName, renderPaths, options) {
+    const isSignature = options?.isSignature ?? false;
     const IconComponent = React.forwardRef(function (props, ref) {
         const { size = 'md', tone = 'default', accent = false, decorative = true, title, 'aria-label': ariaLabel, className, style, ...rest } = props;
+        // Strict Design System Enforcement: Accent layer is strictly reserved for Signature aviation icons.
+        // Mono utility and Status icons safely ignore `accent={true}`.
+        const effectiveAccent = isSignature && accent;
         const generatedId = React.useId();
         const titleId = `ds-icon-title-${generatedId.replace(/:/g, '')}`;
         const isDecorative = decorative && !title && !ariaLabel;
@@ -45,9 +44,9 @@ function createIcon(displayName, renderPaths) {
             }
         }
         const classes = (0, clsx_1.clsx)('ds-icon', `ds-icon--size-${size}`, `ds-icon--tone-${tone}`, {
-            'ds-icon--accent': accent,
+            'ds-icon--accent': effectiveAccent,
         }, className);
-        return ((0, jsx_runtime_1.jsxs)("svg", { ref: ref, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", className: classes, style: style, focusable: "false", "aria-hidden": isDecorative ? true : undefined, role: isDecorative ? undefined : 'img', "aria-label": !isDecorative && ariaLabel ? ariaLabel : undefined, "aria-labelledby": !isDecorative && title ? titleId : undefined, ...rest, children: [!isDecorative && title ? (0, jsx_runtime_1.jsx)("title", { id: titleId, children: title }) : null, renderPaths({ accent })] }));
+        return ((0, jsx_runtime_1.jsxs)("svg", { ref: ref, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", className: classes, style: style, focusable: "false", "aria-hidden": isDecorative ? true : undefined, role: isDecorative ? undefined : 'img', "aria-label": !isDecorative && ariaLabel ? ariaLabel : undefined, "aria-labelledby": !isDecorative && title ? titleId : undefined, ...rest, children: [!isDecorative && title ? (0, jsx_runtime_1.jsx)("title", { id: titleId, children: title }) : null, renderPaths({ accent: effectiveAccent })] }));
     });
     IconComponent.displayName = displayName;
     return IconComponent;
