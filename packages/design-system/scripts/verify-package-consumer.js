@@ -1,29 +1,26 @@
 /**
  * Airdata Design System — Clean Tarball Consumer Verification (Phase 03B)
  *
- * Verifies clean consumption from a packed tarball (.tgz) without development symlinks:
+ * Verifies real npm install of the packed tarball (.tgz) into an isolated consumer fixture:
  * 1. Generates local tarball via "npm pack"
- * 2. Unpacks into a temporary isolated consumer environment
- * 3. Verifies package root imports: Button, DataTable, Dialog, AircraftIcon, Icon, SearchIcon
- * 4. Verifies canonical CSS import: @airdata/design-system/styles.css
- * 5. Verifies runtime React rendering (SSR via react-dom/server)
- * 6. Verifies TypeScript type contracts (.d.ts resolution)
- * 7. Cleans up temporary artifacts
+ * 2. Creates a clean temporary consumer directory outside repository source
+ * 3. Executes real "npm install <tarball> react@18.3.1 react-dom@18.3.1"
+ * 4. Audits installed package hygiene under node_modules/@airdata/design-system (no src, qa, scripts)
+ * 5. Verifies package root imports: Button, Dialog, DataTable, AircraftIcon, SearchIcon, Icon
+ * 6. Verifies canonical CSS entrypoint resolution: require.resolve('@airdata/design-system/styles.css')
+ * 7. Verifies Server-Side Rendering (SSR) via react-dom/server
+ * 8. Verifies TypeScript type contracts (.d.ts resolution) via tsc
+ * 9. Cleans up temporary artifacts
  */
-
-// Register no-op loader for CSS files in Node.js
-require.extensions['.css'] = () => {};
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { execSync } = require('child_process');
-const React = require('react');
-const ReactDOMServer = require('react-dom/server');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const TARBALL_NAME = 'airdata-design-system-0.1.0.tgz';
 const TARBALL_PATH = path.join(ROOT_DIR, TARBALL_NAME);
-const TEMP_DIR = path.join(ROOT_DIR, '.temp-consumer-test');
 
 let errors = [];
 
@@ -37,8 +34,10 @@ function assert(condition, message) {
 }
 
 console.log('\n======================================================');
-console.log('AIRDATA DESIGN SYSTEM — CLEAN TARBALL CONSUMER VERIFY');
+console.log('AIRDATA DESIGN SYSTEM — REAL NPM TARBALL CONSUMER AUDIT');
 console.log('======================================================\n');
+
+let tempConsumerDir = null;
 
 try {
   // 1. Pack package
@@ -46,117 +45,161 @@ try {
   if (fs.existsSync(TARBALL_PATH)) {
     fs.unlinkSync(TARBALL_PATH);
   }
-  execSync('npm pack', { cwd: ROOT_DIR, stdio: 'inherit' });
-  assert(fs.existsSync(TARBALL_PATH), `Tarball created: ${TARBALL_NAME}`);
+  const packOutput = execSync('npm pack', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
+  const generatedTarball = packOutput.split('\n').pop().trim();
+  assert(fs.existsSync(TARBALL_PATH), `Tarball created: ${generatedTarball}`);
+  console.log(`  ℹ Exact Tarball Filename: ${generatedTarball}`);
 
-  // 2. Set up isolated test directory
-  console.log('\n2. Unpacking tarball into isolated consumer environment:');
-  if (fs.existsSync(TEMP_DIR)) {
-    fs.rmSync(TEMP_DIR, { recursive: true, force: true });
-  }
-  fs.mkdirSync(TEMP_DIR, { recursive: true });
+  // 2. Create isolated consumer directory outside repository
+  console.log('\n2. Creating isolated consumer directory outside repository:');
+  tempConsumerDir = fs.mkdtempSync(path.join(os.tmpdir(), 'airdata-consumer-'));
+  console.log(`  ℹ Temporary Consumer Path: ${tempConsumerDir}`);
 
-  // Extract tarball using tar (built-in on Windows 10/11)
-  execSync(`tar -xzf "${TARBALL_PATH}" -C "${TEMP_DIR}"`, { stdio: 'inherit' });
-  const pkgDir = path.join(TEMP_DIR, 'package');
-  assert(fs.existsSync(pkgDir), 'Tarball extracted to temporary "package/" directory');
-
-  // 3. Test runtime imports from extracted package
-  console.log('\n3. Testing Runtime Component & Icon Consumption:');
-  const Airdata = require(path.join(pkgDir, 'dist', 'index.js'));
-
-  assert(typeof Airdata.Button === 'object' || typeof Airdata.Button === 'function', 'Button imported from packed package root');
-  assert(typeof Airdata.DataTable === 'object' || typeof Airdata.DataTable === 'function', 'DataTable imported from packed package root');
-  assert(typeof Airdata.Dialog === 'object' || typeof Airdata.Dialog === 'function', 'Dialog imported from packed package root');
-  assert(typeof Airdata.AircraftIcon === 'object' || typeof Airdata.AircraftIcon === 'function', 'AircraftIcon imported from packed package root');
-  assert(typeof Airdata.SearchIcon === 'object' || typeof Airdata.SearchIcon === 'function', 'SearchIcon imported from packed package root');
-  assert(typeof Airdata.Icon === 'object' || typeof Airdata.Icon === 'function', 'Generic Icon imported from packed package root');
-
-  // 4. Test SSR rendering of components
-  console.log('\n4. Verifying Server-Side Rendering (SSR):');
-  const buttonHtml = ReactDOMServer.renderToStaticMarkup(
-    React.createElement(Airdata.Button, { variant: 'primary', size: 'md' }, 'Deploy Fleet')
+  // 3. Write minimal package.json
+  const consumerPkg = {
+    name: 'airdata-consumer-verification',
+    version: '1.0.0',
+    private: true,
+  };
+  fs.writeFileSync(
+    path.join(tempConsumerDir, 'package.json'),
+    JSON.stringify(consumerPkg, null, 2),
+    'utf8'
   );
-  assert(buttonHtml.includes('ds-button') && buttonHtml.includes('Deploy Fleet'), 'Button renders valid HTML markup');
 
-  const iconHtml = ReactDOMServer.renderToStaticMarkup(
-    React.createElement(Airdata.AircraftIcon, { size: 'lg', accent: true })
-  );
-  assert(iconHtml.includes('ds-icon--accent') && iconHtml.includes('viewBox="0 0 24 24"'), 'AircraftIcon renders valid SVG markup with accent');
+  // 4. Run real npm install of tarball + peer dependencies (React 18.3.1)
+  console.log('\n3. Executing real "npm install <tarball> react@18.3.1 react-dom@18.3.1":');
+  const installCmd = `npm install "${TARBALL_PATH}" react@18.3.1 react-dom@18.3.1 --no-audit --no-fund`;
+  execSync(installCmd, { cwd: tempConsumerDir, stdio: 'pipe' });
+  assert(true, 'npm install completed successfully');
 
-  // 5. Test Canonical Stylesheet
-  console.log('\n5. Verifying Canonical Stylesheet from Tarball:');
-  const stylesPath = path.join(pkgDir, 'styles.css');
-  assert(fs.existsSync(stylesPath), 'styles.css exists in packed tarball');
-  const styles = fs.readFileSync(stylesPath, 'utf8');
-  assert(styles.includes('--ds-theme-brand-primary'), 'styles.css contains token custom properties');
-  assert(styles.includes('.ds-button'), 'styles.css contains component styles');
-  assert(!styles.includes('@import'), 'styles.css is 100% self-contained without @import');
+  // 5. Audit installed package location and hygiene
+  console.log('\n4. Auditing Installed Package Hygiene:');
+  const installedPkgDir = path.join(tempConsumerDir, 'node_modules', '@airdata', 'design-system');
+  assert(fs.existsSync(installedPkgDir), 'Package installed under node_modules/@airdata/design-system');
+  console.log(`  ℹ Exact Installed Package Path: ${installedPkgDir}`);
 
-  // 6. Test TypeScript Types Resolution
-  console.log('\n6. Verifying TypeScript Type Declarations:');
-  const indexDtsPath = path.join(pkgDir, 'dist', 'index.d.ts');
-  const compDtsPath = path.join(pkgDir, 'dist', 'components', 'index.d.ts');
-  assert(fs.existsSync(indexDtsPath), 'dist/index.d.ts exists in packed package');
-  assert(fs.existsSync(compDtsPath), 'dist/components/index.d.ts exists in packed package');
+  // Check React and ReactDOM versions
+  const reactPkg = JSON.parse(fs.readFileSync(path.join(tempConsumerDir, 'node_modules', 'react', 'package.json'), 'utf8'));
+  const reactDomPkg = JSON.parse(fs.readFileSync(path.join(tempConsumerDir, 'node_modules', 'react-dom', 'package.json'), 'utf8'));
+  assert(reactPkg.version === '18.3.1', `Exact React Version: ${reactPkg.version}`);
+  assert(reactDomPkg.version === '18.3.1', `Exact ReactDOM Version: ${reactDomPkg.version}`);
 
-  const compDts = fs.readFileSync(compDtsPath, 'utf8');
-  assert(compDts.includes('Button'), 'components/index.d.ts exports Button declarations');
-  assert(compDts.includes('AircraftIcon'), 'components/index.d.ts exports AircraftIcon declarations');
-  assert(compDts.includes('DataTableProps'), 'components/index.d.ts exports DataTableProps type');
-  assert(compDts.includes('PopoverProps'), 'components/index.d.ts exports PopoverProps type');
+  // Check no private folders exist in installed package
+  assert(!fs.existsSync(path.join(installedPkgDir, 'src')), 'Installed package excludes "src/"');
+  assert(!fs.existsSync(path.join(installedPkgDir, 'qa')), 'Installed package excludes "qa/"');
+  assert(!fs.existsSync(path.join(installedPkgDir, 'scripts')), 'Installed package excludes "scripts/"');
+  assert(!fs.existsSync(path.join(installedPkgDir, '.env')), 'Installed package excludes ".env"');
 
-  const tokensDtsPath = path.join(pkgDir, 'dist', 'ts', 'tokens.d.ts');
-  assert(fs.existsSync(tokensDtsPath), 'dist/ts/tokens.d.ts exists in packed package');
+  // 6. Test runtime imports and SSR via node in consumer directory
+  console.log('\n5. Testing Runtime Component & SSR Resolution from Installed Package:');
+  const runtimeScript = `
+    require.extensions['.css'] = () => {};
+    const React = require('react');
+    const ReactDOMServer = require('react-dom/server');
+    const Airdata = require('@airdata/design-system');
 
-  // Verify type compilation with tsc in consumer fixture
-  const consumerTs = `
-    import { Button, ButtonProps, DataTable, DataTableProps, AircraftIcon, IconProps } from './package';
+    // Test component exports
+    if (!Airdata.Button) throw new Error('Missing Button export');
+    if (!Airdata.Dialog) throw new Error('Missing Dialog export');
+    if (!Airdata.DataTable) throw new Error('Missing DataTable export');
+    if (!Airdata.AircraftIcon) throw new Error('Missing AircraftIcon export');
+    if (!Airdata.SearchIcon) throw new Error('Missing SearchIcon export');
+    if (!Airdata.Icon) throw new Error('Missing Icon export');
+
+    // Test CSS export resolution
+    const stylesPath = require.resolve('@airdata/design-system/styles.css');
+    if (!stylesPath) throw new Error('Missing styles.css export');
+
+    // Test SSR
+    const btnHtml = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(Airdata.Button, { variant: 'primary', size: 'md' }, 'Deploy Fleet')
+    );
+    if (!btnHtml.includes('ds-button') || !btnHtml.includes('Deploy Fleet')) {
+      throw new Error('SSR button markup invalid: ' + btnHtml);
+    }
+
+    const iconHtml = ReactDOMServer.renderToStaticMarkup(
+      React.createElement(Airdata.AircraftIcon, { size: 'lg', accent: true })
+    );
+    if (!iconHtml.includes('ds-icon--accent') || !iconHtml.includes('viewBox="0 0 24 24"')) {
+      throw new Error('SSR icon markup invalid: ' + iconHtml);
+    }
+
+    console.log(JSON.stringify({
+      success: true,
+      buttonMarkup: btnHtml.substring(0, 50) + '...',
+      iconMarkup: iconHtml.substring(0, 50) + '...',
+      stylesPath: stylesPath
+    }));
+  `;
+
+  const runtimeScriptPath = path.join(tempConsumerDir, 'verify-runtime.js');
+  fs.writeFileSync(runtimeScriptPath, runtimeScript, 'utf8');
+
+  const runtimeResultRaw = execSync(`node "${runtimeScriptPath}"`, {
+    cwd: tempConsumerDir,
+    encoding: 'utf8',
+  }).trim();
+  const runtimeResult = JSON.parse(runtimeResultRaw);
+
+  assert(runtimeResult.success, 'Runtime imports and SSR render verified');
+  assert(runtimeResult.stylesPath.endsWith('styles.css'), `CSS export resolved: ${path.basename(runtimeResult.stylesPath)}`);
+  console.log(`  ✓ Root import result: Button, Dialog, DataTable, AircraftIcon, SearchIcon, Icon resolved`);
+  console.log(`  ✓ SSR result: Button & AircraftIcon rendered valid HTML/SVG markup`);
+
+  // 7. Test TypeScript type resolution
+  console.log('\n6. Testing TypeScript Type Declarations Resolution:');
+  const tsConsumerContent = `
+    import {
+      Button,
+      ButtonProps,
+      DataTable,
+      DataTableProps,
+      Dialog,
+      AircraftIcon,
+      IconProps,
+    } from '@airdata/design-system';
+    import '@airdata/design-system/styles.css';
+
     const btnProps: ButtonProps = { variant: 'primary', size: 'md' };
     const iconProps: IconProps = { size: 'lg', accent: true };
   `;
-  const consumerTsFile = path.join(TEMP_DIR, 'test-consumer.ts');
-  fs.writeFileSync(consumerTsFile, consumerTs, 'utf8');
+  const tsConsumerPath = path.join(tempConsumerDir, 'consumer-type-test.ts');
+  fs.writeFileSync(tsConsumerPath, tsConsumerContent, 'utf8');
 
-  try {
-    execSync(`npx tsc --noEmit --skipLibCheck --target ES2020 --module commonjs "${consumerTsFile}"`, {
-      cwd: TEMP_DIR,
-      stdio: 'pipe',
-    });
-    assert(true, 'Consumer TypeScript file compiled cleanly with zero type errors');
-  } catch (tsErr) {
-    // If npx tsc in temp dir lacks local node_modules, verify through direct tsc
-    try {
-      execSync(`node "${path.join(ROOT_DIR, 'node_modules', 'typescript', 'bin', 'tsc')}" --noEmit --skipLibCheck --target ES2020 --module commonjs "${consumerTsFile}"`, {
-        cwd: TEMP_DIR,
-        stdio: 'pipe',
-      });
-      assert(true, 'Consumer TypeScript file compiled cleanly with zero type errors');
-    } catch (tscErr) {
-      assert(false, `TypeScript typecheck failed: ${tscErr.message}`);
-    }
-  }
+  const rootTscPath = path.join(ROOT_DIR, 'node_modules', 'typescript', 'bin', 'tsc');
+  execSync(
+    `node "${rootTscPath}" --noEmit --skipLibCheck --target ES2020 --module commonjs "${tsConsumerPath}"`,
+    { cwd: tempConsumerDir, stdio: 'pipe' }
+  );
+  assert(true, 'TypeScript typecheck compiled cleanly with zero errors');
+  console.log('  ✓ TypeScript result: All component and icon types resolved accurately');
 
 } catch (err) {
-  assert(false, `Tarball consumer verification failed: ${err.message}`);
+  assert(false, `Real tarball consumer audit failed: ${err.message}`);
 } finally {
-  // 7. Cleanup
-  console.log('\n7. Cleaning up temporary test artifacts:');
+  // 8. Cleanup
+  console.log('\n7. Cleaning Up Temporary Artifacts:');
   if (fs.existsSync(TARBALL_PATH)) {
     fs.unlinkSync(TARBALL_PATH);
-    console.log(`  ✓ Removed ${TARBALL_NAME}`);
+    console.log(`  ✓ Cleaned up tarball: ${TARBALL_NAME}`);
   }
-  if (fs.existsSync(TEMP_DIR)) {
-    fs.rmSync(TEMP_DIR, { recursive: true, force: true });
-    console.log('  ✓ Removed temporary consumer fixture');
+  if (tempConsumerDir && fs.existsSync(tempConsumerDir)) {
+    try {
+      fs.rmSync(tempConsumerDir, { recursive: true, force: true });
+      console.log(`  ✓ Cleaned up temporary consumer directory: ${tempConsumerDir}`);
+    } catch (cleanupErr) {
+      console.warn(`  ! Note: Could not immediately remove ${tempConsumerDir} (${cleanupErr.message})`);
+    }
   }
 }
 
 console.log('\n------------------------------------------------------');
 if (errors.length > 0) {
-  console.error(`CLEAN CONSUMER VERIFICATION FAILED with ${errors.length} error(s).`);
+  console.error(`REAL NPM TARBALL CONSUMER AUDIT FAILED with ${errors.length} error(s).`);
   process.exit(1);
 } else {
-  console.log('CLEAN CONSUMER VERIFICATION PASSED WITH ZERO ERRORS.');
+  console.log('REAL NPM TARBALL CONSUMER AUDIT PASSED WITH ZERO ERRORS.');
   console.log('------------------------------------------------------\n');
 }

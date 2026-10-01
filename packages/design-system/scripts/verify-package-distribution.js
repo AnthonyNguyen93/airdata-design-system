@@ -2,14 +2,14 @@
  * Airdata Design System — Package Distribution & Public API Audit (Phase 03B)
  *
  * Verifies:
- * 1. Package Identity & Metadata (name, version, license, author)
- * 2. Clean Exports Map (., ./styles.css, ./tokens, ./icons)
+ * 1. Package Identity & Metadata (name, version, license, author, no misleading module field)
+ * 2. Clean Exports Map (., ./styles.css, ./tokens, ./icons using truthful CJS default)
  * 3. Primary Targets & Emitted Files (main, types, style, styles.css)
  * 4. Peer Dependencies Contract (react, react-dom)
- * 5. SideEffects Rules (CSS preserved, JS tree-shakeable)
+ * 5. SideEffects Rules (CSS preserved, JS modules not marked side-effectful)
  * 6. Package Content Allowlist (files field excludes src, qa, scripts, screenshots)
- * 7. Absence of Private Leaks (no _internal, no FieldShell, no scripts exported)
- * 8. Package Documentation (README.md, CHANGELOG.md)
+ * 7. Absence of Private Leaks (no _internal, no FieldShell, no scripts, no wildcard exports)
+ * 8. Package Documentation (README.md, CHANGELOG.md; no false WCAG AAA certification claims)
  * 9. Single Stylesheet Completeness (5 tiers, 25 component styles, zero missing assets)
  * 10. npm pack Dry-Run Inspection (file counts, bundle hygiene)
  */
@@ -49,6 +49,7 @@ assert(pkg.license === 'UNLICENSED', 'Package license is UNLICENSED (private dis
 assert(pkg.main === 'dist/index.js', 'main points to "dist/index.js"');
 assert(pkg.types === 'dist/index.d.ts', 'types points to "dist/index.d.ts"');
 assert(pkg.style === 'styles.css', 'style points to "styles.css"');
+assert(!pkg.module, 'No misleading "module" field when package is CommonJS-only');
 
 // 2. Audit Clean Exports Map
 console.log('\n2. Auditing Public Package Exports Map:');
@@ -56,24 +57,24 @@ assert(typeof pkg.exports === 'object', 'exports map is defined');
 
 // Root export "."
 assert(pkg.exports['.'] && pkg.exports['.']['types'] === './dist/index.d.ts', 'exports["."].types points to "./dist/index.d.ts"');
-assert(pkg.exports['.'] && pkg.exports['.']['import'] === './dist/index.js', 'exports["."].import points to "./dist/index.js"');
-assert(pkg.exports['.'] && pkg.exports['.']['require'] === './dist/index.js', 'exports["."].require points to "./dist/index.js"');
+assert(pkg.exports['.'] && pkg.exports['.']['default'] === './dist/index.js', 'exports["."].default points to "./dist/index.js" (truthful CommonJS)');
 
 // Canonical CSS entrypoint "./styles.css"
 assert(pkg.exports['./styles.css'] === './styles.css', 'exports["./styles.css"] points to "./styles.css"');
 
 // Subpath "./tokens"
 assert(pkg.exports['./tokens'] && pkg.exports['./tokens']['types'] === './dist/ts/tokens.d.ts', 'exports["./tokens"].types points to "./dist/ts/tokens.d.ts"');
-assert(pkg.exports['./tokens'] && pkg.exports['./tokens']['import'] === './dist/ts/tokens.js', 'exports["./tokens"].import points to "./dist/ts/tokens.js"');
+assert(pkg.exports['./tokens'] && pkg.exports['./tokens']['default'] === './dist/ts/tokens.js', 'exports["./tokens"].default points to "./dist/ts/tokens.js"');
 
 // Subpath "./icons"
 assert(pkg.exports['./icons'] && pkg.exports['./icons']['types'] === './dist/components/Icon/index.d.ts', 'exports["./icons"].types points to "./dist/components/Icon/index.d.ts"');
-assert(pkg.exports['./icons'] && pkg.exports['./icons']['import'] === './dist/components/Icon/index.js', 'exports["./icons"].import points to "./dist/components/Icon/index.js"');
+assert(pkg.exports['./icons'] && pkg.exports['./icons']['default'] === './dist/components/Icon/index.js', 'exports["./icons"].default points to "./dist/components/Icon/index.js"');
 
 // Ensure no private/internal leak paths
 const exportKeys = Object.keys(pkg.exports);
 const forbiddenSubpaths = [
   './components',
+  './components/*',
   './components/_internal',
   './FieldShell',
   './SelectionShell',
@@ -81,6 +82,7 @@ const forbiddenSubpaths = [
   './qa',
   './src',
   './dist/*',
+  '*',
 ];
 forbiddenSubpaths.forEach(sub => {
   assert(!exportKeys.includes(sub), `Private/internal path "${sub}" is NOT exposed in exports`);
@@ -141,7 +143,7 @@ if (fs.existsSync(README_PATH)) {
     'Iconography System',
     'Token Usage',
     'Next.js 14+ App Router Guidance',
-    'Accessibility Principles',
+    'Accessibility & WCAG-Informed Design',
     'TypeScript Support',
     'Versioning & Deprecation Policy',
     'Browser & Platform Expectations',
@@ -149,6 +151,10 @@ if (fs.existsSync(README_PATH)) {
   sections.forEach(s => {
     assert(readme.includes(s), `README.md contains section "${s}"`);
   });
+
+  // Verify honest claims in README
+  assert(!readme.includes('## Accessibility Principles (WCAG AAA)'), 'README avoids package-wide "WCAG AAA" certification label');
+  assert(!readme.includes('All production components are tree-shakeable'), 'README avoids unconditional "all components are tree-shakeable" claim');
 }
 
 assert(fs.existsSync(CHANGELOG_PATH), 'packages/design-system/CHANGELOG.md exists');
@@ -160,6 +166,7 @@ if (fs.existsSync(CHANGELOG_PATH)) {
   assert(changelog.includes('Data Display (02J)'), 'CHANGELOG.md documents Data Display');
   assert(changelog.includes('Iconography System (03A)'), 'CHANGELOG.md documents Iconography');
   assert(changelog.includes('Developer Experience & Distribution (03B)'), 'CHANGELOG.md documents Phase 03B');
+  assert(!changelog.includes('WCAG AAA-compliant'), 'CHANGELOG avoids package-wide WCAG AAA certification label');
 }
 
 // 8. Audit Canonical Stylesheet Completeness

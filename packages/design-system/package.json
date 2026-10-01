@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "description": "Production-grade, multi-product token-based Design System for Airdata",
   "main": "dist/index.js",
-  "module": "dist/index.js",
   "types": "dist/index.d.ts",
   "style": "styles.css",
   "files": [
@@ -20,19 +19,16 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "default": "./dist/index.js"
     },
     "./styles.css": "./styles.css",
     "./tokens": {
       "types": "./dist/ts/tokens.d.ts",
-      "import": "./dist/ts/tokens.js",
-      "require": "./dist/ts/tokens.js"
+      "default": "./dist/ts/tokens.js"
     },
     "./icons": {
       "types": "./dist/components/Icon/index.d.ts",
-      "import": "./dist/components/Icon/index.js",
-      "require": "./dist/components/Icon/index.js"
+      "default": "./dist/components/Icon/index.js"
     }
   },
   "scripts": {

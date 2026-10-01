@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - Core Baseline
 
 ### Added
-- **Foundations (01A–01H)**: Canonical token architecture (primitives, semantic roles, multi-product theme roles, component-scoped contracts) with zero-dependency compiler. Normalized Light Mode neutral palette (0–950), Airdata corporate green brand scale, typography scale with relative line heights, 4px/8px spatial rhythm, radius, elevation shadows, responsive breakpoints, and WCAG AAA-compliant focus-visible indicators.
+- **Foundations (01A–01H)**: Canonical token architecture (primitives, semantic roles, multi-product theme roles, component-scoped contracts) with zero-dependency compiler. Normalized Light Mode neutral palette (0–950), Airdata corporate green brand scale, typography scale with relative line heights, 4px/8px spatial rhythm, radius, elevation shadows, responsive breakpoints, and high-contrast dual-ring focus-visible indicators.
 - **Core Controls (02B)**: `Button` and `IconButton` with loading states, spinner integration, size hierarchy (`sm`, `md`, `lg`), and polymorphic `asChild` support.
 - **Form Components (02C, 02D, 02E, 02F)**: `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select`, and `Combobox` (autocomplete, keyboard navigation, live filtering, and ARIA 1.2 combo contracts) sharing `FieldShell` and `SelectionShell` architectures.
 - **Feedback & Status (02G)**: `Badge`, `Alert`, `Spinner`, and `Progress` (determinate & indeterminate) with semantic color token mappings.

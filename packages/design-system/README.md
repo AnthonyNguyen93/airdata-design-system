@@ -113,7 +113,10 @@ The design system supports dynamic product theming and dark color schemes via DO
 
 ## Component Imports
 
-All production components are tree-shakeable and exported from package root:
+All production components and icons are statically organized and exported from the package root:
+
+> [!NOTE]
+> Package exports are statically structured without runtime registries. While modern bundlers can optimize unused imports where CommonJS dead-code elimination is supported, CSS side effects are explicitly preserved. Dedicated ESM packaging for stronger tree-shaking guarantees can be evaluated in future phases if required.
 
 ```tsx
 import {
@@ -256,14 +259,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ---
 
-## Accessibility Principles (WCAG AAA)
+## Accessibility & WCAG-Informed Design
 
-- **Contrast**: Text and key control boundaries meet WCAG AA (4.5:1) and AAA (7:1) contracts against designated surfaces.
-- **Keyboard Navigation**: Standard roving focus, arrow keys, Tab/Shift+Tab, Escape dismissal, and focus trapping.
-- **Focus Rings**: Dual-ring 2px solid offset indicator (`--ds-theme-brand-focus` + 2px white gap) ensuring visibility on all backgrounds.
-- **Touch Targets**: 24px floor, 44px preferred accessible touch bounding box.
-- **High Contrast**: Full support for Windows Forced Colors (`forced-colors: active`).
-- **Reduced Motion**: Respects `prefers-reduced-motion: reduce` across all transitions and spinners.
+The design system prioritizes accessible user experience across all form controls, overlays, and data views:
+- **Native Semantics**: Native HTML semantics (`<button>`, `<input>`, `<table>`) are preferred throughout; ARIA is used deliberately for custom disclosure, combobox, and dialog interactions.
+- **Keyboard & Focus**: Tested roving focus, arrow key navigation, Tab/Shift+Tab trapping, and Escape key dismissal contracts.
+- **Focus Rings**: Dual-ring 2px solid offset indicator (`--ds-theme-brand-focus` with 2px contrast gap) ensuring clear focus visibility across backgrounds.
+- **Contrast Ratios**: Contrast is audited per component; body text and key control boundaries meet AA thresholds (≥ 4.5:1 / ≥ 3:1), with select dark text combinations exceeding AAA (≥ 7:1).
+- **High Contrast & Reduced Motion**: Full support for Windows Forced Colors (`forced-colors: active`) and `prefers-reduced-motion: reduce`.
+- **Scope**: The package is engineered according to accessibility best practices; individual product applications must conduct their own contextual accessibility audits for full WCAG compliance certification.
 
 ---
 
