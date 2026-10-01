@@ -1,0 +1,30 @@
+{
+  "$description": "Semantic layering and z-index tokens for overlay components.",
+  "layer": {
+    "dropdown": {
+      "$value": "{zIndex.dropdown}",
+      "$type": "zIndex",
+      "$description": "Dropdown and action menu floating layer (1000)"
+    },
+    "modalBackdrop": {
+      "$value": "{zIndex.modalBackdrop}",
+      "$type": "zIndex",
+      "$description": "Modal dialog scrim overlay backdrop layer (1300)"
+    },
+    "modal": {
+      "$value": "{zIndex.modal}",
+      "$type": "zIndex",
+      "$description": "Modal dialog and sheet surface layer (1400)"
+    },
+    "popover": {
+      "$value": "{zIndex.popover}",
+      "$type": "zIndex",
+      "$description": "Popover floating surface layer (1500)"
+    },
+    "tooltip": {
+      "$value": "{zIndex.tooltip}",
+      "$type": "zIndex",
+      "$description": "Tooltip top-most floating hint layer (1600)"
+    }
+  }
+}

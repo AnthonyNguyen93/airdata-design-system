@@ -1,0 +1,20 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = void 0;
+var Dialog_1 = require("./Dialog");
+Object.defineProperty(exports, "Dialog", { enumerable: true, get: function () { return Dialog_1.Dialog; } });
+var DialogTrigger_1 = require("./DialogTrigger");
+Object.defineProperty(exports, "DialogTrigger", { enumerable: true, get: function () { return DialogTrigger_1.DialogTrigger; } });
+var DialogContent_1 = require("./DialogContent");
+Object.defineProperty(exports, "DialogContent", { enumerable: true, get: function () { return DialogContent_1.DialogContent; } });
+var DialogHeader_1 = require("./DialogHeader");
+Object.defineProperty(exports, "DialogHeader", { enumerable: true, get: function () { return DialogHeader_1.DialogHeader; } });
+var DialogTitle_1 = require("./DialogTitle");
+Object.defineProperty(exports, "DialogTitle", { enumerable: true, get: function () { return DialogTitle_1.DialogTitle; } });
+var DialogDescription_1 = require("./DialogDescription");
+Object.defineProperty(exports, "DialogDescription", { enumerable: true, get: function () { return DialogDescription_1.DialogDescription; } });
+var DialogFooter_1 = require("./DialogFooter");
+Object.defineProperty(exports, "DialogFooter", { enumerable: true, get: function () { return DialogFooter_1.DialogFooter; } });
+var DialogClose_1 = require("./DialogClose");
+Object.defineProperty(exports, "DialogClose", { enumerable: true, get: function () { return DialogClose_1.DialogClose; } });
+//# sourceMappingURL=index.js.map

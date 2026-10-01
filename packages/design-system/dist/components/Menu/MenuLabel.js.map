@@ -1,0 +1,1 @@
+{"version":3,"file":"MenuLabel.js","sourceRoot":"","sources":["../../../src/components/Menu/MenuLabel.tsx"],"names":[],"mappings":";AAAA,YAAY,CAAC;;;;;AAMb,8BAUC;;AAbD,gDAAwB;AAGxB,SAAgB,SAAS,CAAC,EAAE,QAAQ,EAAE,SAAS,EAAE,GAAG,SAAS,EAAkB;IAC7E,OAAO,CACL,gCACE,IAAI,EAAC,MAAM,EACX,SAAS,EAAE,IAAA,cAAI,EAAC,eAAe,EAAE,SAAS,CAAC,KACvC,SAAS,YAEZ,QAAQ,GACL,CACP,CAAC;AACJ,CAAC"}

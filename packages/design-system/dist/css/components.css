@@ -267,6 +267,29 @@
   --ds-component-combobox-empty-padding-inline: var(--ds-primitive-space-16); /* Empty state horizontal padding (16px) */
   --ds-component-combobox-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration (100ms) */
   --ds-component-combobox-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-dialog-background: var(--ds-color-surface-default); /* Dialog modal surface background */
+  --ds-component-dialog-color: var(--ds-color-text-primary); /* Dialog modal body text color */
+  --ds-component-dialog-border-color: var(--ds-color-border-default); /* Dialog modal border color */
+  --ds-component-dialog-border-width: var(--ds-primitive-border-width-1); /* Dialog border width */
+  --ds-component-dialog-radius: var(--ds-theme-radius-lg); /* Dialog modal border radius */
+  --ds-component-dialog-elevation: var(--ds-theme-elevation-high); /* Dialog modal prominent elevation shadow */
+  --ds-component-dialog-layer: var(--ds-layer-modal); /* Dialog modal surface layer */
+  --ds-component-dialog-backdrop-background: var(--ds-color-overlay-scrim); /* Dialog backdrop scrim fill */
+  --ds-component-dialog-backdrop-layer: var(--ds-layer-modal-backdrop); /* Dialog backdrop scrim layer */
+  --ds-component-dialog-font-family: var(--ds-theme-typography-family-sans); /* Dialog typography family */
+  --ds-component-dialog-padding: var(--ds-primitive-space-24); /* Dialog container default padding */
+  --ds-component-dialog-header-gap: var(--ds-primitive-space-8); /* Dialog title and description gap */
+  --ds-component-dialog-footer-gap: var(--ds-primitive-space-12); /* Dialog footer action button gap */
+  --ds-component-dialog-max-width: 520px; /* Dialog modal standard maximum width */
+  --ds-component-dialog-title-color: var(--ds-color-text-primary); /* Dialog heading text color */
+  --ds-component-dialog-title-font-size: var(--ds-primitive-font-size-lg); /* Dialog heading font size (18px) */
+  --ds-component-dialog-title-font-weight: var(--ds-primitive-font-weight-semibold); /* Dialog heading font weight */
+  --ds-component-dialog-title-line-height: var(--ds-primitive-font-line-height-tight); /* Dialog heading line height */
+  --ds-component-dialog-description-color: var(--ds-color-text-secondary); /* Dialog description supporting text color */
+  --ds-component-dialog-description-font-size: var(--ds-primitive-font-size-sm); /* Dialog description font size (14px) */
+  --ds-component-dialog-description-line-height: var(--ds-primitive-font-line-height-normal); /* Dialog description line height */
+  --ds-component-dialog-duration: var(--ds-primitive-motion-duration-standard); /* Dialog entry/exit duration */
+  --ds-component-dialog-easing: var(--ds-primitive-motion-easing-enter); /* Dialog entry easing curve */
   --ds-component-field-shell-label-gap: var(--ds-primitive-space-4); /* Internal gap between label and control (4px) */
   --ds-component-field-shell-feedback-gap: var(--ds-primitive-space-4); /* Internal gap between control and helper/error feedback (4px) */
   --ds-component-field-shell-label-text-color: var(--ds-color-text-secondary); /* Internal field label text color */
@@ -358,6 +381,37 @@
   --ds-component-input-radius-lg: var(--ds-theme-radius-md); /* lg input corner radius (8px) */
   --ds-component-input-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration */
   --ds-component-input-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-menu-background: var(--ds-color-surface-overlay); /* Menu container background */
+  --ds-component-menu-border-color: var(--ds-color-border-default); /* Menu container border color */
+  --ds-component-menu-border-width: var(--ds-primitive-border-width-1); /* Menu border width */
+  --ds-component-menu-radius: var(--ds-theme-radius-md); /* Menu container border radius */
+  --ds-component-menu-elevation: var(--ds-theme-elevation-medium); /* Menu floating shadow */
+  --ds-component-menu-layer: var(--ds-layer-dropdown); /* Menu floating z-index */
+  --ds-component-menu-font-family: var(--ds-theme-typography-family-sans); /* Menu typography family */
+  --ds-component-menu-padding: var(--ds-primitive-space-4); /* Menu container inner padding */
+  --ds-component-menu-min-width: 180px; /* Menu container minimum width */
+  --ds-component-menu-item-color: var(--ds-color-text-primary); /* Menu item default text color */
+  --ds-component-menu-item-hover-background: var(--ds-color-action-ghost-hover); /* Menu item hover/focused background */
+  --ds-component-menu-item-hover-color: var(--ds-color-text-primary); /* Menu item hover/focused text color */
+  --ds-component-menu-item-disabled-color: var(--ds-color-text-disabled); /* Menu item disabled text color */
+  --ds-component-menu-item-destructive-color: var(--ds-color-text-error); /* Menu item destructive text color */
+  --ds-component-menu-item-destructive-hover-background: var(--ds-color-action-destructive-subtle); /* Menu item destructive hover background */
+  --ds-component-menu-item-font-size: var(--ds-primitive-font-size-sm); /* Menu item font size */
+  --ds-component-menu-item-line-height: var(--ds-primitive-font-line-height-normal); /* Menu item line height */
+  --ds-component-menu-item-padding-x: var(--ds-primitive-space-8); /* Menu item horizontal padding */
+  --ds-component-menu-item-padding-y: var(--ds-primitive-space-8); /* Menu item vertical padding */
+  --ds-component-menu-item-radius: var(--ds-theme-radius-sm); /* Menu item corner radius */
+  --ds-component-menu-item-gap: var(--ds-primitive-space-8); /* Menu item icon/label/shortcut gap */
+  --ds-component-menu-label-color: var(--ds-color-text-tertiary); /* Menu section label text color */
+  --ds-component-menu-label-font-size: var(--ds-primitive-font-size-xs); /* Menu section label font size */
+  --ds-component-menu-label-font-weight: var(--ds-primitive-font-weight-semibold); /* Menu section label font weight */
+  --ds-component-menu-label-padding-x: var(--ds-primitive-space-8); /* Menu section label horizontal padding */
+  --ds-component-menu-label-padding-y: var(--ds-primitive-space-4); /* Menu section label vertical padding */
+  --ds-component-menu-separator-color: var(--ds-color-border-subtle); /* Menu item divider line color */
+  --ds-component-menu-separator-thickness: var(--ds-primitive-border-width-1); /* Menu item divider thickness */
+  --ds-component-menu-separator-margin-y: var(--ds-primitive-space-4); /* Menu item divider vertical margin */
+  --ds-component-menu-duration: var(--ds-primitive-motion-duration-fast); /* Menu enter/exit transition duration */
+  --ds-component-menu-easing: var(--ds-primitive-motion-easing-standard); /* Menu transition easing */
   --ds-component-pagination-font-family: var(--ds-theme-typography-family-sans); /* Pagination font family */
   --ds-component-pagination-font-size: var(--ds-primitive-font-size-sm); /* Pagination button font size (14px) */
   --ds-component-pagination-font-weight: var(--ds-primitive-font-weight-medium); /* Pagination button font weight */
@@ -380,6 +434,19 @@
   --ds-component-pagination-item-disabled-border-color: var(--ds-color-border-disabled); /* Disabled pagination button border color */
   --ds-component-pagination-ellipsis-color: var(--ds-color-text-tertiary); /* Pagination ellipsis text color */
   --ds-component-pagination-ellipsis-size: 36px; /* Pagination ellipsis container size */
+  --ds-component-popover-background: var(--ds-color-surface-overlay); /* Popover surface background */
+  --ds-component-popover-color: var(--ds-color-text-primary); /* Popover body text color */
+  --ds-component-popover-border-color: var(--ds-color-border-default); /* Popover perimeter border color */
+  --ds-component-popover-border-width: var(--ds-primitive-border-width-1); /* Popover border width */
+  --ds-component-popover-radius: var(--ds-theme-radius-md); /* Popover border radius */
+  --ds-component-popover-elevation: var(--ds-theme-elevation-medium); /* Popover floating shadow */
+  --ds-component-popover-layer: var(--ds-layer-popover); /* Popover floating z-index */
+  --ds-component-popover-font-family: var(--ds-theme-typography-family-sans); /* Popover typography family */
+  --ds-component-popover-padding: var(--ds-primitive-space-16); /* Popover default internal padding */
+  --ds-component-popover-min-width: 200px; /* Popover minimum content width */
+  --ds-component-popover-max-width: 360px; /* Popover maximum content width */
+  --ds-component-popover-duration: var(--ds-primitive-motion-duration-fast); /* Popover open/close transition duration */
+  --ds-component-popover-easing: var(--ds-primitive-motion-easing-standard); /* Popover animation easing */
   --ds-component-progress-track-background: var(--ds-color-background-muted); /* Passive progress track background (neutral-200) */
   --ds-component-progress-track-radius: var(--ds-theme-radius-full); /* Progress bar track border radius */
   --ds-component-progress-size-sm-height: 0.25rem; /* Compact progress bar height (4px) */
@@ -562,4 +629,18 @@
   --ds-component-textarea-radius-lg: var(--ds-theme-radius-md); /* lg textarea corner radius (8px) */
   --ds-component-textarea-duration: var(--ds-primitive-motion-duration-fast); /* Color transition duration */
   --ds-component-textarea-easing: var(--ds-primitive-motion-easing-standard); /* Color transition easing curve */
+  --ds-component-tooltip-background: var(--ds-color-background-inverse); /* Tooltip surface fill */
+  --ds-component-tooltip-color: var(--ds-color-text-inverse); /* Tooltip text color */
+  --ds-component-tooltip-font-family: var(--ds-theme-typography-family-sans); /* Tooltip typography family */
+  --ds-component-tooltip-font-size: var(--ds-primitive-font-size-xs); /* Tooltip font size (12px) */
+  --ds-component-tooltip-line-height: var(--ds-primitive-font-line-height-tight); /* Tooltip line height */
+  --ds-component-tooltip-font-weight: var(--ds-primitive-font-weight-medium); /* Tooltip font weight */
+  --ds-component-tooltip-padding-x: var(--ds-primitive-space-8); /* Tooltip horizontal padding */
+  --ds-component-tooltip-padding-y: var(--ds-primitive-space-4); /* Tooltip vertical padding */
+  --ds-component-tooltip-radius: var(--ds-theme-radius-sm); /* Tooltip border radius */
+  --ds-component-tooltip-elevation: var(--ds-theme-elevation-low); /* Tooltip shadow elevation */
+  --ds-component-tooltip-layer: var(--ds-layer-tooltip); /* Tooltip floating z-index */
+  --ds-component-tooltip-max-width: 260px; /* Tooltip maximum readable width */
+  --ds-component-tooltip-duration: var(--ds-primitive-motion-duration-fast); /* Tooltip enter/exit transition duration */
+  --ds-component-tooltip-easing: var(--ds-primitive-motion-easing-standard); /* Tooltip transition easing curve */
 }

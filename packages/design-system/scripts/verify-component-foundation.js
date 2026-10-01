@@ -210,7 +210,7 @@ assert(unexpectedSrc.length === 0, 'src/ contains only approved Phase 02B struct
 const componentsDir = path.join(SRC_DIR, 'components');
 assert(fs.existsSync(componentsDir), 'src/components/ exists');
 const compEntries = fs.readdirSync(componentsDir).filter(e => e !== 'index.ts');
-const allowedComponents = ['Button', 'IconButton', 'Input', 'Textarea', 'Checkbox', 'Radio', 'Switch', 'Select', 'Combobox', 'Badge', 'Alert', 'Spinner', 'Progress', 'Breadcrumb', 'Tabs', 'Pagination', '_internal'];
+const allowedComponents = ['Button', 'IconButton', 'Input', 'Textarea', 'Checkbox', 'Radio', 'Switch', 'Select', 'Combobox', 'Badge', 'Alert', 'Spinner', 'Progress', 'Breadcrumb', 'Tabs', 'Pagination', 'Tooltip', 'Popover', 'Menu', 'Dialog', '_internal'];
 const invalidComponents = compEntries.filter(c => !allowedComponents.includes(c));
 assert(invalidComponents.length === 0,
   `src/components/ strictly contains ONLY approved components (found unexpected: ${invalidComponents.join(', ')})`);
@@ -219,7 +219,7 @@ assert(invalidComponents.length === 0,
 const componentTokensDir = path.join(TOKENS_DIR, 'components');
 assert(fs.existsSync(componentTokensDir), 'src/tokens/components/ exists');
 const compTokenFiles = fs.readdirSync(componentTokensDir).filter(f => f.endsWith('.json'));
-const allowedTokenFiles = ['button.json', 'icon-button.json', 'input.json', 'textarea.json', 'field-shell.json', 'checkbox.json', 'radio.json', 'switch.json', 'selection-shell.json', 'select.json', 'combobox.json', 'badge.json', 'alert.json', 'spinner.json', 'progress.json', 'breadcrumb.json', 'tabs.json', 'pagination.json'];
+const allowedTokenFiles = ['button.json', 'icon-button.json', 'input.json', 'textarea.json', 'field-shell.json', 'checkbox.json', 'radio.json', 'switch.json', 'selection-shell.json', 'select.json', 'combobox.json', 'badge.json', 'alert.json', 'spinner.json', 'progress.json', 'breadcrumb.json', 'tabs.json', 'pagination.json', 'tooltip.json', 'popover.json', 'menu.json', 'dialog.json'];
 const invalidTokenFiles = compTokenFiles.filter(f => !allowedTokenFiles.includes(f));
 assert(invalidTokenFiles.length === 0,
   `src/tokens/components/ strictly contains ONLY approved token files (found unexpected: ${invalidTokenFiles.join(', ')})`);

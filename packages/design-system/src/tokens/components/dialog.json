@@ -1,0 +1,34 @@
+{
+  "$description": "Component tokens for Dialog / Modal focused workflows",
+  "component": {
+    "dialog": {
+      "background": { "$value": "{color.surface.default}", "$type": "color", "$description": "Dialog modal surface background" },
+      "color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Dialog modal body text color" },
+      "border-color": { "$value": "{color.border.default}", "$type": "color", "$description": "Dialog modal border color" },
+      "border-width": { "$value": "{border.width.1}", "$type": "borderWidth", "$description": "Dialog border width" },
+      "radius": { "$value": "{theme.radius.lg}", "$type": "borderRadius", "$description": "Dialog modal border radius" },
+      "elevation": { "$value": "{theme.elevation.high}", "$type": "boxShadow", "$description": "Dialog modal prominent elevation shadow" },
+      "layer": { "$value": "{layer.modal}", "$type": "zIndex", "$description": "Dialog modal surface layer" },
+      "backdrop-background": { "$value": "{color.overlay.scrim}", "$type": "color", "$description": "Dialog backdrop scrim fill" },
+      "backdrop-layer": { "$value": "{layer.modalBackdrop}", "$type": "zIndex", "$description": "Dialog backdrop scrim layer" },
+      "font-family": { "$value": "{theme.typography.family.sans}", "$type": "fontFamily", "$description": "Dialog typography family" },
+      "padding": { "$value": "{space.24}", "$type": "spacing", "$description": "Dialog container default padding" },
+      "header-gap": { "$value": "{space.8}", "$type": "spacing", "$description": "Dialog title and description gap" },
+      "footer-gap": { "$value": "{space.12}", "$type": "spacing", "$description": "Dialog footer action button gap" },
+      "max-width": { "$value": "520px", "$type": "dimension", "$description": "Dialog modal standard maximum width" },
+      "title": {
+        "color": { "$value": "{color.text.primary}", "$type": "color", "$description": "Dialog heading text color" },
+        "font-size": { "$value": "{font.size.lg}", "$type": "fontSize", "$description": "Dialog heading font size (18px)" },
+        "font-weight": { "$value": "{font.weight.semibold}", "$type": "fontWeight", "$description": "Dialog heading font weight" },
+        "line-height": { "$value": "{font.lineHeight.tight}", "$type": "lineHeight", "$description": "Dialog heading line height" }
+      },
+      "description": {
+        "color": { "$value": "{color.text.secondary}", "$type": "color", "$description": "Dialog description supporting text color" },
+        "font-size": { "$value": "{font.size.sm}", "$type": "fontSize", "$description": "Dialog description font size (14px)" },
+        "line-height": { "$value": "{font.lineHeight.normal}", "$type": "lineHeight", "$description": "Dialog description line height" }
+      },
+      "duration": { "$value": "{motion.duration.standard}", "$type": "duration", "$description": "Dialog entry/exit duration" },
+      "easing": { "$value": "{motion.easing.enter}", "$type": "cubicBezier", "$description": "Dialog entry easing curve" }
+    }
+  }
+}
