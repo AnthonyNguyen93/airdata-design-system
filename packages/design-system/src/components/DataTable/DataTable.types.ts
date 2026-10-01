@@ -10,6 +10,20 @@ export interface DataTableColumn<T> {
   accessor?: keyof T | ((row: T) => React.ReactNode);
   /** Whether the column can be sorted */
   sortable?: boolean;
+  /**
+   * Explicit value extractor for client-side sorting.
+   * Resolves to a sortable primitive (string, number, Date, boolean, null, undefined).
+   * Used when accessor returns React.ReactNode or complex structure.
+   */
+  sortValue?: keyof T | ((row: T) => string | number | Date | boolean | null | undefined);
+  /**
+   * Custom comparator for client-side sorting.
+   * Highest priority over sortValue and accessor.
+   * Return negative if a < b, positive if a > b, 0 if equal.
+   */
+  compare?: (a: T, b: T) => number;
+  /** Custom accessible label for sort button */
+  sortButtonLabel?: string | ((direction: 'asc' | 'desc' | 'none') => string);
   /** Alignment of header and cell content */
   align?: TableAlign;
   /** Optional column width (e.g. "120px" or 120) */
@@ -88,6 +102,12 @@ export interface DataTableProps<T> {
   captionSrOnly?: boolean;
   /** Accessible label for scrollable container */
   'aria-label'?: string;
+  /**
+   * When true, designates the table container as a keyboard-accessible scroll region
+   * (sets tabIndex={0} and role="region" if an accessible name is present).
+   * Defaults to false to prevent unnecessary tab stops and unnamed landmarks.
+   */
+  scrollableRegion?: boolean;
 
   /** Custom class name for table */
   className?: string;

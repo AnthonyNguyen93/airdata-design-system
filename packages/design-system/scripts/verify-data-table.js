@@ -81,10 +81,35 @@ console.log('====================================================\n');
 // ==================================================
 console.log('1. Auditing Table Primitive Semantics & Structure:');
 
+// Test TableContainer landmark and tab stop rules
+const defaultContainerHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(TableContainer, null, React.createElement(Table, null))
+);
+assert(!defaultContainerHtml.includes('role='), 'Default TableContainer does NOT force role="region" (avoids unnamed landmark)');
+assert(!defaultContainerHtml.includes('tabindex='), 'Default TableContainer does NOT create an unnecessary tab stop');
+
+const namedScrollableContainerHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(TableContainer, { scrollableRegion: true, 'aria-label': 'Flight Operations Data' }, React.createElement(Table, null))
+);
+assert(namedScrollableContainerHtml.includes('role="region"'), 'Named scrollable TableContainer correctly renders role="region"');
+assert(namedScrollableContainerHtml.includes('aria-label="Flight Operations Data"'), 'Named scrollable TableContainer preserves accessible name');
+assert(namedScrollableContainerHtml.includes('tabindex="0"'), 'Named scrollable TableContainer sets tabindex="0" for keyboard scroll accessibility');
+
+const unnamedScrollableContainerHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(TableContainer, { scrollableRegion: true }, React.createElement(Table, null))
+);
+assert(!unnamedScrollableContainerHtml.includes('role="region"'), 'Unnamed scrollable TableContainer does NOT set role="region" (no unnamed landmark)');
+assert(unnamedScrollableContainerHtml.includes('tabindex="0"'), 'Unnamed scrollable TableContainer sets tabindex="0" for keyboard accessibility');
+
+const explicitUnnamedRegionHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(TableContainer, { role: 'region' }, React.createElement(Table, null))
+);
+assert(!explicitUnnamedRegionHtml.includes('role="region"'), 'TableContainer suppresses role="region" if no accessible name is provided');
+
 const basicTableHtml = ReactDOMServer.renderToStaticMarkup(
   React.createElement(
     TableContainer,
-    { 'aria-label': 'Flight Operations Data' },
+    { 'aria-label': 'Flight Operations Data', scrollableRegion: true },
     React.createElement(
       Table,
       {
@@ -135,7 +160,6 @@ const basicTableHtml = ReactDOMServer.renderToStaticMarkup(
   )
 );
 
-assert(basicTableHtml.includes('<div role="region" aria-label="Flight Operations Data" tabindex="0" class="ds-table-container">'), 'TableContainer renders responsive div with role="region" and keyboard tabindex');
 assert(basicTableHtml.includes('<table class="ds-table ds-table--md ds-table--comfortable ds-table--striped ds-table--hoverable ds-table--sticky-header">'), 'Table renders native <table> with density, size, striped, hoverable, stickyHeader classes');
 assert(basicTableHtml.includes('<caption class="ds-table-caption">Active flights schedule</caption>'), 'TableCaption renders semantic <caption>');
 assert(basicTableHtml.includes('<thead class="ds-table-header">'), 'TableHeader renders semantic <thead>');
@@ -143,7 +167,8 @@ assert(basicTableHtml.includes('<tbody class="ds-table-body">'), 'TableBody rend
 assert(basicTableHtml.includes('<tfoot class="ds-table-footer">'), 'TableFooter renders semantic <tfoot>');
 assert(basicTableHtml.includes('<th scope="col"') && basicTableHtml.includes('class="ds-table-head') && basicTableHtml.includes('>Flight No</th>'), 'TableHead renders semantic <th> with default scope="col"');
 assert(basicTableHtml.includes('class="ds-table-cell ds-table-cell--align-end"'), 'TableCell renders semantic <td> with alignment class');
-assert(basicTableHtml.includes('class="ds-table-row ds-table-row--selected" aria-selected="true"'), 'TableRow renders selected state with class and aria-selected="true"');
+assert(basicTableHtml.includes('class="ds-table-row ds-table-row--selected" data-state="selected"'), 'TableRow renders selected state with class and data-state="selected"');
+assert(!basicTableHtml.includes('aria-selected'), 'TableRow does NOT set aria-selected on native tr (avoids invalid ARIA on plain tables)');
 assert(basicTableHtml.includes('class="ds-table-row ds-table-row--disabled"'), 'TableRow renders disabled state with class');
 
 // Test sr-only caption
@@ -178,7 +203,7 @@ const sortableNoneHtml = ReactDOMServer.renderToStaticMarkup(
   React.createElement(TableHead, { sortable: true, sortDirection: 'none' }, 'Status')
 );
 assert(sortableNoneHtml.includes('aria-sort="none"'), 'Sortable TableHead in neutral state exposes aria-sort="none"');
-assert(sortableNoneHtml.includes('<button type="button" class="ds-table-head-sort-button">'), 'Sortable TableHead renders interactive <button type="button"> for keyboard activation');
+assert(sortableNoneHtml.includes('<button type="button" class="ds-table-head-sort-button"'), 'Sortable TableHead renders interactive <button type="button"> for keyboard activation');
 assert(sortableNoneHtml.includes('ds-table-head-sort-indicator'), 'Sortable TableHead renders sort indicator container');
 
 const sortableAscHtml = ReactDOMServer.renderToStaticMarkup(
@@ -187,6 +212,13 @@ const sortableAscHtml = ReactDOMServer.renderToStaticMarkup(
 assert(sortableAscHtml.includes('aria-sort="ascending"'), 'Sortable TableHead sorted ascending exposes aria-sort="ascending"');
 assert(sortableAscHtml.includes('ds-table-head--sorted'), 'Sortable TableHead sorted ascending adds ds-table-head--sorted class');
 assert(sortableAscHtml.includes('ds-table-sort-icon--asc'), 'Renders temporary ascending sort indicator glyph');
+assert(sortableAscHtml.includes('aria-hidden="true"'), 'Sort indicator SVG glyph has aria-hidden="true"');
+assert(sortableAscHtml.includes('aria-label="Flight No (sắp xếp giảm dần)"'), 'Sortable button provides accessible label communicating next action');
+
+const customSortLabelHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(TableHead, { sortable: true, sortDirection: 'none', sortButtonLabel: 'Sort flights by code' }, 'Code')
+);
+assert(customSortLabelHtml.includes('aria-label="Sort flights by code"'), 'Sortable TableHead respects custom sortButtonLabel prop');
 
 const sortableDescHtml = ReactDOMServer.renderToStaticMarkup(
   React.createElement(TableHead, { sortable: true, sortDirection: 'desc' }, 'Altitude')
@@ -207,7 +239,7 @@ const testData = [
 
 const testColumns = [
   { id: 'code', header: 'Flight Code', accessor: 'code', sortable: true },
-  { id: 'destination', header: 'Destination', accessor: (row) => row.destination, sortable: true },
+  { id: 'destination', header: 'Destination', accessor: (row) => row.destination, sortable: true, sortValue: 'destination' },
   { id: 'passengers', header: 'Passengers', accessor: 'passengers', sortable: true, align: 'end' },
 ];
 
@@ -250,6 +282,165 @@ const val20Index = sortedDtHtml.indexOf('>20<');
 const val30Index = sortedDtHtml.indexOf('>30<');
 assert(val10Index !== -1 && val20Index !== -1 && val30Index !== -1 && val10Index < val20Index && val20Index < val30Index, 'DataTable client-side sorting renders rows in ascending order');
 
+// Test explicit client-sorting contract: strings
+const stringData = [
+  { id: '1', city: 'Hà Nội' },
+  { id: '2', city: 'Đà Nẵng' },
+  { id: '3', city: 'Cần Thơ' },
+];
+const sortedStringHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: stringData,
+    columns: [{ id: 'city', header: 'City', accessor: 'city', sortable: true }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'city', direction: 'asc' },
+  })
+);
+const canThoIdx = sortedStringHtml.indexOf('Cần Thơ');
+const daNangIdx = sortedStringHtml.indexOf('Đà Nẵng');
+const haNoiIdx = sortedStringHtml.indexOf('Hà Nội');
+assert(canThoIdx < daNangIdx && daNangIdx < haNoiIdx, 'Client sorting correctly orders strings alphabetically');
+
+// Test explicit client-sorting contract: numbers
+const numberData = [
+  { id: '1', count: 180 },
+  { id: '2', count: 90 },
+  { id: '3', count: 320 },
+];
+const sortedNumberHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: numberData,
+    columns: [{ id: 'count', header: 'Count', accessor: 'count', sortable: true }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'count', direction: 'asc' },
+  })
+);
+const n90 = sortedNumberHtml.indexOf('>90<');
+const n180 = sortedNumberHtml.indexOf('>180<');
+const n320 = sortedNumberHtml.indexOf('>320<');
+assert(n90 < n180 && n180 < n320, 'Client sorting correctly orders numbers numerically');
+
+// Test explicit client-sorting contract: Dates
+const dateData = [
+  { id: '1', date: new Date('2026-10-01T12:00:00Z') },
+  { id: '2', date: new Date('2026-05-15T08:00:00Z') },
+  { id: '3', date: new Date('2026-12-25T18:00:00Z') },
+];
+const sortedDateHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: dateData,
+    columns: [{ id: 'date', header: 'Date', accessor: (r) => r.date.toISOString().slice(0, 10), sortValue: 'date', sortable: true }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'date', direction: 'asc' },
+  })
+);
+const dMay = sortedDateHtml.indexOf('2026-05-15');
+const dOct = sortedDateHtml.indexOf('2026-10-01');
+const dDec = sortedDateHtml.indexOf('2026-12-25');
+assert(dMay < dOct && dOct < dDec, 'Client sorting correctly orders Date objects chronologically via sortValue');
+
+// Test explicit client-sorting contract: Nullish values
+const nullData = [
+  { id: '1', score: null },
+  { id: '2', score: 85 },
+  { id: '3', score: 95 },
+];
+const sortedNullAscHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: nullData,
+    columns: [{ id: 'score', header: 'Score', accessor: 'score', sortable: true }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'score', direction: 'asc' },
+  })
+);
+const s85 = sortedNullAscHtml.indexOf('>85<');
+const s95 = sortedNullAscHtml.indexOf('>95<');
+const sNull = sortedNullAscHtml.indexOf('<td class="ds-table-cell"></td>');
+assert(s85 !== -1 && s95 !== -1 && sNull !== -1 && s85 < s95 && s95 < sNull, 'Client sorting deterministically places nullish values at the end in asc');
+
+const sortedNullDescHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: nullData,
+    columns: [{ id: 'score', header: 'Score', accessor: 'score', sortable: true }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'score', direction: 'desc' },
+  })
+);
+const s95Desc = sortedNullDescHtml.indexOf('>95<');
+const s85Desc = sortedNullDescHtml.indexOf('>85<');
+const sNullDesc = sortedNullDescHtml.indexOf('<td class="ds-table-cell"></td>');
+assert(s95Desc !== -1 && s85Desc !== -1 && sNullDesc !== -1 && s95Desc < s85Desc && s85Desc < sNullDesc, 'Client sorting deterministically places nullish values at the end in desc');
+
+// Test explicit client-sorting contract: Custom comparator
+const customCompareData = [
+  { id: '1', rank: 'B' },
+  { id: '2', rank: 'A' },
+  { id: '3', rank: 'S' },
+];
+const rankOrder = { S: 3, A: 2, B: 1 };
+const sortedCustomHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: customCompareData,
+    columns: [{
+      id: 'rank',
+      header: 'Rank',
+      accessor: 'rank',
+      sortable: true,
+      compare: (a, b) => rankOrder[a.rank] - rankOrder[b.rank],
+    }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'rank', direction: 'desc' },
+  })
+);
+const rS = sortedCustomHtml.indexOf('>S<');
+const rA = sortedCustomHtml.indexOf('>A<');
+const rB = sortedCustomHtml.indexOf('>B<');
+assert(rS < rA && rA < rB, 'Custom compare function has highest priority and sorts correctly');
+
+// Test explicit client-sorting contract: ReactNode-only accessor without sortValue
+let warnedMessage = null;
+const originalConsoleWarn = console.warn;
+console.warn = (msg) => { warnedMessage = msg; };
+
+const reactNodeAccessorData = [
+  { id: '1', title: 'First' },
+  { id: '2', title: 'Second' },
+];
+const safeFallbackHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: reactNodeAccessorData,
+    columns: [{
+      id: 'custom',
+      header: 'Action',
+      accessor: (r) => React.createElement('span', null, r.title),
+      sortable: true,
+    }],
+    getRowId: (r) => r.id,
+    defaultSorting: { columnId: 'custom', direction: 'asc' },
+  })
+);
+console.warn = originalConsoleWarn;
+
+assert(safeFallbackHtml.includes('First') && safeFallbackHtml.includes('Second'), 'ReactNode-only accessor without sortValue does not crash and preserves order');
+assert(warnedMessage && warnedMessage.includes('Client sorting skipped'), 'Emits development warning when sorting on un-sortable ReactNode accessor');
+
+// Test server sorting without sortValue
+const serverSortHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: reactNodeAccessorData,
+    columns: [{
+      id: 'serverCol',
+      header: 'Server Column',
+      accessor: (r) => React.createElement('span', null, r.title),
+      sortable: true,
+    }],
+    getRowId: (r) => r.id,
+    sortMode: 'server',
+    sorting: { columnId: 'serverCol', direction: 'asc' },
+  })
+);
+assert(serverSortHtml.includes('First'), 'Server sorting does not require sortValue or compare and renders data as-is');
+
 // Test row selection
 const selectableDtHtml = ReactDOMServer.renderToStaticMarkup(
   React.createElement(DataTable, {
@@ -264,7 +455,8 @@ const selectableDtHtml = ReactDOMServer.renderToStaticMarkup(
 assert(selectableDtHtml.includes('class="ds-table-head ds-table-cell--align-start ds-table-head--selection"'), 'Selectable DataTable renders selection column in header');
 assert(selectableDtHtml.includes('aria-label="Select all rows"'), 'Header checkbox exposes aria-label="Select all rows"');
 assert(selectableDtHtml.includes('aria-label="Select row fl-2"'), 'Row checkbox exposes aria-label with row ID');
-assert(selectableDtHtml.includes('aria-selected="true"'), 'Selected row has aria-selected="true"');
+assert(selectableDtHtml.includes('data-state="selected"'), 'Selected row has data-state="selected" attribute');
+assert(!selectableDtHtml.includes('aria-selected'), 'Row does NOT use aria-selected on native tr');
 
 // Test disabled row selection
 const disabledRowDtHtml = ReactDOMServer.renderToStaticMarkup(
@@ -317,7 +509,7 @@ const defaultEmptyHtml = ReactDOMServer.renderToStaticMarkup(
 );
 assert(defaultEmptyHtml.includes('No data available.'), 'Empty DataTable provides "No data available." default fallback');
 
-// Test pagination integration
+// Test pagination integration and edge cases
 const paginatedDtHtml = ReactDOMServer.renderToStaticMarkup(
   React.createElement(DataTable, {
     data: testData,
@@ -332,6 +524,34 @@ const paginatedDtHtml = ReactDOMServer.renderToStaticMarkup(
 assert(paginatedDtHtml.includes('class="ds-data-table-pagination-wrapper"'), 'DataTable renders pagination wrapper when pagination props provided');
 assert(paginatedDtHtml.includes('class="ds-pagination"'), 'DataTable reuses locked Pagination component');
 assert(paginatedDtHtml.includes('aria-label="Pagination"'), 'Reused Pagination contains accessible landmark');
+
+// Pagination edge case: totalItems = 0
+const zeroPaginationHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: [],
+    columns: testColumns,
+    getRowId: (row) => row.id,
+    page: 1,
+    pageSize: 10,
+    totalItems: 0,
+    onPageChange: () => {},
+  })
+);
+assert(zeroPaginationHtml.includes('class="ds-pagination"'), 'totalItems=0 renders safe Pagination without division by zero');
+
+// Pagination edge case: page clamped when exceeding totalPages
+const clampedPaginationHtml = ReactDOMServer.renderToStaticMarkup(
+  React.createElement(DataTable, {
+    data: testData,
+    columns: testColumns,
+    getRowId: (row) => row.id,
+    page: 99,
+    pageSize: 10,
+    totalItems: 20, // max page is 2
+    onPageChange: () => {},
+  })
+);
+assert(clampedPaginationHtml.includes('aria-current="page"'), 'Out-of-bounds page is safely clamped to valid range');
 
 const unpaginatedDtHtml = ReactDOMServer.renderToStaticMarkup(
   React.createElement(DataTable, {

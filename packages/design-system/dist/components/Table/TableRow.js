@@ -31,7 +31,7 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const clsx_1 = __importDefault(require("clsx"));
 exports.TableRow = React.forwardRef(function TableRow({ selected, disabled, className, children, ...props }, ref) {
-    return ((0, jsx_runtime_1.jsx)("tr", { ref: ref, className: (0, clsx_1.default)('ds-table-row', selected && 'ds-table-row--selected', disabled && 'ds-table-row--disabled', className), "aria-selected": selected !== undefined ? selected : undefined, ...props, children: children }));
+    return ((0, jsx_runtime_1.jsx)("tr", { ref: ref, className: (0, clsx_1.default)('ds-table-row', selected && 'ds-table-row--selected', disabled && 'ds-table-row--disabled', className), "data-state": selected ? 'selected' : undefined, ...props, children: children }));
 });
 exports.TableRow.displayName = 'TableRow';
 //# sourceMappingURL=TableRow.js.map

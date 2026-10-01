@@ -185,8 +185,11 @@
 
 /* Selected Row */
 .ds-table-row--selected,
+.ds-table-row[data-state="selected"],
 .ds-table--striped .ds-table-body .ds-table-row--selected:nth-child(even),
-.ds-table--hoverable .ds-table-body .ds-table-row--selected:hover {
+.ds-table--striped .ds-table-body .ds-table-row[data-state="selected"]:nth-child(even),
+.ds-table--hoverable .ds-table-body .ds-table-row--selected:hover,
+.ds-table--hoverable .ds-table-body .ds-table-row[data-state="selected"]:hover {
   background-color: var(--ds-component-table-row-selected-background);
 }
 

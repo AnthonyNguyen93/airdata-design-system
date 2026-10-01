@@ -13,7 +13,7 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
           disabled && 'ds-table-row--disabled',
           className
         )}
-        aria-selected={selected !== undefined ? selected : undefined}
+        data-state={selected ? 'selected' : undefined}
         {...props}
       >
         {children}

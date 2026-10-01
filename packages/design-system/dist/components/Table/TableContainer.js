@@ -30,8 +30,20 @@ exports.TableContainer = void 0;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const clsx_1 = __importDefault(require("clsx"));
-exports.TableContainer = React.forwardRef(function TableContainer({ 'aria-label': ariaLabel, className, children, tabIndex = 0, ...props }, ref) {
-    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, role: "region", "aria-label": ariaLabel || 'Scrollable data table', tabIndex: tabIndex, className: (0, clsx_1.default)('ds-table-container', className), ...props, children: children }));
+exports.TableContainer = React.forwardRef(function TableContainer({ 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, role: roleProp, scrollableRegion = false, className, children, tabIndex: tabIndexProp, ...props }, ref) {
+    const hasAccessibleName = Boolean(ariaLabel || ariaLabelledby);
+    // role="region" is allowed only when an accessible name is present.
+    // If no accessible name is provided, avoid creating an unnamed landmark.
+    let computedRole = roleProp;
+    if (!computedRole && scrollableRegion && hasAccessibleName) {
+        computedRole = 'region';
+    }
+    else if (computedRole === 'region' && !hasAccessibleName) {
+        computedRole = undefined;
+    }
+    // tabIndex: assign 0 only when scrollableRegion is true (or explicitly specified)
+    const computedTabIndex = tabIndexProp !== undefined ? tabIndexProp : scrollableRegion ? 0 : undefined;
+    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, role: computedRole, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby, tabIndex: computedTabIndex, className: (0, clsx_1.default)('ds-table-container', className), ...props, children: children }));
 });
 exports.TableContainer.displayName = 'TableContainer';
 //# sourceMappingURL=TableContainer.js.map

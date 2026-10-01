@@ -62,6 +62,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
       sortable = false,
       sortDirection = 'none',
       onSort,
+      sortButtonLabel,
       className,
       children,
       ...props
@@ -75,6 +76,21 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
         ? 'descending'
         : 'none'
       : undefined;
+
+    const accessibleSortLabel = React.useMemo(() => {
+      if (!sortable) return undefined;
+      if (sortButtonLabel) return sortButtonLabel;
+      if (typeof children === 'string') {
+        const nextAction =
+          sortDirection === 'asc'
+            ? 'sắp xếp giảm dần'
+            : sortDirection === 'desc'
+            ? 'hủy sắp xếp'
+            : 'sắp xếp tăng dần';
+        return `${children} (${nextAction})`;
+      }
+      return undefined;
+    }, [sortable, sortButtonLabel, children, sortDirection]);
 
     return (
       <th
@@ -95,6 +111,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
             type="button"
             className="ds-table-head-sort-button"
             onClick={onSort}
+            aria-label={accessibleSortLabel}
           >
             <span className="ds-table-head-label">{children}</span>
             <span className="ds-table-head-sort-indicator" aria-hidden="true">

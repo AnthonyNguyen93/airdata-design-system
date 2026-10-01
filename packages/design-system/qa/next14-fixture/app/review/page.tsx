@@ -2428,6 +2428,7 @@ export default function ReviewShowcasePage() {
                 loadingRows={4}
                 hoverable={true}
                 striped={true}
+                scrollableRegion={true}
                 caption="Phi đội tàu bay thương mại trực tuyến"
                 page={tablePage}
                 pageSize={2}
@@ -2442,7 +2443,7 @@ export default function ReviewShowcasePage() {
               <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.5rem' }}>
                 Semantic Table Primitive (Native HTML Table + Compact Density)
               </div>
-              <TableContainer aria-label="Bảng phân cấp đường cất hạ cánh">
+              <TableContainer scrollableRegion={true} aria-label="Bảng phân cấp đường cất hạ cánh">
                 <Table size="sm" density="compact" striped={true} hoverable={true}>
                   <TableHeader>
                     <TableRow>

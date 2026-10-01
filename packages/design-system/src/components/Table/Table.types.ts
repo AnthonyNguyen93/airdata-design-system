@@ -42,6 +42,8 @@ export interface TableHeadProps extends Omit<React.ThHTMLAttributes<HTMLTableCel
   sortDirection?: TableSortDirection;
   /** Callback invoked when sortable header is clicked or activated */
   onSort?: () => void;
+  /** Custom accessible label for sort button */
+  sortButtonLabel?: string;
 }
 
 export interface TableCellProps extends Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 'align'> {
@@ -55,6 +57,12 @@ export interface TableCaptionProps extends React.HTMLAttributes<HTMLTableCaption
 }
 
 export interface TableContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Accessible label for scrollable region */
+  /**
+   * When true, designates this container as an interactive scrollable region
+   * for keyboard navigation (assigns tabIndex={0} and role="region" if an accessible name is present).
+   * Defaults to false to prevent unnecessary tab stops and unnamed landmarks.
+   */
+  scrollableRegion?: boolean;
+  /** Accessible label for the table region landmark */
   'aria-label'?: string;
 }

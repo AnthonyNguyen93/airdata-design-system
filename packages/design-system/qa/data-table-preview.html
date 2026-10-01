@@ -163,7 +163,7 @@
                 <td class="ds-table-cell ds-table-cell--align-center"><span class="ds-badge ds-badge--success ds-badge--sm ds-badge--subtle">Đang bay</span></td>
                 <td class="ds-table-cell ds-table-cell--align-end">FL360 (36,000 ft)</td>
               </tr>
-              <tr class="ds-table-row ds-table-row--selected" aria-selected="true">
+              <tr class="ds-table-row ds-table-row--selected" data-state="selected">
                 <td class="ds-table-cell ds-table-cell--align-start"><strong>VN-115</strong></td>
                 <td class="ds-table-cell ds-table-cell--align-start">Đà Nẵng (DAD) — Miền Trung</td>
                 <td class="ds-table-cell ds-table-cell--align-center"><span class="ds-badge ds-badge--info ds-badge--sm ds-badge--subtle">Tiếp cận</span></td>
@@ -285,11 +285,11 @@
 
                 <!-- Sortable Column 1: Ascending -->
                 <th scope="col" class="ds-table-head ds-table-cell--align-start ds-table-head--sortable ds-table-head--sorted" aria-sort="ascending">
-                  <button type="button" class="ds-table-head-sort-button">
+                  <button type="button" class="ds-table-head-sort-button" aria-label="Số hiệu đăng bạ (sắp xếp giảm dần)">
                     <span class="ds-table-head-label">Số hiệu đăng bạ</span>
                     <span class="ds-table-head-sort-indicator" aria-hidden="true">
                       <!-- TEMPORARY SORT INDICATOR — Pending Phase 03A Iconography -->
-                      <svg class="ds-table-sort-icon ds-table-sort-icon--asc" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                      <svg class="ds-table-sort-icon ds-table-sort-icon--asc" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M8 4l4 5H4l4-5z" />
                       </svg>
                     </span>
@@ -298,10 +298,10 @@
 
                 <!-- Sortable Column 2: Neutral / Unsorted -->
                 <th scope="col" class="ds-table-head ds-table-cell--align-start ds-table-head--sortable" aria-sort="none">
-                  <button type="button" class="ds-table-head-sort-button">
+                  <button type="button" class="ds-table-head-sort-button" aria-label="Dòng máy bay (sắp xếp tăng dần)">
                     <span class="ds-table-head-label">Dòng máy bay</span>
                     <span class="ds-table-head-sort-indicator" aria-hidden="true">
-                      <svg class="ds-table-sort-icon ds-table-sort-icon--none" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                      <svg class="ds-table-sort-icon ds-table-sort-icon--none" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M8 2.5l3 3.5H5l3-3.5zm0 11l-3-3.5h6l-3 3.5z" />
                       </svg>
                     </span>
@@ -313,10 +313,10 @@
 
                 <!-- Sortable Column 4: Descending -->
                 <th scope="col" class="ds-table-head ds-table-cell--align-end ds-table-head--sortable ds-table-head--sorted" aria-sort="descending">
-                  <button type="button" class="ds-table-head-sort-button">
+                  <button type="button" class="ds-table-head-sort-button" aria-label="Số ghế (hủy sắp xếp)">
                     <span class="ds-table-head-label">Số ghế</span>
                     <span class="ds-table-head-sort-indicator" aria-hidden="true">
-                      <svg class="ds-table-sort-icon ds-table-sort-icon--desc" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                      <svg class="ds-table-sort-icon ds-table-sort-icon--desc" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                         <path d="M8 12L4 7h8l-4 5z" />
                       </svg>
                     </span>
@@ -326,7 +326,7 @@
             </thead>
             <tbody class="ds-table-body">
               <!-- Row 1: Selected -->
-              <tr class="ds-table-row ds-table-row--selected" aria-selected="true">
+              <tr class="ds-table-row ds-table-row--selected" data-state="selected">
                 <td class="ds-table-cell ds-table-cell--selection">
                   <div class="ds-selection ds-selection--sm">
                     <div class="ds-selection__main">

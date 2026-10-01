@@ -48,9 +48,13 @@ export function DataTable<T>({
   caption,
   captionSrOnly = false,
   'aria-label': ariaLabel,
+  scrollableRegion = false,
   className,
   containerClassName,
 }: DataTableProps<T>) {
+  // Track warned columns in development mode to avoid console spam
+  const warnedColumnsRef = React.useRef<Set<string>>(new Set());
+
   // ---------------------------------------------------------------------------
   // Sorting State (Controlled or Uncontrolled)
   // ---------------------------------------------------------------------------
@@ -87,32 +91,104 @@ export function DataTable<T>({
 
     const { columnId, direction } = activeSorting;
     const col = columns.find((c) => c.id === columnId);
-    if (!col || !col.accessor) return data;
+    if (!col) return data;
 
-    // Shallow copy to prevent mutating caller's data
-    return [...data].sort((a, b) => {
-      const valA =
-        typeof col.accessor === 'function'
-          ? col.accessor(a)
-          : (a as Record<string, unknown>)[col.accessor as string];
-      const valB =
-        typeof col.accessor === 'function'
-          ? col.accessor(b)
-          : (b as Record<string, unknown>)[col.accessor as string];
-
-      if (valA === valB) return 0;
-      if (valA === null || valA === undefined) return direction === 'asc' ? 1 : -1;
-      if (valB === null || valB === undefined) return direction === 'asc' ? -1 : 1;
-
-      if (typeof valA === 'number' && typeof valB === 'number') {
-        return direction === 'asc' ? valA - valB : valB - valA;
+    // Helper to extract a sortable value from a row
+    const extractSortValue = (row: T): { value: unknown; isValid: boolean } => {
+      // 1. sortValue prop (key or function)
+      if (col.sortValue !== undefined) {
+        if (typeof col.sortValue === 'function') {
+          return { value: col.sortValue(row), isValid: true };
+        }
+        return { value: row[col.sortValue], isValid: true };
       }
 
-      const strA = String(valA);
-      const strB = String(valB);
-      const cmp = strA.localeCompare(strB, undefined, { numeric: true, sensitivity: 'base' });
-      return direction === 'asc' ? cmp : -cmp;
+      // 2. Fallback to accessor ONLY if it is a property key of T (not a function returning ReactNode)
+      if (col.accessor !== undefined && typeof col.accessor !== 'function') {
+        const raw = (row as Record<string, unknown>)[col.accessor as string];
+        if (
+          raw === null ||
+          raw === undefined ||
+          typeof raw === 'string' ||
+          typeof raw === 'number' ||
+          typeof raw === 'boolean' ||
+          raw instanceof Date
+        ) {
+          return { value: raw, isValid: true };
+        }
+      }
+
+      // Accessor is a function returning ReactNode and no sortValue was provided
+      return { value: undefined, isValid: false };
+    };
+
+    // If no custom compare and extraction produces invalid sortable data, fail safely
+    if (!col.compare && data.length > 0) {
+      const sample = extractSortValue(data[0]);
+      if (!sample.isValid) {
+        if (process.env.NODE_ENV !== 'production' && !warnedColumnsRef.current.has(col.id)) {
+          warnedColumnsRef.current.add(col.id);
+          console.warn(
+            `[Airdata DataTable] Column "${col.id}" is marked sortable but lacks a valid sortValue, compare function, or primitive accessor. Client sorting skipped for this column.`
+          );
+        }
+        return data;
+      }
+    }
+
+    // Stable sort using indexed entries to preserve original tie-breaking order
+    const indexed = data.map((item, index) => ({ item, index }));
+
+    indexed.sort((aEntry, bEntry) => {
+      const a = aEntry.item;
+      const b = bEntry.item;
+
+      // 1. Custom compare has highest priority
+      if (col.compare) {
+        const result = col.compare(a, b);
+        if (result !== 0) {
+          return direction === 'asc' ? result : -result;
+        }
+        return aEntry.index - bEntry.index;
+      }
+
+      // 2. Sort value extraction
+      const resA = extractSortValue(a);
+      const resB = extractSortValue(b);
+
+      if (!resA.isValid || !resB.isValid) {
+        return aEntry.index - bEntry.index;
+      }
+
+      const valA = resA.value;
+      const valB = resB.value;
+
+      // Nullish values: deterministically placed at the end in both directions
+      if (valA == null && valB == null) return aEntry.index - bEntry.index;
+      if (valA == null) return 1;
+      if (valB == null) return -1;
+
+      let cmp = 0;
+      if (valA instanceof Date && valB instanceof Date) {
+        cmp = valA.getTime() - valB.getTime();
+      } else if (typeof valA === 'number' && typeof valB === 'number') {
+        cmp = valA - valB;
+      } else if (typeof valA === 'boolean' && typeof valB === 'boolean') {
+        cmp = Number(valA) - Number(valB);
+      } else {
+        const strA = String(valA);
+        const strB = String(valB);
+        cmp = strA.localeCompare(strB, undefined, { numeric: true, sensitivity: 'base' });
+      }
+
+      if (cmp !== 0) {
+        return direction === 'asc' ? cmp : -cmp;
+      }
+
+      return aEntry.index - bEntry.index;
     });
+
+    return indexed.map((e) => e.item);
   }, [data, columns, activeSorting, sortMode]);
 
   // ---------------------------------------------------------------------------
@@ -194,12 +270,20 @@ export function DataTable<T>({
   // ---------------------------------------------------------------------------
   const hasPagination =
     page !== undefined && pageSize !== undefined && totalItems !== undefined && onPageChange !== undefined;
-  const totalPages = hasPagination ? Math.max(1, Math.ceil(totalItems / pageSize)) : 0;
+  const derivedTotalPages = hasPagination
+    ? totalItems > 0 && pageSize > 0
+      ? Math.ceil(totalItems / pageSize)
+      : 1
+    : 0;
+  const clampedPage = hasPagination
+    ? Math.max(1, Math.min(page, derivedTotalPages))
+    : 1;
 
   return (
     <div className="ds-data-table-root">
       <TableContainer
         className={containerClassName}
+        scrollableRegion={scrollableRegion}
         aria-label={ariaLabel || (typeof caption === 'string' ? caption : undefined)}
       >
         <Table
@@ -237,6 +321,10 @@ export function DataTable<T>({
               {columns.map((col) => {
                 const isSorted = activeSorting?.columnId === col.id;
                 const sortDirection = isSorted ? activeSorting.direction : 'none';
+                const sortButtonLabel =
+                  typeof col.sortButtonLabel === 'function'
+                    ? col.sortButtonLabel(sortDirection)
+                    : col.sortButtonLabel;
 
                 return (
                   <TableHead
@@ -246,6 +334,7 @@ export function DataTable<T>({
                     sortable={col.sortable}
                     sortDirection={sortDirection}
                     onSort={col.sortable ? () => handleSortToggle(col.id) : undefined}
+                    sortButtonLabel={sortButtonLabel}
                     className={col.headerClassName}
                     style={col.width ? { width: col.width } : undefined}
                   >
@@ -341,8 +430,8 @@ export function DataTable<T>({
         {hasPagination && (
           <div className="ds-data-table-pagination-wrapper">
             <Pagination
-              page={page}
-              totalPages={totalPages}
+              page={clampedPage}
+              totalPages={derivedTotalPages}
               onPageChange={onPageChange}
             />
           </div>
