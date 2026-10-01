@@ -9,7 +9,7 @@ Production-grade, token-driven, accessible React design system for Airdata multi
 
 ## Overview
 
-`@airdata/design-system` provides enterprise UI components, an aviation signature iconography system, and design tokens structured around a deterministic 5-tier architecture. It is authored in pure TypeScript with zero runtime CSS-in-JS overhead, emitting vanilla CSS Custom Properties and universal React Server Components compatible with modern React and Next.js 14+ App Router.
+`@airdata/design-system` provides enterprise UI components, an aviation signature iconography system, and design tokens structured around a deterministic 5-tier architecture. It is authored in pure TypeScript with zero runtime CSS-in-JS overhead, emitting vanilla CSS Custom Properties, verified for Node SSR and Next.js 14+ App Router environments.
 
 ---
 
@@ -22,8 +22,8 @@ npm install @airdata/design-system react react-dom
 ```
 
 ### Peer Dependencies
-- `react`: `^18.3.0 || ^19.0.0`
-- `react-dom`: `^18.3.0 || ^19.0.0`
+- `react`: `^18.3.0`
+- `react-dom`: `^18.3.0`
 
 ---
 
@@ -254,8 +254,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```
 
 ### Server vs Client Boundary
-- **Universal Server Components**: Static components (`Button`, `Badge`, `Alert`, `Table`, `Icon`, all SVGs) render seamlessly inside React Server Components with zero client bundle overhead.
-- **Interactive Leaf Boundaries**: Stateful overlay and form components (`Combobox`, `Dialog`, `Popover`, `Menu`, `Tooltip`, `DataTable`) declare `'use client'` internally at the leaf level. You can import them directly into Server Components without manually marking your parent component `'use client'`.
+- **Server-Safe Package Root**: Node SSR execution and Next.js 14 App Router production builds are verified. Static presentation components (`Button`, `Badge`, `Alert`, `Table`, `Icon`, direct SVGs) emit standard markup without browser-only dependencies.
+- **Interactive Leaf Boundaries**: Stateful overlay and form components (`Combobox`, `Dialog`, `Popover`, `Menu`, `Tooltip`, `DataTable`) declare `'use client'` internally at the leaf boundary. Consumers can import them into App Router layouts and pages without manually adding `'use client'` to parent wrappers.
 
 ---
 
@@ -265,7 +265,7 @@ The design system prioritizes accessible user experience across all form control
 - **Native Semantics**: Native HTML semantics (`<button>`, `<input>`, `<table>`) are preferred throughout; ARIA is used deliberately for custom disclosure, combobox, and dialog interactions.
 - **Keyboard & Focus**: Tested roving focus, arrow key navigation, Tab/Shift+Tab trapping, and Escape key dismissal contracts.
 - **Focus Rings**: Dual-ring 2px solid offset indicator (`--ds-theme-brand-focus` with 2px contrast gap) ensuring clear focus visibility across backgrounds.
-- **Contrast Ratios**: Contrast is audited per component; body text and key control boundaries meet AA thresholds (≥ 4.5:1 / ≥ 3:1), with select dark text combinations exceeding AAA (≥ 7:1).
+- **Contrast Audits**: Text contrast and required interactive UI boundaries are audited against applicable WCAG contrast criteria. Decorative separators and disabled states may use lower contrast where those criteria do not apply.
 - **High Contrast & Reduced Motion**: Full support for Windows Forced Colors (`forced-colors: active`) and `prefers-reduced-motion: reduce`.
 - **Scope**: The package is engineered according to accessibility best practices; individual product applications must conduct their own contextual accessibility audits for full WCAG compliance certification.
 

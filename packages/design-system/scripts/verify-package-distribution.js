@@ -107,8 +107,8 @@ requiredFiles.forEach(f => {
 
 // 4. Audit Peer Dependencies
 console.log('\n4. Auditing Peer Dependencies:');
-assert(pkg.peerDependencies && pkg.peerDependencies.react, 'react is declared as a peerDependency');
-assert(pkg.peerDependencies && pkg.peerDependencies['react-dom'], 'react-dom is declared as a peerDependency');
+assert(pkg.peerDependencies && pkg.peerDependencies.react === '^18.3.0', 'react peerDependency is strictly tested "^18.3.0"');
+assert(pkg.peerDependencies && pkg.peerDependencies['react-dom'] === '^18.3.0', 'react-dom peerDependency is strictly tested "^18.3.0"');
 assert(!pkg.dependencies || (!pkg.dependencies.react && !pkg.dependencies['react-dom']), 'react is NOT bundled in runtime dependencies');
 
 // 5. Audit SideEffects Configuration
@@ -155,6 +155,9 @@ if (fs.existsSync(README_PATH)) {
   // Verify honest claims in README
   assert(!readme.includes('## Accessibility Principles (WCAG AAA)'), 'README avoids package-wide "WCAG AAA" certification label');
   assert(!readme.includes('All production components are tree-shakeable'), 'README avoids unconditional "all components are tree-shakeable" claim');
+  assert(!readme.includes('Universal Server Components'), 'README avoids unverified "Universal Server Components" claim');
+  assert(!readme.includes('^19.0.0'), 'README avoids unverified React 19 claim');
+  assert(readme.includes('Text contrast and required interactive UI boundaries are audited'), 'README includes accurate contrast scope');
 }
 
 assert(fs.existsSync(CHANGELOG_PATH), 'packages/design-system/CHANGELOG.md exists');
