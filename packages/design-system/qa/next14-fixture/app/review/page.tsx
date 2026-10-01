@@ -55,6 +55,23 @@ import {
   DataTable,
   DataTableColumn,
   DataTableSorting,
+  Icon,
+  HomeIcon,
+  SearchIcon,
+  UserIcon,
+  SettingsIcon,
+  CalendarIcon,
+  BellIcon,
+  AircraftIcon,
+  AirportIcon,
+  RouteIcon,
+  MapIcon,
+  RadarIcon,
+  FlightAnalyticsIcon,
+  SuccessIcon,
+  WarningIcon,
+  ErrorIcon,
+  InfoIcon,
 } from '@airdata/design-system';
 
 // Realistic Vietnamese Airport Dataset for enterprise aviation operations
@@ -2486,7 +2503,104 @@ export default function ReviewShowcasePage() {
         </section>
 
         {/* ==================================================
-            9. CURRENT STATUS / ROADMAP
+            9. ICONOGRAPHY SYSTEM (PHASE 03A)
+            ================================================== */}
+        <section
+          id="iconography"
+          style={{
+            backgroundColor: '#FFFFFF',
+            border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+            borderRadius: 'var(--ds-theme-radius-md, 8px)',
+            padding: '1.75rem',
+            boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div>
+              <h2 style={{ fontSize: '1.125rem', fontWeight: 600, margin: '0 0 0.25rem 0', color: '#0F172A' }}>9. Iconography System</h2>
+              <span style={{ fontSize: '0.8125rem', color: '#64748B' }}>
+                Canonical 24×24 grid, 2px rounded outline, hybrid signature architecture with controlled Airdata brand green accent layer.
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                backgroundColor: '#F0FDF4',
+                color: '#16610E',
+                border: '1px solid #BBF7D0',
+                padding: '4px 10px',
+                borderRadius: '9999px',
+              }}
+            >
+              Phase 03A Production
+            </span>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+            {/* Core Mono Set */}
+            <div style={{ padding: '1rem', border: '1px solid #E2E8F0', borderRadius: '6px', backgroundColor: '#F8FAFC' }}>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.75rem' }}>
+                Core Mono Utility Set (currentColor)
+              </div>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <HomeIcon size="lg" title="Home" />
+                <SearchIcon size="lg" title="Search" />
+                <UserIcon size="lg" title="User" />
+                <SettingsIcon size="lg" title="Settings" />
+                <CalendarIcon size="lg" title="Calendar" />
+                <BellIcon size="lg" title="Notifications" />
+              </div>
+            </div>
+
+            {/* Signature Set & Accent */}
+            <div style={{ padding: '1rem', border: '1px solid #E2E8F0', borderRadius: '6px', backgroundColor: '#F8FAFC' }}>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.75rem' }}>
+                Airdata Signature Aviation Icons (Controlled Accent)
+              </div>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <AircraftIcon size="lg" accent={true} title="Aircraft fleet" />
+                <AirportIcon size="lg" accent={true} title="Airport operations" />
+                <RouteIcon size="lg" accent={true} title="Airway route" />
+                <MapIcon size="lg" accent={true} title="Sectional chart" />
+                <RadarIcon size="lg" accent={true} title="ATC radar" />
+                <FlightAnalyticsIcon size="lg" accent={true} title="Flight telemetry" />
+              </div>
+            </div>
+
+            {/* Sizing Ramp */}
+            <div style={{ padding: '1rem', border: '1px solid #E2E8F0', borderRadius: '6px', backgroundColor: '#F8FAFC' }}>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.75rem' }}>
+                Canonical Sizing Ramp
+              </div>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-end' }}>
+                <div style={{ textAlign: 'center' }}><AircraftIcon size="xs" accent /><div style={{ fontSize: '0.6875rem', color: '#64748B' }}>12px</div></div>
+                <div style={{ textAlign: 'center' }}><AircraftIcon size="sm" accent /><div style={{ fontSize: '0.6875rem', color: '#64748B' }}>16px</div></div>
+                <div style={{ textAlign: 'center' }}><AircraftIcon size="md" accent /><div style={{ fontSize: '0.6875rem', color: '#64748B' }}>20px</div></div>
+                <div style={{ textAlign: 'center' }}><AircraftIcon size="lg" accent /><div style={{ fontSize: '0.6875rem', color: '#64748B' }}>24px</div></div>
+                <div style={{ textAlign: 'center' }}><AircraftIcon size="xl" accent /><div style={{ fontSize: '0.6875rem', color: '#64748B' }}>32px</div></div>
+              </div>
+            </div>
+
+            {/* Semantic Tones */}
+            <div style={{ padding: '1rem', border: '1px solid #E2E8F0', borderRadius: '6px', backgroundColor: '#F8FAFC' }}>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.75rem' }}>
+                Semantic Tones & Feedback
+              </div>
+              <div style={{ display: 'flex', gap: '0.875rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <SuccessIcon size="md" tone="success" title="Success" />
+                <WarningIcon size="md" tone="warning" title="Warning" />
+                <ErrorIcon size="md" tone="error" title="Error" />
+                <InfoIcon size="md" tone="info" title="Info" />
+                <AircraftIcon size="md" tone="brand" title="Brand Tone" />
+                <AircraftIcon size="md" tone="muted" title="Muted Tone" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================
+            10. CURRENT STATUS / ROADMAP
             ================================================== */}
         <section
           id="status"
@@ -2514,7 +2628,7 @@ export default function ReviewShowcasePage() {
                 borderRadius: '9999px',
               }}
             >
-              10 Component Batches Integrated
+              11 Systems & Component Batches Integrated
             </span>
           </div>
 
@@ -2532,6 +2646,7 @@ export default function ReviewShowcasePage() {
               '02H Navigation Components',
               '02I Overlay Components',
               '02J Data Display / Table',
+              '03A Iconography System',
             ].map((milestone, idx) => (
               <span
                 key={idx}
@@ -2562,7 +2677,7 @@ export default function ReviewShowcasePage() {
               color: '#475569',
             }}
           >
-            <strong>Next:</strong> Additional component families → patterns → Figma Library alignment
+            <strong>Next:</strong> Patterns & compound layouts → Figma Library synchronization
           </div>
         </section>
       </div>

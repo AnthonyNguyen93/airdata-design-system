@@ -1,0 +1,99 @@
+/**
+ * Airdata Design System — Icon Component Styles
+ * Consumes Tier 4 icon component tokens and Tier 2 brand/semantic tokens.
+ * Zero raw hex values. Zero global animations. Minimal performant rules.
+ */
+
+.ds-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: currentColor;
+  --ds-icon-accent: currentColor;
+  overflow: visible;
+}
+
+/* Sizing Tokens */
+.ds-icon--size-xs {
+  width: var(--ds-component-icon-size-xs, 12px);
+  height: var(--ds-component-icon-size-xs, 12px);
+}
+
+.ds-icon--size-sm {
+  width: var(--ds-component-icon-size-sm, 16px);
+  height: var(--ds-component-icon-size-sm, 16px);
+}
+
+.ds-icon--size-md {
+  width: var(--ds-component-icon-size-md, 20px);
+  height: var(--ds-component-icon-size-md, 20px);
+}
+
+.ds-icon--size-lg {
+  width: var(--ds-component-icon-size-lg, 24px);
+  height: var(--ds-component-icon-size-lg, 24px);
+}
+
+.ds-icon--size-xl {
+  width: var(--ds-component-icon-size-xl, 32px);
+  height: var(--ds-component-icon-size-xl, 32px);
+}
+
+/* Tone Roles */
+.ds-icon--tone-default {
+  color: var(--ds-component-icon-color-default, currentColor);
+}
+
+.ds-icon--tone-muted {
+  color: var(--ds-component-icon-color-muted, var(--ds-color-text-tertiary));
+}
+
+.ds-icon--tone-brand {
+  color: var(--ds-component-icon-color-brand, var(--ds-theme-brand-primary));
+}
+
+.ds-icon--tone-success {
+  color: var(--ds-component-icon-color-success, var(--ds-color-text-success));
+}
+
+.ds-icon--tone-warning {
+  color: var(--ds-component-icon-color-warning, var(--ds-color-text-warning));
+}
+
+.ds-icon--tone-error {
+  color: var(--ds-component-icon-color-error, var(--ds-color-text-error));
+}
+
+.ds-icon--tone-info {
+  color: var(--ds-component-icon-color-info, var(--ds-color-text-info));
+}
+
+/* Accent Layer Contract */
+.ds-icon--accent {
+  --ds-icon-accent: var(--ds-component-icon-accent, var(--ds-theme-brand-primary));
+}
+
+.ds-icon__accent {
+  stroke: var(--ds-icon-accent, currentColor);
+}
+
+.ds-icon__accent-fill {
+  fill: var(--ds-icon-accent, currentColor);
+  stroke: none;
+}
+
+/* Forced Colors High-Contrast Mode */
+@media (forced-colors: active) {
+  .ds-icon {
+    color: CanvasText;
+    --ds-icon-accent: Highlight;
+  }
+  .ds-icon__accent {
+    stroke: Highlight;
+  }
+  .ds-icon__accent-fill {
+    fill: Highlight;
+  }
+}

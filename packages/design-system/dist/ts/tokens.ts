@@ -3269,6 +3269,76 @@ export const componentTokens = {
     "$value": "{motion.easing.standard}",
     "$type": "cubicBezier"
   },
+  "component.icon.size.xs": {
+    "$value": "{space.12}",
+    "$type": "spacing",
+    "$description": "Extra small icon size (12px)"
+  },
+  "component.icon.size.sm": {
+    "$value": "{space.16}",
+    "$type": "spacing",
+    "$description": "Small icon size (16px)"
+  },
+  "component.icon.size.md": {
+    "$value": "{space.20}",
+    "$type": "spacing",
+    "$description": "Medium default icon size (20px)"
+  },
+  "component.icon.size.lg": {
+    "$value": "{space.24}",
+    "$type": "spacing",
+    "$description": "Large icon size (24px)"
+  },
+  "component.icon.size.xl": {
+    "$value": "{space.32}",
+    "$type": "spacing",
+    "$description": "Extra large icon size (32px)"
+  },
+  "component.icon.strokeWidth": {
+    "$value": "{border.width.2}",
+    "$type": "borderWidth",
+    "$description": "Base icon stroke width (2px)"
+  },
+  "component.icon.color.default": {
+    "$value": "{color.text.primary}",
+    "$type": "color",
+    "$description": "Default icon color resolving to primary text"
+  },
+  "component.icon.color.muted": {
+    "$value": "{color.text.tertiary}",
+    "$type": "color",
+    "$description": "Muted icon color resolving to tertiary text"
+  },
+  "component.icon.color.brand": {
+    "$value": "{theme.brand.primary}",
+    "$type": "color",
+    "$description": "Brand tone icon color resolving to Airdata primary brand"
+  },
+  "component.icon.color.success": {
+    "$value": "{color.text.success}",
+    "$type": "color",
+    "$description": "Success tone icon color resolving to accessible success text"
+  },
+  "component.icon.color.warning": {
+    "$value": "{color.text.warning}",
+    "$type": "color",
+    "$description": "Warning tone icon color resolving to accessible warning text"
+  },
+  "component.icon.color.error": {
+    "$value": "{color.text.error}",
+    "$type": "color",
+    "$description": "Error tone icon color resolving to accessible error text"
+  },
+  "component.icon.color.info": {
+    "$value": "{color.text.info}",
+    "$type": "color",
+    "$description": "Info tone icon color resolving to accessible info text"
+  },
+  "component.icon.accent": {
+    "$value": "{theme.brand.primary}",
+    "$type": "color",
+    "$description": "Controlled accent layer color for signature aviation icons resolving to Airdata primary brand"
+  },
   "component.input.background.default": {
     "$value": "{color.background.default}",
     "$type": "color",

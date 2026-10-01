@@ -42,4 +42,6 @@ export { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableC
 export type { TableProps, TableHeaderProps, TableBodyProps, TableFooterProps, TableRowProps, TableHeadProps, TableCellProps, TableCaptionProps, TableContainerProps, TableSize, TableDensity, TableAlign, TableSortDirection, } from './Table';
 export { DataTable } from './DataTable';
 export type { DataTableProps, DataTableColumn, DataTableSorting, DataTableSortMode, } from './DataTable';
+export { Icon, createIcon, HomeIcon, SearchIcon, UserIcon, SettingsIcon, CalendarIcon, BellIcon, DownloadIcon, UploadIcon, EditIcon, DeleteIcon, CheckIcon, CloseIcon, ChevronDownIcon, MoreHorizontalIcon, AircraftIcon, AirportIcon, RouteIcon, MapIcon, RadarIcon, FlightAnalyticsIcon, WarningIcon, InfoIcon, SuccessIcon, ErrorIcon, SortNeutralIcon, SortAscendingIcon, SortDescendingIcon, } from './Icon';
+export type { IconProps, GenericIconProps, IconSize, IconTone, } from './Icon';
 //# sourceMappingURL=index.d.ts.map

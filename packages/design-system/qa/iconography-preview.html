@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="airdata">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Phase 03A Iconography System QA Gallery</title>
+  
+  <link rel="stylesheet" href="../dist/css/tokens.css">
+  <link rel="stylesheet" href="../dist/css/components.css">
+  <link rel="stylesheet" href="../dist/components/Icon/Icon.css">
+  <link rel="stylesheet" href="../dist/components/Button/Button.css">
+  <link rel="stylesheet" href="../dist/components/Badge/Badge.css">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--ds-primitive-space-32, 2rem);
+      background-color: var(--ds-color-background-canvas, #F8FAFC);
+      color: var(--ds-color-text-primary, #0F172A);
+      font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+      line-height: var(--ds-primitive-font-line-height-normal, 1.5);
+    }
+
+    .qa-header {
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+      padding-bottom: var(--ds-primitive-space-24, 1.5rem);
+      border-bottom: 1px solid var(--ds-color-border-default, #E2E8F0);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: var(--ds-color-surface-brand-subtle, #E8F5E5);
+      color: var(--ds-theme-brand-primary, #16610E);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: var(--ds-theme-radius-full, 9999px);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+
+    .qa-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ds-color-text-secondary, #475569);
+    }
+
+    .qa-section {
+      background: var(--ds-color-surface-default, #FFFFFF);
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-lg, 0.75rem);
+      padding: var(--ds-primitive-space-24, 1.5rem);
+      margin-bottom: var(--ds-primitive-space-32, 2rem);
+    }
+
+    .qa-section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qa-section-desc {
+      color: var(--ds-color-text-secondary, #475569);
+      font-size: 0.875rem;
+      margin: 0 0 1.5rem 0;
+    }
+
+    /* Grid Specimen */
+    .qa-construction-wrapper {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .qa-macro-grid-box {
+      width: 260px;
+      height: 260px;
+      border: 2px solid #0284C7;
+      position: relative;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+      overflow: hidden;
+    }
+
+    .qa-macro-svg {
+      width: 240px;
+      height: 240px;
+    }
+
+    .qa-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      margin-bottom: 0.375rem;
+      color: #475569;
+    }
+
+    .qa-legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Icon Grid Catalog */
+    .qa-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .qa-icon-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 0.75rem;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 0.5rem);
+      background: var(--ds-color-surface-default, #FFFFFF);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qa-icon-card:hover {
+      border-color: var(--ds-theme-brand-primary, #16610E);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .qa-icon-title {
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ds-color-text-primary, #0F172A);
+      text-align: center;
+    }
+
+    .qa-icon-meta {
+      margin-top: 0.125rem;
+      font-size: 0.6875rem;
+      font-family: var(--ds-theme-typography-family-mono, monospace);
+      color: var(--ds-color-text-tertiary, #94A3B8);
+      text-align: center;
+    }
+
+    /* Signature Matrix */
+    .qa-signature-matrix {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .qa-signature-matrix th,
+    .qa-signature-matrix td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--ds-color-border-subtle, #F1F5F9);
+    }
+
+    .qa-signature-matrix th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ds-color-text-secondary, #475569);
+      background: var(--ds-color-surface-subtle, #F8FAFC);
+    }
+
+    .qa-signature-matrix td:first-child {
+      text-align: left;
+    }
+
+    .qa-dark-cell {
+      background: #0F172A;
+      border-radius: 4px;
+      color: #F8FAFC;
+    }
+
+    /* Size Ramp */
+    .qa-size-ramp {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--ds-color-surface-subtle, #F8FAFC);
+      border-radius: var(--ds-theme-radius-md, 0.5rem);
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .qa-size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qa-size-caption {
+      font-size: 0.6875rem;
+      color: var(--ds-color-text-secondary, #475569);
+      font-family: monospace;
+      font-weight: 500;
+    }
+
+    /* Toolbar context */
+    .qa-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--ds-color-border-default, #E2E8F0);
+      border-radius: var(--ds-theme-radius-md, 0.5rem);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .qa-toolbar-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--ds-color-border-default, #E2E8F0);
+      margin: 0 0.25rem;
+    }
+
+    .qa-toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--ds-theme-radius-sm, 0.25rem);
+      border: none;
+      background: transparent;
+      color: var(--ds-color-text-secondary, #475569);
+      cursor: pointer;
+    }
+
+    .qa-toolbar-btn:hover {
+      background: var(--ds-color-background-subtle, #F1F5F9);
+      color: var(--ds-color-text-primary, #0F172A);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="qa-header">
+    <span class="qa-badge">Phase 03A — Iconography Final Correction Pass</span>
+    <h1>Airdata Iconography System QA Gallery</h1>
+    <p class="qa-subtitle">
+      Aviation signature family consistency, 24×24 grid outline system, controlled brand accent layer, and strict mono/status accent enforcement.
+    </p>
+  </header>
+
+  <!-- SECTION A: CONSTRUCTION & METRICS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">A. Construction Grid & Outline System Specimen</h2>
+    <p class="qa-section-desc">
+      True production Aircraft outline geometry on the canonical 24×24 grid: 2px inset safe boundary, stroke centerline guides, rounded caps/joins, and heading vector accent.
+    </p>
+
+    <div class="qa-construction-wrapper">
+      <div class="qa-macro-grid-box" title="Construction Schematic: 24×24 Grid with 2px Outline and Centerlines">
+        <svg class="qa-macro-svg" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 1-unit background coordinate grid -->
+          <defs>
+            <pattern id="grid-pattern" width="1" height="1" patternUnits="userSpaceOnUse">
+              <path d="M 1 0 L 0 0 0 1" fill="none" stroke="#E2E8F0" stroke-width="0.06" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="24" height="24" fill="url(#grid-pattern)" stroke="#CBD5E1" stroke-width="0.2" />
+
+          <!-- 2px Safe Area Boundary (x=2, y=2, w=20, h=20) -->
+          <rect x="2" y="2" width="20" height="20" fill="rgba(2, 132, 199, 0.02)" stroke="#0284C7" stroke-width="0.25" stroke-dasharray="0.8 0.8" />
+
+          <!-- Centerline & Construction Vector Guides -->
+          <line x1="12" y1="0" x2="12" y2="24" stroke="#0284C7" stroke-width="0.2" stroke-dasharray="0.6 0.6" opacity="0.7" />
+          <line x1="0" y1="14" x2="24" y2="14" stroke="#0284C7" stroke-width="0.2" stroke-dasharray="0.6 0.6" opacity="0.7" />
+          <line x1="12" y1="8" x2="21.5" y2="13.5" stroke="#0284C7" stroke-width="0.15" stroke-dasharray="0.5 0.5" opacity="0.5" />
+          <line x1="12" y1="8" x2="2.5" y2="13.5" stroke="#0284C7" stroke-width="0.15" stroke-dasharray="0.5 0.5" opacity="0.5" />
+
+          <!-- Real Production Aircraft Outline Geometry (2px stroke, round caps/joins) -->
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" stroke="#0F172A" stroke-width="2" />
+          
+          <!-- Controlled Heading Vector Accent Layer -->
+          <path d="M 12 5 V 9.5" stroke="#16610E" stroke-width="2" />
+
+          <!-- Key Construction Vertex Markers -->
+          <circle cx="12" cy="2.5" r="0.4" fill="#0284C7" />
+          <circle cx="21.5" cy="13.5" r="0.4" fill="#0284C7" />
+          <circle cx="2.5" cy="13.5" r="0.4" fill="#0284C7" />
+          <circle cx="17" cy="21" r="0.4" fill="#0284C7" />
+          <circle cx="7" cy="21" r="0.4" fill="#0284C7" />
+        </svg>
+      </div>
+
+      <div style="flex: 1; min-width: 280px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem; margin-bottom: 1rem;">
+          <tr style="border-bottom: 1px solid #E2E8F0;">
+            <td style="padding: 0.5rem 0; font-weight: 600;">Grid Bounding Box</td>
+            <td style="padding: 0.5rem 0; font-family: monospace;">24 × 24 px (viewBox="0 0 24 24")</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #E2E8F0;">
+            <td style="padding: 0.5rem 0; font-weight: 600;">Visual Safe Area</td>
+            <td style="padding: 0.5rem 0; font-family: monospace;">2px Inset (2, 2) to (22, 22)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #E2E8F0;">
+            <td style="padding: 0.5rem 0; font-weight: 600;">Base Stroke Width</td>
+            <td style="padding: 0.5rem 0; font-family: monospace;">2px (border.width.2 canonical)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #E2E8F0;">
+            <td style="padding: 0.5rem 0; font-weight: 600;">Cap & Join Style</td>
+            <td style="padding: 0.5rem 0; font-family: monospace;">round / round (consistent terminal)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #E2E8F0;">
+            <td style="padding: 0.5rem 0; font-weight: 600;">Fill Policy</td>
+            <td style="padding: 0.5rem 0; font-family: monospace;">fill="none" (outline-system philosophy)</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.5rem 0; font-weight: 600;">Accent Token</td>
+            <td style="padding: 0.5rem 0; font-family: monospace;">theme.brand.primary (#16610E)</td>
+          </tr>
+        </table>
+
+        <div>
+          <div class="qa-legend-item"><div class="qa-legend-swatch" style="border: 1px dashed #0284C7; background: rgba(2, 132, 199, 0.1);"></div> 2px Inset Safe Boundary (Live Vector Bounds)</div>
+          <div class="qa-legend-item"><div class="qa-legend-swatch" style="background: #0284C7;"></div> Optical Centerline & Diagonal Alignment Guides</div>
+          <div class="qa-legend-item"><div class="qa-legend-swatch" style="background: #0F172A;"></div> Production 2px Rounded Outline (currentColor)</div>
+          <div class="qa-legend-item"><div class="qa-legend-swatch" style="background: #16610E;"></div> Controlled Aviation Accent Layer (Airdata Brand)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION B: SIZING RAMP -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">B. Canonical Sizing Scale (12px to 32px)</h2>
+    <p class="qa-section-desc">
+      Rigorous verification across the canonical scale: xs (12px), sm (16px), md (20px, default), lg (24px, design reference), xl (32px).
+    </p>
+
+    <div class="qa-size-ramp">
+      <div class="qa-size-item">
+        <svg class="ds-icon ds-icon--size-xs ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+          <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+        </svg>
+        <span class="qa-size-caption">xs (12px)</span>
+      </div>
+
+      <div class="qa-size-item">
+        <svg class="ds-icon ds-icon--size-sm ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+          <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+        </svg>
+        <span class="qa-size-caption">sm (16px)</span>
+      </div>
+
+      <div class="qa-size-item">
+        <svg class="ds-icon ds-icon--size-md ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+          <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+        </svg>
+        <span class="qa-size-caption">md (20px default)</span>
+      </div>
+
+      <div class="qa-size-item">
+        <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+          <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+        </svg>
+        <span class="qa-size-caption">lg (24px design ref)</span>
+      </div>
+
+      <div class="qa-size-item">
+        <svg class="ds-icon ds-icon--size-xl ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+          <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+        </svg>
+        <span class="qa-size-caption">xl (32px)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION C: MONO UTILITY ICONS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">C. Mono Utility Seed Icons (14)</h2>
+    <p class="qa-section-desc">
+      System actions, navigation, and inputs. Rendered in currentColor. Safely ignores accent={true}.
+    </p>
+
+    <div class="qa-icon-grid">
+      <!-- 1. Home -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 3 10.5 L 12 3.5 L 21 10.5" /><path d="M 5 9.5 V 20.5 H 19 V 9.5" /><path d="M 9.5 20.5 V 14.5 H 14.5 V 20.5" /></svg>
+        <span class="qa-icon-title">Home</span>
+        <span class="qa-icon-meta">&lt;HomeIcon /&gt;</span>
+      </div>
+
+      <!-- 2. Search -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M 15.5 15.5 L 20.5 20.5" /></svg>
+        <span class="qa-icon-title">Search</span>
+        <span class="qa-icon-meta">&lt;SearchIcon /&gt;</span>
+      </div>
+
+      <!-- 3. User -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4" /><path d="M 4.5 20.5 C 4.5 16.5 8 14.5 12 14.5 C 16 14.5 19.5 16.5 19.5 20.5" /></svg>
+        <span class="qa-icon-title">User</span>
+        <span class="qa-icon-meta">&lt;UserIcon /&gt;</span>
+      </div>
+
+      <!-- 4. Settings -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M 10.2 2.5 H 13.8 L 14.3 5.3 C 15.2 5.7 16 6.2 16.7 6.9 L 19.4 6 L 21.2 9.1 L 19 11 C 19.1 11.5 19.1 12 19 12.5 L 21.2 14.4 L 19.4 17.5 L 16.7 16.6 C 16 17.3 15.2 17.8 14.3 18.2 L 13.8 21.5 H 10.2 L 9.7 18.2 C 8.8 17.8 8 17.3 7.3 16.6 L 4.6 17.5 L 2.8 14.4 L 5 12.5 C 4.9 12 4.9 11.5 5 11 L 2.8 9.1 L 4.6 6 L 7.3 6.9 C 8 6.2 8.8 5.7 9.7 5.3 Z" /></svg>
+        <span class="qa-icon-title">Settings</span>
+        <span class="qa-icon-meta">&lt;SettingsIcon /&gt;</span>
+      </div>
+
+      <!-- 5. Calendar -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2" /><path d="M 3.5 9.5 H 20.5" /><path d="M 8 2.5 V 5.5 M 16 2.5 V 5.5" /><path d="M 8 13.5 H 8.01 M 12 13.5 H 12.01 M 16 13.5 H 16.01 M 8 17 H 8.01 M 12 17 H 12.01" /></svg>
+        <span class="qa-icon-title">Calendar</span>
+        <span class="qa-icon-meta">&lt;CalendarIcon /&gt;</span>
+      </div>
+
+      <!-- 6. Bell -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 3 C 8.5 3 6 5.8 6 10.5 C 6 14.5 4.5 16.5 4.5 16.5 H 19.5 C 19.5 16.5 18 14.5 18 10.5 C 18 5.8 15.5 3 12 3 Z" /><path d="M 9.5 17.5 C 9.5 19 10.6 20.5 12 20.5 C 13.4 20.5 14.5 19 14.5 17.5" /></svg>
+        <span class="qa-icon-title">Bell</span>
+        <span class="qa-icon-meta">&lt;BellIcon /&gt;</span>
+      </div>
+
+      <!-- 7. Download -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 3.5 V 15.5 M 7.5 11 L 12 15.5 L 16.5 11" /><path d="M 4.5 16 V 20.5 H 19.5 V 16" /></svg>
+        <span class="qa-icon-title">Download</span>
+        <span class="qa-icon-meta">&lt;DownloadIcon /&gt;</span>
+      </div>
+
+      <!-- 8. Upload -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 15.5 V 3.5 M 7.5 8 L 12 3.5 L 16.5 8" /><path d="M 4.5 16 V 20.5 H 19.5 V 16" /></svg>
+        <span class="qa-icon-title">Upload</span>
+        <span class="qa-icon-meta">&lt;UploadIcon /&gt;</span>
+      </div>
+
+      <!-- 9. Edit -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 15.5 3.5 L 20.5 8.5 L 8.5 20.5 H 3.5 V 15.5 Z" /><path d="M 13.5 5.5 L 18.5 10.5" /></svg>
+        <span class="qa-icon-title">Edit</span>
+        <span class="qa-icon-meta">&lt;EditIcon /&gt;</span>
+      </div>
+
+      <!-- 10. Delete -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 9.5 3.5 H 14.5" /><path d="M 4 6.5 H 20" /><path d="M 5.5 6.5 L 6.5 20.5 H 17.5 L 18.5 6.5" /><path d="M 10 10.5 V 16.5 M 14 10.5 V 16.5" /></svg>
+        <span class="qa-icon-title">Delete</span>
+        <span class="qa-icon-meta">&lt;DeleteIcon /&gt;</span>
+      </div>
+
+      <!-- 11. Check -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 4.5 12.5 L 9.5 17.5 L 19.5 6.5" /></svg>
+        <span class="qa-icon-title">Check</span>
+        <span class="qa-icon-meta">&lt;CheckIcon /&gt;</span>
+      </div>
+
+      <!-- 12. Close -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 5.5 5.5 L 18.5 18.5 M 18.5 5.5 L 5.5 18.5" /></svg>
+        <span class="qa-icon-title">Close</span>
+        <span class="qa-icon-meta">&lt;CloseIcon /&gt;</span>
+      </div>
+
+      <!-- 13. Chevron Down -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 9.5 L 12 15.5 L 18 9.5" /></svg>
+        <span class="qa-icon-title">Chevron Down</span>
+        <span class="qa-icon-meta">&lt;ChevronDownIcon /&gt;</span>
+      </div>
+
+      <!-- 14. More Horizontal -->
+      <div class="qa-icon-card">
+        <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.25" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none" /><circle cx="18.5" cy="12" r="1.25" fill="currentColor" stroke="none" /></svg>
+        <span class="qa-icon-title">More Horizontal</span>
+        <span class="qa-icon-meta">&lt;MoreHorizontalIcon /&gt;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION D: AIRDATA AVIATION SIGNATURE ICONS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">D. Airdata Signature Aviation Icons (6) & Accent Matrix</h2>
+    <p class="qa-section-desc">
+      Aviation signature family evaluated across Mono (base), Brand Accent Active (#16610E), Dark Context, and Muted States.
+      Unified optical weight and silhouette density benchmarked against Aircraft.
+    </p>
+
+    <table class="qa-signature-matrix">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Signature Concept</th>
+          <th>Mono (accent=false)</th>
+          <th>Accent Active (accent=true)</th>
+          <th>Dark Context</th>
+          <th>Muted State (tone="muted")</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 1. Aircraft -->
+        <tr>
+          <td>
+            <div style="font-weight: 600; color: #0F172A;">Aircraft</div>
+            <div style="font-family: monospace; font-size: 0.75rem; color: #64748B;">&lt;AircraftIcon /&gt;</div>
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 0.25rem;">Family Benchmark</div>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+              <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+              <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+            </svg>
+          </td>
+          <td class="qa-dark-cell">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F8FAFC;">
+              <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+              <path class="ds-icon__accent" d="M 12 5 V 9.5" stroke="#4ADE80" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+              <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+            </svg>
+          </td>
+        </tr>
+
+        <!-- 2. Airport -->
+        <tr>
+          <td>
+            <div style="font-weight: 600; color: #0F172A;">Airport</div>
+            <div style="font-family: monospace; font-size: 0.75rem; color: #64748B;">&lt;AirportIcon /&gt;</div>
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 0.25rem;">Runway & Approach Beacon</div>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 5 21 L 8.5 6.5 H 15.5 L 19 21 H 5 Z" />
+              <path d="M 12 17.5 V 15 M 12 12 V 9.5" />
+              <path d="M 8.5 21 V 18.5 M 15.5 21 V 18.5" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="2" r="1.5" />
+              <path class="ds-icon__accent" d="M 12 2 V 5 M 9 3.5 H 15" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 5 21 L 8.5 6.5 H 15.5 L 19 21 H 5 Z" />
+              <path d="M 12 17.5 V 15 M 12 12 V 9.5" />
+              <path d="M 8.5 21 V 18.5 M 15.5 21 V 18.5" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="2" r="1.5" />
+              <path class="ds-icon__accent" d="M 12 2 V 5 M 9 3.5 H 15" />
+            </svg>
+          </td>
+          <td class="qa-dark-cell">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F8FAFC;">
+              <path d="M 5 21 L 8.5 6.5 H 15.5 L 19 21 H 5 Z" />
+              <path d="M 12 17.5 V 15 M 12 12 V 9.5" />
+              <path d="M 8.5 21 V 18.5 M 15.5 21 V 18.5" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="2" r="1.5" fill="#4ADE80" />
+              <path class="ds-icon__accent" d="M 12 2 V 5 M 9 3.5 H 15" stroke="#4ADE80" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 5 21 L 8.5 6.5 H 15.5 L 19 21 H 5 Z" />
+              <path d="M 12 17.5 V 15 M 12 12 V 9.5" />
+              <path d="M 8.5 21 V 18.5 M 15.5 21 V 18.5" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="2" r="1.5" />
+              <path class="ds-icon__accent" d="M 12 2 V 5 M 9 3.5 H 15" />
+            </svg>
+          </td>
+        </tr>
+
+        <!-- 3. Route -->
+        <tr>
+          <td>
+            <div style="font-weight: 600; color: #0F172A;">Route</div>
+            <div style="font-family: monospace; font-size: 0.75rem; color: #64748B;">&lt;RouteIcon /&gt;</div>
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 0.25rem;">Flight Path & Arrival Vector</div>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="4" cy="18" r="2" />
+              <path d="M 6 18 C 10.5 18, 11 12, 13.5 9.5" />
+              <path class="ds-icon__accent" d="M 13.5 9.5 C 15.5 7.5, 17 6.5, 20 6.5" />
+              <path class="ds-icon__accent" d="M 15.5 3.5 L 20.5 6.5 L 15.5 9.5" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="4" cy="18" r="2" />
+              <path d="M 6 18 C 10.5 18, 11 12, 13.5 9.5" />
+              <path class="ds-icon__accent" d="M 13.5 9.5 C 15.5 7.5, 17 6.5, 20 6.5" />
+              <path class="ds-icon__accent" d="M 15.5 3.5 L 20.5 6.5 L 15.5 9.5" />
+            </svg>
+          </td>
+          <td class="qa-dark-cell">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F8FAFC;">
+              <circle cx="4" cy="18" r="2" />
+              <path d="M 6 18 C 10.5 18, 11 12, 13.5 9.5" />
+              <path class="ds-icon__accent" d="M 13.5 9.5 C 15.5 7.5, 17 6.5, 20 6.5" stroke="#4ADE80" />
+              <path class="ds-icon__accent" d="M 15.5 3.5 L 20.5 6.5 L 15.5 9.5" stroke="#4ADE80" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="4" cy="18" r="2" />
+              <path d="M 6 18 C 10.5 18, 11 12, 13.5 9.5" />
+              <path class="ds-icon__accent" d="M 13.5 9.5 C 15.5 7.5, 17 6.5, 20 6.5" />
+              <path class="ds-icon__accent" d="M 15.5 3.5 L 20.5 6.5 L 15.5 9.5" />
+            </svg>
+          </td>
+        </tr>
+
+        <!-- 4. Map -->
+        <tr>
+          <td>
+            <div style="font-weight: 600; color: #0F172A;">Map</div>
+            <div style="font-family: monospace; font-size: 0.75rem; color: #64748B;">&lt;MapIcon /&gt;</div>
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 0.25rem;">Sectional & RNAV Fix</div>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 3 6 L 8.5 3.5 V 18 L 3 20.5 Z" />
+              <path d="M 8.5 3.5 L 15.5 6 V 20.5 L 8.5 18 Z" />
+              <path d="M 15.5 6 L 21 3.5 V 18 L 15.5 20.5 Z" />
+              <path d="M 4.5 15 L 8.5 13.2 M 15.5 10.8 L 19.5 9" stroke-dasharray="1.5 2" />
+              <path class="ds-icon__accent" d="M 12 8 L 14.5 11.5 L 12 15 L 9.5 11.5 Z" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="11.5" r="1" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 3 6 L 8.5 3.5 V 18 L 3 20.5 Z" />
+              <path d="M 8.5 3.5 L 15.5 6 V 20.5 L 8.5 18 Z" />
+              <path d="M 15.5 6 L 21 3.5 V 18 L 15.5 20.5 Z" />
+              <path d="M 4.5 15 L 8.5 13.2 M 15.5 10.8 L 19.5 9" stroke-dasharray="1.5 2" />
+              <path class="ds-icon__accent" d="M 12 8 L 14.5 11.5 L 12 15 L 9.5 11.5 Z" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="11.5" r="1" />
+            </svg>
+          </td>
+          <td class="qa-dark-cell">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F8FAFC;">
+              <path d="M 3 6 L 8.5 3.5 V 18 L 3 20.5 Z" />
+              <path d="M 8.5 3.5 L 15.5 6 V 20.5 L 8.5 18 Z" />
+              <path d="M 15.5 6 L 21 3.5 V 18 L 15.5 20.5 Z" />
+              <path d="M 4.5 15 L 8.5 13.2 M 15.5 10.8 L 19.5 9" stroke-dasharray="1.5 2" />
+              <path class="ds-icon__accent" d="M 12 8 L 14.5 11.5 L 12 15 L 9.5 11.5 Z" stroke="#4ADE80" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="11.5" r="1" fill="#4ADE80" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 3 6 L 8.5 3.5 V 18 L 3 20.5 Z" />
+              <path d="M 8.5 3.5 L 15.5 6 V 20.5 L 8.5 18 Z" />
+              <path d="M 15.5 6 L 21 3.5 V 18 L 15.5 20.5 Z" />
+              <path d="M 4.5 15 L 8.5 13.2 M 15.5 10.8 L 19.5 9" stroke-dasharray="1.5 2" />
+              <path class="ds-icon__accent" d="M 12 8 L 14.5 11.5 L 12 15 L 9.5 11.5 Z" />
+              <circle class="ds-icon__accent-fill" cx="12" cy="11.5" r="1" />
+            </svg>
+          </td>
+        </tr>
+
+        <!-- 5. Radar -->
+        <tr>
+          <td>
+            <div style="font-weight: 600; color: #0F172A;">Radar</div>
+            <div style="font-family: monospace; font-size: 0.75rem; color: #64748B;">&lt;RadarIcon /&gt;</div>
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 0.25rem;">ATC Scope & Return Blip</div>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M 12 12 L 19 6" />
+              <path d="M 12 12 L 15.5 3" stroke-dasharray="1.5 2" />
+              <circle class="ds-icon__accent-fill" cx="16" cy="8" r="1.75" />
+              <path class="ds-icon__accent" d="M 16 8 L 19 6" />
+              <circle class="ds-icon__accent-fill" cx="13.5" cy="10" r="1" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M 12 12 L 19 6" />
+              <path d="M 12 12 L 15.5 3" stroke-dasharray="1.5 2" />
+              <circle class="ds-icon__accent-fill" cx="16" cy="8" r="1.75" />
+              <path class="ds-icon__accent" d="M 16 8 L 19 6" />
+              <circle class="ds-icon__accent-fill" cx="13.5" cy="10" r="1" />
+            </svg>
+          </td>
+          <td class="qa-dark-cell">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F8FAFC;">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M 12 12 L 19 6" />
+              <path d="M 12 12 L 15.5 3" stroke-dasharray="1.5 2" />
+              <circle class="ds-icon__accent-fill" cx="16" cy="8" r="1.75" fill="#4ADE80" />
+              <path class="ds-icon__accent" d="M 16 8 L 19 6" stroke="#4ADE80" />
+              <circle class="ds-icon__accent-fill" cx="13.5" cy="10" r="1" fill="#4ADE80" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M 12 12 L 19 6" />
+              <path d="M 12 12 L 15.5 3" stroke-dasharray="1.5 2" />
+              <circle class="ds-icon__accent-fill" cx="16" cy="8" r="1.75" />
+              <path class="ds-icon__accent" d="M 16 8 L 19 6" />
+              <circle class="ds-icon__accent-fill" cx="13.5" cy="10" r="1" />
+            </svg>
+          </td>
+        </tr>
+
+        <!-- 6. Flight Analytics -->
+        <tr>
+          <td>
+            <div style="font-weight: 600; color: #0F172A;">Flight Analytics</div>
+            <div style="font-family: monospace; font-size: 0.75rem; color: #64748B;">&lt;FlightAnalyticsIcon /&gt;</div>
+            <div style="font-size: 0.75rem; color: #94A3B8; margin-top: 0.25rem;">Telemetry & Climb Vector</div>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 3.5 4.5 V 19.5 H 20.5" />
+              <path d="M 3.5 9.5 H 6 M 3.5 14.5 H 6" />
+              <path d="M 11.5 19.5 V 17 M 17 19.5 V 17" />
+              <path d="M 5.5 16.5 C 9 16.5, 11.5 12.5, 14.5 9" />
+              <path class="ds-icon__accent" d="M 14.5 9 L 20.5 4.5 M 15.5 4.5 H 20.5 V 9.5" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 3.5 4.5 V 19.5 H 20.5" />
+              <path d="M 3.5 9.5 H 6 M 3.5 14.5 H 6" />
+              <path d="M 11.5 19.5 V 17 M 17 19.5 V 17" />
+              <path d="M 5.5 16.5 C 9 16.5, 11.5 12.5, 14.5 9" />
+              <path class="ds-icon__accent" d="M 14.5 9 L 20.5 4.5 M 15.5 4.5 H 20.5 V 9.5" />
+            </svg>
+          </td>
+          <td class="qa-dark-cell">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #F8FAFC;">
+              <path d="M 3.5 4.5 V 19.5 H 20.5" />
+              <path d="M 3.5 9.5 H 6 M 3.5 14.5 H 6" />
+              <path d="M 11.5 19.5 V 17 M 17 19.5 V 17" />
+              <path d="M 5.5 16.5 C 9 16.5, 11.5 12.5, 14.5 9" />
+              <path class="ds-icon__accent" d="M 14.5 9 L 20.5 4.5 M 15.5 4.5 H 20.5 V 9.5" stroke="#4ADE80" />
+            </svg>
+          </td>
+          <td>
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 3.5 4.5 V 19.5 H 20.5" />
+              <path d="M 3.5 9.5 H 6 M 3.5 14.5 H 6" />
+              <path d="M 11.5 19.5 V 17 M 17 19.5 V 17" />
+              <path d="M 5.5 16.5 C 9 16.5, 11.5 12.5, 14.5 9" />
+              <path class="ds-icon__accent" d="M 14.5 9 L 20.5 4.5 M 15.5 4.5 H 20.5 V 9.5" />
+            </svg>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION E: STATUS & FEEDBACK ICONS -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">E. Status & Feedback Communication Icons</h2>
+    <p class="qa-section-desc">
+      Semantic feedback roles mapped to status color tokens (accent={true} safely ignored), plus future replacement integration targets for data sorting.
+    </p>
+
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <!-- Status Icons -->
+      <div style="flex: 1; min-width: 280px;">
+        <h3 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; margin-bottom: 1rem;">
+          Semantic Status Roles (Brand Accent Strictly Suppressed)
+        </h3>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <!-- Success -->
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" /><path d="M 8 12.5 L 11 15.5 L 16.5 9" />
+            </svg>
+            <span class="qa-icon-title" style="color: var(--ds-color-text-success);">Success</span>
+            <span class="qa-icon-meta">&lt;SuccessIcon /&gt;</span>
+          </div>
+
+          <!-- Warning -->
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 12 3.5 L 21 19.5 C 21.3 20 21 20.5 20.3 20.5 H 3.7 C 3 20.5 2.7 20 3 19.5 L 12 3.5 Z" /><path d="M 12 9 V 14 M 12 17.5 H 12.01" />
+            </svg>
+            <span class="qa-icon-title" style="color: var(--ds-color-text-warning);">Warning</span>
+            <span class="qa-icon-meta">&lt;WarningIcon /&gt;</span>
+          </div>
+
+          <!-- Error -->
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" /><path d="M 8.5 8.5 L 15.5 15.5 M 15.5 8.5 L 8.5 15.5" />
+            </svg>
+            <span class="qa-icon-title" style="color: var(--ds-color-text-error);">Error</span>
+            <span class="qa-icon-meta">&lt;ErrorIcon /&gt;</span>
+          </div>
+
+          <!-- Info -->
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" /><path d="M 12 11 V 16.5 M 12 7.5 H 12.01" />
+            </svg>
+            <span class="qa-icon-title" style="color: var(--ds-color-text-info);">Info</span>
+            <span class="qa-icon-meta">&lt;InfoIcon /&gt;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sort Integration Targets -->
+      <div style="flex: 1; min-width: 280px;">
+        <h3 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; margin-bottom: 1rem;">
+          Sort Integration Targets (DataTable Replacement Candidates)
+        </h3>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 8 9.5 L 12 5.5 L 16 9.5 M 8 14.5 L 12 18.5 L 16 14.5" />
+            </svg>
+            <span class="qa-icon-title">Sort Neutral</span>
+            <span class="qa-icon-meta">&lt;SortNeutralIcon /&gt;</span>
+          </div>
+
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 7 13.5 L 12 7.5 L 17 13.5" /><path d="M 6.5 17.5 H 17.5" />
+            </svg>
+            <span class="qa-icon-title">Sort Ascending</span>
+            <span class="qa-icon-meta">&lt;SortAscendingIcon /&gt;</span>
+          </div>
+
+          <div class="qa-icon-card" style="flex: 1;">
+            <svg class="ds-icon ds-icon--size-lg ds-icon--tone-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 7 10.5 L 12 16.5 L 17 10.5" /><path d="M 6.5 6.5 H 17.5" />
+            </svg>
+            <span class="qa-icon-title">Sort Descending</span>
+            <span class="qa-icon-meta">&lt;SortDescendingIcon /&gt;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION F: ACCESSIBILITY CONTRACT IN ACTION -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">F. Accessibility Contract in Action</h2>
+    <p class="qa-section-desc">
+      Demonstrating decorative vs standalone labelled usage patterns.
+    </p>
+
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;">
+      <!-- Decorative inside Button -->
+      <div>
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.875rem;">1. Decorative in Button (aria-hidden="true")</h4>
+        <button class="ds-button ds-button--primary ds-button--md" type="button" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+          <svg class="ds-icon ds-icon--size-sm" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="10.5" cy="10.5" r="6.5" /><path d="M 15.5 15.5 L 20.5 20.5" />
+          </svg>
+          <span>Search Flights</span>
+        </button>
+      </div>
+
+      <!-- Standalone with title -->
+      <div>
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 0.875rem;">2. Standalone Labelled (role="img" + title)</h4>
+        <div style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border: 1px solid #E2E8F0; border-radius: 6px;">
+          <svg class="ds-icon ds-icon--size-lg ds-icon--accent" role="img" aria-labelledby="aircraft-title" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <title id="aircraft-title">Airdata Fleet VN-A899</title>
+            <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+            <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+          </svg>
+          <span style="font-size: 0.875rem; color: #475569;">Accessible fleet telemetry indicator</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION G: REALISTIC PRODUCT CONTEXT -->
+  <section class="qa-section">
+    <h2 class="qa-section-title">G. Realistic Airdata Flight Operations Context</h2>
+    <p class="qa-section-desc">
+      Airdata Dispatch & Telemetry Cockpit Toolbar combining mono controls with signature aviation entities.
+    </p>
+
+    <div class="qa-toolbar">
+      <button class="qa-toolbar-btn" title="Cockpit Dashboard">
+        <svg class="ds-icon ds-icon--size-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 3 10.5 L 12 3.5 L 21 10.5" /><path d="M 5 9.5 V 20.5 H 19 V 9.5" /><path d="M 9.5 20.5 V 14.5 H 14.5 V 20.5" /></svg>
+      </button>
+
+      <button class="qa-toolbar-btn" title="Search Flights">
+        <svg class="ds-icon ds-icon--size-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M 15.5 15.5 L 20.5 20.5" /></svg>
+      </button>
+
+      <div class="qa-toolbar-divider"></div>
+
+      <!-- Signature Active Fleet -->
+      <button class="qa-toolbar-btn" style="color: var(--ds-theme-brand-primary, #16610E);" title="Active Fleet Tracking">
+        <svg class="ds-icon ds-icon--size-md ds-icon--accent" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 12 2.5 C 12.8 2.5 13.5 4.5 13.5 8 L 21.5 13.5 V 15 L 13.5 14 V 18 L 17 21 V 22.5 L 12 21.5 L 7 22.5 V 21 L 10.5 18 V 14 L 2.5 15 V 13.5 L 10.5 8 C 10.5 4.5 11.2 2.5 12 2.5 Z" />
+          <path class="ds-icon__accent" d="M 12 5 V 9.5" />
+        </svg>
+      </button>
+
+      <!-- Signature Airway Route -->
+      <button class="qa-toolbar-btn" style="color: var(--ds-theme-brand-primary, #16610E);" title="Airway Route Corridor">
+        <svg class="ds-icon ds-icon--size-md ds-icon--accent" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="4" cy="18" r="2" />
+          <path d="M 6 18 C 10.5 18, 11 12, 13.5 9.5" />
+          <path class="ds-icon__accent" d="M 13.5 9.5 C 15.5 7.5, 17 6.5, 20 6.5" />
+          <path class="ds-icon__accent" d="M 15.5 3.5 L 20.5 6.5 L 15.5 9.5" />
+        </svg>
+      </button>
+
+      <!-- Signature Radar Scope -->
+      <button class="qa-toolbar-btn" style="color: var(--ds-theme-brand-primary, #16610E);" title="ATC Radar Surveillance">
+        <svg class="ds-icon ds-icon--size-md ds-icon--accent" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5" />
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+          <path d="M 12 12 L 19 6" />
+          <path d="M 12 12 L 15.5 3" stroke-dasharray="1.5 2" />
+          <circle class="ds-icon__accent-fill" cx="16" cy="8" r="1.75" />
+          <path class="ds-icon__accent" d="M 16 8 L 19 6" />
+          <circle class="ds-icon__accent-fill" cx="13.5" cy="10" r="1" />
+        </svg>
+      </button>
+
+      <div class="qa-toolbar-divider"></div>
+
+      <button class="qa-toolbar-btn" title="Download Telemetry Report">
+        <svg class="ds-icon ds-icon--size-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 3.5 V 15.5 M 7.5 11 L 12 15.5 L 16.5 11" /><path d="M 4.5 16 V 20.5 H 19.5 V 16" /></svg>
+      </button>
+
+      <button class="qa-toolbar-btn" title="System Settings">
+        <svg class="ds-icon ds-icon--size-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M 10.2 2.5 H 13.8 L 14.3 5.3 C 15.2 5.7 16 6.2 16.7 6.9 L 19.4 6 L 21.2 9.1 L 19 11 C 19.1 11.5 19.1 12 19 12.5 L 21.2 14.4 L 19.4 17.5 L 16.7 16.6 C 16 17.3 15.2 17.8 14.3 18.2 L 13.8 21.5 H 10.2 L 9.7 18.2 C 8.8 17.8 8 17.3 7.3 16.6 L 4.6 17.5 L 2.8 14.4 L 5 12.5 C 4.9 12 4.9 11.5 5 11 L 2.8 9.1 L 4.6 6 L 7.3 6.9 C 8 6.2 8.8 5.7 9.7 5.3 Z" /></svg>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

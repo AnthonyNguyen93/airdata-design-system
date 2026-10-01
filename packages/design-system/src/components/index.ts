@@ -193,4 +193,43 @@ export type {
   DataTableColumn,
   DataTableSorting,
   DataTableSortMode,
-} from './DataTable';
+} from './DataTable';
+
+export {
+  Icon,
+  createIcon,
+  HomeIcon,
+  SearchIcon,
+  UserIcon,
+  SettingsIcon,
+  CalendarIcon,
+  BellIcon,
+  DownloadIcon,
+  UploadIcon,
+  EditIcon,
+  DeleteIcon,
+  CheckIcon,
+  CloseIcon,
+  ChevronDownIcon,
+  MoreHorizontalIcon,
+  AircraftIcon,
+  AirportIcon,
+  RouteIcon,
+  MapIcon,
+  RadarIcon,
+  FlightAnalyticsIcon,
+  WarningIcon,
+  InfoIcon,
+  SuccessIcon,
+  ErrorIcon,
+  SortNeutralIcon,
+  SortAscendingIcon,
+  SortDescendingIcon,
+} from './Icon';
+export type {
+  IconProps,
+  GenericIconProps,
+  IconSize,
+  IconTone,
+} from './Icon';
+

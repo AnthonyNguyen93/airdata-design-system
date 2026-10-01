@@ -1,0 +1,81 @@
+{
+  "$description": "Component tokens for Icon adhering to Phase 02A token grammar: component.icon.<part?>.<property>",
+  "component": {
+    "icon": {
+      "size": {
+        "xs": {
+          "$value": "{space.12}",
+          "$type": "spacing",
+          "$description": "Extra small icon size (12px)"
+        },
+        "sm": {
+          "$value": "{space.16}",
+          "$type": "spacing",
+          "$description": "Small icon size (16px)"
+        },
+        "md": {
+          "$value": "{space.20}",
+          "$type": "spacing",
+          "$description": "Medium default icon size (20px)"
+        },
+        "lg": {
+          "$value": "{space.24}",
+          "$type": "spacing",
+          "$description": "Large icon size (24px)"
+        },
+        "xl": {
+          "$value": "{space.32}",
+          "$type": "spacing",
+          "$description": "Extra large icon size (32px)"
+        }
+      },
+      "strokeWidth": {
+        "$value": "{border.width.2}",
+        "$type": "borderWidth",
+        "$description": "Base icon stroke width (2px)"
+      },
+      "color": {
+        "default": {
+          "$value": "{color.text.primary}",
+          "$type": "color",
+          "$description": "Default icon color resolving to primary text"
+        },
+        "muted": {
+          "$value": "{color.text.tertiary}",
+          "$type": "color",
+          "$description": "Muted icon color resolving to tertiary text"
+        },
+        "brand": {
+          "$value": "{theme.brand.primary}",
+          "$type": "color",
+          "$description": "Brand tone icon color resolving to Airdata primary brand"
+        },
+        "success": {
+          "$value": "{color.text.success}",
+          "$type": "color",
+          "$description": "Success tone icon color resolving to accessible success text"
+        },
+        "warning": {
+          "$value": "{color.text.warning}",
+          "$type": "color",
+          "$description": "Warning tone icon color resolving to accessible warning text"
+        },
+        "error": {
+          "$value": "{color.text.error}",
+          "$type": "color",
+          "$description": "Error tone icon color resolving to accessible error text"
+        },
+        "info": {
+          "$value": "{color.text.info}",
+          "$type": "color",
+          "$description": "Info tone icon color resolving to accessible info text"
+        }
+      },
+      "accent": {
+        "$value": "{theme.brand.primary}",
+        "$type": "color",
+        "$description": "Controlled accent layer color for signature aviation icons resolving to Airdata primary brand"
+      }
+    }
+  }
+}
