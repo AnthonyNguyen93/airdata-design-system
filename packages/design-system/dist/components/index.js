@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = exports.MenuLabel = exports.MenuSeparator = exports.MenuItem = exports.MenuContent = exports.MenuTrigger = exports.Menu = exports.PopoverContent = exports.PopoverTrigger = exports.Popover = exports.TooltipContent = exports.TooltipTrigger = exports.Tooltip = exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
+exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = exports.MenuLabel = exports.MenuSeparator = exports.MenuItem = exports.MenuContent = exports.MenuTrigger = exports.Menu = exports.PopoverContent = exports.PopoverTrigger = exports.Popover = exports.TooltipContent = exports.TooltipTrigger = exports.Tooltip = exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
+exports.DataTable = exports.useTableContext = void 0;
 var Button_1 = require("./Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var IconButton_1 = require("./IconButton");
@@ -62,4 +63,17 @@ Object.defineProperty(exports, "DialogTitle", { enumerable: true, get: function 
 Object.defineProperty(exports, "DialogDescription", { enumerable: true, get: function () { return Dialog_1.DialogDescription; } });
 Object.defineProperty(exports, "DialogFooter", { enumerable: true, get: function () { return Dialog_1.DialogFooter; } });
 Object.defineProperty(exports, "DialogClose", { enumerable: true, get: function () { return Dialog_1.DialogClose; } });
+var Table_1 = require("./Table");
+Object.defineProperty(exports, "Table", { enumerable: true, get: function () { return Table_1.Table; } });
+Object.defineProperty(exports, "TableHeader", { enumerable: true, get: function () { return Table_1.TableHeader; } });
+Object.defineProperty(exports, "TableBody", { enumerable: true, get: function () { return Table_1.TableBody; } });
+Object.defineProperty(exports, "TableFooter", { enumerable: true, get: function () { return Table_1.TableFooter; } });
+Object.defineProperty(exports, "TableRow", { enumerable: true, get: function () { return Table_1.TableRow; } });
+Object.defineProperty(exports, "TableHead", { enumerable: true, get: function () { return Table_1.TableHead; } });
+Object.defineProperty(exports, "TableCell", { enumerable: true, get: function () { return Table_1.TableCell; } });
+Object.defineProperty(exports, "TableCaption", { enumerable: true, get: function () { return Table_1.TableCaption; } });
+Object.defineProperty(exports, "TableContainer", { enumerable: true, get: function () { return Table_1.TableContainer; } });
+Object.defineProperty(exports, "useTableContext", { enumerable: true, get: function () { return Table_1.useTableContext; } });
+var DataTable_1 = require("./DataTable");
+Object.defineProperty(exports, "DataTable", { enumerable: true, get: function () { return DataTable_1.DataTable; } });
 //# sourceMappingURL=index.js.map

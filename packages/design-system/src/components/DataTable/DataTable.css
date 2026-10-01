@@ -1,0 +1,111 @@
+/**
+ * DataTable Component Styles
+ * Built strictly with Airdata Design Tokens.
+ * Zero hardcoded hex colors, zero wildcard transitions.
+ */
+
+/* Outer DataTable Root */
+.ds-data-table-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--ds-primitive-space-12, 12px);
+}
+
+/* Selection Checkbox Column */
+.ds-table-head--selection,
+.ds-table-cell--selection {
+  width: var(--ds-component-data-table-selection-column-width, 48px);
+  min-width: var(--ds-component-data-table-selection-column-width, 48px);
+  max-width: var(--ds-component-data-table-selection-column-width, 48px);
+  text-align: center;
+  padding-inline: var(--ds-primitive-space-12, 12px);
+}
+
+.ds-table-cell--selection .ds-checkbox,
+.ds-table-head--selection .ds-checkbox {
+  margin: 0 auto;
+}
+
+/* Empty State */
+.ds-data-table-empty-cell {
+  padding-block: var(--ds-component-data-table-empty-padding-y, 32px);
+  text-align: center;
+  color: var(--ds-component-data-table-empty-text-color, var(--ds-color-text-secondary));
+  font-size: var(--ds-component-data-table-empty-font-size, var(--ds-primitive-font-size-sm));
+}
+
+.ds-data-table-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-primitive-space-8, 8px);
+}
+
+/* Skeleton Loading State */
+@keyframes ds-skeleton-pulse {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.ds-data-table-skeleton {
+  height: 16px;
+  width: 75%;
+  border-radius: var(--ds-component-data-table-loading-skeleton-radius, var(--ds-theme-radius-sm));
+  background-color: var(--ds-component-data-table-loading-skeleton-bg, var(--ds-primitive-color-neutral-200));
+  animation: ds-skeleton-pulse 1.8s ease-in-out infinite;
+}
+
+.ds-data-table-skeleton--full {
+  width: 90%;
+}
+
+.ds-data-table-skeleton--short {
+  width: 45%;
+}
+
+.ds-data-table-skeleton--checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0 auto;
+  border-radius: var(--ds-theme-radius-xs, 2px);
+}
+
+/* Pagination Footer Bar */
+.ds-data-table-pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-block: var(--ds-component-data-table-pagination-padding-y, 12px);
+  padding-inline: var(--ds-primitive-space-16, 16px);
+  border-top: 1px solid var(--ds-component-data-table-pagination-border-color, var(--ds-color-border-default));
+  background-color: var(--ds-component-table-surface);
+  border-radius: 0 0 var(--ds-theme-radius-md) var(--ds-theme-radius-md);
+}
+
+/* Forced Colors (High Contrast) Mode */
+@media (forced-colors: active) {
+  .ds-data-table-skeleton {
+    border: 1px solid GrayText;
+    background: transparent;
+  }
+
+  .ds-data-table-pagination-wrapper {
+    border-top-color: CanvasText;
+  }
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .ds-data-table-skeleton {
+    animation: none;
+  }
+}

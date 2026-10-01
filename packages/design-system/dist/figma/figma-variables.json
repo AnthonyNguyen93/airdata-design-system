@@ -1326,6 +1326,11 @@
       "layer": {
         "$description": "Semantic layering and z-index tokens for overlay components.",
         "layer": {
+          "sticky": {
+            "$value": "{zIndex.sticky}",
+            "$type": "zIndex",
+            "$description": "Sticky table header and pinned element layer (1100)"
+          },
           "dropdown": {
             "$value": "{zIndex.dropdown}",
             "$type": "zIndex",
@@ -3815,6 +3820,78 @@
           }
         }
       },
+      "data-table": {
+        "$description": "Component tokens for higher-level DataTable composition",
+        "component": {
+          "data-table": {
+            "empty": {
+              "padding-y": {
+                "$value": "{space.32}",
+                "$type": "spacing",
+                "$description": "Empty state container vertical padding"
+              },
+              "text-color": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Empty state message text color"
+              },
+              "font-size": {
+                "$value": "{font.size.sm}",
+                "$type": "fontSize",
+                "$description": "Empty state font size"
+              }
+            },
+            "loading": {
+              "skeleton-bg": {
+                "$value": "{color.neutral.200}",
+                "$type": "color",
+                "$description": "Skeleton base surface color"
+              },
+              "skeleton-shimmer": {
+                "$value": "{color.neutral.100}",
+                "$type": "color",
+                "$description": "Skeleton highlight shimmer color"
+              },
+              "skeleton-radius": {
+                "$value": "{theme.radius.sm}",
+                "$type": "borderRadius",
+                "$description": "Skeleton corner radius"
+              }
+            },
+            "selection": {
+              "column-width": {
+                "$value": "48px",
+                "$type": "dimension",
+                "$description": "Selection checkbox column width"
+              }
+            },
+            "sort": {
+              "indicator-color": {
+                "$value": "{color.text.tertiary}",
+                "$type": "color",
+                "$description": "Inactive sort indicator color"
+              },
+              "indicator-active-color": {
+                "$value": "{theme.brand.primary}",
+                "$type": "color",
+                "$description": "Active sort indicator color"
+              }
+            },
+            "pagination": {
+              "padding-y": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "Pagination bar vertical padding"
+              },
+              "border-color": {
+                "$value": "{color.border.default}",
+                "$type": "color",
+                "$description": "Pagination separator border divider color"
+              }
+            }
+          }
+        }
+      },
       "dialog": {
         "$description": "Component tokens for Dialog / Modal focused workflows",
         "component": {
@@ -5567,6 +5644,133 @@
               "$value": "{motion.easing.standard}",
               "$type": "cubicBezier",
               "$description": "Switch transition easing curve"
+            }
+          }
+        }
+      },
+      "table": {
+        "$description": "Component tokens for semantic Table primitive",
+        "component": {
+          "table": {
+            "surface": {
+              "$value": "{color.surface.default}",
+              "$type": "color",
+              "$description": "Base table surface background"
+            },
+            "text": {
+              "$value": "{color.text.primary}",
+              "$type": "color",
+              "$description": "Table primary text color"
+            },
+            "font-family": {
+              "$value": "{theme.typography.family.sans}",
+              "$type": "fontFamily",
+              "$description": "Table typography font family"
+            },
+            "font-size": {
+              "$value": "{font.size.sm}",
+              "$type": "fontSize",
+              "$description": "Table body font size (14px)"
+            },
+            "line-height": {
+              "$value": "{font.lineHeight.normal}",
+              "$type": "lineHeight",
+              "$description": "Table line height"
+            },
+            "border-color": {
+              "$value": "{color.border.default}",
+              "$type": "color",
+              "$description": "Table border and divider color"
+            },
+            "border-subtle": {
+              "$value": "{color.border.subtle}",
+              "$type": "color",
+              "$description": "Table internal row border color"
+            },
+            "header": {
+              "background": {
+                "$value": "{color.surface.subtle}",
+                "$type": "color",
+                "$description": "Table header row background"
+              },
+              "text": {
+                "$value": "{color.text.secondary}",
+                "$type": "color",
+                "$description": "Table header text color"
+              },
+              "font-weight": {
+                "$value": "{font.weight.semibold}",
+                "$type": "fontWeight",
+                "$description": "Table header font weight"
+              },
+              "font-size": {
+                "$value": "{font.size.xs}",
+                "$type": "fontSize",
+                "$description": "Table header font size (12px)"
+              }
+            },
+            "row": {
+              "hover-background": {
+                "$value": "{color.action.ghost.hover}",
+                "$type": "color",
+                "$description": "Table row hover background"
+              },
+              "selected-background": {
+                "$value": "{color.surface.brandSubtle}",
+                "$type": "color",
+                "$description": "Table row selected background tint"
+              },
+              "striped-background": {
+                "$value": "{color.surface.subtle}",
+                "$type": "color",
+                "$description": "Table alternating striped row background"
+              },
+              "disabled-opacity": {
+                "$value": "{opacity.50}",
+                "$type": "opacity",
+                "$description": "Disabled row container opacity"
+              },
+              "disabled-text": {
+                "$value": "{color.text.disabled}",
+                "$type": "color",
+                "$description": "Disabled row text color"
+              }
+            },
+            "cell": {
+              "padding-compact-x": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "Compact table cell horizontal padding"
+              },
+              "padding-compact-y": {
+                "$value": "{space.8}",
+                "$type": "spacing",
+                "$description": "Compact table cell vertical padding"
+              },
+              "padding-comfortable-x": {
+                "$value": "{space.16}",
+                "$type": "spacing",
+                "$description": "Comfortable table cell horizontal padding"
+              },
+              "padding-comfortable-y": {
+                "$value": "{space.12}",
+                "$type": "spacing",
+                "$description": "Comfortable table cell vertical padding"
+              }
+            },
+            "sticky": {
+              "z-index": {
+                "$value": "{layer.sticky}",
+                "$type": "zIndex",
+                "$description": "Sticky table header stacking layer"
+              }
+            },
+            "focus": {
+              "ring": {
+                "$value": "{color.focus.ring}",
+                "$type": "color",
+                "$description": "Focus ring indicator color for table interactive elements"
+              }
             }
           }
         }

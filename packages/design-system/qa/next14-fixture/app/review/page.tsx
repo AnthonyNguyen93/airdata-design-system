@@ -43,6 +43,18 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+  TableContainer,
+  DataTable,
+  DataTableColumn,
+  DataTableSorting,
 } from '@airdata/design-system';
 
 // Realistic Vietnamese Airport Dataset for enterprise aviation operations
@@ -58,6 +70,30 @@ const VIETNAM_AIRPORTS: readonly ComboboxOption[] = [
   { value: 'HUI', label: 'Phú Bài International (HUI) — Thừa Thiên Huế' },
 ];
 
+interface ReviewFleetRecord {
+  id: string;
+  code: string;
+  model: string;
+  airline: string;
+  seats: number;
+  status: 'active' | 'maintenance';
+}
+
+const REVIEW_FLEET_DATA: ReviewFleetRecord[] = [
+  { id: 'VN-A861', code: 'VN-A861', model: 'Boeing 787-9 Dreamliner', airline: 'Vietnam Airlines', seats: 274, status: 'active' },
+  { id: 'VN-A888', code: 'VN-A888', model: 'Airbus A350-900 XWB', airline: 'Vietnam Airlines', seats: 305, status: 'active' },
+  { id: 'VN-A690', code: 'VN-A690', model: 'Airbus A321-200 (Bảo dưỡng C-Check)', airline: 'Vietjet Air', seats: 230, status: 'maintenance' },
+  { id: 'VN-A582', code: 'VN-A582', model: 'Boeing 787-10 Dreamliner', airline: 'Bamboo Airways', seats: 367, status: 'active' },
+  { id: 'VN-A392', code: 'VN-A392', model: 'Airbus A321neo ACF', airline: 'Vietravel Airlines', seats: 220, status: 'active' },
+];
+
+const REVIEW_FLEET_COLUMNS: DataTableColumn<ReviewFleetRecord>[] = [
+  { id: 'code', header: 'Số hiệu', accessor: 'code', sortable: true },
+  { id: 'model', header: 'Dòng máy bay', accessor: 'model', sortable: true },
+  { id: 'airline', header: 'Hãng khai thác', accessor: 'airline' },
+  { id: 'seats', header: 'Số ghế', accessor: 'seats', sortable: true, align: 'end' },
+];
+
 export default function ReviewShowcasePage() {
   // Interactive demo states
   const [selectedAirport, setSelectedAirport] = React.useState<string | undefined>('HAN');
@@ -66,6 +102,16 @@ export default function ReviewShowcasePage() {
   const [reviewNavPage, setReviewNavPage] = React.useState(3);
   const [reviewDialogOpen, setReviewDialogOpen] = React.useState(false);
   const [reviewFlightAction, setReviewFlightAction] = React.useState<string | null>(null);
+
+  // Table & DataTable interactive states
+  const [tableSelectedIds, setTableSelectedIds] = React.useState<string[]>(['VN-A861']);
+  const [tableSorting, setTableSorting] = React.useState<DataTableSorting | null>({
+    columnId: 'code',
+    direction: 'asc',
+  });
+  const [tablePage, setTablePage] = React.useState(1);
+  const [tableLoading, setTableLoading] = React.useState(false);
+  const [tableEmpty, setTableEmpty] = React.useState(false);
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -2316,6 +2362,130 @@ export default function ReviewShowcasePage() {
         </section>
 
         {/* ==================================================
+            8b. DATA DISPLAY / TABLE
+            ================================================== */}
+        <section
+          id="table"
+          style={{
+            backgroundColor: '#FFFFFF',
+            border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+            borderRadius: 'var(--ds-theme-radius-md, 8px)',
+            padding: '1.75rem',
+            boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+          }}
+        >
+          <div style={{ marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.25rem' }}>
+              <h2 style={{ fontSize: '1.125rem', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+                Data Display / Table
+              </h2>
+              <Badge variant="success" size="sm" appearance="subtle">Phase 02J Verified</Badge>
+            </div>
+            <span style={{ fontSize: '0.8125rem', color: '#64748B' }}>
+              Hybrid architecture: native HTML Table primitive and generic DataTable composition with sorting, row selection, loading skeletons, and pagination.
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            {/* Interactive Controls Bar */}
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap', padding: '0.75rem 1rem', backgroundColor: '#F8FAFC', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+              <span style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#334155' }}>Interactive Controls:</span>
+              <Button
+                variant={tableLoading ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => setTableLoading(!tableLoading)}
+              >
+                {tableLoading ? 'Loading: ON' : 'Toggle Loading'}
+              </Button>
+              <Button
+                variant={tableEmpty ? 'primary' : 'secondary'}
+                size="sm"
+                onClick={() => setTableEmpty(!tableEmpty)}
+              >
+                {tableEmpty ? 'Empty: ON' : 'Toggle Empty State'}
+              </Button>
+              <span style={{ fontSize: '0.75rem', color: '#64748B', marginLeft: 'auto' }}>
+                Selected: <strong>{tableSelectedIds.length}</strong> / 4 máy bay khả dụng
+              </span>
+            </div>
+
+            {/* Production DataTable Specimen */}
+            <div>
+              <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.5rem' }}>
+                DataTable Composition (Sortable + Multi-Row Selection + Pagination)
+              </div>
+              <DataTable
+                data={tableEmpty ? [] : REVIEW_FLEET_DATA}
+                columns={REVIEW_FLEET_COLUMNS}
+                getRowId={(row) => row.id}
+                selectable={true}
+                isRowSelectable={(row) => row.status === 'active'}
+                selectedRowIds={tableSelectedIds}
+                onSelectedRowIdsChange={setTableSelectedIds}
+                sorting={tableSorting}
+                onSortingChange={setTableSorting}
+                loading={tableLoading}
+                loadingRows={4}
+                hoverable={true}
+                striped={true}
+                scrollableRegion={true}
+                caption="Phi đội tàu bay thương mại trực tuyến"
+                page={tablePage}
+                pageSize={2}
+                totalItems={tableEmpty ? 0 : 5}
+                onPageChange={setTablePage}
+                emptyState="Không có tàu bay nào phù hợp với bộ lọc hiện tại."
+              />
+            </div>
+
+            {/* Semantic Table Primitive Specimen */}
+            <div>
+              <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#0F172A', marginBottom: '0.5rem' }}>
+                Semantic Table Primitive (Native HTML Table + Compact Density)
+              </div>
+              <TableContainer scrollableRegion={true} aria-label="Bảng phân cấp đường cất hạ cánh">
+                <Table size="sm" density="compact" striped={true} hoverable={true}>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead scope="col">Mã ICAO</TableHead>
+                      <TableHead scope="col">Tên sân bay</TableHead>
+                      <TableHead scope="col" align="end">Đường băng</TableHead>
+                      <TableHead scope="col" align="end">Năng lực phục vụ</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell><strong>VVNB</strong></TableCell>
+                      <TableCell>Nội Bài International (Hà Nội)</TableCell>
+                      <TableCell align="end">11L/29R, 11R/29L</TableCell>
+                      <TableCell align="end">30 tr lượt/năm</TableCell>
+                    </TableRow>
+                    <TableRow selected={true}>
+                      <TableCell><strong>VVTS</strong></TableCell>
+                      <TableCell>Tân Sơn Nhất International (TP. Hồ Chí Minh)</TableCell>
+                      <TableCell align="end">07L/25R, 07R/25L</TableCell>
+                      <TableCell align="end">40 tr lượt/năm</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell><strong>VVDN</strong></TableCell>
+                      <TableCell>Đà Nẵng International (Đà Nẵng)</TableCell>
+                      <TableCell align="end">17L/35R, 17R/35L</TableCell>
+                      <TableCell align="end">15 tr lượt/năm</TableCell>
+                    </TableRow>
+                  </TableBody>
+                  <TableFooter>
+                    <TableRow>
+                      <TableCell colSpan={2}>Tổng 3 cụm cảng quốc tế trọng điểm</TableCell>
+                      <TableCell colSpan={2} align="end">85 tr lượt hành khách/năm</TableCell>
+                    </TableRow>
+                  </TableFooter>
+                </Table>
+              </TableContainer>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================
             9. CURRENT STATUS / ROADMAP
             ================================================== */}
         <section
@@ -2344,7 +2514,7 @@ export default function ReviewShowcasePage() {
                 borderRadius: '9999px',
               }}
             >
-              9 Component Batches Integrated
+              10 Component Batches Integrated
             </span>
           </div>
 
@@ -2361,6 +2531,7 @@ export default function ReviewShowcasePage() {
               '02G Feedback & Status',
               '02H Navigation Components',
               '02I Overlay Components',
+              '02J Data Display / Table',
             ].map((milestone, idx) => (
               <span
                 key={idx}

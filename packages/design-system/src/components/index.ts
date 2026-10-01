@@ -158,3 +158,39 @@ export type {
   DialogFooterProps,
   DialogCloseProps,
 } from './Dialog';
+
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+  TableContainer,
+  useTableContext,
+} from './Table';
+export type {
+  TableProps,
+  TableHeaderProps,
+  TableBodyProps,
+  TableFooterProps,
+  TableRowProps,
+  TableHeadProps,
+  TableCellProps,
+  TableCaptionProps,
+  TableContainerProps,
+  TableSize,
+  TableDensity,
+  TableAlign,
+  TableSortDirection,
+} from './Table';
+
+export { DataTable } from './DataTable';
+export type {
+  DataTableProps,
+  DataTableColumn,
+  DataTableSorting,
+  DataTableSortMode,
+} from './DataTable';

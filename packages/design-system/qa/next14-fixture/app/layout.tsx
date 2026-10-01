@@ -22,6 +22,12 @@ import '@airdata/design-system/components/Progress/Progress.css';
 import '@airdata/design-system/components/Breadcrumb/Breadcrumb.css';
 import '@airdata/design-system/components/Tabs/Tabs.css';
 import '@airdata/design-system/components/Pagination/Pagination.css';
+import '@airdata/design-system/components/Tooltip/Tooltip.css';
+import '@airdata/design-system/components/Popover/Popover.css';
+import '@airdata/design-system/components/Menu/Menu.css';
+import '@airdata/design-system/components/Dialog/Dialog.css';
+import '@airdata/design-system/components/Table/Table.css';
+import '@airdata/design-system/components/DataTable/DataTable.css';
 
 export const metadata = {
   title: 'Next 14 RSC Compatibility Test',
