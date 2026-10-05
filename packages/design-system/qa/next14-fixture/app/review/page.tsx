@@ -213,6 +213,7 @@ export default function ReviewShowcasePage() {
               { href: '#combobox', label: 'Combobox' },
               { href: '#feedback-status', label: 'Feedback & Status' },
               { href: '#accessibility', label: 'Accessibility' },
+              { href: '#figma-sync', label: 'Figma Sync' },
               { href: '#status', label: 'Status' },
             ].map((link) => (
               <a
@@ -2648,6 +2649,79 @@ export default function ReviewShowcasePage() {
         </section>
 
         {/* ==================================================
+            9B. FIGMA FOUNDATIONS SYNC (PHASE 04A)
+            ================================================== */}
+        <section
+          id="figma-sync"
+          style={{
+            backgroundColor: '#FFFFFF',
+            border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+            borderLeft: '4px solid var(--ds-theme-brand-primary, #16610E)',
+            borderRadius: 'var(--ds-theme-radius-md, 8px)',
+            padding: '1.5rem',
+            marginBottom: '2rem',
+            boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--ds-theme-brand-primary, #16610E)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Figma Bridge Architecture
+              </span>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0.25rem 0 0', color: '#0F172A' }}>
+                Figma Foundations Sync (Phase 04A)
+              </h2>
+            </div>
+            <span
+              style={{
+                fontSize: '0.6875rem',
+                fontWeight: 600,
+                backgroundColor: '#F0FDF4',
+                color: '#16610E',
+                border: '1px solid #BBF7D0',
+                padding: '3px 8px',
+                borderRadius: '9999px',
+              }}
+            >
+              Phase 04A Verified
+            </span>
+          </div>
+
+          <p style={{ margin: '0 0 1rem 0', fontSize: '0.875rem', color: '#475569', lineHeight: 1.5 }}>
+            Deterministic bridge from code design tokens to Figma variables and styles. <strong>Code is the Single Source of Truth</strong>.
+          </p>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Token Cascade</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>Primitives → Brand → Semantic</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>3 Collections · Multi-tier alias integrity</div>
+            </div>
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Figma Variables</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>337 Variables</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>165 Primitives · 12 Brand · 160 Semantic</div>
+            </div>
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Styles &amp; Layout</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>13 Text · 4 Effect Styles</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Locked Segoe UI · Multi-layer shadows</div>
+            </div>
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Modes &amp; Status</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>Light · Dark (Provisional)</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Single mode primitives &amp; brand</div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================
             10. CURRENT STATUS / ROADMAP
             ================================================== */}
         <section
@@ -2676,7 +2750,7 @@ export default function ReviewShowcasePage() {
                 borderRadius: '9999px',
               }}
             >
-              11 Systems & Component Batches Integrated
+              13 Systems &amp; Milestones Integrated
             </span>
           </div>
 
@@ -2695,6 +2769,8 @@ export default function ReviewShowcasePage() {
               '02I Overlay Components',
               '02J Data Display / Table',
               '03A Iconography System',
+              '03B DX & Distribution',
+              '04A Figma Foundations',
             ].map((milestone, idx) => (
               <span
                 key={idx}
@@ -2725,7 +2801,7 @@ export default function ReviewShowcasePage() {
               color: '#475569',
             }}
           >
-            <strong>Next:</strong> Patterns & compound layouts → Figma Library synchronization
+            <strong>Next:</strong> Phase 04B Component Symbols &amp; Variant Library Sync
           </div>
         </section>
       </div>
