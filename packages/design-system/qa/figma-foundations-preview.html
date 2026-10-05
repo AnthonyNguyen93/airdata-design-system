@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Figma Foundations Sync Review (Phase 04A)</title>
+  <link rel="stylesheet" href="../dist/styles.css">
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-green: #16610E;
+      --brand-green-subtle: #E8F5E5;
+      --brand-green-hover: #10470A;
+      --brand-green-border: #77C265;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Accent Line */
+    .top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #16610E 0%, #2E9A1F 50%, #16610E 100%);
+    }
+
+    /* Header */
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2rem 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+    }
+    .badge-brand {
+      background-color: var(--brand-green-subtle);
+      color: var(--brand-green);
+      border: 1px solid #C7E7BF;
+    }
+    .badge-neutral {
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.5rem 0;
+      color: #0F172A;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem 0;
+      max-width: 840px;
+    }
+
+    /* Architecture KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.125rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid var(--brand-green);
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .kpi-val {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .kpi-note {
+      font-size: 0.75rem;
+      color: #64748B;
+      margin-top: 0.25rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+
+    .section {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0 0 0.375rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem 0;
+    }
+
+    /* Collection Architecture Visual */
+    .collection-tree {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .coll-box {
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.25rem;
+      background: #F8FAFC;
+    }
+    .coll-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 0.5rem;
+    }
+    .coll-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: #0F172A;
+    }
+    .mode-pill {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: #334155;
+    }
+    .coll-items {
+      font-size: 0.8125rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* Alias Chain Diagram */
+    .alias-chain {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .alias-node {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+    }
+    .alias-arrow {
+      color: var(--brand-green);
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    /* Swatches Grid */
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.875rem;
+    }
+    .swatch-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .swatch-color {
+      height: 48px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.25rem 0.5rem;
+    }
+    .swatch-info {
+      padding: 0.5rem 0.625rem;
+    }
+    .swatch-name {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #0F172A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .swatch-hex {
+      font-family: monospace;
+      font-size: 0.6875rem;
+      color: #64748B;
+    }
+    .swatch-alias {
+      font-size: 0.6875rem;
+      color: var(--brand-green);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Light vs Dark Semantic Table */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      text-align: left;
+    }
+    th {
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 600;
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    td {
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid #F1F5F9;
+      color: #0F172A;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Typography specimen cards */
+    .type-specimen-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .type-specimen-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      background: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .type-meta {
+      font-size: 0.75rem;
+      color: #64748B;
+      font-family: monospace;
+    }
+
+    /* Elevation Preview */
+    .elevation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .elevation-box {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 2rem 1rem;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* Spacing & Radius Visual Bars */
+    .scale-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .scale-label {
+      width: 80px;
+      font-size: 0.75rem;
+      font-family: monospace;
+      color: #475569;
+    }
+    .scale-bar {
+      height: 16px;
+      background: var(--brand-green);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Line Accent -->
+  <div class="top-bar"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="badge-bar">
+        <span class="badge badge-brand">Airdata Design System</span>
+        <span class="badge badge-neutral">Phase 04A — Figma Foundations Sync</span>
+        <span class="badge badge-brand">Single Source of Truth: Code</span>
+      </div>
+      <h1 class="title">Figma Foundations Sync Kit Review</h1>
+      <p class="subtitle">
+        Authoritative architectural review of the bridge connecting the Airdata Design System code tokens into the future Figma UI Library. All variables, styles, and alias hierarchies are generated deterministically from code with zero manual reinterpretation.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Variable Collections</div>
+          <div class="kpi-val">3 Collections</div>
+          <div class="kpi-note">Primitives, Theme, Semantic</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Figma Variables</div>
+          <div class="kpi-val">337 Variables</div>
+          <div class="kpi-note">165 Primitives · 12 Theme · 160 Semantic</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Typography Styles</div>
+          <div class="kpi-val">13 Locked Styles</div>
+          <div class="kpi-note">Segoe UI sans stack · Consolas mono</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Effect Styles</div>
+          <div class="kpi-val">4 Elevation Tiers</div>
+          <div class="kpi-note">Level 0, 1, 2, 3 multi-layer shadows</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Collection Architecture -->
+    <section class="section">
+      <h2 class="section-title">1. Figma Collection &amp; Mode Architecture</h2>
+      <p class="section-desc">
+        A structured collection architecture mirroring the 4-tier code cascade without flattening: Primitives maintain raw values; Theme holds confirmed Airdata brand and radius roles; Semantic holds UI-intent variables with Light and Dark (Provisional) modes.
+      </p>
+
+      <div class="collection-tree">
+        <div class="coll-box">
+          <div class="coll-header">
+            <span class="coll-name">DS / Primitives</span>
+            <span class="mode-pill">Mode: Value</span>
+          </div>
+          <div class="coll-items">
+            <strong>165 Variables:</strong><br>
+            • Colors: Neutral ramp (0–950), Brand green ramp (50–900), Feedback ramps (Emerald, Amber, Rose, Sky, Indigo)<br>
+            • Spacing: 14 steps (0px to 96px)<br>
+            • Radius: 7 steps (0px to 16px, Full = 9999px)<br>
+            • Border Width: 0, 1, 2px<br>
+            • Motion: 0ms, 100ms, 200ms, 300ms<br>
+            • Breakpoints: md (768px), lg (1024px)
+          </div>
+        </div>
+
+        <div class="coll-box">
+          <div class="coll-header">
+            <span class="coll-name">DS / Theme</span>
+            <span class="mode-pill">Mode: Airdata</span>
+          </div>
+          <div class="coll-items">
+            <strong>12 Variables:</strong><br>
+            • Brand identity: <code>Brand / Primary</code> (Resolved #16610E, Contrast reference: 7.64:1 on white), <code>Brand / Primary Hover</code>, <code>Brand / Primary Active</code>, <code>Brand / Primary Subtle</code>, <code>Brand / Primary Border</code>, <code>Brand / On Primary</code>, <code>Brand / Focus</code><br>
+            • Theme radius roles: <code>Radius / None</code>, <code>Radius / Sm</code> (4px), <code>Radius / Md</code> (8px), <code>Radius / Lg</code> (12px), <code>Radius / Full</code> (9999px)
+          </div>
+        </div>
+
+        <div class="coll-box">
+          <div class="coll-header">
+            <span class="coll-name">DS / Semantic</span>
+            <span class="mode-pill">Modes: Light · Dark (Provisional)</span>
+          </div>
+          <div class="coll-items">
+            <strong>160 Variables:</strong><br>
+            • Text: Primary, Secondary, Tertiary, Disabled, Inverse, Brand, Feedback<br>
+            • Surface: Default, Subtle, Raised, Overlay, Sunken, Brand Subtle<br>
+            • Border: Default, Control, Control Hover, Subtle, Strong, Focus<br>
+            • Action: Primary, Secondary, Ghost, Destructive, Disabled<br>
+            • Feedback: Success, Warning, Error, Info (Default, Solid, Subtle, Text, Border, Icon)<br>
+            • Layout Gutters: Compact (16px), Default (24px), Wide (32px)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Alias Chain Example -->
+    <section class="section">
+      <h2 class="section-title">2. Alias Chain Integrity</h2>
+      <p class="section-desc">
+        Figma variable aliasing preserves the single-source token cascade. Changing a primitive or brand role automatically updates all downstream semantic and component bindings.
+      </p>
+
+      <div class="alias-chain">
+        <div class="alias-node">
+          <strong>Semantic Variable:</strong><br>
+          <code>Semantic / Color / Action / Primary / Default</code>
+        </div>
+        <div class="alias-arrow">──►</div>
+        <div class="alias-node">
+          <strong>Theme Variable:</strong><br>
+          <code>Theme / Brand / Primary</code>
+        </div>
+        <div class="alias-arrow">──►</div>
+        <div class="alias-node">
+          <strong>Primitive Variable:</strong><br>
+          <code>Primitive / Color / Brand / Airdata / Green</code>
+        </div>
+        <div class="alias-arrow">──►</div>
+        <div class="alias-node" style="background:#F0FDF4; border-color:#86EFAC;">
+          <strong>Resolved Value:</strong><br>
+          <code style="color:#16610E; font-weight:700;">#16610E</code> (Contrast reference: 7.64:1 on white)
+        </div>
+      </div>
+
+      <div class="alias-chain">
+        <div class="alias-node">
+          <strong>Semantic Variable:</strong><br>
+          <code>Semantic / Color / Text / Primary</code> (Light)
+        </div>
+        <div class="alias-arrow">──►</div>
+        <div class="alias-node">
+          <strong>Primitive Variable:</strong><br>
+          <code>Primitive / Color / Neutral / 900</code>
+        </div>
+        <div class="alias-arrow">──►</div>
+        <div class="alias-node" style="background:#F0FDF4; border-color:#86EFAC;">
+          <strong>Resolved Value:</strong><br>
+          <code style="color:#0F172A; font-weight:700;">#0F172A</code> (17.85:1 AAA on White)
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Semantic Light vs Dark Provisional Table -->
+    <section class="section">
+      <h2 class="section-title">3. Semantic Color Mapping (Light vs Dark Provisional)</h2>
+      <p class="section-desc">
+        Key UI roles under both modes. Dark mode is explicitly categorized as <em>Provisional / Architecture Demonstration</em> and not an approved visual design system.
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Figma Variable Name</th>
+              <th>Code Token</th>
+              <th>Light Mode Alias &amp; Value</th>
+              <th>Dark (Provisional) Alias &amp; Value</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Semantic / Color / Text / Primary</code></td>
+              <td><code>color.text.primary</code></td>
+              <td><code>Primitive / Neutral / 900</code> (#0F172A)</td>
+              <td><code>Primitive / Neutral / 50</code> (#F8FAFC)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Text / Secondary</code></td>
+              <td><code>color.text.secondary</code></td>
+              <td><code>Primitive / Neutral / 600</code> (#475569)</td>
+              <td><code>Primitive / Neutral / 400</code> (#94A3B8)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Text / Tertiary</code></td>
+              <td><code>color.text.tertiary</code></td>
+              <td><code>Primitive / Neutral / 500</code> (#64748B)</td>
+              <td><code>Primitive / Neutral / 500</code> (#64748B)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Background / Canvas</code></td>
+              <td><code>color.background.canvas</code></td>
+              <td><code>Primitive / Neutral / 50</code> (#F8FAFC)</td>
+              <td><code>Primitive / Neutral / 950</code> (#020617)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Surface / Default</code></td>
+              <td><code>color.surface.default</code></td>
+              <td><code>Primitive / Neutral / 0</code> (#FFFFFF)</td>
+              <td><code>Primitive / Neutral / 900</code> (#0F172A)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Border / Default</code></td>
+              <td><code>color.border.default</code></td>
+              <td><code>Primitive / Neutral / 200</code> (#E2E8F0)</td>
+              <td><code>Primitive / Neutral / 800</code> (#1E293B)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Border / Control</code></td>
+              <td><code>color.border.control</code></td>
+              <td><code>Primitive / Neutral / 500</code> (#64748B)</td>
+              <td><code>Primitive / Neutral / 500</code> (#64748B)</td>
+              <td><span class="badge badge-brand">Stable (A1)</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Border / Control Hover</code></td>
+              <td><code>color.border.controlHover</code></td>
+              <td><code>Primitive / Neutral / 600</code> (#475569)</td>
+              <td><code>Primitive / Neutral / 400</code> (#94A3B8)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Action / Primary / Default</code></td>
+              <td><code>color.action.primary.default</code></td>
+              <td><code>Brand / Primary</code> (#16610E)</td>
+              <td><code>Brand / Primary</code> (#16610E)</td>
+              <td><span class="badge badge-brand">Stable</span></td>
+            </tr>
+            <tr>
+              <td><code>Semantic / Color / Surface / Brand Subtle</code></td>
+              <td><code>color.surface.brandSubtle</code></td>
+              <td><code>Brand / Primary Subtle</code> (#E8F5E5)</td>
+              <td><code>Primitive / Neutral / 800</code> (#1E293B)</td>
+              <td><span class="badge badge-neutral">Provisional In Dark</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Typography Text Styles (13 Roles) -->
+    <section class="section">
+      <h2 class="section-title">4. Typography Text Styles (13 Locked Roles)</h2>
+      <p class="section-desc">
+        Typography is mapped to <strong>Figma Text Styles</strong> (not variables) preserving composite typography attributes. Built strictly for <strong>Segoe UI</strong> with zero font substitution.
+      </p>
+
+      <div class="type-specimen-grid">
+        <div class="type-specimen-card">
+          <div style="font-size: 48px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;">Display Lg</div>
+          <div class="type-meta">Typography / Display / Lg · 48px / 60px · Bold (700) · -0.48px</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;">Heading Xl</div>
+          <div class="type-meta">Typography / Heading / Xl · 32px / 40px · Bold (700) · -0.32px</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 24px; font-weight: 600; line-height: 1.375;">Heading Lg</div>
+          <div class="type-meta">Typography / Heading / Lg · 24px / 33px · Semibold (600) · 0px</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 20px; font-weight: 600; line-height: 1.375;">Heading Md</div>
+          <div class="type-meta">Typography / Heading / Md · 20px / 27.5px · Semibold (600) · 0px</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 16px; font-weight: 600; line-height: 1.375;">Heading Sm</div>
+          <div class="type-meta">Typography / Heading / Sm · 16px / 22px · Semibold (600) · 0px</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 18px; font-weight: 400; line-height: 1.625;">Body Lg — Lead editorial and prominent introductory paragraphs.</div>
+          <div class="type-meta">Typography / Body / Lg · 18px / 29.3px · Regular (400)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 16px; font-weight: 400; line-height: 1.5;">Body Md — Base standard body copy, input fields, descriptions.</div>
+          <div class="type-meta">Typography / Body / Md · 16px / 24px · Regular (400)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 14px; font-weight: 400; line-height: 1.5;">Body Sm — Dense table cells, secondary metadata, compact text.</div>
+          <div class="type-meta">Typography / Body / Sm · 14px / 21px · Regular (400)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 16px; font-weight: 500; line-height: 1.25;">Label Lg — Primary button and prominent interactive controls</div>
+          <div class="type-meta">Typography / Label / Lg · 16px / 20px · Medium (500)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 14px; font-weight: 500; line-height: 1.25;">Label Md — Standard form control labels, tabs, table headers</div>
+          <div class="type-meta">Typography / Label / Md · 14px / 17.5px · Medium (500)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 12px; font-weight: 500; line-height: 1.25;">Label Sm — Badges, auxiliary action tags, compact indicators</div>
+          <div class="type-meta">Typography / Label / Sm · 12px / 15px · Medium (500)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 12px; font-weight: 400; line-height: 1.5; color: #64748B;">Caption — Helper text, legal notes, timestamps, sub-label hints</div>
+          <div class="type-meta">Typography / Caption · 12px / 18px · Regular (400)</div>
+        </div>
+        <div class="type-specimen-card">
+          <div style="font-size: 14px; font-family: Consolas, monospace; font-weight: 400; line-height: 1.5;">Code — VN-A861 // FLIGHT 1492 [274 SEATS]</div>
+          <div class="type-meta">Typography / Code · 14px / 21px · Consolas (400)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Effect Styles (Elevations) -->
+    <section class="section">
+      <h2 class="section-title">5. Effect Styles (Elevations 0–3)</h2>
+      <p class="section-desc">
+        Multi-layer calibrated shadows using slate neutral <code>rgba(15, 23, 42, *)</code> matching the code design tokens without artificial softening.
+      </p>
+
+      <div class="elevation-grid">
+        <div class="elevation-box" style="box-shadow: none;">
+          <strong>Elevation 0</strong><br>
+          <span style="font-size:0.75rem; color:#64748B;">Flat / Reset (none)</span>
+        </div>
+        <div class="elevation-box" style="box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06);">
+          <strong>Elevation 1</strong><br>
+          <span style="font-size:0.75rem; color:#64748B;">Low lift (Raised cards)</span>
+        </div>
+        <div class="elevation-box" style="box-shadow: 0 6px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06);">
+          <strong>Elevation 2</strong><br>
+          <span style="font-size:0.75rem; color:#64748B;">Medium lift (Popovers/Menus)</span>
+        </div>
+        <div class="elevation-box" style="box-shadow: 0 16px 24px -4px rgba(15, 23, 42, 0.10), 0 4px 8px -2px rgba(15, 23, 42, 0.06);">
+          <strong>Elevation 3</strong><br>
+          <span style="font-size:0.75rem; color:#64748B;">High lift (Modals/Drawers)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Numerical Scales (Spacing & Radius) -->
+    <section class="section">
+      <h2 class="section-title">6. Numerical Foundations (Spacing &amp; Radius)</h2>
+      <p class="section-desc">
+        Mathematical 4px baseline rhythm and controlled curvature. Radius Full is mapped to <code>9999px</code> as the standard Figma representation for pill capsules.
+      </p>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+        <div>
+          <h3 style="font-size:0.9375rem; margin-top:0;">Spacing Scale (14 Steps)</h3>
+          <div class="scale-row"><span class="scale-label">space.0 (0px)</span><div class="scale-bar" style="width:0px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.2 (2px)</span><div class="scale-bar" style="width:4px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.4 (4px)</span><div class="scale-bar" style="width:8px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.8 (8px)</span><div class="scale-bar" style="width:16px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.12 (12px)</span><div class="scale-bar" style="width:24px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.16 (16px)</span><div class="scale-bar" style="width:32px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.20 (20px)</span><div class="scale-bar" style="width:40px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.24 (24px)</span><div class="scale-bar" style="width:48px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.32 (32px)</span><div class="scale-bar" style="width:64px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.40 (40px)</span><div class="scale-bar" style="width:80px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.48 (48px)</span><div class="scale-bar" style="width:96px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.64 (64px)</span><div class="scale-bar" style="width:128px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.80 (80px)</span><div class="scale-bar" style="width:160px;"></div></div>
+          <div class="scale-row"><span class="scale-label">space.96 (96px)</span><div class="scale-bar" style="width:192px;"></div></div>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.9375rem; margin-top:0;">Radius Scale (7 Steps)</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+            <div style="width:72px; height:72px; border:2px solid var(--brand-green); border-radius:0px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">0px</div>
+            <div style="width:72px; height:72px; border:2px solid var(--brand-green); border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">2px</div>
+            <div style="width:72px; height:72px; border:2px solid var(--brand-green); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">4px</div>
+            <div style="width:72px; height:72px; border:2px solid var(--brand-green); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">8px</div>
+            <div style="width:72px; height:72px; border:2px solid var(--brand-green); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">12px</div>
+            <div style="width:72px; height:72px; border:2px solid var(--brand-green); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">16px</div>
+            <div style="width:100px; height:48px; border:2px solid var(--brand-green); border-radius:9999px; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:600;">Full (9999)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Phase 04B Binding Target Preview -->
+    <section class="section">
+      <h2 class="section-title">7. Component Token Binding Preparation (Phase 04B)</h2>
+      <p class="section-desc">
+        687 component tokens scanned and classified as <strong>"04B binding targets"</strong>. Zero component variants created in Phase 04A. Ready for automated component symbol property binding in Phase 04B.
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Code Token</th>
+              <th>Source Reference</th>
+              <th>Target Figma Variable</th>
+              <th>Classification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Button</strong></td>
+              <td><code>component.button.primary.bg</code></td>
+              <td><code>{color.action.primary.default}</code></td>
+              <td><code>Semantic / Color / Action / Primary / Default</code></td>
+              <td><span class="badge badge-brand">04B binding target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Button</strong></td>
+              <td><code>component.button.primary.hoverBg</code></td>
+              <td><code>{color.action.primary.hover}</code></td>
+              <td><code>Semantic / Color / Action / Primary / Hover</code></td>
+              <td><span class="badge badge-brand">04B binding target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Input</strong></td>
+              <td><code>component.input.border.resting</code></td>
+              <td><code>{color.border.control}</code></td>
+              <td><code>Semantic / Color / Border / Control</code></td>
+              <td><span class="badge badge-brand">04B binding target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Table</strong></td>
+              <td><code>component.table.border.divider</code></td>
+              <td><code>{color.border.subtle}</code></td>
+              <td><code>Semantic / Color / Border / Subtle</code></td>
+              <td><span class="badge badge-brand">04B binding target</span></td>
+            </tr>
+            <tr>
+              <td><strong>Icon</strong></td>
+              <td><code>component.icon.color.brand</code></td>
+              <td><code>{theme.brand.primary}</code></td>
+              <td><code>Brand / Primary</code></td>
+              <td><span class="badge badge-brand">04B binding target</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="background:#FFFFFF; border-top:1px solid var(--border-subtle); padding:2rem; text-align:center; font-size:0.8125rem; color:#64748B;">
+    Airdata Design System — Phase 04A Figma Foundations Sync Kit · Code is the Single Source of Truth
+  </footer>
+
+</body>
+</html>
