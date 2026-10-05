@@ -382,6 +382,54 @@ export default function ReviewShowcasePage() {
               </div>
             ))}
           </div>
+
+          {/* Phase 03B Developer Usage Card */}
+          <div
+            style={{
+              marginTop: '1.25rem',
+              padding: '1rem 1.25rem',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+              borderLeft: '4px solid var(--ds-theme-brand-primary, #16610E)',
+              borderRadius: 'var(--ds-theme-radius-md, 8px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '1rem',
+              boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+            }}
+          >
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                <span style={{ fontWeight: 600, fontSize: '0.875rem', color: '#0F172A' }}>Developer Usage (Phase 03B DX)</span>
+                <span
+                  style={{
+                    fontSize: '0.6875rem',
+                    fontWeight: 600,
+                    color: 'var(--ds-theme-brand-primary, #16610E)',
+                    backgroundColor: '#F0FDF4',
+                    padding: '2px 6px',
+                    borderRadius: '4px',
+                    border: '1px solid #DCFCE7',
+                  }}
+                >
+                  NPM-Ready
+                </span>
+              </div>
+              <p style={{ margin: 0, fontSize: '0.8125rem', color: '#64748B' }}>
+                Canonical package imports ready for private registry distribution. Single stylesheet entrypoint.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <code style={{ fontSize: '0.75rem', backgroundColor: '#F1F5F9', padding: '4px 8px', borderRadius: '4px', color: '#0F172A' }}>
+                import &#123; Button, DataTable, AircraftIcon &#125; from &apos;@airdata/design-system&apos;;
+              </code>
+              <code style={{ fontSize: '0.75rem', backgroundColor: '#F1F5F9', padding: '4px 8px', borderRadius: '4px', color: '#0F172A' }}>
+                import &apos;@airdata/design-system/styles.css&apos;;
+              </code>
+            </div>
+          </div>
         </header>
 
         {/* ==================================================

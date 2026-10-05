@@ -2,15 +2,32 @@
 
 Welcome to the Airdata Multi-Product Design System repository.
 
-## Packages
+This repository houses the core `@airdata/design-system` package, design tokens, multi-theme contracts, accessible component library, and aviation iconography system.
 
-- [`packages/design-system`](./packages/design-system): Core Design System package containing Foundation Architecture, Token Structure, Multi-Product Themes, and Compiled CSS/TS/Figma artifacts.
+---
 
-## Current State
+## Repository Structure
 
-- **Active Phase**: Phase 01B — Color Foundation (Approved).
-- **Architecture**: Phase 01A Foundation Architecture (Locked).
-- **Components Status**: No UI components built (deferred to subsequent phases).
-- **Deployment Status**: Not deployed.
+```
+├── packages/
+│   └── design-system/          # Core @airdata/design-system package
+│       ├── src/                # TypeScript source components & design tokens
+│       ├── dist/               # Compiled CJS/TS artifacts & declaration maps
+│       ├── styles.css          # Canonical single stylesheet entrypoint
+│       ├── docs/               # Component & foundation specifications
+│       ├── qa/                 # Automated visual galleries & Next.js 14 fixture
+│       ├── scripts/            # Token compilation & audit verification suites
+│       ├── README.md           # Package installation & developer quick start
+│       └── CHANGELOG.md        # Version history & release notes
+```
 
-For architectural details, naming guidelines, token layering, and Figma integration, refer to the [Design System Documentation](./packages/design-system/README.md).
+---
+
+## Current Status
+
+- **Foundations (01A–01H)**: Locked (Color, Typography, Spacing, Radius, Elevation, Layout, Motion).
+- **Components (02A–02J)**: Locked (Buttons, Forms, Feedback, Navigation, Overlays, Table/DataTable).
+- **Iconography (03A)**: Locked (27 seed icons with 6 Airdata signature aviation icons).
+- **Distribution (03B)**: Private npm package configuration with single CSS entrypoint (`styles.css`).
+
+For installation instructions, component usage, theming setup, and Next.js guidance, refer to the [Design System Package README](./packages/design-system/README.md).

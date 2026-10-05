@@ -333,8 +333,8 @@ assert(buttonCss.includes('.ds-button__spinner {\n    animation: none;\n  }'), '
 console.log('\n12. Auditing Package Dependency Discipline:');
 const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
 
-assert(pkgJson.peerDependencies?.react === '^18.3.0 || ^19.0.0', 'package.json defines validated peerDependencies "react": "^18.3.0 || ^19.0.0"');
-assert(pkgJson.peerDependencies?.['react-dom'] === '^18.3.0 || ^19.0.0', 'package.json defines validated peerDependencies "react-dom": "^18.3.0 || ^19.0.0"');
+assert(pkgJson.peerDependencies?.react === '^18.3.0', 'package.json defines validated peerDependencies "react": "^18.3.0"');
+assert(pkgJson.peerDependencies?.['react-dom'] === '^18.3.0', 'package.json defines validated peerDependencies "react-dom": "^18.3.0"');
 assert(pkgJson.dependencies?.clsx, 'package.json defines "clsx" in runtime dependencies');
 assert(!pkgJson.dependencies?.['tailwind-merge'], 'package.json does NOT include "tailwind-merge" in dependencies');
 assert(!pkgJson.devDependencies?.['tailwind-merge'], 'package.json does NOT include "tailwind-merge" in devDependencies');

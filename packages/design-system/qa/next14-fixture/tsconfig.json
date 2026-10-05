@@ -20,6 +20,7 @@
     ],
     "paths": {
       "@airdata/design-system": ["../../dist"],
+      "@airdata/design-system/styles.css": ["../../styles.css"],
       "@airdata/design-system/*": ["../../dist/*"]
     }
   },
