@@ -13,22 +13,27 @@ This document provides a human-readable bridge between the authoritative code de
 | Collection | Mode(s) | Status | Purpose |
 |---|---|---|---|
 | **DS / Primitives** | `Value` | Stable | Raw color scales, dimensions, borders, and radius steps |
-| **DS / Brand** | `Airdata` | Stable | Official Airdata corporate identity roles (`#16610E`) |
+| **DS / Theme** | `Airdata` | Stable | Official Airdata corporate identity roles (`#16610E`) and theme radius roles |
 | **DS / Semantic** | `Light` / `Dark (Provisional)` | Light: Stable<br>Dark: Provisional | Contextual UI purpose (text, surface, border, action, feedback) |
 
 ---
 
-## 2. Brand Identity & Alias Contract
+## 2. Theme Roles & Brand Identity Alias Contract
 
 | Code Token | Figma Variable Name | Collection | Raw Alias Reference | Resolved Value |
 |---|---|---|---|---|
-| `theme.brand.primary` | `Brand / Primary` | DS / Brand | `{brand.airdata.green}` | `#16610E` (AAA 7.64:1 on white) |
-| `theme.brand.primaryHover` | `Brand / Primary Hover` | DS / Brand | `{brand.airdata.green-800}` | `#10470A` |
-| `theme.brand.primaryActive` | `Brand / Primary Active` | DS / Brand | `{brand.airdata.green-900}` | `#0A2E06` |
-| `theme.brand.primarySubtle` | `Brand / Primary Subtle` | DS / Brand | `{brand.airdata.green-50}` | `#E8F5E5` |
-| `theme.brand.primaryBorder` | `Brand / Primary Border` | DS / Brand | `{brand.airdata.green-300}` | `#77C265` |
-| `theme.brand.onPrimary` | `Brand / On Primary` | DS / Brand | `{color.neutral.0}` | `#FFFFFF` |
-| `theme.brand.focus` | `Brand / Focus` | DS / Brand | `{brand.airdata.green}` | `#16610E` |
+| `theme.brand.primary` | `Brand / Primary` | DS / Theme | `{brand.airdata.green}` | Resolved `#16610E` (Contrast reference: 7.64:1 on white) |
+| `theme.brand.primaryHover` | `Brand / Primary Hover` | DS / Theme | `{brand.airdata.green-800}` | Resolved `#10470A` |
+| `theme.brand.primaryActive` | `Brand / Primary Active` | DS / Theme | `{brand.airdata.green-900}` | Resolved `#0A2E06` |
+| `theme.brand.primarySubtle` | `Brand / Primary Subtle` | DS / Theme | `{brand.airdata.green-50}` | Resolved `#E8F5E5` |
+| `theme.brand.primaryBorder` | `Brand / Primary Border` | DS / Theme | `{brand.airdata.green-300}` | Resolved `#77C265` |
+| `theme.brand.onPrimary` | `Brand / On Primary` | DS / Theme | `{color.neutral.0}` | Resolved `#FFFFFF` |
+| `theme.brand.focus` | `Brand / Focus` | DS / Theme | `{brand.airdata.green}` | Resolved `#16610E` (Contrast reference: 7.64:1 on white) |
+| `theme.radius.none` | `Radius / None` | DS / Theme | `{radius.0}` | 0px |
+| `theme.radius.sm` | `Radius / Sm` | DS / Theme | `{radius.4}` | 4px |
+| `theme.radius.md` | `Radius / Md` | DS / Theme | `{radius.8}` | 8px |
+| `theme.radius.lg` | `Radius / Lg` | DS / Theme | `{radius.12}` | 12px |
+| `theme.radius.full` | `Radius / Full` | DS / Theme | `{radius.full}` | 9999px |
 
 ---
 
@@ -91,13 +96,13 @@ This document provides a human-readable bridge between the authoritative code de
 
 ## 7. Layout & Motion Classifications
 
-| Concept | Code Token | Classification | Figma Implementation |
-|---|---|---|---|
-| Breakpoint Base | - | Documentation-only | Mobile canvas guideline |
-| Breakpoint md (768px) | `breakpoint.md` | Variable & Documentation-only | `Primitive / Breakpoint / Md` |
-| Breakpoint lg (1024px) | `breakpoint.lg` | Variable & Documentation-only | `Primitive / Breakpoint / Lg` |
-| Gutters (16, 24, 32px) | `layout.gutter.*` | Variable & Grid Metadata | `Semantic / Layout / Gutter / *` |
-| Grids (4, 8, 12 cols) | - | Layout Grid Metadata | Frame grid guides |
-| Containers (fluid, 80rem, 65ch) | - | Documentation-only | Frame max constraints (80rem = 1280px) |
-| Motion Durations (0, 100, 200, 300ms) | `motion.duration.*` | Variable | `Primitive / Motion / Duration / *` |
-| Motion Easings (cubic-bezier) | `motion.easing.*` | Documentation-only metadata | Prototyping transition curves |
+| Concept | Code Token | Representation | Usage Metadata | Figma Implementation |
+|---|---|---|---|---|
+| Breakpoint Base | - | documentation | mobile-first-baseline | Mobile canvas guideline |
+| Breakpoint md (768px) | `breakpoint.md` | variable | responsive-breakpoint | `Primitive / Breakpoint / Md` |
+| Breakpoint lg (1024px) | `breakpoint.lg` | variable | responsive-breakpoint | `Primitive / Breakpoint / Lg` |
+| Gutters (16, 24, 32px) | `layout.gutter.*` | variable | layout-grid-gutter | `Semantic / Layout / Gutter / *` |
+| Grids (4, 8, 12 cols) | - | documentation | figma-layout-grid | Frame grid guides |
+| Containers (fluid, 80rem, 65ch) | - | documentation | frame-constraints | Frame max constraints (80rem = 1280px) |
+| Motion Durations (0, 100, 200, 300ms) | `motion.duration.*` | variable | animation-duration | `Primitive / Motion / Duration / *` |
+| Motion Easings (cubic-bezier) | `motion.easing.*` | documentation | transition-timing-function | Prototyping transition curves |

@@ -31,7 +31,7 @@ This directory contains the machine-readable synchronization manifests, mapping 
                            ▼
 ┌────────────────────────────────────────────────────────┐
 │             PUBLISHED FIGMA UI LIBRARY                 │
-│   - Variables: DS / Primitives, Brand, Semantic        │
+│   - Variables: DS / Primitives, DS / Theme, Semantic   │
 │   - Styles: Typography (13), Elevations (4)            │
 │   - Layout & Grid Metadata                             │
 └────────────────────────────────────────────────────────┘
@@ -50,7 +50,7 @@ To avoid bidirectional drift and maintain strict architectural discipline across
 | Domain | Owner | Governance Rule |
 |---|---|---|
 | **Primitive Values** (colors, dimensions, radius, borders, durations) | **Code-Owned** | Read-only in Figma; generated strictly from `src/tokens/primitives/`. |
-| **Theme / Brand Roles** (primary green `#16610E`, hover, focus) | **Code-Owned** | Locked to confirmed Airdata theme mapping in `src/tokens/themes/airdata.json`. |
+| **Theme / Brand Roles** (primary green `#16610E`, hover, focus, radius contracts) | **Code-Owned** | Locked to confirmed Airdata theme mapping in `src/tokens/themes/airdata.json`. |
 | **Semantic Tokens** (text, surface, border, action, feedback) | **Code-Owned** | Light and Dark mode values strictly derived from `src/tokens/semantic/` and `src/tokens/themes/dark-mode.json`. |
 | **Typography Definitions** (font sizes, weights, line heights, letter spacing) | **Code-Owned** | Generated as 13 locked Figma Text Styles. |
 | **Elevation Shadows** (shadow levels 0, 1, 2, 3) | **Code-Owned** | Generated as 4 locked Figma Effect Styles. |
@@ -72,7 +72,7 @@ The system organizes Figma variables into three distinct collections that mirror
   - `FLOAT`: Spacing (`0`–`96px`), Radius (`0`–`16px` and `Full`), Border widths (`0`–`2px`), Motion durations (`0`–`300ms`), Breakpoints (`768px`, `1024px`), Opacity (`0`–`1.0`).
 - **Controlled Radius Full Convention:** In Figma Variables, radius values must be numeric (`FLOAT`). As defined in `radius.json`, `radius.full` is mapped to **`9999`**, which creates standard pill or circular caps across all aspect ratios in Figma.
 
-### B. `DS / Brand`
+### B. `DS / Theme`
 - **Modes:** Single mode only (`Airdata`).
 - **Brand Role Aliasing:**
   - `Brand / Primary` → Aliases `Primitive / Color / Brand / Airdata / Green` (`#16610E`)
@@ -82,13 +82,19 @@ The system organizes Figma variables into three distinct collections that mirror
   - `Brand / Primary Border` → Aliases `Primitive / Color / Brand / Airdata / Green 300` (`#77C265`)
   - `Brand / On Primary` → Aliases `Primitive / Color / Neutral / 0` (`#FFFFFF`)
   - `Brand / Focus` → Aliases `Primitive / Color / Brand / Airdata / Green` (`#16610E`)
+- **Theme Radius Roles:**
+  - `Radius / None` → Aliases `Primitive / Radius / 0` (`0px`)
+  - `Radius / Sm` → Aliases `Primitive / Radius / 4` (`4px`)
+  - `Radius / Md` → Aliases `Primitive / Radius / 8` (`8px`)
+  - `Radius / Lg` → Aliases `Primitive / Radius / 12` (`12px`)
+  - `Radius / Full` → Aliases `Primitive / Radius / Full` (`9999px`)
 - *Note:* Do NOT create unapproved product brands or fictional themes. Only the confirmed Airdata theme is exported.
 
 ### C. `DS / Semantic`
 - **Modes:**
   - **`Light`** (Approved production baseline)
   - **`Dark (Provisional)`** (Architectural demonstration; NOT an approved production theme)
-- **Alias Integrity:** Semantic tokens alias brand or primitive tokens wherever possible (e.g., `Semantic / Color / Text / Brand` aliases `Brand / Primary`).
+- **Alias Integrity:** Semantic tokens alias brand or primitive tokens wherever possible (e.g., `Semantic / Color / Action / Primary / Default` aliases `Theme / Brand / Primary`).
 - All dark mode mappings are explicitly tagged with `"status": "provisional"`.
 
 ---
@@ -114,7 +120,7 @@ Figma Variables do not support composite typography styles (font family + size +
 ### Font Availability Contract
 - **Locked Font:** **Segoe UI** is the locked production typeface for all sans-serif text roles; **Consolas** / SFMono is locked for code.
 - **Desktop vs. Browser Figma:** Figma Desktop accesses local system fonts directly. Browser Figma requires the Figma Font Helper daemon.
-- **Fail-Stop Policy:** If Segoe UI is not available during synchronization, style generation **MUST HALT IMMEDIATELY** and report the missing font. Silently substituting Inter, Roboto, or Arial is strictly forbidden.
+- **Fail-Stop Policy:** Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior (using `figma.loadFontAsync` with explicit abort/error notification), but live Figma runtime verification will occur when the plugin is executed within Figma.
 
 ---
 
@@ -134,20 +140,19 @@ Elevation levels are parsed from `src/tokens/primitives/elevation.json` into Fig
 Not all web layout or animation concepts translate into Figma scalar variables:
 
 - **Breakpoints:**
-  - `Base` (0px) → `Documentation-only` (mobile canvas layout guide).
-  - `md` (768px) → `Variable` (`Primitive / Breakpoint / Md`) & `Documentation-only`.
-  - `lg` (1024px) → `Variable` (`Primitive / Breakpoint / Lg`) & `Documentation-only`.
+  - `Base` (0px) → `representation: documentation`, `usageMetadata: ["mobile-first-baseline"]` (mobile canvas layout guide baseline).
+  - `md` (768px) → `representation: variable` (`Primitive / Breakpoint / Md`), `usageMetadata: ["responsive-breakpoint"]`.
+  - `lg` (1024px) → `representation: variable` (`Primitive / Breakpoint / Lg`), `usageMetadata: ["responsive-breakpoint"]`.
 - **Gutters:**
-  - `compact` (16px), `default` (24px), `wide` (32px) → `Variable` (`Semantic / Layout / Gutter / *`) & `Layout Grid Metadata`.
+  - `compact` (16px), `default` (24px), `wide` (32px) → `representation: variable` (`Semantic / Layout / Gutter / *`), `usageMetadata: ["layout-grid-gutter"]`.
 - **Grids:**
-  - 4, 8, and 12-column grids → `Figma layout-grid metadata` (presets for Figma frame grids).
+  - 4, 8, and 12-column grids → `representation: documentation`, `usageMetadata: ["figma-layout-grid"]` (presets for Figma frame grids).
 - **Containers:**
-  - `fluid`, `80rem` (1280px), `65ch` → `Documentation-only` (Figma frame max-width guides).
+  - `fluid`, `80rem` (1280px), `65ch` → `representation: documentation`, `usageMetadata: ["frame-constraints"]` (Figma frame max-width guides).
 - **Motion Durations:**
-  - 0ms, 100ms, 200ms, 300ms → `Variable` (`Primitive / Motion / Duration / *`) for smart-animate prototyping.
+  - 0ms, 100ms, 200ms, 300ms → `representation: variable` (`Primitive / Motion / Duration / *`) for smart-animate prototyping.
 - **Motion Easings:**
-  - `cubic-bezier(...)` → `Documentation-only metadata` (Figma transition curve parameters).
-
+  - `cubic-bezier(...)` → `representation: documentation`, `usageMetadata: ["transition-timing-function"]` (Figma transition curve parameters).
 ---
 
 ## 7. Relationship to W3C DTCG Format

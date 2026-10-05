@@ -26,6 +26,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -90,18 +91,20 @@ function verify() {
   console.log('\n2. Auditing Figma Collection Architecture:');
   const collectionNames = variablesData.collections.map(c => c.name);
   assert(collectionNames.includes('DS / Primitives'), 'Collection "DS / Primitives" exists');
-  assert(collectionNames.includes('DS / Brand'), 'Collection "DS / Brand" exists');
+  assert(collectionNames.includes('DS / Theme'), 'Collection "DS / Theme" exists');
+  assert(!collectionNames.includes('DS / Brand'), 'Old misleading collection "DS / Brand" is rejected / not present');
   assert(collectionNames.includes('DS / Semantic'), 'Collection "DS / Semantic" exists');
   assert(collectionNames.length === 3, 'Exactly 3 foundational collections present (no flattened monolith)');
 
   const primitivesColl = variablesData.collections.find(c => c.name === 'DS / Primitives');
-  const brandColl = variablesData.collections.find(c => c.name === 'DS / Brand');
+  const themeColl = variablesData.collections.find(c => c.name === 'DS / Theme');
+  const brandColl = themeColl; // backward compatible alias
   const semanticColl = variablesData.collections.find(c => c.name === 'DS / Semantic');
 
   // 3. Auditing Mode Architecture
   console.log('\n3. Auditing Mode Architecture:');
   assert(primitivesColl.modes.length === 1 && primitivesColl.modes[0] === 'Value', 'DS / Primitives uses single mode "Value"');
-  assert(brandColl.modes.length === 1 && brandColl.modes[0] === 'Airdata', 'DS / Brand uses confirmed Airdata mode only');
+  assert(themeColl.modes.length === 1 && themeColl.modes[0] === 'Airdata', 'DS / Theme uses confirmed Airdata mode only');
   assert(semanticColl.modes.length === 2, 'DS / Semantic defines exactly 2 modes');
   assert(semanticColl.modes.includes('Light'), 'DS / Semantic includes "Light" mode');
   assert(semanticColl.modes.includes('Dark (Provisional)'), 'DS / Semantic explicitly labels "Dark (Provisional)" mode');
@@ -142,6 +145,12 @@ function verify() {
 
   const focusBrandVar = brandColl.variables.find(v => v.figmaName === 'Brand / Focus');
   assert(focusBrandVar && focusBrandVar.resolvedValue === '#16610E', 'Brand / Focus resolves strictly to #16610E');
+
+  const expectedThemeRadius = ['None', 'Sm', 'Md', 'Lg', 'Full'];
+  expectedThemeRadius.forEach(r => {
+    const v = themeColl.variables.find(item => item.figmaName === `Radius / ${r}`);
+    assert(v !== undefined, `Theme radius role exists in DS / Theme: Radius / ${r}`);
+  });
 
   // 6. Auditing Semantic Color Roles & Alias Integrity
   console.log('\n6. Auditing Semantic Color Roles & Alias Integrity:');
@@ -236,6 +245,13 @@ function verify() {
   // 9. Auditing Layout & Motion Classifications
   console.log('\n9. Auditing Layout & Motion Classifications:');
   assert(metadataData.layout.breakpoints.length === 3, 'Breakpoints classified (Base, md, lg)');
+  const bpBase = metadataData.layout.breakpoints.find(b => b.name === 'Base');
+  const bpMd = metadataData.layout.breakpoints.find(b => b.name === 'md');
+  const bpLg = metadataData.layout.breakpoints.find(b => b.name === 'lg');
+  assert(bpBase && bpBase.representation === 'documentation', 'Breakpoint Base classified as representation: documentation');
+  assert(bpMd && bpMd.representation === 'variable' && bpMd.usageMetadata.includes('responsive-breakpoint'), 'Breakpoint md classified as representation: variable with responsive-breakpoint usageMetadata');
+  assert(bpLg && bpLg.representation === 'variable' && bpLg.usageMetadata.includes('responsive-breakpoint'), 'Breakpoint lg classified as representation: variable with responsive-breakpoint usageMetadata');
+
   assert(metadataData.layout.gutters.length === 3, 'Gutters classified (compact: 16px, default: 24px, wide: 32px)');
   assert(metadataData.layout.grids.length === 3, 'Grids classified (4, 8, 12 columns)');
   assert(metadataData.layout.containers.length === 3, 'Containers classified (fluid, 80rem = 1280px, 65ch)');
@@ -256,7 +272,7 @@ function verify() {
   console.log('\n11. Auditing Canonical Foundations Manifest (figma-foundations-manifest.json):');
   assert(manifestData.items.length === manifestData.summary.totalItems, 'Manifest item count matches summary totalItems');
   assert(manifestData.summary.primitivesCount === primitivesColl.variables.length, 'Manifest primitive count matches collection count');
-  assert(manifestData.summary.brandCount === brandColl.variables.length, 'Manifest brand count matches collection count');
+  assert(manifestData.summary.themeCount === themeColl.variables.length || manifestData.summary.brandCount === themeColl.variables.length, 'Manifest theme count matches collection count');
   assert(manifestData.summary.textStylesCount === 13, 'Manifest text style count is exactly 13');
   assert(manifestData.summary.effectStylesCount === 4, 'Manifest effect style count is exactly 4');
   assert(typeof manifestData.sourceFingerprint === 'string' && manifestData.sourceFingerprint.length === 64, 'Source fingerprint is valid SHA-256 string');
@@ -264,11 +280,28 @@ function verify() {
   // 12. Auditing Deterministic Generation
   console.log('\n12. Auditing Deterministic Generation:');
   try {
+    const getFigmaHashes = () => {
+      const hashes = {};
+      const scanDir = (dir) => {
+        fs.readdirSync(dir).forEach(f => {
+          const full = path.join(dir, f);
+          if (fs.statSync(full).isDirectory()) scanDir(full);
+          else hashes[path.relative(ROOT_DIR, full)] = crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');
+        });
+      };
+      scanDir(FOUNDATIONS_DIR);
+      scanDir(GENERATED_DIR);
+      return hashes;
+    };
+    const beforeHashes = getFigmaHashes();
     // Re-run builder
     execSync('node scripts/build-figma-foundations.js', { cwd: ROOT_DIR, stdio: 'pipe' });
-    // Check git diff on figma directory
-    const gitDiff = execSync('git diff -- figma', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-    assert(gitDiff === '', 'Second generation run produces zero diff (100% deterministic)');
+    const afterHashes = getFigmaHashes();
+    let diffCount = 0;
+    for (const key of Object.keys(beforeHashes)) {
+      if (beforeHashes[key] !== afterHashes[key]) diffCount++;
+    }
+    assert(diffCount === 0, 'Second generation run produces zero diff (100% deterministic)');
   } catch (err) {
     assert(false, `Determinism check encountered error: ${err.message}`);
   }

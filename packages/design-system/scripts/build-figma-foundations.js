@@ -14,7 +14,7 @@
  *
  * Collections:
  * - DS / Primitives (Single mode: "Value")
- * - DS / Brand (Single mode: "Airdata")
+ * - DS / Theme (Single mode: "Airdata")
  * - DS / Semantic (Two modes: "Light" and "Dark (Provisional)")
  *
  * Runs on native Node.js with zero external dependencies, no network calls, and no Figma credentials.
@@ -180,22 +180,23 @@ function toFigmaName(tokenPath, category) {
     }
   }
 
-  if (category === 'brand') {
+  if (category === 'brand' || category === 'theme') {
     // theme.brand.primary -> Brand / Primary
     if (tokenPath.startsWith('theme.brand.')) {
       const prop = tokenPath.replace('theme.brand.', '');
       const formatted = prop.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\b\w/g, c => c.toUpperCase());
       return `Brand / ${formatted}`;
     }
+    // theme.radius.sm -> Radius / Sm
     if (tokenPath.startsWith('theme.radius.')) {
       const prop = tokenPath.replace('theme.radius.', '');
       const formatted = prop.charAt(0).toUpperCase() + prop.slice(1);
-      return `Brand / Radius / ${formatted}`;
+      return `Radius / ${formatted}`;
     }
     if (tokenPath.startsWith('theme.typography.family.')) {
       const prop = tokenPath.replace('theme.typography.family.', '');
       const formatted = prop.charAt(0).toUpperCase() + prop.slice(1);
-      return `Brand / Typography / Family ${formatted}`;
+      return `Typography / Family ${formatted}`;
     }
   }
 
@@ -436,27 +437,28 @@ function build() {
   }
 
   // =========================================================================
-  // 3. Collection: DS / Brand (Mode: "Airdata")
+  // 3. Collection: DS / Theme (Mode: "Airdata")
   // =========================================================================
-  const brandVariables = [];
+  const themeVariables = [];
+  const brandVariables = themeVariables; // alias for backwards compatibility
   const airdataTheme = themesData['airdata']?.theme || {};
 
-  // Brand colors
+  // Brand identity roles
   if (airdataTheme.brand) {
     const brandTokens = flattenTokens(airdataTheme.brand, 'theme.brand');
     const sortedBrandKeys = Object.keys(brandTokens).sort();
     for (const key of sortedBrandKeys) {
       const token = brandTokens[key];
-      const figmaName = toFigmaName(key, 'brand');
+      const figmaName = toFigmaName(key, 'theme');
       brandFigmaMap[key] = figmaName;
 
       const aliasTarget = resolveFigmaAlias(token.$value, primitivesFigmaMap, brandFigmaMap, semanticFigmaMap);
       const rawResolved = resolveRawValue(token.$value, flatPrimitives, themesData, flatSemantics);
 
-      brandVariables.push({
-        id: `var-brand-${key.replace(/\./g, '-')}`,
+      themeVariables.push({
+        id: `var-theme-${key.replace(/\./g, '-')}`,
         figmaName,
-        collection: 'DS / Brand',
+        collection: 'DS / Theme',
         mode: 'Airdata',
         type: 'COLOR',
         sourceToken: key,
@@ -471,23 +473,23 @@ function build() {
     }
   }
 
-  // Brand radius roles
+  // Theme radius roles
   if (airdataTheme.radius) {
     const radiusTokens = flattenTokens(airdataTheme.radius, 'theme.radius');
     const sortedRadiusKeys = Object.keys(radiusTokens).sort();
     for (const key of sortedRadiusKeys) {
       const token = radiusTokens[key];
-      const figmaName = toFigmaName(key, 'brand');
+      const figmaName = toFigmaName(key, 'theme');
       brandFigmaMap[key] = figmaName;
 
       const aliasTarget = resolveFigmaAlias(token.$value, primitivesFigmaMap, brandFigmaMap, semanticFigmaMap);
       const rawResolved = resolveRawValue(token.$value, flatPrimitives, themesData, flatSemantics);
       const numericValue = toPixelNumber(rawResolved);
 
-      brandVariables.push({
-        id: `var-brand-${key.replace(/\./g, '-')}`,
+      themeVariables.push({
+        id: `var-theme-${key.replace(/\./g, '-')}`,
         figmaName,
-        collection: 'DS / Brand',
+        collection: 'DS / Theme',
         mode: 'Airdata',
         type: 'FLOAT',
         sourceToken: key,
@@ -585,10 +587,10 @@ function build() {
         variables: primitiveVariables
       },
       {
-        name: "DS / Brand",
+        name: "DS / Theme",
         modes: ["Airdata"],
-        variableCount: brandVariables.length,
-        variables: brandVariables
+        variableCount: themeVariables.length,
+        variables: themeVariables
       },
       {
         name: "DS / Semantic",
@@ -694,7 +696,7 @@ function build() {
     fontFamilyContract: {
       primarySans: "Segoe UI",
       primaryMono: "Consolas",
-      availabilityNotice: "Segoe UI is the locked production typeface. Figma desktop requires local Segoe UI. If unavailable during sync, style creation must halt and alert user rather than substitute Inter or Roboto."
+      availabilityNotice: "Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
     },
     stylesCount: textStyles.length,
     styles: textStyles
@@ -766,9 +768,31 @@ function build() {
     sourceFingerprint,
     layout: {
       breakpoints: [
-        { name: "Base", value: "0px", classification: "Documentation-only", note: "Starting mobile-first viewport (320px–767px)" },
-        { name: "md", value: "768px", numericValue: 768, classification: "Variable & Documentation-only", figmaVariable: "Primitive / Breakpoint / Md", note: "Medium tablet/compact viewport threshold" },
-        { name: "lg", value: "1024px", numericValue: 1024, classification: "Variable & Documentation-only", figmaVariable: "Primitive / Breakpoint / Lg", note: "Desktop viewport threshold" }
+        {
+          name: "Base",
+          value: "0px",
+          representation: "documentation",
+          usageMetadata: ["mobile-first-baseline"],
+          note: "Starting mobile-first viewport (320px–767px)"
+        },
+        {
+          name: "md",
+          value: "768px",
+          numericValue: 768,
+          representation: "variable",
+          usageMetadata: ["responsive-breakpoint"],
+          figmaVariable: "Primitive / Breakpoint / Md",
+          note: "Medium tablet/compact viewport threshold"
+        },
+        {
+          name: "lg",
+          value: "1024px",
+          numericValue: 1024,
+          representation: "variable",
+          usageMetadata: ["responsive-breakpoint"],
+          figmaVariable: "Primitive / Breakpoint / Lg",
+          note: "Desktop viewport threshold"
+        }
       ],
       gutters: [
         { name: "compact", value: "16px", numericValue: 16, classification: "Variable & Layout Grid Metadata", figmaVariable: "Semantic / Layout / Gutter / Compact" },
@@ -889,22 +913,27 @@ This document provides a human-readable bridge between the authoritative code de
 | Collection | Mode(s) | Status | Purpose |
 |---|---|---|---|
 | **DS / Primitives** | \`Value\` | Stable | Raw color scales, dimensions, borders, and radius steps |
-| **DS / Brand** | \`Airdata\` | Stable | Official Airdata corporate identity roles (\`#16610E\`) |
+| **DS / Theme** | \`Airdata\` | Stable | Official Airdata corporate identity roles (\`#16610E\`) and theme radius roles |
 | **DS / Semantic** | \`Light\` / \`Dark (Provisional)\` | Light: Stable<br>Dark: Provisional | Contextual UI purpose (text, surface, border, action, feedback) |
 
 ---
 
-## 2. Brand Identity & Alias Contract
+## 2. Theme Roles & Brand Identity Alias Contract
 
 | Code Token | Figma Variable Name | Collection | Raw Alias Reference | Resolved Value |
 |---|---|---|---|---|
-| \`theme.brand.primary\` | \`Brand / Primary\` | DS / Brand | \`{brand.airdata.green}\` | \`#16610E\` (AAA 7.64:1 on white) |
-| \`theme.brand.primaryHover\` | \`Brand / Primary Hover\` | DS / Brand | \`{brand.airdata.green-800}\` | \`#10470A\` |
-| \`theme.brand.primaryActive\` | \`Brand / Primary Active\` | DS / Brand | \`{brand.airdata.green-900}\` | \`#0A2E06\` |
-| \`theme.brand.primarySubtle\` | \`Brand / Primary Subtle\` | DS / Brand | \`{brand.airdata.green-50}\` | \`#E8F5E5\` |
-| \`theme.brand.primaryBorder\` | \`Brand / Primary Border\` | DS / Brand | \`{brand.airdata.green-300}\` | \`#77C265\` |
-| \`theme.brand.onPrimary\` | \`Brand / On Primary\` | DS / Brand | \`{color.neutral.0}\` | \`#FFFFFF\` |
-| \`theme.brand.focus\` | \`Brand / Focus\` | DS / Brand | \`{brand.airdata.green}\` | \`#16610E\` |
+| \`theme.brand.primary\` | \`Brand / Primary\` | DS / Theme | \`{brand.airdata.green}\` | Resolved \`#16610E\` (Contrast reference: 7.64:1 on white) |
+| \`theme.brand.primaryHover\` | \`Brand / Primary Hover\` | DS / Theme | \`{brand.airdata.green-800}\` | Resolved \`#10470A\` |
+| \`theme.brand.primaryActive\` | \`Brand / Primary Active\` | DS / Theme | \`{brand.airdata.green-900}\` | Resolved \`#0A2E06\` |
+| \`theme.brand.primarySubtle\` | \`Brand / Primary Subtle\` | DS / Theme | \`{brand.airdata.green-50}\` | Resolved \`#E8F5E5\` |
+| \`theme.brand.primaryBorder\` | \`Brand / Primary Border\` | DS / Theme | \`{brand.airdata.green-300}\` | Resolved \`#77C265\` |
+| \`theme.brand.onPrimary\` | \`Brand / On Primary\` | DS / Theme | \`{color.neutral.0}\` | Resolved \`#FFFFFF\` |
+| \`theme.brand.focus\` | \`Brand / Focus\` | DS / Theme | \`{brand.airdata.green}\` | Resolved \`#16610E\` (Contrast reference: 7.64:1 on white) |
+| \`theme.radius.none\` | \`Radius / None\` | DS / Theme | \`{radius.0}\` | 0px |
+| \`theme.radius.sm\` | \`Radius / Sm\` | DS / Theme | \`{radius.4}\` | 4px |
+| \`theme.radius.md\` | \`Radius / Md\` | DS / Theme | \`{radius.8}\` | 8px |
+| \`theme.radius.lg\` | \`Radius / Lg\` | DS / Theme | \`{radius.12}\` | 12px |
+| \`theme.radius.full\` | \`Radius / Full\` | DS / Theme | \`{radius.full}\` | 9999px |
 
 ---
 
@@ -967,16 +996,16 @@ This document provides a human-readable bridge between the authoritative code de
 
 ## 7. Layout & Motion Classifications
 
-| Concept | Code Token | Classification | Figma Implementation |
-|---|---|---|---|
-| Breakpoint Base | - | Documentation-only | Mobile canvas guideline |
-| Breakpoint md (768px) | \`breakpoint.md\` | Variable & Documentation-only | \`Primitive / Breakpoint / Md\` |
-| Breakpoint lg (1024px) | \`breakpoint.lg\` | Variable & Documentation-only | \`Primitive / Breakpoint / Lg\` |
-| Gutters (16, 24, 32px) | \`layout.gutter.*\` | Variable & Grid Metadata | \`Semantic / Layout / Gutter / *\` |
-| Grids (4, 8, 12 cols) | - | Layout Grid Metadata | Frame grid guides |
-| Containers (fluid, 80rem, 65ch) | - | Documentation-only | Frame max constraints (80rem = 1280px) |
-| Motion Durations (0, 100, 200, 300ms) | \`motion.duration.*\` | Variable | \`Primitive / Motion / Duration / *\` |
-| Motion Easings (cubic-bezier) | \`motion.easing.*\` | Documentation-only metadata | Prototyping transition curves |
+| Concept | Code Token | Representation | Usage Metadata | Figma Implementation |
+|---|---|---|---|---|
+| Breakpoint Base | - | documentation | mobile-first-baseline | Mobile canvas guideline |
+| Breakpoint md (768px) | \`breakpoint.md\` | variable | responsive-breakpoint | \`Primitive / Breakpoint / Md\` |
+| Breakpoint lg (1024px) | \`breakpoint.lg\` | variable | responsive-breakpoint | \`Primitive / Breakpoint / Lg\` |
+| Gutters (16, 24, 32px) | \`layout.gutter.*\` | variable | layout-grid-gutter | \`Semantic / Layout / Gutter / *\` |
+| Grids (4, 8, 12 cols) | - | documentation | figma-layout-grid | Frame grid guides |
+| Containers (fluid, 80rem, 65ch) | - | documentation | frame-constraints | Frame max constraints (80rem = 1280px) |
+| Motion Durations (0, 100, 200, 300ms) | \`motion.duration.*\` | variable | animation-duration | \`Primitive / Motion / Duration / *\` |
+| Motion Easings (cubic-bezier) | \`motion.easing.*\` | documentation | transition-timing-function | Prototyping transition curves |
 `;
 
   fs.writeFileSync(path.join(FIGMA_FOUNDATIONS_DIR, 'mapping.md'), mappingMd);
@@ -1003,8 +1032,8 @@ This document provides a human-readable bridge between the authoritative code de
     });
   }
 
-  // Add brand variables
-  for (const v of brandVariables) {
+  // Add theme variables
+  for (const v of themeVariables) {
     manifestItems.push({
       id: v.id,
       figmaName: v.figmaName,
@@ -1092,7 +1121,8 @@ This document provides a human-readable bridge between the authoritative code de
     summary: {
       totalItems: manifestItems.length,
       primitivesCount: primitiveVariables.length,
-      brandCount: brandVariables.length,
+      themeCount: themeVariables.length,
+      brandCount: themeVariables.length, // alias for backwards compatibility
       semanticVariableCount: semanticVariables.length,
       textStylesCount: textStyles.length,
       effectStylesCount: effectStyles.length
@@ -1103,7 +1133,7 @@ This document provides a human-readable bridge between the authoritative code de
   fs.writeFileSync(path.join(FIGMA_GENERATED_DIR, 'figma-foundations-manifest.json'), JSON.stringify(manifestPayload, null, 2));
 
   console.log('[Figma Foundations] Compilation succeeded with zero errors:');
-  console.log(`  - ${FIGMA_FOUNDATIONS_DIR}/variables.json (${primitiveVariables.length} primitives, ${brandVariables.length} brand, ${semanticVariables.length} semantic)`);
+  console.log(`  - ${FIGMA_FOUNDATIONS_DIR}/variables.json (${primitiveVariables.length} primitives, ${themeVariables.length} theme, ${semanticVariables.length} semantic)`);
   console.log(`  - ${FIGMA_FOUNDATIONS_DIR}/text-styles.json (${textStyles.length} text styles)`);
   console.log(`  - ${FIGMA_FOUNDATIONS_DIR}/effect-styles.json (${effectStyles.length} effect styles)`);
   console.log(`  - ${FIGMA_FOUNDATIONS_DIR}/metadata.json (Layout, motion & 04B preparation)`);

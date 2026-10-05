@@ -363,12 +363,12 @@
         <div class="kpi-card">
           <div class="kpi-label">Variable Collections</div>
           <div class="kpi-val">3 Collections</div>
-          <div class="kpi-note">Primitives, Brand, Semantic</div>
+          <div class="kpi-note">Primitives, Theme, Semantic</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Total Figma Variables</div>
           <div class="kpi-val">337 Variables</div>
-          <div class="kpi-note">165 Primitives · 12 Brand · 160 Semantic</div>
+          <div class="kpi-note">165 Primitives · 12 Theme · 160 Semantic</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Typography Styles</div>
@@ -390,7 +390,7 @@
     <section class="section">
       <h2 class="section-title">1. Figma Collection &amp; Mode Architecture</h2>
       <p class="section-desc">
-        A structured collection architecture mirroring the 4-tier code cascade without flattening. Primitives maintain raw values; Brand holds confirmed Airdata roles; Semantic holds UI-intent variables with Light and Dark (Provisional) modes.
+        A structured collection architecture mirroring the 4-tier code cascade without flattening: Primitives maintain raw values; Theme holds confirmed Airdata brand and radius roles; Semantic holds UI-intent variables with Light and Dark (Provisional) modes.
       </p>
 
       <div class="collection-tree">
@@ -412,19 +412,13 @@
 
         <div class="coll-box">
           <div class="coll-header">
-            <span class="coll-name">DS / Brand</span>
+            <span class="coll-name">DS / Theme</span>
             <span class="mode-pill">Mode: Airdata</span>
           </div>
           <div class="coll-items">
             <strong>12 Variables:</strong><br>
-            • <code>Brand / Primary</code> → #16610E (7.64:1 AAA on White)<br>
-            • <code>Brand / Primary Hover</code> → #10470A<br>
-            • <code>Brand / Primary Active</code> → #0A2E06<br>
-            • <code>Brand / Primary Subtle</code> → #E8F5E5<br>
-            • <code>Brand / Primary Border</code> → #77C265<br>
-            • <code>Brand / On Primary</code> → #FFFFFF<br>
-            • <code>Brand / Focus</code> → #16610E<br>
-            • Radius contracts: none, sm (4px), md (8px), lg (12px), full
+            • Brand identity: <code>Brand / Primary</code> (Resolved #16610E, Contrast reference: 7.64:1 on white), <code>Brand / Primary Hover</code>, <code>Brand / Primary Active</code>, <code>Brand / Primary Subtle</code>, <code>Brand / Primary Border</code>, <code>Brand / On Primary</code>, <code>Brand / Focus</code><br>
+            • Theme radius roles: <code>Radius / None</code>, <code>Radius / Sm</code> (4px), <code>Radius / Md</code> (8px), <code>Radius / Lg</code> (12px), <code>Radius / Full</code> (9999px)
           </div>
         </div>
 
@@ -460,8 +454,8 @@
         </div>
         <div class="alias-arrow">──►</div>
         <div class="alias-node">
-          <strong>Brand Variable:</strong><br>
-          <code>Brand / Primary</code>
+          <strong>Theme Variable:</strong><br>
+          <code>Theme / Brand / Primary</code>
         </div>
         <div class="alias-arrow">──►</div>
         <div class="alias-node">
@@ -471,7 +465,7 @@
         <div class="alias-arrow">──►</div>
         <div class="alias-node" style="background:#F0FDF4; border-color:#86EFAC;">
           <strong>Resolved Value:</strong><br>
-          <code style="color:#16610E; font-weight:700;">#16610E</code> (7.64:1 AAA on White)
+          <code style="color:#16610E; font-weight:700;">#16610E</code> (Contrast reference: 7.64:1 on white)
         </div>
       </div>
 

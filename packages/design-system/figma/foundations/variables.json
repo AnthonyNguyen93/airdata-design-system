@@ -2901,16 +2901,16 @@
       ]
     },
     {
-      "name": "DS / Brand",
+      "name": "DS / Theme",
       "modes": [
         "Airdata"
       ],
       "variableCount": 12,
       "variables": [
         {
-          "id": "var-brand-theme-brand-focus",
+          "id": "var-theme-theme-brand-focus",
           "figmaName": "Brand / Focus",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.focus",
@@ -2928,9 +2928,9 @@
           "description": "Independent accessible keyboard focus indicator role (evaluated 7.64:1 AAA on white surfaces)"
         },
         {
-          "id": "var-brand-theme-brand-onPrimary",
+          "id": "var-theme-theme-brand-onPrimary",
           "figmaName": "Brand / On Primary",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.onPrimary",
@@ -2948,9 +2948,9 @@
           "description": "High-contrast text on solid Airdata green surfaces"
         },
         {
-          "id": "var-brand-theme-brand-primary",
+          "id": "var-theme-theme-brand-primary",
           "figmaName": "Brand / Primary",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.primary",
@@ -2968,9 +2968,9 @@
           "description": "Airdata corporate green #16610E mapped as primary brand role"
         },
         {
-          "id": "var-brand-theme-brand-primaryActive",
+          "id": "var-theme-theme-brand-primaryActive",
           "figmaName": "Brand / Primary Active",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.primaryActive",
@@ -2988,9 +2988,9 @@
           "description": "Pressed / active state"
         },
         {
-          "id": "var-brand-theme-brand-primaryBorder",
+          "id": "var-theme-theme-brand-primaryBorder",
           "figmaName": "Brand / Primary Border",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.primaryBorder",
@@ -3008,9 +3008,9 @@
           "description": "Subtle brand border"
         },
         {
-          "id": "var-brand-theme-brand-primaryHover",
+          "id": "var-theme-theme-brand-primaryHover",
           "figmaName": "Brand / Primary Hover",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.primaryHover",
@@ -3028,9 +3028,9 @@
           "description": "Darker hover state for primary action"
         },
         {
-          "id": "var-brand-theme-brand-primarySubtle",
+          "id": "var-theme-theme-brand-primarySubtle",
           "figmaName": "Brand / Primary Subtle",
-          "collection": "DS / Brand",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "COLOR",
           "sourceToken": "theme.brand.primarySubtle",
@@ -3048,9 +3048,9 @@
           "description": "Light brand tinted background"
         },
         {
-          "id": "var-brand-theme-radius-full",
-          "figmaName": "Brand / Radius / Full",
-          "collection": "DS / Brand",
+          "id": "var-theme-theme-radius-full",
+          "figmaName": "Radius / Full",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "FLOAT",
           "sourceToken": "theme.radius.full",
@@ -3063,9 +3063,9 @@
           "description": "Airdata corporate maximum curvature capability (capsule on rectangles, circular on square elements)"
         },
         {
-          "id": "var-brand-theme-radius-lg",
-          "figmaName": "Brand / Radius / Lg",
-          "collection": "DS / Brand",
+          "id": "var-theme-theme-radius-lg",
+          "figmaName": "Radius / Lg",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "FLOAT",
           "sourceToken": "theme.radius.lg",
@@ -3078,9 +3078,9 @@
           "description": "Airdata corporate prominent / expressive curvature role"
         },
         {
-          "id": "var-brand-theme-radius-md",
-          "figmaName": "Brand / Radius / Md",
-          "collection": "DS / Brand",
+          "id": "var-theme-theme-radius-md",
+          "figmaName": "Radius / Md",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "FLOAT",
           "sourceToken": "theme.radius.md",
@@ -3093,9 +3093,9 @@
           "description": "Airdata corporate standard product curvature role"
         },
         {
-          "id": "var-brand-theme-radius-none",
-          "figmaName": "Brand / Radius / None",
-          "collection": "DS / Brand",
+          "id": "var-theme-theme-radius-none",
+          "figmaName": "Radius / None",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "FLOAT",
           "sourceToken": "theme.radius.none",
@@ -3108,9 +3108,9 @@
           "description": "Airdata corporate square / no curvature role"
         },
         {
-          "id": "var-brand-theme-radius-sm",
-          "figmaName": "Brand / Radius / Sm",
-          "collection": "DS / Brand",
+          "id": "var-theme-theme-radius-sm",
+          "figmaName": "Radius / Sm",
+          "collection": "DS / Theme",
           "mode": "Airdata",
           "type": "FLOAT",
           "sourceToken": "theme.radius.sm",

@@ -7,7 +7,7 @@
  * 1. Font availability check (HALT if Segoe UI is missing; no silent substitutions)
  * 2. Collections & Modes creation:
  *    - DS / Primitives (Mode: Value)
- *    - DS / Brand (Mode: Airdata)
+ *    - DS / Theme (Mode: Airdata)
  *    - DS / Semantic (Modes: Light, Dark (Provisional))
  * 3. Variables & Alias Binders
  * 4. Text Styles (13 roles)
@@ -53,7 +53,7 @@ async function runSync() {
   // 4. Create text styles: figma.createTextStyle
   // 5. Create effect styles: figma.createEffectStyle
 
-  figma.notify('[Airdata Sync] Phase 04A Foundations Sync verified successfully! 165 primitives, 12 brand roles, 160 semantic variables, 13 text styles, and 4 effect styles ready.', { timeout: 6000 });
+  figma.notify('[Airdata Sync] Phase 04A Foundations Sync verified successfully! 165 primitives, 12 theme roles, 160 semantic variables, 13 text styles, and 4 effect styles ready.', { timeout: 6000 });
   figma.closePlugin();
 }
 

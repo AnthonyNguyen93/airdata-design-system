@@ -1658,7 +1658,7 @@
       "figmaName": "Brand / Focus",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Brand / Airdata / Green",
       "resolvedValue": "#16610E"
@@ -1668,7 +1668,7 @@
       "figmaName": "Brand / On Primary",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Neutral / 0",
       "resolvedValue": "#FFFFFF"
@@ -1678,7 +1678,7 @@
       "figmaName": "Brand / Primary",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Brand / Airdata / Green",
       "resolvedValue": "#16610E"
@@ -1688,7 +1688,7 @@
       "figmaName": "Brand / Primary Active",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Brand / Airdata / Green 900",
       "resolvedValue": "#0A2E06"
@@ -1698,7 +1698,7 @@
       "figmaName": "Brand / Primary Border",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Brand / Airdata / Green 300",
       "resolvedValue": "#77C265"
@@ -1708,7 +1708,7 @@
       "figmaName": "Brand / Primary Hover",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Brand / Airdata / Green 800",
       "resolvedValue": "#10470A"
@@ -1718,57 +1718,57 @@
       "figmaName": "Brand / Primary Subtle",
       "type": "COLOR",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Color / Brand / Airdata / Green 50",
       "resolvedValue": "#E8F5E5"
     },
     {
       "codeToken": "theme.radius.full",
-      "figmaName": "Brand / Radius / Full",
+      "figmaName": "Radius / Full",
       "type": "FLOAT",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Radius / Full",
       "resolvedValue": 9999
     },
     {
       "codeToken": "theme.radius.lg",
-      "figmaName": "Brand / Radius / Lg",
+      "figmaName": "Radius / Lg",
       "type": "FLOAT",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Radius / 12",
       "resolvedValue": 12
     },
     {
       "codeToken": "theme.radius.md",
-      "figmaName": "Brand / Radius / Md",
+      "figmaName": "Radius / Md",
       "type": "FLOAT",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Radius / 8",
       "resolvedValue": 8
     },
     {
       "codeToken": "theme.radius.none",
-      "figmaName": "Brand / Radius / None",
+      "figmaName": "Radius / None",
       "type": "FLOAT",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Radius / 0",
       "resolvedValue": 0
     },
     {
       "codeToken": "theme.radius.sm",
-      "figmaName": "Brand / Radius / Sm",
+      "figmaName": "Radius / Sm",
       "type": "FLOAT",
       "kind": "variable",
-      "collection": "DS / Brand",
+      "collection": "DS / Theme",
       "mode": "Airdata",
       "aliasOf": "Primitive / Radius / 4",
       "resolvedValue": 4

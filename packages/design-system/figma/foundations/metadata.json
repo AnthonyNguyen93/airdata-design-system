@@ -7,14 +7,20 @@
       {
         "name": "Base",
         "value": "0px",
-        "classification": "Documentation-only",
+        "representation": "documentation",
+        "usageMetadata": [
+          "mobile-first-baseline"
+        ],
         "note": "Starting mobile-first viewport (320px–767px)"
       },
       {
         "name": "md",
         "value": "768px",
         "numericValue": 768,
-        "classification": "Variable & Documentation-only",
+        "representation": "variable",
+        "usageMetadata": [
+          "responsive-breakpoint"
+        ],
         "figmaVariable": "Primitive / Breakpoint / Md",
         "note": "Medium tablet/compact viewport threshold"
       },
@@ -22,7 +28,10 @@
         "name": "lg",
         "value": "1024px",
         "numericValue": 1024,
-        "classification": "Variable & Documentation-only",
+        "representation": "variable",
+        "usageMetadata": [
+          "responsive-breakpoint"
+        ],
         "figmaVariable": "Primitive / Breakpoint / Lg",
         "note": "Desktop viewport threshold"
       }
@@ -216,7 +225,7 @@
         "component": "Alert",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -346,7 +355,7 @@
         "component": "Alert",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -846,7 +855,7 @@
         "component": "Badge",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -856,7 +865,7 @@
         "component": "Badge",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.full}",
-        "targetFigmaVariable": "Brand / Radius / Full",
+        "targetFigmaVariable": "Radius / Full",
         "resolvedValue": "9999px",
         "classification": "04B binding target",
         "status": "ready"
@@ -1236,7 +1245,7 @@
         "component": "Breadcrumb",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -1716,7 +1725,7 @@
         "component": "Button",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.lg}",
-        "targetFigmaVariable": "Brand / Radius / Lg",
+        "targetFigmaVariable": "Radius / Lg",
         "resolvedValue": "12px",
         "classification": "04B binding target",
         "status": "ready"
@@ -1726,7 +1735,7 @@
         "component": "Button",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -1736,7 +1745,7 @@
         "component": "Button",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -2066,7 +2075,7 @@
         "component": "Checkbox",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -2706,7 +2715,7 @@
         "component": "Combobox",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -2746,7 +2755,7 @@
         "component": "Combobox",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -2756,7 +2765,7 @@
         "component": "Combobox",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -2766,7 +2775,7 @@
         "component": "Combobox",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -2846,7 +2855,7 @@
         "component": "Data-table",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -3096,7 +3105,7 @@
         "component": "Dialog",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.lg}",
-        "targetFigmaVariable": "Brand / Radius / Lg",
+        "targetFigmaVariable": "Radius / Lg",
         "resolvedValue": "12px",
         "classification": "04B binding target",
         "status": "ready"
@@ -3556,7 +3565,7 @@
         "component": "Icon-button",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.lg}",
-        "targetFigmaVariable": "Brand / Radius / Lg",
+        "targetFigmaVariable": "Radius / Lg",
         "resolvedValue": "12px",
         "classification": "04B binding target",
         "status": "ready"
@@ -3566,7 +3575,7 @@
         "component": "Icon-button",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -3576,7 +3585,7 @@
         "component": "Icon-button",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4146,7 +4155,7 @@
         "component": "Input",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4156,7 +4165,7 @@
         "component": "Input",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4166,7 +4175,7 @@
         "component": "Input",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4376,7 +4385,7 @@
         "component": "Menu",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4466,7 +4475,7 @@
         "component": "Menu",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4706,7 +4715,7 @@
         "component": "Pagination",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4846,7 +4855,7 @@
         "component": "Popover",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -4976,7 +4985,7 @@
         "component": "Progress",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.full}",
-        "targetFigmaVariable": "Brand / Radius / Full",
+        "targetFigmaVariable": "Radius / Full",
         "resolvedValue": "9999px",
         "classification": "04B binding target",
         "status": "ready"
@@ -5096,7 +5105,7 @@
         "component": "Radio",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.full}",
-        "targetFigmaVariable": "Brand / Radius / Full",
+        "targetFigmaVariable": "Radius / Full",
         "resolvedValue": "9999px",
         "classification": "04B binding target",
         "status": "ready"
@@ -5166,7 +5175,7 @@
         "component": "Radio",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.full}",
-        "targetFigmaVariable": "Brand / Radius / Full",
+        "targetFigmaVariable": "Radius / Full",
         "resolvedValue": "9999px",
         "classification": "04B binding target",
         "status": "ready"
@@ -5526,7 +5535,7 @@
         "component": "Select",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -5536,7 +5545,7 @@
         "component": "Select",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -5546,7 +5555,7 @@
         "component": "Select",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -5906,7 +5915,7 @@
         "component": "Switch",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.full}",
-        "targetFigmaVariable": "Brand / Radius / Full",
+        "targetFigmaVariable": "Radius / Full",
         "resolvedValue": "9999px",
         "classification": "04B binding target",
         "status": "ready"
@@ -6066,7 +6075,7 @@
         "component": "Switch",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.full}",
-        "targetFigmaVariable": "Brand / Radius / Full",
+        "targetFigmaVariable": "Radius / Full",
         "resolvedValue": "9999px",
         "classification": "04B binding target",
         "status": "ready"
@@ -6626,7 +6635,7 @@
         "component": "Tabs",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -6846,7 +6855,7 @@
         "component": "Textarea",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -6856,7 +6865,7 @@
         "component": "Textarea",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.md}",
-        "targetFigmaVariable": "Brand / Radius / Md",
+        "targetFigmaVariable": "Radius / Md",
         "resolvedValue": "8px",
         "classification": "04B binding target",
         "status": "ready"
@@ -6866,7 +6875,7 @@
         "component": "Textarea",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"
@@ -7026,7 +7035,7 @@
         "component": "Tooltip",
         "tokenType": "borderRadius",
         "sourceReference": "{theme.radius.sm}",
-        "targetFigmaVariable": "Brand / Radius / Sm",
+        "targetFigmaVariable": "Radius / Sm",
         "resolvedValue": "4px",
         "classification": "04B binding target",
         "status": "ready"

@@ -5,7 +5,7 @@
   "fontFamilyContract": {
     "primarySans": "Segoe UI",
     "primaryMono": "Consolas",
-    "availabilityNotice": "Segoe UI is the locked production typeface. Figma desktop requires local Segoe UI. If unavailable during sync, style creation must halt and alert user rather than substitute Inter or Roboto."
+    "availabilityNotice": "Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
   },
   "stylesCount": 13,
   "styles": [

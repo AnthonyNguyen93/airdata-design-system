@@ -2700,13 +2700,13 @@ export default function ReviewShowcasePage() {
           >
             <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
               <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Token Cascade</div>
-              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>Primitives → Brand → Semantic</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>Primitives → Theme → Semantic</div>
               <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>3 Collections · Multi-tier alias integrity</div>
             </div>
             <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
               <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Figma Variables</div>
               <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>337 Variables</div>
-              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>165 Primitives · 12 Brand · 160 Semantic</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>165 Primitives · 12 Theme · 160 Semantic</div>
             </div>
             <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
               <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Styles &amp; Layout</div>
@@ -2716,7 +2716,7 @@ export default function ReviewShowcasePage() {
             <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
               <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Modes &amp; Status</div>
               <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>Light · Dark (Provisional)</div>
-              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Single mode primitives &amp; brand</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Single mode primitives &amp; theme</div>
             </div>
           </div>
         </section>
