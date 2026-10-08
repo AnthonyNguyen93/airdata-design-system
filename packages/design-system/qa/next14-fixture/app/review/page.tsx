@@ -2722,6 +2722,79 @@ export default function ReviewShowcasePage() {
         </section>
 
         {/* ==================================================
+            9C. FIGMA COMPONENTS SYNC (PHASE 04B)
+            ================================================== */}
+        <section
+          id="figma-components-sync"
+          style={{
+            backgroundColor: '#FFFFFF',
+            border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+            borderLeft: '4px solid var(--ds-theme-brand-primary, #16610E)',
+            borderRadius: 'var(--ds-theme-radius-md, 8px)',
+            padding: '1.5rem',
+            marginBottom: '2rem',
+            boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--ds-theme-brand-primary, #16610E)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Figma Bridge Architecture
+              </span>
+              <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: '0.25rem 0 0', color: '#0F172A' }}>
+                Figma Components Sync (Phase 04B)
+              </h2>
+            </div>
+            <span
+              style={{
+                fontSize: '0.6875rem',
+                fontWeight: 600,
+                backgroundColor: '#F0FDF4',
+                color: '#16610E',
+                border: '1px solid #BBF7D0',
+                padding: '3px 8px',
+                borderRadius: '9999px',
+              }}
+            >
+              Phase 04B Verified
+            </span>
+          </div>
+
+          <p style={{ margin: '0 0 1rem 0', fontSize: '0.875rem', color: '#475569', lineHeight: 1.5 }}>
+            Deterministic component mapping layer connecting production React component APIs, TypeScript contracts, and design tokens to Figma component sets. <strong>Code remains Single Source of Truth</strong>.
+          </p>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Foundations Locked</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>01A–01H + 04A Baseline</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>3 Collections · 13 Text &amp; 4 Effect styles</div>
+            </div>
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Component Mappings</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>23 Scoped Components</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Controlled variant sets &amp; structural comps</div>
+            </div>
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Property Model</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>6 Figma Property Types</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Variant, Boolean, Text, Swap · Zero fake props</div>
+            </div>
+            <div style={{ backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '0.75rem' }}>
+              <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', textTransform: 'uppercase' }}>Token Bindings</div>
+              <div style={{ fontSize: '0.8125rem', fontWeight: 600, color: '#0F172A', marginTop: '2px' }}>687 Token Bindings</div>
+              <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>Layer &amp; style bindings strictly preserved</div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================
             10. CURRENT STATUS / ROADMAP
             ================================================== */}
         <section
@@ -2750,7 +2823,7 @@ export default function ReviewShowcasePage() {
                 borderRadius: '9999px',
               }}
             >
-              13 Systems &amp; Milestones Integrated
+              14 Systems &amp; Milestones Integrated
             </span>
           </div>
 
@@ -2771,6 +2844,7 @@ export default function ReviewShowcasePage() {
               '03A Iconography System',
               '03B DX & Distribution',
               '04A Figma Foundations',
+              '04B Figma Components Sync',
             ].map((milestone, idx) => (
               <span
                 key={idx}
@@ -2801,7 +2875,7 @@ export default function ReviewShowcasePage() {
               color: '#475569',
             }}
           >
-            <strong>Next:</strong> Phase 04B Component Symbols &amp; Variant Library Sync
+            <strong>Status:</strong> Phase 04B Figma Components Sync mapping layer verified and ready for review.
           </div>
         </section>
       </div>

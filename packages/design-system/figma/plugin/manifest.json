@@ -1,6 +1,6 @@
 {
-  "name": "Airdata Figma Sync (Foundations)",
-  "id": "airdata-figma-foundations-sync",
+  "name": "Airdata Figma Sync (Foundations & Components)",
+  "id": "airdata-figma-sync",
   "api": "1.0.0",
   "main": "code.js",
   "editorType": [

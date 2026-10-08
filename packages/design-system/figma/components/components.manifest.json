@@ -1,0 +1,4828 @@
+{
+  "$schema": "https://airdata.design/schema/figma-components-manifest-v1.json",
+  "version": "0.1.0",
+  "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+  "sourceBaseline": "17cb9bf324d332f0d0ab6a403d687709a88421a4",
+  "phase": "04B",
+  "status": "production-aligned",
+  "totalComponents": 23,
+  "categories": {
+    "Action": 2,
+    "Form Controls": 7,
+    "Feedback": 4,
+    "Navigation": 3,
+    "Overlays": 4,
+    "Data Display": 2,
+    "Iconography": 1
+  },
+  "components": [
+    {
+      "componentName": "Button",
+      "sourceExport": "Button",
+      "category": "Action",
+      "figmaComponentSetName": "Button",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Button/Button.tsx",
+      "propertiesCount": 12,
+      "properties": [
+        {
+          "figmaProperty": "Variant",
+          "type": "VARIANT",
+          "codeProp": "variant",
+          "allowedValues": [
+            "primary",
+            "secondary",
+            "subtle",
+            "ghost",
+            "danger"
+          ],
+          "defaultValue": "secondary",
+          "description": "Visual hierarchy style",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Height and padding tier",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "active",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state specimen (documentationState)",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Loading",
+          "type": "BOOLEAN",
+          "codeProp": "loading",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Asynchronous pending state with spinner",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled interactive state",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "FullWidth",
+          "type": "BOOLEAN",
+          "codeProp": "fullWidth",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Stretches width to 100% of container",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Label",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Button"
+          ],
+          "defaultValue": "Button",
+          "description": "Button textual label",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLeadingIcon",
+          "type": "BOOLEAN",
+          "codeProp": "leadingIcon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle leading icon visibility",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LeadingIcon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "leadingIcon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": null,
+          "description": "Leading icon component swap",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasTrailingIcon",
+          "type": "BOOLEAN",
+          "codeProp": "trailingIcon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle trailing icon visibility",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "TrailingIcon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "trailingIcon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": null,
+          "description": "Trailing icon component swap",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "KeyboardInteraction",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "Space/Enter activates"
+          ],
+          "defaultValue": "Standard HTML button activation",
+          "description": "Native button keyboard activation",
+          "sourceComponent": "Button",
+          "sourceFile": "src/components/Button/Button.tsx",
+          "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "rootContainer",
+        "leadingIconSlot",
+        "labelNode",
+        "trailingIconSlot",
+        "loadingSpinner"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Button Label Sm",
+          "figmaTextStyle": "Typography / Label / Sm",
+          "targetElement": "Size sm label"
+        },
+        {
+          "role": "Button Label Md",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Size md label"
+        },
+        {
+          "role": "Button Label Lg",
+          "figmaTextStyle": "Typography / Label / Lg",
+          "targetElement": "Size lg label"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Button Flat Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Resting container"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 66,
+        "sampleTokens": [
+          "component.button.border-width",
+          "component.button.danger.background.active",
+          "component.button.danger.background.default",
+          "component.button.danger.background.hover",
+          "component.button.danger.border-color.active"
+        ]
+      },
+      "accessibility": {
+        "role": "button",
+        "accessibleNameRequirement": "Computed from textual children; icon-only buttons must provide aria-label or aria-labelledby.",
+        "keyboardNotes": "Enter and Space trigger onClick. Native tab-stop sequence.",
+        "disabledSemantics": "Renders disabled attribute and aria-disabled=\"true\"; suppressed from tab focus order when disabled.",
+        "helperErrorRelationships": "N/A for standalone action control.",
+        "focusBehavior": "Visible 2px focus ring using theme focus token with 2px offset.",
+        "dynamicAnnouncementNotes": "Sets aria-busy=\"true\" during asynchronous loading state."
+      },
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329"
+    },
+    {
+      "componentName": "IconButton",
+      "sourceExport": "IconButton",
+      "category": "Action",
+      "figmaComponentSetName": "IconButton",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/IconButton/IconButton.tsx",
+      "propertiesCount": 7,
+      "properties": [
+        {
+          "figmaProperty": "Variant",
+          "type": "VARIANT",
+          "codeProp": "variant",
+          "allowedValues": [
+            "primary",
+            "secondary",
+            "subtle",
+            "ghost",
+            "danger"
+          ],
+          "defaultValue": "ghost",
+          "description": "Visual hierarchy style",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Square dimensions: sm=32px, md=40px, lg=48px",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "active",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state specimen (documentationState)",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Loading",
+          "type": "BOOLEAN",
+          "codeProp": "loading",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Asynchronous loading state",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled interaction state",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Icon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "icon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": "Icon / Settings",
+          "description": "Icon instance to render",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "AccessibleNameRequirement",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "aria-label | aria-labelledby mandatory"
+          ],
+          "defaultValue": "aria-label required",
+          "description": "Consumer MUST provide aria-label or aria-labelledby; no visible text.",
+          "sourceComponent": "IconButton",
+          "sourceFile": "src/components/IconButton/IconButton.tsx",
+          "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "rootContainer",
+        "iconSlot",
+        "loadingSpinner"
+      ],
+      "textStyleBindings": [],
+      "effectBindings": [
+        {
+          "role": "IconButton Flat Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Resting container"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 0,
+        "sampleTokens": []
+      },
+      "accessibility": {
+        "role": "button",
+        "accessibleNameRequirement": "MANDATORY: Consumer must supply either aria-label or aria-labelledby. Inner icon is aria-hidden.",
+        "keyboardNotes": "Enter and Space trigger onClick.",
+        "disabledSemantics": "disabled attribute and aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible 2px focus ring with 2px offset.",
+        "dynamicAnnouncementNotes": "aria-busy=\"true\" during loading state."
+      },
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9"
+    },
+    {
+      "componentName": "Input",
+      "sourceExport": "Input",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Input",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Input/Input.tsx",
+      "propertiesCount": 15,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Control height tier",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Type",
+          "type": "VARIANT",
+          "codeProp": "type",
+          "allowedValues": [
+            "text",
+            "email",
+            "password",
+            "search",
+            "tel",
+            "url",
+            "number"
+          ],
+          "defaultValue": "text",
+          "description": "HTML input type",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled",
+            "readonly"
+          ],
+          "defaultValue": "default",
+          "description": "Visual state specimen (documentationState)",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Validation",
+          "type": "VARIANT",
+          "codeProp": "invalid",
+          "allowedValues": [
+            "default",
+            "error"
+          ],
+          "defaultValue": "default",
+          "description": "Validation state",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control state",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Required",
+          "type": "BOOLEAN",
+          "codeProp": "required",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Required indicator and HTML constraint",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle field label",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Email Address"
+          ],
+          "defaultValue": "Email Address",
+          "description": "Visible label text",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHelperText",
+          "type": "BOOLEAN",
+          "codeProp": "helperText",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle helper description",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HelperText",
+          "type": "TEXT",
+          "codeProp": "helperText",
+          "allowedValues": [
+            "Enter corporate email."
+          ],
+          "defaultValue": "Enter corporate email.",
+          "description": "Helper text",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasErrorMessage",
+          "type": "BOOLEAN",
+          "codeProp": "errorMessage",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle error message",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ErrorMessage",
+          "type": "TEXT",
+          "codeProp": "errorMessage",
+          "allowedValues": [
+            "Invalid email format."
+          ],
+          "defaultValue": "Invalid email format.",
+          "description": "Error message text",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Placeholder",
+          "type": "TEXT",
+          "codeProp": "placeholder",
+          "allowedValues": [
+            "user@airdata.aero"
+          ],
+          "defaultValue": "user@airdata.aero",
+          "description": "Placeholder text",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Value",
+          "type": "TEXT",
+          "codeProp": "value",
+          "allowedValues": [
+            ""
+          ],
+          "defaultValue": "",
+          "description": "Current text input value",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "FieldShellComposition",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            "Composed with FieldShell layout"
+          ],
+          "defaultValue": "Internal FieldShell",
+          "description": "Composed with internal FieldShell without exposing private shell.",
+          "sourceComponent": "Input",
+          "sourceFile": "src/components/Input/Input.tsx",
+          "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+          "classification": "structuralComposition",
+          "documentationState": false
+        }
+      ],
+      "anatomy": [
+        "fieldShell",
+        "labelWrapper",
+        "labelText",
+        "requiredAsterisk",
+        "inputWrapper",
+        "nativeInput",
+        "helperText",
+        "errorMessage"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Input Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Field label"
+        },
+        {
+          "role": "Input Value",
+          "figmaTextStyle": "Typography / Body / Md",
+          "targetElement": "Input text value"
+        },
+        {
+          "role": "Input Helper & Error",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Helper and error text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Input Control Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Control border box"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 31,
+        "sampleTokens": [
+          "component.field-shell.error.text-color",
+          "component.field-shell.feedback-gap",
+          "component.field-shell.helper.text-color",
+          "component.field-shell.label-gap",
+          "component.field-shell.label.text-color"
+        ]
+      },
+      "accessibility": {
+        "role": "textbox",
+        "accessibleNameRequirement": "Visible label associated via htmlFor/id, or aria-label for non-visual labeling.",
+        "keyboardNotes": "Full keyboard editing; Tab to focus.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\" and tabIndex={-1}.",
+        "helperErrorRelationships": "aria-describedby links to helperText ID; aria-invalid=\"true\" and aria-errormessage link to error ID.",
+        "focusBehavior": "Visible 2px focus ring on control wrapper with 2px offset.",
+        "dynamicAnnouncementNotes": "Error messages announced via aria-errormessage association."
+      },
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39"
+    },
+    {
+      "componentName": "Textarea",
+      "sourceExport": "Textarea",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Textarea",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Textarea/Textarea.tsx",
+      "propertiesCount": 14,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Sizing tier",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Resize",
+          "type": "VARIANT",
+          "codeProp": "resize",
+          "allowedValues": [
+            "vertical",
+            "none",
+            "both",
+            "horizontal"
+          ],
+          "defaultValue": "vertical",
+          "description": "Resize handle capability",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled",
+            "readonly"
+          ],
+          "defaultValue": "default",
+          "description": "Visual state specimen (documentationState)",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Validation",
+          "type": "VARIANT",
+          "codeProp": "invalid",
+          "allowedValues": [
+            "default",
+            "error"
+          ],
+          "defaultValue": "default",
+          "description": "Validation status",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Required",
+          "type": "BOOLEAN",
+          "codeProp": "required",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Required indicator",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle label",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Flight Notes"
+          ],
+          "defaultValue": "Flight Notes",
+          "description": "Label string",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHelperText",
+          "type": "BOOLEAN",
+          "codeProp": "helperText",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle helper text",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HelperText",
+          "type": "TEXT",
+          "codeProp": "helperText",
+          "allowedValues": [
+            "Provide detailed remarks."
+          ],
+          "defaultValue": "Provide detailed remarks.",
+          "description": "Helper message",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasErrorMessage",
+          "type": "BOOLEAN",
+          "codeProp": "errorMessage",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle error",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ErrorMessage",
+          "type": "TEXT",
+          "codeProp": "errorMessage",
+          "allowedValues": [
+            "Flight notes required."
+          ],
+          "defaultValue": "Flight notes required.",
+          "description": "Error message",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Placeholder",
+          "type": "TEXT",
+          "codeProp": "placeholder",
+          "allowedValues": [
+            "Enter flight remarks..."
+          ],
+          "defaultValue": "Enter flight remarks...",
+          "description": "Placeholder",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "RowsGuidance",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": "rows",
+          "allowedValues": [
+            "number | default 3"
+          ],
+          "defaultValue": "3 rows baseline",
+          "description": "Code prop rows guides minimum height.",
+          "sourceComponent": "Textarea",
+          "sourceFile": "src/components/Textarea/Textarea.tsx",
+          "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "fieldShell",
+        "labelWrapper",
+        "labelText",
+        "requiredAsterisk",
+        "textareaWrapper",
+        "nativeTextarea",
+        "resizeHandle",
+        "helperText",
+        "errorMessage"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Textarea Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Field label"
+        },
+        {
+          "role": "Textarea Body",
+          "figmaTextStyle": "Typography / Body / Md",
+          "targetElement": "Textarea content"
+        },
+        {
+          "role": "Textarea Caption",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Helper and error text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Textarea Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Control border box"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 31,
+        "sampleTokens": [
+          "component.field-shell.error.text-color",
+          "component.field-shell.feedback-gap",
+          "component.field-shell.helper.text-color",
+          "component.field-shell.label-gap",
+          "component.field-shell.label.text-color"
+        ]
+      },
+      "accessibility": {
+        "role": "textbox",
+        "accessibleNameRequirement": "Visible label connected via htmlFor/id, or aria-label.",
+        "keyboardNotes": "Multiline text editing; Enter creates newline; Tab advances focus.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby and aria-errormessage connections.",
+        "focusBehavior": "Visible 2px focus ring with 2px offset.",
+        "dynamicAnnouncementNotes": "N/A"
+      },
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4"
+    },
+    {
+      "componentName": "Checkbox",
+      "sourceExport": "Checkbox",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Checkbox",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Checkbox/Checkbox.tsx",
+      "propertiesCount": 10,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Box size tier",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Checked",
+          "type": "BOOLEAN",
+          "codeProp": "checked",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Checked state",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Indeterminate",
+          "type": "BOOLEAN",
+          "codeProp": "indeterminate",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Partially selected mixed state",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state (documentationState)",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control state",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Invalid",
+          "type": "BOOLEAN",
+          "codeProp": "invalid",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Validation error state",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle label text",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Confirm pre-flight checklist"
+          ],
+          "defaultValue": "Confirm pre-flight checklist",
+          "description": "Visible label text",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHelperText",
+          "type": "BOOLEAN",
+          "codeProp": "helperText",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle helper text",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HelperText",
+          "type": "TEXT",
+          "codeProp": "helperText",
+          "allowedValues": [
+            "Applies to pilot-in-command."
+          ],
+          "defaultValue": "Applies to pilot-in-command.",
+          "description": "Helper description",
+          "sourceComponent": "Checkbox",
+          "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+          "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "selectionContainer",
+        "controlBox",
+        "checkGlyph",
+        "dashGlyph",
+        "labelWrapper",
+        "labelText",
+        "helperText"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Checkbox Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Selection label"
+        },
+        {
+          "role": "Checkbox Helper",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Auxiliary helper text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Checkbox Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Box stroke"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 35,
+        "sampleTokens": [
+          "component.checkbox.background.checked",
+          "component.checkbox.background.disabled",
+          "component.checkbox.background.disabled-checked",
+          "component.checkbox.background.indeterminate",
+          "component.checkbox.background.unchecked"
+        ]
+      },
+      "accessibility": {
+        "role": "checkbox",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory.",
+        "keyboardNotes": "Space toggles checked status.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper text.",
+        "focusBehavior": "Visible 2px focus ring around control box.",
+        "dynamicAnnouncementNotes": "Exposes aria-checked=\"mixed\" when indeterminate."
+      },
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89"
+    },
+    {
+      "componentName": "Radio",
+      "sourceExport": "Radio",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Radio",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Radio/Radio.tsx",
+      "propertiesCount": 9,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Ring size tier",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Selected",
+          "type": "BOOLEAN",
+          "codeProp": "checked",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Selected boolean state",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state (documentationState)",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle label text",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "IFR Flight Plan"
+          ],
+          "defaultValue": "IFR Flight Plan",
+          "description": "Radio option label",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHelperText",
+          "type": "BOOLEAN",
+          "codeProp": "helperText",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle helper text",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HelperText",
+          "type": "TEXT",
+          "codeProp": "helperText",
+          "allowedValues": [
+            "Instrument flight rules apply."
+          ],
+          "defaultValue": "Instrument flight rules apply.",
+          "description": "Helper text",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "GroupingRequirement",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": "name",
+          "allowedValues": [
+            "name prop mandatory"
+          ],
+          "defaultValue": "Radio grouping",
+          "description": "name prop required in code for mutual exclusivity.",
+          "sourceComponent": "Radio",
+          "sourceFile": "src/components/Radio/Radio.tsx",
+          "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "selectionContainer",
+        "outerRing",
+        "innerDot",
+        "labelWrapper",
+        "labelText",
+        "helperText"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Radio Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Radio label"
+        },
+        {
+          "role": "Radio Helper",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Radio helper"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Radio Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Ring"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 35,
+        "sampleTokens": [
+          "component.radio.background.checked",
+          "component.radio.background.disabled",
+          "component.radio.background.unchecked",
+          "component.radio.border-color.checked",
+          "component.radio.border-color.disabled"
+        ]
+      },
+      "accessibility": {
+        "role": "radio",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory.",
+        "keyboardNotes": "Arrow keys navigate mutually exclusive radio options within group; Space selects.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper description.",
+        "focusBehavior": "Visible 2px focus ring around outer circle.",
+        "dynamicAnnouncementNotes": "N/A"
+      },
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d"
+    },
+    {
+      "componentName": "Switch",
+      "sourceExport": "Switch",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Switch",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Switch/Switch.tsx",
+      "propertiesCount": 9,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Track size tier",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "On",
+          "type": "BOOLEAN",
+          "codeProp": "checked",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Active toggle state",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state (documentationState)",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Invalid",
+          "type": "BOOLEAN",
+          "codeProp": "invalid",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Validation error",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle label text",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Live ADS-B Broadcast"
+          ],
+          "defaultValue": "Live ADS-B Broadcast",
+          "description": "Setting label",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHelperText",
+          "type": "BOOLEAN",
+          "codeProp": "helperText",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle helper text",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HelperText",
+          "type": "TEXT",
+          "codeProp": "helperText",
+          "allowedValues": [
+            "Continuous beacon transponder."
+          ],
+          "defaultValue": "Continuous beacon transponder.",
+          "description": "Setting description",
+          "sourceComponent": "Switch",
+          "sourceFile": "src/components/Switch/Switch.tsx",
+          "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "selectionContainer",
+        "track",
+        "thumb",
+        "labelWrapper",
+        "labelText",
+        "helperText"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Switch Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Switch label"
+        },
+        {
+          "role": "Switch Helper",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Switch helper"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Switch Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Track and thumb"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 40,
+        "sampleTokens": [
+          "component.selection-shell.error.text-color",
+          "component.selection-shell.feedback-gap",
+          "component.selection-shell.gap.lg",
+          "component.selection-shell.gap.md",
+          "component.selection-shell.gap.sm"
+        ]
+      },
+      "accessibility": {
+        "role": "switch",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory.",
+        "keyboardNotes": "Space or Enter toggles state.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper text.",
+        "focusBehavior": "Visible 2px focus ring around track pill.",
+        "dynamicAnnouncementNotes": "aria-checked=\"true\" when on, \"false\" when off."
+      },
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9"
+    },
+    {
+      "componentName": "Select",
+      "sourceExport": "Select",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Select",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Select/Select.tsx",
+      "propertiesCount": 11,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Control height tier",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "State",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state (documentationState)",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Validation",
+          "type": "VARIANT",
+          "codeProp": "invalid",
+          "allowedValues": [
+            "default",
+            "error"
+          ],
+          "defaultValue": "default",
+          "description": "Validation status",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Required",
+          "type": "BOOLEAN",
+          "codeProp": "required",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Required indicator",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle label text",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Departure Airport"
+          ],
+          "defaultValue": "Departure Airport",
+          "description": "Label",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHelperText",
+          "type": "BOOLEAN",
+          "codeProp": "helperText",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle helper",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HelperText",
+          "type": "TEXT",
+          "codeProp": "helperText",
+          "allowedValues": [
+            "Select primary origin."
+          ],
+          "defaultValue": "Select primary origin.",
+          "description": "Helper text",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ValueText",
+          "type": "TEXT",
+          "codeProp": "value",
+          "allowedValues": [
+            "VVTS - Tan Son Nhat"
+          ],
+          "defaultValue": "VVTS - Tan Son Nhat",
+          "description": "Selected option text",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "NativeSelectNotice",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "Native select visual states only"
+          ],
+          "defaultValue": "Native OS dropdown",
+          "description": "Native select visual states only; no custom popup dropdown implied.",
+          "sourceComponent": "Select",
+          "sourceFile": "src/components/Select/Select.tsx",
+          "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "fieldShell",
+        "labelContainer",
+        "labelText",
+        "selectWrapper",
+        "nativeSelect",
+        "chevronIcon",
+        "helperText",
+        "errorMessage"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Select Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Field label"
+        },
+        {
+          "role": "Select Value",
+          "figmaTextStyle": "Typography / Body / Md",
+          "targetElement": "Selected value"
+        },
+        {
+          "role": "Select Helper",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Helper and error"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Select Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Control border box"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 39,
+        "sampleTokens": [
+          "component.field-shell.error.text-color",
+          "component.field-shell.feedback-gap",
+          "component.field-shell.helper.text-color",
+          "component.field-shell.label-gap",
+          "component.field-shell.label.text-color"
+        ]
+      },
+      "accessibility": {
+        "role": "combobox",
+        "accessibleNameRequirement": "Visible label associated via htmlFor/id, or aria-label.",
+        "keyboardNotes": "Arrow keys cycle options; Alt+Down opens native picker on Windows; Space/Enter commits.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper/error IDs.",
+        "focusBehavior": "Visible 2px focus ring around select wrapper.",
+        "dynamicAnnouncementNotes": "N/A (handled natively by OS/browser)"
+      },
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d"
+    },
+    {
+      "componentName": "Combobox",
+      "sourceExport": "Combobox",
+      "category": "Form Controls",
+      "figmaComponentSetName": "Combobox",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Combobox/Combobox.tsx",
+      "propertiesCount": 12,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Control height tier",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "PopupState",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "closed",
+            "open",
+            "disabled"
+          ],
+          "defaultValue": "closed",
+          "description": "Visual state of popup listbox (documentationState)",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Validation",
+          "type": "VARIANT",
+          "codeProp": "invalid",
+          "allowedValues": [
+            "default",
+            "error"
+          ],
+          "defaultValue": "default",
+          "description": "Validation status",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Required",
+          "type": "BOOLEAN",
+          "codeProp": "required",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Required indicator",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle label text",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Flight Route"
+          ],
+          "defaultValue": "Flight Route",
+          "description": "Field label",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Placeholder",
+          "type": "TEXT",
+          "codeProp": "placeholder",
+          "allowedValues": [
+            "Search route or waypoint..."
+          ],
+          "defaultValue": "Search route or waypoint...",
+          "description": "Placeholder",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Value",
+          "type": "TEXT",
+          "codeProp": "value",
+          "allowedValues": [
+            "W1 - Tan Son Nhat to Da Nang"
+          ],
+          "defaultValue": "W1 - Tan Son Nhat to Da Nang",
+          "description": "Selected value",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "EmptyText",
+          "type": "TEXT",
+          "codeProp": "emptyText",
+          "allowedValues": [
+            "Không tìm thấy kết quả"
+          ],
+          "defaultValue": "Không tìm thấy kết quả",
+          "description": "No results message",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ComboboxAnatomy",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            "Combobox / Input, Combobox / Popup, Combobox / Option"
+          ],
+          "defaultValue": "Composite anatomy",
+          "description": "Anatomy parts: Combobox / Input, Combobox / Popup, Combobox / Option.",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "structuralComposition",
+          "documentationState": false
+        },
+        {
+          "figmaProperty": "KeyboardBehavior",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "ArrowDown/Up, Enter, Escape, Home, End"
+          ],
+          "defaultValue": "W3C Combobox Pattern",
+          "description": "W3C ARIA Combobox 1.2 compliant keyboard interactions.",
+          "sourceComponent": "Combobox",
+          "sourceFile": "src/components/Combobox/Combobox.tsx",
+          "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "fieldShell",
+        "inputWrapper",
+        "inputControl",
+        "clearButton",
+        "chevronButton",
+        "popupListbox",
+        "optionItem",
+        "optionActive",
+        "optionSelected",
+        "emptyItem"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Combobox Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Field label"
+        },
+        {
+          "role": "Combobox Value & Options",
+          "figmaTextStyle": "Typography / Body / Md",
+          "targetElement": "Input text and listbox options"
+        },
+        {
+          "role": "Combobox Helper & Error",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Helper and error text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Combobox Input Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Input resting control"
+        },
+        {
+          "role": "Combobox Popup Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 2",
+          "targetElement": "Floating listbox container"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 70,
+        "sampleTokens": [
+          "component.combobox.background.default",
+          "component.combobox.background.disabled",
+          "component.combobox.border-color.default",
+          "component.combobox.border-color.disabled",
+          "component.combobox.border-color.hover"
+        ]
+      },
+      "accessibility": {
+        "role": "combobox",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory; linked via aria-labelledby.",
+        "keyboardNotes": "Down/Up arrows navigate options; Enter commits selection; Escape closes popup; Typing filters options.",
+        "disabledSemantics": "Disabled input and toggle trigger; sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper/error messages.",
+        "focusBehavior": "Visible 2px focus ring around input container; aria-activedescendant manages listbox focus.",
+        "dynamicAnnouncementNotes": "aria-expanded reflects open/closed state; aria-controls points to popup listbox ID."
+      },
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf"
+    },
+    {
+      "componentName": "Badge",
+      "sourceExport": "Badge",
+      "category": "Feedback",
+      "figmaComponentSetName": "Badge",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Badge/Badge.tsx",
+      "propertiesCount": 6,
+      "properties": [
+        {
+          "figmaProperty": "Variant",
+          "type": "VARIANT",
+          "codeProp": "variant",
+          "allowedValues": [
+            "neutral",
+            "brand",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "defaultValue": "neutral",
+          "description": "Semantic color family",
+          "sourceComponent": "Badge",
+          "sourceFile": "src/components/Badge/Badge.tsx",
+          "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Appearance",
+          "type": "VARIANT",
+          "codeProp": "appearance",
+          "allowedValues": [
+            "subtle",
+            "solid",
+            "outline"
+          ],
+          "defaultValue": "subtle",
+          "description": "Visual density treatment",
+          "sourceComponent": "Badge",
+          "sourceFile": "src/components/Badge/Badge.tsx",
+          "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md"
+          ],
+          "defaultValue": "md",
+          "description": "Padding and font size tier",
+          "sourceComponent": "Badge",
+          "sourceFile": "src/components/Badge/Badge.tsx",
+          "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Label",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Active"
+          ],
+          "defaultValue": "Active",
+          "description": "Badge textual label",
+          "sourceComponent": "Badge",
+          "sourceFile": "src/components/Badge/Badge.tsx",
+          "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasIcon",
+          "type": "BOOLEAN",
+          "codeProp": "icon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle leading icon",
+          "sourceComponent": "Badge",
+          "sourceFile": "src/components/Badge/Badge.tsx",
+          "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Icon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "icon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": null,
+          "description": "Leading icon component swap",
+          "sourceComponent": "Badge",
+          "sourceFile": "src/components/Badge/Badge.tsx",
+          "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "rootContainer",
+        "iconSlot",
+        "labelText"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Badge Sm Label",
+          "figmaTextStyle": "Typography / Label / Sm",
+          "targetElement": "Size sm badge label"
+        },
+        {
+          "role": "Badge Md Label",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Size md badge label"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Badge Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Container"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 68,
+        "sampleTokens": [
+          "component.badge.brand.outline.background",
+          "component.badge.brand.outline.border",
+          "component.badge.brand.outline.text",
+          "component.badge.brand.solid.background",
+          "component.badge.brand.solid.border"
+        ]
+      },
+      "accessibility": {
+        "role": "status",
+        "accessibleNameRequirement": "Text content conveys badge meaning. Standalone icons must be decorative.",
+        "keyboardNotes": "Non-interactive element by default.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "May be contained within live region when conveying dynamic state."
+      },
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da"
+    },
+    {
+      "componentName": "Alert",
+      "sourceExport": "Alert",
+      "category": "Feedback",
+      "figmaComponentSetName": "Alert",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Alert/Alert.tsx",
+      "propertiesCount": 8,
+      "properties": [
+        {
+          "figmaProperty": "Variant",
+          "type": "VARIANT",
+          "codeProp": "variant",
+          "allowedValues": [
+            "info",
+            "success",
+            "warning",
+            "error"
+          ],
+          "defaultValue": "info",
+          "description": "Semantic intent and severity tier",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasTitle",
+          "type": "BOOLEAN",
+          "codeProp": "title",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle alert title",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "TitleText",
+          "type": "TEXT",
+          "codeProp": "title",
+          "allowedValues": [
+            "System Notice"
+          ],
+          "defaultValue": "System Notice",
+          "description": "Heading title",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "DescriptionText",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Flight operations running normally."
+          ],
+          "defaultValue": "Flight operations running normally.",
+          "description": "Message body",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasIcon",
+          "type": "BOOLEAN",
+          "codeProp": "icon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle status icon",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Icon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "icon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": null,
+          "description": "Custom status icon swap",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasAction",
+          "type": "BOOLEAN",
+          "codeProp": "action",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle action element",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Action",
+          "type": "NESTED_INSTANCE",
+          "codeProp": "action",
+          "allowedValues": [
+            "Button"
+          ],
+          "defaultValue": null,
+          "description": "Action button component",
+          "sourceComponent": "Alert",
+          "sourceFile": "src/components/Alert/Alert.tsx",
+          "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "rootContainer",
+        "iconWrapper",
+        "contentWrapper",
+        "titleText",
+        "descriptionText",
+        "actionSlot"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Alert Title",
+          "figmaTextStyle": "Typography / Heading / Sm",
+          "targetElement": "Alert heading"
+        },
+        {
+          "role": "Alert Description",
+          "figmaTextStyle": "Typography / Body / Sm",
+          "targetElement": "Alert message"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Alert Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Container card"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 30,
+        "sampleTokens": [
+          "component.alert.body.font-size",
+          "component.alert.body.font-weight",
+          "component.alert.body.line-height",
+          "component.alert.dismiss.active-background",
+          "component.alert.dismiss.hover-background"
+        ]
+      },
+      "accessibility": {
+        "role": "ordinary container (default) | consumer opts into role=\"status\" (polite) or role=\"alert\" (assertive)",
+        "accessibleNameRequirement": "Title provides visible heading or accessible name.",
+        "keyboardNotes": "Action elements within alert are reachable via Tab sequence; dismiss button reachable if dismissible=true.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Does not steal focus.",
+        "dynamicAnnouncementNotes": "Default alert applies no live-region role to prevent over-announcing static content. Consumer explicitly provides role=\"status\" (polite) or role=\"alert\" (assertive) when dynamically announcing."
+      },
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595"
+    },
+    {
+      "componentName": "Spinner",
+      "sourceExport": "Spinner",
+      "category": "Feedback",
+      "figmaComponentSetName": "Spinner",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Spinner/Spinner.tsx",
+      "propertiesCount": 4,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Diameter and stroke weight tier",
+          "sourceComponent": "Spinner",
+          "sourceFile": "src/components/Spinner/Spinner.tsx",
+          "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle accessible text label",
+          "sourceComponent": "Spinner",
+          "sourceFile": "src/components/Spinner/Spinner.tsx",
+          "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Loading telemetry..."
+          ],
+          "defaultValue": "Loading telemetry...",
+          "description": "Accessible screen-reader loading label",
+          "sourceComponent": "Spinner",
+          "sourceFile": "src/components/Spinner/Spinner.tsx",
+          "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LiveRegionBehavior",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "role=\"status\" with label | aria-hidden when omitted"
+          ],
+          "defaultValue": "Polite live announcement",
+          "description": "When label is present, exposes live region role=\"status\"; marked aria-hidden when omitted.",
+          "sourceComponent": "Spinner",
+          "sourceFile": "src/components/Spinner/Spinner.tsx",
+          "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "rootContainer",
+        "svgTrack",
+        "svgIndicator",
+        "screenReaderLabel"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Spinner Label",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Auxiliary loading text"
+        }
+      ],
+      "effectBindings": [],
+      "tokenBindingsSummary": {
+        "totalTokens": 13,
+        "sampleTokens": [
+          "component.spinner.animation.duration",
+          "component.spinner.color.indicator",
+          "component.spinner.color.label",
+          "component.spinner.color.track",
+          "component.spinner.label.font-size"
+        ]
+      },
+      "accessibility": {
+        "role": "status",
+        "accessibleNameRequirement": "Label provides accessible text when standalone; marked aria-hidden=\"true\" inside buttons.",
+        "keyboardNotes": "Non-interactive indicator.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "Announces loading message politely through role=\"status\"."
+      },
+      "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9"
+    },
+    {
+      "componentName": "Progress",
+      "sourceExport": "Progress",
+      "category": "Feedback",
+      "figmaComponentSetName": "Progress",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Progress/Progress.tsx",
+      "propertiesCount": 6,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Track thickness tier",
+          "sourceComponent": "Progress",
+          "sourceFile": "src/components/Progress/Progress.tsx",
+          "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Variant",
+          "type": "VARIANT",
+          "codeProp": "variant",
+          "allowedValues": [
+            "brand",
+            "success",
+            "warning",
+            "error"
+          ],
+          "defaultValue": "brand",
+          "description": "Semantic color variant",
+          "sourceComponent": "Progress",
+          "sourceFile": "src/components/Progress/Progress.tsx",
+          "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Value",
+          "type": "TEXT",
+          "codeProp": "value",
+          "allowedValues": [
+            "65"
+          ],
+          "defaultValue": "65",
+          "description": "Completed percentage value (0-100)",
+          "sourceComponent": "Progress",
+          "sourceFile": "src/components/Progress/Progress.tsx",
+          "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ShowValue",
+          "type": "BOOLEAN",
+          "codeProp": "showValue",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Visibly display percentage text",
+          "sourceComponent": "Progress",
+          "sourceFile": "src/components/Progress/Progress.tsx",
+          "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasLabel",
+          "type": "BOOLEAN",
+          "codeProp": "label",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle descriptive label",
+          "sourceComponent": "Progress",
+          "sourceFile": "src/components/Progress/Progress.tsx",
+          "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "LabelText",
+          "type": "TEXT",
+          "codeProp": "label",
+          "allowedValues": [
+            "Route calculation"
+          ],
+          "defaultValue": "Route calculation",
+          "description": "Progress label text",
+          "sourceComponent": "Progress",
+          "sourceFile": "src/components/Progress/Progress.tsx",
+          "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "rootContainer",
+        "labelWrapper",
+        "labelText",
+        "percentageText",
+        "track",
+        "indicatorBar"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Progress Label",
+          "figmaTextStyle": "Typography / Label / Sm",
+          "targetElement": "Progress label"
+        },
+        {
+          "role": "Progress Value",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Percentage text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Progress Track Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Track"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 15,
+        "sampleTokens": [
+          "component.progress.fill.brand",
+          "component.progress.fill.error",
+          "component.progress.fill.success",
+          "component.progress.fill.warning",
+          "component.progress.label.font-size"
+        ]
+      },
+      "accessibility": {
+        "role": "progressbar",
+        "accessibleNameRequirement": "Label or aria-label mandatory.",
+        "keyboardNotes": "Non-interactive status bar.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "Exposes aria-valuenow, aria-valuemin=\"0\", and aria-valuemax=\"100\"."
+      },
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb"
+    },
+    {
+      "componentName": "Breadcrumb",
+      "sourceExport": "Breadcrumb",
+      "category": "Navigation",
+      "figmaComponentSetName": "Breadcrumb",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "propertiesCount": 7,
+      "properties": [
+        {
+          "figmaProperty": "ItemType",
+          "type": "VARIANT",
+          "codeProp": "current",
+          "allowedValues": [
+            "link",
+            "current"
+          ],
+          "defaultValue": "link",
+          "description": "Breadcrumb item role",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemLabel",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Flight Operations"
+          ],
+          "defaultValue": "Flight Operations",
+          "description": "Item text",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemHasIcon",
+          "type": "BOOLEAN",
+          "codeProp": "icon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle leading item icon",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemIcon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "icon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": null,
+          "description": "Leading icon",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasSeparator",
+          "type": "BOOLEAN",
+          "codeProp": "separator",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle separator",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Separator",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "separator",
+          "allowedValues": [
+            "Icon / ChevronDown"
+          ],
+          "defaultValue": "Icon / ChevronDown",
+          "description": "Separator glyph instance",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "AriaCurrentBehavior",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "aria-current=\"page\" on terminal item"
+          ],
+          "defaultValue": "Current page indicator",
+          "description": "Terminal current item receives aria-current=\"page\". Separators are aria-hidden.",
+          "sourceComponent": "Breadcrumb",
+          "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+          "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "navContainer",
+        "orderedList",
+        "listItem",
+        "linkElement",
+        "currentElement",
+        "separatorSlot"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Breadcrumb Item",
+          "figmaTextStyle": "Typography / Body / Sm",
+          "targetElement": "Breadcrumb navigation link"
+        }
+      ],
+      "effectBindings": [],
+      "tokenBindingsSummary": {
+        "totalTokens": 12,
+        "sampleTokens": [
+          "component.breadcrumb.current.color",
+          "component.breadcrumb.current.font-weight",
+          "component.breadcrumb.font-family",
+          "component.breadcrumb.font-size",
+          "component.breadcrumb.gap"
+        ]
+      },
+      "accessibility": {
+        "role": "navigation",
+        "accessibleNameRequirement": "aria-label=\"Breadcrumb\" on root <nav>.",
+        "keyboardNotes": "Interactive items reachable via Tab sequence.",
+        "disabledSemantics": "Terminal item is non-interactive current page.",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible focus ring on link items.",
+        "dynamicAnnouncementNotes": "aria-current=\"page\" identifies current location in hierarchy."
+      },
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88"
+    },
+    {
+      "componentName": "Tabs",
+      "sourceExport": "Tabs",
+      "category": "Navigation",
+      "figmaComponentSetName": "Tabs",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Tabs/Tabs.tsx",
+      "propertiesCount": 9,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Tab trigger height tier",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Orientation",
+          "type": "VARIANT",
+          "codeProp": "orientation",
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ],
+          "defaultValue": "horizontal",
+          "description": "Layout orientation",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemState",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "active",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Visual state of tab trigger (documentationState)",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemSelected",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Selected tab state specimen (documentationState)",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemDisabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled tab state",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemLabel",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Telemetry"
+          ],
+          "defaultValue": "Telemetry",
+          "description": "Tab title text",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemHasIcon",
+          "type": "BOOLEAN",
+          "codeProp": "icon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle tab icon",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemIcon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "icon",
+          "allowedValues": [
+            "Icon / *"
+          ],
+          "defaultValue": null,
+          "description": "Tab icon component",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "KeyboardNavigation",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "ArrowLeft/Right or Up/Down, Home, End"
+          ],
+          "defaultValue": "W3C Tab pattern",
+          "description": "W3C ARIA Tabs pattern: Arrow keys navigate; Home/End jump.",
+          "sourceComponent": "Tabs",
+          "sourceFile": "src/components/Tabs/Tabs.tsx",
+          "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "tabsRoot",
+        "tabsList",
+        "tabsTrigger",
+        "activeIndicator",
+        "tabsPanel"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Tabs Sm Trigger",
+          "figmaTextStyle": "Typography / Label / Sm",
+          "targetElement": "Size sm trigger"
+        },
+        {
+          "role": "Tabs Md Trigger",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Size md trigger"
+        },
+        {
+          "role": "Tabs Lg Trigger",
+          "figmaTextStyle": "Typography / Label / Lg",
+          "targetElement": "Size lg trigger"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Tabs Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Tabs list"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 31,
+        "sampleTokens": [
+          "component.tabs.font-family",
+          "component.tabs.indicator.color",
+          "component.tabs.indicator.thickness",
+          "component.tabs.list.border-color",
+          "component.tabs.list.border-width"
+        ]
+      },
+      "accessibility": {
+        "role": "tablist / tab / tabpanel",
+        "accessibleNameRequirement": "TabsList requires aria-label.",
+        "keyboardNotes": "Horizontal: Left/Right arrows navigate. Vertical: Up/Down arrows navigate. Home/End jumps to first/last tab. Space/Enter activates.",
+        "disabledSemantics": "Disabled triggers have aria-disabled=\"true\" and tabIndex={-1}.",
+        "helperErrorRelationships": "aria-controls links trigger to corresponding panel ID; aria-labelledby links panel to trigger ID.",
+        "focusBehavior": "Selected tab receives tabIndex={0}; inactive tabs receive tabIndex={-1}.",
+        "dynamicAnnouncementNotes": "aria-selected=\"true\" on active trigger."
+      },
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1"
+    },
+    {
+      "componentName": "Pagination",
+      "sourceExport": "Pagination",
+      "category": "Navigation",
+      "figmaComponentSetName": "Pagination",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Pagination/Pagination.tsx",
+      "propertiesCount": 5,
+      "properties": [
+        {
+          "figmaProperty": "ItemType",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "page",
+            "current",
+            "ellipsis",
+            "previous",
+            "next"
+          ],
+          "defaultValue": "page",
+          "description": "Pagination button role (documentationState)",
+          "sourceComponent": "Pagination",
+          "sourceFile": "src/components/Pagination/Pagination.tsx",
+          "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemState",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive visual state (documentationState)",
+          "sourceComponent": "Pagination",
+          "sourceFile": "src/components/Pagination/Pagination.tsx",
+          "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled control state",
+          "sourceComponent": "Pagination",
+          "sourceFile": "src/components/Pagination/Pagination.tsx",
+          "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "PageNumber",
+          "type": "TEXT",
+          "codeProp": "page",
+          "allowedValues": [
+            "1"
+          ],
+          "defaultValue": "1",
+          "description": "Numbered page text",
+          "sourceComponent": "Pagination",
+          "sourceFile": "src/components/Pagination/Pagination.tsx",
+          "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "PaginationAnatomy",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            "Bounded pagination bar composition"
+          ],
+          "defaultValue": "Structural bar",
+          "description": "Composite pagination bar: previous, pages, ellipsis, next. Avoids Cartesian variant explosion.",
+          "sourceComponent": "Pagination",
+          "sourceFile": "src/components/Pagination/Pagination.tsx",
+          "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+          "classification": "structuralComposition",
+          "documentationState": false
+        }
+      ],
+      "anatomy": [
+        "navContainer",
+        "paginationList",
+        "prevButton",
+        "pageButton",
+        "currentButton",
+        "ellipsisItem",
+        "nextButton"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Pagination Item",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Page button text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Pagination Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Page button"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 22,
+        "sampleTokens": [
+          "component.pagination.ellipsis.color",
+          "component.pagination.ellipsis.size",
+          "component.pagination.focus-ring",
+          "component.pagination.font-family",
+          "component.pagination.font-size"
+        ]
+      },
+      "accessibility": {
+        "role": "navigation",
+        "accessibleNameRequirement": "aria-label=\"Pagination Navigation\" on root <nav>.",
+        "keyboardNotes": "Tab advances between page buttons; Enter/Space selects page.",
+        "disabledSemantics": "Previous/Next buttons disabled at boundaries with aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible 2px focus ring on each interactive button.",
+        "dynamicAnnouncementNotes": "aria-current=\"page\" on active current page button."
+      },
+      "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c"
+    },
+    {
+      "componentName": "Tooltip",
+      "sourceExport": "Tooltip",
+      "category": "Overlays",
+      "figmaComponentSetName": "Tooltip",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Tooltip/Tooltip.tsx",
+      "propertiesCount": 5,
+      "properties": [
+        {
+          "figmaProperty": "Side",
+          "type": "VARIANT",
+          "codeProp": "side",
+          "allowedValues": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "defaultValue": "top",
+          "description": "Placement direction",
+          "sourceComponent": "Tooltip",
+          "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+          "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Align",
+          "type": "VARIANT",
+          "codeProp": "align",
+          "allowedValues": [
+            "start",
+            "center",
+            "end"
+          ],
+          "defaultValue": "center",
+          "description": "Cross-axis alignment",
+          "sourceComponent": "Tooltip",
+          "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+          "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Open",
+          "type": "BOOLEAN",
+          "codeProp": "open",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Open display state",
+          "sourceComponent": "Tooltip",
+          "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+          "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ContentText",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Flight status details"
+          ],
+          "defaultValue": "Flight status details",
+          "description": "Tooltip message text",
+          "sourceComponent": "Tooltip",
+          "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+          "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "TriggerContext",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "TooltipTrigger wraps interactive target"
+          ],
+          "defaultValue": "Trigger association",
+          "description": "TooltipTrigger wraps focusable element; aria-describedby connects trigger to tooltip ID.",
+          "sourceComponent": "Tooltip",
+          "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+          "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "triggerSlot",
+        "floatingContainer",
+        "contentBox",
+        "arrowGlyph"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Tooltip Content",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Tooltip bubble text"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Tooltip Floating Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 2",
+          "targetElement": "Tooltip floating container"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 14,
+        "sampleTokens": [
+          "component.tooltip.background",
+          "component.tooltip.color",
+          "component.tooltip.duration",
+          "component.tooltip.easing",
+          "component.tooltip.elevation"
+        ]
+      },
+      "accessibility": {
+        "role": "tooltip",
+        "accessibleNameRequirement": "Tooltip content provides auxiliary description for associated trigger.",
+        "keyboardNotes": "Escape dismisses open tooltip immediately. Appears on trigger focus without requiring pointer.",
+        "disabledSemantics": "Tooltip suppressed when disabled prop is set.",
+        "helperErrorRelationships": "aria-describedby on trigger links to tooltip content ID while open.",
+        "focusBehavior": "No focus trap. Tooltip bubble is decorative/non-interactive and never steals focus.",
+        "dynamicAnnouncementNotes": "Politely described to screen readers via aria-describedby while open."
+      },
+      "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e"
+    },
+    {
+      "componentName": "Popover",
+      "sourceExport": "Popover",
+      "category": "Overlays",
+      "figmaComponentSetName": "Popover",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Popover/Popover.tsx",
+      "propertiesCount": 5,
+      "properties": [
+        {
+          "figmaProperty": "Side",
+          "type": "VARIANT",
+          "codeProp": "side",
+          "allowedValues": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "defaultValue": "bottom",
+          "description": "Placement side",
+          "sourceComponent": "Popover",
+          "sourceFile": "src/components/Popover/Popover.tsx",
+          "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Align",
+          "type": "VARIANT",
+          "codeProp": "align",
+          "allowedValues": [
+            "start",
+            "center",
+            "end"
+          ],
+          "defaultValue": "start",
+          "description": "Placement alignment",
+          "sourceComponent": "Popover",
+          "sourceFile": "src/components/Popover/Popover.tsx",
+          "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Open",
+          "type": "BOOLEAN",
+          "codeProp": "open",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Open visual state",
+          "sourceComponent": "Popover",
+          "sourceFile": "src/components/Popover/Popover.tsx",
+          "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasContentSlot",
+          "type": "BOOLEAN",
+          "codeProp": "children",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle content slot visibility",
+          "sourceComponent": "Popover",
+          "sourceFile": "src/components/Popover/Popover.tsx",
+          "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "BehaviorContract",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "Generic floating surface; Escape dismisses"
+          ],
+          "defaultValue": "Generic popover",
+          "description": "Generic floating surface without automatic dialog semantics; Escape dismisses.",
+          "sourceComponent": "Popover",
+          "sourceFile": "src/components/Popover/Popover.tsx",
+          "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "triggerSlot",
+        "floatingContainer",
+        "contentSlot",
+        "arrowGlyph"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Popover Body",
+          "figmaTextStyle": "Typography / Body / Sm",
+          "targetElement": "Content slot default typography"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Popover Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 2",
+          "targetElement": "Floating surface"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 13,
+        "sampleTokens": [
+          "component.popover.background",
+          "component.popover.border-color",
+          "component.popover.border-width",
+          "component.popover.color",
+          "component.popover.duration"
+        ]
+      },
+      "accessibility": {
+        "role": "generic floating container (or dialog if role=\"dialog\" passed)",
+        "accessibleNameRequirement": "When role=\"dialog\" supplied by consumer, aria-label or aria-labelledby is mandatory.",
+        "keyboardNotes": "Escape closes popover and restores focus to trigger. Outside pointer dismiss closes popover without forced focus restoration.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "aria-controls links trigger to popover container.",
+        "focusBehavior": "Outside pointer close: no forced focus restoration. Escape key: close and restore focus to trigger. Internal content navigable via Tab.",
+        "dynamicAnnouncementNotes": "aria-expanded reflects open/closed state on trigger."
+      },
+      "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff"
+    },
+    {
+      "componentName": "Menu",
+      "sourceExport": "Menu",
+      "category": "Overlays",
+      "figmaComponentSetName": "Menu",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Menu/Menu.tsx",
+      "propertiesCount": 10,
+      "properties": [
+        {
+          "figmaProperty": "ItemType",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "item",
+            "separator",
+            "label"
+          ],
+          "defaultValue": "item",
+          "description": "Menu row role (documentationState)",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemState",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ],
+          "defaultValue": "default",
+          "description": "Interactive row state (documentationState)",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Destructive",
+          "type": "BOOLEAN",
+          "codeProp": "destructive",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Destructive red action",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Disabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled item",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ItemLabel",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Export Flight Log"
+          ],
+          "defaultValue": "Export Flight Log",
+          "description": "Menu item label",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasIcon",
+          "type": "BOOLEAN",
+          "codeProp": "icon",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Toggle leading icon",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Icon",
+          "type": "INSTANCE_SWAP",
+          "codeProp": "icon",
+          "allowedValues": [
+            "Icon / Download"
+          ],
+          "defaultValue": "Icon / Download",
+          "description": "Leading icon",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasShortcut",
+          "type": "BOOLEAN",
+          "codeProp": "shortcut",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Toggle shortcut text",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "ShortcutText",
+          "type": "TEXT",
+          "codeProp": "shortcut",
+          "allowedValues": [
+            "⌘E"
+          ],
+          "defaultValue": "⌘E",
+          "description": "Shortcut glyph string",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "KeyboardBehavior",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "ArrowDown/Up, Enter, Space, Escape, Home, End"
+          ],
+          "defaultValue": "W3C Menu pattern",
+          "description": "Arrow keys cycle items; Enter/Space selects; Escape dismisses.",
+          "sourceComponent": "Menu",
+          "sourceFile": "src/components/Menu/Menu.tsx",
+          "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "triggerSlot",
+        "menuContainer",
+        "menuItem",
+        "itemIcon",
+        "itemLabel",
+        "itemShortcut",
+        "menuSeparator",
+        "menuLabel"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Menu Item",
+          "figmaTextStyle": "Typography / Body / Sm",
+          "targetElement": "Menu item label"
+        },
+        {
+          "role": "Menu Label",
+          "figmaTextStyle": "Typography / Label / Sm",
+          "targetElement": "Section label"
+        },
+        {
+          "role": "Menu Shortcut",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Shortcut accelerator"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Menu Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 2",
+          "targetElement": "Dropdown surface"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 31,
+        "sampleTokens": [
+          "component.menu.background",
+          "component.menu.border-color",
+          "component.menu.border-width",
+          "component.menu.duration",
+          "component.menu.easing"
+        ]
+      },
+      "accessibility": {
+        "role": "menu / menuitem",
+        "accessibleNameRequirement": "Menu content items convey explicit action name.",
+        "keyboardNotes": "Down/Up arrows cycle through enabled menu items with roving tabindex; Home/End jumps to first/last; Enter/Space activates; Escape closes menu and restores focus to trigger.",
+        "disabledSemantics": "Disabled items have aria-disabled=\"true\" and are skipped in keyboard navigation.",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Outside pointer: close without stealing focus. Escape: close and restore focus to trigger. Item selection: close and restore focus to trigger.",
+        "dynamicAnnouncementNotes": "aria-expanded reflects menu visibility on trigger."
+      },
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d"
+    },
+    {
+      "componentName": "Dialog",
+      "sourceExport": "Dialog",
+      "category": "Overlays",
+      "figmaComponentSetName": "Dialog",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Dialog/Dialog.tsx",
+      "propertiesCount": 8,
+      "properties": [
+        {
+          "figmaProperty": "Open",
+          "type": "BOOLEAN",
+          "codeProp": "open",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Dialog modal open state",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasHeader",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Structural composition: header container",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "structuralComposition",
+          "documentationState": false
+        },
+        {
+          "figmaProperty": "TitleText",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Update Waypoint Coordinate"
+          ],
+          "defaultValue": "Update Waypoint Coordinate",
+          "description": "Dialog title",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasDescription",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Structural composition: description container",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "structuralComposition",
+          "documentationState": false
+        },
+        {
+          "figmaProperty": "DescriptionText",
+          "type": "TEXT",
+          "codeProp": "children",
+          "allowedValues": [
+            "Adjusting coordinates will re-sequence downstream navigation points."
+          ],
+          "defaultValue": "Adjusting coordinates will re-sequence downstream navigation points.",
+          "description": "Dialog description",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasFooter",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Structural composition: action footer",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "structuralComposition",
+          "documentationState": false
+        },
+        {
+          "figmaProperty": "HasCloseButton",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Structural composition: close icon button",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "structuralComposition",
+          "documentationState": false
+        },
+        {
+          "figmaProperty": "ModalBehavior",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "allowedValues": [
+            "Focus trap, Escape dismiss, Scrim click-dismiss"
+          ],
+          "defaultValue": "Accessible modal dialog",
+          "description": "Focus trapped within dialog; Escape key closes; Scrim backdrop disables page scrolling.",
+          "sourceComponent": "Dialog",
+          "sourceFile": "src/components/Dialog/Dialog.tsx",
+          "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "scrimBackdrop",
+        "dialogContainer",
+        "dialogHeader",
+        "dialogTitle",
+        "dialogDescription",
+        "dialogCloseButton",
+        "dialogBody",
+        "dialogFooter"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Dialog Title",
+          "figmaTextStyle": "Typography / Heading / Lg",
+          "targetElement": "Dialog modal title"
+        },
+        {
+          "role": "Dialog Description & Body",
+          "figmaTextStyle": "Typography / Body / Md",
+          "targetElement": "Dialog description and body content"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Dialog Modal Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 3",
+          "targetElement": "Modal dialog container"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 23,
+        "sampleTokens": [
+          "component.dialog.backdrop-background",
+          "component.dialog.backdrop-layer",
+          "component.dialog.background",
+          "component.dialog.border-color",
+          "component.dialog.border-width"
+        ]
+      },
+      "accessibility": {
+        "role": "dialog",
+        "accessibleNameRequirement": "MANDATORY: DialogContent requires accessible name via DialogTitle, aria-label, or aria-labelledby; warns in development if missing.",
+        "keyboardNotes": "Tab is trapped within dialog content; Escape dismisses modal (when closeOnEscape=true).",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "aria-labelledby points to DialogTitle; aria-describedby points to DialogDescription.",
+        "focusBehavior": "Focus trap active while open; initial focus moves to initialFocusRef or first interactive element; focus restored to trigger on dismiss.",
+        "dynamicAnnouncementNotes": "Renders aria-modal=\"true\"; screen readers announce dialog title upon opening; background scroll locked."
+      },
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0"
+    },
+    {
+      "componentName": "Table",
+      "sourceExport": "Table",
+      "category": "Data Display",
+      "figmaComponentSetName": "Table",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/Table/Table.tsx",
+      "propertiesCount": 11,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Table dimension tier",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Density",
+          "type": "VARIANT",
+          "codeProp": "density",
+          "allowedValues": [
+            "compact",
+            "comfortable"
+          ],
+          "defaultValue": "comfortable",
+          "description": "Row density determining cell padding and minimum row height",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Striped",
+          "type": "BOOLEAN",
+          "codeProp": "striped",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Alternating row background shading",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Hoverable",
+          "type": "BOOLEAN",
+          "codeProp": "hoverable",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Row highlight on hover",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "StickyHeader",
+          "type": "BOOLEAN",
+          "codeProp": "stickyHeader",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Sticky header row positioning",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "CellAlignment",
+          "type": "VARIANT",
+          "codeProp": "align",
+          "allowedValues": [
+            "left",
+            "center",
+            "right"
+          ],
+          "defaultValue": "left",
+          "description": "Content alignment",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "RowSelected",
+          "type": "BOOLEAN",
+          "codeProp": "selected",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Selected row highlighting",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "RowDisabled",
+          "type": "BOOLEAN",
+          "codeProp": "disabled",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Disabled row state",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "SortableHead",
+          "type": "BOOLEAN",
+          "codeProp": "sortable",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Sortable column header trigger",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "SortDirection",
+          "type": "VARIANT",
+          "codeProp": "sortDirection",
+          "allowedValues": [
+            "asc",
+            "desc",
+            "none"
+          ],
+          "defaultValue": "none",
+          "description": "Current sort direction",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "TableAnatomy",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            "Container, Header, Body, Row, Head, Cell, Footer, Caption"
+          ],
+          "defaultValue": "Structural table blocks",
+          "description": "Structural blocks: TableContainer, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableCaption.",
+          "sourceComponent": "Table",
+          "sourceFile": "src/components/Table/Table.tsx",
+          "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+          "classification": "structuralComposition",
+          "documentationState": false
+        }
+      ],
+      "anatomy": [
+        "tableContainer",
+        "tableRoot",
+        "tableCaption",
+        "tableHeader",
+        "tableHeadCell",
+        "sortButton",
+        "sortIcon",
+        "tableBody",
+        "tableRow",
+        "tableCell",
+        "tableFooter"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "Table Head",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Column header text"
+        },
+        {
+          "role": "Table Body Cell",
+          "figmaTextStyle": "Typography / Body / Sm",
+          "targetElement": "Data row text"
+        },
+        {
+          "role": "Table Caption",
+          "figmaTextStyle": "Typography / Caption",
+          "targetElement": "Table caption"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "Table Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Table resting container"
+        },
+        {
+          "role": "Sticky Header Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 1",
+          "targetElement": "Sticky table header"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 22,
+        "sampleTokens": [
+          "component.table.border-color",
+          "component.table.border-subtle",
+          "component.table.cell.padding-comfortable-x",
+          "component.table.cell.padding-comfortable-y",
+          "component.table.cell.padding-compact-x"
+        ]
+      },
+      "accessibility": {
+        "role": "table",
+        "accessibleNameRequirement": "Table caption, aria-label, or aria-labelledby provides accessible name for table.",
+        "keyboardNotes": "Sortable headers reachable and activatable via Tab and Space/Enter. Scrollable table container reachable via Tab if scrollableRegion=true.",
+        "disabledSemantics": "Disabled row sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible focus ring on sort buttons and interactive table cells.",
+        "dynamicAnnouncementNotes": "aria-sort=\"ascending\" | \"descending\" | \"none\" on sortable headers."
+      },
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514"
+    },
+    {
+      "componentName": "DataTable",
+      "sourceExport": "DataTable",
+      "category": "Data Display",
+      "figmaComponentSetName": "DataTable",
+      "componentSetStrategy": "Structural Composition",
+      "sourcePath": "src/components/DataTable/DataTable.tsx",
+      "propertiesCount": 13,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "md",
+          "description": "Sizing tier",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Density",
+          "type": "VARIANT",
+          "codeProp": "density",
+          "allowedValues": [
+            "compact",
+            "comfortable"
+          ],
+          "defaultValue": "comfortable",
+          "description": "Row density determining cell padding and minimum row height",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Striped",
+          "type": "BOOLEAN",
+          "codeProp": "striped",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Alternating row background shading",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Hoverable",
+          "type": "BOOLEAN",
+          "codeProp": "hoverable",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Row hover highlight",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "StickyHeader",
+          "type": "BOOLEAN",
+          "codeProp": "stickyHeader",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Sticky header pinning",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Selectable",
+          "type": "BOOLEAN",
+          "codeProp": "selectable",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Checkbox row selection",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Loading",
+          "type": "BOOLEAN",
+          "codeProp": "loading",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Loading skeleton state",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "SortMode",
+          "type": "VARIANT",
+          "codeProp": "sortMode",
+          "allowedValues": [
+            "client",
+            "server"
+          ],
+          "defaultValue": "client",
+          "description": "Client-side in-memory sort or server-side delegation",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "SortVisualState",
+          "type": "VARIANT",
+          "codeProp": null,
+          "documentationState": true,
+          "allowedValues": [
+            "none",
+            "ascending",
+            "descending"
+          ],
+          "defaultValue": "none",
+          "description": "Visual sort indicator specimen on column header (documentationState; code configured via sorting/defaultSorting/onSortingChange)",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "documentationState",
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "EmptyState",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "documentationState": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Visual state specimen rendering empty state illustration/message (documentationState; code accepts emptyState: ReactNode)",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "documentationState",
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "HasPagination",
+          "type": "BOOLEAN",
+          "codeProp": null,
+          "documentationState": true,
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Visual inclusion of pagination footer (documentationState; code configured via page/pageSize/totalItems/onPageChange)",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "documentationState",
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "PaginationProps",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "documentationState": true,
+          "allowedValues": [
+            "page, pageSize, totalItems, onPageChange"
+          ],
+          "defaultValue": "page/pageSize/totalItems/onPageChange",
+          "description": "Pagination contract: active page (1-indexed), pageSize, totalItems, and onPageChange handler.",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "documentationState",
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "StructuralComposition",
+          "type": "DOCUMENTATION_ONLY",
+          "codeProp": null,
+          "structuralComposition": true,
+          "allowedValues": [
+            "Structural composition, NOT a Cartesian variant matrix"
+          ],
+          "defaultValue": "Structural composition",
+          "description": "DataTable is composed of Table building blocks without Cartesian variant explosion. Virtualization, resizing, reordering, inline editing, grouped headers, tree grids, pivoting, and multi-sort are out of scope (Phase 02J contract).",
+          "sourceComponent": "DataTable",
+          "sourceFile": "src/components/DataTable/DataTable.tsx",
+          "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+          "classification": "structuralComposition",
+          "documentationState": false
+        }
+      ],
+      "anatomy": [
+        "container",
+        "tableHeader",
+        "selectAllCheckbox",
+        "sortableHeaderCell",
+        "bodyRow",
+        "selectionCheckboxCell",
+        "bodyDataCell",
+        "loadingSkeletonRow",
+        "emptyStateBox",
+        "paginationFooter"
+      ],
+      "textStyleBindings": [
+        {
+          "role": "DataTable Header",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Column header cell"
+        },
+        {
+          "role": "DataTable Body Cell",
+          "figmaTextStyle": "Typography / Body / Sm",
+          "targetElement": "Data row cell"
+        },
+        {
+          "role": "DataTable Footer",
+          "figmaTextStyle": "Typography / Label / Md",
+          "targetElement": "Pagination footer controls"
+        }
+      ],
+      "effectBindings": [
+        {
+          "role": "DataTable Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 0",
+          "targetElement": "Root container"
+        },
+        {
+          "role": "DataTable Sticky Header Elevation",
+          "figmaEffectStyle": "Effect / Elevation / 1",
+          "targetElement": "Sticky header"
+        }
+      ],
+      "tokenBindingsSummary": {
+        "totalTokens": 22,
+        "sampleTokens": [
+          "component.table.border-color",
+          "component.table.border-subtle",
+          "component.table.cell.padding-comfortable-x",
+          "component.table.cell.padding-comfortable-y",
+          "component.table.cell.padding-compact-x"
+        ]
+      },
+      "accessibility": {
+        "role": "grid / table",
+        "accessibleNameRequirement": "caption, captionSrOnly, or aria-label mandatory.",
+        "keyboardNotes": "Tab navigates sorting buttons, row selection checkboxes, and pagination controls.",
+        "disabledSemantics": "isRowSelectable predicate disables specific row checkboxes with aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible focus ring on interactive cells.",
+        "dynamicAnnouncementNotes": "aria-busy=\"true\" during loading; aria-sort on active sort columns."
+      },
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf"
+    },
+    {
+      "componentName": "Icon",
+      "sourceExport": "Icon",
+      "category": "Iconography",
+      "figmaComponentSetName": "Icon",
+      "componentSetStrategy": "Variant Component Set",
+      "sourcePath": "src/components/Icon/Icon.tsx",
+      "propertiesCount": 6,
+      "properties": [
+        {
+          "figmaProperty": "Size",
+          "type": "VARIANT",
+          "codeProp": "size",
+          "allowedValues": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "defaultValue": "md",
+          "description": "Pixel size tier: xs=12px, sm=16px, md=20px, lg=24px, xl=32px",
+          "sourceComponent": "Icon",
+          "sourceFile": "src/components/Icon/Icon.tsx",
+          "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Tone",
+          "type": "VARIANT",
+          "codeProp": "tone",
+          "allowedValues": [
+            "default",
+            "muted",
+            "brand",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "defaultValue": "default",
+          "description": "Semantic color tone",
+          "sourceComponent": "Icon",
+          "sourceFile": "src/components/Icon/Icon.tsx",
+          "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Accent",
+          "type": "BOOLEAN",
+          "codeProp": "accent",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": false,
+          "description": "Dual-tone brand green accent layer. ENFORCED: Permitted on Signature icons only!",
+          "sourceComponent": "Icon",
+          "sourceFile": "src/components/Icon/Icon.tsx",
+          "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Decorative",
+          "type": "BOOLEAN",
+          "codeProp": "decorative",
+          "allowedValues": [
+            false,
+            true
+          ],
+          "defaultValue": true,
+          "description": "Decorative icon applies aria-hidden=\"true\"",
+          "sourceComponent": "Icon",
+          "sourceFile": "src/components/Icon/Icon.tsx",
+          "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "AccessibleTitle",
+          "type": "TEXT",
+          "codeProp": "title",
+          "allowedValues": [
+            ""
+          ],
+          "defaultValue": "",
+          "description": "Accessible tooltip/title for non-decorative icons",
+          "sourceComponent": "Icon",
+          "sourceFile": "src/components/Icon/Icon.tsx",
+          "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
+          "classification": "codeProp",
+          "documentationState": false,
+          "structuralComposition": false
+        },
+        {
+          "figmaProperty": "Glyph",
+          "type": "VARIANT",
+          "codeProp": null,
+          "allowedValues": [
+            "Home",
+            "Search",
+            "User",
+            "Settings",
+            "Calendar",
+            "Bell",
+            "Download",
+            "Upload",
+            "Edit",
+            "Delete",
+            "Check",
+            "Close",
+            "ChevronDown",
+            "MoreHorizontal",
+            "Aircraft",
+            "Airport",
+            "Route",
+            "Map",
+            "Radar",
+            "FlightAnalytics",
+            "Warning",
+            "Info",
+            "Success",
+            "Error",
+            "SortNeutral",
+            "SortAscending",
+            "SortDescending"
+          ],
+          "defaultValue": "Home",
+          "description": "One of the 27 seed icon glyphs (documentationState)",
+          "sourceComponent": "Icon",
+          "sourceFile": "src/components/Icon/Icon.tsx",
+          "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
+          "classification": "documentationState",
+          "documentationState": true,
+          "structuralComposition": false
+        }
+      ],
+      "anatomy": [
+        "svgRoot",
+        "basePath",
+        "signatureAccentPath"
+      ],
+      "textStyleBindings": [],
+      "effectBindings": [],
+      "tokenBindingsSummary": {
+        "totalTokens": 14,
+        "sampleTokens": [
+          "component.icon.accent",
+          "component.icon.color.brand",
+          "component.icon.color.default",
+          "component.icon.color.error",
+          "component.icon.color.info"
+        ]
+      },
+      "accessibility": {
+        "role": "img (when non-decorative) | presentation/hidden (decorative)",
+        "accessibleNameRequirement": "Decorative by default (aria-hidden=\"true\"). Standalone non-decorative icons must supply title or aria-label.",
+        "keyboardNotes": "Non-interactive; focusable=\"false\" on svg root.",
+        "disabledSemantics": "Inherits disabled styling from parent container.",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "Accessible name announced when non-decorative."
+      },
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa"
+    }
+  ]
+}

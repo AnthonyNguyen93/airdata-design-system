@@ -1,0 +1,718 @@
+{
+  "$schema": "https://airdata.design/schema/figma-variants-v1.json",
+  "version": "0.1.0",
+  "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+  "variantExplosionRule": {
+    "policy": "Controlled representative matrix design; maximum 120 combinations per variant set; structural composition for complex containers.",
+    "enforced": true
+  },
+  "components": [
+    {
+      "componentName": "Button",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Variant",
+          "allowedValues": [
+            "primary",
+            "secondary",
+            "subtle",
+            "ghost",
+            "danger"
+          ]
+        },
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "active",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 5,
+      "controlledVariantCount": 75,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "IconButton",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Variant",
+          "allowedValues": [
+            "primary",
+            "secondary",
+            "subtle",
+            "ghost",
+            "danger"
+          ]
+        },
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "active",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 2,
+      "controlledVariantCount": 75,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Input",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "Type",
+          "allowedValues": [
+            "text",
+            "email",
+            "password",
+            "search",
+            "tel",
+            "url",
+            "number"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled",
+            "readonly"
+          ]
+        },
+        {
+          "name": "Validation",
+          "allowedValues": [
+            "default",
+            "error"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 5,
+      "controlledVariantCount": 8,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Textarea",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "Resize",
+          "allowedValues": [
+            "vertical",
+            "none",
+            "both",
+            "horizontal"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled",
+            "readonly"
+          ]
+        },
+        {
+          "name": "Validation",
+          "allowedValues": [
+            "default",
+            "error"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 5,
+      "controlledVariantCount": 9,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Checkbox",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 6,
+      "controlledVariantCount": 12,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Radio",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 4,
+      "controlledVariantCount": 12,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Switch",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 5,
+      "controlledVariantCount": 12,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Select",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "State",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        },
+        {
+          "name": "Validation",
+          "allowedValues": [
+            "default",
+            "error"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 4,
+      "controlledVariantCount": 8,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Combobox",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "PopupState",
+          "allowedValues": [
+            "closed",
+            "open",
+            "disabled"
+          ]
+        },
+        {
+          "name": "Validation",
+          "allowedValues": [
+            "default",
+            "error"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 3,
+      "controlledVariantCount": 10,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Badge",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Variant",
+          "allowedValues": [
+            "neutral",
+            "brand",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ]
+        },
+        {
+          "name": "Appearance",
+          "allowedValues": [
+            "subtle",
+            "solid",
+            "outline"
+          ]
+        },
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 1,
+      "controlledVariantCount": 36,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Alert",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Variant",
+          "allowedValues": [
+            "info",
+            "success",
+            "warning",
+            "error"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 3,
+      "controlledVariantCount": 6,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Spinner",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 1,
+      "controlledVariantCount": 3,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Progress",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "Variant",
+          "allowedValues": [
+            "brand",
+            "success",
+            "warning",
+            "error"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 2,
+      "controlledVariantCount": 12,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Breadcrumb",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "ItemType",
+          "allowedValues": [
+            "link",
+            "current"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 2,
+      "controlledVariantCount": 6,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Tabs",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "Orientation",
+          "allowedValues": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "ItemState",
+          "allowedValues": [
+            "default",
+            "hover",
+            "active",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 3,
+      "controlledVariantCount": 5,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Pagination",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "ItemType",
+          "allowedValues": [
+            "page",
+            "current",
+            "ellipsis",
+            "previous",
+            "next"
+          ]
+        },
+        {
+          "name": "ItemState",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 1,
+      "controlledVariantCount": 7,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Tooltip",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Side",
+          "allowedValues": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ]
+        },
+        {
+          "name": "Align",
+          "allowedValues": [
+            "start",
+            "center",
+            "end"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 1,
+      "controlledVariantCount": 4,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Popover",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Side",
+          "allowedValues": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ]
+        },
+        {
+          "name": "Align",
+          "allowedValues": [
+            "start",
+            "center",
+            "end"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 2,
+      "controlledVariantCount": 4,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Menu",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "ItemType",
+          "allowedValues": [
+            "item",
+            "separator",
+            "label"
+          ]
+        },
+        {
+          "name": "ItemState",
+          "allowedValues": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 4,
+      "controlledVariantCount": 8,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Dialog",
+      "strategy": "Structural Composition",
+      "variantProperties": [],
+      "booleanPropertiesCount": 5,
+      "controlledVariantCount": 8,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Table",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "Density",
+          "allowedValues": [
+            "compact",
+            "comfortable"
+          ]
+        },
+        {
+          "name": "CellAlignment",
+          "allowedValues": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        {
+          "name": "SortDirection",
+          "allowedValues": [
+            "asc",
+            "desc",
+            "none"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 6,
+      "controlledVariantCount": 11,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "DataTable",
+      "strategy": "Structural Composition",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "sm",
+            "md",
+            "lg"
+          ]
+        },
+        {
+          "name": "Density",
+          "allowedValues": [
+            "compact",
+            "comfortable"
+          ]
+        },
+        {
+          "name": "SortMode",
+          "allowedValues": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "name": "SortVisualState",
+          "allowedValues": [
+            "none",
+            "ascending",
+            "descending"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 7,
+      "controlledVariantCount": 10,
+      "explosionSafe": true
+    },
+    {
+      "componentName": "Icon",
+      "strategy": "Variant Component Set",
+      "variantProperties": [
+        {
+          "name": "Size",
+          "allowedValues": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ]
+        },
+        {
+          "name": "Tone",
+          "allowedValues": [
+            "default",
+            "muted",
+            "brand",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ]
+        },
+        {
+          "name": "Glyph",
+          "allowedValues": [
+            "Home",
+            "Search",
+            "User",
+            "Settings",
+            "Calendar",
+            "Bell",
+            "Download",
+            "Upload",
+            "Edit",
+            "Delete",
+            "Check",
+            "Close",
+            "ChevronDown",
+            "MoreHorizontal",
+            "Aircraft",
+            "Airport",
+            "Route",
+            "Map",
+            "Radar",
+            "FlightAnalytics",
+            "Warning",
+            "Info",
+            "Success",
+            "Error",
+            "SortNeutral",
+            "SortAscending",
+            "SortDescending"
+          ]
+        }
+      ],
+      "booleanPropertiesCount": 2,
+      "controlledVariantCount": 135,
+      "explosionSafe": true
+    }
+  ]
+}

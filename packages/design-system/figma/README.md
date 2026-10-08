@@ -183,8 +183,24 @@ The verification script detects:
 
 ---
 
-## 9. Phase 04B Component Roadmap
+## 9. Phase 04B Component Mapping (Completed)
 
-Component tokens (`component.button.*`, `component.input.*`, `component.table.*`, `component.icon.*`) are pre-analyzed and recorded in `figma/foundations/metadata.json` as **"04B binding targets"**. 
+Phase 04B establishes the deterministic component mapping layer from production code and tokens into Figma component sets:
 
-No component variants or UI symbols are generated in Phase 04A. When Phase 04B begins, component builders will bind component properties directly to the variables established in this phase.
+- Location: `figma/components/`
+  - `components.manifest.json`: Authoritative 23-component catalog and property definitions
+  - `properties.json`: Full classification (VARIANT, BOOLEAN, TEXT, INSTANCE_SWAP, DOCUMENTATION_ONLY)
+  - `variants.json`: Controlled variant matrices obeying the Variant Explosion Rule
+  - `bindings.json`: 687 component token bindings mapped to Figma variables and layer properties
+  - `accessibility.json`: Component accessibility metadata and behavioural contracts
+  - `metadata.json`: High-level sync summary and seed icon catalog (27 icons)
+  - `mapping.md`: Human-readable Code ↔ Figma bridge document
+
+```bash
+# Build component sync manifests:
+node scripts/build-figma-components.js
+
+# Verify component mapping integrity:
+node scripts/verify-figma-components.js
+```
+

@@ -1,0 +1,249 @@
+{
+  "$schema": "https://airdata.design/schema/figma-components-metadata-v1.json",
+  "version": "0.1.0",
+  "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+  "baselineCommit": "17cb9bf324d332f0d0ab6a403d687709a88421a4",
+  "phase": "04B",
+  "architecture": {
+    "sourceOfTruth": "CODE + TOKENS",
+    "totalScopedComponents": 23,
+    "totalSeedIcons": 27,
+    "signatureIconsCount": 6,
+    "totalComponentTokenBindings": 687,
+    "totalPropertiesMapped": 202,
+    "referencedTextStylesCount": 13,
+    "referencedEffectStylesCount": 4
+  },
+  "seedIconsCatalog": [
+    {
+      "name": "Home",
+      "exportName": "HomeIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Search",
+      "exportName": "SearchIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "User",
+      "exportName": "UserIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Settings",
+      "exportName": "SettingsIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Calendar",
+      "exportName": "CalendarIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Bell",
+      "exportName": "BellIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Download",
+      "exportName": "DownloadIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Upload",
+      "exportName": "UploadIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Edit",
+      "exportName": "EditIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Delete",
+      "exportName": "DeleteIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Check",
+      "exportName": "CheckIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Close",
+      "exportName": "CloseIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "ChevronDown",
+      "exportName": "ChevronDownIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "MoreHorizontal",
+      "exportName": "MoreHorizontalIcon",
+      "category": "Mono",
+      "allowsAccent": false
+    },
+    {
+      "name": "Aircraft",
+      "exportName": "AircraftIcon",
+      "category": "Signature",
+      "allowsAccent": true
+    },
+    {
+      "name": "Airport",
+      "exportName": "AirportIcon",
+      "category": "Signature",
+      "allowsAccent": true
+    },
+    {
+      "name": "Route",
+      "exportName": "RouteIcon",
+      "category": "Signature",
+      "allowsAccent": true
+    },
+    {
+      "name": "Map",
+      "exportName": "MapIcon",
+      "category": "Signature",
+      "allowsAccent": true
+    },
+    {
+      "name": "Radar",
+      "exportName": "RadarIcon",
+      "category": "Signature",
+      "allowsAccent": true
+    },
+    {
+      "name": "FlightAnalytics",
+      "exportName": "FlightAnalyticsIcon",
+      "category": "Signature",
+      "allowsAccent": true
+    },
+    {
+      "name": "Warning",
+      "exportName": "WarningIcon",
+      "category": "Status",
+      "allowsAccent": false
+    },
+    {
+      "name": "Info",
+      "exportName": "InfoIcon",
+      "category": "Status",
+      "allowsAccent": false
+    },
+    {
+      "name": "Success",
+      "exportName": "SuccessIcon",
+      "category": "Status",
+      "allowsAccent": false
+    },
+    {
+      "name": "Error",
+      "exportName": "ErrorIcon",
+      "category": "Status",
+      "allowsAccent": false
+    },
+    {
+      "name": "SortNeutral",
+      "exportName": "SortNeutralIcon",
+      "category": "Sort Target",
+      "allowsAccent": false
+    },
+    {
+      "name": "SortAscending",
+      "exportName": "SortAscendingIcon",
+      "category": "Sort Target",
+      "allowsAccent": false
+    },
+    {
+      "name": "SortDescending",
+      "exportName": "SortDescendingIcon",
+      "category": "Sort Target",
+      "allowsAccent": false
+    }
+  ],
+  "componentCategories": {
+    "Action": [
+      "Button",
+      "IconButton"
+    ],
+    "Form Controls": [
+      "Input",
+      "Textarea",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Select",
+      "Combobox"
+    ],
+    "Feedback": [
+      "Badge",
+      "Alert",
+      "Spinner",
+      "Progress"
+    ],
+    "Navigation": [
+      "Breadcrumb",
+      "Tabs",
+      "Pagination"
+    ],
+    "Overlays": [
+      "Tooltip",
+      "Popover",
+      "Menu",
+      "Dialog"
+    ],
+    "Data Display": [
+      "Table",
+      "DataTable"
+    ],
+    "Iconography": [
+      "Icon"
+    ]
+  },
+  "strategyBreakdown": {
+    "Variant Component Set": [
+      "Button",
+      "IconButton",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Badge",
+      "Spinner",
+      "Progress",
+      "Icon"
+    ],
+    "Structural Composition": [
+      "Input",
+      "Textarea",
+      "Select",
+      "Combobox",
+      "Alert",
+      "Breadcrumb",
+      "Tabs",
+      "Pagination",
+      "Tooltip",
+      "Popover",
+      "Menu",
+      "Dialog",
+      "Table",
+      "DataTable"
+    ]
+  }
+}

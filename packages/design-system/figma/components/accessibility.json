@@ -1,0 +1,308 @@
+{
+  "$schema": "https://airdata.design/schema/figma-accessibility-v1.json",
+  "version": "0.1.0",
+  "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+  "totalComponents": 23,
+  "guidanceNote": "Accessibility metadata documents behavioural contracts from code. Figma does not execute accessibility runtime logic.",
+  "components": [
+    {
+      "componentName": "Button",
+      "sourceExport": "Button",
+      "accessibility": {
+        "role": "button",
+        "accessibleNameRequirement": "Computed from textual children; icon-only buttons must provide aria-label or aria-labelledby.",
+        "keyboardNotes": "Enter and Space trigger onClick. Native tab-stop sequence.",
+        "disabledSemantics": "Renders disabled attribute and aria-disabled=\"true\"; suppressed from tab focus order when disabled.",
+        "helperErrorRelationships": "N/A for standalone action control.",
+        "focusBehavior": "Visible 2px focus ring using theme focus token with 2px offset.",
+        "dynamicAnnouncementNotes": "Sets aria-busy=\"true\" during asynchronous loading state."
+      }
+    },
+    {
+      "componentName": "IconButton",
+      "sourceExport": "IconButton",
+      "accessibility": {
+        "role": "button",
+        "accessibleNameRequirement": "MANDATORY: Consumer must supply either aria-label or aria-labelledby. Inner icon is aria-hidden.",
+        "keyboardNotes": "Enter and Space trigger onClick.",
+        "disabledSemantics": "disabled attribute and aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible 2px focus ring with 2px offset.",
+        "dynamicAnnouncementNotes": "aria-busy=\"true\" during loading state."
+      }
+    },
+    {
+      "componentName": "Input",
+      "sourceExport": "Input",
+      "accessibility": {
+        "role": "textbox",
+        "accessibleNameRequirement": "Visible label associated via htmlFor/id, or aria-label for non-visual labeling.",
+        "keyboardNotes": "Full keyboard editing; Tab to focus.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\" and tabIndex={-1}.",
+        "helperErrorRelationships": "aria-describedby links to helperText ID; aria-invalid=\"true\" and aria-errormessage link to error ID.",
+        "focusBehavior": "Visible 2px focus ring on control wrapper with 2px offset.",
+        "dynamicAnnouncementNotes": "Error messages announced via aria-errormessage association."
+      }
+    },
+    {
+      "componentName": "Textarea",
+      "sourceExport": "Textarea",
+      "accessibility": {
+        "role": "textbox",
+        "accessibleNameRequirement": "Visible label connected via htmlFor/id, or aria-label.",
+        "keyboardNotes": "Multiline text editing; Enter creates newline; Tab advances focus.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby and aria-errormessage connections.",
+        "focusBehavior": "Visible 2px focus ring with 2px offset.",
+        "dynamicAnnouncementNotes": "N/A"
+      }
+    },
+    {
+      "componentName": "Checkbox",
+      "sourceExport": "Checkbox",
+      "accessibility": {
+        "role": "checkbox",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory.",
+        "keyboardNotes": "Space toggles checked status.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper text.",
+        "focusBehavior": "Visible 2px focus ring around control box.",
+        "dynamicAnnouncementNotes": "Exposes aria-checked=\"mixed\" when indeterminate."
+      }
+    },
+    {
+      "componentName": "Radio",
+      "sourceExport": "Radio",
+      "accessibility": {
+        "role": "radio",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory.",
+        "keyboardNotes": "Arrow keys navigate mutually exclusive radio options within group; Space selects.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper description.",
+        "focusBehavior": "Visible 2px focus ring around outer circle.",
+        "dynamicAnnouncementNotes": "N/A"
+      }
+    },
+    {
+      "componentName": "Switch",
+      "sourceExport": "Switch",
+      "accessibility": {
+        "role": "switch",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory.",
+        "keyboardNotes": "Space or Enter toggles state.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper text.",
+        "focusBehavior": "Visible 2px focus ring around track pill.",
+        "dynamicAnnouncementNotes": "aria-checked=\"true\" when on, \"false\" when off."
+      }
+    },
+    {
+      "componentName": "Select",
+      "sourceExport": "Select",
+      "accessibility": {
+        "role": "combobox",
+        "accessibleNameRequirement": "Visible label associated via htmlFor/id, or aria-label.",
+        "keyboardNotes": "Arrow keys cycle options; Alt+Down opens native picker on Windows; Space/Enter commits.",
+        "disabledSemantics": "Native disabled attribute sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper/error IDs.",
+        "focusBehavior": "Visible 2px focus ring around select wrapper.",
+        "dynamicAnnouncementNotes": "N/A (handled natively by OS/browser)"
+      }
+    },
+    {
+      "componentName": "Combobox",
+      "sourceExport": "Combobox",
+      "accessibility": {
+        "role": "combobox",
+        "accessibleNameRequirement": "Visible label or aria-label mandatory; linked via aria-labelledby.",
+        "keyboardNotes": "Down/Up arrows navigate options; Enter commits selection; Escape closes popup; Typing filters options.",
+        "disabledSemantics": "Disabled input and toggle trigger; sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "aria-describedby linked to helper/error messages.",
+        "focusBehavior": "Visible 2px focus ring around input container; aria-activedescendant manages listbox focus.",
+        "dynamicAnnouncementNotes": "aria-expanded reflects open/closed state; aria-controls points to popup listbox ID."
+      }
+    },
+    {
+      "componentName": "Badge",
+      "sourceExport": "Badge",
+      "accessibility": {
+        "role": "status",
+        "accessibleNameRequirement": "Text content conveys badge meaning. Standalone icons must be decorative.",
+        "keyboardNotes": "Non-interactive element by default.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "May be contained within live region when conveying dynamic state."
+      }
+    },
+    {
+      "componentName": "Alert",
+      "sourceExport": "Alert",
+      "accessibility": {
+        "role": "ordinary container (default) | consumer opts into role=\"status\" (polite) or role=\"alert\" (assertive)",
+        "accessibleNameRequirement": "Title provides visible heading or accessible name.",
+        "keyboardNotes": "Action elements within alert are reachable via Tab sequence; dismiss button reachable if dismissible=true.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Does not steal focus.",
+        "dynamicAnnouncementNotes": "Default alert applies no live-region role to prevent over-announcing static content. Consumer explicitly provides role=\"status\" (polite) or role=\"alert\" (assertive) when dynamically announcing."
+      }
+    },
+    {
+      "componentName": "Spinner",
+      "sourceExport": "Spinner",
+      "accessibility": {
+        "role": "status",
+        "accessibleNameRequirement": "Label provides accessible text when standalone; marked aria-hidden=\"true\" inside buttons.",
+        "keyboardNotes": "Non-interactive indicator.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "Announces loading message politely through role=\"status\"."
+      }
+    },
+    {
+      "componentName": "Progress",
+      "sourceExport": "Progress",
+      "accessibility": {
+        "role": "progressbar",
+        "accessibleNameRequirement": "Label or aria-label mandatory.",
+        "keyboardNotes": "Non-interactive status bar.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "Exposes aria-valuenow, aria-valuemin=\"0\", and aria-valuemax=\"100\"."
+      }
+    },
+    {
+      "componentName": "Breadcrumb",
+      "sourceExport": "Breadcrumb",
+      "accessibility": {
+        "role": "navigation",
+        "accessibleNameRequirement": "aria-label=\"Breadcrumb\" on root <nav>.",
+        "keyboardNotes": "Interactive items reachable via Tab sequence.",
+        "disabledSemantics": "Terminal item is non-interactive current page.",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible focus ring on link items.",
+        "dynamicAnnouncementNotes": "aria-current=\"page\" identifies current location in hierarchy."
+      }
+    },
+    {
+      "componentName": "Tabs",
+      "sourceExport": "Tabs",
+      "accessibility": {
+        "role": "tablist / tab / tabpanel",
+        "accessibleNameRequirement": "TabsList requires aria-label.",
+        "keyboardNotes": "Horizontal: Left/Right arrows navigate. Vertical: Up/Down arrows navigate. Home/End jumps to first/last tab. Space/Enter activates.",
+        "disabledSemantics": "Disabled triggers have aria-disabled=\"true\" and tabIndex={-1}.",
+        "helperErrorRelationships": "aria-controls links trigger to corresponding panel ID; aria-labelledby links panel to trigger ID.",
+        "focusBehavior": "Selected tab receives tabIndex={0}; inactive tabs receive tabIndex={-1}.",
+        "dynamicAnnouncementNotes": "aria-selected=\"true\" on active trigger."
+      }
+    },
+    {
+      "componentName": "Pagination",
+      "sourceExport": "Pagination",
+      "accessibility": {
+        "role": "navigation",
+        "accessibleNameRequirement": "aria-label=\"Pagination Navigation\" on root <nav>.",
+        "keyboardNotes": "Tab advances between page buttons; Enter/Space selects page.",
+        "disabledSemantics": "Previous/Next buttons disabled at boundaries with aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible 2px focus ring on each interactive button.",
+        "dynamicAnnouncementNotes": "aria-current=\"page\" on active current page button."
+      }
+    },
+    {
+      "componentName": "Tooltip",
+      "sourceExport": "Tooltip",
+      "accessibility": {
+        "role": "tooltip",
+        "accessibleNameRequirement": "Tooltip content provides auxiliary description for associated trigger.",
+        "keyboardNotes": "Escape dismisses open tooltip immediately. Appears on trigger focus without requiring pointer.",
+        "disabledSemantics": "Tooltip suppressed when disabled prop is set.",
+        "helperErrorRelationships": "aria-describedby on trigger links to tooltip content ID while open.",
+        "focusBehavior": "No focus trap. Tooltip bubble is decorative/non-interactive and never steals focus.",
+        "dynamicAnnouncementNotes": "Politely described to screen readers via aria-describedby while open."
+      }
+    },
+    {
+      "componentName": "Popover",
+      "sourceExport": "Popover",
+      "accessibility": {
+        "role": "generic floating container (or dialog if role=\"dialog\" passed)",
+        "accessibleNameRequirement": "When role=\"dialog\" supplied by consumer, aria-label or aria-labelledby is mandatory.",
+        "keyboardNotes": "Escape closes popover and restores focus to trigger. Outside pointer dismiss closes popover without forced focus restoration.",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "aria-controls links trigger to popover container.",
+        "focusBehavior": "Outside pointer close: no forced focus restoration. Escape key: close and restore focus to trigger. Internal content navigable via Tab.",
+        "dynamicAnnouncementNotes": "aria-expanded reflects open/closed state on trigger."
+      }
+    },
+    {
+      "componentName": "Menu",
+      "sourceExport": "Menu",
+      "accessibility": {
+        "role": "menu / menuitem",
+        "accessibleNameRequirement": "Menu content items convey explicit action name.",
+        "keyboardNotes": "Down/Up arrows cycle through enabled menu items with roving tabindex; Home/End jumps to first/last; Enter/Space activates; Escape closes menu and restores focus to trigger.",
+        "disabledSemantics": "Disabled items have aria-disabled=\"true\" and are skipped in keyboard navigation.",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Outside pointer: close without stealing focus. Escape: close and restore focus to trigger. Item selection: close and restore focus to trigger.",
+        "dynamicAnnouncementNotes": "aria-expanded reflects menu visibility on trigger."
+      }
+    },
+    {
+      "componentName": "Dialog",
+      "sourceExport": "Dialog",
+      "accessibility": {
+        "role": "dialog",
+        "accessibleNameRequirement": "MANDATORY: DialogContent requires accessible name via DialogTitle, aria-label, or aria-labelledby; warns in development if missing.",
+        "keyboardNotes": "Tab is trapped within dialog content; Escape dismisses modal (when closeOnEscape=true).",
+        "disabledSemantics": "N/A",
+        "helperErrorRelationships": "aria-labelledby points to DialogTitle; aria-describedby points to DialogDescription.",
+        "focusBehavior": "Focus trap active while open; initial focus moves to initialFocusRef or first interactive element; focus restored to trigger on dismiss.",
+        "dynamicAnnouncementNotes": "Renders aria-modal=\"true\"; screen readers announce dialog title upon opening; background scroll locked."
+      }
+    },
+    {
+      "componentName": "Table",
+      "sourceExport": "Table",
+      "accessibility": {
+        "role": "table",
+        "accessibleNameRequirement": "Table caption, aria-label, or aria-labelledby provides accessible name for table.",
+        "keyboardNotes": "Sortable headers reachable and activatable via Tab and Space/Enter. Scrollable table container reachable via Tab if scrollableRegion=true.",
+        "disabledSemantics": "Disabled row sets aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible focus ring on sort buttons and interactive table cells.",
+        "dynamicAnnouncementNotes": "aria-sort=\"ascending\" | \"descending\" | \"none\" on sortable headers."
+      }
+    },
+    {
+      "componentName": "DataTable",
+      "sourceExport": "DataTable",
+      "accessibility": {
+        "role": "grid / table",
+        "accessibleNameRequirement": "caption, captionSrOnly, or aria-label mandatory.",
+        "keyboardNotes": "Tab navigates sorting buttons, row selection checkboxes, and pagination controls.",
+        "disabledSemantics": "isRowSelectable predicate disables specific row checkboxes with aria-disabled=\"true\".",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Visible focus ring on interactive cells.",
+        "dynamicAnnouncementNotes": "aria-busy=\"true\" during loading; aria-sort on active sort columns."
+      }
+    },
+    {
+      "componentName": "Icon",
+      "sourceExport": "Icon",
+      "accessibility": {
+        "role": "img (when non-decorative) | presentation/hidden (decorative)",
+        "accessibleNameRequirement": "Decorative by default (aria-hidden=\"true\"). Standalone non-decorative icons must supply title or aria-label.",
+        "keyboardNotes": "Non-interactive; focusable=\"false\" on svg root.",
+        "disabledSemantics": "Inherits disabled styling from parent container.",
+        "helperErrorRelationships": "N/A",
+        "focusBehavior": "Not focusable.",
+        "dynamicAnnouncementNotes": "Accessible name announced when non-decorative."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Figma Components Sync Review (Phase 04B)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --border-focus: #16610E;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-green: #16610E;
+      --brand-green-subtle: #E8F5E5;
+      --brand-green-hover: #10470A;
+      --brand-green-border: #77C265;
+      --color-danger: #E11D48;
+      --color-danger-subtle: #FFF1F2;
+      --color-warning: #D97706;
+      --color-warning-subtle: #FFFBEB;
+      --color-info: #0284C7;
+      --color-info-subtle: #F0F9FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #16610E 0%, #2E9A1F 50%, #16610E 100%);
+    }
+
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .header-content {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+    }
+    .badge-brand {
+      background-color: var(--brand-green-subtle);
+      color: var(--brand-green);
+      border: 1px solid #C7E7BF;
+    }
+    .badge-neutral {
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .title {
+      font-size: 2.125rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.5rem 0;
+      color: #0F172A;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem 0;
+      max-width: 920px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.125rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      border-left: 4px solid var(--brand-green);
+    }
+    .kpi-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .kpi-desc {
+      font-size: 0.75rem;
+      color: #64748B;
+      margin-top: 0.25rem;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2.5rem;
+    }
+
+    .section {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    .section-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .section-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Specimen Tables & Layouts */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    .data-table th {
+      background-color: #F8FAFC;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      color: #475569;
+      border-bottom: 1px solid var(--border-subtle);
+      text-transform: uppercase;
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+    }
+    .data-table td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #1E293B;
+      vertical-align: middle;
+    }
+    .data-table--comfortable th,
+    .data-table--comfortable td {
+      padding: 0.875rem 1rem;
+    }
+    .data-table--compact th,
+    .data-table--compact td {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+    }
+    .data-table tr:hover {
+      background-color: #F8FAFC;
+    }
+
+    .code-pill {
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #E2E8F0;
+    }
+    .alias-pill {
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      background: #F0FDF4;
+      color: #16610E;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #BBF7D0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .card-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Specimens */
+    .specimen-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .specimen-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Icon specimen */
+    .icon-tile {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+    .icon-tile:hover {
+      border-color: var(--brand-green-border);
+      box-shadow: 0 2px 4px rgba(22, 97, 14, 0.08);
+    }
+    .icon-tile.signature {
+      background: #F0FDF4;
+      border-color: #BBF7D0;
+    }
+    .icon-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .icon-category {
+      font-size: 0.6875rem;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="badge-bar">
+        <span class="badge badge-brand">Phase 04B Verified</span>
+        <span class="badge badge-neutral">Baseline 17cb9bf</span>
+        <span class="badge badge-neutral">Code + Tokens Source of Truth</span>
+        <span class="badge badge-neutral">100% Deterministic</span>
+      </div>
+      <h1 class="title">Airdata Design System — Figma Components Sync Review</h1>
+      <p class="subtitle">
+        Authoritative component mapping layer connecting production React component APIs, TypeScript property contracts, and design tokens to Figma component sets and variants.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-num">23</div>
+          <div class="kpi-label">Scoped Components</div>
+          <div class="kpi-desc">Action, Form, Feedback, Nav, Overlays, Data</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">687</div>
+          <div class="kpi-label">Token Bindings</div>
+          <div class="kpi-desc">Consuming Phase 04A foundation variables</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">27</div>
+          <div class="kpi-label">Seed Icons</div>
+          <div class="kpi-desc">14 Mono · 6 Signature · 4 Status · 3 Sort</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">6</div>
+          <div class="kpi-label">Property Types</div>
+          <div class="kpi-desc">Variant · Boolean · Text · Swap · Nested · Doc</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================================================================ -->
+    <!-- SECTION A & B: COMPONENT CATEGORIES & STRATEGY                   -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">A &amp; B. Component Inventory &amp; Component-Set Strategy</h2>
+          <p class="section-subtitle">23 scoped production components classified into controlled variant sets and structural compositions.</p>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Component</th>
+            <th>Export &amp; Source File</th>
+            <th>Figma Strategy</th>
+            <th>Primary Properties Model</th>
+            <th>Token Bindings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Action</strong></td>
+            <td><strong>Button</strong></td>
+            <td><span class="code-pill">Button</span> (src/components/Button/Button.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Variant (5) × Size (3) × State (5) + Loading + Disabled + FullWidth + Label + Icons</td>
+            <td>66 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Action</strong></td>
+            <td><strong>IconButton</strong></td>
+            <td><span class="code-pill">IconButton</span> (src/components/IconButton/IconButton.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Variant (5) × Size (3) × State (5) + Loading + Disabled + Icon Instance Swap</td>
+            <td>60 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Input</strong></td>
+            <td><span class="code-pill">Input</span> (src/components/Input/Input.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>FieldShell Composition: Size (3) × State (5) × Validation (2) + Label + Helper + Error + Value</td>
+            <td>26 (+5 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Textarea</strong></td>
+            <td><span class="code-pill">Textarea</span> (src/components/Textarea/Textarea.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>FieldShell Composition: Size (3) × Resize (4) × State (5) + Label + Helper + Error</td>
+            <td>26 (+5 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Checkbox</strong></td>
+            <td><span class="code-pill">Checkbox</span> (src/components/Checkbox/Checkbox.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Size (3) × State (4) × Checked + Indeterminate + Invalid + Label Text + Helper</td>
+            <td>23 (+12 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Radio</strong></td>
+            <td><span class="code-pill">Radio</span> (src/components/Radio/Radio.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Size (3) × State (4) × Selected + Disabled + Label Text + Helper</td>
+            <td>23 (+12 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Switch</strong></td>
+            <td><span class="code-pill">Switch</span> (src/components/Switch/Switch.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Size (3) × State (4) × On + Disabled + Invalid + Label Text + Helper</td>
+            <td>28 (+12 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Select</strong></td>
+            <td><span class="code-pill">Select</span> (src/components/Select/Select.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Native OS dropdown visual states: Size (3) × State (4) × Validation (2) + Label + Value</td>
+            <td>34 (+5 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Form Controls</strong></td>
+            <td><strong>Combobox</strong></td>
+            <td><span class="code-pill">Combobox</span> (src/components/Combobox/Combobox.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Combobox / Input, Combobox / Popup, Combobox / Option: Size (3) × PopupState (3)</td>
+            <td>65 (+5 shell)</td>
+          </tr>
+          <tr>
+            <td><strong>Feedback</strong></td>
+            <td><strong>Badge</strong></td>
+            <td><span class="code-pill">Badge</span> (src/components/Badge/Badge.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Variant (6) × Appearance (3) × Size (2) + Label Text + Leading Icon</td>
+            <td>68 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Feedback</strong></td>
+            <td><strong>Alert</strong></td>
+            <td><span class="code-pill">Alert</span> (src/components/Alert/Alert.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Variant (4) × Title Slot × Description × Icon Swap × Action Slot</td>
+            <td>30 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Feedback</strong></td>
+            <td><strong>Spinner</strong></td>
+            <td><span class="code-pill">Spinner</span> (src/components/Spinner/Spinner.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Size (3) + Label visibility + Live Region behavior role="status"</td>
+            <td>13 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Feedback</strong></td>
+            <td><strong>Progress</strong></td>
+            <td><span class="code-pill">Progress</span> (src/components/Progress/Progress.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Size (3) × Variant (4) + Value (0-100) + ShowValue + Label</td>
+            <td>15 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Navigation</strong></td>
+            <td><strong>Breadcrumb</strong></td>
+            <td><span class="code-pill">Breadcrumb</span> (src/components/Breadcrumb/Breadcrumb.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>ItemType (Link | Current) + Separator Swap + Item Icon</td>
+            <td>12 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Navigation</strong></td>
+            <td><strong>Tabs</strong></td>
+            <td><span class="code-pill">Tabs</span> (src/components/Tabs/Tabs.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Size (3) × Orientation (2) × TriggerState (4) + Selected + Disabled + Panel</td>
+            <td>31 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Navigation</strong></td>
+            <td><strong>Pagination</strong></td>
+            <td><span class="code-pill">Pagination</span> (src/components/Pagination/Pagination.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>PageItem (Page | Current | Ellipsis | Prev | Next) + Disabled + PageNumber</td>
+            <td>22 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Overlays</strong></td>
+            <td><strong>Tooltip</strong></td>
+            <td><span class="code-pill">Tooltip</span> (src/components/Tooltip/Tooltip.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Trigger context + Floating Bubble: Side (4) × Align (3) × Open + Content</td>
+            <td>14 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Overlays</strong></td>
+            <td><strong>Popover</strong></td>
+            <td><span class="code-pill">Popover</span> (src/components/Popover/Popover.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Floating Surface: Side (4) × Align (3) × Open + Content Slot</td>
+            <td>13 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Overlays</strong></td>
+            <td><strong>Menu</strong></td>
+            <td><span class="code-pill">Menu</span> (src/components/Menu/Menu.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>ItemType (Item | Separator | Label) × ItemState (4) + Destructive + Shortcut</td>
+            <td>31 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Overlays</strong></td>
+            <td><strong>Dialog</strong></td>
+            <td><span class="code-pill">Dialog</span> (src/components/Dialog/Dialog.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Scrim Backdrop + Modal: Header + Title + Description + Body + Footer + Close</td>
+            <td>23 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Data Display</strong></td>
+            <td><strong>Table</strong></td>
+            <td><span class="code-pill">Table</span> (src/components/Table/Table.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Size (3) × Density (2: comfortable, compact) + Striped + Hoverable + StickyHeader + Sortable Head</td>
+            <td>22 tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Data Display</strong></td>
+            <td><strong>DataTable</strong></td>
+            <td><span class="code-pill">DataTable</span> (src/components/DataTable/DataTable.tsx)</td>
+            <td><span class="badge badge-neutral">Structural Comp</span></td>
+            <td>Composite table blocks: Size (3) × Density (2: comfortable, compact) + Selectable + Sortable + Skeleton Loading + Empty + Paging</td>
+            <td>11 (+22 table)</td>
+          </tr>
+          <tr>
+            <td><strong>Iconography</strong></td>
+            <td><strong>Icon</strong></td>
+            <td><span class="code-pill">Icon</span> (src/components/Icon/Icon.tsx)</td>
+            <td><span class="badge badge-brand">Variant Set</span></td>
+            <td>Size (5) × Tone (7) + Accent (Signature Only) + 27 Seed Glyphs</td>
+            <td>14 tokens</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION C: PROPERTY TYPES CLASSIFICATION                         -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">C. Figma Property Types Classification</h2>
+          <p class="section-subtitle">Every property classified strictly into one of six Figma architectural property models.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">
+            <span>VARIANT</span>
+            <span class="badge badge-brand">Axes</span>
+          </div>
+          <p style="font-size: 0.8125rem; color: #475569;">
+            Dimensional properties that alter visual hierarchy, density, or state. Strictly capped by the Variant Explosion Rule.
+          </p>
+          <div style="font-size: 0.75rem; color: #0F172A; font-family: monospace;">
+            Examples: Button.Variant, Input.Size, Badge.Appearance, Tabs.Orientation
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>BOOLEAN</span>
+            <span class="badge badge-brand">Toggles</span>
+          </div>
+          <p style="font-size: 0.8125rem; color: #475569;">
+            Binary on/off states and accessories without generating Cartesian variant multiplication.
+          </p>
+          <div style="font-size: 0.75rem; color: #0F172A; font-family: monospace;">
+            Examples: Button.Loading, Switch.On, Input.Required, Checkbox.Checked
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>TEXT</span>
+            <span class="badge badge-brand">Content</span>
+          </div>
+          <p style="font-size: 0.8125rem; color: #475569;">
+            Directly editable text strings mapped from React children or text props without duplicating component variants.
+          </p>
+          <div style="font-size: 0.75rem; color: #0F172A; font-family: monospace;">
+            Examples: Button.Label, Input.LabelText, Alert.TitleText, Badge.Label
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>INSTANCE_SWAP</span>
+            <span class="badge badge-brand">Glyphs</span>
+          </div>
+          <p style="font-size: 0.8125rem; color: #475569;">
+            Swappable icon instance slots. Replaces rigid per-icon variants with clean component selection.
+          </p>
+          <div style="font-size: 0.75rem; color: #0F172A; font-family: monospace;">
+            Examples: Button.LeadingIcon, IconButton.Icon, Breadcrumb.Separator
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>NESTED_INSTANCE</span>
+            <span class="badge badge-brand">Slots</span>
+          </div>
+          <p style="font-size: 0.8125rem; color: #475569;">
+            Sub-components nested inside composite containers with exposed property pass-through.
+          </p>
+          <div style="font-size: 0.75rem; color: #0F172A; font-family: monospace;">
+            Examples: Alert.Action (Button), DataTable.PaginationFooter
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>DOCUMENTATION_ONLY</span>
+            <span class="badge badge-neutral">Behaviour</span>
+          </div>
+          <p style="font-size: 0.8125rem; color: #475569;">
+            Behavioural and accessibility specifications documented without inventing fake visual properties.
+          </p>
+          <div style="font-size: 0.75rem; color: #0F172A; font-family: monospace;">
+            Examples: Dialog Focus Trap, Combobox Keyboard W3C, Escape dismiss
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION D: BUTTON MATRIX SPECIMEN                                -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">D. Button Representative Matrix</h2>
+          <p class="section-subtitle">Visual matrix of locked Button variants across sizes and representative interactive states.</p>
+        </div>
+      </div>
+
+      <div class="specimen-box">
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase;">
+          Primary Brand Action (#16610E)
+        </div>
+        <div class="specimen-row">
+          <button class="ds-button ds-button--primary ds-button--md">Primary Default</button>
+          <button class="ds-button ds-button--primary ds-button--md" style="background-color: #10470A;">Primary Hover</button>
+          <button class="ds-button ds-button--primary ds-button--md" style="background-color: #0A2E06;">Primary Active</button>
+          <button class="ds-button ds-button--primary ds-button--md" style="outline: 2px solid #16610E; outline-offset: 2px;">Primary Focus</button>
+          <button class="ds-button ds-button--primary ds-button--md" disabled>Primary Disabled</button>
+          <button class="ds-button ds-button--primary ds-button--sm">Primary Sm (32px)</button>
+          <button class="ds-button ds-button--primary ds-button--lg">Primary Lg (48px)</button>
+        </div>
+
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase; margin-top: 1rem;">
+          Secondary Bordered Action
+        </div>
+        <div class="specimen-row">
+          <button class="ds-button ds-button--secondary ds-button--md">Secondary Default</button>
+          <button class="ds-button ds-button--secondary ds-button--md" style="background-color: #F8FAFC;">Secondary Hover</button>
+          <button class="ds-button ds-button--secondary ds-button--md" style="outline: 2px solid #16610E; outline-offset: 2px;">Secondary Focus</button>
+          <button class="ds-button ds-button--secondary ds-button--md" disabled>Secondary Disabled</button>
+        </div>
+
+        <div style="font-size: 0.75rem; font-weight: 700; color: #64748B; text-transform: uppercase; margin-top: 1rem;">
+          Subtle &amp; Ghost &amp; Danger
+        </div>
+        <div class="specimen-row">
+          <button class="ds-button ds-button--subtle ds-button--md">Subtle Tinted</button>
+          <button class="ds-button ds-button--ghost ds-button--md">Ghost Toolbar</button>
+          <button class="ds-button ds-button--danger ds-button--md">Danger Destructive</button>
+          <button class="ds-button ds-button--danger ds-button--md" disabled>Danger Disabled</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION E: FORM CONTROLS SPECIMEN                                -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">E. Form Controls Representation</h2>
+          <p class="section-subtitle">FieldShell composition without exposing private internals; native select; controlled selection controls.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Input &amp; Textarea (FieldShell Composition)</div>
+          
+          <div class="ds-field-shell" style="display: flex; flex-direction: column; gap: 4px;">
+            <label style="font-size: 0.875rem; font-weight: 500; color: #0F172A;">
+              Aircraft Tail Number <span style="color: #E11D48;">*</span>
+            </label>
+            <input type="text" class="ds-input ds-input--md" value="VN-A890" style="padding: 0.5rem 0.75rem; border: 1px solid #64748B; border-radius: 8px; font-size: 1rem;">
+            <span style="font-size: 0.75rem; color: #64748B;">Official ICAO registration code</span>
+          </div>
+
+          <div class="ds-field-shell" style="display: flex; flex-direction: column; gap: 4px;">
+            <label style="font-size: 0.875rem; font-weight: 500; color: #0F172A;">
+              Callsign Validation Error
+            </label>
+            <input type="text" class="ds-input ds-input--md" value="INVALID-SIGN" style="padding: 0.5rem 0.75rem; border: 2px solid #E11D48; border-radius: 8px; font-size: 1rem;">
+            <span style="font-size: 0.75rem; color: #E11D48; font-weight: 500;">Format must match 3-letter ICAO prefix</span>
+          </div>
+
+          <div class="ds-field-shell" style="display: flex; flex-direction: column; gap: 4px;">
+            <label style="font-size: 0.875rem; font-weight: 500; color: #0F172A;">
+              Native Select Primitive
+            </label>
+            <select class="ds-select ds-select--md" style="padding: 0.5rem 0.75rem; border: 1px solid #64748B; border-radius: 8px; font-size: 1rem; background: #FFF;">
+              <option>VVTS - Tan Son Nhat Intl (SGN)</option>
+              <option>VVNB - Noi Bai Intl (HAN)</option>
+              <option>VVDN - Da Nang Intl (DAD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Selection Controls (Checkbox, Radio, Switch)</div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500;">
+              <input type="checkbox" checked style="accent-color: #16610E; width: 18px; height: 18px;">
+              <span>Pre-flight checklist confirmed (Checked)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #94A3B8;">
+              <input type="checkbox" disabled style="width: 18px; height: 18px;">
+              <span>Automated fuel dump (Disabled)</span>
+            </label>
+
+            <hr style="border: 0; border-top: 1px solid #E2E8F0; margin: 0.25rem 0;">
+
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500;">
+              <input type="radio" name="plan" checked style="accent-color: #16610E; width: 18px; height: 18px;">
+              <span>Instrument Flight Rules (IFR)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500;">
+              <input type="radio" name="plan" style="accent-color: #16610E; width: 18px; height: 18px;">
+              <span>Visual Flight Rules (VFR)</span>
+            </label>
+
+            <hr style="border: 0; border-top: 1px solid #E2E8F0; margin: 0.25rem 0;">
+
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.875rem; font-weight: 500;">Continuous ADS-B Beacon</span>
+              <span style="display: inline-block; width: 38px; height: 22px; background: #16610E; border-radius: 9999px; position: relative;">
+                <span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; background: #FFF; border-radius: 50%;"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION F: FEEDBACK & STATUS                                     -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">F. Feedback &amp; Status Controls</h2>
+          <p class="section-subtitle">Badge tones, Alert variants, accessible Spinner live region, Progress indicator.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Badge Appearances &amp; Tones</div>
+          <div class="specimen-row">
+            <span class="badge" style="background: #E8F5E5; color: #16610E; border: 1px solid #C7E7BF;">Brand Subtle</span>
+            <span class="badge" style="background: #16610E; color: #FFFFFF;">Brand Solid</span>
+            <span class="badge" style="background: transparent; color: #16610E; border: 1px solid #16610E;">Brand Outline</span>
+          </div>
+          <div class="specimen-row">
+            <span class="badge" style="background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0;">Success</span>
+            <span class="badge" style="background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A;">Warning</span>
+            <span class="badge" style="background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3;">Error</span>
+            <span class="badge" style="background: #F0F9FF; color: #0284C7; border: 1px solid #BAE6FD;">Info</span>
+          </div>
+
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A; margin-top: 1rem;">Progress Indicator</div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600;">
+              <span>Flight Plan Computation</span>
+              <span>78%</span>
+            </div>
+            <div style="height: 8px; background: #E2E8F0; border-radius: 9999px; overflow: hidden;">
+              <div style="height: 100%; width: 78%; background: #16610E; border-radius: 9999px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Alert Messages</div>
+          
+          <div style="background: #F0F9FF; border: 1px solid #BAE6FD; border-left: 4px solid #0284C7; padding: 0.75rem 1rem; border-radius: 6px;">
+            <div style="font-size: 0.875rem; font-weight: 600; color: #0369A1;">Airspace Advisory</div>
+            <div style="font-size: 0.8125rem; color: #0C4A6E; margin-top: 2px;">Moderate turbulence reported above FL320.</div>
+          </div>
+
+          <div style="background: #FFF1F2; border: 1px solid #FECDD3; border-left: 4px solid #E11D48; padding: 0.75rem 1rem; border-radius: 6px;">
+            <div style="font-size: 0.875rem; font-weight: 600; color: #BE123C;">Waypoint Conflict (Assertive Role="alert")</div>
+            <div style="font-size: 0.8125rem; color: #881337; margin-top: 2px;">Overlapping flight path detected at waypoint BRAVO 4.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION G: NAVIGATION COMPONENTS                                 -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">G. Navigation Architecture</h2>
+          <p class="section-subtitle">Breadcrumb, Tabs (Horizontal/Vertical), and Pagination bar composition.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Breadcrumb Navigation</div>
+          <nav aria-label="Breadcrumb" style="font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem;">
+            <a href="#" style="color: #64748B; text-decoration: none;">Operations</a>
+            <span style="color: #94A3B8;">/</span>
+            <a href="#" style="color: #64748B; text-decoration: none;">Airspace Monitoring</a>
+            <span style="color: #94A3B8;">/</span>
+            <span style="color: #0F172A; font-weight: 600;">Sector 4 Live Telemetry</span>
+          </nav>
+
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A; margin-top: 1.5rem;">Tabs Structural Composition</div>
+          <div style="display: flex; gap: 1.5rem; border-bottom: 2px solid #E2E8F0;">
+            <div style="padding: 0.5rem 0; font-size: 0.875rem; font-weight: 600; color: #16610E; border-bottom: 2px solid #16610E; margin-bottom: -2px;">
+              Real-Time Radar
+            </div>
+            <div style="padding: 0.5rem 0; font-size: 0.875rem; font-weight: 500; color: #64748B;">
+              Flight Analytics
+            </div>
+            <div style="padding: 0.5rem 0; font-size: 0.875rem; font-weight: 500; color: #64748B;">
+              Telemetry Logs
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Pagination Bar (Bounded Architecture)</div>
+          <div style="display: flex; gap: 0.375rem; align-items: center; justify-content: center; padding: 1rem 0;">
+            <button style="padding: 0.375rem 0.75rem; border: 1px solid #E2E8F0; background: #FFF; border-radius: 6px; font-size: 0.8125rem; color: #64748B;">Previous</button>
+            <button style="padding: 0.375rem 0.75rem; border: 1px solid #16610E; background: #16610E; color: #FFF; border-radius: 6px; font-size: 0.8125rem; font-weight: 600;">1</button>
+            <button style="padding: 0.375rem 0.75rem; border: 1px solid #E2E8F0; background: #FFF; border-radius: 6px; font-size: 0.8125rem; color: #0F172A;">2</button>
+            <button style="padding: 0.375rem 0.75rem; border: 1px solid #E2E8F0; background: #FFF; border-radius: 6px; font-size: 0.8125rem; color: #0F172A;">3</button>
+            <span style="padding: 0 0.25rem; color: #94A3B8;">…</span>
+            <button style="padding: 0.375rem 0.75rem; border: 1px solid #E2E8F0; background: #FFF; border-radius: 6px; font-size: 0.8125rem; color: #0F172A;">24</button>
+            <button style="padding: 0.375rem 0.75rem; border: 1px solid #E2E8F0; background: #FFF; border-radius: 6px; font-size: 0.8125rem; color: #0F172A;">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION H: OVERLAYS SPECIMEN                                     -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">H. Overlays &amp; Elevation Bindings</h2>
+          <p class="section-subtitle">Tooltip (Elevation 2), Popover (Elevation 2), Menu (Elevation 2), and Dialog (Elevation 3).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Menu Dropdown Surface (Effect / Elevation / 2)</div>
+          <div style="width: 240px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; box-shadow: 0 6px 12px -2px rgba(15,23,42,0.08); padding: 0.375rem;">
+            <div style="padding: 0.5rem 0.75rem; font-size: 0.8125rem; border-radius: 4px; display: flex; justify-content: space-between; color: #0F172A; background: #F1F5F9;">
+              <span>Download Telemetry</span>
+              <span style="font-size: 0.6875rem; color: #64748B;">⌘D</span>
+            </div>
+            <div style="padding: 0.5rem 0.75rem; font-size: 0.8125rem; border-radius: 4px; display: flex; justify-content: space-between; color: #0F172A;">
+              <span>Recalculate Route</span>
+              <span style="font-size: 0.6875rem; color: #64748B;">⌘R</span>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #E2E8F0; margin: 0.25rem 0;">
+            <div style="padding: 0.5rem 0.75rem; font-size: 0.8125rem; border-radius: 4px; color: #E11D48;">
+              Delete Flight Plan
+            </div>
+          </div>
+        </div>
+
+        <div class="specimen-box">
+          <div style="font-size: 0.8125rem; font-weight: 700; color: #0F172A;">Dialog Modal Representation (Effect / Elevation / 3)</div>
+          <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; box-shadow: 0 16px 24px -4px rgba(15,23,42,0.10); padding: 1.25rem;">
+            <div style="font-size: 1.125rem; font-weight: 700; color: #0F172A;">Confirm Waypoint Alteration</div>
+            <p style="font-size: 0.875rem; color: #475569; margin: 0.5rem 0 1rem 0;">
+              Altering this coordinate point will automatically recalculate sector flight times and fuel reserves.
+            </p>
+            <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+              <button class="ds-button ds-button--secondary ds-button--sm">Cancel</button>
+              <button class="ds-button ds-button--primary ds-button--sm">Confirm Changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION I: TABLE / DATATABLE ANATOMY & DENSITY                   -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">I. Table &amp; DataTable Structural Anatomy &amp; Density Contract</h2>
+          <p class="section-subtitle">
+            Structural building blocks: Container, Header, Sortable Head, Checkbox Cell, and Row. 
+            Authoritative density variants strictly adhere to locked Phase 02J contract: <strong>compact</strong> and <strong>comfortable</strong> (Default).
+          </p>
+        </div>
+      </div>
+
+      <!-- Specimen 1: Comfortable Density (Default) -->
+      <div style="margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+          <div style="font-size: 0.875rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 0.5rem;">
+            <span>Specimen 1: Density = "comfortable" (Default)</span>
+            <span class="badge badge-brand">Default · ~44px Row Height</span>
+          </div>
+          <span style="font-size: 0.75rem; color: #64748B; font-family: Consolas, monospace;">padding: 12px 16px</span>
+        </div>
+        <div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: #FFF;">
+          <table class="data-table data-table--comfortable">
+            <thead>
+              <tr>
+                <th style="width: 36px;"><input type="checkbox" style="accent-color: #16610E;"></th>
+                <th>Flight ID <span>▲</span></th>
+                <th>Aircraft Model</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Status</th>
+                <th style="text-align: right;">Altitude</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>HVN-214</strong></td>
+                <td>Airbus A350-900</td>
+                <td>VVTS (SGN)</td>
+                <td>VVNB (HAN)</td>
+                <td><span class="badge" style="background: #F0FDF4; color: #16610E;">En Route</span></td>
+                <td style="text-align: right; font-family: monospace;">FL340</td>
+              </tr>
+              <tr style="background: #F8FAFC;">
+                <td><input type="checkbox" checked style="accent-color: #16610E;"></td>
+                <td><strong>VJC-120</strong></td>
+                <td>Airbus A321neo</td>
+                <td>VVDN (DAD)</td>
+                <td>VVTS (SGN)</td>
+                <td><span class="badge" style="background: #F0FDF4; color: #16610E;">En Route</span></td>
+                <td style="text-align: right; font-family: monospace;">FL280</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>BAV-401</strong></td>
+                <td>Boeing 787-9</td>
+                <td>VVNB (HAN)</td>
+                <td>VVDN (DAD)</td>
+                <td><span class="badge" style="background: #FFFBEB; color: #D97706;">Delayed</span></td>
+                <td style="text-align: right; font-family: monospace;">GND</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Specimen 2: Compact Density -->
+      <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+          <div style="font-size: 0.875rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 0.5rem;">
+            <span>Specimen 2: Density = "compact"</span>
+            <span class="badge badge-neutral">High Information Density · ~34px Row Height</span>
+          </div>
+          <span style="font-size: 0.75rem; color: #64748B; font-family: Consolas, monospace;">padding: 6px 12px</span>
+        </div>
+        <div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: #FFF;">
+          <table class="data-table data-table--compact">
+            <thead>
+              <tr>
+                <th style="width: 36px;"><input type="checkbox" style="accent-color: #16610E;"></th>
+                <th>Flight ID <span>▲</span></th>
+                <th>Aircraft Model</th>
+                <th>Sector</th>
+                <th>Beacon</th>
+                <th>Ground Speed</th>
+                <th style="text-align: right;">Squawk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>HVN-214</strong></td>
+                <td>Airbus A350-900</td>
+                <td>ACC-SGN-NORTH</td>
+                <td>DONA</td>
+                <td>485 kts</td>
+                <td style="text-align: right; font-family: monospace;">2401</td>
+              </tr>
+              <tr style="background: #F8FAFC;">
+                <td><input type="checkbox" checked style="accent-color: #16610E;"></td>
+                <td><strong>VJC-120</strong></td>
+                <td>Airbus A321neo</td>
+                <td>ACC-DAD-SOUTH</td>
+                <td>DANAN</td>
+                <td>452 kts</td>
+                <td style="text-align: right; font-family: monospace;">1534</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>BAV-401</strong></td>
+                <td>Boeing 787-9</td>
+                <td>TWR-HAN</td>
+                <td>NOIBAI</td>
+                <td>0 kts</td>
+                <td style="text-align: right; font-family: monospace;">7000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION J: ICONOGRAPHY SYSTEM MAPPING (27 SEED ICONS)            -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">J. Iconography System Mapping (27 Seed Icons)</h2>
+          <p class="section-subtitle">Categorized into Mono (14), Signature (6), Status (4), and Sort Target (3). Dual-tone accent enforced on Signature only.</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <h3 style="font-size: 0.9375rem; font-weight: 700; color: #16610E; margin-bottom: 0.75rem;">
+          Signature Aviation Icons (Dual-Tone Green Accent Layer Permitted)
+        </h3>
+        <div class="grid-4">
+          <div class="icon-tile signature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16610E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3.5c-.5-.5-2.5 0-4 1.5L13.5 8.5 5.3 6.7c-.9-.2-1.8.3-2.1 1.2-.3.9.1 1.9.9 2.3l6.4 3.8-3.4 3.4-2.8-.7c-.4-.1-.8.1-1.1.4-.4.4-.4 1 0 1.4l2.1 2.1 2.1 2.1c.4.4 1 .4 1.4 0 .3-.3.5-.7.4-1.1l-.7-2.8 3.4-3.4 3.8 6.4c.4.8 1.4 1.2 2.3.9.9-.3 1.4-1.2 1.2-2.1z"/>
+            </svg>
+            <span class="icon-name">Aircraft</span>
+            <span class="icon-category">Signature · Accent ✓</span>
+          </div>
+
+          <div class="icon-tile signature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16610E" stroke-width="2">
+              <rect x="3" y="10" width="18" height="11" rx="2"/>
+              <path d="M7 10V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/>
+            </svg>
+            <span class="icon-name">Airport</span>
+            <span class="icon-category">Signature · Accent ✓</span>
+          </div>
+
+          <div class="icon-tile signature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16610E" stroke-width="2">
+              <circle cx="6" cy="19" r="3"/>
+              <circle cx="18" cy="5" r="3"/>
+              <path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/>
+            </svg>
+            <span class="icon-name">Route</span>
+            <span class="icon-category">Signature · Accent ✓</span>
+          </div>
+
+          <div class="icon-tile signature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16610E" stroke-width="2">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+              <line x1="8" y1="2" x2="8" y2="18"/>
+              <line x1="16" y1="6" x2="16" y2="22"/>
+            </svg>
+            <span class="icon-name">Map</span>
+            <span class="icon-category">Signature · Accent ✓</span>
+          </div>
+
+          <div class="icon-tile signature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16610E" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="12" x2="19" y2="5"/>
+            </svg>
+            <span class="icon-name">Radar</span>
+            <span class="icon-category">Signature · Accent ✓</span>
+          </div>
+
+          <div class="icon-tile signature">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16610E" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span class="icon-name">FlightAnalytics</span>
+            <span class="icon-category">Signature · Accent ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 0.9375rem; font-weight: 700; color: #475569; margin-bottom: 0.75rem;">
+          Mono Utility, Status &amp; Sort Target Icons (Accent Forbidden)
+        </h3>
+        <div class="grid-4">
+          <div class="icon-tile">
+            <span class="icon-name">Home · Search · User</span>
+            <span class="icon-category">Mono Utility</span>
+          </div>
+          <div class="icon-tile">
+            <span class="icon-name">Settings · Calendar · Bell</span>
+            <span class="icon-category">Mono Utility</span>
+          </div>
+          <div class="icon-tile">
+            <span class="icon-name">Download · Upload · Edit</span>
+            <span class="icon-category">Mono Utility</span>
+          </div>
+          <div class="icon-tile">
+            <span class="icon-name">Delete · Check · Close</span>
+            <span class="icon-category">Mono Utility</span>
+          </div>
+          <div class="icon-tile">
+            <span class="icon-name">ChevronDown · MoreHorizontal</span>
+            <span class="icon-category">Mono Utility</span>
+          </div>
+          <div class="icon-tile">
+            <span class="icon-name">Warning · Info · Success · Error</span>
+            <span class="icon-category">Status / Feedback</span>
+          </div>
+          <div class="icon-tile">
+            <span class="icon-name">SortNeutral · Ascending · Descending</span>
+            <span class="icon-category">Sort Target Glyphs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION K: TOKEN BINDINGS ARCHITECTURE                           -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">K. Component Token Bindings Architecture</h2>
+          <p class="section-subtitle">Consuming the 687 component-token binding targets from Phase 04A without alias flattening.</p>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Component Code Token</th>
+            <th>Source Alias Reference</th>
+            <th>Target Figma Variable Name</th>
+            <th>Figma Target Layer / Property</th>
+            <th>Resolved Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">component.button.primary.background.default</span></td>
+            <td><span class="alias-pill">{color.action.primary.default}</span></td>
+            <td>Semantic / Color / Action / Primary / Default</td>
+            <td>Container Fill</td>
+            <td>#16610E</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">component.button.primary.background.hover</span></td>
+            <td><span class="alias-pill">{color.action.primary.hover}</span></td>
+            <td>Semantic / Color / Action / Primary / Hover</td>
+            <td>Container Fill</td>
+            <td>#10470A</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">component.input.border-color.default</span></td>
+            <td><span class="alias-pill">{color.border.control}</span></td>
+            <td>Semantic / Color / Border / Control</td>
+            <td>Border Stroke</td>
+            <td>#64748B</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">component.input.border-color.focus</span></td>
+            <td><span class="alias-pill">{color.border.focus}</span></td>
+            <td>Semantic / Color / Border / Focus</td>
+            <td>Border Stroke</td>
+            <td>#16610E</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">component.dialog.elevation</span></td>
+            <td><span class="alias-pill">{shadow.3}</span></td>
+            <td>Effect / Elevation / 3</td>
+            <td>Dialog Modal Container</td>
+            <td>Dual Drop Shadows</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">component.icon.color.brand</span></td>
+            <td><span class="alias-pill">{brand.airdata.green}</span></td>
+            <td>Theme / Brand / Primary</td>
+            <td>Icon Vector Fill</td>
+            <td>#16610E</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION L: ACCESSIBILITY METADATA EXAMPLES                       -->
+    <!-- ================================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">L. Accessibility Metadata &amp; Behavioural Contracts</h2>
+          <p class="section-subtitle">Documenting semantic roles, accessible naming, and keyboard contracts from code.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Combobox / Autocomplete Contract</span>
+            <span class="badge badge-brand">W3C 1.2</span>
+          </div>
+          <ul style="font-size: 0.8125rem; color: #475569; padding-left: 1.25rem; margin: 0;">
+            <li><strong>Role:</strong> <span class="code-pill">combobox</span></li>
+            <li><strong>Accessible Name:</strong> Visible label via <span class="code-pill">htmlFor</span> or <span class="code-pill">aria-label</span> mandatory.</li>
+            <li><strong>Keyboard:</strong> Down/Up arrows cycle options; Enter commits; Escape dismisses; Typing filters.</li>
+            <li><strong>State:</strong> <span class="code-pill">aria-expanded</span> reflects popup; <span class="code-pill">aria-activedescendant</span> links focused option.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Dialog Modal Overlay Contract</span>
+            <span class="badge badge-brand">ARIA Modal</span>
+          </div>
+          <ul style="font-size: 0.8125rem; color: #475569; padding-left: 1.25rem; margin: 0;">
+            <li><strong>Role:</strong> <span class="code-pill">dialog</span> with <span class="code-pill">aria-modal="true"</span></li>
+            <li><strong>Accessible Name:</strong> Linked via <span class="code-pill">aria-labelledby</span> pointing to DialogTitle.</li>
+            <li><strong>Keyboard:</strong> Focus strictly trapped within modal boundaries; Escape dismisses.</li>
+            <li><strong>Restoration:</strong> Restores focus to trigger element upon dismissal.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Airdata Design System · Phase 04B Figma Components Sync · Baseline 17cb9bf · Automated Architecture Review Artifact
+  </footer>
+</body>
+</html>
