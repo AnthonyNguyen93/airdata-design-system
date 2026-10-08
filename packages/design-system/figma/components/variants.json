@@ -588,8 +588,7 @@
           "name": "Density",
           "allowedValues": [
             "compact",
-            "normal",
-            "relaxed"
+            "comfortable"
           ]
         },
         {
@@ -629,8 +628,7 @@
           "name": "Density",
           "allowedValues": [
             "compact",
-            "normal",
-            "relaxed"
+            "comfortable"
           ]
         },
         {

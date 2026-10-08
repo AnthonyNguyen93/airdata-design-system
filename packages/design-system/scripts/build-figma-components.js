@@ -926,7 +926,7 @@ const COMPONENT_DEFINITIONS = [
     sourcePath: 'src/components/Table/Table.tsx',
     properties: [
       { figmaProperty: 'Size', type: 'VARIANT', codeProp: 'size', allowedValues: ['sm', 'md', 'lg'], defaultValue: 'md', description: 'Table dimension tier' },
-      { figmaProperty: 'Density', type: 'VARIANT', codeProp: 'density', allowedValues: ['compact', 'normal', 'relaxed'], defaultValue: 'normal', description: 'Vertical padding density' },
+      { figmaProperty: 'Density', type: 'VARIANT', codeProp: 'density', allowedValues: ['compact', 'comfortable'], defaultValue: 'comfortable', description: 'Row density determining cell padding and minimum row height' },
       { figmaProperty: 'Striped', type: 'BOOLEAN', codeProp: 'striped', allowedValues: [false, true], defaultValue: false, description: 'Alternating row background shading' },
       { figmaProperty: 'Hoverable', type: 'BOOLEAN', codeProp: 'hoverable', allowedValues: [false, true], defaultValue: true, description: 'Row highlight on hover' },
       { figmaProperty: 'StickyHeader', type: 'BOOLEAN', codeProp: 'stickyHeader', allowedValues: [false, true], defaultValue: false, description: 'Sticky header row positioning' },
@@ -966,7 +966,7 @@ const COMPONENT_DEFINITIONS = [
     sourcePath: 'src/components/DataTable/DataTable.tsx',
     properties: [
       { figmaProperty: 'Size', type: 'VARIANT', codeProp: 'size', allowedValues: ['sm', 'md', 'lg'], defaultValue: 'md', description: 'Sizing tier' },
-      { figmaProperty: 'Density', type: 'VARIANT', codeProp: 'density', allowedValues: ['compact', 'normal', 'relaxed'], defaultValue: 'normal', description: 'Vertical padding density' },
+      { figmaProperty: 'Density', type: 'VARIANT', codeProp: 'density', allowedValues: ['compact', 'comfortable'], defaultValue: 'comfortable', description: 'Row density determining cell padding and minimum row height' },
       { figmaProperty: 'Striped', type: 'BOOLEAN', codeProp: 'striped', allowedValues: [false, true], defaultValue: false, description: 'Alternating row background shading' },
       { figmaProperty: 'Hoverable', type: 'BOOLEAN', codeProp: 'hoverable', allowedValues: [false, true], defaultValue: true, description: 'Row hover highlight' },
       { figmaProperty: 'StickyHeader', type: 'BOOLEAN', codeProp: 'stickyHeader', allowedValues: [false, true], defaultValue: false, description: 'Sticky header pinning' },
@@ -1323,8 +1323,8 @@ This document provides a concise, authoritative human-readable mapping between p
 | **Overlays** | **Popover** | Structural Composition | Side (4), Align (3), Open, ContentSlot | \`Effect / Elevation / 2\`, Generic floating container |
 | **Overlays** | **Menu** | Structural Composition | ItemType (3), ItemState (4), Destructive, Disabled, Shortcut | \`Effect / Elevation / 2\`, \`Typography / Body / Sm\` |
 | **Overlays** | **Dialog** | Structural Composition | Open, HasHeader, Title, Description, Footer, Close | \`Effect / Elevation / 3\`, Focus trap & Escape dismiss |
-| **Data Display** | **Table** | Structural Composition | Size (3), Density (3), Striped, Hoverable, StickyHeader, Sortable | \`Effect / Elevation / 0\|1\`, \`Typography / Label / Md\` |
-| **Data Display** | **DataTable** | Structural Composition | Size (3), Density (3), Striped, Selectable, Loading, Empty, Paging | Structural blocks composition (No Cartesian matrix) |
+| **Data Display** | **Table** | Structural Composition | Size (3), Density (2), Striped, Hoverable, StickyHeader, Sortable | \`Effect / Elevation / 0\|1\`, \`Typography / Label / Md\` |
+| **Data Display** | **DataTable** | Structural Composition | Size (3), Density (2), Striped, Selectable, Loading, Empty, Paging | Structural blocks composition (No Cartesian matrix) |
 | **Iconography** | **Icon** | Variant Component Set | Size (5), Tone (7), Accent (Signature Only), 27 Seed Glyphs | Dual-tone green signature accent enforcement |
 
 ---

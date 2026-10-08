@@ -187,6 +187,15 @@
       color: #1E293B;
       vertical-align: middle;
     }
+    .data-table--comfortable th,
+    .data-table--comfortable td {
+      padding: 0.875rem 1rem;
+    }
+    .data-table--compact th,
+    .data-table--compact td {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+    }
     .data-table tr:hover {
       background-color: #F8FAFC;
     }
@@ -534,7 +543,7 @@
             <td><strong>Table</strong></td>
             <td><span class="code-pill">Table</span> (src/components/Table/Table.tsx)</td>
             <td><span class="badge badge-neutral">Structural Comp</span></td>
-            <td>Size (3) × Density (3) + Striped + Hoverable + StickyHeader + Sortable Head</td>
+            <td>Size (3) × Density (2: comfortable, compact) + Striped + Hoverable + StickyHeader + Sortable Head</td>
             <td>22 tokens</td>
           </tr>
           <tr>
@@ -542,7 +551,7 @@
             <td><strong>DataTable</strong></td>
             <td><span class="code-pill">DataTable</span> (src/components/DataTable/DataTable.tsx)</td>
             <td><span class="badge badge-neutral">Structural Comp</span></td>
-            <td>Composite table blocks: Selectable + Sortable + Skeleton Loading + Empty + Paging</td>
+            <td>Composite table blocks: Size (3) × Density (2: comfortable, compact) + Selectable + Sortable + Skeleton Loading + Empty + Paging</td>
             <td>11 (+22 table)</td>
           </tr>
           <tr>
@@ -928,59 +937,127 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- SECTION I: TABLE / DATATABLE ANATOMY                             -->
+    <!-- SECTION I: TABLE / DATATABLE ANATOMY & DENSITY                   -->
     <!-- ================================================================ -->
     <section class="section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">I. Table &amp; DataTable Structural Anatomy</h2>
-          <p class="section-subtitle">Structural building blocks: Container, Header, Sortable Head, Checkbox Cell, and Row.</p>
+          <h2 class="section-title">I. Table &amp; DataTable Structural Anatomy &amp; Density Contract</h2>
+          <p class="section-subtitle">
+            Structural building blocks: Container, Header, Sortable Head, Checkbox Cell, and Row. 
+            Authoritative density variants strictly adhere to locked Phase 02J contract: <strong>compact</strong> and <strong>comfortable</strong> (Default).
+          </p>
         </div>
       </div>
 
-      <div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: #FFF;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="width: 36px;"><input type="checkbox" style="accent-color: #16610E;"></th>
-              <th>Flight ID <span>▲</span></th>
-              <th>Aircraft Model</th>
-              <th>Origin</th>
-              <th>Destination</th>
-              <th>Status</th>
-              <th style="text-align: right;">Altitude</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><input type="checkbox" style="accent-color: #16610E;"></td>
-              <td><strong>HVN-214</strong></td>
-              <td>Airbus A350-900</td>
-              <td>VVTS (SGN)</td>
-              <td>VVNB (HAN)</td>
-              <td><span class="badge" style="background: #F0FDF4; color: #16610E;">En Route</span></td>
-              <td style="text-align: right; font-family: monospace;">FL340</td>
-            </tr>
-            <tr style="background: #F8FAFC;">
-              <td><input type="checkbox" checked style="accent-color: #16610E;"></td>
-              <td><strong>VJC-120</strong></td>
-              <td>Airbus A321neo</td>
-              <td>VVDN (DAD)</td>
-              <td>VVTS (SGN)</td>
-              <td><span class="badge" style="background: #F0FDF4; color: #16610E;">En Route</span></td>
-              <td style="text-align: right; font-family: monospace;">FL280</td>
-            </tr>
-            <tr>
-              <td><input type="checkbox" style="accent-color: #16610E;"></td>
-              <td><strong>BAV-401</strong></td>
-              <td>Boeing 787-9</td>
-              <td>VVNB (HAN)</td>
-              <td>VVDN (DAD)</td>
-              <td><span class="badge" style="background: #FFFBEB; color: #D97706;">Delayed</span></td>
-              <td style="text-align: right; font-family: monospace;">GND</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Specimen 1: Comfortable Density (Default) -->
+      <div style="margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+          <div style="font-size: 0.875rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 0.5rem;">
+            <span>Specimen 1: Density = "comfortable" (Default)</span>
+            <span class="badge badge-brand">Default · ~44px Row Height</span>
+          </div>
+          <span style="font-size: 0.75rem; color: #64748B; font-family: Consolas, monospace;">padding: 12px 16px</span>
+        </div>
+        <div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: #FFF;">
+          <table class="data-table data-table--comfortable">
+            <thead>
+              <tr>
+                <th style="width: 36px;"><input type="checkbox" style="accent-color: #16610E;"></th>
+                <th>Flight ID <span>▲</span></th>
+                <th>Aircraft Model</th>
+                <th>Origin</th>
+                <th>Destination</th>
+                <th>Status</th>
+                <th style="text-align: right;">Altitude</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>HVN-214</strong></td>
+                <td>Airbus A350-900</td>
+                <td>VVTS (SGN)</td>
+                <td>VVNB (HAN)</td>
+                <td><span class="badge" style="background: #F0FDF4; color: #16610E;">En Route</span></td>
+                <td style="text-align: right; font-family: monospace;">FL340</td>
+              </tr>
+              <tr style="background: #F8FAFC;">
+                <td><input type="checkbox" checked style="accent-color: #16610E;"></td>
+                <td><strong>VJC-120</strong></td>
+                <td>Airbus A321neo</td>
+                <td>VVDN (DAD)</td>
+                <td>VVTS (SGN)</td>
+                <td><span class="badge" style="background: #F0FDF4; color: #16610E;">En Route</span></td>
+                <td style="text-align: right; font-family: monospace;">FL280</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>BAV-401</strong></td>
+                <td>Boeing 787-9</td>
+                <td>VVNB (HAN)</td>
+                <td>VVDN (DAD)</td>
+                <td><span class="badge" style="background: #FFFBEB; color: #D97706;">Delayed</span></td>
+                <td style="text-align: right; font-family: monospace;">GND</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Specimen 2: Compact Density -->
+      <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+          <div style="font-size: 0.875rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 0.5rem;">
+            <span>Specimen 2: Density = "compact"</span>
+            <span class="badge badge-neutral">High Information Density · ~34px Row Height</span>
+          </div>
+          <span style="font-size: 0.75rem; color: #64748B; font-family: Consolas, monospace;">padding: 6px 12px</span>
+        </div>
+        <div style="border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: #FFF;">
+          <table class="data-table data-table--compact">
+            <thead>
+              <tr>
+                <th style="width: 36px;"><input type="checkbox" style="accent-color: #16610E;"></th>
+                <th>Flight ID <span>▲</span></th>
+                <th>Aircraft Model</th>
+                <th>Sector</th>
+                <th>Beacon</th>
+                <th>Ground Speed</th>
+                <th style="text-align: right;">Squawk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>HVN-214</strong></td>
+                <td>Airbus A350-900</td>
+                <td>ACC-SGN-NORTH</td>
+                <td>DONA</td>
+                <td>485 kts</td>
+                <td style="text-align: right; font-family: monospace;">2401</td>
+              </tr>
+              <tr style="background: #F8FAFC;">
+                <td><input type="checkbox" checked style="accent-color: #16610E;"></td>
+                <td><strong>VJC-120</strong></td>
+                <td>Airbus A321neo</td>
+                <td>ACC-DAD-SOUTH</td>
+                <td>DANAN</td>
+                <td>452 kts</td>
+                <td style="text-align: right; font-family: monospace;">1534</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" style="accent-color: #16610E;"></td>
+                <td><strong>BAV-401</strong></td>
+                <td>Boeing 787-9</td>
+                <td>TWR-HAN</td>
+                <td>NOIBAI</td>
+                <td>0 kts</td>
+                <td style="text-align: right; font-family: monospace;">7000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 

@@ -3142,17 +3142,16 @@
       "codeProp": "density",
       "allowedValues": [
         "compact",
-        "normal",
-        "relaxed"
+        "comfortable"
       ],
-      "defaultValue": "normal",
+      "defaultValue": "comfortable",
       "sourceComponent": "Table",
       "sourceFile": "src/components/Table/Table.tsx",
       "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
       "structuralComposition": false,
-      "description": "Vertical padding density"
+      "description": "Row density determining cell padding and minimum row height"
     },
     {
       "component": "Table",
@@ -3343,17 +3342,16 @@
       "codeProp": "density",
       "allowedValues": [
         "compact",
-        "normal",
-        "relaxed"
+        "comfortable"
       ],
-      "defaultValue": "normal",
+      "defaultValue": "comfortable",
       "sourceComponent": "DataTable",
       "sourceFile": "src/components/DataTable/DataTable.tsx",
       "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
       "structuralComposition": false,
-      "description": "Vertical padding density"
+      "description": "Row density determining cell padding and minimum row height"
     },
     {
       "component": "DataTable",

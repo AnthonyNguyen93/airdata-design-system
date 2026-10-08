@@ -35,8 +35,8 @@ This document provides a concise, authoritative human-readable mapping between p
 | **Overlays** | **Popover** | Structural Composition | Side (4), Align (3), Open, ContentSlot | `Effect / Elevation / 2`, Generic floating container |
 | **Overlays** | **Menu** | Structural Composition | ItemType (3), ItemState (4), Destructive, Disabled, Shortcut | `Effect / Elevation / 2`, `Typography / Body / Sm` |
 | **Overlays** | **Dialog** | Structural Composition | Open, HasHeader, Title, Description, Footer, Close | `Effect / Elevation / 3`, Focus trap & Escape dismiss |
-| **Data Display** | **Table** | Structural Composition | Size (3), Density (3), Striped, Hoverable, StickyHeader, Sortable | `Effect / Elevation / 0|1`, `Typography / Label / Md` |
-| **Data Display** | **DataTable** | Structural Composition | Size (3), Density (3), Striped, Selectable, Loading, Empty, Paging | Structural blocks composition (No Cartesian matrix) |
+| **Data Display** | **Table** | Structural Composition | Size (3), Density (2), Striped, Hoverable, StickyHeader, Sortable | `Effect / Elevation / 0|1`, `Typography / Label / Md` |
+| **Data Display** | **DataTable** | Structural Composition | Size (3), Density (2), Striped, Selectable, Loading, Empty, Paging | Structural blocks composition (No Cartesian matrix) |
 | **Iconography** | **Icon** | Variant Component Set | Size (5), Tone (7), Accent (Signature Only), 27 Seed Glyphs | Dual-tone green signature accent enforcement |
 
 ---

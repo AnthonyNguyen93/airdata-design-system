@@ -281,6 +281,18 @@ function verify() {
   const structCompProp = dataTableComp.properties.find(p => p.figmaProperty === 'StructuralComposition');
   assert(structCompProp && structCompProp.codeProp === null && structCompProp.structuralComposition === true, 'DataTable StructuralComposition is marked structuralComposition: true');
 
+  // Verify DataTable & Table Density contract strictly matches production 'compact' | 'comfortable' (Phase 02J)
+  const dataTableDensityProp = dataTableComp.properties.find(p => p.figmaProperty === 'Density');
+  assert(dataTableDensityProp && JSON.stringify(dataTableDensityProp.allowedValues) === JSON.stringify(['compact', 'comfortable']), 'DataTable Density allowedValues strictly matches production contract ["compact", "comfortable"]');
+  assert(dataTableDensityProp.defaultValue === 'comfortable', 'DataTable Density defaultValue strictly matches production default "comfortable"');
+  assert(!dataTableDensityProp.allowedValues.includes('normal') && !dataTableDensityProp.allowedValues.includes('relaxed'), 'DataTable Density has zero synthetic "normal" or "relaxed" values');
+
+  const tableComp = manifestData.components.find(c => c.componentName === 'Table');
+  const tableDensityProp = tableComp.properties.find(p => p.figmaProperty === 'Density');
+  assert(tableDensityProp && JSON.stringify(tableDensityProp.allowedValues) === JSON.stringify(['compact', 'comfortable']), 'Table Density allowedValues strictly matches production contract ["compact", "comfortable"]');
+  assert(tableDensityProp.defaultValue === 'comfortable', 'Table Density defaultValue strictly matches production default "comfortable"');
+  assert(!tableDensityProp.allowedValues.includes('normal') && !tableDensityProp.allowedValues.includes('relaxed'), 'Table Density has zero synthetic "normal" or "relaxed" values');
+
   // -------------------------------------------------------------------------
   // 8. Auditing Property Traceability across all 23 Components
   // -------------------------------------------------------------------------
