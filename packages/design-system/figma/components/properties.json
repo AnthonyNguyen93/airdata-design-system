@@ -1,0 +1,3059 @@
+{
+  "$schema": "https://airdata.design/schema/figma-properties-v1.json",
+  "version": "0.1.0",
+  "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+  "totalProperties": 200,
+  "propertyTypeBreakdown": {
+    "VARIANT": 54,
+    "BOOLEAN": 79,
+    "TEXT": 38,
+    "INSTANCE_SWAP": 9,
+    "NESTED_INSTANCE": 1,
+    "DOCUMENTATION_ONLY": 19
+  },
+  "properties": [
+    {
+      "component": "Button",
+      "figmaProperty": "Variant",
+      "type": "VARIANT",
+      "codeProp": "variant",
+      "allowedValues": [
+        "primary",
+        "secondary",
+        "subtle",
+        "ghost",
+        "danger"
+      ],
+      "defaultValue": "secondary",
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Visual hierarchy style"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Height and padding tier"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "active",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Button",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state specimen (documentationState)"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "Loading",
+      "type": "BOOLEAN",
+      "codeProp": "loading",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Asynchronous pending state with spinner"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled interactive state"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "FullWidth",
+      "type": "BOOLEAN",
+      "codeProp": "fullWidth",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Stretches width to 100% of container"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "Label",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Button"
+      ],
+      "defaultValue": "Button",
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Button textual label"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "HasLeadingIcon",
+      "type": "BOOLEAN",
+      "codeProp": "leadingIcon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle leading icon visibility"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "LeadingIcon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "leadingIcon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Leading icon component swap"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "HasTrailingIcon",
+      "type": "BOOLEAN",
+      "codeProp": "trailingIcon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle trailing icon visibility"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "TrailingIcon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "trailingIcon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Button",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Trailing icon component swap"
+    },
+    {
+      "component": "Button",
+      "figmaProperty": "KeyboardInteraction",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Space/Enter activates"
+      ],
+      "defaultValue": "Standard HTML button activation",
+      "sourceComponent": "Button",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Native button keyboard activation"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "Variant",
+      "type": "VARIANT",
+      "codeProp": "variant",
+      "allowedValues": [
+        "primary",
+        "secondary",
+        "subtle",
+        "ghost",
+        "danger"
+      ],
+      "defaultValue": "ghost",
+      "sourceComponent": "IconButton",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Visual hierarchy style"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "IconButton",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Square dimensions: sm=32px, md=40px, lg=48px"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "active",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "IconButton",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state specimen (documentationState)"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "Loading",
+      "type": "BOOLEAN",
+      "codeProp": "loading",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "IconButton",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Asynchronous loading state"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "IconButton",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled interaction state"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "Icon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "icon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": "Icon / Settings",
+      "sourceComponent": "IconButton",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Icon instance to render"
+    },
+    {
+      "component": "IconButton",
+      "figmaProperty": "AccessibleNameRequirement",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "aria-label | aria-labelledby mandatory"
+      ],
+      "defaultValue": "aria-label required",
+      "sourceComponent": "IconButton",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Consumer MUST provide aria-label or aria-labelledby; no visible text."
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Control height tier"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Type",
+      "type": "VARIANT",
+      "codeProp": "type",
+      "allowedValues": [
+        "text",
+        "email",
+        "password",
+        "search",
+        "tel",
+        "url",
+        "number"
+      ],
+      "defaultValue": "text",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "HTML input type"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled",
+        "readonly"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Input",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Visual state specimen (documentationState)"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Validation",
+      "type": "VARIANT",
+      "codeProp": "invalid",
+      "allowedValues": [
+        "default",
+        "error"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Validation state"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control state"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Required",
+      "type": "BOOLEAN",
+      "codeProp": "required",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Required indicator and HTML constraint"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle field label"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Email Address"
+      ],
+      "defaultValue": "Email Address",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Visible label text"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "HasHelperText",
+      "type": "BOOLEAN",
+      "codeProp": "helperText",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle helper description"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "HelperText",
+      "type": "TEXT",
+      "codeProp": "helperText",
+      "allowedValues": [
+        "Enter corporate email."
+      ],
+      "defaultValue": "Enter corporate email.",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Helper text"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "HasErrorMessage",
+      "type": "BOOLEAN",
+      "codeProp": "errorMessage",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle error message"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "ErrorMessage",
+      "type": "TEXT",
+      "codeProp": "errorMessage",
+      "allowedValues": [
+        "Invalid email format."
+      ],
+      "defaultValue": "Invalid email format.",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Error message text"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Placeholder",
+      "type": "TEXT",
+      "codeProp": "placeholder",
+      "allowedValues": [
+        "user@airdata.aero"
+      ],
+      "defaultValue": "user@airdata.aero",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Placeholder text"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "Value",
+      "type": "TEXT",
+      "codeProp": "value",
+      "allowedValues": [
+        ""
+      ],
+      "defaultValue": "",
+      "sourceComponent": "Input",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Current text input value"
+    },
+    {
+      "component": "Input",
+      "figmaProperty": "FieldShellComposition",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Composed with FieldShell layout"
+      ],
+      "defaultValue": "Internal FieldShell",
+      "sourceComponent": "Input",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Composed with internal FieldShell without exposing private shell."
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Sizing tier"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "Resize",
+      "type": "VARIANT",
+      "codeProp": "resize",
+      "allowedValues": [
+        "vertical",
+        "none",
+        "both",
+        "horizontal"
+      ],
+      "defaultValue": "vertical",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Resize handle capability"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled",
+        "readonly"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Textarea",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Visual state specimen (documentationState)"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "Validation",
+      "type": "VARIANT",
+      "codeProp": "invalid",
+      "allowedValues": [
+        "default",
+        "error"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Validation status"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "Required",
+      "type": "BOOLEAN",
+      "codeProp": "required",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Required indicator"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle label"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Flight Notes"
+      ],
+      "defaultValue": "Flight Notes",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Label string"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "HasHelperText",
+      "type": "BOOLEAN",
+      "codeProp": "helperText",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle helper text"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "HelperText",
+      "type": "TEXT",
+      "codeProp": "helperText",
+      "allowedValues": [
+        "Provide detailed remarks."
+      ],
+      "defaultValue": "Provide detailed remarks.",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Helper message"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "HasErrorMessage",
+      "type": "BOOLEAN",
+      "codeProp": "errorMessage",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle error"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "ErrorMessage",
+      "type": "TEXT",
+      "codeProp": "errorMessage",
+      "allowedValues": [
+        "Flight notes required."
+      ],
+      "defaultValue": "Flight notes required.",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Error message"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "Placeholder",
+      "type": "TEXT",
+      "codeProp": "placeholder",
+      "allowedValues": [
+        "Enter flight remarks..."
+      ],
+      "defaultValue": "Enter flight remarks...",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Placeholder"
+    },
+    {
+      "component": "Textarea",
+      "figmaProperty": "RowsGuidance",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": "rows",
+      "allowedValues": [
+        "number | default 3"
+      ],
+      "defaultValue": "3 rows baseline",
+      "sourceComponent": "Textarea",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Code prop rows guides minimum height."
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Box size tier"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "Checked",
+      "type": "BOOLEAN",
+      "codeProp": "checked",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Checked state"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "Indeterminate",
+      "type": "BOOLEAN",
+      "codeProp": "indeterminate",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Partially selected mixed state"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Checkbox",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state (documentationState)"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control state"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "Invalid",
+      "type": "BOOLEAN",
+      "codeProp": "invalid",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Validation error state"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle label text"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Confirm pre-flight checklist"
+      ],
+      "defaultValue": "Confirm pre-flight checklist",
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Visible label text"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "HasHelperText",
+      "type": "BOOLEAN",
+      "codeProp": "helperText",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle helper text"
+    },
+    {
+      "component": "Checkbox",
+      "figmaProperty": "HelperText",
+      "type": "TEXT",
+      "codeProp": "helperText",
+      "allowedValues": [
+        "Applies to pilot-in-command."
+      ],
+      "defaultValue": "Applies to pilot-in-command.",
+      "sourceComponent": "Checkbox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Helper description"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Ring size tier"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "Selected",
+      "type": "BOOLEAN",
+      "codeProp": "checked",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Selected boolean state"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Radio",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state (documentationState)"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle label text"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "IFR Flight Plan"
+      ],
+      "defaultValue": "IFR Flight Plan",
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Radio option label"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "HasHelperText",
+      "type": "BOOLEAN",
+      "codeProp": "helperText",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle helper text"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "HelperText",
+      "type": "TEXT",
+      "codeProp": "helperText",
+      "allowedValues": [
+        "Instrument flight rules apply."
+      ],
+      "defaultValue": "Instrument flight rules apply.",
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Helper text"
+    },
+    {
+      "component": "Radio",
+      "figmaProperty": "GroupingRequirement",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": "name",
+      "allowedValues": [
+        "name prop mandatory"
+      ],
+      "defaultValue": "Radio grouping",
+      "sourceComponent": "Radio",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "name prop required in code for mutual exclusivity."
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Track size tier"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "On",
+      "type": "BOOLEAN",
+      "codeProp": "checked",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Active toggle state"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Switch",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state (documentationState)"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "Invalid",
+      "type": "BOOLEAN",
+      "codeProp": "invalid",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Validation error"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle label text"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Live ADS-B Broadcast"
+      ],
+      "defaultValue": "Live ADS-B Broadcast",
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Setting label"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "HasHelperText",
+      "type": "BOOLEAN",
+      "codeProp": "helperText",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle helper text"
+    },
+    {
+      "component": "Switch",
+      "figmaProperty": "HelperText",
+      "type": "TEXT",
+      "codeProp": "helperText",
+      "allowedValues": [
+        "Continuous beacon transponder."
+      ],
+      "defaultValue": "Continuous beacon transponder.",
+      "sourceComponent": "Switch",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Setting description"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Control height tier"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "State",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Select",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state (documentationState)"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "Validation",
+      "type": "VARIANT",
+      "codeProp": "invalid",
+      "allowedValues": [
+        "default",
+        "error"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Validation status"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "Required",
+      "type": "BOOLEAN",
+      "codeProp": "required",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Required indicator"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle label text"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Departure Airport"
+      ],
+      "defaultValue": "Departure Airport",
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Label"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "HasHelperText",
+      "type": "BOOLEAN",
+      "codeProp": "helperText",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle helper"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "HelperText",
+      "type": "TEXT",
+      "codeProp": "helperText",
+      "allowedValues": [
+        "Select primary origin."
+      ],
+      "defaultValue": "Select primary origin.",
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Helper text"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "ValueText",
+      "type": "TEXT",
+      "codeProp": "value",
+      "allowedValues": [
+        "VVTS - Tan Son Nhat"
+      ],
+      "defaultValue": "VVTS - Tan Son Nhat",
+      "sourceComponent": "Select",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Selected option text"
+    },
+    {
+      "component": "Select",
+      "figmaProperty": "NativeSelectNotice",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Native select visual states only"
+      ],
+      "defaultValue": "Native OS dropdown",
+      "sourceComponent": "Select",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Native select visual states only; no custom popup dropdown implied."
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Control height tier"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "PopupState",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "closed",
+        "open",
+        "disabled"
+      ],
+      "defaultValue": "closed",
+      "sourceComponent": "Combobox",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Visual state of popup listbox (documentationState)"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "Validation",
+      "type": "VARIANT",
+      "codeProp": "invalid",
+      "allowedValues": [
+        "default",
+        "error"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Validation status"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "Required",
+      "type": "BOOLEAN",
+      "codeProp": "required",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Required indicator"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle label text"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Flight Route"
+      ],
+      "defaultValue": "Flight Route",
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Field label"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "Placeholder",
+      "type": "TEXT",
+      "codeProp": "placeholder",
+      "allowedValues": [
+        "Search route or waypoint..."
+      ],
+      "defaultValue": "Search route or waypoint...",
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Placeholder"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "Value",
+      "type": "TEXT",
+      "codeProp": "value",
+      "allowedValues": [
+        "W1 - Tan Son Nhat to Da Nang"
+      ],
+      "defaultValue": "W1 - Tan Son Nhat to Da Nang",
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Selected value"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "EmptyText",
+      "type": "TEXT",
+      "codeProp": "emptyText",
+      "allowedValues": [
+        "Không tìm thấy kết quả"
+      ],
+      "defaultValue": "Không tìm thấy kết quả",
+      "sourceComponent": "Combobox",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "No results message"
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "ComboboxAnatomy",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Combobox / Input, Combobox / Popup, Combobox / Option"
+      ],
+      "defaultValue": "Composite anatomy",
+      "sourceComponent": "Combobox",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Anatomy parts: Combobox / Input, Combobox / Popup, Combobox / Option."
+    },
+    {
+      "component": "Combobox",
+      "figmaProperty": "KeyboardBehavior",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "ArrowDown/Up, Enter, Escape, Home, End"
+      ],
+      "defaultValue": "W3C Combobox Pattern",
+      "sourceComponent": "Combobox",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "W3C ARIA Combobox 1.2 compliant keyboard interactions."
+    },
+    {
+      "component": "Badge",
+      "figmaProperty": "Variant",
+      "type": "VARIANT",
+      "codeProp": "variant",
+      "allowedValues": [
+        "neutral",
+        "brand",
+        "success",
+        "warning",
+        "error",
+        "info"
+      ],
+      "defaultValue": "neutral",
+      "sourceComponent": "Badge",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Semantic color family"
+    },
+    {
+      "component": "Badge",
+      "figmaProperty": "Appearance",
+      "type": "VARIANT",
+      "codeProp": "appearance",
+      "allowedValues": [
+        "subtle",
+        "solid",
+        "outline"
+      ],
+      "defaultValue": "subtle",
+      "sourceComponent": "Badge",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Visual density treatment"
+    },
+    {
+      "component": "Badge",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Badge",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Padding and font size tier"
+    },
+    {
+      "component": "Badge",
+      "figmaProperty": "Label",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Active"
+      ],
+      "defaultValue": "Active",
+      "sourceComponent": "Badge",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Badge textual label"
+    },
+    {
+      "component": "Badge",
+      "figmaProperty": "HasIcon",
+      "type": "BOOLEAN",
+      "codeProp": "icon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Badge",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle leading icon"
+    },
+    {
+      "component": "Badge",
+      "figmaProperty": "Icon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "icon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Badge",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Leading icon component swap"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "Variant",
+      "type": "VARIANT",
+      "codeProp": "variant",
+      "allowedValues": [
+        "info",
+        "success",
+        "warning",
+        "error"
+      ],
+      "defaultValue": "info",
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Semantic intent and severity tier"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "HasTitle",
+      "type": "BOOLEAN",
+      "codeProp": "title",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle alert title"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "TitleText",
+      "type": "TEXT",
+      "codeProp": "title",
+      "allowedValues": [
+        "System Notice"
+      ],
+      "defaultValue": "System Notice",
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Heading title"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "DescriptionText",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Flight operations running normally."
+      ],
+      "defaultValue": "Flight operations running normally.",
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Message body"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "HasIcon",
+      "type": "BOOLEAN",
+      "codeProp": "icon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle status icon"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "Icon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "icon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Custom status icon swap"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "HasAction",
+      "type": "BOOLEAN",
+      "codeProp": "action",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle action element"
+    },
+    {
+      "component": "Alert",
+      "figmaProperty": "Action",
+      "type": "NESTED_INSTANCE",
+      "codeProp": "action",
+      "allowedValues": [
+        "Button"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Alert",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Action button component"
+    },
+    {
+      "component": "Spinner",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Spinner",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Diameter and stroke weight tier"
+    },
+    {
+      "component": "Spinner",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Spinner",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle accessible text label"
+    },
+    {
+      "component": "Spinner",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Loading telemetry..."
+      ],
+      "defaultValue": "Loading telemetry...",
+      "sourceComponent": "Spinner",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Accessible screen-reader loading label"
+    },
+    {
+      "component": "Spinner",
+      "figmaProperty": "LiveRegionBehavior",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "role=\"status\" with label | aria-hidden when omitted"
+      ],
+      "defaultValue": "Polite live announcement",
+      "sourceComponent": "Spinner",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "When label is present, exposes live region role=\"status\"; marked aria-hidden when omitted."
+    },
+    {
+      "component": "Progress",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Progress",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Track thickness tier"
+    },
+    {
+      "component": "Progress",
+      "figmaProperty": "Variant",
+      "type": "VARIANT",
+      "codeProp": "variant",
+      "allowedValues": [
+        "brand",
+        "success",
+        "warning",
+        "error"
+      ],
+      "defaultValue": "brand",
+      "sourceComponent": "Progress",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Semantic color variant"
+    },
+    {
+      "component": "Progress",
+      "figmaProperty": "Value",
+      "type": "TEXT",
+      "codeProp": "value",
+      "allowedValues": [
+        "65"
+      ],
+      "defaultValue": "65",
+      "sourceComponent": "Progress",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Completed percentage value (0-100)"
+    },
+    {
+      "component": "Progress",
+      "figmaProperty": "ShowValue",
+      "type": "BOOLEAN",
+      "codeProp": "showValue",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Progress",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Visibly display percentage text"
+    },
+    {
+      "component": "Progress",
+      "figmaProperty": "HasLabel",
+      "type": "BOOLEAN",
+      "codeProp": "label",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Progress",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle descriptive label"
+    },
+    {
+      "component": "Progress",
+      "figmaProperty": "LabelText",
+      "type": "TEXT",
+      "codeProp": "label",
+      "allowedValues": [
+        "Route calculation"
+      ],
+      "defaultValue": "Route calculation",
+      "sourceComponent": "Progress",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Progress label text"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "ItemType",
+      "type": "VARIANT",
+      "codeProp": "current",
+      "allowedValues": [
+        "link",
+        "current"
+      ],
+      "defaultValue": "link",
+      "sourceComponent": "Breadcrumb",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Breadcrumb item role"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "ItemLabel",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Flight Operations"
+      ],
+      "defaultValue": "Flight Operations",
+      "sourceComponent": "Breadcrumb",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Item text"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "ItemHasIcon",
+      "type": "BOOLEAN",
+      "codeProp": "icon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Breadcrumb",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle leading item icon"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "ItemIcon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "icon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Breadcrumb",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Leading icon"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "HasSeparator",
+      "type": "BOOLEAN",
+      "codeProp": "separator",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Breadcrumb",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle separator"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "Separator",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "separator",
+      "allowedValues": [
+        "Icon / ChevronDown"
+      ],
+      "defaultValue": "Icon / ChevronDown",
+      "sourceComponent": "Breadcrumb",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Separator glyph instance"
+    },
+    {
+      "component": "Breadcrumb",
+      "figmaProperty": "AriaCurrentBehavior",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "aria-current=\"page\" on terminal item"
+      ],
+      "defaultValue": "Current page indicator",
+      "sourceComponent": "Breadcrumb",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Terminal current item receives aria-current=\"page\". Separators are aria-hidden."
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Tabs",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Tab trigger height tier"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "Orientation",
+      "type": "VARIANT",
+      "codeProp": "orientation",
+      "allowedValues": [
+        "horizontal",
+        "vertical"
+      ],
+      "defaultValue": "horizontal",
+      "sourceComponent": "Tabs",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Layout orientation"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "ItemState",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "active",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Tabs",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Visual state of tab trigger (documentationState)"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "ItemSelected",
+      "type": "BOOLEAN",
+      "codeProp": null,
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Tabs",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Selected tab state specimen (documentationState)"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "ItemDisabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Tabs",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled tab state"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "ItemLabel",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Telemetry"
+      ],
+      "defaultValue": "Telemetry",
+      "sourceComponent": "Tabs",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Tab title text"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "ItemHasIcon",
+      "type": "BOOLEAN",
+      "codeProp": "icon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Tabs",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle tab icon"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "ItemIcon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "icon",
+      "allowedValues": [
+        "Icon / *"
+      ],
+      "defaultValue": null,
+      "sourceComponent": "Tabs",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Tab icon component"
+    },
+    {
+      "component": "Tabs",
+      "figmaProperty": "KeyboardNavigation",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "ArrowLeft/Right or Up/Down, Home, End"
+      ],
+      "defaultValue": "W3C Tab pattern",
+      "sourceComponent": "Tabs",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "W3C ARIA Tabs pattern: Arrow keys navigate; Home/End jump."
+    },
+    {
+      "component": "Pagination",
+      "figmaProperty": "ItemType",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "page",
+        "current",
+        "ellipsis",
+        "previous",
+        "next"
+      ],
+      "defaultValue": "page",
+      "sourceComponent": "Pagination",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Pagination button role (documentationState)"
+    },
+    {
+      "component": "Pagination",
+      "figmaProperty": "ItemState",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Pagination",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive visual state (documentationState)"
+    },
+    {
+      "component": "Pagination",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Pagination",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled control state"
+    },
+    {
+      "component": "Pagination",
+      "figmaProperty": "PageNumber",
+      "type": "TEXT",
+      "codeProp": "page",
+      "allowedValues": [
+        "1"
+      ],
+      "defaultValue": "1",
+      "sourceComponent": "Pagination",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Numbered page text"
+    },
+    {
+      "component": "Pagination",
+      "figmaProperty": "PaginationAnatomy",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Bounded pagination bar composition"
+      ],
+      "defaultValue": "Structural bar",
+      "sourceComponent": "Pagination",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Composite pagination bar: previous, pages, ellipsis, next. Avoids Cartesian variant explosion."
+    },
+    {
+      "component": "Tooltip",
+      "figmaProperty": "Side",
+      "type": "VARIANT",
+      "codeProp": "side",
+      "allowedValues": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "defaultValue": "top",
+      "sourceComponent": "Tooltip",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Placement direction"
+    },
+    {
+      "component": "Tooltip",
+      "figmaProperty": "Align",
+      "type": "VARIANT",
+      "codeProp": "align",
+      "allowedValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "defaultValue": "center",
+      "sourceComponent": "Tooltip",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Cross-axis alignment"
+    },
+    {
+      "component": "Tooltip",
+      "figmaProperty": "Open",
+      "type": "BOOLEAN",
+      "codeProp": "open",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Tooltip",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Open display state"
+    },
+    {
+      "component": "Tooltip",
+      "figmaProperty": "ContentText",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Flight status details"
+      ],
+      "defaultValue": "Flight status details",
+      "sourceComponent": "Tooltip",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Tooltip message text"
+    },
+    {
+      "component": "Tooltip",
+      "figmaProperty": "TriggerContext",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "TooltipTrigger wraps interactive target"
+      ],
+      "defaultValue": "Trigger association",
+      "sourceComponent": "Tooltip",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "TooltipTrigger wraps focusable element; aria-describedby connects trigger to tooltip ID."
+    },
+    {
+      "component": "Popover",
+      "figmaProperty": "Side",
+      "type": "VARIANT",
+      "codeProp": "side",
+      "allowedValues": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "defaultValue": "bottom",
+      "sourceComponent": "Popover",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Placement side"
+    },
+    {
+      "component": "Popover",
+      "figmaProperty": "Align",
+      "type": "VARIANT",
+      "codeProp": "align",
+      "allowedValues": [
+        "start",
+        "center",
+        "end"
+      ],
+      "defaultValue": "start",
+      "sourceComponent": "Popover",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Placement alignment"
+    },
+    {
+      "component": "Popover",
+      "figmaProperty": "Open",
+      "type": "BOOLEAN",
+      "codeProp": "open",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Popover",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Open visual state"
+    },
+    {
+      "component": "Popover",
+      "figmaProperty": "HasContentSlot",
+      "type": "BOOLEAN",
+      "codeProp": "children",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Popover",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle content slot visibility"
+    },
+    {
+      "component": "Popover",
+      "figmaProperty": "BehaviorContract",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Generic floating surface; Escape dismisses"
+      ],
+      "defaultValue": "Generic popover",
+      "sourceComponent": "Popover",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Generic floating surface without automatic dialog semantics; Escape dismisses."
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "ItemType",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "item",
+        "separator",
+        "label"
+      ],
+      "defaultValue": "item",
+      "sourceComponent": "Menu",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Menu row role (documentationState)"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "ItemState",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Menu",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Interactive row state (documentationState)"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "Destructive",
+      "type": "BOOLEAN",
+      "codeProp": "destructive",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Destructive red action"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "Disabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled item"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "ItemLabel",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Export Flight Log"
+      ],
+      "defaultValue": "Export Flight Log",
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Menu item label"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "HasIcon",
+      "type": "BOOLEAN",
+      "codeProp": "icon",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle leading icon"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "Icon",
+      "type": "INSTANCE_SWAP",
+      "codeProp": "icon",
+      "allowedValues": [
+        "Icon / Download"
+      ],
+      "defaultValue": "Icon / Download",
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Leading icon"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "HasShortcut",
+      "type": "BOOLEAN",
+      "codeProp": "shortcut",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle shortcut text"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "ShortcutText",
+      "type": "TEXT",
+      "codeProp": "shortcut",
+      "allowedValues": [
+        "⌘E"
+      ],
+      "defaultValue": "⌘E",
+      "sourceComponent": "Menu",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Shortcut glyph string"
+    },
+    {
+      "component": "Menu",
+      "figmaProperty": "KeyboardBehavior",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "ArrowDown/Up, Enter, Space, Escape, Home, End"
+      ],
+      "defaultValue": "W3C Menu pattern",
+      "sourceComponent": "Menu",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Arrow keys cycle items; Enter/Space selects; Escape dismisses."
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "Open",
+      "type": "BOOLEAN",
+      "codeProp": "open",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Dialog modal open state"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "HasHeader",
+      "type": "BOOLEAN",
+      "codeProp": "children",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle header"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "TitleText",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Update Waypoint Coordinate"
+      ],
+      "defaultValue": "Update Waypoint Coordinate",
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Dialog title"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "HasDescription",
+      "type": "BOOLEAN",
+      "codeProp": "children",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle description"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "DescriptionText",
+      "type": "TEXT",
+      "codeProp": "children",
+      "allowedValues": [
+        "Adjusting coordinates will re-sequence downstream navigation points."
+      ],
+      "defaultValue": "Adjusting coordinates will re-sequence downstream navigation points.",
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Dialog description"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "HasFooter",
+      "type": "BOOLEAN",
+      "codeProp": "children",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle action footer"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "HasCloseButton",
+      "type": "BOOLEAN",
+      "codeProp": "children",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Dialog",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Toggle close icon button"
+    },
+    {
+      "component": "Dialog",
+      "figmaProperty": "ModalBehavior",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Focus trap, Escape dismiss, Scrim click-dismiss"
+      ],
+      "defaultValue": "Accessible modal dialog",
+      "sourceComponent": "Dialog",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Focus trapped within dialog; Escape key closes; Scrim backdrop disables page scrolling."
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Table dimension tier"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "Density",
+      "type": "VARIANT",
+      "codeProp": "density",
+      "allowedValues": [
+        "compact",
+        "normal",
+        "relaxed"
+      ],
+      "defaultValue": "normal",
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Vertical padding density"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "Striped",
+      "type": "BOOLEAN",
+      "codeProp": "striped",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Alternating row background shading"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "Hoverable",
+      "type": "BOOLEAN",
+      "codeProp": "hoverable",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Row highlight on hover"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "StickyHeader",
+      "type": "BOOLEAN",
+      "codeProp": "stickyHeader",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Sticky header row positioning"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "CellAlignment",
+      "type": "VARIANT",
+      "codeProp": "align",
+      "allowedValues": [
+        "left",
+        "center",
+        "right"
+      ],
+      "defaultValue": "left",
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Content alignment"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "RowSelected",
+      "type": "BOOLEAN",
+      "codeProp": "selected",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Selected row highlighting"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "RowDisabled",
+      "type": "BOOLEAN",
+      "codeProp": "disabled",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Disabled row state"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "SortableHead",
+      "type": "BOOLEAN",
+      "codeProp": "sortable",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Sortable column header trigger"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "SortDirection",
+      "type": "VARIANT",
+      "codeProp": "sortDirection",
+      "allowedValues": [
+        "asc",
+        "desc",
+        "none"
+      ],
+      "defaultValue": "none",
+      "sourceComponent": "Table",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Current sort direction"
+    },
+    {
+      "component": "Table",
+      "figmaProperty": "TableAnatomy",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Container, Header, Body, Row, Head, Cell, Footer, Caption"
+      ],
+      "defaultValue": "Structural table blocks",
+      "sourceComponent": "Table",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "Structural blocks: TableContainer, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableCaption."
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Sizing tier"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Density",
+      "type": "VARIANT",
+      "codeProp": "density",
+      "allowedValues": [
+        "compact",
+        "normal",
+        "relaxed"
+      ],
+      "defaultValue": "normal",
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Vertical padding density"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Striped",
+      "type": "BOOLEAN",
+      "codeProp": "striped",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Alternating row background shading"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Hoverable",
+      "type": "BOOLEAN",
+      "codeProp": "hoverable",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Row hover highlight"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "StickyHeader",
+      "type": "BOOLEAN",
+      "codeProp": "stickyHeader",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Sticky header pinning"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Selectable",
+      "type": "BOOLEAN",
+      "codeProp": "selectable",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Checkbox row selection"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Loading",
+      "type": "BOOLEAN",
+      "codeProp": "loading",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Loading skeleton state"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "Empty",
+      "type": "BOOLEAN",
+      "codeProp": "emptyState",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Empty state illustration/message"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "HasPagination",
+      "type": "BOOLEAN",
+      "codeProp": "onPageChange",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Integrated pagination footer"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "SortingMode",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": "sortMode",
+      "allowedValues": [
+        "client | server"
+      ],
+      "defaultValue": "client sort",
+      "sourceComponent": "DataTable",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Client or server sort delegation."
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "CartesianExplosionRule",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Compositional properties, NOT a multi-thousand Cartesian variant matrix"
+      ],
+      "defaultValue": "Controlled architecture",
+      "sourceComponent": "DataTable",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "DataTable configuration described through properties, avoiding variant explosion."
+    },
+    {
+      "component": "Icon",
+      "figmaProperty": "Size",
+      "type": "VARIANT",
+      "codeProp": "size",
+      "allowedValues": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "defaultValue": "md",
+      "sourceComponent": "Icon",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Pixel size tier: xs=12px, sm=16px, md=20px, lg=24px, xl=32px"
+    },
+    {
+      "component": "Icon",
+      "figmaProperty": "Tone",
+      "type": "VARIANT",
+      "codeProp": "tone",
+      "allowedValues": [
+        "default",
+        "muted",
+        "brand",
+        "success",
+        "warning",
+        "error",
+        "info"
+      ],
+      "defaultValue": "default",
+      "sourceComponent": "Icon",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Semantic color tone"
+    },
+    {
+      "component": "Icon",
+      "figmaProperty": "Accent",
+      "type": "BOOLEAN",
+      "codeProp": "accent",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": false,
+      "sourceComponent": "Icon",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Dual-tone brand green accent layer. ENFORCED: Permitted on Signature icons only!"
+    },
+    {
+      "component": "Icon",
+      "figmaProperty": "Decorative",
+      "type": "BOOLEAN",
+      "codeProp": "decorative",
+      "allowedValues": [
+        false,
+        true
+      ],
+      "defaultValue": true,
+      "sourceComponent": "Icon",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Decorative icon applies aria-hidden=\"true\""
+    },
+    {
+      "component": "Icon",
+      "figmaProperty": "AccessibleTitle",
+      "type": "TEXT",
+      "codeProp": "title",
+      "allowedValues": [
+        ""
+      ],
+      "defaultValue": "",
+      "sourceComponent": "Icon",
+      "classification": "codeProp",
+      "documentationState": false,
+      "description": "Accessible tooltip/title for non-decorative icons"
+    },
+    {
+      "component": "Icon",
+      "figmaProperty": "Glyph",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "Home",
+        "Search",
+        "User",
+        "Settings",
+        "Calendar",
+        "Bell",
+        "Download",
+        "Upload",
+        "Edit",
+        "Delete",
+        "Check",
+        "Close",
+        "ChevronDown",
+        "MoreHorizontal",
+        "Aircraft",
+        "Airport",
+        "Route",
+        "Map",
+        "Radar",
+        "FlightAnalytics",
+        "Warning",
+        "Info",
+        "Success",
+        "Error",
+        "SortNeutral",
+        "SortAscending",
+        "SortDescending"
+      ],
+      "defaultValue": "Home",
+      "sourceComponent": "Icon",
+      "classification": "documentationState",
+      "documentationState": true,
+      "description": "One of the 27 seed icon glyphs (documentationState)"
+    }
+  ]
+}
