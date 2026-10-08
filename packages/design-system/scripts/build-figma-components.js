@@ -113,41 +113,49 @@ function computeComponentFingerprint(componentName) {
 }
 
 // -----------------------------------------------------------------------------
-// 3. Define the 27 seed icons with category and signature accent rules
+// 3. Derive Icon Inventory from Source (src/components/Icon/index.ts)
 // -----------------------------------------------------------------------------
-const SEED_ICONS = [
-  // Mono / Utility (14)
-  { name: 'Home', exportName: 'HomeIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Search', exportName: 'SearchIcon', category: 'Mono', allowsAccent: false },
-  { name: 'User', exportName: 'UserIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Settings', exportName: 'SettingsIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Calendar', exportName: 'CalendarIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Bell', exportName: 'BellIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Download', exportName: 'DownloadIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Upload', exportName: 'UploadIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Edit', exportName: 'EditIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Delete', exportName: 'DeleteIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Check', exportName: 'CheckIcon', category: 'Mono', allowsAccent: false },
-  { name: 'Close', exportName: 'CloseIcon', category: 'Mono', allowsAccent: false },
-  { name: 'ChevronDown', exportName: 'ChevronDownIcon', category: 'Mono', allowsAccent: false },
-  { name: 'MoreHorizontal', exportName: 'MoreHorizontalIcon', category: 'Mono', allowsAccent: false },
-  // Signature Aviation (6) - ACCENT PERMITTED
-  { name: 'Aircraft', exportName: 'AircraftIcon', category: 'Signature', allowsAccent: true },
-  { name: 'Airport', exportName: 'AirportIcon', category: 'Signature', allowsAccent: true },
-  { name: 'Route', exportName: 'RouteIcon', category: 'Signature', allowsAccent: true },
-  { name: 'Map', exportName: 'MapIcon', category: 'Signature', allowsAccent: true },
-  { name: 'Radar', exportName: 'RadarIcon', category: 'Signature', allowsAccent: true },
-  { name: 'FlightAnalytics', exportName: 'FlightAnalyticsIcon', category: 'Signature', allowsAccent: true },
-  // Status / Feedback (4)
-  { name: 'Warning', exportName: 'WarningIcon', category: 'Status', allowsAccent: false },
-  { name: 'Info', exportName: 'InfoIcon', category: 'Status', allowsAccent: false },
-  { name: 'Success', exportName: 'SuccessIcon', category: 'Status', allowsAccent: false },
-  { name: 'Error', exportName: 'ErrorIcon', category: 'Status', allowsAccent: false },
-  // Sort Target (3)
-  { name: 'SortNeutral', exportName: 'SortNeutralIcon', category: 'Sort Target', allowsAccent: false },
-  { name: 'SortAscending', exportName: 'SortAscendingIcon', category: 'Sort Target', allowsAccent: false },
-  { name: 'SortDescending', exportName: 'SortDescendingIcon', category: 'Sort Target', allowsAccent: false }
-];
+function deriveSeedIconsFromSource() {
+  const iconIndexPath = path.join(SRC_COMPONENTS_DIR, 'Icon', 'index.ts');
+  const iconIndexContent = fs.readFileSync(iconIndexPath, 'utf8');
+  const lines = iconIndexContent.split('\n');
+
+  let currentCategory = null;
+  const icons = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.includes('Utility / Core Icons')) {
+      currentCategory = 'Mono';
+    } else if (trimmed.includes('Airdata Aviation Signature Icons')) {
+      currentCategory = 'Signature';
+    } else if (trimmed.includes('Status / Feedback Icons')) {
+      currentCategory = 'Status';
+    } else if (trimmed.includes('Integration Target Icons')) {
+      currentCategory = 'Sort Target';
+    } else if (trimmed.startsWith("export * from './icons/") && currentCategory) {
+      const match = trimmed.match(/'\.\/icons\/(.+Icon)'/);
+      if (match) {
+        const exportName = match[1];
+        const name = exportName.replace(/Icon$/, '');
+        icons.push({
+          name,
+          exportName,
+          category: currentCategory,
+          allowsAccent: currentCategory === 'Signature'
+        });
+      }
+    }
+  }
+
+  if (icons.length !== 27) {
+    throw new Error(`Derived icon count from source is ${icons.length}, expected 27`);
+  }
+
+  return icons;
+}
+
+const SEED_ICONS = deriveSeedIconsFromSource();
 
 // -----------------------------------------------------------------------------
 // 4. Map the 687 Component Token Targets to Layers and Properties
@@ -294,7 +302,7 @@ const COMPONENT_DEFINITIONS = [
       { figmaProperty: 'ErrorMessage', type: 'TEXT', codeProp: 'errorMessage', allowedValues: ['Invalid email format.'], defaultValue: 'Invalid email format.', description: 'Error message text' },
       { figmaProperty: 'Placeholder', type: 'TEXT', codeProp: 'placeholder', allowedValues: ['user@airdata.aero'], defaultValue: 'user@airdata.aero', description: 'Placeholder text' },
       { figmaProperty: 'Value', type: 'TEXT', codeProp: 'value', allowedValues: [''], defaultValue: '', description: 'Current text input value' },
-      { figmaProperty: 'FieldShellComposition', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['Composed with FieldShell layout'], defaultValue: 'Internal FieldShell', description: 'Composed with internal FieldShell without exposing private shell.' }
+      { figmaProperty: 'FieldShellComposition', type: 'DOCUMENTATION_ONLY', codeProp: null, structuralComposition: true, allowedValues: ['Composed with FieldShell layout'], defaultValue: 'Internal FieldShell', description: 'Composed with internal FieldShell without exposing private shell.' }
     ],
     anatomy: ['fieldShell', 'labelWrapper', 'labelText', 'requiredAsterisk', 'inputWrapper', 'nativeInput', 'helperText', 'errorMessage'],
     textStyleBindings: [
@@ -523,7 +531,7 @@ const COMPONENT_DEFINITIONS = [
       { figmaProperty: 'Placeholder', type: 'TEXT', codeProp: 'placeholder', allowedValues: ['Search route or waypoint...'], defaultValue: 'Search route or waypoint...', description: 'Placeholder' },
       { figmaProperty: 'Value', type: 'TEXT', codeProp: 'value', allowedValues: ['W1 - Tan Son Nhat to Da Nang'], defaultValue: 'W1 - Tan Son Nhat to Da Nang', description: 'Selected value' },
       { figmaProperty: 'EmptyText', type: 'TEXT', codeProp: 'emptyText', allowedValues: ['Không tìm thấy kết quả'], defaultValue: 'Không tìm thấy kết quả', description: 'No results message' },
-      { figmaProperty: 'ComboboxAnatomy', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['Combobox / Input, Combobox / Popup, Combobox / Option'], defaultValue: 'Composite anatomy', description: 'Anatomy parts: Combobox / Input, Combobox / Popup, Combobox / Option.' },
+      { figmaProperty: 'ComboboxAnatomy', type: 'DOCUMENTATION_ONLY', codeProp: null, structuralComposition: true, allowedValues: ['Combobox / Input, Combobox / Popup, Combobox / Option'], defaultValue: 'Composite anatomy', description: 'Anatomy parts: Combobox / Input, Combobox / Popup, Combobox / Option.' },
       { figmaProperty: 'KeyboardBehavior', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['ArrowDown/Up, Enter, Escape, Home, End'], defaultValue: 'W3C Combobox Pattern', description: 'W3C ARIA Combobox 1.2 compliant keyboard interactions.' }
     ],
     anatomy: ['fieldShell', 'inputWrapper', 'inputControl', 'clearButton', 'chevronButton', 'popupListbox', 'optionItem', 'optionActive', 'optionSelected', 'emptyItem'],
@@ -605,13 +613,13 @@ const COMPONENT_DEFINITIONS = [
       { role: 'Alert Elevation', figmaEffectStyle: 'Effect / Elevation / 0', targetElement: 'Container card' }
     ],
     accessibility: {
-      role: 'alert (error) | status (others)',
-      accessibleNameRequirement: 'Title provides accessible heading or first line text.',
-      keyboardNotes: 'Action elements within alert are reachable via Tab.',
+      role: 'ordinary container (default) | consumer opts into role="status" (polite) or role="alert" (assertive)',
+      accessibleNameRequirement: 'Title provides visible heading or accessible name.',
+      keyboardNotes: 'Action elements within alert are reachable via Tab sequence; dismiss button reachable if dismissible=true.',
       disabledSemantics: 'N/A',
       helperErrorRelationships: 'N/A',
-      focusBehavior: 'Does not steal focus unless severe modal warning.',
-      dynamicAnnouncementNotes: 'role="alert" triggers immediate assertive announcement for error variants; role="status" provides polite announcements for info/success.'
+      focusBehavior: 'Does not steal focus.',
+      dynamicAnnouncementNotes: 'Default alert applies no live-region role to prevent over-announcing static content. Consumer explicitly provides role="status" (polite) or role="alert" (assertive) when dynamically announcing.'
     }
   },
   {
@@ -755,7 +763,7 @@ const COMPONENT_DEFINITIONS = [
       { figmaProperty: 'ItemState', type: 'VARIANT', codeProp: null, allowedValues: ['default', 'hover', 'focus', 'disabled'], defaultValue: 'default', description: 'Interactive visual state (documentationState)' },
       { figmaProperty: 'Disabled', type: 'BOOLEAN', codeProp: 'disabled', allowedValues: [false, true], defaultValue: false, description: 'Disabled control state' },
       { figmaProperty: 'PageNumber', type: 'TEXT', codeProp: 'page', allowedValues: ['1'], defaultValue: '1', description: 'Numbered page text' },
-      { figmaProperty: 'PaginationAnatomy', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['Bounded pagination bar composition'], defaultValue: 'Structural bar', description: 'Composite pagination bar: previous, pages, ellipsis, next. Avoids Cartesian variant explosion.' }
+      { figmaProperty: 'PaginationAnatomy', type: 'DOCUMENTATION_ONLY', codeProp: null, structuralComposition: true, allowedValues: ['Bounded pagination bar composition'], defaultValue: 'Structural bar', description: 'Composite pagination bar: previous, pages, ellipsis, next. Avoids Cartesian variant explosion.' }
     ],
     anatomy: ['navContainer', 'paginationList', 'prevButton', 'pageButton', 'currentButton', 'ellipsisItem', 'nextButton'],
     textStyleBindings: [
@@ -797,12 +805,12 @@ const COMPONENT_DEFINITIONS = [
     ],
     accessibility: {
       role: 'tooltip',
-      accessibleNameRequirement: 'Text content describes associated trigger element.',
-      keyboardNotes: 'Escape dismisses open tooltip. Appears on trigger focus.',
-      disabledSemantics: 'Tooltip does not display when disabled is set on root.',
-      helperErrorRelationships: 'aria-describedby on trigger links to tooltip content ID.',
-      focusBehavior: 'Tooltip bubble itself never steals focus.',
-      dynamicAnnouncementNotes: 'Politely announced on hover/focus via aria-describedby.'
+      accessibleNameRequirement: 'Tooltip content provides auxiliary description for associated trigger.',
+      keyboardNotes: 'Escape dismisses open tooltip immediately. Appears on trigger focus without requiring pointer.',
+      disabledSemantics: 'Tooltip suppressed when disabled prop is set.',
+      helperErrorRelationships: 'aria-describedby on trigger links to tooltip content ID while open.',
+      focusBehavior: 'No focus trap. Tooltip bubble is decorative/non-interactive and never steals focus.',
+      dynamicAnnouncementNotes: 'Politely described to screen readers via aria-describedby while open.'
     }
   },
   {
@@ -829,10 +837,10 @@ const COMPONENT_DEFINITIONS = [
     accessibility: {
       role: 'generic floating container (or dialog if role="dialog" passed)',
       accessibleNameRequirement: 'When role="dialog" supplied by consumer, aria-label or aria-labelledby is mandatory.',
-      keyboardNotes: 'Escape key closes open popover; Tab navigates internal content.',
+      keyboardNotes: 'Escape closes popover and restores focus to trigger. Outside pointer dismiss closes popover without forced focus restoration.',
       disabledSemantics: 'N/A',
       helperErrorRelationships: 'aria-controls links trigger to popover container.',
-      focusBehavior: 'Traps or restores focus to trigger on close.',
+      focusBehavior: 'Outside pointer close: no forced focus restoration. Escape key: close and restore focus to trigger. Internal content navigable via Tab.',
       dynamicAnnouncementNotes: 'aria-expanded reflects open/closed state on trigger.'
     }
   },
@@ -867,10 +875,10 @@ const COMPONENT_DEFINITIONS = [
     accessibility: {
       role: 'menu / menuitem',
       accessibleNameRequirement: 'Menu content items convey explicit action name.',
-      keyboardNotes: 'Down/Up arrows cycle through enabled menu items; Enter/Space activates; Escape closes menu and returns focus to trigger.',
+      keyboardNotes: 'Down/Up arrows cycle through enabled menu items with roving tabindex; Home/End jumps to first/last; Enter/Space activates; Escape closes menu and restores focus to trigger.',
       disabledSemantics: 'Disabled items have aria-disabled="true" and are skipped in keyboard navigation.',
       helperErrorRelationships: 'N/A',
-      focusBehavior: 'Focus moves into first item upon opening; restores to trigger on close.',
+      focusBehavior: 'Outside pointer: close without stealing focus. Escape: close and restore focus to trigger. Item selection: close and restore focus to trigger.',
       dynamicAnnouncementNotes: 'aria-expanded reflects menu visibility on trigger.'
     }
   },
@@ -883,12 +891,12 @@ const COMPONENT_DEFINITIONS = [
     sourcePath: 'src/components/Dialog/Dialog.tsx',
     properties: [
       { figmaProperty: 'Open', type: 'BOOLEAN', codeProp: 'open', allowedValues: [false, true], defaultValue: true, description: 'Dialog modal open state' },
-      { figmaProperty: 'HasHeader', type: 'BOOLEAN', codeProp: 'children', allowedValues: [false, true], defaultValue: true, description: 'Toggle header' },
+      { figmaProperty: 'HasHeader', type: 'BOOLEAN', codeProp: null, structuralComposition: true, allowedValues: [false, true], defaultValue: true, description: 'Structural composition: header container' },
       { figmaProperty: 'TitleText', type: 'TEXT', codeProp: 'children', allowedValues: ['Update Waypoint Coordinate'], defaultValue: 'Update Waypoint Coordinate', description: 'Dialog title' },
-      { figmaProperty: 'HasDescription', type: 'BOOLEAN', codeProp: 'children', allowedValues: [false, true], defaultValue: true, description: 'Toggle description' },
+      { figmaProperty: 'HasDescription', type: 'BOOLEAN', codeProp: null, structuralComposition: true, allowedValues: [false, true], defaultValue: true, description: 'Structural composition: description container' },
       { figmaProperty: 'DescriptionText', type: 'TEXT', codeProp: 'children', allowedValues: ['Adjusting coordinates will re-sequence downstream navigation points.'], defaultValue: 'Adjusting coordinates will re-sequence downstream navigation points.', description: 'Dialog description' },
-      { figmaProperty: 'HasFooter', type: 'BOOLEAN', codeProp: 'children', allowedValues: [false, true], defaultValue: true, description: 'Toggle action footer' },
-      { figmaProperty: 'HasCloseButton', type: 'BOOLEAN', codeProp: 'children', allowedValues: [false, true], defaultValue: true, description: 'Toggle close icon button' },
+      { figmaProperty: 'HasFooter', type: 'BOOLEAN', codeProp: null, structuralComposition: true, allowedValues: [false, true], defaultValue: true, description: 'Structural composition: action footer' },
+      { figmaProperty: 'HasCloseButton', type: 'BOOLEAN', codeProp: null, structuralComposition: true, allowedValues: [false, true], defaultValue: true, description: 'Structural composition: close icon button' },
       { figmaProperty: 'ModalBehavior', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['Focus trap, Escape dismiss, Scrim click-dismiss'], defaultValue: 'Accessible modal dialog', description: 'Focus trapped within dialog; Escape key closes; Scrim backdrop disables page scrolling.' }
     ],
     anatomy: ['scrimBackdrop', 'dialogContainer', 'dialogHeader', 'dialogTitle', 'dialogDescription', 'dialogCloseButton', 'dialogBody', 'dialogFooter'],
@@ -901,12 +909,12 @@ const COMPONENT_DEFINITIONS = [
     ],
     accessibility: {
       role: 'dialog',
-      accessibleNameRequirement: 'MANDATORY: DialogContent requires accessible name via DialogTitle, aria-label, or aria-labelledby.',
-      keyboardNotes: 'Tab is trapped within dialog content; Escape dismisses modal.',
+      accessibleNameRequirement: 'MANDATORY: DialogContent requires accessible name via DialogTitle, aria-label, or aria-labelledby; warns in development if missing.',
+      keyboardNotes: 'Tab is trapped within dialog content; Escape dismisses modal (when closeOnEscape=true).',
       disabledSemantics: 'N/A',
       helperErrorRelationships: 'aria-labelledby points to DialogTitle; aria-describedby points to DialogDescription.',
-      focusBehavior: 'Initial focus moves to initialFocusRef or first focusable element; focus restored to trigger on dismiss.',
-      dynamicAnnouncementNotes: 'Screen readers announce modal title upon opening.'
+      focusBehavior: 'Focus trap active while open; initial focus moves to initialFocusRef or first interactive element; focus restored to trigger on dismiss.',
+      dynamicAnnouncementNotes: 'Renders aria-modal="true"; screen readers announce dialog title upon opening; background scroll locked.'
     }
   },
   {
@@ -927,7 +935,7 @@ const COMPONENT_DEFINITIONS = [
       { figmaProperty: 'RowDisabled', type: 'BOOLEAN', codeProp: 'disabled', allowedValues: [false, true], defaultValue: false, description: 'Disabled row state' },
       { figmaProperty: 'SortableHead', type: 'BOOLEAN', codeProp: 'sortable', allowedValues: [false, true], defaultValue: false, description: 'Sortable column header trigger' },
       { figmaProperty: 'SortDirection', type: 'VARIANT', codeProp: 'sortDirection', allowedValues: ['asc', 'desc', 'none'], defaultValue: 'none', description: 'Current sort direction' },
-      { figmaProperty: 'TableAnatomy', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['Container, Header, Body, Row, Head, Cell, Footer, Caption'], defaultValue: 'Structural table blocks', description: 'Structural blocks: TableContainer, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableCaption.' }
+      { figmaProperty: 'TableAnatomy', type: 'DOCUMENTATION_ONLY', codeProp: null, structuralComposition: true, allowedValues: ['Container, Header, Body, Row, Head, Cell, Footer, Caption'], defaultValue: 'Structural table blocks', description: 'Structural blocks: TableContainer, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableCaption.' }
     ],
     anatomy: ['tableContainer', 'tableRoot', 'tableCaption', 'tableHeader', 'tableHeadCell', 'sortButton', 'sortIcon', 'tableBody', 'tableRow', 'tableCell', 'tableFooter'],
     textStyleBindings: [
@@ -964,10 +972,12 @@ const COMPONENT_DEFINITIONS = [
       { figmaProperty: 'StickyHeader', type: 'BOOLEAN', codeProp: 'stickyHeader', allowedValues: [false, true], defaultValue: false, description: 'Sticky header pinning' },
       { figmaProperty: 'Selectable', type: 'BOOLEAN', codeProp: 'selectable', allowedValues: [false, true], defaultValue: false, description: 'Checkbox row selection' },
       { figmaProperty: 'Loading', type: 'BOOLEAN', codeProp: 'loading', allowedValues: [false, true], defaultValue: false, description: 'Loading skeleton state' },
-      { figmaProperty: 'Empty', type: 'BOOLEAN', codeProp: 'emptyState', allowedValues: [false, true], defaultValue: false, description: 'Empty state illustration/message' },
-      { figmaProperty: 'HasPagination', type: 'BOOLEAN', codeProp: 'onPageChange', allowedValues: [false, true], defaultValue: false, description: 'Integrated pagination footer' },
-      { figmaProperty: 'SortingMode', type: 'DOCUMENTATION_ONLY', codeProp: 'sortMode', allowedValues: ['client | server'], defaultValue: 'client sort', description: 'Client or server sort delegation.' },
-      { figmaProperty: 'CartesianExplosionRule', type: 'DOCUMENTATION_ONLY', codeProp: null, allowedValues: ['Compositional properties, NOT a multi-thousand Cartesian variant matrix'], defaultValue: 'Controlled architecture', description: 'DataTable configuration described through properties, avoiding variant explosion.' }
+      { figmaProperty: 'SortMode', type: 'VARIANT', codeProp: 'sortMode', allowedValues: ['client', 'server'], defaultValue: 'client', description: 'Client-side in-memory sort or server-side delegation' },
+      { figmaProperty: 'SortVisualState', type: 'VARIANT', codeProp: null, documentationState: true, allowedValues: ['none', 'ascending', 'descending'], defaultValue: 'none', description: 'Visual sort indicator specimen on column header (documentationState; code configured via sorting/defaultSorting/onSortingChange)' },
+      { figmaProperty: 'EmptyState', type: 'BOOLEAN', codeProp: null, documentationState: true, allowedValues: [false, true], defaultValue: false, description: 'Visual state specimen rendering empty state illustration/message (documentationState; code accepts emptyState: ReactNode)' },
+      { figmaProperty: 'HasPagination', type: 'BOOLEAN', codeProp: null, documentationState: true, allowedValues: [false, true], defaultValue: false, description: 'Visual inclusion of pagination footer (documentationState; code configured via page/pageSize/totalItems/onPageChange)' },
+      { figmaProperty: 'PaginationProps', type: 'DOCUMENTATION_ONLY', codeProp: null, documentationState: true, allowedValues: ['page, pageSize, totalItems, onPageChange'], defaultValue: 'page/pageSize/totalItems/onPageChange', description: 'Pagination contract: active page (1-indexed), pageSize, totalItems, and onPageChange handler.' },
+      { figmaProperty: 'StructuralComposition', type: 'DOCUMENTATION_ONLY', codeProp: null, structuralComposition: true, allowedValues: ['Structural composition, NOT a Cartesian variant matrix'], defaultValue: 'Structural composition', description: 'DataTable is composed of Table building blocks without Cartesian variant explosion. Virtualization, resizing, reordering, inline editing, grouped headers, tree grids, pivoting, and multi-sort are out of scope (Phase 02J contract).' }
     ],
     anatomy: ['container', 'tableHeader', 'selectAllCheckbox', 'sortableHeaderCell', 'bodyRow', 'selectionCheckboxCell', 'bodyDataCell', 'loadingSkeletonRow', 'emptyStateBox', 'paginationFooter'],
     textStyleBindings: [
@@ -1019,12 +1029,26 @@ const COMPONENT_DEFINITIONS = [
   }
 ];
 
-// Enrich properties with sourceComponent and documentationState
+// Enrich properties with sourceComponent, sourceFile, sourceFingerprint, and classification
 COMPONENT_DEFINITIONS.forEach(comp => {
+  const compFingerprint = computeComponentFingerprint(comp.componentName);
   comp.properties.forEach(p => {
     p.sourceComponent = comp.componentName;
-    p.classification = p.codeProp ? 'codeProp' : 'documentationState';
-    p.documentationState = !p.codeProp;
+    p.sourceFile = comp.sourcePath;
+    p.sourceFingerprint = compFingerprint;
+    if (p.codeProp) {
+      p.classification = 'codeProp';
+      p.documentationState = false;
+      p.structuralComposition = false;
+    } else if (p.structuralComposition) {
+      p.classification = 'structuralComposition';
+      p.documentationState = false;
+      p.structuralComposition = true;
+    } else {
+      p.classification = 'documentationState';
+      p.documentationState = true;
+      p.structuralComposition = false;
+    }
   });
 });
 
@@ -1099,8 +1123,11 @@ for (const comp of COMPONENT_DEFINITIONS) {
       allowedValues: prop.allowedValues,
       defaultValue: prop.defaultValue,
       sourceComponent: prop.sourceComponent,
+      sourceFile: prop.sourceFile,
+      sourceFingerprint: prop.sourceFingerprint,
       classification: prop.classification,
       documentationState: prop.documentationState,
+      structuralComposition: prop.structuralComposition,
       description: prop.description
     });
   }

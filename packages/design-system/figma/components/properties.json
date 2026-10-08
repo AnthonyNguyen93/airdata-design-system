@@ -2,9 +2,9 @@
   "$schema": "https://airdata.design/schema/figma-properties-v1.json",
   "version": "0.1.0",
   "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
-  "totalProperties": 200,
+  "totalProperties": 202,
   "propertyTypeBreakdown": {
-    "VARIANT": 54,
+    "VARIANT": 56,
     "BOOLEAN": 79,
     "TEXT": 38,
     "INSTANCE_SWAP": 9,
@@ -26,8 +26,11 @@
       ],
       "defaultValue": "secondary",
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Visual hierarchy style"
     },
     {
@@ -42,8 +45,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Height and padding tier"
     },
     {
@@ -60,8 +66,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state specimen (documentationState)"
     },
     {
@@ -75,8 +84,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Asynchronous pending state with spinner"
     },
     {
@@ -90,8 +102,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled interactive state"
     },
     {
@@ -105,8 +120,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Stretches width to 100% of container"
     },
     {
@@ -119,8 +137,11 @@
       ],
       "defaultValue": "Button",
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Button textual label"
     },
     {
@@ -134,8 +155,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle leading icon visibility"
     },
     {
@@ -148,8 +172,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Leading icon component swap"
     },
     {
@@ -163,8 +190,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle trailing icon visibility"
     },
     {
@@ -177,8 +207,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Trailing icon component swap"
     },
     {
@@ -191,8 +224,11 @@
       ],
       "defaultValue": "Standard HTML button activation",
       "sourceComponent": "Button",
+      "sourceFile": "src/components/Button/Button.tsx",
+      "sourceFingerprint": "67089fefc5ac9ac73f4ebf9c33c60b13bfa60e3a6de59a02fcc2173af156d329",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Native button keyboard activation"
     },
     {
@@ -209,8 +245,11 @@
       ],
       "defaultValue": "ghost",
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Visual hierarchy style"
     },
     {
@@ -225,8 +264,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Square dimensions: sm=32px, md=40px, lg=48px"
     },
     {
@@ -243,8 +285,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state specimen (documentationState)"
     },
     {
@@ -258,8 +303,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Asynchronous loading state"
     },
     {
@@ -273,8 +321,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled interaction state"
     },
     {
@@ -287,8 +338,11 @@
       ],
       "defaultValue": "Icon / Settings",
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Icon instance to render"
     },
     {
@@ -301,8 +355,11 @@
       ],
       "defaultValue": "aria-label required",
       "sourceComponent": "IconButton",
+      "sourceFile": "src/components/IconButton/IconButton.tsx",
+      "sourceFingerprint": "fddc542a8e0f1ce65fcbc049bfb7cfbf94c4ad4a9f8ebaccf4883fc5ac5b68d9",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Consumer MUST provide aria-label or aria-labelledby; no visible text."
     },
     {
@@ -317,8 +374,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Control height tier"
     },
     {
@@ -337,8 +397,11 @@
       ],
       "defaultValue": "text",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "HTML input type"
     },
     {
@@ -355,8 +418,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Visual state specimen (documentationState)"
     },
     {
@@ -370,8 +436,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Validation state"
     },
     {
@@ -385,8 +454,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control state"
     },
     {
@@ -400,8 +472,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Required indicator and HTML constraint"
     },
     {
@@ -415,8 +490,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle field label"
     },
     {
@@ -429,8 +507,11 @@
       ],
       "defaultValue": "Email Address",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Visible label text"
     },
     {
@@ -444,8 +525,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle helper description"
     },
     {
@@ -458,8 +542,11 @@
       ],
       "defaultValue": "Enter corporate email.",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Helper text"
     },
     {
@@ -473,8 +560,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle error message"
     },
     {
@@ -487,8 +577,11 @@
       ],
       "defaultValue": "Invalid email format.",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Error message text"
     },
     {
@@ -501,8 +594,11 @@
       ],
       "defaultValue": "user@airdata.aero",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Placeholder text"
     },
     {
@@ -515,8 +611,11 @@
       ],
       "defaultValue": "",
       "sourceComponent": "Input",
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Current text input value"
     },
     {
@@ -529,8 +628,11 @@
       ],
       "defaultValue": "Internal FieldShell",
       "sourceComponent": "Input",
-      "classification": "documentationState",
-      "documentationState": true,
+      "sourceFile": "src/components/Input/Input.tsx",
+      "sourceFingerprint": "c614cae98f86cbdc798913add6fbab4f6291471b5daffa8c69b27e222f26fa39",
+      "classification": "structuralComposition",
+      "documentationState": false,
+      "structuralComposition": true,
       "description": "Composed with internal FieldShell without exposing private shell."
     },
     {
@@ -545,8 +647,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Sizing tier"
     },
     {
@@ -562,8 +667,11 @@
       ],
       "defaultValue": "vertical",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Resize handle capability"
     },
     {
@@ -580,8 +688,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Visual state specimen (documentationState)"
     },
     {
@@ -595,8 +706,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Validation status"
     },
     {
@@ -610,8 +724,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control"
     },
     {
@@ -625,8 +742,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Required indicator"
     },
     {
@@ -640,8 +760,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle label"
     },
     {
@@ -654,8 +777,11 @@
       ],
       "defaultValue": "Flight Notes",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Label string"
     },
     {
@@ -669,8 +795,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle helper text"
     },
     {
@@ -683,8 +812,11 @@
       ],
       "defaultValue": "Provide detailed remarks.",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Helper message"
     },
     {
@@ -698,8 +830,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle error"
     },
     {
@@ -712,8 +847,11 @@
       ],
       "defaultValue": "Flight notes required.",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Error message"
     },
     {
@@ -726,8 +864,11 @@
       ],
       "defaultValue": "Enter flight remarks...",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Placeholder"
     },
     {
@@ -740,8 +881,11 @@
       ],
       "defaultValue": "3 rows baseline",
       "sourceComponent": "Textarea",
+      "sourceFile": "src/components/Textarea/Textarea.tsx",
+      "sourceFingerprint": "eaab4e8c3348a7627abb91031ec9020d8cb9c32c82c885307689596b83b3d8e4",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Code prop rows guides minimum height."
     },
     {
@@ -756,8 +900,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Box size tier"
     },
     {
@@ -771,8 +918,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Checked state"
     },
     {
@@ -786,8 +936,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Partially selected mixed state"
     },
     {
@@ -803,8 +956,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state (documentationState)"
     },
     {
@@ -818,8 +974,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control state"
     },
     {
@@ -833,8 +992,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Validation error state"
     },
     {
@@ -848,8 +1010,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle label text"
     },
     {
@@ -862,8 +1027,11 @@
       ],
       "defaultValue": "Confirm pre-flight checklist",
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Visible label text"
     },
     {
@@ -877,8 +1045,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle helper text"
     },
     {
@@ -891,8 +1062,11 @@
       ],
       "defaultValue": "Applies to pilot-in-command.",
       "sourceComponent": "Checkbox",
+      "sourceFile": "src/components/Checkbox/Checkbox.tsx",
+      "sourceFingerprint": "1387c7c0ff4dd2539e7f548a06ebc74878f7647ff7477ab49b2695e546bccb89",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Helper description"
     },
     {
@@ -907,8 +1081,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Ring size tier"
     },
     {
@@ -922,8 +1099,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Selected boolean state"
     },
     {
@@ -939,8 +1119,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state (documentationState)"
     },
     {
@@ -954,8 +1137,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control"
     },
     {
@@ -969,8 +1155,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle label text"
     },
     {
@@ -983,8 +1172,11 @@
       ],
       "defaultValue": "IFR Flight Plan",
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Radio option label"
     },
     {
@@ -998,8 +1190,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle helper text"
     },
     {
@@ -1012,8 +1207,11 @@
       ],
       "defaultValue": "Instrument flight rules apply.",
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Helper text"
     },
     {
@@ -1026,8 +1224,11 @@
       ],
       "defaultValue": "Radio grouping",
       "sourceComponent": "Radio",
+      "sourceFile": "src/components/Radio/Radio.tsx",
+      "sourceFingerprint": "d69d7cb5f319d70206bed6fb66cfc044b84e43ec7225b983a5e9afb987ba8e2d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "name prop required in code for mutual exclusivity."
     },
     {
@@ -1042,8 +1243,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Track size tier"
     },
     {
@@ -1057,8 +1261,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Active toggle state"
     },
     {
@@ -1074,8 +1281,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state (documentationState)"
     },
     {
@@ -1089,8 +1299,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control"
     },
     {
@@ -1104,8 +1317,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Validation error"
     },
     {
@@ -1119,8 +1335,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle label text"
     },
     {
@@ -1133,8 +1352,11 @@
       ],
       "defaultValue": "Live ADS-B Broadcast",
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Setting label"
     },
     {
@@ -1148,8 +1370,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle helper text"
     },
     {
@@ -1162,8 +1387,11 @@
       ],
       "defaultValue": "Continuous beacon transponder.",
       "sourceComponent": "Switch",
+      "sourceFile": "src/components/Switch/Switch.tsx",
+      "sourceFingerprint": "353a195cf61da131fcb57438a6c7c78ce9639280f67a0d794e9830e665ab85f9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Setting description"
     },
     {
@@ -1178,8 +1406,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Control height tier"
     },
     {
@@ -1195,8 +1426,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state (documentationState)"
     },
     {
@@ -1210,8 +1444,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Validation status"
     },
     {
@@ -1225,8 +1462,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control"
     },
     {
@@ -1240,8 +1480,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Required indicator"
     },
     {
@@ -1255,8 +1498,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle label text"
     },
     {
@@ -1269,8 +1515,11 @@
       ],
       "defaultValue": "Departure Airport",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Label"
     },
     {
@@ -1284,8 +1533,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle helper"
     },
     {
@@ -1298,8 +1550,11 @@
       ],
       "defaultValue": "Select primary origin.",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Helper text"
     },
     {
@@ -1312,8 +1567,11 @@
       ],
       "defaultValue": "VVTS - Tan Son Nhat",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Selected option text"
     },
     {
@@ -1326,8 +1584,11 @@
       ],
       "defaultValue": "Native OS dropdown",
       "sourceComponent": "Select",
+      "sourceFile": "src/components/Select/Select.tsx",
+      "sourceFingerprint": "1c5d556418e4c0087b805121e1e0090d1b60ca01b4e76d6d04a479ea81e1526d",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Native select visual states only; no custom popup dropdown implied."
     },
     {
@@ -1342,8 +1603,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Control height tier"
     },
     {
@@ -1358,8 +1622,11 @@
       ],
       "defaultValue": "closed",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Visual state of popup listbox (documentationState)"
     },
     {
@@ -1373,8 +1640,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Validation status"
     },
     {
@@ -1388,8 +1658,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control"
     },
     {
@@ -1403,8 +1676,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Required indicator"
     },
     {
@@ -1418,8 +1694,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle label text"
     },
     {
@@ -1432,8 +1711,11 @@
       ],
       "defaultValue": "Flight Route",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Field label"
     },
     {
@@ -1446,8 +1728,11 @@
       ],
       "defaultValue": "Search route or waypoint...",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Placeholder"
     },
     {
@@ -1460,8 +1745,11 @@
       ],
       "defaultValue": "W1 - Tan Son Nhat to Da Nang",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Selected value"
     },
     {
@@ -1474,8 +1762,11 @@
       ],
       "defaultValue": "Không tìm thấy kết quả",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "No results message"
     },
     {
@@ -1488,8 +1779,11 @@
       ],
       "defaultValue": "Composite anatomy",
       "sourceComponent": "Combobox",
-      "classification": "documentationState",
-      "documentationState": true,
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
+      "classification": "structuralComposition",
+      "documentationState": false,
+      "structuralComposition": true,
       "description": "Anatomy parts: Combobox / Input, Combobox / Popup, Combobox / Option."
     },
     {
@@ -1502,8 +1796,11 @@
       ],
       "defaultValue": "W3C Combobox Pattern",
       "sourceComponent": "Combobox",
+      "sourceFile": "src/components/Combobox/Combobox.tsx",
+      "sourceFingerprint": "62a10da4275cc6431457e5aa10855daac013c23a827230a49547554cb526e4cf",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "W3C ARIA Combobox 1.2 compliant keyboard interactions."
     },
     {
@@ -1521,8 +1818,11 @@
       ],
       "defaultValue": "neutral",
       "sourceComponent": "Badge",
+      "sourceFile": "src/components/Badge/Badge.tsx",
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Semantic color family"
     },
     {
@@ -1537,8 +1837,11 @@
       ],
       "defaultValue": "subtle",
       "sourceComponent": "Badge",
+      "sourceFile": "src/components/Badge/Badge.tsx",
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Visual density treatment"
     },
     {
@@ -1552,8 +1855,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Badge",
+      "sourceFile": "src/components/Badge/Badge.tsx",
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Padding and font size tier"
     },
     {
@@ -1566,8 +1872,11 @@
       ],
       "defaultValue": "Active",
       "sourceComponent": "Badge",
+      "sourceFile": "src/components/Badge/Badge.tsx",
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Badge textual label"
     },
     {
@@ -1581,8 +1890,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Badge",
+      "sourceFile": "src/components/Badge/Badge.tsx",
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle leading icon"
     },
     {
@@ -1595,8 +1907,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Badge",
+      "sourceFile": "src/components/Badge/Badge.tsx",
+      "sourceFingerprint": "a202fac8655e9079f7d2571f76fe81708dcdb98a734497de9ed0acecb15046da",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Leading icon component swap"
     },
     {
@@ -1612,8 +1927,11 @@
       ],
       "defaultValue": "info",
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Semantic intent and severity tier"
     },
     {
@@ -1627,8 +1945,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle alert title"
     },
     {
@@ -1641,8 +1962,11 @@
       ],
       "defaultValue": "System Notice",
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Heading title"
     },
     {
@@ -1655,8 +1979,11 @@
       ],
       "defaultValue": "Flight operations running normally.",
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Message body"
     },
     {
@@ -1670,8 +1997,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle status icon"
     },
     {
@@ -1684,8 +2014,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Custom status icon swap"
     },
     {
@@ -1699,8 +2032,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle action element"
     },
     {
@@ -1713,8 +2049,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Alert",
+      "sourceFile": "src/components/Alert/Alert.tsx",
+      "sourceFingerprint": "6d36d6869bafe3a4460977e38ddb71744bb8d415b96b5c83aa91a12a1425e595",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Action button component"
     },
     {
@@ -1729,8 +2068,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Spinner",
+      "sourceFile": "src/components/Spinner/Spinner.tsx",
+      "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Diameter and stroke weight tier"
     },
     {
@@ -1744,8 +2086,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Spinner",
+      "sourceFile": "src/components/Spinner/Spinner.tsx",
+      "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle accessible text label"
     },
     {
@@ -1758,8 +2103,11 @@
       ],
       "defaultValue": "Loading telemetry...",
       "sourceComponent": "Spinner",
+      "sourceFile": "src/components/Spinner/Spinner.tsx",
+      "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Accessible screen-reader loading label"
     },
     {
@@ -1772,8 +2120,11 @@
       ],
       "defaultValue": "Polite live announcement",
       "sourceComponent": "Spinner",
+      "sourceFile": "src/components/Spinner/Spinner.tsx",
+      "sourceFingerprint": "a5a0d6e59b038582bf8798f1801c99b3fe6a5419c8ca5d37229023a2b8b267a9",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "When label is present, exposes live region role=\"status\"; marked aria-hidden when omitted."
     },
     {
@@ -1788,8 +2139,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Progress",
+      "sourceFile": "src/components/Progress/Progress.tsx",
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Track thickness tier"
     },
     {
@@ -1805,8 +2159,11 @@
       ],
       "defaultValue": "brand",
       "sourceComponent": "Progress",
+      "sourceFile": "src/components/Progress/Progress.tsx",
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Semantic color variant"
     },
     {
@@ -1819,8 +2176,11 @@
       ],
       "defaultValue": "65",
       "sourceComponent": "Progress",
+      "sourceFile": "src/components/Progress/Progress.tsx",
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Completed percentage value (0-100)"
     },
     {
@@ -1834,8 +2194,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Progress",
+      "sourceFile": "src/components/Progress/Progress.tsx",
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Visibly display percentage text"
     },
     {
@@ -1849,8 +2212,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Progress",
+      "sourceFile": "src/components/Progress/Progress.tsx",
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle descriptive label"
     },
     {
@@ -1863,8 +2229,11 @@
       ],
       "defaultValue": "Route calculation",
       "sourceComponent": "Progress",
+      "sourceFile": "src/components/Progress/Progress.tsx",
+      "sourceFingerprint": "12da224cef31cd8e4a6cd5e9cfb419c86d39fa4e581b22a5e0761b0e36188acb",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Progress label text"
     },
     {
@@ -1878,8 +2247,11 @@
       ],
       "defaultValue": "link",
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Breadcrumb item role"
     },
     {
@@ -1892,8 +2264,11 @@
       ],
       "defaultValue": "Flight Operations",
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Item text"
     },
     {
@@ -1907,8 +2282,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle leading item icon"
     },
     {
@@ -1921,8 +2299,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Leading icon"
     },
     {
@@ -1936,8 +2317,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle separator"
     },
     {
@@ -1950,8 +2334,11 @@
       ],
       "defaultValue": "Icon / ChevronDown",
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Separator glyph instance"
     },
     {
@@ -1964,8 +2351,11 @@
       ],
       "defaultValue": "Current page indicator",
       "sourceComponent": "Breadcrumb",
+      "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
+      "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Terminal current item receives aria-current=\"page\". Separators are aria-hidden."
     },
     {
@@ -1980,8 +2370,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Tab trigger height tier"
     },
     {
@@ -1995,8 +2388,11 @@
       ],
       "defaultValue": "horizontal",
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Layout orientation"
     },
     {
@@ -2012,8 +2408,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Visual state of tab trigger (documentationState)"
     },
     {
@@ -2027,8 +2426,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Selected tab state specimen (documentationState)"
     },
     {
@@ -2042,8 +2444,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled tab state"
     },
     {
@@ -2056,8 +2461,11 @@
       ],
       "defaultValue": "Telemetry",
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Tab title text"
     },
     {
@@ -2071,8 +2479,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle tab icon"
     },
     {
@@ -2085,8 +2496,11 @@
       ],
       "defaultValue": null,
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Tab icon component"
     },
     {
@@ -2099,8 +2513,11 @@
       ],
       "defaultValue": "W3C Tab pattern",
       "sourceComponent": "Tabs",
+      "sourceFile": "src/components/Tabs/Tabs.tsx",
+      "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "W3C ARIA Tabs pattern: Arrow keys navigate; Home/End jump."
     },
     {
@@ -2117,8 +2534,11 @@
       ],
       "defaultValue": "page",
       "sourceComponent": "Pagination",
+      "sourceFile": "src/components/Pagination/Pagination.tsx",
+      "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Pagination button role (documentationState)"
     },
     {
@@ -2134,8 +2554,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Pagination",
+      "sourceFile": "src/components/Pagination/Pagination.tsx",
+      "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive visual state (documentationState)"
     },
     {
@@ -2149,8 +2572,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Pagination",
+      "sourceFile": "src/components/Pagination/Pagination.tsx",
+      "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled control state"
     },
     {
@@ -2163,8 +2589,11 @@
       ],
       "defaultValue": "1",
       "sourceComponent": "Pagination",
+      "sourceFile": "src/components/Pagination/Pagination.tsx",
+      "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Numbered page text"
     },
     {
@@ -2177,8 +2606,11 @@
       ],
       "defaultValue": "Structural bar",
       "sourceComponent": "Pagination",
-      "classification": "documentationState",
-      "documentationState": true,
+      "sourceFile": "src/components/Pagination/Pagination.tsx",
+      "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+      "classification": "structuralComposition",
+      "documentationState": false,
+      "structuralComposition": true,
       "description": "Composite pagination bar: previous, pages, ellipsis, next. Avoids Cartesian variant explosion."
     },
     {
@@ -2194,8 +2626,11 @@
       ],
       "defaultValue": "top",
       "sourceComponent": "Tooltip",
+      "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+      "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Placement direction"
     },
     {
@@ -2210,8 +2645,11 @@
       ],
       "defaultValue": "center",
       "sourceComponent": "Tooltip",
+      "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+      "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Cross-axis alignment"
     },
     {
@@ -2225,8 +2663,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Tooltip",
+      "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+      "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Open display state"
     },
     {
@@ -2239,8 +2680,11 @@
       ],
       "defaultValue": "Flight status details",
       "sourceComponent": "Tooltip",
+      "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+      "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Tooltip message text"
     },
     {
@@ -2253,8 +2697,11 @@
       ],
       "defaultValue": "Trigger association",
       "sourceComponent": "Tooltip",
+      "sourceFile": "src/components/Tooltip/Tooltip.tsx",
+      "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "TooltipTrigger wraps focusable element; aria-describedby connects trigger to tooltip ID."
     },
     {
@@ -2270,8 +2717,11 @@
       ],
       "defaultValue": "bottom",
       "sourceComponent": "Popover",
+      "sourceFile": "src/components/Popover/Popover.tsx",
+      "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Placement side"
     },
     {
@@ -2286,8 +2736,11 @@
       ],
       "defaultValue": "start",
       "sourceComponent": "Popover",
+      "sourceFile": "src/components/Popover/Popover.tsx",
+      "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Placement alignment"
     },
     {
@@ -2301,8 +2754,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Popover",
+      "sourceFile": "src/components/Popover/Popover.tsx",
+      "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Open visual state"
     },
     {
@@ -2316,8 +2772,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Popover",
+      "sourceFile": "src/components/Popover/Popover.tsx",
+      "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle content slot visibility"
     },
     {
@@ -2330,8 +2789,11 @@
       ],
       "defaultValue": "Generic popover",
       "sourceComponent": "Popover",
+      "sourceFile": "src/components/Popover/Popover.tsx",
+      "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Generic floating surface without automatic dialog semantics; Escape dismisses."
     },
     {
@@ -2346,8 +2808,11 @@
       ],
       "defaultValue": "item",
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Menu row role (documentationState)"
     },
     {
@@ -2363,8 +2828,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Interactive row state (documentationState)"
     },
     {
@@ -2378,8 +2846,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Destructive red action"
     },
     {
@@ -2393,8 +2864,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled item"
     },
     {
@@ -2407,8 +2881,11 @@
       ],
       "defaultValue": "Export Flight Log",
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Menu item label"
     },
     {
@@ -2422,8 +2899,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle leading icon"
     },
     {
@@ -2436,8 +2916,11 @@
       ],
       "defaultValue": "Icon / Download",
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Leading icon"
     },
     {
@@ -2451,8 +2934,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Toggle shortcut text"
     },
     {
@@ -2465,8 +2951,11 @@
       ],
       "defaultValue": "⌘E",
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Shortcut glyph string"
     },
     {
@@ -2479,8 +2968,11 @@
       ],
       "defaultValue": "W3C Menu pattern",
       "sourceComponent": "Menu",
+      "sourceFile": "src/components/Menu/Menu.tsx",
+      "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Arrow keys cycle items; Enter/Space selects; Escape dismisses."
     },
     {
@@ -2494,24 +2986,30 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Dialog",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Dialog modal open state"
     },
     {
       "component": "Dialog",
       "figmaProperty": "HasHeader",
       "type": "BOOLEAN",
-      "codeProp": "children",
+      "codeProp": null,
       "allowedValues": [
         false,
         true
       ],
       "defaultValue": true,
       "sourceComponent": "Dialog",
-      "classification": "codeProp",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+      "classification": "structuralComposition",
       "documentationState": false,
-      "description": "Toggle header"
+      "structuralComposition": true,
+      "description": "Structural composition: header container"
     },
     {
       "component": "Dialog",
@@ -2523,24 +3021,30 @@
       ],
       "defaultValue": "Update Waypoint Coordinate",
       "sourceComponent": "Dialog",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Dialog title"
     },
     {
       "component": "Dialog",
       "figmaProperty": "HasDescription",
       "type": "BOOLEAN",
-      "codeProp": "children",
+      "codeProp": null,
       "allowedValues": [
         false,
         true
       ],
       "defaultValue": true,
       "sourceComponent": "Dialog",
-      "classification": "codeProp",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+      "classification": "structuralComposition",
       "documentationState": false,
-      "description": "Toggle description"
+      "structuralComposition": true,
+      "description": "Structural composition: description container"
     },
     {
       "component": "Dialog",
@@ -2552,39 +3056,48 @@
       ],
       "defaultValue": "Adjusting coordinates will re-sequence downstream navigation points.",
       "sourceComponent": "Dialog",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Dialog description"
     },
     {
       "component": "Dialog",
       "figmaProperty": "HasFooter",
       "type": "BOOLEAN",
-      "codeProp": "children",
+      "codeProp": null,
       "allowedValues": [
         false,
         true
       ],
       "defaultValue": true,
       "sourceComponent": "Dialog",
-      "classification": "codeProp",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+      "classification": "structuralComposition",
       "documentationState": false,
-      "description": "Toggle action footer"
+      "structuralComposition": true,
+      "description": "Structural composition: action footer"
     },
     {
       "component": "Dialog",
       "figmaProperty": "HasCloseButton",
       "type": "BOOLEAN",
-      "codeProp": "children",
+      "codeProp": null,
       "allowedValues": [
         false,
         true
       ],
       "defaultValue": true,
       "sourceComponent": "Dialog",
-      "classification": "codeProp",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+      "classification": "structuralComposition",
       "documentationState": false,
-      "description": "Toggle close icon button"
+      "structuralComposition": true,
+      "description": "Structural composition: close icon button"
     },
     {
       "component": "Dialog",
@@ -2596,8 +3109,11 @@
       ],
       "defaultValue": "Accessible modal dialog",
       "sourceComponent": "Dialog",
+      "sourceFile": "src/components/Dialog/Dialog.tsx",
+      "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "Focus trapped within dialog; Escape key closes; Scrim backdrop disables page scrolling."
     },
     {
@@ -2612,8 +3128,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Table dimension tier"
     },
     {
@@ -2628,8 +3147,11 @@
       ],
       "defaultValue": "normal",
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Vertical padding density"
     },
     {
@@ -2643,8 +3165,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Alternating row background shading"
     },
     {
@@ -2658,8 +3183,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Row highlight on hover"
     },
     {
@@ -2673,8 +3201,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Sticky header row positioning"
     },
     {
@@ -2689,8 +3220,11 @@
       ],
       "defaultValue": "left",
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Content alignment"
     },
     {
@@ -2704,8 +3238,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Selected row highlighting"
     },
     {
@@ -2719,8 +3256,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Disabled row state"
     },
     {
@@ -2734,8 +3274,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Sortable column header trigger"
     },
     {
@@ -2750,8 +3293,11 @@
       ],
       "defaultValue": "none",
       "sourceComponent": "Table",
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Current sort direction"
     },
     {
@@ -2764,8 +3310,11 @@
       ],
       "defaultValue": "Structural table blocks",
       "sourceComponent": "Table",
-      "classification": "documentationState",
-      "documentationState": true,
+      "sourceFile": "src/components/Table/Table.tsx",
+      "sourceFingerprint": "f49b5b93b8b07d24a49850bf3d591249c061c24a64eaae70965d38d40a3dc514",
+      "classification": "structuralComposition",
+      "documentationState": false,
+      "structuralComposition": true,
       "description": "Structural blocks: TableContainer, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableCaption."
     },
     {
@@ -2780,8 +3329,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Sizing tier"
     },
     {
@@ -2796,8 +3348,11 @@
       ],
       "defaultValue": "normal",
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Vertical padding density"
     },
     {
@@ -2811,8 +3366,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Alternating row background shading"
     },
     {
@@ -2826,8 +3384,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Row hover highlight"
     },
     {
@@ -2841,8 +3402,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Sticky header pinning"
     },
     {
@@ -2856,8 +3420,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Checkbox row selection"
     },
     {
@@ -2871,67 +3438,119 @@
       ],
       "defaultValue": false,
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Loading skeleton state"
     },
     {
       "component": "DataTable",
-      "figmaProperty": "Empty",
+      "figmaProperty": "SortMode",
+      "type": "VARIANT",
+      "codeProp": "sortMode",
+      "allowedValues": [
+        "client",
+        "server"
+      ],
+      "defaultValue": "client",
+      "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+      "classification": "codeProp",
+      "documentationState": false,
+      "structuralComposition": false,
+      "description": "Client-side in-memory sort or server-side delegation"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "SortVisualState",
+      "type": "VARIANT",
+      "codeProp": null,
+      "allowedValues": [
+        "none",
+        "ascending",
+        "descending"
+      ],
+      "defaultValue": "none",
+      "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+      "classification": "documentationState",
+      "documentationState": true,
+      "structuralComposition": false,
+      "description": "Visual sort indicator specimen on column header (documentationState; code configured via sorting/defaultSorting/onSortingChange)"
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "EmptyState",
       "type": "BOOLEAN",
-      "codeProp": "emptyState",
+      "codeProp": null,
       "allowedValues": [
         false,
         true
       ],
       "defaultValue": false,
       "sourceComponent": "DataTable",
-      "classification": "codeProp",
-      "documentationState": false,
-      "description": "Empty state illustration/message"
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+      "classification": "documentationState",
+      "documentationState": true,
+      "structuralComposition": false,
+      "description": "Visual state specimen rendering empty state illustration/message (documentationState; code accepts emptyState: ReactNode)"
     },
     {
       "component": "DataTable",
       "figmaProperty": "HasPagination",
       "type": "BOOLEAN",
-      "codeProp": "onPageChange",
+      "codeProp": null,
       "allowedValues": [
         false,
         true
       ],
       "defaultValue": false,
       "sourceComponent": "DataTable",
-      "classification": "codeProp",
-      "documentationState": false,
-      "description": "Integrated pagination footer"
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+      "classification": "documentationState",
+      "documentationState": true,
+      "structuralComposition": false,
+      "description": "Visual inclusion of pagination footer (documentationState; code configured via page/pageSize/totalItems/onPageChange)"
     },
     {
       "component": "DataTable",
-      "figmaProperty": "SortingMode",
-      "type": "DOCUMENTATION_ONLY",
-      "codeProp": "sortMode",
-      "allowedValues": [
-        "client | server"
-      ],
-      "defaultValue": "client sort",
-      "sourceComponent": "DataTable",
-      "classification": "codeProp",
-      "documentationState": false,
-      "description": "Client or server sort delegation."
-    },
-    {
-      "component": "DataTable",
-      "figmaProperty": "CartesianExplosionRule",
+      "figmaProperty": "PaginationProps",
       "type": "DOCUMENTATION_ONLY",
       "codeProp": null,
       "allowedValues": [
-        "Compositional properties, NOT a multi-thousand Cartesian variant matrix"
+        "page, pageSize, totalItems, onPageChange"
       ],
-      "defaultValue": "Controlled architecture",
+      "defaultValue": "page/pageSize/totalItems/onPageChange",
       "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
       "classification": "documentationState",
       "documentationState": true,
-      "description": "DataTable configuration described through properties, avoiding variant explosion."
+      "structuralComposition": false,
+      "description": "Pagination contract: active page (1-indexed), pageSize, totalItems, and onPageChange handler."
+    },
+    {
+      "component": "DataTable",
+      "figmaProperty": "StructuralComposition",
+      "type": "DOCUMENTATION_ONLY",
+      "codeProp": null,
+      "allowedValues": [
+        "Structural composition, NOT a Cartesian variant matrix"
+      ],
+      "defaultValue": "Structural composition",
+      "sourceComponent": "DataTable",
+      "sourceFile": "src/components/DataTable/DataTable.tsx",
+      "sourceFingerprint": "11f4f28f3dd85680e6558278607c27bf93fa5a6977a5250ef7c1a148680e7ebf",
+      "classification": "structuralComposition",
+      "documentationState": false,
+      "structuralComposition": true,
+      "description": "DataTable is composed of Table building blocks without Cartesian variant explosion. Virtualization, resizing, reordering, inline editing, grouped headers, tree grids, pivoting, and multi-sort are out of scope (Phase 02J contract)."
     },
     {
       "component": "Icon",
@@ -2947,8 +3566,11 @@
       ],
       "defaultValue": "md",
       "sourceComponent": "Icon",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Pixel size tier: xs=12px, sm=16px, md=20px, lg=24px, xl=32px"
     },
     {
@@ -2967,8 +3589,11 @@
       ],
       "defaultValue": "default",
       "sourceComponent": "Icon",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Semantic color tone"
     },
     {
@@ -2982,8 +3607,11 @@
       ],
       "defaultValue": false,
       "sourceComponent": "Icon",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Dual-tone brand green accent layer. ENFORCED: Permitted on Signature icons only!"
     },
     {
@@ -2997,8 +3625,11 @@
       ],
       "defaultValue": true,
       "sourceComponent": "Icon",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Decorative icon applies aria-hidden=\"true\""
     },
     {
@@ -3011,8 +3642,11 @@
       ],
       "defaultValue": "",
       "sourceComponent": "Icon",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
       "classification": "codeProp",
       "documentationState": false,
+      "structuralComposition": false,
       "description": "Accessible tooltip/title for non-decorative icons"
     },
     {
@@ -3051,8 +3685,11 @@
       ],
       "defaultValue": "Home",
       "sourceComponent": "Icon",
+      "sourceFile": "src/components/Icon/Icon.tsx",
+      "sourceFingerprint": "ac6ef7a059c631a2cd4385ebefcc58c6dcb26dab8100b820e854af447c4a32fa",
       "classification": "documentationState",
       "documentationState": true,
+      "structuralComposition": false,
       "description": "One of the 27 seed icon glyphs (documentationState)"
     }
   ]

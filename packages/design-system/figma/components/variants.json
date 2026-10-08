@@ -632,6 +632,21 @@
             "normal",
             "relaxed"
           ]
+        },
+        {
+          "name": "SortMode",
+          "allowedValues": [
+            "client",
+            "server"
+          ]
+        },
+        {
+          "name": "SortVisualState",
+          "allowedValues": [
+            "none",
+            "ascending",
+            "descending"
+          ]
         }
       ],
       "booleanPropertiesCount": 7,

@@ -139,13 +139,13 @@
       "componentName": "Alert",
       "sourceExport": "Alert",
       "accessibility": {
-        "role": "alert (error) | status (others)",
-        "accessibleNameRequirement": "Title provides accessible heading or first line text.",
-        "keyboardNotes": "Action elements within alert are reachable via Tab.",
+        "role": "ordinary container (default) | consumer opts into role=\"status\" (polite) or role=\"alert\" (assertive)",
+        "accessibleNameRequirement": "Title provides visible heading or accessible name.",
+        "keyboardNotes": "Action elements within alert are reachable via Tab sequence; dismiss button reachable if dismissible=true.",
         "disabledSemantics": "N/A",
         "helperErrorRelationships": "N/A",
-        "focusBehavior": "Does not steal focus unless severe modal warning.",
-        "dynamicAnnouncementNotes": "role=\"alert\" triggers immediate assertive announcement for error variants; role=\"status\" provides polite announcements for info/success."
+        "focusBehavior": "Does not steal focus.",
+        "dynamicAnnouncementNotes": "Default alert applies no live-region role to prevent over-announcing static content. Consumer explicitly provides role=\"status\" (polite) or role=\"alert\" (assertive) when dynamically announcing."
       }
     },
     {
@@ -218,12 +218,12 @@
       "sourceExport": "Tooltip",
       "accessibility": {
         "role": "tooltip",
-        "accessibleNameRequirement": "Text content describes associated trigger element.",
-        "keyboardNotes": "Escape dismisses open tooltip. Appears on trigger focus.",
-        "disabledSemantics": "Tooltip does not display when disabled is set on root.",
-        "helperErrorRelationships": "aria-describedby on trigger links to tooltip content ID.",
-        "focusBehavior": "Tooltip bubble itself never steals focus.",
-        "dynamicAnnouncementNotes": "Politely announced on hover/focus via aria-describedby."
+        "accessibleNameRequirement": "Tooltip content provides auxiliary description for associated trigger.",
+        "keyboardNotes": "Escape dismisses open tooltip immediately. Appears on trigger focus without requiring pointer.",
+        "disabledSemantics": "Tooltip suppressed when disabled prop is set.",
+        "helperErrorRelationships": "aria-describedby on trigger links to tooltip content ID while open.",
+        "focusBehavior": "No focus trap. Tooltip bubble is decorative/non-interactive and never steals focus.",
+        "dynamicAnnouncementNotes": "Politely described to screen readers via aria-describedby while open."
       }
     },
     {
@@ -232,10 +232,10 @@
       "accessibility": {
         "role": "generic floating container (or dialog if role=\"dialog\" passed)",
         "accessibleNameRequirement": "When role=\"dialog\" supplied by consumer, aria-label or aria-labelledby is mandatory.",
-        "keyboardNotes": "Escape key closes open popover; Tab navigates internal content.",
+        "keyboardNotes": "Escape closes popover and restores focus to trigger. Outside pointer dismiss closes popover without forced focus restoration.",
         "disabledSemantics": "N/A",
         "helperErrorRelationships": "aria-controls links trigger to popover container.",
-        "focusBehavior": "Traps or restores focus to trigger on close.",
+        "focusBehavior": "Outside pointer close: no forced focus restoration. Escape key: close and restore focus to trigger. Internal content navigable via Tab.",
         "dynamicAnnouncementNotes": "aria-expanded reflects open/closed state on trigger."
       }
     },
@@ -245,10 +245,10 @@
       "accessibility": {
         "role": "menu / menuitem",
         "accessibleNameRequirement": "Menu content items convey explicit action name.",
-        "keyboardNotes": "Down/Up arrows cycle through enabled menu items; Enter/Space activates; Escape closes menu and returns focus to trigger.",
+        "keyboardNotes": "Down/Up arrows cycle through enabled menu items with roving tabindex; Home/End jumps to first/last; Enter/Space activates; Escape closes menu and restores focus to trigger.",
         "disabledSemantics": "Disabled items have aria-disabled=\"true\" and are skipped in keyboard navigation.",
         "helperErrorRelationships": "N/A",
-        "focusBehavior": "Focus moves into first item upon opening; restores to trigger on close.",
+        "focusBehavior": "Outside pointer: close without stealing focus. Escape: close and restore focus to trigger. Item selection: close and restore focus to trigger.",
         "dynamicAnnouncementNotes": "aria-expanded reflects menu visibility on trigger."
       }
     },
@@ -257,12 +257,12 @@
       "sourceExport": "Dialog",
       "accessibility": {
         "role": "dialog",
-        "accessibleNameRequirement": "MANDATORY: DialogContent requires accessible name via DialogTitle, aria-label, or aria-labelledby.",
-        "keyboardNotes": "Tab is trapped within dialog content; Escape dismisses modal.",
+        "accessibleNameRequirement": "MANDATORY: DialogContent requires accessible name via DialogTitle, aria-label, or aria-labelledby; warns in development if missing.",
+        "keyboardNotes": "Tab is trapped within dialog content; Escape dismisses modal (when closeOnEscape=true).",
         "disabledSemantics": "N/A",
         "helperErrorRelationships": "aria-labelledby points to DialogTitle; aria-describedby points to DialogDescription.",
-        "focusBehavior": "Initial focus moves to initialFocusRef or first focusable element; focus restored to trigger on dismiss.",
-        "dynamicAnnouncementNotes": "Screen readers announce modal title upon opening."
+        "focusBehavior": "Focus trap active while open; initial focus moves to initialFocusRef or first interactive element; focus restored to trigger on dismiss.",
+        "dynamicAnnouncementNotes": "Renders aria-modal=\"true\"; screen readers announce dialog title upon opening; background scroll locked."
       }
     },
     {
