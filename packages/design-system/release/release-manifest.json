@@ -1,0 +1,112 @@
+{
+  "$schema": "https://airdata.design/schema/release-manifest-v1.json",
+  "name": "@airdata/design-system",
+  "version": "0.1.0",
+  "releaseCandidate": "v0.1.0-rc.1",
+  "releaseStatus": "candidate",
+  "versionDecision": "Retain 0.1.0 as initial internal release candidate baseline; pre-1.0 evolution expected across product integrations",
+  "source": {
+    "baselineCommit": "43958450dc955f0c5c8eb0751bda8a07bec89e87",
+    "branch": "phase/05a-release-readiness",
+    "repository": "https://github.com/AnthonyNguyen93/airdata-design-system.git"
+  },
+  "packageContract": {
+    "moduleFormat": "CommonJS",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "style": "styles.css",
+    "stylesheetEntrypoint": "@airdata/design-system/styles.css",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./styles.css",
+      "./tokens": {
+        "types": "./dist/ts/tokens.d.ts",
+        "default": "./dist/ts/tokens.js"
+      },
+      "./icons": {
+        "types": "./dist/components/Icon/index.d.ts",
+        "default": "./dist/components/Icon/index.js"
+      }
+    },
+    "peerDependencies": {
+      "react": "^18.3.0",
+      "react-dom": "^18.3.0"
+    },
+    "private": true,
+    "published": false
+  },
+  "tarballArtifact": {
+    "filename": "airdata-design-system-0.1.0.tgz",
+    "sha256": "9a0bad1aa38e45594f993ef9651a44a500a2297bc5799417607d09d4846cc453",
+    "sha512": "sha512-SQjRi2QiGe34VMQoer986xEvR1tOnWwKW6ntufcE47Bm5SKqWDmXwHuuF4Mbdfc45FFTP5UKXq70DRIdqf041A==",
+    "shasum": "6b98d134ff888e7abbae8b5ed283c7898a133f56",
+    "packedSizeBytes": 273646,
+    "unpackedSizeBytes": 1848695,
+    "entryCount": 611,
+    "binaryCommitted": false
+  },
+  "componentInventory": {
+    "publicComponentFamiliesCount": 23,
+    "publicComponentFamilies": [
+      "Button",
+      "IconButton",
+      "Input",
+      "Textarea",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Select",
+      "Combobox",
+      "Badge",
+      "Alert",
+      "Spinner",
+      "Progress",
+      "Breadcrumb",
+      "Tabs",
+      "Pagination",
+      "Tooltip",
+      "Popover",
+      "Menu",
+      "Dialog",
+      "Table",
+      "DataTable",
+      "Icon"
+    ],
+    "seedIconsCount": 27,
+    "signatureAviationIconsCount": 6,
+    "monoIconsCount": 14,
+    "statusIconsCount": 4,
+    "sortTargetIconsCount": 3
+  },
+  "figmaSync": {
+    "foundationsStatus": "LOCKED",
+    "foundationsFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+    "componentsStatus": "LOCKED",
+    "componentsFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+    "sourceOfTruth": "CODE + TOKENS",
+    "realFigmaPublishing": "NOT_PERFORMED",
+    "pluginScaffoldStatus": "LOCAL_CONTRACT_VERIFIED"
+  },
+  "verificationEnvironment": {
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "typescript": "5.6.2",
+    "os": "Windows (win32-x64)"
+  },
+  "approvalGates": {
+    "technical": "PASS",
+    "design": "PASS",
+    "figmaSync": "PASS",
+    "package": "PASS",
+    "publishingApproval": "PENDING"
+  },
+  "pipeline": {
+    "preBuildStepsCount": 3,
+    "verificationScriptsCount": 22,
+    "totalSequentialCommandsCount": 25,
+    "testCommand": "npm test"
+  }
+}

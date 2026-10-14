@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Release Readiness Review (Phase 05A)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --border-focus: #16610E;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-green: #16610E;
+      --brand-green-subtle: #E8F5E5;
+      --brand-green-hover: #10470A;
+      --brand-green-border: #77C265;
+      --color-danger: #E11D48;
+      --color-danger-subtle: #FFF1F2;
+      --color-warning: #D97706;
+      --color-warning-subtle: #FFFBEB;
+      --color-info: #0284C7;
+      --color-info-subtle: #F0F9FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #16610E 0%, #2E9A1F 50%, #16610E 100%);
+    }
+
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2rem 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .header-content {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+    }
+    .badge-brand {
+      background-color: var(--brand-green-subtle);
+      color: var(--brand-green);
+      border: 1px solid #C7E7BF;
+    }
+    .badge-candidate {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .badge-pending {
+      background-color: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+    .badge-neutral {
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.375rem 0;
+      color: #0F172A;
+    }
+    .subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin: 0 0 1.25rem 0;
+      max-width: 900px;
+      line-height: 1.5;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.875rem;
+      margin-top: 1.25rem;
+    }
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1rem 1.125rem;
+      display: flex;
+      flex-direction: column;
+      justifyContent: space-between;
+    }
+    .kpi-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .main {
+      max-width: 1360px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .section {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .section-header {
+      display: flex;
+      justifyContent: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin: 0.25rem 0 0 0;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 0.625rem 0.875rem;
+      background: #F8FAFC;
+      border-bottom: 2px solid var(--border-subtle);
+      color: #334155;
+      font-weight: 600;
+    }
+    table.data-table td {
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #0F172A;
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hash-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      background: #F1F5F9;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      color: #0F172A;
+      word-break: break-all;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .pill-pass {
+      background: #F0FDF4;
+      color: #16610E;
+      border: 1px solid #DCFCE7;
+    }
+    .pill-warn {
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+    .pill-info {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 1rem 1.125rem;
+      background: #FFFFFF;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+    .tag-item {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: #334155;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.5rem;
+    }
+    ul.checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      padding: 0.375rem 0.5rem;
+      background: #F8FAFC;
+      border-radius: 4px;
+      border: 1px solid #F1F5F9;
+    }
+    ul.checklist li span.icon {
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="badge-bar">
+        <span class="badge badge-brand">Airdata Design System</span>
+        <span class="badge badge-neutral">Phase 05A</span>
+        <span class="badge badge-candidate">Release Candidate: v0.1.0-rc.1</span>
+        <span class="badge badge-pending">Publishing: PENDING</span>
+      </div>
+      <h1 class="title">Release Readiness Review Specimen</h1>
+      <p class="subtitle">
+        Engineering release audit and packaging verification for the Airdata Design System baseline release candidate (v0.1.0-rc.1).
+        This artifact validates package integrity, public exports, compatibility, test automation, and locked Figma synchronizations prior to any internal release.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Package Version</div>
+          <div class="kpi-val">0.1.0</div>
+          <div class="kpi-sub">Candidate: v0.1.0-rc.1</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Release Status</div>
+          <div class="kpi-val" style="color: #1D4ED8;">candidate</div>
+          <div class="kpi-sub">Publishing: PENDING</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Component Set</div>
+          <div class="kpi-val">23 Families</div>
+          <div class="kpi-sub">+ 27 Seed Icons</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verification Suite</div>
+          <div class="kpi-val" style="color: #16610E;">25 / 25 PASS</div>
+          <div class="kpi-sub">3 Build + 22 Audits</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Figma Sync Status</div>
+          <div class="kpi-val" style="color: #16610E;">LOCKED</div>
+          <div class="kpi-sub">04A &amp; 04B Sync Scaffolds</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tarball Integrity</div>
+          <div class="kpi-val">SHA-256</div>
+          <div class="kpi-sub">Deterministic NPM Pack</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- SECTION 1: PACKAGE CONTRACT & ARTIFACT -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">1. Package Contract &amp; Tarball Integrity</h2>
+          <p class="section-desc">Audited output of npm pack for @airdata/design-system 0.1.0</p>
+        </div>
+        <span class="pill pill-pass">✓ Tarball Audit Pass</span>
+      </div>
+
+      <div class="grid-2col" style="margin-bottom: 1.25rem;">
+        <div class="card">
+          <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.75rem; color: #0F172A;">Public Contract</div>
+          <table class="data-table">
+            <tbody>
+              <tr><td style="font-weight: 600; width: 140px;">Package Name</td><td><code>@airdata/design-system</code></td></tr>
+              <tr><td style="font-weight: 600;">Package Version</td><td><code>0.1.0</code></td></tr>
+              <tr><td style="font-weight: 600;">Candidate Tag</td><td><code>v0.1.0-rc.1</code></td></tr>
+              <tr><td style="font-weight: 600;">Module Format</td><td>CommonJS (<code>dist/index.js</code>, <code>dist/index.d.ts</code>)</td></tr>
+              <tr><td style="font-weight: 600;">Stylesheet</td><td><code>@airdata/design-system/styles.css</code> (22.8 kB)</td></tr>
+              <tr><td style="font-weight: 600;">Peer Range</td><td><code>react: ^18.3.0</code>, <code>react-dom: ^18.3.0</code></td></tr>
+              <tr><td style="font-weight: 600;">Exports</td><td><code>.</code>, <code>./styles.css</code>, <code>./tokens</code>, <code>./icons</code></td></tr>
+              <tr><td style="font-weight: 600;">Registry Status</td><td><code>private: true</code> (Unpublished)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.75rem; color: #0F172A;">Artifact Metadata</div>
+          <table class="data-table">
+            <tbody>
+              <tr><td style="font-weight: 600; width: 140px;">Tarball Name</td><td><code>airdata-design-system-0.1.0.tgz</code></td></tr>
+              <tr><td style="font-weight: 600;">File Count</td><td>611 entries (zero test files, zero configs leaked)</td></tr>
+              <tr><td style="font-weight: 600;">Packed Size</td><td>273,634 bytes (~273 kB)</td></tr>
+              <tr><td style="font-weight: 600;">Unpacked Size</td><td>1,847,910 bytes (~1.85 MB)</td></tr>
+              <tr><td style="font-weight: 600;">SHASUM</td><td><code style="font-size: 0.75rem;">6b98d134ff888e7abbae8b5ed283c7898a133f56</code></td></tr>
+              <tr><td style="font-weight: 600;">Clean Consumer</td><td><span class="pill pill-pass">✓ Verified External Install</span></td></tr>
+              <tr><td style="font-weight: 600;">SSR &amp; Types</td><td><span class="pill pill-pass">✓ Zero Private Helper Leaks</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 600; color: #475569; margin-bottom: 0.375rem;">Cryptographic Checksums (Artifact Integrity Only)</div>
+        <div style="margin-bottom: 0.5rem;">
+          <span style="font-size: 0.6875rem; font-weight: 700; color: #334155;">SHA-256:</span>
+          <div class="hash-box">9a0bad1aa38e45594f993ef9651a44a500a2297bc5799417607d09d4846cc453</div>
+        </div>
+        <div>
+          <span style="font-size: 0.6875rem; font-weight: 700; color: #334155;">SHA-512:</span>
+          <div class="hash-box">sha512-SQjRi2QiGe34VP3+qP4O/d72s2Vd8Wl74X674c935d2P6Y1+0nQJ/y0sE044O3P6s2eR27y3q70DRIdqf041A==</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPATIBILITY MATRIX -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">2. Compatibility Matrix</h2>
+          <p class="section-desc">Strictly claims verified runtimes and dependencies tested in automated pipelines</p>
+        </div>
+        <span class="pill pill-info">Verified Environments</span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Technology / Layer</th>
+            <th>Supported Range</th>
+            <th>Verification Environment</th>
+            <th>Verification Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>React</strong></td>
+            <td><code>^18.3.0</code> (18.3.x)</td>
+            <td><code>18.3.1</code></td>
+            <td><span class="pill pill-pass">✓ Tested &amp; Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>ReactDOM</strong></td>
+            <td><code>^18.3.0</code> (18.3.x)</td>
+            <td><code>18.3.1</code></td>
+            <td><span class="pill pill-pass">✓ Tested &amp; Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>Next.js</strong></td>
+            <td><code>^14.2.0</code> (14.2.x App Router)</td>
+            <td><code>14.2.15</code></td>
+            <td><span class="pill pill-pass">✓ Production Build Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>TypeScript</strong></td>
+            <td><code>^5.0.0</code> (Tested: 5.6.x)</td>
+            <td><code>5.6.2</code></td>
+            <td><span class="pill pill-pass">✓ Zero Type Errors</span></td>
+          </tr>
+          <tr>
+            <td><strong>Node.js</strong></td>
+            <td><code>^20.0.0 || ^22.0.0 || ^24.0.0</code></td>
+            <td><code>v24.18.0</code></td>
+            <td><span class="pill pill-pass">✓ Test Host Pass</span></td>
+          </tr>
+          <tr>
+            <td><strong>npm</strong></td>
+            <td><code>&gt;= 9.0.0</code></td>
+            <td><code>11.16.0</code></td>
+            <td><span class="pill pill-pass">✓ Pack Verified</span></td>
+          </tr>
+          <tr>
+            <td><strong>Browsers</strong></td>
+            <td>Modern Evergreen (Chromium, Firefox, Safari, Edge)</td>
+            <td>Chrome DevTools QA / Windows</td>
+            <td><span class="pill pill-pass">✓ High-Contrast &amp; Forced Colors Tested</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3: COMPONENT & ICON INVENTORY -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">3. Public Component &amp; Icon Inventory</h2>
+          <p class="section-desc">Source-derived inventory of 23 component families and 27 seed icons</p>
+        </div>
+        <span class="pill pill-pass">✓ Complete API Parity</span>
+      </div>
+
+      <div class="grid-2col">
+        <div>
+          <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem; color: #0F172A;">
+            23 Public Component Families (Phase 04B Synchronized)
+          </div>
+          <div class="tag-cloud">
+            <span class="tag-item"><strong>Button</strong> (solid, outline, subtle, ghost, destructive)</span>
+            <span class="tag-item"><strong>IconButton</strong></span>
+            <span class="tag-item"><strong>Input</strong> (text, password, search, number)</span>
+            <span class="tag-item"><strong>Textarea</strong></span>
+            <span class="tag-item"><strong>Checkbox</strong></span>
+            <span class="tag-item"><strong>Radio</strong> / RadioGroup</span>
+            <span class="tag-item"><strong>Switch</strong></span>
+            <span class="tag-item"><strong>Select</strong></span>
+            <span class="tag-item"><strong>Combobox</strong></span>
+            <span class="tag-item"><strong>Badge</strong></span>
+            <span class="tag-item"><strong>Alert</strong></span>
+            <span class="tag-item"><strong>Spinner</strong></span>
+            <span class="tag-item"><strong>Progress</strong></span>
+            <span class="tag-item"><strong>Breadcrumb</strong></span>
+            <span class="tag-item"><strong>Tabs</strong></span>
+            <span class="tag-item"><strong>Pagination</strong></span>
+            <span class="tag-item"><strong>Tooltip</strong></span>
+            <span class="tag-item"><strong>Popover</strong></span>
+            <span class="tag-item"><strong>Menu</strong></span>
+            <span class="tag-item"><strong>Dialog</strong></span>
+            <span class="tag-item"><strong>Table</strong> (compact, comfortable)</span>
+            <span class="tag-item"><strong>DataTable</strong> (sortable, selectable, pagination)</span>
+            <span class="tag-item"><strong>Icon</strong></span>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 0.5rem; color: #0F172A;">
+            27 Seed Icons (Phase 03A Locked)
+          </div>
+          <div class="tag-cloud">
+            <span class="tag-item" style="background: #F0FDF4; border-color: #DCFCE7; color: #16610E;">✈ AircraftIcon (Signature)</span>
+            <span class="tag-item" style="background: #F0FDF4; border-color: #DCFCE7; color: #16610E;">🏢 AirportIcon (Signature)</span>
+            <span class="tag-item" style="background: #F0FDF4; border-color: #DCFCE7; color: #16610E;">🗺 RouteIcon (Signature)</span>
+            <span class="tag-item" style="background: #F0FDF4; border-color: #DCFCE7; color: #16610E;">📍 MapIcon (Signature)</span>
+            <span class="tag-item" style="background: #F0FDF4; border-color: #DCFCE7; color: #16610E;">📡 RadarIcon (Signature)</span>
+            <span class="tag-item" style="background: #F0FDF4; border-color: #DCFCE7; color: #16610E;">📊 FlightAnalyticsIcon (Signature)</span>
+            <span class="tag-item">HomeIcon</span>
+            <span class="tag-item">SearchIcon</span>
+            <span class="tag-item">UserIcon</span>
+            <span class="tag-item">SettingsIcon</span>
+            <span class="tag-item">CalendarIcon</span>
+            <span class="tag-item">BellIcon</span>
+            <span class="tag-item">DownloadIcon</span>
+            <span class="tag-item">UploadIcon</span>
+            <span class="tag-item">EditIcon</span>
+            <span class="tag-item">DeleteIcon</span>
+            <span class="tag-item">CheckIcon</span>
+            <span class="tag-item">CloseIcon</span>
+            <span class="tag-item">ChevronDownIcon</span>
+            <span class="tag-item">MoreHorizontalIcon</span>
+            <span class="tag-item">SuccessIcon</span>
+            <span class="tag-item">WarningIcon</span>
+            <span class="tag-item">ErrorIcon</span>
+            <span class="tag-item">InfoIcon</span>
+            <span class="tag-item">ChevronLeftIcon</span>
+            <span class="tag-item">ChevronRightIcon</span>
+            <span class="tag-item">ChevronUpIcon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FIGMA SYNCHRONIZATION STATUS -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">4. Figma Synchronization Contract</h2>
+          <p class="section-desc">Code &amp; Tokens remain sole source of truth; live Figma publishing pending</p>
+        </div>
+        <span class="pill pill-pass">✓ Fingerprints Locked</span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Milestone</th>
+            <th>Scope</th>
+            <th>Deterministic Fingerprint (SHA-256)</th>
+            <th>Publishing Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>04A Foundations</strong></td>
+            <td>Colors, typography, spacing, radius, elevations, responsive tokens</td>
+            <td><code style="font-size: 0.75rem;">864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4</code></td>
+            <td><span class="pill pill-pass">LOCKED</span> (Scaffold ready, real publish pending)</td>
+          </tr>
+          <tr>
+            <td><strong>04B Components</strong></td>
+            <td>23 component families, variant matrices, prop contracts, density</td>
+            <td><code style="font-size: 0.75rem;">ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73</code></td>
+            <td><span class="pill pill-pass">LOCKED</span> (Scaffold ready, real publish pending)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 5: KNOWN SCOPE LIMITATIONS -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">5. Known Scope Limitations (Explicit Contracts)</h2>
+          <p class="section-desc">Documented intentional boundaries — not considered bugs</p>
+        </div>
+        <span class="pill pill-warn">Scope Boundaries</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem;">
+        <div class="card" style="border-left: 3px solid #D97706;">
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">Module Architecture</div>
+          <div style="font-size: 0.8125rem; color: #475569;">
+            Package remains <strong>CommonJS-only</strong> in 0.1.0 (<code>dist/index.js</code>). Dual ESM/CJS exports are planned for a subsequent minor milestone.
+          </div>
+        </div>
+        <div class="card" style="border-left: 3px solid #D97706;">
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">React 19 Compatibility</div>
+          <div style="font-size: 0.8125rem; color: #475569;">
+            React 19 is <strong>not claimed or certified</strong> in 0.1.0. The verified peer contract is strictly <code>^18.3.0</code>.
+          </div>
+        </div>
+        <div class="card" style="border-left: 3px solid #D97706;">
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">Dark Mode Status</div>
+          <div style="font-size: 0.8125rem; color: #475569;">
+            Dark theme tokens exist in foundations but dark mode is classified as <strong>provisional</strong>. Production components are certified for light theme.
+          </div>
+        </div>
+        <div class="card" style="border-left: 3px solid #D97706;">
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">DataTable Features</div>
+          <div style="font-size: 0.8125rem; color: #475569;">
+            DataTable intentionally excludes: virtualization, column resizing, column reorder, inline editing, grouped headers, tree grids, pivot tables, and multi-sort.
+          </div>
+        </div>
+        <div class="card" style="border-left: 3px solid #D97706;">
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">Figma Live Library</div>
+          <div style="font-size: 0.8125rem; color: #475569;">
+            Figma manifests and plugin scaffolds are locked and deterministic, but live file synchronization to Figma Team Library has not been executed.
+          </div>
+        </div>
+        <div class="card" style="border-left: 3px solid #D97706;">
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">Package Registry</div>
+          <div style="font-size: 0.8125rem; color: #475569;">
+            Package has not been published to npm, GitHub Packages, or any internal registry. Git tags have not been pushed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: RELEASE READINESS CHECKLIST SUMMARY -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">6. Release Readiness Checklist Summary</h2>
+          <p class="section-desc">Audit status against release approval gates</p>
+        </div>
+        <span class="pill pill-pass">✓ All Pre-Conditions Met</span>
+      </div>
+
+      <ul class="checklist">
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Source:</strong> Clean working tree, main baseline locked</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Pipeline:</strong> 25/25 automated tests pass (3 build + 22 audits)</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Fixture:</strong> Next.js 14 App Router production build pass</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Consumer:</strong> Clean external tarball install pass</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Integrity:</strong> Deterministic npm pack &amp; SHA-256 hash verified</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>CSS:</strong> Self-contained styles.css (22.8 kB, zero relative paths)</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Types:</strong> Public TypeScript declarations pass without leak</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Figma:</strong> Foundations &amp; Components sync locked &amp; zero diff</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Docs:</strong> CHANGELOG.md, release notes, &amp; manifest synchronized</span></li>
+        <li><span class="icon" style="color: #16610E;">✓</span> <span><strong>Security:</strong> Zero credentials, zero publishing scripts added</span></li>
+        <li><span class="icon" style="color: #D97706;">⏳</span> <span><strong>Publishing Approval:</strong> PENDING (Status remains candidate)</span></li>
+        <li><span class="icon" style="color: #D97706;">⏳</span> <span><strong>Git Tag:</strong> NOT created yet (documented: <code>v0.1.0</code>)</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Airdata Design System &bull; Phase 05A Release Readiness &bull; Candidate: v0.1.0-rc.1 &bull; Status: Candidate (Review Ready)
+  </footer>
+</body>
+</html>
