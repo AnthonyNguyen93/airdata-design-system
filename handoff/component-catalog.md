@@ -32,7 +32,7 @@ All prop contracts are extracted directly from the locked source `.types.ts` fil
 | 20 | **Dialog** | Modal disruption overlay container | Standard | `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose` |
 | 21 | **Table** | Semantic HTML tabular container | `compact`, `comfortable` | `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableContainer` |
 | 22 | **DataTable** | High-performance telemetry data grid | `compact`, `comfortable` | `DataTableColumn`, `DataTableSorting` |
-| 23 | **Icon** | 24x24 SVG iconography primitive | `sm`, `md`, `lg`, `xl` | 27 Seed Icon Exports |
+| 23 | **Icon** | 24x24 SVG iconography primitive | `xs`, `sm`, `md`, `lg`, `xl` | 27 Seed Icon Exports |
 
 ---
 
@@ -40,59 +40,80 @@ All prop contracts are extracted directly from the locked source `.types.ts` fil
 
 ### 1. Button (`Button.types.ts`)
 ```typescript
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+export type ButtonVariant = 'primary' | 'secondary' | 'subtle' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant; // default: 'primary'
-  size?: ButtonSize;       // default: 'md'
-  isLoading?: boolean;     // default: false
-  disabled?: boolean;      // default: false
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
-  fullWidth?: boolean;     // default: false
+  variant?: ButtonVariant;     // default: 'secondary'
+  size?: ButtonSize;           // default: 'md'
+  leadingIcon?: React.ReactNode;
+  trailingIcon?: React.ReactNode;
+  loading?: boolean;           // default: false
+  disabled?: boolean;          // default: false
+  fullWidth?: boolean;         // default: false
 }
 ```
 
 ### 2. IconButton (`IconButton.types.ts`)
 ```typescript
-export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+export type IconButtonVariant = 'primary' | 'secondary' | 'subtle' | 'ghost' | 'danger';
+export type IconButtonSize = 'sm' | 'md' | 'lg';
+
+export interface IconButtonBaseProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+  variant?: IconButtonVariant; // default: 'ghost'
+  size?: IconButtonSize;       // default: 'md'
   icon: React.ReactNode;
-  'aria-label': string;    // Mandatory for accessibility
-  isLoading?: boolean;
-  disabled?: boolean;
+  loading?: boolean;           // default: false
 }
+
+export type IconButtonProps =
+  | (IconButtonBaseProps & { 'aria-label': string; 'aria-labelledby'?: string })
+  | (IconButtonBaseProps & { 'aria-labelledby': string; 'aria-label'?: string });
 ```
 
 ### 3. Input (`Input.types.ts`)
 ```typescript
 export type InputSize = 'sm' | 'md' | 'lg';
-export type InputVariant = 'default' | 'filled';
+export type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
 
-export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  size?: InputSize;
-  variant?: InputVariant;
-  error?: boolean;
-  helperText?: string;
-  label?: string;
-  leftAddon?: React.ReactNode;
-  rightAddon?: React.ReactNode;
+export interface InputBaseProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'children' | 'aria-invalid'> {
+  size?: InputSize;            // default: 'md'
+  type?: InputType;            // default: 'text'
+  helperText?: React.ReactNode;
+  errorMessage?: React.ReactNode;
+  invalid?: boolean;
+  className?: string;
+  controlClassName?: string;
 }
+
+export type InputProps =
+  | (InputBaseProps & { label: React.ReactNode; 'aria-label'?: never; 'aria-labelledby'?: never })
+  | (InputBaseProps & { label?: never; 'aria-label': string; 'aria-labelledby'?: never })
+  | (InputBaseProps & { label?: never; 'aria-label'?: never; 'aria-labelledby': string });
 ```
 
 ### 4. Textarea (`Textarea.types.ts`)
 ```typescript
 export type TextareaSize = 'sm' | 'md' | 'lg';
+export type TextareaResize = 'none' | 'vertical' | 'both' | 'horizontal';
 
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
-  size?: TextareaSize;
-  error?: boolean;
-  helperText?: string;
-  label?: string;
-  rows?: number; // default: 3
+export interface TextareaBaseProps
+  extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'children' | 'aria-invalid'> {
+  size?: TextareaSize;         // default: 'md'
+  resize?: TextareaResize;     // default: 'vertical'
+  helperText?: React.ReactNode;
+  errorMessage?: React.ReactNode;
+  invalid?: boolean;
+  className?: string;
+  controlClassName?: string;
 }
+
+export type TextareaProps =
+  | (TextareaBaseProps & { label: React.ReactNode; 'aria-label'?: never; 'aria-labelledby'?: never })
+  | (TextareaBaseProps & { label?: never; 'aria-label': string; 'aria-labelledby'?: never })
+  | (TextareaBaseProps & { label?: never; 'aria-label'?: never; 'aria-labelledby': string });
 ```
 
 ### 5. Checkbox (`Checkbox.types.ts`)
@@ -160,23 +181,33 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
 
 ### 9. Combobox (`Combobox.types.ts`)
 ```typescript
+export type ComboboxSize = 'sm' | 'md' | 'lg';
+
 export interface ComboboxOption {
   value: string;
   label: string;
   disabled?: boolean;
 }
 
-export interface ComboboxProps {
+export interface ComboboxBaseProps {
   options: readonly ComboboxOption[];
   value?: string;
-  onChange?: (value: string) => void;
+  defaultValue?: string;
+  onValueChange?: (value: string | undefined) => void;
+  size?: ComboboxSize;         // default: 'md'
   placeholder?: string;
-  label?: string;
-  helperText?: string;
-  error?: boolean;
+  name?: string;
   disabled?: boolean;
-  size?: 'sm' | 'md' | 'lg';
+  required?: boolean;
+  errorMessage?: React.ReactNode;
+  helperText?: React.ReactNode;
+  invalid?: boolean;
 }
+
+export type ComboboxProps =
+  | (ComboboxBaseProps & { label: React.ReactNode; 'aria-label'?: never; 'aria-labelledby'?: never })
+  | (ComboboxBaseProps & { label?: never; 'aria-label': string; 'aria-labelledby'?: never })
+  | (ComboboxBaseProps & { label?: never; 'aria-label'?: never; 'aria-labelledby': string });
 ```
 
 ### 10. Badge (`Badge.types.ts`)
@@ -238,37 +269,47 @@ export interface BreadcrumbItemProps extends React.LiHTMLAttributes<HTMLLIElemen
 
 export interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {
   separator?: React.ReactNode;
+  children: React.ReactNode;
 }
 ```
 
 ### 15. Tabs (`Tabs.types.ts`)
 ```typescript
-export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface TabsProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  orientation?: 'horizontal' | 'vertical'; // default: 'horizontal'
+  orientation?: 'horizontal' | 'vertical';
+  children: React.ReactNode;
 }
 ```
 
 ### 16. Pagination (`Pagination.types.ts`)
 ```typescript
-export interface PaginationProps extends React.HTMLAttributes<HTMLElement> {
+export interface PaginationProps {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  siblingCount?: number; // default: 1
+  siblingCount?: number;
+  boundaryCount?: number;
+  disabled?: boolean;
 }
 ```
 
 ### 17. Tooltip (`Tooltip.types.ts`)
 ```typescript
 export interface TooltipProps {
-  content: React.ReactNode;
-  side?: 'top' | 'right' | 'bottom' | 'left'; // default: 'top'
-  align?: 'start' | 'center' | 'end';         // default: 'center'
-  delayDuration?: number;                     // default: 300
-  children: React.ReactElement;
+  children: React.ReactNode;
+  delayDuration?: number;
+}
+export interface TooltipTriggerProps {
+  asChild?: boolean;
+  children: React.ReactNode;
+}
+export interface TooltipContentProps {
+  side?: 'top' | 'right' | 'bottom' | 'left';
+  align?: 'start' | 'center' | 'end';
+  children: React.ReactNode;
 }
 ```
 
@@ -276,9 +317,8 @@ export interface TooltipProps {
 ```typescript
 export interface PopoverProps {
   open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  side?: 'top' | 'right' | 'bottom' | 'left';
-  align?: 'start' | 'center' | 'end';
   children: React.ReactNode;
 }
 ```
@@ -287,6 +327,7 @@ export interface PopoverProps {
 ```typescript
 export interface MenuProps {
   open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   children: React.ReactNode;
 }
@@ -296,8 +337,42 @@ export interface MenuProps {
 ```typescript
 export interface DialogProps {
   open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   children: React.ReactNode;
+}
+
+export interface DialogTriggerProps extends React.HTMLAttributes<HTMLElement> {
+  asChild?: boolean;
+  children: React.ReactNode;
+}
+
+export interface DialogContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  closeOnOutsideClick?: boolean;
+  closeOnEscape?: boolean;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+  children: React.ReactNode;
+}
+
+export interface DialogHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
+
+export interface DialogTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+  children: React.ReactNode;
+}
+
+export interface DialogDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {
+  children: React.ReactNode;
+}
+
+export interface DialogFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
+
+export interface DialogCloseProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  asChild?: boolean;
+  children?: React.ReactNode;
 }
 ```
 
@@ -315,30 +390,46 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
 ### 22. DataTable (`DataTable.types.ts`)
 ```typescript
 export interface DataTableColumn<T> {
-  key: string;
+  id: string;
   header: React.ReactNode;
+  accessor?: keyof T | ((row: T) => React.ReactNode);
   sortable?: boolean;
-  render?: (row: T, index: number) => React.ReactNode;
+  sortValue?: keyof T | ((row: T) => string | number | Date | boolean | null | undefined);
+  compare?: (a: T, b: T) => number;
+  sortButtonLabel?: string | ((direction: 'asc' | 'desc' | 'none') => string);
   align?: 'left' | 'center' | 'right';
   width?: string | number;
+  headerClassName?: string;
+  cellClassName?: string;
+}
+
+export interface DataTableSorting {
+  columnId: string;
+  direction: 'asc' | 'desc';
 }
 
 export type DataTableDensity = 'compact' | 'comfortable';
 
 export interface DataTableProps<T> {
-  columns: readonly DataTableColumn<T>[];
-  data: readonly T[];
-  keyField: keyof T | string;
+  data: T[];
+  columns: DataTableColumn<T>[];
+  getRowId: (row: T) => string;
   density?: DataTableDensity;         // default: 'comfortable'
   striped?: boolean;
   hoverable?: boolean;
   selectable?: boolean;
-  selectedRowIds?: readonly string[];
-  onSelectionChange?: (selectedIds: string[]) => void;
-  loading?: boolean;
+  isRowSelectable?: (row: T) => boolean;
+  selectedRowIds?: string[];
+  defaultSelectedRowIds?: string[];
+  onSelectedRowIdsChange?: (selectedRowIds: string[]) => void;
+  sorting?: DataTableSorting | null;
+  defaultSorting?: DataTableSorting | null;
+  onSortingChange?: (sorting: DataTableSorting | null) => void;
   sortMode?: 'client' | 'server';     // default: 'client'
   emptyState?: React.ReactNode;
-  caption?: string;
+  loading?: boolean;
+  loadingRows?: number;
+  caption?: React.ReactNode;
 }
 ```
 
@@ -352,11 +443,16 @@ export interface DataTableProps<T> {
 The iconography system is defined under `src/components/Icon/`. All 27 icons are strictly source-derived:
 
 ```typescript
-export type IconSize = 'sm' | 'md' | 'lg' | 'xl';
+export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type IconTone = 'default' | 'muted' | 'brand' | 'success' | 'warning' | 'error' | 'info';
 
 export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
-  size?: IconSize;      // sm: 16px, md: 24px, lg: 32px, xl: 40px
-  accent?: boolean;     // Available ONLY on 6 Signature Aviation icons
+  size?: IconSize;      // xs: 12px, sm: 16px, md: 20px (default), lg: 24px, xl: 32px
+  tone?: IconTone;      // default: 'default'
+  accent?: boolean;     // Available ONLY on 6 Signature Aviation icons (default: false)
+  decorative?: boolean; // default: true
+  title?: string;
+  'aria-label'?: string;
 }
 ```
 
@@ -384,15 +480,16 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 - `ChevronDownIcon`
 - `MoreHorizontalIcon`
 
-### C. Status & Feedback Icons (4 Icons)
+### C. Status & Feedback Icons (4 Icons — Semantic Tone Colors)
 - `WarningIcon`
 - `InfoIcon`
 - `SuccessIcon`
 - `ErrorIcon`
 
-### D. DataTable Sort Target Icons (3 Icons)
+### D. DataTable Sort Targets (3 Icons — Sort State Indication)
 - `SortNeutralIcon`
 - `SortAscendingIcon`
 - `SortDescendingIcon`
 
-*(Note: Generic directional chevrons such as `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronUpIcon` are not part of the locked 27-icon inventory).*
+> [!CAUTION]
+> Do NOT use invented icon names (such as synthetic ChevronLeft, ChevronRight, ChevronUp, AlertCircle, CheckCircle, Filter). They do not exist in the codebase.

@@ -14,40 +14,51 @@ This guide establishes the operating model, token bindings, component sets, and 
 
 ## 2. Locked Figma Foundations (Phase 04A)
 
-The foundation synchronization layer maps code tokens directly into Figma Variables and Styles with deterministic SHA-256 fingerprinting:
+The foundation synchronization layer maps code tokens directly into Figma Variables and Styles with deterministic SHA-256 fingerprinting (`sourceFingerprint: 864fc7e1...`):
 
-### A. Four Locked Variable Collections
-1. **Primitive Collection**: Raw scales for Color (Neutral, Primary, Accent, Status), Spacing (`0` to `64px`), Radius (`none` to `full`), and Breakpoints (`Base`, `md: 768px`, `lg: 1024px`).
-2. **Semantic Collection**: Role-based color tokens for light mode (`surface`, `text`, `border`, `interactive`). Contains provisional dark mode modes under `[data-color-scheme="dark"]`.
-3. **Component Collection**: 687 scoped component token bindings directly mapped to code CSS variables (`--ds-*`).
-4. **Layout Collection**: Breakpoints, gutters (`compact: 16px`, `default: 24px`, `wide: 32px`), and container constraints.
+### A. Three Canonical Variable Collections
+The Figma foundation manifest (`figma/foundations/variables.json` and `figma/generated/figma-foundations-manifest.json`) defines exactly **3 collections** and **337 unique variables**:
+
+1. **`DS / Primitives`**:
+   - **165 unique variables** across 1 mode (`Value`).
+   - Scales: Colors (Neutral 0–950, Brand Green, Accent, Status ramps), Spacing (14 steps: `0` to `96px`), Radius (7 steps: `0` to `16px`, `Full: 9999px`), Border Width (3 steps: `0`, `1`, `2px`), and Breakpoints (`Base`, `md: 768px`, `lg: 1024px`).
+2. **`DS / Theme`**:
+   - **12 unique variables** across 1 mode (`Airdata`).
+   - Maps brand identity roles (`Brand / Primary: #16610E`, `Brand / On Primary: #FFFFFF`, `Brand / Focus: #16610E`) and theme radii (`Radius / None`, `Radius / Sm`, `Radius / Md`, `Radius / Lg`, `Radius / Full`).
+3. **`DS / Semantic`**:
+   - **160 unique variables** across **2 modes**: `Light` and `Dark (Provisional)`.
+   - Maps role-based tokens: `Surface / *`, `Text / *`, `Border / *`, and interactive `Action / *` states.
+   - Note: 160 unique variables evaluated across 2 modes generate 320 mode-value assignments. Unique variable count remains strictly **160**.
+
+*(Layout grids, gutters, and motion curves are classified in `figma/foundations/metadata.json` as layout-grid and documentation metadata, not separate variable collections).*
 
 ### B. Typography & Text Styles (13 Locked Styles)
-- **Primary Typeface**: **Segoe UI** (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`).  
+- **Primary Typeface**: **Segoe UI** (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), with Consolas for monospace code.
   *(Do NOT substitute with Inter, Roboto, Helvetica, or system defaults in Figma).*
-- **13 Locked Text Styles**:
-  - `Display / 2xl` (36px / 44px line-height, bold)
-  - `Display / xl` (30px / 38px, bold)
-  - `Heading / lg` (24px / 32px, semibold)
-  - `Heading / md` (20px / 28px, semibold)
-  - `Heading / sm` (18px / 26px, semibold)
-  - `Body / lg Regular` (16px / 24px, regular)
-  - `Body / lg Medium` (16px / 24px, medium)
-  - `Body / md Regular` (14px / 20px, regular)
-  - `Body / md Medium` (14px / 20px, medium)
-  - `Body / sm Regular` (12px / 18px, regular)
-  - `Body / sm Medium` (12px / 18px, medium)
-  - `Caption / Regular` (11px / 16px, regular)
-  - `Caption / Medium` (11px / 16px, medium)
+- **13 Locked Text Styles** (from `figma/foundations/text-styles.json`):
+  1. `Typography / Display / Lg` (48px / 60px line-height, Bold 700)
+  2. `Typography / Heading / Xl` (32px / 40px, Bold 700)
+  3. `Typography / Heading / Lg` (24px / 32px, Bold 700)
+  4. `Typography / Heading / Md` (20px / 28px, Semibold 600)
+  5. `Typography / Heading / Sm` (16px / 24px, Semibold 600)
+  6. `Typography / Body / Lg` (18px / 28px, Regular 400)
+  7. `Typography / Body / Md` (16px / 24px, Regular 400)
+  8. `Typography / Body / Sm` (14px / 20px, Regular 400)
+  9. `Typography / Label / Lg` (16px / 24px, Medium 500)
+  10. `Typography / Label / Md` (14px / 20px, Medium 500)
+  11. `Typography / Label / Sm` (12px / 16px, Medium 500)
+  12. `Typography / Caption` (12px / 16px, Regular 400)
+  13. `Typography / Code` (14px / 20px, Regular 400, Consolas monospace)
 
 ### C. Effect Styles (4 Locked Elevations)
-- `Elevation / 1`: Subtle border highlight + soft 2px ambient drop shadow (cards, table rows).
-- `Elevation / 2`: 4px shadow for interactive dropdowns, selects, and popovers.
-- `Elevation / 3`: 8px shadow for fixed floating action bars and sticky navigation overlays.
-- `Elevation / 4`: 16px deep ambient shadow + key shadow for modal dialogs and alert drawers.
+All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:
+- `Effect / Elevation / 0`: Level 0 — Explicit zero shadow (flat / base surface reset).
+- `Effect / Elevation / 1`: Level 1 — Low elevation subtle lift for raised cards and sticky elements (`0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.06)`).
+- `Effect / Elevation / 2`: Level 2 — Medium elevation floating lift for dropdowns, popovers, and menus (`0 6px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06)`).
+- `Effect / Elevation / 3`: Level 3 — High elevation prominent floating lift for dialogs, drawer panels, and modal backdrops (`0 16px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 8px -2px rgba(15, 23, 42, 0.06)`).
 
 ### D. Corporate Brand Color
-- **Airdata Forest Green**: `#16610E` (`--ds-color-primary-600`).
+- **Airdata Forest Green**: `#16610E` (`Brand / Primary`).
 - Provides strict WCAG 2.1 AA contrast compliance (> 4.5:1) against white (`#FFFFFF`) canvas surfaces.
 
 ---
@@ -58,18 +69,16 @@ Figma component sets are deterministically bound to the 23 production React comp
 
 ### A. Variant Explosion Guardrail
 - Every component set in Figma strictly enforces a ceiling of **<= 165 total variants**.
-- Uncontrolled Cartesian permutations (multiplying state × size × variant × density × icons) are strictly forbidden.
+- Structural composition is used for complex components (`DataTable`, `Dialog`) instead of monolithic Cartesian variant matrices.
 
-### B. Structural Composition Pattern
-For high-complexity components, the design system utilizes **Structural Composition** rather than mega-variant sets:
-- **`DataTable`**: Modeled with slot instances for column headers, cell records, selection controls, and pagination footers.
-- **`Dialog`**: Composed using separate slot subcomponents (`DialogHeader`, `DialogBody`, `DialogFooter`).
-
-### C. Table & DataTable Density Contract
-Designers must strictly use the two approved density modes:
-- **`comfortable` (default)**: Standard 12px vertical padding on cells.
-- **`compact`**: Dense 6px vertical padding for flight dispatcher grids.
-- *Never invent `normal`, `relaxed`, or custom spacing overrides.*
+### B. Property Taxonomy
+Component sets utilize 6 standardized Figma property types matching TypeScript contracts:
+1. `Variant`: Visual hierarchy (`primary`, `secondary`, `subtle`, `ghost`, `danger`).
+2. `Size`: Dimensional tier (`sm`, `md`, `lg`).
+3. `State`: Interaction state (`default`, `hover`, `focus`, `disabled`).
+4. `Density`: Tabular density (`compact`, `comfortable`). *Zero `normal` or `relaxed`.*
+5. `Boolean Toggle`: Visibility toggles (`leadingIcon`, `trailingIcon`, `loading`).
+6. `Slot / Instance Swap`: Subcomponent insertion points.
 
 ---
 
@@ -85,31 +94,38 @@ All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, r
 | **DataTable Sort Targets** | 3 | **NO** (Monochrome state only) | `SortNeutralIcon`, `SortAscendingIcon`, `SortDescendingIcon` |
 
 > [!CAUTION]
-> Do NOT create or use synthetic chevron exports (`ChevronLeftIcon`, `ChevronRightIcon`, `ChevronUpIcon`) or invented status names (`AlertCircle`, `CheckCircle`). The 27 icons listed above constitute the entire locked Phase 03A/04B seed inventory.
+> Do NOT create or use synthetic chevron exports (`ChevronLeftIcon`, `ChevronRightIcon`, `ChevronUpIcon`) or invented status names (`AlertCircle`, `CheckCircle`). The 27 icons listed above constitute the entire locked seed inventory.
 
 ---
 
 ## 5. Live Figma Status & Publishing Limitations
 
-- **Current State**: Phase 04A and Phase 04B artifacts exist as **local JSON manifests and plugin integration scaffolds** in the repository under `figma/foundations/` and `figma/components/`.
-- **Live Publishing Status**: **NOT PERFORMED** (`realFigmaPublishing: "NOT_PERFORMED"`).
-- Publishing to the live corporate Airdata Figma Team Library requires explicit human authorization and manual import via the Figma Plugin.
+- **Completed Sync**: Phase 04A and Phase 04B foundation and component mapping specifications are fully generated and locked in `figma/foundations/` and `figma/components/`.
+- **Local Plugin Scaffold**: A local importer plugin scaffold exists in `packages/design-system/figma/plugin/` for local developer testing.
+- **Runtime Import Verification**: Live in-Figma runtime execution of the plugin is **NOT PERFORMED**.
+- **Live Team Library Publishing**: **NOT PERFORMED** (`realFigmaPublishing: "NOT_PERFORMED"`). The official Airdata Team Library in Figma has not been published.
+- **Authentication & Permissions**: Live library publication must be performed directly by authorized organization designers/administrators logged in through approved enterprise SSO workflows. Implementers must never request or handle administrator credentials directly.
 
 ---
 
 ## 6. Future Figma Import Checklist (UNVERIFIED / PENDING AUTHORIZATION)
 
-The following checklist represents the planned manual execution steps for the upcoming live library publication phase:
+> [!NOTE]
+> The following checklist represents the proposed execution steps for authorized administrators during future live library publication. This procedure has not yet been executed or verified in a live Figma environment:
 
-- [ ] **Step 1**: Open Airdata Official Team Workspace in Figma desktop app.
-- [ ] **Step 2**: Create a clean file named `Airdata Design System — Core Library (v0.1.0)`.
-- [ ] **Step 3**: Launch the local manifest importer plugin located at `figma/plugin/`.
-- [ ] **Step 4**: Import `figma/foundations/variables.json` to generate the 4 Variable Collections.
-- [ ] **Step 5**: Import `figma/foundations/styles.json` to create the 13 Segoe UI Text Styles and 4 Effect Styles.
-- [ ] **Step 6**: Run the Component Scaffold Importer using `figma/components/manifest.json`.
-- [ ] **Step 7**: Verify that all 23 component sets have variant counts <= 165.
-- [ ] **Step 8**: Verify that the 6 Signature Aviation icons correctly display the dual-tone brand green accent layer.
-- [ ] **Step 9**: Conduct side-by-side visual audit against `qa/figma-components-preview.html`.
-- [ ] **Step 10**: Publish to Airdata Team Library with version label `v0.1.0-rc.1`.
+- [ ] **Step 1**: Authorized administrator logs into the official Airdata Figma Team workspace via corporate SSO.
+- [ ] **Step 2**: Create a clean library file named `Airdata Design System — Core Library (v0.1.0)`.
+- [ ] **Step 3**: Load the manifest importer plugin from `packages/design-system/figma/plugin/`.
+- [ ] **Step 4**: Import `packages/design-system/figma/foundations/variables.json` to generate the 3 Variable Collections:
+  - `DS / Primitives` (165 variables)
+  - `DS / Theme` (12 variables)
+  - `DS / Semantic` (160 variables across `Light` and `Dark (Provisional)` modes)
+- [ ] **Step 5**: Import `packages/design-system/figma/foundations/text-styles.json` to create the 13 Segoe UI Text Styles.
+- [ ] **Step 6**: Import `packages/design-system/figma/foundations/effect-styles.json` to create the 4 Elevation Effect Styles.
+- [ ] **Step 7**: Run the Component Scaffold Importer using `packages/design-system/figma/components/metadata.json`.
+- [ ] **Step 8**: Verify that all 23 component sets have variant counts <= 165.
+- [ ] **Step 9**: Verify that the 6 Signature Aviation icons correctly display the dual-tone brand green accent layer.
+- [ ] **Step 10**: Conduct side-by-side visual audit against `qa/figma-components-preview.html`.
+- [ ] **Step 11**: Publish to Airdata Team Library with version label `v0.1.0-rc.1`.
 
 For full token definitions, consult the [Architecture Blueprint](architecture.md).

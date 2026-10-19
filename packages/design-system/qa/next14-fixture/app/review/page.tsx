@@ -3004,7 +3004,7 @@ export default function ReviewShowcasePage() {
                   border: '1px solid #DCFCE7',
                 }}
               >
-                ✓ 137/137 Handoff Checks PASS
+                ✓ 171/171 Handoff Checks PASS
               </span>
               <span
                 style={{
@@ -3070,10 +3070,10 @@ export default function ReviewShowcasePage() {
                 🎨 Designer Onboarding
               </div>
               <ul style={{ margin: 0, paddingLeft: '1.125rem', fontSize: '0.75rem', color: '#475569', lineHeight: 1.5 }}>
-                <li>Locked Phase 04A variables &amp; Phase 04B component mappings</li>
-                <li>Segoe UI typography &amp; brand primary <code style={{ fontSize: '0.6875rem' }}>#16610E</code></li>
-                <li>Component variant ceiling strictly enforced (&le; 165 variants)</li>
-                <li>Figma Team Library publication marked explicitly pending authorization</li>
+                <li>3 Collections: Primitives (165), Theme (12), Semantic (160 across 2 modes = 337 unique vars)</li>
+                <li>13 Segoe UI Text Styles, 4 Elevation Effect Styles (514 manifest items total)</li>
+                <li>Figma Team Library: NOT_PERFORMED (local plugin scaffold available, runtime unverified)</li>
+                <li>Variant ceiling enforced (&le; 165 variants); canonical docs at root <code style={{ fontSize: '0.6875rem' }}>handoff/</code></li>
               </ul>
             </div>
 

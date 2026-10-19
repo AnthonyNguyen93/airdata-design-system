@@ -317,7 +317,7 @@
         <span class="badge badge-neutral">Phase 05B</span>
         <span class="badge badge-candidate">v0.1.0-rc.1 Candidate</span>
         <span class="badge badge-pending">Unpublished — Internal Release Candidate</span>
-        <span class="badge badge-neutral">137/137 Handoff Checks PASS</span>
+        <span class="badge badge-neutral">171/171 Handoff Checks PASS</span>
       </div>
       <h1 class="title">Final Handoff &amp; Governance Specification</h1>
       <p class="subtitle">
@@ -548,7 +548,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div style="font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Foundations (Phase 04A)</div>
             <div style="font-size: 1rem; font-weight: 700; color: #0F172A; margin: 0.25rem 0 0.5rem 0;">Locked Fingerprint</div>
             <p style="font-size: 0.75rem; color: #475569; margin: 0;">
-              201 Variables, 24 Text Styles (Segoe UI), 6 Effect Styles. Strictly aligned with 4-tier token hierarchy.
+              3 Collections (165 Primitives, 12 Theme, 160 Semantic across 2 modes = 337 unique variables), 13 Text Styles (Segoe UI), 4 Effect Styles (514 manifest items total).
             </p>
           </div>
 
@@ -574,7 +574,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Source of Truth Principle: Code First
           </h4>
           <p style="font-size: 0.75rem; color: #14532D; margin: 0; line-height: 1.5;">
-            The code and JSON design tokens remain the primary source of truth. Figma components and variable collections are downstream representations generated from deterministic sync scripts (<code class="inline-code">scripts/build-figma-foundations.js</code>, <code class="inline-code">scripts/build-figma-components.js</code>). Future live Figma import steps are provided as an unverified checklist pending enterprise credentials.
+            The code and JSON design tokens remain the primary source of truth. Figma components and variable collections are downstream representations generated from deterministic sync scripts (<code class="inline-code">scripts/build-figma-foundations.js</code>, <code class="inline-code">scripts/build-figma-components.js</code>). Future live Figma import steps are provided as an unverified checklist pending authorized enterprise SSO sign-in.
           </p>
         </div>
       </div>
@@ -631,7 +631,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <h2 class="section-title">
           <span>🛡️</span> QA Audit &amp; Safeguards Dashboard
         </h2>
-        <span class="badge badge-brand">137 / 137 Checks PASSED</span>
+        <span class="badge badge-brand">171 / 171 Checks PASSED</span>
       </div>
       <div class="section-body">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
@@ -639,7 +639,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span class="check-icon-pass">✓</span>
             <div>
               <strong>Documentation Existence &amp; Link Integrity</strong>
-              <div style="font-size: 0.75rem; color: #64748B;">All 9 handoff documents present in handoff/ and packages/design-system/handoff/. Internal markdown links resolve with 0 broken references.</div>
+              <div style="font-size: 0.75rem; color: #64748B;">All 9 handoff documents present in canonical root handoff/ (duplicate package directory removed). Internal markdown links resolve with 0 broken references.</div>
             </div>
           </div>
 
@@ -671,7 +671,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span class="check-icon-pass">✓</span>
             <div>
               <strong>Figma Limitations &amp; Unverified Checklist</strong>
-              <div style="font-size: 0.75rem; color: #64748B;">Designer onboarding explicitly flags real Figma library publishing as NOT_PERFORMED and marks the import checklist as unverified pending credentials.</div>
+              <div style="font-size: 0.75rem; color: #64748B;">Designer onboarding explicitly flags real Figma library publishing as NOT_PERFORMED, distinguishes local plugin scaffold, and specifies authorized SSO workflows without credential requests.</div>
             </div>
           </div>
 

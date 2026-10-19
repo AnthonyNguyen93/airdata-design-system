@@ -18,7 +18,7 @@ To consume the package:
    npm run build
    npm pack
    ```
-   This generates `airdata-design-system-0.1.0.tgz` in the repository root.
+   This generates `airdata-design-system-0.1.0.tgz` in the package root.
 
 2. **Install in Your Application**:
    Install the tarball along with the required React 18 peer dependencies:
@@ -58,6 +58,13 @@ To ensure TypeScript resolves the package's subpath exports (`./tokens`, `./icon
   }
 }
 ```
+
+### Public Package Subpaths & Export Map
+The package provides four locked, strictly verified entry points:
+- `@airdata/design-system`: Main CommonJS barrel exporting all 23 component families and core types.
+- `@airdata/design-system/styles.css`: Package-root stylesheet with token CSS custom properties and resets.
+- `@airdata/design-system/tokens`: Direct access to compiled design token constants (`dist/ts/tokens.js`).
+- `@airdata/design-system/icons`: Dedicated icon subpath exporting all 27 verified SVG icons (`dist/components/Icon/index.js`).
 
 ---
 
@@ -102,24 +109,33 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 ---
 
-## 4. Production API Code Examples
+## 4. Production API Code Examples (Type-Verified with TypeScript)
+
+> [!NOTE]
+> All code examples below have been compiled and verified with strict TypeScript against the public entrypoints of `@airdata/design-system`.
 
 ### A. Buttons & IconButtons
 ```tsx
+import * as React from 'react';
 import { Button, IconButton } from '@airdata/design-system';
 import { AircraftIcon, DownloadIcon } from '@airdata/design-system/icons';
 
 export function ActionToolbar() {
   return (
     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-      {/* Primary action with dual-tone signature icon */}
-      <Button variant="primary" size="md" leftIcon={<AircraftIcon accent />}>
+      {/* Primary action with dual-tone signature aviation icon */}
+      <Button variant="primary" size="md" leadingIcon={<AircraftIcon accent />}>
         Deploy Telemetry
       </Button>
 
-      {/* Secondary outline button */}
-      <Button variant="outline" size="md">
+      {/* Secondary neutral bordered action */}
+      <Button variant="secondary" size="md">
         Cancel Flight
+      </Button>
+
+      {/* Low-emphasis subtle action */}
+      <Button variant="subtle" size="md">
+        View Logs
       </Button>
 
       {/* Accessible icon-only button (aria-label is mandatory) */}
@@ -148,8 +164,9 @@ const AIRPORTS: readonly ComboboxOption[] = [
 ];
 
 export function FlightPlanForm() {
-  const [airport, setAirport] = React.useState('HAN');
+  const [airport, setAirport] = React.useState<string | undefined>('HAN');
   const [callsign, setCallsign] = React.useState('');
+  const [remarks, setRemarks] = React.useState('');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '400px' }}>
@@ -165,13 +182,15 @@ export function FlightPlanForm() {
         label="Departure Airport"
         options={AIRPORTS}
         value={airport}
-        onChange={(val) => setAirport(val)}
+        onValueChange={(val) => setAirport(val)}
         placeholder="Select departure..."
       />
 
       <Textarea
         label="Pilot Route Remarks"
         placeholder="Enter weather clearances, altitude deviations..."
+        value={remarks}
+        onChange={(e) => setRemarks(e.target.value)}
         rows={4}
       />
     </div>
@@ -183,6 +202,7 @@ export function FlightPlanForm() {
 ```tsx
 'use client';
 
+import * as React from 'react';
 import {
   Button,
   Dialog,
@@ -196,10 +216,12 @@ import {
 } from '@airdata/design-system';
 
 export function EmergencyOverrideModal() {
+  const [open, setOpen] = React.useState(false);
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="destructive" size="md">Emergency Override</Button>
+        <Button variant="danger" size="md">Emergency Override</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -212,7 +234,9 @@ export function EmergencyOverrideModal() {
           <DialogClose asChild>
             <Button variant="ghost" size="md">Stand Down</Button>
           </DialogClose>
-          <Button variant="destructive" size="md">Broadcast Squawk 7700</Button>
+          <Button variant="danger" size="md" onClick={() => setOpen(false)}>
+            Broadcast Squawk 7700
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -225,8 +249,7 @@ export function EmergencyOverrideModal() {
 'use client';
 
 import * as React from 'react';
-import { DataTable, DataTableColumn } from '@airdata/design-system';
-import { Badge } from '@airdata/design-system';
+import { DataTable, DataTableColumn, DataTableSorting, Badge } from '@airdata/design-system';
 
 interface AircraftTelemetry {
   id: string;
@@ -244,24 +267,26 @@ const FLEET_DATA: AircraftTelemetry[] = [
 ];
 
 const COLUMNS: DataTableColumn<AircraftTelemetry>[] = [
-  { key: 'tailNumber', header: 'Tail Number', sortable: true },
-  { key: 'model', header: 'Aircraft Model' },
+  { id: 'tailNumber', header: 'Tail Number', accessor: 'tailNumber', sortable: true },
+  { id: 'model', header: 'Aircraft Model', accessor: 'model' },
   {
-    key: 'altitudeFt',
+    id: 'altitudeFt',
     header: 'Altitude (ft)',
     sortable: true,
-    render: (row) => `${row.altitudeFt.toLocaleString()} ft`,
+    accessor: (row) => `${row.altitudeFt.toLocaleString()} ft`,
+    sortValue: (row) => row.altitudeFt,
   },
   {
-    key: 'groundSpeedKnots',
+    id: 'groundSpeedKnots',
     header: 'Speed (kts)',
     sortable: true,
-    render: (row) => `${row.groundSpeedKnots} kts`,
+    accessor: (row) => `${row.groundSpeedKnots} kts`,
+    sortValue: (row) => row.groundSpeedKnots,
   },
   {
-    key: 'status',
+    id: 'status',
     header: 'Mission Status',
-    render: (row) => (
+    accessor: (row) => (
       <Badge variant={row.status === 'airborne' ? 'success' : 'warning'}>
         {row.status.toUpperCase()}
       </Badge>
@@ -271,16 +296,22 @@ const COLUMNS: DataTableColumn<AircraftTelemetry>[] = [
 
 export function FleetLiveMonitor() {
   const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
+  const [sorting, setSorting] = React.useState<DataTableSorting | null>({
+    columnId: 'altitudeFt',
+    direction: 'desc',
+  });
 
   return (
     <DataTable
       columns={COLUMNS}
       data={FLEET_DATA}
-      keyField="id"
+      getRowId={(row) => row.id}
       density="compact" // Strict density contract: 'compact' | 'comfortable'
       selectable
       selectedRowIds={selectedIds}
-      onSelectionChange={setSelectedIds}
+      onSelectedRowIdsChange={setSelectedIds}
+      sorting={sorting}
+      onSortingChange={setSorting}
       sortMode="client"
       caption="Live Vietnam Operations Airspace Telemetry"
     />
@@ -290,7 +321,7 @@ export function FleetLiveMonitor() {
 
 ### E. Iconography System
 ```tsx
-import { Icon } from '@airdata/design-system';
+import * as React from 'react';
 import {
   AircraftIcon,
   RadarIcon,
@@ -328,6 +359,7 @@ export function NavigationPanel() {
    - `Combobox`, `Select`
    - `Dialog`, `Popover`, `Menu`, `Tooltip`
    - `Tabs`
+   - Interactive `DataTable` with client selection or sorting
 2. **Server-Renderable Primitives**:
    Non-interactive presentation components render cleanly on the server without client JavaScript:
    - `Button`, `IconButton`

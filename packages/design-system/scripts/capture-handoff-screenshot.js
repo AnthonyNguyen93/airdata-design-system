@@ -121,9 +121,13 @@ async function captureScreenshot() {
   fs.writeFileSync(exportPath, buffer);
   fs.writeFileSync(qaPath, buffer);
 
-  const rootQaDir = path.join(REPO_ROOT, 'qa');
-  if (fs.existsSync(rootQaDir)) {
-    fs.writeFileSync(path.join(rootQaDir, 'handoff_preview.png'), buffer);
+  const rootQaPath = path.join(REPO_ROOT, 'qa', 'handoff_preview.png');
+  const rootExportPath = path.join(REPO_ROOT, 'exports', 'handoff_preview.png');
+  if (fs.existsSync(path.join(REPO_ROOT, 'qa'))) {
+    fs.writeFileSync(rootQaPath, buffer);
+  }
+  if (fs.existsSync(path.join(REPO_ROOT, 'exports'))) {
+    fs.writeFileSync(rootExportPath, buffer);
   }
 
   if (fs.existsSync(ARTIFACTS_DIR)) {
@@ -133,6 +137,8 @@ async function captureScreenshot() {
   console.log(`✓ Successfully saved handoff_preview.png (${buffer.length} bytes) to:`);
   console.log(`  - ${exportPath}`);
   console.log(`  - ${qaPath}`);
+  console.log(`  - ${rootExportPath}`);
+  console.log(`  - ${rootQaPath}`);
   if (fs.existsSync(ARTIFACTS_DIR)) {
     console.log(`  - ${path.join(ARTIFACTS_DIR, 'handoff_preview.png')}`);
   }

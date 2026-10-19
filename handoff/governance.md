@@ -6,13 +6,13 @@ This document establishes the official governance process, change lifecycle, own
 
 ## 1. The 8-Stage Change Lifecycle
 
-To maintain high architectural fidelity and prevent regression across aviation products, every modification must traverse eight mandatory gates:
+To maintain high architectural fidelity and prevent regression across aviation products, every modification is governed by eight structured lifecycle stages:
 
 ```mermaid
 graph TD
     S1["1. Proposal (RFC / Issue)"] --> S2["2. Design Review"]
     S2 --> S3["3. Token & Code Implementation"]
-    S3 --> S4["4. Automated QA & Verification"]
+    S3 --> S4["4. Automated Local QA & Verification"]
     S4 --> S5["5. Documentation & Review Specimen"]
     S5 --> S6["6. Dual-Lead Approval Gate"]
     S6 --> S7["7. Semantic Versioning Decision"]
@@ -31,9 +31,10 @@ graph TD
 - **Token-First Principle**: New styles or parameters must be introduced as JSON tokens under `src/tokens/` before any `.tsx` or `.css` implementation.
 - TypeScript interfaces (`.types.ts`) must enforce exact enum values (e.g. `density: 'compact' | 'comfortable'`).
 
-### Stage 4: Automated QA & Verification
-- The full verification suite (`npm test`) must execute cleanly across all sequential commands.
+### Stage 4: Automated Local QA & Verification
+- **Implemented & Enforced Locally**: The full verification suite (`npm test`) must execute cleanly across all 26 sequential commands on developer workstations.
 - Zero type errors in `tsc`, zero lint warnings, and clean build of Next.js 14 App Router fixture (`qa/next14-fixture`).
+- *Note*: Remote automated CI runners (e.g. GitHub Actions) are a **proposed governance capability** for future repository infrastructure and are not currently configured.
 
 ### Stage 5: Documentation & Review Specimen
 - Update `handoff/component-catalog.md` and related handoff guides.
@@ -61,8 +62,8 @@ graph TD
 | **Design Tokens** (`src/tokens/`) | Design Systems Lead | Brand Architect | Color palettes, Segoe UI typography scales, spacing, radius, elevations. |
 | **Component Implementations** (`src/components/`) | Frontend Architecture Lead | Senior UI Engineer | Component logic, TypeScript props, DOM structure, keyboard accessibility. |
 | **Figma Synchronization** (`figma/`) | Design Technologist | Design Systems Lead | Variable collections, text styles, effect styles, component manifests, plugin code. |
-| **Distribution & Tooling** (`scripts/`, `release/`) | CI/CD & Infra Lead | Frontend Architecture Lead | Build scripts, verifiers, npm packaging, export map, tarball verification. |
-| **Handoff Documentation** (`handoff/`, `qa/`) | Tech Writer / Developer Advocate | Frontend Architecture Lead | Onboarding manuals, API references, troubleshooting recipes, review specimens. |
+| **Distribution & Tooling** (`scripts/`, `release/`) | Engineering Lead | Frontend Architecture Lead | Build scripts, verifiers, npm packaging, export map, tarball verification. |
+| **Handoff Documentation** (`handoff/`, `qa/`) | Tech Lead / Developer Advocate | Frontend Architecture Lead | Onboarding manuals, API references, troubleshooting recipes, review specimens. |
 
 ---
 
@@ -73,10 +74,10 @@ The design system employs automated cryptographic fingerprinting to prevent code
 1. **Deterministic Fingerprints**:
    - `figma/foundations/metadata.json` records SHA-256 hash of all 687 tokens.
    - `figma/components/metadata.json` records SHA-256 hash of all 23 component contracts.
-2. **Automated Verifier Assertions**:
+2. **Local Automated Verifier Assertions**:
    - `scripts/verify-figma-foundations.js` ensures token values match code exactly.
    - `scripts/verify-figma-components.js` ensures properties, variants, and icons match code exports.
-   - Any manual edit made in Figma without corresponding code tokens fails the CI audit.
+   - Any manual edit made in Figma without corresponding code tokens fails local audit verification.
 3. **Release Verifier Gating**:
    - `scripts/verify-release-readiness.js` ensures manifest exports match `package.json`, checks tarball hash consistency, and audits license and publishing status.
 
@@ -96,14 +97,15 @@ main (Accepted baseline commit: a48fde10a256...)
    - Developers and agents must **never** commit directly to `main`.
 2. **Main Branch Stability**:
    - `main` represents the locked, accepted baseline.
-   - Integration into `main` requires passing all 26 verification scripts, Next.js 14 fixture build, visual review, and explicit user lock authorization.
+   - Integration into `main` requires passing all 26 local verification scripts, Next.js 14 fixture build, visual review, and explicit user lock authorization.
    - Merges to `main` must use `--no-ff` (no fast-forward) to preserve phase provenance.
+   - *Status of Remote Branch Protection*: Remote GitHub branch protection rules (e.g. branch locks, required PR reviews) represent **proposed repository policies** subject to organization administrator configuration, not automated remote checks.
 3. **Git Tagging Restrictions**:
    - Creating or pushing git tags (`v0.1.0`, `v0.1.0-rc.1`) is **strictly prohibited** during candidate preparation.
    - Tags are created only during the final release execution phase following formal human sign-off.
 4. **Publishing Safeguards**:
    - The package declares `"license": "UNLICENSED"`.
-   - Automated CI scripts fail if any `.npmrc` file or `NPM_TOKEN` environment variable is detected.
+   - Automated local audit scripts fail if any `.npmrc` file or `NPM_TOKEN` environment variable is detected.
    - `npm publish` is never executed autonomously.
 
 ---

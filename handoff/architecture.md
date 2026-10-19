@@ -19,15 +19,15 @@ graph TD
 ```
 
 ### Tier 1: Primitive Design Tokens (`src/tokens/primitives/`)
-- **Colors**: Palettes covering Neutral (Slate), Primary (Airdata Forest Green), Accent (Sky Blue), Success, Warning, Error, and Info.
+- **Colors**: Palettes covering Neutral (Slate 0–950), Primary (Airdata Forest Green), Accent (Sky Blue), Success, Warning, Error, and Info.
 - **Typography**: System font stack led by **Segoe UI** (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), paired with strict font-size, line-height, and font-weight scales.
-- **Spacing**: 8-point geometric scale spanning from `0px` to `64px` (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `8`, `10`, `12`, `16`).
-- **Border Radius**: Geometric radius tokens from `0px` (`none`) to `9999px` (`full`), featuring standard application values `2px` (`xs`), `4px` (`sm`), `6px` (`md`), and `8px` (`lg`).
-- **Elevation**: 4 locked elevation tiers (`elevation-1` to `elevation-4`) combining soft ambient drop shadows and discrete key highlights.
-- **Motion**: Standard durations (`fast: 150ms`, `normal: 250ms`, `slow: 400ms`) and cubic-bezier easing curves (`standard`, `decelerate`, `accelerate`).
+- **Spacing**: 14-step geometric scale spanning from `0px` to `96px` (`0`, `2`, `4`, `8`, `12`, `16`, `20`, `24`, `32`, `40`, `48`, `64`, `80`, `96`).
+- **Border Radius**: 7-step geometric radius tokens from `0px` (`none`) to `9999px` (`full`), featuring standard application values `2px` (`xs`), `4px` (`sm`), `8px` (`md`), `12px` (`lg`), `16px` (`xl`), and `Full: 9999px`.
+- **Elevation**: 4 locked elevation tiers (`shadow.0` to `shadow.3`) combining soft ambient drop shadows and discrete key highlights.
+- **Motion**: Standard durations (`0ms`, `100ms`, `200ms`, `300ms`) and cubic-bezier easing curves (`standard`, `decelerate`, `accelerate`).
 
 ### Tier 2: Semantic Tokens (`src/tokens/semantic/`)
-- **Visual Meaning**: Maps raw primitives to semantic roles: `surface.canvas`, `surface.elevated`, `text.primary`, `text.secondary`, `border.default`, `border.focus`, and interactive state modifiers (`hover`, `active`, `disabled`).
+- **Visual Meaning**: Maps raw primitives to semantic roles: `surface.default`, `surface.subtle`, `text.primary`, `text.secondary`, `border.default`, `border.focus`, and interactive state modifiers (`hover`, `active`, `disabled`).
 - **Theme Baseline**: **Light mode is the approved production baseline.**
 - **Provisional Dark Mode**: Dark scheme semantic tokens are authored under `[data-color-scheme="dark"]` but remain classified as *provisional* until comprehensive multi-app dark QA is signed off.
 - **High-Contrast Support**: Targets Windows Forced Colors (`@media (forced-colors: active)`) using standard CSS system color keywords (`Canvas`, `CanvasText`, `Highlight`, `ButtonText`).
@@ -46,11 +46,26 @@ graph TD
 ### Tier 5: Distribution & Tooling Layer
 - **Package Distribution**: CommonJS module build (`dist/index.js`, `dist/index.d.ts`).
 - **Unified Stylesheet**: Single precompiled stylesheet emitted at package-root `styles.css`.
-- **Figma Synchronization Layer**: Bi-directional token and component mappings exported to `figma/foundations/` and `figma/components/`.
+- **Figma Synchronization Layer**: Deterministic token and component mappings exported to `figma/foundations/` and `figma/components/`.
 
 ---
 
-## 2. Technical Decisions & Rationale
+## 2. Locked Figma Foundation Architecture (Phase 04A Baseline)
+
+The foundation sync kit maps design tokens into canonical Figma structures verified by automated audits:
+
+| Category | Figma Structure | Count | Details |
+|---|---|---|---|
+| **Primitives Collection** | `DS / Primitives` | **165 variables** | Single mode (`Value`). Colors, Spacing (14 steps), Radius (7 steps), Borders (3 steps), Breakpoints (3 steps). |
+| **Theme Collection** | `DS / Theme` | **12 variables** | Single mode (`Airdata`). Brand identity roles (`#16610E`), theme radii (`Radius / Sm`, `Radius / Md`, etc.). |
+| **Semantic Collection** | `DS / Semantic` | **160 variables** | **2 modes**: `Light` and `Dark (Provisional)`. Evaluates to 320 mode assignments across 160 unique variables. |
+| **Typography Styles** | Figma Text Styles | **13 styles** | Segoe UI hierarchy (`Display / Lg`, `Heading / Xl..Sm`, `Body / Lg..Sm`, `Label / Lg..Sm`, `Caption`, `Code`). |
+| **Elevation Styles** | Figma Effect Styles | **4 styles** | Levels 0–3 (`Effect / Elevation / 0..3`). Elevation 0 is explicit flat reset; Levels 1–3 use 2 calibrated shadows. |
+| **Manifest Total** | `figma-foundations-manifest.json` | **514 items** | 165 primitives + 12 theme + 320 semantic mode items + 13 text styles + 4 effect styles = 514. |
+
+---
+
+## 3. Technical Decisions & Rationale
 
 | Decision | Selected Strategy | Rationale & Alternatives Considered |
 |---|---|---|
@@ -63,9 +78,9 @@ graph TD
 
 ---
 
-## 3. Package Contract Architecture
+## 4. Package Contract Architecture
 
-The package contract defined in [`packages/design-system/package.json`](../package.json) is locked and verified:
+The package contract defined in `packages/design-system/package.json` is locked and verified:
 
 ```json
 {
@@ -110,7 +125,7 @@ The package contract defined in [`packages/design-system/package.json`](../packa
 
 ---
 
-## 4. Density Contract Architecture
+## 5. Density Contract Architecture
 
 For tabular data surfaces, Airdata enforces an explicit, dual-density contract:
 
@@ -118,13 +133,13 @@ For tabular data surfaces, Airdata enforces an explicit, dual-density contract:
 export type TableDensity = 'compact' | 'comfortable';
 ```
 
-- **`comfortable` (default)**: 12px vertical padding on cells; designed for primary inspection dashboards and general data exploration.
-- **`compact`**: 6px vertical padding on cells; engineered for high-density flight operations consoles where maximizing visible rows without scroll is critical.
+- **`comfortable` (default)**: Standard padding on cells; designed for primary inspection dashboards and general data exploration.
+- **`compact`**: Dense padding on cells; engineered for high-density flight operations consoles where maximizing visible rows without scroll is critical.
 - **Strict Boundary**: Terms such as `normal`, `relaxed`, or `standard` are **invalid** and rejected by TypeScript.
 
 ---
 
-## 5. Architectural Out-of-Scope Boundaries
+## 6. Architectural Out-of-Scope Boundaries
 
 Per Phase 02J architectural decisions, the following capabilities are explicitly out of scope for the core `0.1.0` baseline:
 1. **Virtual Scrolling Buffers**: DataTable renders semantic HTML table rows directly; virtualization must be handled via container integration if required for massive datasets.
