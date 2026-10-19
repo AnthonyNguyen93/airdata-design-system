@@ -1,8 +1,9 @@
 {
-  "name": "Airdata Figma Sync (Foundations & Components)",
-  "id": "airdata-figma-sync",
+  "name": "Airdata Design System — Foundations Import",
+  "id": "airdata-figma-foundations-sync",
   "api": "1.0.0",
   "main": "code.js",
+  "ui": "ui.html",
   "editorType": [
     "figma"
   ],
