@@ -63,6 +63,46 @@ assert(pkg.style === 'styles.css', 'style points to "styles.css"');
 assert(pkg.module === undefined, 'package.json module field remains absent for CommonJS-only package');
 assert(!pkg.publishConfig || !pkg.publishConfig.access || pkg.publishConfig.access !== 'public', 'No public registry publishConfig');
 
+// 1B. Audit Locked Package Contract against Accepted Main Baseline (43958450)
+console.log('\n1B. Auditing Against Accepted Main Baseline (43958450):');
+const baselinePkgRaw = execSync('git show 43958450dc955f0c5c8eb0751bda8a07bec89e87:packages/design-system/package.json', {
+  cwd: ROOT_DIR,
+  encoding: 'utf8'
+});
+const baselinePkg = JSON.parse(baselinePkgRaw);
+
+assert(pkg.name === baselinePkg.name, 'package.json name matches locked Phase 03B baseline');
+assert(pkg.version === baselinePkg.version, 'package.json version matches locked Phase 03B baseline');
+assert(pkg.main === baselinePkg.main, 'package.json main matches locked Phase 03B baseline (dist/index.js)');
+assert(pkg.types === baselinePkg.types, 'package.json types matches locked Phase 03B baseline (dist/index.d.ts)');
+assert(pkg.style === baselinePkg.style, 'package.json style matches locked Phase 03B baseline (styles.css)');
+assert(pkg.module === undefined && baselinePkg.module === undefined, 'package.json module remains absent as in baseline');
+assertStrict.deepStrictEqual(pkg.files, baselinePkg.files);
+assert(true, 'package.json files array matches locked Phase 03B baseline');
+assertStrict.deepStrictEqual(pkg.sideEffects, baselinePkg.sideEffects);
+assert(true, 'package.json sideEffects matches locked Phase 03B baseline');
+assertStrict.deepStrictEqual(pkg.exports, baselinePkg.exports);
+assert(true, 'package.json exports map matches locked Phase 03B baseline');
+assertStrict.deepStrictEqual(pkg.peerDependencies, baselinePkg.peerDependencies);
+assert(true, 'package.json peerDependencies matches locked Phase 03B baseline');
+assertStrict.deepStrictEqual(pkg.dependencies, baselinePkg.dependencies);
+assert(true, 'package.json dependencies matches locked Phase 03B baseline');
+assert(pkg.private === baselinePkg.private, 'package.json private matches locked Phase 03B baseline (undefined)');
+
+// Verify that the ONLY changes between baseline and current package.json are permitted test/pipeline wiring
+const baselineScriptKeys = Object.keys(baselinePkg.scripts);
+const currentScriptKeys = Object.keys(pkg.scripts);
+const addedScriptKeys = currentScriptKeys.filter((k) => !baselineScriptKeys.includes(k));
+const permittedAddedKeys = ['build:release', 'audit:release'];
+assert(
+  addedScriptKeys.every((k) => permittedAddedKeys.includes(k)),
+  `Only permitted scripts added: ${permittedAddedKeys.join(', ')} (found: ${addedScriptKeys.join(', ')})`
+);
+assert(
+  pkg.scripts.test === `${baselinePkg.scripts.test} && node scripts/verify-release-readiness.js`,
+  'test script is baseline test script with verify-release-readiness appended'
+);
+
 // 2. Audit Release Manifest & Candidate Metadata
 console.log('\n2. Auditing Release Manifest & Candidate Identity:');
 assert(fs.existsSync(MANIFEST_PATH), 'release/release-manifest.json exists');
@@ -74,19 +114,28 @@ assert(manifest.releaseCandidate === 'v0.1.0-rc.1', 'Release candidate label is 
 assert(manifest.releaseStatus === 'candidate', 'Release status is strictly "candidate" (not released)');
 assert(manifest.source.sourceBaselineCommit === '43958450dc955f0c5c8eb0751bda8a07bec89e87', 'Manifest source baseline commit matches accepted commit');
 assert(manifest.approvalGates.publishingApproval === 'PENDING', 'Publishing approval is PENDING');
-assert(manifest.packageContract.module === undefined, 'Manifest package contract module field remains absent');
 
-// 3. Audit Package Export Snapshot
-console.log('\n3. Auditing Derived Package Exports:');
+// 3. Audit Package Export Snapshot & Contract in Manifest
+console.log('\n3. Auditing Derived Package Exports & Contract:');
+assert(manifest.packageContract.main === pkg.main, 'Manifest packageContract.main matches package.json (dist/index.js)');
+assert(manifest.packageContract.types === pkg.types, 'Manifest packageContract.types matches package.json (dist/index.d.ts)');
+assert(manifest.packageContract.style === pkg.style, 'Manifest packageContract.style matches package.json (styles.css)');
+assert(manifest.packageContract.module === undefined, 'Manifest packageContract module field remains absent');
+assertStrict.deepStrictEqual(manifest.packageContract.files, pkg.files);
+assert(true, 'Manifest packageContract.files deep-equals package.json files');
 assertStrict.deepStrictEqual(manifest.packageContract.exports, pkg.exports);
 assert(true, 'Manifest packageContract.exports deep-equals package.json exports');
+assertStrict.deepStrictEqual(manifest.packageContract.peerDependencies, pkg.peerDependencies);
+assert(true, 'Manifest packageContract.peerDependencies deep-equals package.json peerDependencies');
 
 const exportsMap = pkg.exports;
 assert(exportsMap['.'] && exportsMap['.']['default'] === './dist/index.js', 'exports["."] resolves default to ./dist/index.js');
 assert(exportsMap['.'] && exportsMap['.']['types'] === './dist/index.d.ts', 'exports["."] resolves types to ./dist/index.d.ts');
-assert(exportsMap['./styles.css'] === './styles.css', 'exports["./styles.css"] resolves to ./styles.css');
+assert(exportsMap['./styles.css'] === './styles.css', 'exports["./styles.css"] resolves to ./styles.css (package-root stylesheet)');
 assert(exportsMap['./tokens'] && exportsMap['./tokens']['default'] === './dist/ts/tokens.js', 'exports["./tokens"] resolves default to ./dist/ts/tokens.js');
+assert(exportsMap['./tokens'] && exportsMap['./tokens']['types'] === './dist/ts/tokens.d.ts', 'exports["./tokens"] resolves types to ./dist/ts/tokens.d.ts');
 assert(exportsMap['./icons'] && exportsMap['./icons']['default'] === './dist/components/Icon/index.js', 'exports["./icons"] resolves default to ./dist/components/Icon/index.js');
+assert(exportsMap['./icons'] && exportsMap['./icons']['types'] === './dist/components/Icon/index.d.ts', 'exports["./icons"] resolves types to ./dist/components/Icon/index.d.ts');
 
 // 4. Audit Source-Derived Icon Inventory
 console.log('\n4. Auditing Source-Derived Icon Inventory:');

@@ -16,10 +16,23 @@
     }
   },
   "packageContract": {
+    "name": "@airdata/design-system",
+    "version": "0.1.0",
     "moduleFormat": "CommonJS",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "style": "styles.css",
+    "files": [
+      "dist",
+      "styles.css",
+      "README.md",
+      "CHANGELOG.md"
+    ],
+    "sideEffects": [
+      "*.css",
+      "**/*.css",
+      "./styles.css"
+    ],
     "stylesheetEntrypoint": "@airdata/design-system/styles.css",
     "exports": {
       ".": {
@@ -40,7 +53,6 @@
       "react": "^18.3.0",
       "react-dom": "^18.3.0"
     },
-    "private": true,
     "published": false
   },
   "tarballArtifact": {

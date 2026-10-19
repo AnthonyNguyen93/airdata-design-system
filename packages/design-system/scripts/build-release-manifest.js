@@ -191,14 +191,17 @@ const releaseManifest = {
     }
   },
   packageContract: {
+    name: pkg.name,
+    version: pkg.version,
     moduleFormat: 'CommonJS',
     main: pkg.main,
     types: pkg.types,
     style: pkg.style,
+    files: pkg.files,
+    sideEffects: pkg.sideEffects,
     stylesheetEntrypoint: `${pkg.name}/styles.css`,
     exports: pkg.exports,
     peerDependencies: pkg.peerDependencies,
-    private: true,
     published: false
   },
   tarballArtifact: {
