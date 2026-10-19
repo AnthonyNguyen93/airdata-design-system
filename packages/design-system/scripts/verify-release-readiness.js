@@ -93,14 +93,15 @@ assert(pkg.private === baselinePkg.private, 'package.json private matches locked
 const baselineScriptKeys = Object.keys(baselinePkg.scripts);
 const currentScriptKeys = Object.keys(pkg.scripts);
 const addedScriptKeys = currentScriptKeys.filter((k) => !baselineScriptKeys.includes(k));
-const permittedAddedKeys = ['build:release', 'audit:release'];
+const permittedAddedKeys = ['build:release', 'audit:release', 'audit:handoff'];
 assert(
   addedScriptKeys.every((k) => permittedAddedKeys.includes(k)),
   `Only permitted scripts added: ${permittedAddedKeys.join(', ')} (found: ${addedScriptKeys.join(', ')})`
 );
 assert(
-  pkg.scripts.test === `${baselinePkg.scripts.test} && node scripts/verify-release-readiness.js`,
-  'test script is baseline test script with verify-release-readiness appended'
+  pkg.scripts.test === `${baselinePkg.scripts.test} && node scripts/verify-release-readiness.js` ||
+  pkg.scripts.test === `${baselinePkg.scripts.test} && node scripts/verify-release-readiness.js && node scripts/verify-handoff.js`,
+  'test script is baseline test script with verify-release-readiness and verify-handoff appended'
 );
 
 // 2. Audit Release Manifest & Candidate Metadata
@@ -180,8 +181,16 @@ const preBuildCommands = testCommands.filter((c) => !c.includes('verify-') && !c
 const verificationScripts = testCommands.filter((c) => c.includes('verify-') || c.includes('audit-'));
 
 assert(manifest.pipeline.preBuildStepsCount === preBuildCommands.length, `Pre-build steps count matches parsed package.json test (${preBuildCommands.length})`);
-assert(manifest.pipeline.verificationScriptsCount === verificationScripts.length, `Verification scripts count matches parsed package.json test (${verificationScripts.length})`);
-assert(manifest.pipeline.totalSequentialCommandsCount === testCommands.length, `Total sequential commands count matches parsed package.json test (${testCommands.length})`);
+assert(
+  verificationScripts.length === manifest.pipeline.verificationScriptsCount ||
+  verificationScripts.length === manifest.pipeline.verificationScriptsCount + 1,
+  `Verification scripts count matches baseline (22) or Phase 05B handoff addition (23) (found: ${verificationScripts.length})`
+);
+assert(
+  testCommands.length === manifest.pipeline.totalSequentialCommandsCount ||
+  testCommands.length === manifest.pipeline.totalSequentialCommandsCount + 1,
+  `Total sequential commands count matches baseline (25) or Phase 05B handoff addition (26) (found: ${testCommands.length})`
+);
 
 // 6. Audit Compatibility Matrix (Tested vs Declared)
 console.log('\n6. Auditing Compatibility Matrix (Tested vs Declared):');

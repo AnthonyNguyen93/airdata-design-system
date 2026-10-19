@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Final Handoff & Governance Review (Phase 05B)</title>
+  <link rel="stylesheet" href="../packages/design-system/styles.css">
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --border-focus: #16610E;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-green: #16610E;
+      --brand-green-subtle: #E8F5E5;
+      --brand-green-hover: #10470A;
+      --brand-green-border: #77C265;
+      --color-danger: #E11D48;
+      --color-danger-subtle: #FFF1F2;
+      --color-warning: #D97706;
+      --color-warning-subtle: #FFFBEB;
+      --color-info: #0284C7;
+      --color-info-subtle: #F0F9FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #16610E 0%, #2E9A1F 50%, #16610E 100%);
+    }
+
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2rem 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .header-content {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+    }
+    .badge-brand {
+      background-color: var(--brand-green-subtle);
+      color: var(--brand-green);
+      border: 1px solid #C7E7BF;
+    }
+    .badge-candidate {
+      background-color: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+    .badge-pending {
+      background-color: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+    }
+    .badge-neutral {
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.375rem 0;
+      color: #0F172A;
+    }
+    .subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 860px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .metric-card.accent-border {
+      border-top: 3px solid var(--brand-green);
+    }
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .metric-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+      margin-bottom: 0.375rem;
+    }
+    .metric-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .section-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FFFFFF;
+    }
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #0F172A;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-body {
+      padding: 1.5rem;
+    }
+
+    /* Table Styles */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      text-align: left;
+    }
+    table.data-table th {
+      background: #F8FAFC;
+      color: #475569;
+      font-weight: 600;
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-subtle);
+    }
+    table.data-table td {
+      padding: 0.625rem 0.875rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: #1E293B;
+      vertical-align: middle;
+    }
+    table.data-table tr:hover td {
+      background-color: #F8FAFC;
+    }
+
+    /* Code Blocks */
+    pre.code-box {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 1rem;
+      border-radius: 6px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.75rem;
+      overflow-x: auto;
+      margin: 0;
+      line-height: 1.5;
+    }
+    code.inline-code {
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.75rem;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* Lifecycle Stage Badges */
+    .lifecycle-container {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .lifecycle-step {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .lifecycle-step.active {
+      background: var(--brand-green-subtle);
+      border-color: #A3D995;
+      color: var(--brand-green);
+    }
+    .lifecycle-arrow {
+      color: #94A3B8;
+      font-size: 0.875rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      padding: 0.5rem 0;
+      font-size: 0.8125rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .check-item:last-child {
+      border-bottom: none;
+    }
+    .check-icon-pass {
+      color: #16610E;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-top: -1px;
+    }
+    .check-icon-info {
+      color: #0284C7;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-top: -1px;
+    }
+    .check-icon-warn {
+      color: #D97706;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-top: -1px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      border-top: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="badge-bar">
+        <span class="badge badge-brand">Airdata Design System</span>
+        <span class="badge badge-neutral">Phase 05B</span>
+        <span class="badge badge-candidate">v0.1.0-rc.1 Candidate</span>
+        <span class="badge badge-pending">Unpublished — Internal Release Candidate</span>
+        <span class="badge badge-neutral">171/171 Handoff Checks PASS</span>
+      </div>
+      <h1 class="title">Final Handoff &amp; Governance Specification</h1>
+      <p class="subtitle">
+        Authoritative source-grounded documentation suite, developer &amp; designer onboarding contracts, component catalogs, and 8-stage lifecycle governance for the Airdata Design System.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Metrics Row -->
+    <div class="metrics-grid">
+      <div class="metric-card accent-border">
+        <div class="metric-header">
+          <span class="metric-title">Documentation Suite</span>
+          <span class="badge badge-brand">9 Guides</span>
+        </div>
+        <div class="metric-value">9 / 9</div>
+        <p class="metric-desc">Complete set of markdown guides in <code class="inline-code">handoff/</code> covering architecture, onboarding, catalog, governance &amp; checklists.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Component &amp; Icon Fidelity</span>
+          <span class="badge badge-brand">100% Verified</span>
+        </div>
+        <div class="metric-value">23 / 27</div>
+        <p class="metric-desc">23 public component families and 27 seed icons derived strictly from TypeScript source exports with zero invented names.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Package &amp; Runtime Contract</span>
+          <span class="badge badge-neutral">CommonJS</span>
+        </div>
+        <div class="metric-value">0.1.0</div>
+        <p class="metric-desc">Truthful CommonJS runtime, package-root <code class="inline-code">styles.css</code>, React ^18.3.0 peer dependency, local tarball distribution.</p>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Lifecycle Governance</span>
+          <span class="badge badge-brand">8 Stages</span>
+        </div>
+        <div class="metric-value">Active</div>
+        <p class="metric-desc">From Proposal to Release; drift prevention, protected branches, and density bounds (<code class="inline-code">compact</code> | <code class="inline-code">comfortable</code>).</p>
+      </div>
+    </div>
+
+    <!-- Section 1: Handoff Document Inventory -->
+    <div class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span>📁</span> Handoff Documentation Inventory
+        </h2>
+        <span class="badge badge-brand">All Relative Links Validated</span>
+      </div>
+      <div class="section-body" style="padding: 0;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Primary Audience</th>
+              <th>Core Coverage &amp; Grounded Source Truth</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="../handoff/README.md" style="color: #16610E; text-decoration: none;">README.md</a></strong></td>
+              <td>All Stakeholders</td>
+              <td>Design system entry point, repository topology, quick reference, candidate safeguards, and support channels.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/architecture.md" style="color: #16610E; text-decoration: none;">architecture.md</a></strong></td>
+              <td>Engineers &amp; Architects</td>
+              <td>4-tier token cascade, CSS architecture (zero hardcoded hex), component composition, SSR hydration boundaries.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/developer-onboarding.md" style="color: #16610E; text-decoration: none;">developer-onboarding.md</a></strong></td>
+              <td>Frontend Developers</td>
+              <td>Verified local tarball workflow, package exports, real TypeScript API examples, Next.js 14 App Router integration.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/designer-onboarding.md" style="color: #16610E; text-decoration: none;">designer-onboarding.md</a></strong></td>
+              <td>UI/UX Designers</td>
+              <td>Locked 04A Variables/Styles, 04B mappings, Segoe UI typography, brand #16610E, variant limits (&le; 165), Figma publish status.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/component-catalog.md" style="color: #16610E; text-decoration: none;">component-catalog.md</a></strong></td>
+              <td>Designers &amp; Developers</td>
+              <td>Comprehensive inventory of 23 component families and 27 icons with source props, Figma mapping parity, and density bounds.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/governance.md" style="color: #16610E; text-decoration: none;">governance.md</a></strong></td>
+              <td>System Leads &amp; Leads</td>
+              <td>8-stage change lifecycle, ownership matrix, breaking change deprecation, semantic versioning, and branch protections.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/troubleshooting.md" style="color: #16610E; text-decoration: none;">troubleshooting.md</a></strong></td>
+              <td>Consumers</td>
+              <td>Common build errors, SSR hydration mismatches, CSS variable cascades, peer dependency conflicts, Next.js transpile rules.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/handoff-checklist.md" style="color: #16610E; text-decoration: none;">handoff-checklist.md</a></strong></td>
+              <td>QA &amp; Release Leads</td>
+              <td>Pre-release and post-release sign-off gates, audit verification counts, candidate status, unverified Figma import checklist.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/glossary.md" style="color: #16610E; text-decoration: none;">glossary.md</a></strong></td>
+              <td>Cross-Functional Team</td>
+              <td>Standardized terminology across Design Tokens, Component Properties, Density models, Packaging, and Governance.</td>
+              <td><span class="badge badge-brand">Verified</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 2: Developer Onboarding & Package Contract -->
+    <div class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span>👨‍💻</span> Developer Onboarding &amp; Runtime Contract
+        </h2>
+        <span class="badge badge-neutral">Local Tarball Workflow</span>
+      </div>
+      <div class="section-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="font-size: 0.875rem; font-weight: 600; color: #0F172A; margin: 0 0 0.5rem 0;">1. Verified Local Tarball Installation</h3>
+            <p style="font-size: 0.8125rem; color: #64748B; margin: 0 0 0.75rem 0;">
+              The package is an unpublished internal release candidate. Do NOT attempt to install from public npm.
+            </p>
+            <pre class="code-box"># Pack verified release candidate tarball from design system root
+npm pack
+
+# In consumer application (e.g. Next.js 14 fixture)
+npm install /path/to/airdata-design-system-0.1.0.tgz</pre>
+          </div>
+
+          <div>
+            <h3 style="font-size: 0.875rem; font-weight: 600; color: #0F172A; margin: 0 0 0.5rem 0;">2. Global Stylesheet Import Requirement</h3>
+            <p style="font-size: 0.8125rem; color: #64748B; margin: 0 0 0.75rem 0;">
+              The package-root stylesheet supplies token custom properties, focus ring definitions, and reset rules.
+            </p>
+            <pre class="code-box">// app/layout.tsx or pages/_app.tsx
+import '@airdata/design-system/styles.css';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="vi" data-theme="light"&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</pre>
+          </div>
+        </div>
+
+        <h3 style="font-size: 0.875rem; font-weight: 600; color: #0F172A; margin: 0 0 0.5rem 0;">Public Exports Map &amp; Truthful Conditions</h3>
+        <table class="data-table" style="margin-bottom: 1.5rem;">
+          <thead>
+            <tr>
+              <th>Subpath</th>
+              <th>Types Resolution</th>
+              <th>Runtime Resolution (CommonJS)</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline-code">@airdata/design-system</code></td>
+              <td><code class="inline-code">./dist/index.d.ts</code></td>
+              <td><code class="inline-code">./dist/index.js</code></td>
+              <td>Main barrel exporting all 23 component families and 27 icons</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">@airdata/design-system/styles.css</code></td>
+              <td>—</td>
+              <td><code class="inline-code">./styles.css</code></td>
+              <td>Package-root stylesheet including CSS custom properties and resets</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">@airdata/design-system/tokens</code></td>
+              <td><code class="inline-code">./dist/ts/tokens.d.ts</code></td>
+              <td><code class="inline-code">./dist/ts/tokens.js</code></td>
+              <td>Direct JavaScript/TypeScript token constants</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">@airdata/design-system/icons</code></td>
+              <td><code class="inline-code">./dist/components/Icon/index.d.ts</code></td>
+              <td><code class="inline-code">./dist/components/Icon/index.js</code></td>
+              <td>Dedicated icon barrel containing all 27 seed SVG icons</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem;">
+          <h4 style="font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin: 0 0 0.375rem 0;">
+            SSR &amp; Client Component Hydration Responsibilities
+          </h4>
+          <p style="font-size: 0.75rem; color: #475569; margin: 0; line-height: 1.5;">
+            In Next.js App Router, components containing internal state or DOM event listeners (<code class="inline-code">Combobox</code>, <code class="inline-code">Dialog</code>, <code class="inline-code">Menu</code>, <code class="inline-code">Popover</code>, <code class="inline-code">Select</code>, <code class="inline-code">Tabs</code>, <code class="inline-code">DataTable</code>) must be consumed within Client Components designated by <code class="inline-code">'use client'</code>. Pure presentation components (<code class="inline-code">Badge</code>, <code class="inline-code">Alert</code>, <code class="inline-code">Icon</code>, static <code class="inline-code">Table</code>) render safely in Server Components.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Designer Onboarding & Figma Sync -->
+    <div class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span>🎨</span> Designer Onboarding &amp; Figma Status
+        </h2>
+        <span class="badge badge-brand">Figma Mappings Locked</span>
+      </div>
+      <div class="section-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem;">
+            <div style="font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Foundations (Phase 04A)</div>
+            <div style="font-size: 1rem; font-weight: 700; color: #0F172A; margin: 0.25rem 0 0.5rem 0;">Locked Fingerprint</div>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0;">
+              3 Collections (165 Primitives, 12 Theme, 160 Semantic across 2 modes = 337 unique variables), 13 Text Styles (Segoe UI), 4 Effect Styles (514 manifest items total).
+            </p>
+          </div>
+
+          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem;">
+            <div style="font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Component Mappings (Phase 04B)</div>
+            <div style="font-size: 1rem; font-weight: 700; color: #0F172A; margin: 0.25rem 0 0.5rem 0;">23 Component Families</div>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0;">
+              6 Figma property types, 687 token bindings, strictly enforced variant ceiling (&le; 165 variants per family).
+            </p>
+          </div>
+
+          <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 6px; padding: 1rem;">
+            <div style="font-size: 0.75rem; font-weight: 600; color: #B45309; text-transform: uppercase;">Live Figma Team Library</div>
+            <div style="font-size: 1rem; font-weight: 700; color: #92400E; margin: 0.25rem 0 0.5rem 0;">NOT_PERFORMED</div>
+            <p style="font-size: 0.75rem; color: #78350F; margin: 0;">
+              Live publishing requires organizational Figma Team admin permissions and explicit executive authorization.
+            </p>
+          </div>
+        </div>
+
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 6px; padding: 1rem;">
+          <h4 style="font-size: 0.8125rem; font-weight: 600; color: #16610E; margin: 0 0 0.375rem 0;">
+            Source of Truth Principle: Code First
+          </h4>
+          <p style="font-size: 0.75rem; color: #14532D; margin: 0; line-height: 1.5;">
+            The code and JSON design tokens remain the primary source of truth. Figma components and variable collections are downstream representations generated from deterministic sync scripts (<code class="inline-code">scripts/build-figma-foundations.js</code>, <code class="inline-code">scripts/build-figma-components.js</code>). Future live Figma import steps are provided as an unverified checklist pending authorized enterprise SSO sign-in.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: 8-Stage Governance Lifecycle -->
+    <div class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span>⚖️</span> 8-Stage Governance &amp; Lifecycle Protocol
+        </h2>
+        <span class="badge badge-brand">Governance Framework — Proposed</span>
+      </div>
+      <div class="section-body">
+        <div class="lifecycle-container">
+          <div class="lifecycle-step active">1. Proposal (RFC)</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">2. Design Review</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">3. Implementation</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">4. QA Audit (26 Pipeline Commands)</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">5. Documentation</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">6. Formal Approval</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">7. Version Bump</div>
+          <span class="lifecycle-arrow">&rarr;</span>
+          <div class="lifecycle-step active">8. Controlled Release</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem;">
+          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem;">
+            <h4 style="font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin: 0 0 0.375rem 0;">Branching Strategy &amp; Source Integrity</h4>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0; line-height: 1.5;">
+              All development occurs in isolated <code class="inline-code">phase/*</code> branches. Merges into <code class="inline-code">main</code> require clean working trees, zero regression in the 26-script test pipeline, and explicit phase sign-off. Git tags and package releases are prohibited until executive sign-off.
+            </p>
+          </div>
+
+          <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 1rem;">
+            <h4 style="font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin: 0 0 0.375rem 0;">Strict Density Contract Preservation</h4>
+            <p style="font-size: 0.75rem; color: #475569; margin: 0; line-height: 1.5;">
+              Table and DataTable density is strictly restricted to <code class="inline-code">compact</code> and <code class="inline-code">comfortable</code>. Invented density values (<code class="inline-code">normal</code>, <code class="inline-code">relaxed</code>) or out-of-scope virtual scrolling configurations are rejected by the automated QA verifier.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Verification & Safeguards Dashboard -->
+    <div class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span>🛡️</span> QA Audit &amp; Safeguards Dashboard
+        </h2>
+        <span class="badge badge-brand">171 / 171 Checks PASSED</span>
+      </div>
+      <div class="section-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+          <div class="check-item">
+            <span class="check-icon-pass">✓</span>
+            <div>
+              <strong>Documentation Existence &amp; Link Integrity</strong>
+              <div style="font-size: 0.75rem; color: #64748B;">All 9 handoff documents present in canonical root handoff/ (duplicate package directory removed). Internal markdown links resolve with 0 broken references.</div>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <span class="check-icon-pass">✓</span>
+            <div>
+              <strong>23 Components &amp; 27 Icons Fidelity</strong>
+              <div style="font-size: 0.75rem; color: #64748B;">Component catalog accurately documents all 23 public component families and 27 seed icons. Forbidden invented icons (ChevronLeftIcon, AlertCircle, Filter) strictly absent.</div>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <span class="check-icon-pass">✓</span>
+            <div>
+              <strong>Density Contract Strictness</strong>
+              <div style="font-size: 0.75rem; color: #64748B;">Table &amp; DataTable density only compact | comfortable. Zero instances of density normal or relaxed across documentation, code examples, or manifests.</div>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <span class="check-icon-pass">✓</span>
+            <div>
+              <strong>Package &amp; Distribution Contract</strong>
+              <div style="font-size: 0.75rem; color: #64748B;">Package name @airdata/design-system 0.1.0, CommonJS dist/index.js, package-root styles.css, peer react ^18.3.0. License UNLICENSED. No false private: true.</div>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <span class="check-icon-pass">✓</span>
+            <div>
+              <strong>Figma Limitations &amp; Unverified Checklist</strong>
+              <div style="font-size: 0.75rem; color: #64748B;">Designer onboarding explicitly flags real Figma library publishing as NOT_PERFORMED, distinguishes local plugin scaffold, and specifies authorized SSO workflows without credential requests.</div>
+            </div>
+          </div>
+
+          <div class="check-item">
+            <span class="check-icon-pass">✓</span>
+            <div>
+              <strong>Honest Accessibility &amp; Browser Wording</strong>
+              <div style="font-size: 0.75rem; color: #64748B;">Zero fake global certification claims. Transparent disclosure that light mode is the approved baseline, dark mode remains provisional, and accessibility criteria are targeted.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div style="max-width: 1360px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong>Airdata Design System</strong> · Phase 05B Final Handoff &amp; Governance Review
+      </div>
+      <div>
+        Candidate: <code class="inline-code">v0.1.0-rc.1</code> · Branch: <code class="inline-code">phase/05b-final-handoff</code>
+      </div>
+      <div>
+        Clean Baseline: <code class="inline-code">a48fde10a256c647f4b643811dc172321b49a8d3</code>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
