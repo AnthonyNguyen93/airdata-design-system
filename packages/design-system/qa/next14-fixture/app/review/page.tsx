@@ -3013,14 +3013,14 @@ export default function ReviewShowcasePage() {
                   gap: '0.375rem',
                   fontSize: '0.75rem',
                   fontWeight: 600,
-                  backgroundColor: '#F0FDF4',
-                  color: '#16610E',
+                  backgroundColor: '#EFF6FF',
+                  color: '#1D4ED8',
                   padding: '3px 8px',
                   borderRadius: '4px',
-                  border: '1px solid #DCFCE7',
+                  border: '1px solid #BFDBFE',
                 }}
               >
-                ✓ Governance Active
+                ℹ Governance Framework — Proposed
               </span>
               <span
                 style={{
@@ -3082,7 +3082,7 @@ export default function ReviewShowcasePage() {
                 ⚖️ 8-Stage Governance Lifecycle
               </div>
               <ul style={{ margin: 0, paddingLeft: '1.125rem', fontSize: '0.75rem', color: '#475569', lineHeight: 1.5 }}>
-                <li>Proposal &rarr; Design Review &rarr; Implementation &rarr; QA Audit</li>
+                <li>Proposal &rarr; Design Review &rarr; Implementation &rarr; QA Audit (26 Pipeline Commands)</li>
                 <li>Documentation &rarr; Approval &rarr; Semantic Versioning &rarr; Release</li>
                 <li>Git strategy: <code style={{ fontSize: '0.6875rem' }}>phase/*</code> branches, verified merge to <code style={{ fontSize: '0.6875rem' }}>main</code></li>
                 <li>Tags created only after explicit management authorization</li>
