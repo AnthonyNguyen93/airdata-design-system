@@ -3,8 +3,9 @@
 **Package:** `@airdata/design-system`  
 **Version:** `0.1.0`  
 **Release Candidate:** `v0.1.0-rc.1`  
-**Status:** `Candidate` (Pre-release verification complete; publishing pending formal gate sign-off)  
-**Baseline Commit:** `43958450dc955f0c5c8eb0751bda8a07bec89e87`  
+**Status:** `Candidate` (Pre-release packaging and audits complete; publishing pending formal gate sign-off)  
+**Source Baseline Commit:** `43958450dc955f0c5c8eb0751bda8a07bec89e87`  
+**Candidate Branch:** `phase/05a-release-readiness`  
 
 ---
 
@@ -36,8 +37,11 @@ This candidate is targeted specifically for **internal product adoption, integra
 6. **Data Display**: `Table` semantic HTML primitive and `DataTable` composition supporting column sorting, multi-row selection, skeleton loading states, pagination footer, and dual density contracts (`compact` & `comfortable`).
 
 ### C. Iconography System (Phase 03A)
-- **27 Seed Icons**: Authored on a 24×24 pixel-perfect grid with 2px stroke and rounded caps/joins.
-- **6 Signature Aviation Icons**: `Aircraft`, `Airport`, `Route`, `Map`, `Radar`, `FlightAnalytics` featuring proprietary dual-tone brand accent layers.
+- **27 Seed Icons Derived from Source**:
+  - *6 Signature Aviation Icons:* `AircraftIcon`, `AirportIcon`, `RouteIcon`, `MapIcon`, `RadarIcon`, `FlightAnalyticsIcon` (featuring proprietary dual-tone brand accent layers).
+  - *14 Mono Utility Icons:* `HomeIcon`, `SearchIcon`, `UserIcon`, `SettingsIcon`, `CalendarIcon`, `BellIcon`, `DownloadIcon`, `UploadIcon`, `EditIcon`, `DeleteIcon`, `CheckIcon`, `CloseIcon`, `ChevronDownIcon`, `MoreHorizontalIcon`.
+  - *4 Status Icons:* `WarningIcon`, `InfoIcon`, `SuccessIcon`, `ErrorIcon`.
+  - *3 DataTable Sort Target Icons:* `SortNeutralIcon`, `SortAscendingIcon`, `SortDescendingIcon`.
 - **Strict Guardrails**: Mono utility and status icons suppress accents to maintain high semantic clarity.
 
 ### D. Figma Synchronization Layer (Phases 04A–04B)
@@ -79,15 +83,24 @@ export function Dashboard() {
 
 ## 4. Compatibility Matrix
 
-| Technology | Verified Version | Support Range / Policy |
-|---|---|---|
-| **React** | `18.3.1` | `^18.3.0` (Peer dependency) |
-| **ReactDOM** | `18.3.1` | `^18.3.0` (Peer dependency) |
-| **Next.js** | `14.2.15` | `14.2.x` App Router (SSR & RSC verified) |
-| **TypeScript** | `5.6.2` | ES2020 target, Node module resolution |
-| **Node.js** | `v24.18.0` | Verification environment baseline |
-| **Browsers** | Modern Evergreen | Chrome, Edge, Firefox, Safari (macOS/iOS 16+) |
-| **Accessibility** | WCAG 2.1 AA | Windows Forced Colors (`forced-colors: active`) & 200% zoom |
+### Tested Verification Environment
+- **React:** `18.3.1` (PASS)
+- **ReactDOM:** `18.3.1` (PASS)
+- **Next.js:** `14.2.15` App Router production build (PASS)
+- **TypeScript Compiler:** `5.6.2` (Target: ES2020, strict: PASS)
+- **Host Runtime:** Node `v24.18.0` / npm `11.16.0` on Windows x64
+
+### Declared Package Contract
+- **React Peer:** `^18.3.0`
+- **ReactDOM Peer:** `^18.3.0`
+- **Package Engines:** None declared in `package.json`
+
+### Browser & Visual Testing Baseline
+- **Browser Statement:** Designed for modern evergreen browsers. Automated/component QA covers specific accessibility and rendering behaviors; exhaustive cross-browser certification has not been performed.
+- **High Contrast:** Windows Forced Colors (`forced-colors: active`) covered by component QA suites.
+- **Zoom Fidelity:** Layout fidelity tested up to 200% zoom without content clipping.
+- **Theme Baseline:** Light mode is the current approved production baseline. Dark mode remains provisional.
+- **React 19:** React 19 is not claimed or verified in 0.1.0; peer contract strictly enforces `^18.3.0`.
 
 ---
 
@@ -96,8 +109,8 @@ export function Dashboard() {
 To set explicit expectations across engineering and design teams, the following items are intentionally out of scope for the `0.1.0` baseline:
 
 1. **CommonJS Distribution**: The package distributes CommonJS modules (`dist/index.js`). Full native ESM packaging with subpath tree-shaking will be evaluated in future phases.
-2. **React 19**: React 19 is not yet certified; peer dependencies strictly enforce `^18.3.0`.
-3. **Provisional Dark Mode**: Dark scheme semantic tokens are defined under `data-color-scheme="dark"`, but an end-to-end multi-app dark mode QA pass is scheduled for subsequent releases.
+2. **React 19**: React 19 is not claimed or verified; peer dependencies strictly enforce `^18.3.0`.
+3. **Provisional Dark Mode**: Light mode is the current approved production baseline. Dark mode remains provisional.
 4. **Figma Real Publishing**: The Figma sync layer provides local contracts, JSON manifests, and plugin integration scaffolds; publishing to the live corporate Figma team library has not been executed.
 5. **DataTable Complex Features**: Per Phase 02J architectural boundaries, DataTable does not support virtualized scrolling buffers, column drag reordering, column resizing, inline cell editing, grouped multi-level headers, tree grids, pivot tables, or multi-column sorting.
 6. **Registry Status**: The package is packaged into an audited tarball (`airdata-design-system-0.1.0.tgz`), but not yet published to an external npm registry.

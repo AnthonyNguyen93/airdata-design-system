@@ -23,7 +23,7 @@ This checklist tracks the release readiness gates for `@airdata/design-system` v
 ## 3. Package & Distribution Integrity
 - [x] **npm pack Hygiene**: Package bundle contains exactly 611 files (dist/, styles.css, package.json, README.md, CHANGELOG.md).
 - [x] **Zero Private Leaks**: Internal development folders (`src/`, `qa/`, `scripts/`, `.temp*`, `.env`) are excluded from tarball.
-- [x] **Cryptographic Hashes Recorded**: SHA-256 (`117f613941620da3b5ed21f1e738f33834855168169396125ab877a1797c8a63`) and SHA-512 recorded in manifest.
+- [x] **Cryptographic Hashes Recorded**: SHA-256 (`b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1`) and SHA-512 recorded in manifest.
 - [x] **Single Stylesheet Entrypoint**: `@airdata/design-system/styles.css` verified as self-contained with zero unresolved `@import` statements.
 - [x] **TypeScript Declarations Complete**: Emits `.d.ts` declaration maps with strong typing for all 23 components and 27 icons.
 - [x] **Peer Dependencies Contract**: Strictly requires `react: ^18.3.0` and `react-dom: ^18.3.0`.

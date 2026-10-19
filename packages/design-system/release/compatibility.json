@@ -4,50 +4,28 @@
   "version": "0.1.0",
   "releaseCandidate": "v0.1.0-rc.1",
   "status": "candidate",
-  "supportedFrameworks": {
-    "react": {
-      "peerRange": "^18.3.0",
-      "verifiedVersion": "18.3.1",
-      "status": "verified"
-    },
-    "reactDom": {
-      "peerRange": "^18.3.0",
-      "verifiedVersion": "18.3.1",
-      "status": "verified"
-    },
-    "nextjs": {
-      "supportedRange": "14.2.x",
-      "verifiedVersion": "14.2.15",
-      "router": "App Router (RSC & Client Boundaries)",
-      "status": "verified"
-    },
-    "typescript": {
-      "compiler": "tsc",
-      "verifiedVersion": "5.6.2",
-      "target": "ES2020",
-      "moduleResolution": "node",
-      "status": "verified"
-    }
-  },
-  "verificationEnvironment": {
+  "testedEnvironment": {
+    "react": "18.3.1",
+    "reactDom": "18.3.1",
+    "nextjs": "14.2.15",
+    "typescript": "5.6.2",
     "node": "v24.18.0",
     "npm": "11.16.0",
     "platform": "win32",
     "arch": "x64"
   },
+  "declaredPackageContract": {
+    "reactPeerRange": "^18.3.0",
+    "reactDomPeerRange": "^18.3.0",
+    "declaredEngines": null
+  },
   "browserSupport": {
-    "statement": "Designed for modern evergreen browsers; targeted accessibility and forced-colors behavior is covered by component QA.",
-    "targets": [
-      "Chrome (latest 2)",
-      "Edge (latest 2)",
-      "Firefox (latest 2)",
-      "Safari (latest 2, macOS/iOS 16+)"
-    ],
-    "highContrast": "Windows Forced Colors (forced-colors: active) verified",
-    "zoom": "Layout fidelity tested up to 200% zoom without clipping"
+    "statement": "Designed for modern evergreen browsers. Automated/component QA covers specific accessibility and rendering behaviors; exhaustive cross-browser certification has not been performed.",
+    "highContrast": "Windows Forced Colors (forced-colors: active) covered in QA tests",
+    "zoom": "Layout fidelity tested up to 200% zoom without content clipping"
   },
   "provisionalFeatures": {
-    "darkMode": "Provisional; semantic dark palette contracts defined under data-color-scheme='dark', full dark suite certification scheduled for future phase",
-    "react19": "Not verified; peer range strictly enforces ^18.3.0"
+    "darkMode": "Light mode is the current approved production baseline. Dark mode remains provisional.",
+    "react19": "React 19 is not claimed or verified in 0.1.0; peer contract strictly enforces ^18.3.0."
   }
 }

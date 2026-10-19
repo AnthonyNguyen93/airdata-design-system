@@ -384,10 +384,10 @@
             <tbody>
               <tr><td style="font-weight: 600; width: 140px;">Tarball Name</td><td><code>airdata-design-system-0.1.0.tgz</code></td></tr>
               <tr><td style="font-weight: 600;">File Count</td><td>611 entries (zero test files, zero configs leaked)</td></tr>
-              <tr><td style="font-weight: 600;">Packed Size</td><td>273,634 bytes (~273 kB)</td></tr>
-              <tr><td style="font-weight: 600;">Unpacked Size</td><td>1,847,910 bytes (~1.85 MB)</td></tr>
-              <tr><td style="font-weight: 600;">SHASUM</td><td><code style="font-size: 0.75rem;">6b98d134ff888e7abbae8b5ed283c7898a133f56</code></td></tr>
-              <tr><td style="font-weight: 600;">Clean Consumer</td><td><span class="pill pill-pass">✓ Verified External Install</span></td></tr>
+              <tr><td style="font-weight: 600;">Packed Size</td><td>273,667 bytes (~273.7 kB)</td></tr>
+              <tr><td style="font-weight: 600;">Unpacked Size</td><td>1,848,772 bytes (~1.85 MB)</td></tr>
+              <tr><td style="font-weight: 600;">SHASUM</td><td><code style="font-size: 0.75rem;">450ccf4802a5f86d912cf3c9e96e98480b4679a9</code></td></tr>
+              <tr><td style="font-weight: 600;">Clean Consumer</td><td><span class="pill pill-pass">✓ Verified Exact Candidate Tarball</span></td></tr>
               <tr><td style="font-weight: 600;">SSR &amp; Types</td><td><span class="pill pill-pass">✓ Zero Private Helper Leaks</span></td></tr>
             </tbody>
           </table>
@@ -398,11 +398,11 @@
         <div style="font-size: 0.75rem; font-weight: 600; color: #475569; margin-bottom: 0.375rem;">Cryptographic Checksums (Artifact Integrity Only)</div>
         <div style="margin-bottom: 0.5rem;">
           <span style="font-size: 0.6875rem; font-weight: 700; color: #334155;">SHA-256:</span>
-          <div class="hash-box">9a0bad1aa38e45594f993ef9651a44a500a2297bc5799417607d09d4846cc453</div>
+          <div class="hash-box">b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1</div>
         </div>
         <div>
           <span style="font-size: 0.6875rem; font-weight: 700; color: #334155;">SHA-512:</span>
-          <div class="hash-box">sha512-SQjRi2QiGe34VP3+qP4O/d72s2Vd8Wl74X674c935d2P6Y1+0nQJ/y0sE044O3P6s2eR27y3q70DRIdqf041A==</div>
+          <div class="hash-box">sha512-SQjRi2QiGe34VMQoer986xEvR1tOnWwKW6ntufcE47Bm5SKqWDmXwHuuF4Mbdfc45FFTP5UKXq70DRIdqf041A==</div>
         </div>
       </div>
     </section>
@@ -412,61 +412,61 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">2. Compatibility Matrix</h2>
-          <p class="section-desc">Strictly claims verified runtimes and dependencies tested in automated pipelines</p>
+          <p class="section-desc">Strictly separates tested verification environment from declared package contracts</p>
         </div>
-        <span class="pill pill-info">Verified Environments</span>
+        <span class="pill pill-info">Tested vs Declared</span>
       </div>
 
       <table class="data-table">
         <thead>
           <tr>
             <th>Technology / Layer</th>
-            <th>Supported Range</th>
-            <th>Verification Environment</th>
+            <th>Declared Contract</th>
+            <th>Tested Verification Environment</th>
             <th>Verification Status</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>React</strong></td>
-            <td><code>^18.3.0</code> (18.3.x)</td>
+            <td><code>^18.3.0</code> (Peer dependency)</td>
             <td><code>18.3.1</code></td>
             <td><span class="pill pill-pass">✓ Tested &amp; Pass</span></td>
           </tr>
           <tr>
             <td><strong>ReactDOM</strong></td>
-            <td><code>^18.3.0</code> (18.3.x)</td>
+            <td><code>^18.3.0</code> (Peer dependency)</td>
             <td><code>18.3.1</code></td>
             <td><span class="pill pill-pass">✓ Tested &amp; Pass</span></td>
           </tr>
           <tr>
             <td><strong>Next.js</strong></td>
-            <td><code>^14.2.0</code> (14.2.x App Router)</td>
+            <td><code>14.2.x</code> (App Router)</td>
             <td><code>14.2.15</code></td>
             <td><span class="pill pill-pass">✓ Production Build Pass</span></td>
           </tr>
           <tr>
             <td><strong>TypeScript</strong></td>
-            <td><code>^5.0.0</code> (Tested: 5.6.x)</td>
+            <td>Target: ES2020 / Node resolution</td>
             <td><code>5.6.2</code></td>
             <td><span class="pill pill-pass">✓ Zero Type Errors</span></td>
           </tr>
           <tr>
             <td><strong>Node.js</strong></td>
-            <td><code>^20.0.0 || ^22.0.0 || ^24.0.0</code></td>
+            <td>Runtime host environment</td>
             <td><code>v24.18.0</code></td>
             <td><span class="pill pill-pass">✓ Test Host Pass</span></td>
           </tr>
           <tr>
             <td><strong>npm</strong></td>
-            <td><code>&gt;= 9.0.0</code></td>
+            <td>Package management tooling</td>
             <td><code>11.16.0</code></td>
             <td><span class="pill pill-pass">✓ Pack Verified</span></td>
           </tr>
           <tr>
             <td><strong>Browsers</strong></td>
-            <td>Modern Evergreen (Chromium, Firefox, Safari, Edge)</td>
-            <td>Chrome DevTools QA / Windows</td>
+            <td>Modern Evergreen (No certification claimed)</td>
+            <td>QA automated behavior checks</td>
             <td><span class="pill pill-pass">✓ High-Contrast &amp; Forced Colors Tested</span></td>
           </tr>
         </tbody>
@@ -544,9 +544,9 @@
             <span class="tag-item">WarningIcon</span>
             <span class="tag-item">ErrorIcon</span>
             <span class="tag-item">InfoIcon</span>
-            <span class="tag-item">ChevronLeftIcon</span>
-            <span class="tag-item">ChevronRightIcon</span>
-            <span class="tag-item">ChevronUpIcon</span>
+            <span class="tag-item" style="background: #F1F5F9; font-weight: 600;">SortNeutralIcon (Sort Target)</span>
+            <span class="tag-item" style="background: #F1F5F9; font-weight: 600;">SortAscendingIcon (Sort Target)</span>
+            <span class="tag-item" style="background: #F1F5F9; font-weight: 600;">SortDescendingIcon (Sort Target)</span>
           </div>
         </div>
       </div>
@@ -608,13 +608,13 @@
         <div class="card" style="border-left: 3px solid #D97706;">
           <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">React 19 Compatibility</div>
           <div style="font-size: 0.8125rem; color: #475569;">
-            React 19 is <strong>not claimed or certified</strong> in 0.1.0. The verified peer contract is strictly <code>^18.3.0</code>.
+            React 19 is <strong>not claimed or verified</strong> in 0.1.0. The verified peer contract is strictly <code>^18.3.0</code>.
           </div>
         </div>
         <div class="card" style="border-left: 3px solid #D97706;">
-          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">Dark Mode Status</div>
+          <div style="font-weight: 600; font-size: 0.8125rem; color: #B45309; margin-bottom: 0.25rem;">Theme Baseline &amp; Dark Mode</div>
           <div style="font-size: 0.8125rem; color: #475569;">
-            Dark theme tokens exist in foundations but dark mode is classified as <strong>provisional</strong>. Production components are certified for light theme.
+            Light mode is the current approved production baseline. Dark mode remains provisional.
           </div>
         </div>
         <div class="card" style="border-left: 3px solid #D97706;">

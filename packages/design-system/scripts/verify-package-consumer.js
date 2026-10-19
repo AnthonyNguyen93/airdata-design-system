@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -38,17 +39,35 @@ console.log('AIRDATA DESIGN SYSTEM — REAL NPM TARBALL CONSUMER AUDIT');
 console.log('======================================================\n');
 
 let tempConsumerDir = null;
+let overrideTarball = null;
 
 try {
-  // 1. Pack package
-  console.log('1. Packing local tarball with "npm pack":');
-  if (fs.existsSync(TARBALL_PATH)) {
-    fs.unlinkSync(TARBALL_PATH);
+  // 1. Pack package or reuse exact candidate tarball
+  overrideTarball = process.env.AIRDATA_TEST_TARBALL;
+  let targetTarballPath = TARBALL_PATH;
+  let generatedTarball = TARBALL_NAME;
+
+  if (overrideTarball && fs.existsSync(overrideTarball)) {
+    targetTarballPath = overrideTarball;
+    generatedTarball = path.basename(overrideTarball);
+    console.log(`1. Reusing exact pre-packed candidate tarball: ${generatedTarball}`);
+  } else {
+    console.log('1. Packing local tarball with "npm pack":');
+    if (fs.existsSync(TARBALL_PATH)) {
+      fs.unlinkSync(TARBALL_PATH);
+    }
+    const packOutput = execSync('npm pack', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
+    generatedTarball = packOutput.split('\n').pop().trim();
+    assert(fs.existsSync(TARBALL_PATH), `Tarball created: ${generatedTarball}`);
   }
-  const packOutput = execSync('npm pack', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-  const generatedTarball = packOutput.split('\n').pop().trim();
-  assert(fs.existsSync(TARBALL_PATH), `Tarball created: ${generatedTarball}`);
+
+  // Calculate and audit SHA-256 of the exact tarball being tested
+  const tarballSha256 = crypto.createHash('sha256').update(fs.readFileSync(targetTarballPath)).digest('hex');
   console.log(`  ℹ Exact Tarball Filename: ${generatedTarball}`);
+  console.log(`  ℹ Exact Tarball SHA-256: ${tarballSha256}`);
+  if (process.env.AIRDATA_EXPECTED_SHA256) {
+    assert(tarballSha256 === process.env.AIRDATA_EXPECTED_SHA256, `Tested tarball SHA-256 matches expected candidate hash (${tarballSha256})`);
+  }
 
   // 2. Create isolated consumer directory outside repository
   console.log('\n2. Creating isolated consumer directory outside repository:');
@@ -181,7 +200,7 @@ try {
 } finally {
   // 8. Cleanup
   console.log('\n7. Cleaning Up Temporary Artifacts:');
-  if (fs.existsSync(TARBALL_PATH)) {
+  if (!overrideTarball && fs.existsSync(TARBALL_PATH)) {
     fs.unlinkSync(TARBALL_PATH);
     console.log(`  ✓ Cleaned up tarball: ${TARBALL_NAME}`);
   }
