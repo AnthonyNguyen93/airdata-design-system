@@ -52,7 +52,7 @@ This checklist tracks the release readiness gates for `@airdata/design-system` v
 ## 6. Security & Credentials
 - [x] **Zero Registry Credentials**: No `.npmrc` files containing auth tokens.
 - [x] **Zero CI/CD Publishing Secrets**: No GitHub tokens, NPM tokens, or publishing automation scripts present.
-- [x] **Private Package Declaration**: `package.json` specifies `"license": "UNLICENSED"` and package is marked private.
+- [x] **Private Distribution Policy**: `package.json` specifies `"license": "UNLICENSED"` for proprietary internal distribution.
 
 ---
 
