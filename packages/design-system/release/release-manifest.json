@@ -1,0 +1,228 @@
+{
+  "$schema": "https://airdata.design/schema/release-manifest-v1.json",
+  "name": "@airdata/design-system",
+  "version": "0.1.0",
+  "releaseCandidate": "v0.1.0-rc.1",
+  "releaseStatus": "candidate",
+  "versionDecision": "Retain 0.1.0 as initial internal release candidate baseline; pre-1.0 evolution expected across product integrations",
+  "source": {
+    "sourceBaselineCommit": "43958450dc955f0c5c8eb0751bda8a07bec89e87",
+    "candidateBranch": "phase/05a-release-readiness",
+    "repository": "https://github.com/AnthonyNguyen93/airdata-design-system.git",
+    "commitSemantics": {
+      "baselineCommit": "Accepted main commit baseline from which Phase 05A originated",
+      "candidateCommit": "Recorded in candidate git history; not self-referential in tracked manifest",
+      "tagCommit": "Recorded upon approved release and git tagging"
+    }
+  },
+  "packageContract": {
+    "name": "@airdata/design-system",
+    "version": "0.1.0",
+    "moduleFormat": "CommonJS",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "style": "styles.css",
+    "files": [
+      "dist",
+      "styles.css",
+      "README.md",
+      "CHANGELOG.md"
+    ],
+    "sideEffects": [
+      "*.css",
+      "**/*.css",
+      "./styles.css"
+    ],
+    "stylesheetEntrypoint": "@airdata/design-system/styles.css",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./styles.css",
+      "./tokens": {
+        "types": "./dist/ts/tokens.d.ts",
+        "default": "./dist/ts/tokens.js"
+      },
+      "./icons": {
+        "types": "./dist/components/Icon/index.d.ts",
+        "default": "./dist/components/Icon/index.js"
+      }
+    },
+    "peerDependencies": {
+      "react": "^18.3.0",
+      "react-dom": "^18.3.0"
+    },
+    "published": false
+  },
+  "tarballArtifact": {
+    "filename": "airdata-design-system-0.1.0.tgz",
+    "sha256": "b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1",
+    "sha512": "sha512-CglrzqLF0zl341v/Q/dq+zW6LLP8tcZQB64KFENT4RTH3AbyWjtvv+50oQb/txGHxotfSoH48QBXJOfFBGHTIA==",
+    "shasum": "450ccf4802a5f86d912cf3c9e96e98480b4679a9",
+    "packedSizeBytes": 273667,
+    "unpackedSizeBytes": 1848772,
+    "entryCount": 611,
+    "binaryCommitted": false,
+    "consumerTestedTarball": "airdata-design-system-0.1.0.tgz",
+    "consumerTestedSha256": "b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1",
+    "consumerVerificationStatus": "PASS"
+  },
+  "componentInventory": {
+    "publicComponentFamiliesCount": 23,
+    "publicComponentFamilies": [
+      "Button",
+      "IconButton",
+      "Input",
+      "Textarea",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Select",
+      "Combobox",
+      "Badge",
+      "Alert",
+      "Spinner",
+      "Progress",
+      "Breadcrumb",
+      "Tabs",
+      "Pagination",
+      "Tooltip",
+      "Popover",
+      "Menu",
+      "Dialog",
+      "Table",
+      "DataTable",
+      "Icon"
+    ],
+    "seedIconsCount": 27,
+    "seedIcons": [
+      "HomeIcon",
+      "SearchIcon",
+      "UserIcon",
+      "SettingsIcon",
+      "CalendarIcon",
+      "BellIcon",
+      "DownloadIcon",
+      "UploadIcon",
+      "EditIcon",
+      "DeleteIcon",
+      "CheckIcon",
+      "CloseIcon",
+      "ChevronDownIcon",
+      "MoreHorizontalIcon",
+      "AircraftIcon",
+      "AirportIcon",
+      "RouteIcon",
+      "MapIcon",
+      "RadarIcon",
+      "FlightAnalyticsIcon",
+      "WarningIcon",
+      "InfoIcon",
+      "SuccessIcon",
+      "ErrorIcon",
+      "SortNeutralIcon",
+      "SortAscendingIcon",
+      "SortDescendingIcon"
+    ],
+    "signatureAviationIconsCount": 6,
+    "signatureAviationIcons": [
+      "AircraftIcon",
+      "AirportIcon",
+      "RouteIcon",
+      "MapIcon",
+      "RadarIcon",
+      "FlightAnalyticsIcon"
+    ],
+    "monoUtilityIconsCount": 14,
+    "monoUtilityIcons": [
+      "HomeIcon",
+      "SearchIcon",
+      "UserIcon",
+      "SettingsIcon",
+      "CalendarIcon",
+      "BellIcon",
+      "DownloadIcon",
+      "UploadIcon",
+      "EditIcon",
+      "DeleteIcon",
+      "CheckIcon",
+      "CloseIcon",
+      "ChevronDownIcon",
+      "MoreHorizontalIcon"
+    ],
+    "statusIconsCount": 4,
+    "statusIcons": [
+      "WarningIcon",
+      "InfoIcon",
+      "SuccessIcon",
+      "ErrorIcon"
+    ],
+    "sortTargetIconsCount": 3,
+    "sortTargetIcons": [
+      "SortNeutralIcon",
+      "SortAscendingIcon",
+      "SortDescendingIcon"
+    ]
+  },
+  "figmaSync": {
+    "foundationsStatus": "LOCKED",
+    "foundationsFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+    "componentsStatus": "LOCKED",
+    "componentsFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+    "sourceOfTruth": "CODE + TOKENS",
+    "realFigmaPublishing": "NOT_PERFORMED",
+    "pluginScaffoldStatus": "LOCAL_CONTRACT_VERIFIED"
+  },
+  "testedEnvironment": {
+    "react": "18.3.1",
+    "reactDom": "18.3.1",
+    "nextjs": "14.2.15",
+    "typescript": "5.6.2",
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "os": "win32-x64"
+  },
+  "approvalGates": {
+    "technical": "PASS",
+    "design": "PASS",
+    "figmaSync": "PASS",
+    "package": "PASS",
+    "publishingApproval": "PENDING"
+  },
+  "pipeline": {
+    "preBuildStepsCount": 3,
+    "verificationScriptsCount": 22,
+    "totalSequentialCommandsCount": 25,
+    "testCommand": "npm test",
+    "preBuildCommands": [
+      "node scripts/build-tokens.js --validate-only",
+      "npm run build:components",
+      "npm run build:styles"
+    ],
+    "verificationScripts": [
+      "node scripts/verify-typography.js",
+      "node scripts/verify-spacing.js",
+      "node scripts/verify-radius.js",
+      "node scripts/verify-elevation.js",
+      "node scripts/verify-layout.js",
+      "node scripts/verify-motion.js",
+      "node scripts/verify-component-foundation.js",
+      "node scripts/verify-button.js",
+      "node scripts/verify-input-textarea.js",
+      "node scripts/verify-selection-controls.js",
+      "node scripts/verify-select.js",
+      "node scripts/verify-control-contrast.js",
+      "node scripts/verify-combobox.js",
+      "node scripts/verify-feedback-status.js",
+      "node scripts/verify-navigation.js",
+      "node scripts/verify-overlays.js",
+      "node scripts/verify-data-table.js",
+      "node scripts/verify-iconography.js",
+      "node scripts/verify-package-distribution.js",
+      "node scripts/verify-figma-foundations.js",
+      "node scripts/verify-figma-components.js",
+      "node scripts/verify-release-readiness.js"
+    ]
+  }
+}

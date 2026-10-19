@@ -1,0 +1,31 @@
+{
+  "$schema": "https://airdata.design/schema/release-compatibility-v1.json",
+  "packageName": "@airdata/design-system",
+  "version": "0.1.0",
+  "releaseCandidate": "v0.1.0-rc.1",
+  "status": "candidate",
+  "testedEnvironment": {
+    "react": "18.3.1",
+    "reactDom": "18.3.1",
+    "nextjs": "14.2.15",
+    "typescript": "5.6.2",
+    "node": "v24.18.0",
+    "npm": "11.16.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "declaredPackageContract": {
+    "reactPeerRange": "^18.3.0",
+    "reactDomPeerRange": "^18.3.0",
+    "declaredEngines": null
+  },
+  "browserSupport": {
+    "statement": "Designed for modern evergreen browsers. Automated/component QA covers specific accessibility and rendering behaviors; exhaustive cross-browser certification has not been performed.",
+    "highContrast": "Windows Forced Colors (forced-colors: active) covered in QA tests",
+    "zoom": "Layout fidelity tested up to 200% zoom without content clipping"
+  },
+  "provisionalFeatures": {
+    "darkMode": "Light mode is the current approved production baseline. Dark mode remains provisional.",
+    "react19": "React 19 is not claimed or verified in 0.1.0; peer contract strictly enforces ^18.3.0."
+  }
+}

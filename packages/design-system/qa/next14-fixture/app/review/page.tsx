@@ -214,6 +214,7 @@ export default function ReviewShowcasePage() {
               { href: '#feedback-status', label: 'Feedback & Status' },
               { href: '#accessibility', label: 'Accessibility' },
               { href: '#figma-sync', label: 'Figma Sync' },
+              { href: '#release-readiness', label: 'Release' },
               { href: '#status', label: 'Status' },
             ].map((link) => (
               <a
@@ -2795,7 +2796,140 @@ export default function ReviewShowcasePage() {
         </section>
 
         {/* ==================================================
-            10. CURRENT STATUS / ROADMAP
+            10. RELEASE READINESS (PHASE 05A)
+            ================================================== */}
+        <section
+          id="release-readiness"
+          style={{
+            backgroundColor: '#FFFFFF',
+            border: '1px solid var(--ds-color-border-default, #E2E8F0)',
+            borderLeft: '4px solid var(--ds-theme-brand-primary, #16610E)',
+            borderRadius: 'var(--ds-theme-radius-md, 8px)',
+            padding: '1.25rem 1.5rem',
+            marginBottom: '2rem',
+            boxShadow: 'var(--ds-theme-elevation-low, 0 1px 3px rgba(15,23,42,0.06))',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.75rem',
+              marginBottom: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+              <h2 style={{ fontSize: '1.0625rem', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+                Release Readiness
+              </h2>
+              <span
+                style={{
+                  fontSize: '0.75rem',
+                  fontFamily: 'monospace',
+                  fontWeight: 700,
+                  backgroundColor: '#F1F5F9',
+                  color: '#0F172A',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #CBD5E1',
+                }}
+              >
+                v0.1.0
+              </span>
+              <span
+                style={{
+                  fontSize: '0.6875rem',
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  backgroundColor: '#EFF6FF',
+                  color: '#1D4ED8',
+                  padding: '2px 8px',
+                  borderRadius: '9999px',
+                  border: '1px solid #BFDBFE',
+                }}
+              >
+                Candidate
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.375rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  backgroundColor: '#F0FDF4',
+                  color: '#16610E',
+                  padding: '3px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #DCFCE7',
+                }}
+              >
+                ✓ Tests PASS
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.375rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  backgroundColor: '#F0FDF4',
+                  color: '#16610E',
+                  padding: '3px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #DCFCE7',
+                }}
+              >
+                ✓ Figma Sync PASS
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.375rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  backgroundColor: '#F0FDF4',
+                  color: '#16610E',
+                  padding: '3px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #DCFCE7',
+                }}
+              >
+                ✓ Package Ready
+              </span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.375rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  backgroundColor: '#FFFBEB',
+                  color: '#B45309',
+                  padding: '3px 8px',
+                  borderRadius: '4px',
+                  border: '1px solid #FDE68A',
+                }}
+              >
+                ⏳ Publishing Pending
+              </span>
+            </div>
+          </div>
+
+          <p style={{ margin: 0, fontSize: '0.8125rem', color: '#64748B', lineHeight: 1.45 }}>
+            Deterministic candidate artifact generated and verified (SHA-256 integrity checked). CommonJS package contract, 23 component families, 27 icons, and locked Figma sync scaffolds. Not yet published to npm or tagged in git.
+          </p>
+        </section>
+
+        {/* ==================================================
+            11. CURRENT STATUS / ROADMAP
             ================================================== */}
         <section
           id="status"
@@ -2823,7 +2957,7 @@ export default function ReviewShowcasePage() {
                 borderRadius: '9999px',
               }}
             >
-              14 Systems &amp; Milestones Integrated
+              15 Systems &amp; Milestones Integrated
             </span>
           </div>
 
@@ -2845,6 +2979,7 @@ export default function ReviewShowcasePage() {
               '03B DX & Distribution',
               '04A Figma Foundations',
               '04B Figma Components Sync',
+              '05A Release Readiness',
             ].map((milestone, idx) => (
               <span
                 key={idx}
@@ -2875,7 +3010,7 @@ export default function ReviewShowcasePage() {
               color: '#475569',
             }}
           >
-            <strong>Status:</strong> Phase 04B Figma Components Sync mapping layer verified and ready for review.
+            <strong>Status:</strong> Phase 05A Release Readiness candidate verified (v0.1.0-rc.1); package integrity and compatibility confirmed; ready for internal release review.
           </div>
         </section>
       </div>

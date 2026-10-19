@@ -38,5 +38,8 @@ scratch/
 .nyc_output
 coverage/
 
+# Release tarballs (tracked via manifest hashes, binary not committed)
+*.tgz
+
 # Note: dist/ is intentionally kept tracked for this initial baseline
 # per design system baseline and source-integrity requirements.

@@ -313,6 +313,7 @@ import type {
 See repository documentation:
 - Foundation Architecture: [docs/component-foundation.md](./docs/component-foundation.md)
 - Iconography System: [docs/iconography.md](./docs/iconography.md)
+- Release Candidate Documentation: [release/README.md](./release/README.md)
 - QA Gallery: [qa/iconography-preview.html](./qa/iconography-preview.html)
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
 

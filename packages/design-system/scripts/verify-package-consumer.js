@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -38,17 +39,35 @@ console.log('AIRDATA DESIGN SYSTEM — REAL NPM TARBALL CONSUMER AUDIT');
 console.log('======================================================\n');
 
 let tempConsumerDir = null;
+let overrideTarball = null;
 
 try {
-  // 1. Pack package
-  console.log('1. Packing local tarball with "npm pack":');
-  if (fs.existsSync(TARBALL_PATH)) {
-    fs.unlinkSync(TARBALL_PATH);
+  // 1. Pack package or reuse exact candidate tarball
+  overrideTarball = process.env.AIRDATA_TEST_TARBALL;
+  let targetTarballPath = TARBALL_PATH;
+  let generatedTarball = TARBALL_NAME;
+
+  if (overrideTarball && fs.existsSync(overrideTarball)) {
+    targetTarballPath = overrideTarball;
+    generatedTarball = path.basename(overrideTarball);
+    console.log(`1. Reusing exact pre-packed candidate tarball: ${generatedTarball}`);
+  } else {
+    console.log('1. Packing local tarball with "npm pack":');
+    if (fs.existsSync(TARBALL_PATH)) {
+      fs.unlinkSync(TARBALL_PATH);
+    }
+    const packOutput = execSync('npm pack', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
+    generatedTarball = packOutput.split('\n').pop().trim();
+    assert(fs.existsSync(TARBALL_PATH), `Tarball created: ${generatedTarball}`);
   }
-  const packOutput = execSync('npm pack', { cwd: ROOT_DIR, encoding: 'utf8' }).trim();
-  const generatedTarball = packOutput.split('\n').pop().trim();
-  assert(fs.existsSync(TARBALL_PATH), `Tarball created: ${generatedTarball}`);
+
+  // Calculate and audit SHA-256 of the exact tarball being tested
+  const tarballSha256 = crypto.createHash('sha256').update(fs.readFileSync(targetTarballPath)).digest('hex');
   console.log(`  ℹ Exact Tarball Filename: ${generatedTarball}`);
+  console.log(`  ℹ Exact Tarball SHA-256: ${tarballSha256}`);
+  if (process.env.AIRDATA_EXPECTED_SHA256) {
+    assert(tarballSha256 === process.env.AIRDATA_EXPECTED_SHA256, `Tested tarball SHA-256 matches expected candidate hash (${tarballSha256})`);
+  }
 
   // 2. Create isolated consumer directory outside repository
   console.log('\n2. Creating isolated consumer directory outside repository:');
@@ -98,6 +117,14 @@ try {
     const React = require('react');
     const ReactDOMServer = require('react-dom/server');
     const Airdata = require('@airdata/design-system');
+    const tokens = require('@airdata/design-system/tokens');
+    const icons = require('@airdata/design-system/icons');
+
+    // Test entrypoint resolutions
+    const rootPath = require.resolve('@airdata/design-system');
+    const stylesPath = require.resolve('@airdata/design-system/styles.css');
+    const tokensPath = require.resolve('@airdata/design-system/tokens');
+    const iconsPath = require.resolve('@airdata/design-system/icons');
 
     // Test component exports
     if (!Airdata.Button) throw new Error('Missing Button export');
@@ -107,9 +134,13 @@ try {
     if (!Airdata.SearchIcon) throw new Error('Missing SearchIcon export');
     if (!Airdata.Icon) throw new Error('Missing Icon export');
 
-    // Test CSS export resolution
-    const stylesPath = require.resolve('@airdata/design-system/styles.css');
-    if (!stylesPath) throw new Error('Missing styles.css export');
+    // Test tokens subpath exports
+    if (!tokens.primitiveTokens) throw new Error('Missing primitiveTokens export in tokens');
+    if (!tokens.semanticTokens) throw new Error('Missing semanticTokens export in tokens');
+
+    // Test icons subpath exports
+    if (!icons.AircraftIcon) throw new Error('Missing AircraftIcon in icons subpath');
+    if (!icons.SortNeutralIcon) throw new Error('Missing SortNeutralIcon in icons subpath');
 
     // Test SSR
     const btnHtml = ReactDOMServer.renderToStaticMarkup(
@@ -128,9 +159,12 @@ try {
 
     console.log(JSON.stringify({
       success: true,
+      rootPath,
+      stylesPath,
+      tokensPath,
+      iconsPath,
       buttonMarkup: btnHtml.substring(0, 50) + '...',
-      iconMarkup: iconHtml.substring(0, 50) + '...',
-      stylesPath: stylesPath
+      iconMarkup: iconHtml.substring(0, 50) + '...'
     }));
   `;
 
@@ -144,8 +178,22 @@ try {
   const runtimeResult = JSON.parse(runtimeResultRaw);
 
   assert(runtimeResult.success, 'Runtime imports and SSR render verified');
-  assert(runtimeResult.stylesPath.endsWith('styles.css'), `CSS export resolved: ${path.basename(runtimeResult.stylesPath)}`);
-  console.log(`  ✓ Root import result: Button, Dialog, DataTable, AircraftIcon, SearchIcon, Icon resolved`);
+  
+  // Verify exact resolved paths match locked Phase 03B contract
+  const expectedRootSuffix = path.join('@airdata', 'design-system', 'dist', 'index.js');
+  const expectedStylesSuffix = path.join('@airdata', 'design-system', 'styles.css');
+  const expectedTokensSuffix = path.join('@airdata', 'design-system', 'dist', 'ts', 'tokens.js');
+  const expectedIconsSuffix = path.join('@airdata', 'design-system', 'dist', 'components', 'Icon', 'index.js');
+
+  assert(runtimeResult.rootPath.endsWith(expectedRootSuffix), `Root entrypoint resolves to "${expectedRootSuffix}"`);
+  assert(runtimeResult.stylesPath.endsWith(expectedStylesSuffix), `Public styles.css resolves to package-root "${expectedStylesSuffix}"`);
+  assert(runtimeResult.tokensPath.endsWith(expectedTokensSuffix), `Tokens subpath resolves to "${expectedTokensSuffix}"`);
+  assert(runtimeResult.iconsPath.endsWith(expectedIconsSuffix), `Icons subpath resolves to "${expectedIconsSuffix}"`);
+
+  console.log(`  ✓ Root entrypoint resolved: ${runtimeResult.rootPath}`);
+  console.log(`  ✓ CSS entrypoint resolved: ${runtimeResult.stylesPath}`);
+  console.log(`  ✓ Tokens subpath resolved: ${runtimeResult.tokensPath}`);
+  console.log(`  ✓ Icons subpath resolved: ${runtimeResult.iconsPath}`);
   console.log(`  ✓ SSR result: Button & AircraftIcon rendered valid HTML/SVG markup`);
 
   // 7. Test TypeScript type resolution
@@ -161,27 +209,34 @@ try {
       IconProps,
     } from '@airdata/design-system';
     import '@airdata/design-system/styles.css';
+    import { primitiveTokens, semanticTokens } from '@airdata/design-system/tokens';
+    import { AircraftIcon as AircraftIconSubpath, SortNeutralIcon } from '@airdata/design-system/icons';
 
     const btnProps: ButtonProps = { variant: 'primary', size: 'md' };
     const iconProps: IconProps = { size: 'lg', accent: true };
+    const pTokens = primitiveTokens;
+    const sTokens = semanticTokens;
+    const testSortIcon = SortNeutralIcon;
   `;
   const tsConsumerPath = path.join(tempConsumerDir, 'consumer-type-test.ts');
   fs.writeFileSync(tsConsumerPath, tsConsumerContent, 'utf8');
 
   const rootTscPath = path.join(ROOT_DIR, 'node_modules', 'typescript', 'bin', 'tsc');
   execSync(
-    `node "${rootTscPath}" --noEmit --skipLibCheck --target ES2020 --module commonjs "${tsConsumerPath}"`,
+    `node "${rootTscPath}" --noEmit --skipLibCheck --target ES2020 --module ES2020 --moduleResolution bundler "${tsConsumerPath}"`,
     { cwd: tempConsumerDir, stdio: 'pipe' }
   );
-  assert(true, 'TypeScript typecheck compiled cleanly with zero errors');
-  console.log('  ✓ TypeScript result: All component and icon types resolved accurately');
+  assert(true, 'TypeScript typecheck compiled cleanly with zero errors across all entrypoints');
+  console.log('  ✓ TypeScript result: All component, token, and icon types resolved accurately');
 
 } catch (err) {
+  if (err.stdout) console.error('STDOUT:\n', err.stdout.toString());
+  if (err.stderr) console.error('STDERR:\n', err.stderr.toString());
   assert(false, `Real tarball consumer audit failed: ${err.message}`);
 } finally {
   // 8. Cleanup
   console.log('\n7. Cleaning Up Temporary Artifacts:');
-  if (fs.existsSync(TARBALL_PATH)) {
+  if (!overrideTarball && fs.existsSync(TARBALL_PATH)) {
     fs.unlinkSync(TARBALL_PATH);
     console.log(`  ✓ Cleaned up tarball: ${TARBALL_NAME}`);
   }

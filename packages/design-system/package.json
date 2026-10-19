@@ -38,6 +38,7 @@
     "build": "npm run build:tokens && npm run build:components && npm run build:styles",
     "build:figma": "node scripts/build-figma-foundations.js",
     "build:figma-components": "node scripts/build-figma-components.js",
+    "build:release": "node scripts/build-release-manifest.js",
     "audit:typography": "node scripts/verify-typography.js",
     "audit:spacing": "node scripts/verify-spacing.js",
     "audit:radius": "node scripts/verify-radius.js",
@@ -59,7 +60,8 @@
     "audit:package": "node scripts/verify-package-distribution.js",
     "audit:figma": "node scripts/verify-figma-foundations.js",
     "audit:figma-components": "node scripts/verify-figma-components.js",
-    "test": "node scripts/build-tokens.js --validate-only && npm run build:components && npm run build:styles && node scripts/verify-typography.js && node scripts/verify-spacing.js && node scripts/verify-radius.js && node scripts/verify-elevation.js && node scripts/verify-layout.js && node scripts/verify-motion.js && node scripts/verify-component-foundation.js && node scripts/verify-button.js && node scripts/verify-input-textarea.js && node scripts/verify-selection-controls.js && node scripts/verify-select.js && node scripts/verify-control-contrast.js && node scripts/verify-combobox.js && node scripts/verify-feedback-status.js && node scripts/verify-navigation.js && node scripts/verify-overlays.js && node scripts/verify-data-table.js && node scripts/verify-iconography.js && node scripts/verify-package-distribution.js && node scripts/verify-figma-foundations.js && node scripts/verify-figma-components.js"
+    "audit:release": "node scripts/verify-release-readiness.js",
+    "test": "node scripts/build-tokens.js --validate-only && npm run build:components && npm run build:styles && node scripts/verify-typography.js && node scripts/verify-spacing.js && node scripts/verify-radius.js && node scripts/verify-elevation.js && node scripts/verify-layout.js && node scripts/verify-motion.js && node scripts/verify-component-foundation.js && node scripts/verify-button.js && node scripts/verify-input-textarea.js && node scripts/verify-selection-controls.js && node scripts/verify-select.js && node scripts/verify-control-contrast.js && node scripts/verify-combobox.js && node scripts/verify-feedback-status.js && node scripts/verify-navigation.js && node scripts/verify-overlays.js && node scripts/verify-data-table.js && node scripts/verify-iconography.js && node scripts/verify-package-distribution.js && node scripts/verify-figma-foundations.js && node scripts/verify-figma-components.js && node scripts/verify-release-readiness.js"
   },
   "keywords": [
     "design-system",
