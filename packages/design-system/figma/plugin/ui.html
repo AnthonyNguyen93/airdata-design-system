@@ -118,6 +118,14 @@
       border-color: var(--color-info-border);
     }
 
+    .badge.pill-gray {
+      background: var(--color-background);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
     /* Navigation Tabs */
     .tabs {
       display: flex;
@@ -196,7 +204,8 @@
       border-radius: var(--radius-md);
       font-size: 12px;
       display: flex;
-      gap: 10px;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .callout.info {
@@ -209,6 +218,12 @@
       background: var(--color-error-bg);
       border: 1px solid var(--color-error-border);
       color: var(--color-error-text);
+    }
+
+    .callout.warning {
+      background: var(--color-warning-bg);
+      border: 1px solid var(--color-warning-border);
+      color: var(--color-warning-text);
     }
 
     .callout.success {
@@ -270,6 +285,33 @@
       font-size: 11px;
       color: var(--color-text-muted);
       margin-top: 3px;
+    }
+
+    /* Diagnostic Table */
+    .diag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .diag-table th, .diag-table td {
+      padding: 6px 8px;
+      border: 1px solid var(--color-border);
+      text-align: left;
+    }
+
+    .diag-table th {
+      background: var(--color-background);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .style-chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
     }
 
     /* Checklist */
@@ -407,6 +449,7 @@
     <button class="tab-btn active" data-tab="tab-preflight">1. Preflight Plan</button>
     <button class="tab-btn" data-tab="tab-import">2. Execution & Log</button>
     <button class="tab-btn" data-tab="tab-audit">3. Document Audit</button>
+    <button class="tab-btn" data-tab="tab-fonts">4. Font Diagnostics</button>
   </nav>
 
   <!-- Content Area -->
@@ -434,13 +477,18 @@
           </div>
           <div class="kv-item">
             <span class="kv-label">Locked Font Contract</span>
-            <span class="kv-val" id="fontStatus">Checking Segoe UI & Consolas...</span>
+            <span class="kv-val" id="fontStatus">Resolving Segoe UI & Consolas...</span>
           </div>
           <div class="kv-item">
             <span class="kv-label">Collision Strategy</span>
             <span class="kv-val">Skip unmanaged; Reconcile airdata-ds</span>
           </div>
         </div>
+      </div>
+
+      <div class="card" id="fallbackNoticeCard" style="display: none;">
+        <div class="card-title">Font Resolution Notices</div>
+        <div id="fallbackNoticesList" style="font-size: 12px; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 6px;"></div>
       </div>
 
       <div class="card">
@@ -545,6 +593,62 @@
       </div>
     </section>
 
+    <!-- TAB 4: FONT DIAGNOSTICS -->
+    <section class="tab-pane" id="tab-fonts">
+      <div class="card">
+        <div class="card-title">
+          <span>Segoe UI Diagnostics</span>
+          <span class="badge" id="segoeBadge">Checking...</span>
+        </div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px;">Available font styles in Figma:</div>
+        <div class="style-chip-container" id="segoeStylesList">
+          <span class="badge pill-gray">Scanning...</span>
+        </div>
+        <table class="diag-table" style="margin-top: 10px;">
+          <thead>
+            <tr>
+              <th>Role / Weight</th>
+              <th>Target Style Name</th>
+              <th>Resolved Figma Style</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="segoeMappingTbody">
+            <tr><td colspan="4">Loading diagnostics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Consolas Diagnostics</span>
+          <span class="badge" id="consolasBadge">Checking...</span>
+        </div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px;">Available font styles in Figma:</div>
+        <div class="style-chip-container" id="consolasStylesList">
+          <span class="badge pill-gray">Scanning...</span>
+        </div>
+        <table class="diag-table" style="margin-top: 10px;">
+          <thead>
+            <tr>
+              <th>Role / Weight</th>
+              <th>Target Style Name</th>
+              <th>Resolved Figma Style</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="consolasMappingTbody">
+            <tr><td colspan="4">Loading diagnostics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" id="fontErrorCard" style="display: none;">
+        <div class="card-title" style="color: var(--color-error-text);">Font Resolution Blockers</div>
+        <div id="fontErrorDetails" style="font-size: 12px; color: var(--color-error-text);"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer Actions -->
@@ -614,14 +718,43 @@
         btnDryRun.disabled = false;
         const res = msg.payload;
 
-        // Fonts
+        // Fonts Status
         const fontEl = document.getElementById('fontStatus');
         if (res.fontCheck.available) {
-          fontEl.textContent = 'All 5 Fonts Available (Segoe UI, Consolas)';
-          fontEl.style.color = 'var(--color-brand-primary)';
+          const fallbackCount = res.fontCheck.fallbackNotices ? res.fontCheck.fallbackNotices.length : 0;
+          if (fallbackCount > 0) {
+            fontEl.innerHTML = `<span style="color: var(--color-brand-primary);">Validated</span> (<span style="color: var(--color-warning-text);">${fallbackCount} semantic fallback</span>)`;
+          } else {
+            fontEl.textContent = 'All 13 Styles Validated (Exact Match)';
+            fontEl.style.color = 'var(--color-brand-primary)';
+          }
         } else {
-          fontEl.textContent = `MISSING: ${res.fontCheck.missingFonts.join(', ')}`;
+          fontEl.textContent = `BLOCKED (${res.fontCheck.missingFonts.length} unresolved)`;
           fontEl.style.color = 'var(--color-error-text)';
+        }
+
+        // Render Fallback Notices
+        const fallbackCard = document.getElementById('fallbackNoticeCard');
+        const fallbackList = document.getElementById('fallbackNoticesList');
+        if (res.fontCheck.fallbackNotices && res.fontCheck.fallbackNotices.length > 0) {
+          fallbackCard.style.display = 'block';
+          fallbackList.innerHTML = '';
+          res.fontCheck.fallbackNotices.forEach(n => {
+            const div = document.createElement('div');
+            div.style.padding = '6px 8px';
+            div.style.background = 'var(--color-warning-bg)';
+            div.style.border = '1px solid var(--color-warning-border)';
+            div.style.borderRadius = 'var(--radius-sm)';
+            div.innerHTML = `<strong>${n.family}:</strong> Requested weight <strong>${n.requested}</strong> resolved to style <strong>"${n.resolved}"</strong>.<br><span style="font-size: 11px; color: var(--color-text-muted);">${n.reason}</span>`;
+            fallbackList.appendChild(div);
+          });
+        } else {
+          fallbackCard.style.display = 'none';
+        }
+
+        // Render Font Diagnostics Tab
+        if (res.fontCheck.diagnostics) {
+          renderFontDiagnostics(res.fontCheck.diagnostics, res.fontCheck.missingFonts);
         }
 
         // Breakdown
@@ -648,7 +781,7 @@
         } else {
           btnImport.disabled = true;
           document.getElementById('preflightCallout').className = 'callout error';
-          document.getElementById('preflightCallout').innerHTML = `<strong>Preflight Blocked:</strong> ${res.blockingIssues.join('<br>')}`;
+          document.getElementById('preflightCallout').innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}`;
           document.getElementById('footerNote').textContent = 'Preflight BLOCKED';
         }
 
@@ -689,6 +822,103 @@
         btnAudit.disabled = false;
       }
     };
+
+    function renderFontDiagnostics(diagnostics, missingFonts) {
+      // Segoe UI
+      const segoe = diagnostics['Segoe UI'];
+      const segoeBadge = document.getElementById('segoeBadge');
+      const segoeChips = document.getElementById('segoeStylesList');
+      const segoeTbody = document.getElementById('segoeMappingTbody');
+
+      if (segoe) {
+        segoeBadge.textContent = segoe.isFamilyAvailable ? 'Available' : 'Missing';
+        segoeBadge.className = segoe.isFamilyAvailable ? 'badge' : 'badge provisional';
+
+        segoeChips.innerHTML = '';
+        if (segoe.availableStyles && segoe.availableStyles.length > 0) {
+          segoe.availableStyles.forEach(st => {
+            const span = document.createElement('span');
+            span.className = 'badge pill-gray';
+            span.textContent = st;
+            segoeChips.appendChild(span);
+          });
+        } else {
+          segoeChips.innerHTML = '<span style="color: var(--color-error-text); font-size: 11px;">No font records found</span>';
+        }
+
+        segoeTbody.innerHTML = '';
+        const weightRows = [
+          { weight: 400, role: 'Body / Caption', targetName: 'Regular' },
+          { weight: 500, role: 'Interactive Labels', targetName: 'Medium' },
+          { weight: 600, role: 'Section Headings', targetName: 'Semibold' },
+          { weight: 700, role: 'Display / Page Headings', targetName: 'Bold' }
+        ];
+
+        weightRows.forEach(r => {
+          const mapInfo = segoe.mapping[r.weight] || {};
+          const tr = document.createElement('tr');
+          const statusText = mapInfo.success 
+            ? (mapInfo.resolutionType === 'EXACT' ? '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Exact</span>' : '<span style="color: var(--color-warning-text); font-weight: 600;">⚠ Fallback</span>')
+            : '<span style="color: var(--color-error-text); font-weight: 600;">✗ Failed</span>';
+          
+          tr.innerHTML = `
+            <td><strong>${r.role}</strong> (${r.weight})</td>
+            <td><code>${r.targetName}</code></td>
+            <td><code>Segoe UI ${mapInfo.resolvedStyle || '—'}</code></td>
+            <td>${statusText}</td>
+          `;
+          segoeTbody.appendChild(tr);
+        });
+      }
+
+      // Consolas
+      const consolas = diagnostics['Consolas'];
+      const consolasBadge = document.getElementById('consolasBadge');
+      const consolasChips = document.getElementById('consolasStylesList');
+      const consolasTbody = document.getElementById('consolasMappingTbody');
+
+      if (consolas) {
+        consolasBadge.textContent = consolas.isFamilyAvailable ? 'Available' : 'Missing';
+        consolasBadge.className = consolas.isFamilyAvailable ? 'badge' : 'badge provisional';
+
+        consolasChips.innerHTML = '';
+        if (consolas.availableStyles && consolas.availableStyles.length > 0) {
+          consolas.availableStyles.forEach(st => {
+            const span = document.createElement('span');
+            span.className = 'badge pill-gray';
+            span.textContent = st;
+            consolasChips.appendChild(span);
+          });
+        } else {
+          consolasChips.innerHTML = '<span style="color: var(--color-error-text); font-size: 11px;">No font records found</span>';
+        }
+
+        consolasTbody.innerHTML = '';
+        const mapInfo = consolas.mapping[400] || {};
+        const tr = document.createElement('tr');
+        const statusText = mapInfo.success 
+          ? (mapInfo.resolutionType === 'EXACT' ? '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Exact</span>' : '<span style="color: var(--color-warning-text); font-weight: 600;">⚠ Fallback</span>')
+          : '<span style="color: var(--color-error-text); font-weight: 600;">✗ Failed</span>';
+
+        tr.innerHTML = `
+          <td><strong>Monospace Code</strong> (400)</td>
+          <td><code>Regular</code></td>
+          <td><code>Consolas ${mapInfo.resolvedStyle || '—'}</code></td>
+          <td>${statusText}</td>
+        `;
+        consolasTbody.appendChild(tr);
+      }
+
+      // Missing fonts card
+      const errCard = document.getElementById('fontErrorCard');
+      const errDetails = document.getElementById('fontErrorDetails');
+      if (missingFonts && missingFonts.length > 0) {
+        errCard.style.display = 'block';
+        errDetails.innerHTML = missingFonts.map(m => `<div>• ${m}</div>`).join('');
+      } else {
+        errCard.style.display = 'none';
+      }
+    }
 
     function renderAudit(audit) {
       const banner = document.getElementById('auditBanner');

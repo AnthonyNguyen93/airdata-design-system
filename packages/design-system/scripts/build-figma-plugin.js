@@ -11,11 +11,14 @@
  * Output:
  * - figma/plugin/code.js
  *
- * Guarantees:
- * - 100% deterministic code output.
- * - Zero external network calls.
- * - Zero Figma personal access tokens or credentials.
- * - Self-contained execution in Figma Desktop.
+ * Features in Phase 06A Font Resolution:
+ * - Runtime font enumeration via figma.listAvailableFontsAsync().
+ * - Dynamic resolution of font style names based on available font records.
+ * - Semantic weight fallback for fonts lacking a dedicated Medium face (e.g. Windows Segoe UI 500 -> Semibold).
+ * - Distinguishes FAMILY_MISSING vs STYLE_MISSING vs LOAD_FAILED.
+ * - Zero silent family substitution.
+ * - Full read-only font diagnostics in UI.
+ * - Preserves all 13 locked typography style names, font sizes, line heights, and roles.
  */
 
 const fs = require('fs');
@@ -60,7 +63,10 @@ function build() {
  * - Zero external network calls.
  * - Zero personal access tokens or credentials.
  * - Default DRY RUN preflight mode before any writes.
- * - Fail-stop font availability check (Segoe UI, Consolas).
+ * - Dynamic font style resolution based on actual Figma available font records.
+ * - Safe semantic fallback for Segoe UI 500 (Medium -> Semibold on Windows).
+ * - Distinguishes font family missing, specific style missing, and load failure.
+ * - Zero silent font family substitutions.
  * - Preserves exact variable aliases across collections (Primitives -> Theme -> Semantic).
  * - Safe ownership tagging (pluginData: airdata-ds) preventing collisions with user-owned objects.
  * - Deterministic, idempotent execution with post-import read-only audit.
@@ -82,13 +88,17 @@ const PLUGIN_DATA_KEYS = {
   VERSION: 'version'
 };
 
-const REQUIRED_FONTS = [
-  { family: 'Segoe UI', style: 'Regular' },
-  { family: 'Segoe UI', style: 'Medium' },
-  { family: 'Segoe UI', style: 'Semibold' },
-  { family: 'Segoe UI', style: 'Bold' },
-  { family: 'Consolas', style: 'Regular' }
-];
+/**
+ * Ordered style candidate mapping for standard numerical weights.
+ * When a font family lacks an exact weight face (e.g. Segoe UI has no "Medium" style on Windows),
+ * candidates are evaluated in priority order to preserve intended visual hierarchy.
+ */
+const WEIGHT_CANDIDATE_STYLES = {
+  400: ['Regular', 'Normal', 'Book', 'Roman', '400'],
+  500: ['Medium', 'Semibold', 'SemiBold', 'Regular', '500'],
+  600: ['Semibold', 'SemiBold', 'Demi Bold', 'DemiBold', 'Bold', 'Medium', '600'],
+  700: ['Bold', 'Semibold', 'SemiBold', 'Black', '700']
+};
 
 /**
  * Validates the editor environment (Design file only).
@@ -105,22 +115,228 @@ function checkEnvironment() {
 }
 
 /**
- * Checks font availability using figma.loadFontAsync.
- * Fail-stop: halts on missing font with actionable details.
+ * Enumerates available fonts in the Figma environment.
  */
-async function checkFonts() {
-  const missingFonts = [];
-  for (const font of REQUIRED_FONTS) {
+async function getAvailableFonts() {
+  if (typeof figma !== 'undefined' && typeof figma.listAvailableFontsAsync === 'function') {
     try {
-      await figma.loadFontAsync(font);
+      return await figma.listAvailableFontsAsync();
     } catch (err) {
-      missingFonts.push(\`\${font.family} (\${font.style})\`);
+      console.warn('[Airdata Font Diagnostic] listAvailableFontsAsync warning:', err);
     }
   }
+  return null;
+}
+
+/**
+ * Resolves and verifies font availability for a given family, weight, and style name.
+ * 
+ * Rules:
+ * 1. Checks if the requested font family exists in available fonts.
+ *    If missing -> halts with FAMILY_MISSING (NEVER substitutes another family like Arial/Inter).
+ * 2. If family exists, inspects its available style names.
+ *    - Looks for exact match with targetWeightName.
+ *    - If exact name missing, tests candidate styles in priority order.
+ * 3. Verifies loadability via figma.loadFontAsync().
+ */
+async function resolveAndTestFont(family, targetWeight, targetWeightName, availableFonts) {
+  // If font enumeration is available, validate family existence
+  if (availableFonts && Array.isArray(availableFonts)) {
+    const familyRecords = availableFonts.filter(
+      f => f.fontName && f.fontName.family.toLowerCase() === family.toLowerCase()
+    );
+
+    if (familyRecords.length === 0) {
+      return {
+        success: false,
+        errorType: 'FAMILY_MISSING',
+        message: \`Required font family "\${family}" is not available in Figma. Please ensure "\${family}" is installed on your system.\`,
+        resolvedFont: null,
+        availableStyles: []
+      };
+    }
+
+    const actualFamilyName = familyRecords[0].fontName.family;
+    const availableStyles = familyRecords.map(f => f.fontName.style);
+
+    // Candidates in priority order
+    const candidates = WEIGHT_CANDIDATE_STYLES[targetWeight] || [targetWeightName];
+    let resolvedStyle = null;
+    let resolutionType = 'EXACT';
+
+    for (const candidate of candidates) {
+      const match = availableStyles.find(s => s.toLowerCase() === candidate.toLowerCase());
+      if (match) {
+        resolvedStyle = match;
+        resolutionType = (match.toLowerCase() === targetWeightName.toLowerCase())
+          ? 'EXACT'
+          : 'SEMANTIC_FALLBACK';
+        break;
+      }
+    }
+
+    if (!resolvedStyle) {
+      return {
+        success: false,
+        errorType: 'STYLE_MISSING',
+        message: \`Font family "\${actualFamilyName}" is present, but no compatible style for weight \${targetWeight} (\${targetWeightName}) could be resolved. Available styles: [\${availableStyles.join(', ')}].\`,
+        resolvedFont: null,
+        availableStyles
+      };
+    }
+
+    const targetFontName = { family: actualFamilyName, style: resolvedStyle };
+    try {
+      await figma.loadFontAsync(targetFontName);
+      return {
+        success: true,
+        errorType: null,
+        resolvedFont: targetFontName,
+        resolutionType,
+        targetWeight,
+        targetWeightName,
+        availableStyles
+      };
+    } catch (err) {
+      return {
+        success: false,
+        errorType: 'LOAD_FAILED',
+        message: \`Failed to load resolved font "\${actualFamilyName} \${resolvedStyle}": \${err.message}\`,
+        resolvedFont: targetFontName,
+        availableStyles
+      };
+    }
+  }
+
+  // Fallback if listAvailableFontsAsync is not supported: attempt loadFontAsync directly
+  const candidates = WEIGHT_CANDIDATE_STYLES[targetWeight] || [targetWeightName];
+  for (const candidate of candidates) {
+    const testFont = { family, style: candidate };
+    try {
+      await figma.loadFontAsync(testFont);
+      return {
+        success: true,
+        errorType: null,
+        resolvedFont: testFont,
+        resolutionType: (candidate.toLowerCase() === targetWeightName.toLowerCase()) ? 'EXACT' : 'SEMANTIC_FALLBACK',
+        targetWeight,
+        targetWeightName,
+        availableStyles: []
+      };
+    } catch (err) {
+      // Continue to next candidate
+    }
+  }
+
+  return {
+    success: false,
+    errorType: 'STYLE_MISSING',
+    message: \`Could not load any compatible style for "\${family}" at weight \${targetWeight} (\${targetWeightName}).\`,
+    resolvedFont: null,
+    availableStyles: []
+  };
+}
+
+/**
+ * Produces read-only font diagnostics for Segoe UI and Consolas.
+ */
+async function getFontDiagnostics(availableFonts) {
+  const families = ['Segoe UI', 'Consolas'];
+  const diagnostics = {};
+
+  for (const family of families) {
+    let familyRecords = [];
+    if (availableFonts && Array.isArray(availableFonts)) {
+      familyRecords = availableFonts.filter(
+        f => f.fontName && f.fontName.family.toLowerCase() === family.toLowerCase()
+      );
+    }
+
+    const availableStyles = familyRecords.map(f => f.fontName.style);
+    const isFamilyAvailable = familyRecords.length > 0 || !availableFonts;
+
+    const weightsToTest = family === 'Segoe UI'
+      ? [
+          { weight: 400, name: 'Regular' },
+          { weight: 500, name: 'Medium' },
+          { weight: 600, name: 'Semibold' },
+          { weight: 700, name: 'Bold' }
+        ]
+      : [
+          { weight: 400, name: 'Regular' }
+        ];
+
+    const mapping = {};
+    for (const w of weightsToTest) {
+      const res = await resolveAndTestFont(family, w.weight, w.name, availableFonts);
+      mapping[w.weight] = {
+        requested: \`\${w.name} (\${w.weight})\`,
+        success: res.success,
+        resolvedStyle: res.resolvedFont ? res.resolvedFont.style : null,
+        resolutionType: res.resolutionType || null,
+        errorType: res.errorType || null,
+        message: res.message || null
+      };
+    }
+
+    diagnostics[family] = {
+      family,
+      isFamilyAvailable,
+      availableStyles,
+      mapping
+    };
+  }
+
+  return diagnostics;
+}
+
+/**
+ * Checks font availability and resolves font styles for all 13 text styles.
+ */
+async function checkFonts() {
+  const availableFonts = await getAvailableFonts();
+  const diagnostics = await getFontDiagnostics(availableFonts);
+
+  const resolvedStylesMap = new Map(); // style.id -> { family, style }
+  const missingFonts = [];
+  const fallbackNotices = [];
+
+  for (const s of TEXT_STYLES_DATA.styles) {
+    const res = await resolveAndTestFont(s.fontFamily, s.fontWeight, s.fontWeightName, availableFonts);
+    if (!res.success) {
+      missingFonts.push({
+        styleId: s.id,
+        figmaName: s.figmaName,
+        family: s.fontFamily,
+        weight: s.fontWeight,
+        weightName: s.fontWeightName,
+        errorType: res.errorType,
+        message: res.message
+      });
+    } else {
+      resolvedStylesMap.set(s.id, res.resolvedFont);
+      if (res.resolutionType === 'SEMANTIC_FALLBACK') {
+        // Record unique fallback notice
+        const noticeKey = \`\${s.fontFamily}::\${s.fontWeight}\`;
+        if (!fallbackNotices.some(n => n.key === noticeKey)) {
+          fallbackNotices.push({
+            key: noticeKey,
+            family: s.fontFamily,
+            requested: \`\${s.fontWeightName} (\${s.fontWeight})\`,
+            resolved: res.resolvedFont.style,
+            reason: \`Native "\${s.fontWeightName}" face not found in \${s.fontFamily}; resolved to "\${res.resolvedFont.style}" to preserve weight hierarchy.\`
+          });
+        }
+      }
+    }
+  }
+
   return {
     available: missingFonts.length === 0,
     missingFonts,
-    checkedFonts: REQUIRED_FONTS.map(f => \`\${f.family} \${f.style}\`)
+    fallbackNotices,
+    resolvedStylesMap,
+    diagnostics
   };
 }
 
@@ -302,13 +518,18 @@ async function runPreflight() {
   return {
     editorType: figma.editorType,
     environmentSupported: true,
-    fontCheck,
+    fontCheck: {
+      available: fontCheck.available,
+      missingFonts: fontCheck.missingFonts.map(m => m.message || \`\${m.family} (\${m.weightName})\`),
+      fallbackNotices: fontCheck.fallbackNotices,
+      diagnostics: fontCheck.diagnostics
+    },
     manifestMetadata: MANIFEST_METADATA,
     plan,
     collisions,
     readyToImport,
     blockingIssues: [
-      ...(!fontCheck.available ? [\`Missing required fonts: \${fontCheck.missingFonts.join(', ')}\`] : []),
+      ...(!fontCheck.available ? fontCheck.missingFonts.map(m => m.message || \`Missing font: \${m.family}\`) : []),
       ...(plan.collections.collision.length > 0 ? [\`Collection name collision on: \${plan.collections.collision.join(', ')}\`] : [])
     ]
   };
@@ -320,7 +541,7 @@ async function runPreflight() {
  * 1. Primitives (Mode: Value)
  * 2. Theme (Mode: Airdata) -> aliases Primitives
  * 3. Semantic (Modes: Light, Dark (Provisional)) -> aliases Primitives / Theme
- * 4. Text Styles (13 roles)
+ * 4. Text Styles (13 roles with dynamic font style resolution)
  * 5. Effect Styles (4 elevations)
  */
 async function runImport(progressCallback) {
@@ -331,10 +552,10 @@ async function runImport(progressCallback) {
   };
 
   notify('preflight', 0, 5, 'Executing preflight environment and font checks...');
-  const preflight = await runPreflight();
-  if (!preflight.readyToImport) {
-    const issues = preflight.blockingIssues.join('; ');
-    throw new Error(\`Import halted by preflight failure: \${issues}\`);
+  const fontCheck = await checkFonts();
+  if (!fontCheck.available) {
+    const issues = fontCheck.missingFonts.map(m => m.message).join('; ');
+    throw new Error(\`Import halted: font requirements not satisfied: \${issues}\`);
   }
 
   const existingCollections = await getExistingCollections();
@@ -367,10 +588,8 @@ async function runImport(progressCallback) {
   };
 
   // Variable registry for alias resolution across collections
-  // Key: figmaName -> Variable object
   const variableRegistry = new Map();
 
-  // Populate registry with existing managed variables
   existingVariables.forEach(v => {
     if (isAirdataManaged(v)) {
       variableRegistry.set(v.name, v);
@@ -386,7 +605,6 @@ async function runImport(progressCallback) {
     let coll = collectionsByName.get(collDef.name);
 
     if (coll && !isAirdataManaged(coll)) {
-      // Unmanaged collision: skip
       stats.collections.skipped++;
       continue;
     }
@@ -409,7 +627,6 @@ async function runImport(progressCallback) {
         coll.renameMode(coll.modes[0].modeId, targetModeName);
       }
     } else if (desiredModes.length === 2) {
-      // e.g. "Light" and "Dark (Provisional)"
       const [mode1, mode2] = desiredModes;
       if (coll.modes.length > 0 && coll.modes[0].name !== mode1) {
         coll.renameMode(coll.modes[0].modeId, mode1);
@@ -433,7 +650,6 @@ async function runImport(progressCallback) {
     throw new Error('Failed to initialize all three foundational variable collections.');
   }
 
-  // Find modeIds
   const primitivesModeId = primitivesColl.modes.find(m => m.name === 'Value')?.modeId || primitivesColl.modes[0].modeId;
   const themeModeId = themeColl.modes.find(m => m.name === 'Airdata')?.modeId || themeColl.modes[0].modeId;
   const semanticLightModeId = semanticColl.modes.find(m => m.name === 'Light')?.modeId || semanticColl.modes[0].modeId;
@@ -465,7 +681,6 @@ async function runImport(progressCallback) {
     setAirdataOwnership(variable, vDef.id, vDef.figmaName, 'variable');
     if (vDef.description) variable.description = vDef.description;
 
-    // Set Value for mode "Value"
     if (vDef.type === 'COLOR') {
       variable.setValueForMode(primitivesModeId, vDef.figmaColor);
     } else if (vDef.type === 'FLOAT') {
@@ -504,7 +719,6 @@ async function runImport(progressCallback) {
     setAirdataOwnership(variable, vDef.id, vDef.figmaName, 'variable');
     if (vDef.description) variable.description = vDef.description;
 
-    // Set value or alias for mode "Airdata"
     if (vDef.aliasOf && variableRegistry.has(vDef.aliasOf)) {
       const targetVar = variableRegistry.get(vDef.aliasOf);
       const alias = figma.variables.createVariableAlias(targetVar);
@@ -591,7 +805,7 @@ async function runImport(progressCallback) {
   }
 
   // =========================================================================
-  // STEP 5: Typography Text Styles (13 styles)
+  // STEP 5: Typography Text Styles (13 styles with resolved fonts)
   // =========================================================================
   notify('textStyles', 5, 5, 'Importing 13 typography text styles (Segoe UI / Consolas)...');
 
@@ -612,11 +826,15 @@ async function runImport(progressCallback) {
 
     setAirdataOwnership(style, sDef.id, sDef.figmaName, 'text-style');
 
-    const fontName = { family: sDef.fontFamily, style: sDef.fontWeightName };
-    await figma.loadFontAsync(fontName);
+    const resolvedFont = fontCheck.resolvedStylesMap.get(sDef.id) || {
+      family: sDef.fontFamily,
+      style: sDef.fontWeightName
+    };
+
+    await figma.loadFontAsync(resolvedFont);
 
     style.name = sDef.figmaName;
-    style.fontName = fontName;
+    style.fontName = resolvedFont;
     style.fontSize = sDef.fontSize;
     style.lineHeight = { value: sDef.lineHeight, unit: 'PIXELS' };
     style.letterSpacing = { value: sDef.letterSpacing, unit: 'PIXELS' };
@@ -784,15 +1002,17 @@ async function runAudit() {
   const managedTextStyles = existingTextStyles.filter(s => isAirdataManaged(s));
   const displayLg = managedTextStyles.find(s => s.name === 'Typography / Display / Lg');
   const codeStyle = managedTextStyles.find(s => s.name === 'Typography / Code');
+  const labelMd = managedTextStyles.find(s => s.name === 'Typography / Label / Md');
 
   const displayLgOk = displayLg && displayLg.fontSize === 48 && displayLg.fontName.family === 'Segoe UI';
   const codeStyleOk = codeStyle && codeStyle.fontName.family === 'Consolas';
+  const labelMdOk = labelMd && labelMd.fontName.family === 'Segoe UI';
 
   addCheck(
     'text-styles',
     'Exactly 13 typography text styles exist with locked Segoe UI / Consolas fonts',
-    managedTextStyles.length === 13 && displayLgOk && codeStyleOk,
-    \`Found \${managedTextStyles.length}/13 styles (Display Lg: \${displayLg ? '48px Segoe UI' : 'Missing'}, Code: \${codeStyle ? 'Consolas' : 'Missing'})\`
+    managedTextStyles.length === 13 && displayLgOk && codeStyleOk && labelMdOk,
+    \`Found \${managedTextStyles.length}/13 styles (Display Lg: \${displayLg ? displayLg.fontName.family + ' ' + displayLg.fontName.style : 'Missing'}, Code: \${codeStyle ? codeStyle.fontName.family : 'Missing'}, Label Md: \${labelMd ? labelMd.fontName.family + ' ' + labelMd.fontName.style : 'Missing'})\`
   );
 
   // 7. Effect Styles Count & Elevations
@@ -867,7 +1087,7 @@ async function runAudit() {
 // =========================================================================
 
 if (typeof figma !== 'undefined' && typeof figma.showUI === 'function') {
-  figma.showUI(__html__, { width: 560, height: 680, title: 'Airdata Design System — Foundations Import' });
+  figma.showUI(__html__, { width: 560, height: 720, title: 'Airdata Design System — Foundations Import' });
 
   // Automatically execute Preflight Dry-Run on launch
   runPreflight()
@@ -909,10 +1129,13 @@ if (typeof module !== 'undefined' && module.exports) {
     VARIABLES_DATA,
     TEXT_STYLES_DATA,
     EFFECT_STYLES_DATA,
-    REQUIRED_FONTS,
+    WEIGHT_CANDIDATE_STYLES,
     PLUGIN_DATA_KEYS,
     PLUGIN_DATA_NAMESPACE,
     checkEnvironment,
+    getAvailableFonts,
+    resolveAndTestFont,
+    getFontDiagnostics,
     checkFonts,
     isAirdataManaged,
     setAirdataOwnership,
