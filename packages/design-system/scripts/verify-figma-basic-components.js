@@ -11,10 +11,10 @@
  * 3. Basic component families scope & property traceability (8 families)
  *    - Button, IconButton, Input, Textarea, Badge, Checkbox, Radio, Switch
  *    - Source-backed props, visual states, and structural compositions
- * 4. Variant explosion bounds (all sets <= 120 variants, total 239 variants)
+ * 4. Variant explosion bounds (all sets <= 120 variants, total 119 variants)
  * 5. Component token & style binding resolution (334 targets resolve to 06A variables/styles)
  * 6. Mock runtime preflight / dry-run execution (editor check, foundations requirement, zero canvas mutations)
- * 7. Mock runtime import execution (creates 27 icon components and 8 component sets with 239 variants)
+ * 7. Mock runtime import execution (creates 27 icon components and 8 component sets with 119 variants)
  *    - Auto Layout, native text layers, component properties, variable bindings, ownership tags
  * 8. Idempotency verification (repeated run produces zero duplicates and reconciles existing objects)
  * 9. Collision handling (unmanaged user objects preserved without modification or deletion)
@@ -596,6 +596,42 @@ async function runTests() {
   // Verify created component sets on canvas
   const canvasSets = envState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
   assert(canvasSets.length === 8, `Document contains exactly 8 managed component sets (found: ${canvasSets.length})`);
+
+  // 6B. Preflight Construction Plan & UI Inventory Consistency Audit
+  console.log('\n6B. Auditing Preflight Construction Plan & UI Inventory Consistency:');
+  const uiHtmlPath = path.join(__dirname, '..', 'figma', 'plugin', 'ui.html');
+  const uiHtmlContent = fs.readFileSync(uiHtmlPath, 'utf8');
+
+  // Verify rejection of stale UI inventory text and presence of rationalized counts
+  assert(!uiHtmlContent.includes('Button (75)'), 'ui.html strictly rejects stale "Button (75)" text');
+  assert(!uiHtmlContent.includes('IconButton (75)'), 'ui.html strictly rejects stale "IconButton (75)" text');
+  assert(!uiHtmlContent.includes('239 variants') && !/>\s*239\s*</.test(uiHtmlContent), 'ui.html strictly rejects stale variant total of 239');
+  assert(uiHtmlContent.includes('Button (15)'), 'ui.html displays source-consistent Button (15)');
+  assert(uiHtmlContent.includes('IconButton (15)'), 'ui.html displays source-consistent IconButton (15)');
+  assert(uiHtmlContent.includes('compFamiliesInventory'), 'ui.html exposes #compFamiliesInventory for dynamic plan derivation');
+  assert(uiHtmlContent.includes('compMetricVariants'), 'ui.html exposes #compMetricVariants for dynamic plan derivation');
+
+  // Confirm actual Button = 15 and IconButton = 15 in preflight plan
+  const planFamilies = preflightReady.plan.components.families;
+  const buttonPlan = planFamilies.find(f => f.name === 'Button');
+  const iconButtonPlan = planFamilies.find(f => f.name === 'IconButton');
+  assert(buttonPlan && buttonPlan.variants === 15, `Preflight plan Button variant count is exactly 15 (found: ${buttonPlan?.variants})`);
+  assert(iconButtonPlan && iconButtonPlan.variants === 15, `Preflight plan IconButton variant count is exactly 15 (found: ${iconButtonPlan?.variants})`);
+
+  // Ensure expected total = sum of all actual family counts
+  const familySum = planFamilies.reduce((sum, f) => sum + f.variants, 0);
+  assert(familySum === 119, `Sum of all actual family counts is exactly 119 (found: ${familySum})`);
+  assert(preflightReady.plan.components.variantCount === familySum, `Expected total variants (${preflightReady.plan.components.variantCount}) strictly equals sum of all family counts (${familySum})`);
+
+  // Verify import summary matches preflight construction plan
+  assert(importResult1.summary && importResult1.summary.variantsCount === familySum, `Import summary variantsCount (${importResult1.summary?.variantsCount}) matches construction plan total (${familySum})`);
+  assert(importResult1.stats.variantsCreated === familySum, `Import stats variantsCreated (${importResult1.stats.variantsCreated}) strictly equals family sum (${familySum})`);
+
+  // Verify created canvas component sets strictly match per-family construction counts
+  for (const f of planFamilies) {
+    const setNode = canvasSets.find(s => s.name === f.name);
+    assert(setNode && setNode.children.length === f.variants, `Canvas component set "${f.name}" contains exactly ${f.variants} variants matching preflight plan`);
+  }
 
   // Verify Button Component Set & Property Reference Linking
   const buttonSet = canvasSets.find(s => s.name === 'Button');

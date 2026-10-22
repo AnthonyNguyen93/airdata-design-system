@@ -1149,7 +1149,7 @@ async function runComponentsPreflight() {
     },
     components: {
       count: BASIC_COMPONENTS_DATA.length,
-      variantCount: 119,
+      variantCount: BASIC_COMPONENTS_DATA.reduce((sum, c) => sum + (c.variants?.controlledVariantCount || 0), 0),
       families: BASIC_COMPONENTS_DATA.map(c => ({
         name: c.componentName,
         variants: c.variants?.controlledVariantCount || 0,
@@ -2162,7 +2162,13 @@ async function runComponentsImport(progressCallback) {
   }
   }
 
-  notify('complete', 10, 10, 'Completed import of 27 icons and 8 basic component sets (119 variants).');
+  const familiesSummary = BASIC_COMPONENTS_DATA.map(c => ({
+    name: c.componentName,
+    variants: c.variants?.controlledVariantCount || 0
+  }));
+  const expectedTotalVariants = familiesSummary.reduce((sum, f) => sum + f.variants, 0);
+
+  notify('complete', 10, 10, \`Completed import of 27 icons and 8 basic component sets (\${expectedTotalVariants} variants).\`);
 
   return {
     success: true,
@@ -2170,8 +2176,9 @@ async function runComponentsImport(progressCallback) {
     summary: {
       iconsCount: ICONS_DATA.length,
       componentSetsCount: 8,
-      variantsCount: 119,
-      totalNativeComponents: ICONS_DATA.length + 119
+      variantsCount: expectedTotalVariants,
+      totalNativeComponents: ICONS_DATA.length + expectedTotalVariants,
+      families: familiesSummary
     }
   };
 }

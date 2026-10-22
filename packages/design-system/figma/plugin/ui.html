@@ -689,7 +689,7 @@
             <div class="metric-label">Component Sets</div>
           </div>
           <div class="metric-box">
-            <div class="metric-num">119</div>
+            <div class="metric-num" id="compMetricVariants">119</div>
             <div class="metric-label">Total Variants (Rationalized ≤ 120)</div>
           </div>
           <div class="metric-box">
@@ -699,7 +699,7 @@
         </div>
         <div style="margin-top: 12px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;">
           • <strong>Icons (27):</strong> 14 Mono Utility, 6 Signature Aviation (Aircraft, Airport, Route, Map, Radar, FlightAnalytics with controlled accent), 4 Status, 3 Sort Targets (SortNeutral, SortAscending, SortDescending). 5 size targets: 12, 16, 20, 24, 32.<br>
-          • <strong>Component Families (8):</strong> Button (75), IconButton (75), Input (8), Textarea (9), Badge (36), Checkbox (12), Radio (12), Switch (12). Native Auto Layout, text layers, component properties, token bindings.
+          • <strong>Component Families (8):</strong> <span id="compFamiliesInventory">Button (15), IconButton (15), Input (8), Textarea (9), Badge (36), Checkbox (12), Radio (12), Switch (12)</span>. Native Auto Layout, text layers, component properties, token bindings.
         </div>
       </div>
 
@@ -900,14 +900,27 @@
         const res = msg.payload;
         const statusEl = document.getElementById('compFoundationsStatus');
         const callout = document.getElementById('compPreflightCallout');
+
+        // Derive all displayed inventory counts dynamically from runtime construction plan
+        const families = res.plan && res.plan.components && res.plan.components.families ? res.plan.components.families : [];
+        const familyStr = families.map(f => `${f.name} (${f.variants})`).join(', ');
+        const totalExpectedVariants = families.reduce((sum, f) => sum + f.variants, 0) || (res.plan && res.plan.components ? res.plan.components.variantCount : 119);
+
+        const familiesEl = document.getElementById('compFamiliesInventory');
+        if (familiesEl && familyStr) familiesEl.textContent = familyStr;
+        const variantsMetricEl = document.getElementById('compMetricVariants');
+        if (variantsMetricEl) variantsMetricEl.textContent = totalExpectedVariants;
+
         if (res.readyToImport) {
           if (btnCompImport) btnCompImport.disabled = false;
           if (statusEl) statusEl.innerHTML = '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Validated (3 collections, 337 variables)</span>';
           if (callout) {
             callout.className = 'callout success';
-            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations prerequisite verified. Ready to create 27 icon components and 8 component sets (119 variants).`;
+            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations prerequisite verified. Ready to create 27 icon components and 8 component sets (${totalExpectedVariants} variants):<br><span style="font-size: 11px; color: var(--color-text-secondary);">${familyStr}</span>`;
           }
-          compLog(`Preflight PASSED: Foundations verified, plan: 27 icons, 8 component sets, 119 variants.`);
+          compLog(`Preflight PASSED: Foundations verified.`);
+          compLog(`Plan: 27 icons, 8 component sets, ${totalExpectedVariants} total variants.`);
+          compLog(`Inventory breakdown: ${familyStr}`);
         } else {
           if (btnCompImport) btnCompImport.disabled = true;
           if (statusEl) statusEl.innerHTML = '<span style="color: var(--color-error-text); font-weight: 600;">✗ Missing Foundations</span>';
@@ -927,6 +940,10 @@
         if (btnCompDryRun) btnCompDryRun.disabled = false;
         const res = msg.payload;
         compLog(`Import completed: ${res.stats.iconsCreated} icons created, ${res.stats.componentSetsCreated} sets created, ${res.stats.variantsCreated} variants created.`);
+        if (res.summary && res.summary.families) {
+          const executedSummaryStr = res.summary.families.map(f => `${f.name} (${f.variants})`).join(', ');
+          compLog(`Executed component families (${res.summary.variantsCount} variants total): ${executedSummaryStr}`);
+        }
         renderCompAudit(res.auditResult);
       } else if (msg.type === 'COMPONENTS_AUDIT_RESULT') {
         const btnCompAudit = document.getElementById('btnCompAudit');
