@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Airdata Design System — Foundations Import</title>
+  <style>
+    :root {
+      --color-brand-primary: #16610e;
+      --color-brand-hover: #10470a;
+      --color-brand-subtle: #e8f5e5;
+      --color-brand-border: #77c265;
+      --color-surface: #ffffff;
+      --color-background: #f8fafc;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+      --color-border-subtle: #f1f5f9;
+      --color-success-bg: #ecfdf5;
+      --color-success-text: #065f46;
+      --color-success-border: #a7f3d0;
+      --color-warning-bg: #fffbeb;
+      --color-warning-text: #92400e;
+      --color-warning-border: #fde68a;
+      --color-error-bg: #fff1f2;
+      --color-error-text: #9f1239;
+      --color-error-border: #fecdd3;
+      --color-info-bg: #f0f9ff;
+      --color-info-text: #075985;
+      --color-info-border: #bae6fd;
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Consolas', 'SF Mono', monospace;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-text-primary);
+      background-color: var(--color-background);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      background: var(--color-brand-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--color-brand-subtle);
+      color: var(--color-brand-primary);
+      border: 1px solid var(--color-brand-border);
+    }
+
+    .badge.provisional {
+      background: var(--color-warning-bg);
+      color: var(--color-warning-text);
+      border-color: var(--color-warning-border);
+    }
+
+    .badge.dry-run {
+      background: var(--color-info-bg);
+      color: var(--color-info-text);
+      border-color: var(--color-info-border);
+    }
+
+    .badge.pill-gray {
+      background: var(--color-background);
+      color: var(--color-text-secondary);
+      border: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0 16px;
+      gap: 16px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--color-brand-primary);
+      border-bottom-color: var(--color-brand-primary);
+      font-weight: 600;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Preflight Callout */
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .callout.info {
+      background: var(--color-info-bg);
+      border: 1px solid var(--color-info-border);
+      color: var(--color-info-text);
+    }
+
+    .callout.error {
+      background: var(--color-error-bg);
+      border: 1px solid var(--color-error-border);
+      color: var(--color-error-text);
+    }
+
+    .callout.warning {
+      background: var(--color-warning-bg);
+      border: 1px solid var(--color-warning-border);
+      color: var(--color-warning-text);
+    }
+
+    .callout.success {
+      background: var(--color-success-bg);
+      border: 1px solid var(--color-success-border);
+      color: var(--color-success-text);
+    }
+
+    /* Key-Value List */
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .kv-label {
+      color: var(--color-text-secondary);
+    }
+
+    .kv-val {
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .kv-val.code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* Grid summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .metric-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-brand-primary);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: 3px;
+    }
+
+    /* Diagnostic Table */
+    .diag-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    .diag-table th, .diag-table td {
+      padding: 6px 8px;
+      border: 1px solid var(--color-border);
+      text-align: left;
+    }
+
+    .diag-table th {
+      background: var(--color-background);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+
+    .style-chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 8px;
+      background: var(--color-background);
+      border-radius: var(--radius-sm);
+    }
+
+    .check-icon {
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .check-icon.pass {
+      color: var(--color-brand-primary);
+    }
+
+    .check-icon.fail {
+      color: var(--color-error-text);
+    }
+
+    .check-desc {
+      flex: 1;
+      color: var(--color-text-secondary);
+    }
+
+    .check-detail {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Logs */
+    .log-container {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      max-height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-note {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button.btn:hover:not(:disabled) {
+      background: var(--color-background);
+      border-color: #cbd5e1;
+    }
+
+    button.btn.primary {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button.btn.primary:hover:not(:disabled) {
+      background: var(--color-brand-hover);
+      border-color: var(--color-brand-hover);
+    }
+
+    button.btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-wrap">
+      <div class="brand-logo">AD</div>
+      <div>
+        <div class="brand-title">Airdata Design System</div>
+        <div class="brand-subtitle">Foundations Importer (Phase 06A)</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <span class="badge dry-run" id="headerModeBadge">DRY RUN</span>
+      <span class="badge">v0.1.0</span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab-preflight">1. Preflight Plan</button>
+    <button class="tab-btn" data-tab="tab-import">2. Execution & Log</button>
+    <button class="tab-btn" data-tab="tab-audit">3. Document Audit</button>
+    <button class="tab-btn" data-tab="tab-fonts">4. Font Diagnostics</button>
+  </nav>
+
+  <!-- Content Area -->
+  <main class="content-area">
+
+    <!-- TAB 1: PREFLIGHT -->
+    <section class="tab-pane active" id="tab-preflight">
+      <div class="callout info" id="preflightCallout">
+        <div>
+          <strong>Default Mode: DRY RUN</strong><br>
+          Inspecting target Figma file. No variables, collections or styles will be created or altered until you click <strong>Execute Import</strong>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Preflight Environment Check</div>
+        <div class="kv-list">
+          <div class="kv-item">
+            <span class="kv-label">Editor Environment</span>
+            <span class="kv-val" id="envStatus">Figma Design File (Valid)</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Source Fingerprint</span>
+            <span class="kv-val code">864fc7e1057aaeb4...</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Locked Font Contract</span>
+            <span class="kv-val" id="fontStatus">Resolving Segoe UI & Consolas...</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Collision Strategy</span>
+            <span class="kv-val">Skip unmanaged; Reconcile airdata-ds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="fallbackNoticeCard" style="display: none;">
+        <div class="card-title">Font Resolution Notices</div>
+        <div id="fallbackNoticesList" style="font-size: 12px; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 6px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Planned Foundations Import Scope</div>
+        <div class="summary-grid">
+          <div class="metric-box">
+            <div class="metric-num">3</div>
+            <div class="metric-label">Variable Collections (Primitives, Theme, Semantic)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">337</div>
+            <div class="metric-label">Unique Variables (320 Mode Assignments)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">13</div>
+            <div class="metric-label">Typography Text Styles (Segoe UI & Consolas)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">4</div>
+            <div class="metric-label">Elevation Effect Styles (Level 0–3)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Reconciliation Breakdown</div>
+        <div class="kv-list" id="planBreakdown">
+          <div class="kv-item">
+            <span class="kv-label">Collections to Create / Reconcile</span>
+            <span class="kv-val" id="planColl">3 / 0</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Variables to Create / Update</span>
+            <span class="kv-val" id="planVars">337 / 0</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Text Styles to Create / Update</span>
+            <span class="kv-val" id="planText">13 / 0</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Effect Styles to Create / Update</span>
+            <span class="kv-val" id="planEffect">4 / 0</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Pre-existing Unmanaged Collisions</span>
+            <span class="kv-val" id="planCollisions">0 (Safe)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: IMPORT EXECUTION & LOG -->
+    <section class="tab-pane" id="tab-import">
+      <div class="card">
+        <div class="card-title">Import Execution Status</div>
+        <div class="summary-grid">
+          <div class="metric-box">
+            <div class="metric-num" id="statCreated">0</div>
+            <div class="metric-label">Created Objects</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="statReconciled">0</div>
+            <div class="metric-label">Reconciled / Updated</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="statAliases">0</div>
+            <div class="metric-label">Aliases Bound</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="statSkipped">0</div>
+            <div class="metric-label">Skipped (Collisions)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Runtime Log</div>
+        <div class="log-container" id="runtimeLog">Waiting for user command...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DOCUMENT AUDIT -->
+    <section class="tab-pane" id="tab-audit">
+      <div class="callout success" id="auditBanner">
+        <div>
+          <strong>Document Audit</strong><br>
+          Run a post-import read-only verification to audit active document integrity.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Verification Checklist</div>
+        <div class="check-list" id="auditChecklist">
+          <div class="check-item">
+            <span class="check-icon pass">✓</span>
+            <div class="check-desc">
+              <div>Awaiting document audit run</div>
+              <div class="check-detail">Click "Audit Document" below to verify active document.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FONT DIAGNOSTICS -->
+    <section class="tab-pane" id="tab-fonts">
+      <div class="card">
+        <div class="card-title">
+          <span>Segoe UI Diagnostics</span>
+          <span class="badge" id="segoeBadge">Checking...</span>
+        </div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px;">Available font styles in Figma:</div>
+        <div class="style-chip-container" id="segoeStylesList">
+          <span class="badge pill-gray">Scanning...</span>
+        </div>
+        <table class="diag-table" style="margin-top: 10px;">
+          <thead>
+            <tr>
+              <th>Role / Weight</th>
+              <th>Target Style Name</th>
+              <th>Resolved Figma Style</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="segoeMappingTbody">
+            <tr><td colspan="4">Loading diagnostics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Consolas Diagnostics</span>
+          <span class="badge" id="consolasBadge">Checking...</span>
+        </div>
+        <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px;">Available font styles in Figma:</div>
+        <div class="style-chip-container" id="consolasStylesList">
+          <span class="badge pill-gray">Scanning...</span>
+        </div>
+        <table class="diag-table" style="margin-top: 10px;">
+          <thead>
+            <tr>
+              <th>Role / Weight</th>
+              <th>Target Style Name</th>
+              <th>Resolved Figma Style</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="consolasMappingTbody">
+            <tr><td colspan="4">Loading diagnostics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" id="fontErrorCard" style="display: none;">
+        <div class="card-title" style="color: var(--color-error-text);">Font Resolution Blockers</div>
+        <div id="fontErrorDetails" style="font-size: 12px; color: var(--color-error-text);"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Actions -->
+  <footer>
+    <div class="footer-note" id="footerNote">Safe Dry Run Mode Active</div>
+    <div class="btn-group">
+      <button class="btn" id="btnDryRun">Run Dry Run</button>
+      <button class="btn primary" id="btnImport" disabled>Execute Import</button>
+      <button class="btn" id="btnAudit">Audit Document</button>
+    </div>
+  </footer>
+
+  <script>
+    // Tab Switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.getAttribute('data-tab');
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(targetTab).classList.add('active');
+      });
+    });
+
+    function log(message) {
+      const el = document.getElementById('runtimeLog');
+      const time = new Date().toLocaleTimeString();
+      el.textContent += `[${time}] ${message}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    // UI Buttons
+    const btnDryRun = document.getElementById('btnDryRun');
+    const btnImport = document.getElementById('btnImport');
+    const btnAudit = document.getElementById('btnAudit');
+
+    btnDryRun.addEventListener('click', () => {
+      btnDryRun.disabled = true;
+      log('Running preflight dry run...');
+      parent.postMessage({ pluginMessage: { type: 'RUN_PREFLIGHT' } }, '*');
+    });
+
+    btnImport.addEventListener('click', () => {
+      btnImport.disabled = true;
+      btnDryRun.disabled = true;
+      document.querySelector('[data-tab="tab-import"]').click();
+      log('Executing foundations import...');
+      parent.postMessage({ pluginMessage: { type: 'RUN_IMPORT' } }, '*');
+    });
+
+    btnAudit.addEventListener('click', () => {
+      btnAudit.disabled = true;
+      document.querySelector('[data-tab="tab-audit"]').click();
+      log('Executing read-only document audit...');
+      parent.postMessage({ pluginMessage: { type: 'RUN_AUDIT' } }, '*');
+    });
+
+    // Message receiver from code.js
+    window.onmessage = (event) => {
+      const msg = event.data.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'PREFLIGHT_RESULT') {
+        btnDryRun.disabled = false;
+        const res = msg.payload;
+
+        // Fonts Status
+        const fontEl = document.getElementById('fontStatus');
+        if (res.fontCheck.available) {
+          const fallbackCount = res.fontCheck.fallbackNotices ? res.fontCheck.fallbackNotices.length : 0;
+          if (fallbackCount > 0) {
+            fontEl.innerHTML = `<span style="color: var(--color-brand-primary);">Validated</span> (<span style="color: var(--color-warning-text);">${fallbackCount} semantic fallback</span>)`;
+          } else {
+            fontEl.textContent = 'All 13 Styles Validated (Exact Match)';
+            fontEl.style.color = 'var(--color-brand-primary)';
+          }
+        } else {
+          fontEl.textContent = `BLOCKED (${res.fontCheck.missingFonts.length} unresolved)`;
+          fontEl.style.color = 'var(--color-error-text)';
+        }
+
+        // Render Fallback Notices
+        const fallbackCard = document.getElementById('fallbackNoticeCard');
+        const fallbackList = document.getElementById('fallbackNoticesList');
+        if (res.fontCheck.fallbackNotices && res.fontCheck.fallbackNotices.length > 0) {
+          fallbackCard.style.display = 'block';
+          fallbackList.innerHTML = '';
+          res.fontCheck.fallbackNotices.forEach(n => {
+            const div = document.createElement('div');
+            div.style.padding = '6px 8px';
+            div.style.background = 'var(--color-warning-bg)';
+            div.style.border = '1px solid var(--color-warning-border)';
+            div.style.borderRadius = 'var(--radius-sm)';
+            div.innerHTML = `<strong>${n.family}:</strong> Requested weight <strong>${n.requested}</strong> resolved to style <strong>"${n.resolved}"</strong>.<br><span style="font-size: 11px; color: var(--color-text-muted);">${n.reason}</span>`;
+            fallbackList.appendChild(div);
+          });
+        } else {
+          fallbackCard.style.display = 'none';
+        }
+
+        // Render Font Diagnostics Tab
+        if (res.fontCheck.diagnostics) {
+          renderFontDiagnostics(res.fontCheck.diagnostics, res.fontCheck.missingFonts);
+        }
+
+        // Breakdown
+        document.getElementById('planColl').textContent = `${res.plan.collections.create.length} create / ${res.plan.collections.reconcile.length} reconcile`;
+        document.getElementById('planVars').textContent = `${res.plan.variables.create} create / ${res.plan.variables.update} update`;
+        document.getElementById('planText').textContent = `${res.plan.textStyles.create} create / ${res.plan.textStyles.update} update`;
+        document.getElementById('planEffect').textContent = `${res.plan.effectStyles.create} create / ${res.plan.effectStyles.update} update`;
+
+        const collisionCount = res.collisions.length;
+        const collisionEl = document.getElementById('planCollisions');
+        if (collisionCount === 0) {
+          collisionEl.textContent = '0 (Safe)';
+          collisionEl.style.color = 'var(--color-brand-primary)';
+        } else {
+          collisionEl.textContent = `${collisionCount} (Will be skipped)`;
+          collisionEl.style.color = 'var(--color-warning-text)';
+        }
+
+        if (res.readyToImport) {
+          btnImport.disabled = false;
+          document.getElementById('preflightCallout').className = 'callout success';
+          document.getElementById('preflightCallout').innerHTML = '<strong>Preflight Check Passed!</strong> Ready to import 337 variables, 13 text styles, and 4 effect styles. Click <strong>Execute Import</strong> to write.';
+          document.getElementById('footerNote').textContent = 'Preflight PASSED • Ready to write';
+        } else {
+          btnImport.disabled = true;
+          document.getElementById('preflightCallout').className = 'callout error';
+          document.getElementById('preflightCallout').innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}`;
+          document.getElementById('footerNote').textContent = 'Preflight BLOCKED';
+        }
+
+        log(`Preflight complete: ${res.plan.variables.create} variables to create, ${res.plan.variables.update} to update.`);
+      } else if (msg.type === 'IMPORT_PROGRESS') {
+        const p = msg.payload;
+        log(`[Step ${p.current}/${p.total}] ${p.message}`);
+        document.getElementById('footerNote').textContent = p.message;
+      } else if (msg.type === 'IMPORT_RESULT') {
+        btnImport.disabled = false;
+        btnDryRun.disabled = false;
+        const res = msg.payload;
+
+        const totalCreated = res.stats.collections.created + res.stats.variables.created + res.stats.textStyles.created + res.stats.effectStyles.created;
+        const totalReconciled = res.stats.collections.reconciled + res.stats.variables.updated + res.stats.textStyles.updated + res.stats.effectStyles.updated;
+        const totalSkipped = res.stats.collections.skipped + res.stats.variables.skipped + res.stats.textStyles.skipped + res.stats.effectStyles.skipped;
+
+        document.getElementById('statCreated').textContent = totalCreated;
+        document.getElementById('statReconciled').textContent = totalReconciled;
+        document.getElementById('statAliases').textContent = res.stats.aliasesBound;
+        document.getElementById('statSkipped').textContent = totalSkipped;
+
+        log(`Import completed successfully: ${totalCreated} created, ${totalReconciled} updated, ${res.stats.aliasesBound} aliases bound, ${totalSkipped} skipped.`);
+        document.getElementById('headerModeBadge').textContent = 'LIVE SYNCED';
+        document.getElementById('headerModeBadge').className = 'badge';
+
+        // Render audit checklist
+        renderAudit(res.auditResult);
+        document.querySelector('[data-tab="tab-audit"]').click();
+      } else if (msg.type === 'AUDIT_RESULT') {
+        btnAudit.disabled = false;
+        renderAudit(msg.payload);
+      } else if (msg.type === 'ERROR') {
+        log(`ERROR: ${msg.message}`);
+        alert(`Airdata Foundations Error: ${msg.message}`);
+        btnDryRun.disabled = false;
+        btnImport.disabled = false;
+        btnAudit.disabled = false;
+      }
+    };
+
+    function renderFontDiagnostics(diagnostics, missingFonts) {
+      // Segoe UI
+      const segoe = diagnostics['Segoe UI'];
+      const segoeBadge = document.getElementById('segoeBadge');
+      const segoeChips = document.getElementById('segoeStylesList');
+      const segoeTbody = document.getElementById('segoeMappingTbody');
+
+      if (segoe) {
+        segoeBadge.textContent = segoe.isFamilyAvailable ? 'Available' : 'Missing';
+        segoeBadge.className = segoe.isFamilyAvailable ? 'badge' : 'badge provisional';
+
+        segoeChips.innerHTML = '';
+        if (segoe.availableStyles && segoe.availableStyles.length > 0) {
+          segoe.availableStyles.forEach(st => {
+            const span = document.createElement('span');
+            span.className = 'badge pill-gray';
+            span.textContent = st;
+            segoeChips.appendChild(span);
+          });
+        } else {
+          segoeChips.innerHTML = '<span style="color: var(--color-error-text); font-size: 11px;">No font records found</span>';
+        }
+
+        segoeTbody.innerHTML = '';
+        const weightRows = [
+          { weight: 400, role: 'Body / Caption', targetName: 'Regular' },
+          { weight: 500, role: 'Interactive Labels', targetName: 'Medium' },
+          { weight: 600, role: 'Section Headings', targetName: 'Semibold' },
+          { weight: 700, role: 'Display / Page Headings', targetName: 'Bold' }
+        ];
+
+        weightRows.forEach(r => {
+          const mapInfo = segoe.mapping[r.weight] || {};
+          const tr = document.createElement('tr');
+          const statusText = mapInfo.success 
+            ? (mapInfo.resolutionType === 'EXACT' ? '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Exact</span>' : '<span style="color: var(--color-warning-text); font-weight: 600;">⚠ Fallback</span>')
+            : '<span style="color: var(--color-error-text); font-weight: 600;">✗ Failed</span>';
+          
+          tr.innerHTML = `
+            <td><strong>${r.role}</strong> (${r.weight})</td>
+            <td><code>${r.targetName}</code></td>
+            <td><code>Segoe UI ${mapInfo.resolvedStyle || '—'}</code></td>
+            <td>${statusText}</td>
+          `;
+          segoeTbody.appendChild(tr);
+        });
+      }
+
+      // Consolas
+      const consolas = diagnostics['Consolas'];
+      const consolasBadge = document.getElementById('consolasBadge');
+      const consolasChips = document.getElementById('consolasStylesList');
+      const consolasTbody = document.getElementById('consolasMappingTbody');
+
+      if (consolas) {
+        consolasBadge.textContent = consolas.isFamilyAvailable ? 'Available' : 'Missing';
+        consolasBadge.className = consolas.isFamilyAvailable ? 'badge' : 'badge provisional';
+
+        consolasChips.innerHTML = '';
+        if (consolas.availableStyles && consolas.availableStyles.length > 0) {
+          consolas.availableStyles.forEach(st => {
+            const span = document.createElement('span');
+            span.className = 'badge pill-gray';
+            span.textContent = st;
+            consolasChips.appendChild(span);
+          });
+        } else {
+          consolasChips.innerHTML = '<span style="color: var(--color-error-text); font-size: 11px;">No font records found</span>';
+        }
+
+        consolasTbody.innerHTML = '';
+        const mapInfo = consolas.mapping[400] || {};
+        const tr = document.createElement('tr');
+        const statusText = mapInfo.success 
+          ? (mapInfo.resolutionType === 'EXACT' ? '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Exact</span>' : '<span style="color: var(--color-warning-text); font-weight: 600;">⚠ Fallback</span>')
+          : '<span style="color: var(--color-error-text); font-weight: 600;">✗ Failed</span>';
+
+        tr.innerHTML = `
+          <td><strong>Monospace Code</strong> (400)</td>
+          <td><code>Regular</code></td>
+          <td><code>Consolas ${mapInfo.resolvedStyle || '—'}</code></td>
+          <td>${statusText}</td>
+        `;
+        consolasTbody.appendChild(tr);
+      }
+
+      // Missing fonts card
+      const errCard = document.getElementById('fontErrorCard');
+      const errDetails = document.getElementById('fontErrorDetails');
+      if (missingFonts && missingFonts.length > 0) {
+        errCard.style.display = 'block';
+        errDetails.innerHTML = missingFonts.map(m => `<div>• ${m}</div>`).join('');
+      } else {
+        errCard.style.display = 'none';
+      }
+    }
+
+    function renderAudit(audit) {
+      const banner = document.getElementById('auditBanner');
+      if (audit.passed) {
+        banner.className = 'callout success';
+        banner.innerHTML = `<strong>POST-IMPORT AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 3 foundational collections, 337 unique variables, 13 text styles, and 4 effect styles verified in active document.`;
+        document.getElementById('footerNote').textContent = 'Audit PASSED • 100% verified';
+      } else {
+        banner.className = 'callout error';
+        banner.innerHTML = `<strong>POST-IMPORT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source manifests and active Figma document.`;
+        document.getElementById('footerNote').textContent = 'Audit FAILED';
+      }
+
+      const listEl = document.getElementById('auditChecklist');
+      listEl.innerHTML = '';
+      audit.checks.forEach(check => {
+        const item = document.createElement('div');
+        item.className = 'check-item';
+        item.innerHTML = `
+          <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
+          <div class="check-desc">
+            <div><strong>${check.description}</strong></div>
+            <div class="check-detail">${check.details || ''}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
