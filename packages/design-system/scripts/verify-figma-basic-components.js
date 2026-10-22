@@ -179,13 +179,53 @@ class MockVectorNode extends MockBaseNode {
 }
 
 class MockTextNode extends MockBaseNode {
-  constructor(id) {
+  constructor(id, figmaInstance) {
     super(id, 'TEXT');
-    this.characters = '';
+    this._figma = figmaInstance;
+    this._characters = '';
     this.fontSize = 14;
-    this.fontName = { family: 'Segoe UI', style: 'Regular' };
+    // Default initial font created by real Figma Desktop C++ core is unloaded Inter Regular
+    this._fontName = { family: 'Inter', style: 'Regular' };
     this.textStyleId = '';
     this.fills = [];
+  }
+
+  get fontName() {
+    return this._fontName;
+  }
+
+  set fontName(newFont) {
+    if (this._figma && this._figma.loadedFonts) {
+      const currentKey = `${this._fontName.family}::${this._fontName.style}`;
+      if (!this._figma.loadedFonts.has(currentKey)) {
+        throw new Error(`Cannot write to node with unloaded font "${this._fontName.family} ${this._fontName.style}".`);
+      }
+      if (newFont && typeof newFont === 'object' && newFont.family && newFont.style) {
+        const targetKey = `${newFont.family}::${newFont.style}`;
+        if (!this._figma.loadedFonts.has(targetKey)) {
+          throw new Error(`Cannot set fontName to unloaded font "${newFont.family} ${newFont.style}".`);
+        }
+      }
+    }
+    this._fontName = newFont;
+  }
+
+  get characters() {
+    return this._characters;
+  }
+
+  set characters(val) {
+    if (this._figma && this._figma.loadedFonts) {
+      const currentKey = `${this._fontName.family}::${this._fontName.style}`;
+      if (!this._figma.loadedFonts.has(currentKey)) {
+        throw new Error(`in set_characters: Cannot write to node with unloaded font "${this._fontName.family} ${this._fontName.style}".`);
+      }
+    }
+    this._characters = val;
+  }
+
+  getRangeFontName(start, end) {
+    return this._fontName;
   }
 }
 
@@ -260,7 +300,8 @@ const DEFAULT_WINDOWS_AVAILABLE_FONTS = [
   { fontName: { family: 'Segoe UI', style: 'Black' } },
   { fontName: { family: 'Consolas', style: 'Regular' } },
   { fontName: { family: 'Consolas', style: 'Bold' } },
-  { fontName: { family: 'Consolas', style: 'Italic' } }
+  { fontName: { family: 'Consolas', style: 'Italic' } },
+  { fontName: { family: 'Inter', style: 'Regular' } }
 ];
 
 function createMockFigma(options = {}) {
@@ -269,6 +310,7 @@ function createMockFigma(options = {}) {
   const variables = [];
   const textStyles = [];
   const effectStyles = [];
+  const loadedFonts = new Set();
 
   const editorType = options.editorType || 'figma';
   const availableFonts = options.availableFonts || DEFAULT_WINDOWS_AVAILABLE_FONTS;
@@ -280,6 +322,7 @@ function createMockFigma(options = {}) {
     editorType,
     currentPage: rootPage,
     root: { children: [rootPage] },
+    loadedFonts,
     closePlugin: () => {},
     notify: () => {},
     showUI: () => {},
@@ -288,7 +331,18 @@ function createMockFigma(options = {}) {
       onmessage: null
     },
     listAvailableFontsAsync: async () => [...availableFonts],
-    loadFontAsync: async (font) => true,
+    loadFontAsync: async (font) => {
+      if (font && font.family && font.style) {
+        const isAvail = availableFonts.some(
+          f => f.fontName && f.fontName.family.toLowerCase() === font.family.toLowerCase() && f.fontName.style.toLowerCase() === font.style.toLowerCase()
+        ) || (font.family.toLowerCase() === 'inter' && font.style.toLowerCase() === 'regular');
+        if (!isAvail) {
+          throw new Error(`Font "${font.family} ${font.style}" not available in Figma.`);
+        }
+        loadedFonts.add(`${font.family}::${font.style}`);
+      }
+      return true;
+    },
     createFrame: () => new MockFrameNode(`frame_${nextId++}`),
     createComponent: () => {
       const c = new MockComponentNode(`comp_${nextId++}`);
@@ -300,7 +354,7 @@ function createMockFigma(options = {}) {
       rootPage.appendChild(s);
       return s;
     },
-    createText: () => new MockTextNode(`txt_${nextId++}`),
+    createText: () => new MockTextNode(`txt_${nextId++}`, mockFigma),
     createNodeFromSvg: (svgString) => {
       const frame = new MockFrameNode(`svg_frame_${nextId++}`);
       frame.resize(24, 24);
@@ -556,6 +610,55 @@ async function runTests() {
   assert(radiusLgVar && radiusLgVar.resolvedValue === 12, 'Theme Radius / Lg value is 12px (Authoritative locked value, not 8px)');
   assert(radiusFullVar && radiusFullVar.resolvedValue === 9999, 'Theme Radius / Full value is 9999px (Pill shape)');
 
+  // 5D. Real Figma Runtime Font Constraints & Strict Text Node Mock Audit
+  console.log('\n5D. Auditing Real Figma Runtime Font Constraints & Strict Text Node Mock:');
+  const { mockFigma: fontMockEnv } = createMockFigma();
+
+  // 1. Unloaded characters write on fresh createText node strictly throws
+  const freshTextNode = fontMockEnv.createText();
+  assert(freshTextNode.fontName.family === 'Inter' && freshTextNode.fontName.style === 'Regular', 'Fresh text node defaults to Inter Regular');
+  let unloadedCharWriteRejected = false;
+  try {
+    freshTextNode.characters = 'Airdata Design System';
+  } catch (err) {
+    unloadedCharWriteRejected = err.message.includes('Cannot write to node with unloaded font "Inter Regular"');
+  }
+  assert(unloadedCharWriteRejected, 'Writing characters to node with unloaded "Inter Regular" strictly rejected with Figma desktop runtime error');
+
+  // 2. Unloaded fontName reassignment without loading current font strictly throws
+  let unloadedFontReassignRejected = false;
+  try {
+    freshTextNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+  } catch (err) {
+    unloadedFontReassignRejected = err.message.includes('Cannot write to node with unloaded font "Inter Regular"');
+  }
+  assert(unloadedFontReassignRejected, 'Setting fontName while current node font is unloaded strictly rejected');
+
+  // 3. Loading current font and setting to unloaded target font strictly throws
+  await fontMockEnv.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  let unloadedTargetFontRejected = false;
+  try {
+    freshTextNode.fontName = { family: 'Segoe UI', style: 'Bold' };
+  } catch (err) {
+    unloadedTargetFontRejected = err.message.includes('Cannot set fontName to unloaded font "Segoe UI Bold"');
+  }
+  assert(unloadedTargetFontRejected, 'Setting fontName to unloaded target font strictly rejected');
+
+  // 4. Loading both current and target font allows fontName reassignment and characters write
+  await fontMockEnv.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
+  freshTextNode.fontName = { family: 'Segoe UI', style: 'Bold' };
+  freshTextNode.characters = 'Valid Text';
+  assert(freshTextNode.characters === 'Valid Text' && freshTextNode.fontName.style === 'Bold', 'Valid characters write succeeds after font loading and assignment in exact order');
+
+  // 5. Test font fallback: Segoe UI Medium (500) -> Semibold on standard Windows font list
+  global.figma = fontMockEnv;
+  const fontDiagnostics = await pluginModule.checkFonts();
+  assert(fontDiagnostics.available, 'checkFonts reports available === true with standard Windows fonts');
+  const segoeDiag = fontDiagnostics.diagnostics['Segoe UI'];
+  assert(segoeDiag && segoeDiag.mapping['500'], 'Segoe UI weight 500 mapping exists');
+  assert(segoeDiag.mapping['500'].resolvedStyle === 'Semibold', 'Segoe UI Medium (500) accurately resolves to Semibold fallback on standard Windows');
+  assert(segoeDiag.mapping['500'].resolutionType === 'SEMANTIC_FALLBACK', 'Segoe UI Medium (500) resolutionType is SEMANTIC_FALLBACK');
+
   // 6. Mock Runtime Preflight / Dry-Run
   console.log('\n6. Auditing Mock Runtime Preflight / Dry-Run:');
   const { mockFigma: figmaEnv, state: envState } = createMockFigma();
@@ -770,6 +873,37 @@ async function runTests() {
   assert(sigAccentLayer && sigAccentLayer.componentPropertyReferences?.visible, 'Signature Aviation icon accent vector links componentPropertyReferences.visible to Accent property');
   assert(sigAccentLayer && sigAccentLayer.strokes[0]?.boundVariables?.color?.name === 'Brand / Primary', 'Signature icon accent vector stroke bound to Brand / Primary');
 
+  // 7B. Auditing Text Node Typography Fidelity & Loaded State across All 8 Component Sets
+  console.log('\n7B. Auditing Text Node Typography Fidelity & Loaded State across All 8 Component Sets:');
+  const allTextNodes = [];
+  function collectTextNodes(node) {
+    if (!node) return;
+    if (node.type === 'TEXT') {
+      allTextNodes.push(node);
+    }
+    if (node.children && Array.isArray(node.children)) {
+      node.children.forEach(collectTextNodes);
+    }
+  }
+  canvasSets.forEach(collectTextNodes);
+
+  assert(allTextNodes.length > 0, `Found ${allTextNodes.length} native text nodes across all 8 component sets`);
+
+  const allUsingSegoe = allTextNodes.every(t => t.fontName && t.fontName.family === 'Segoe UI');
+  assert(allUsingSegoe, '100% of all text nodes across all 8 component sets use locked "Segoe UI" typography family');
+
+  const zeroUsingInter = allTextNodes.every(t => !t.fontName || t.fontName.family !== 'Inter');
+  assert(zeroUsingInter, 'Zero text nodes remain with default unloaded "Inter" family');
+
+  const allFontsWereLoaded = allTextNodes.every(t => {
+    const key = `${t.fontName.family}::${t.fontName.style}`;
+    return figmaEnv.loadedFonts.has(key);
+  });
+  assert(allFontsWereLoaded, '100% of text node fonts were verified loaded in the runtime before characters assignment');
+
+  const allHaveCharacters = allTextNodes.every(t => typeof t.characters === 'string' && t.characters.length > 0);
+  assert(allHaveCharacters, 'All text nodes have non-empty character content assigned');
+
   // 8. Mock Runtime Idempotency (Run 2)
   console.log('\n8. Auditing Mock Runtime Idempotency (Run 2):');
   const importResult2 = await pluginModule.runComponentsImport();
@@ -792,6 +926,49 @@ async function runTests() {
   await pluginModule.runComponentsImport();
   const userCompStillExists = envState.rootPage.children.some(n => n === userComp);
   assert(userCompStillExists, 'Unmanaged user-created component is preserved untouched');
+
+  // 9B. Auditing Partial-Import Diagnostics & Resilient Retry
+  console.log('\n9B. Auditing Partial-Import Diagnostics & Resilient Retry:');
+  const { mockFigma: failFigmaEnv, state: failEnvState } = createMockFigma();
+  global.figma = failFigmaEnv;
+  await pluginModule.runImport(); // Prereq foundations
+
+  // Monkey patch combineAsVariants on Checkbox to simulate failure
+  const originalCombine = failFigmaEnv.combineAsVariants;
+  let callCount = 0;
+  failFigmaEnv.combineAsVariants = (variants, parent) => {
+    callCount++;
+    if (callCount === 6) { // Fail on Checkbox
+      throw new Error('Simulated network/Figma C++ engine crash on Checkbox component set');
+    }
+    return originalCombine(variants, parent);
+  };
+
+  let failureCaught = false;
+  let failureErrorMessage = '';
+  try {
+    await pluginModule.runComponentsImport();
+  } catch (err) {
+    failureCaught = true;
+    failureErrorMessage = err.message;
+  }
+  assert(failureCaught, 'Component import failure strictly throws without falsely reporting success');
+  assert(failureErrorMessage.includes('[Airdata Component Import Error]'), 'Error message contains standard Airdata Component Import Error prefix');
+  assert(failureErrorMessage.includes('Checkbox'), 'Error diagnostic clearly identifies the exact failed component (Checkbox)');
+  assert(failureErrorMessage.includes('Progress before failure:'), 'Error diagnostic reports progress before failure');
+  assert(failureErrorMessage.includes('Safe to retry'), 'Error diagnostic advises user that retry is safe');
+
+  // Restore and test safe retry without duplicate managed objects
+  failFigmaEnv.combineAsVariants = originalCombine;
+  const retryResult = await pluginModule.runComponentsImport();
+  assert(retryResult.success, 'Retry import after simulated failure completes with success === true');
+  const managedSetsOnCanvas = failEnvState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
+  assert(managedSetsOnCanvas.length === 8, 'Retried import results in exactly 8 managed component sets (No duplicate sets)');
+  const managedIconsOnCanvas = failEnvState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
+  assert(managedIconsOnCanvas.length === 27, 'Retried import results in exactly 27 managed icons (No duplicate icons)');
+
+  // Restore original environment for subsequent steps
+  global.figma = figmaEnv;
 
   // 10. Post-Import Read-Only Document Audit
   console.log('\n10. Auditing Post-Import Read-Only Document Audit:');

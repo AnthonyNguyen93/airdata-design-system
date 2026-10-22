@@ -951,6 +951,7 @@
         renderCompAudit(msg.payload);
       } else if (msg.type === 'ERROR') {
         log(`ERROR: ${msg.message}`);
+        compLog(`ERROR: ${msg.message}`);
         alert(`Airdata Foundations Error: ${msg.message}`);
         btnDryRun.disabled = false;
         btnImport.disabled = false;
@@ -961,6 +962,11 @@
         if (btnCompDryRun) btnCompDryRun.disabled = false;
         if (btnCompImport) btnCompImport.disabled = false;
         if (btnCompAudit) btnCompAudit.disabled = false;
+        const compCallout = document.getElementById('compPreflightCallout');
+        if (compCallout) {
+          compCallout.className = 'callout error';
+          compCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Execute Import to safely retry without duplicating existing items.</span>`;
+        }
       }
     };
 

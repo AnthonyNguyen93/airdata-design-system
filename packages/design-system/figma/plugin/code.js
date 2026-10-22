@@ -11796,26 +11796,58 @@ async function runComponentsImport(progressCallback) {
 
   notify('init', 0, 10, 'Checking prerequisites and loading required fonts...');
 
+  let currentComponent = 'Prerequisites';
+  let currentOperation = 'Font & Foundations Baseline Check';
+
+  const stats = {
+    iconsCreated: 0,
+    iconsReconciled: 0,
+    componentsCreated: 0,
+    componentSetsCreated: 0,
+    variantsCreated: 0
+  };
+
+  try {
   // Check foundations
+  currentComponent = 'Prerequisites';
+  currentOperation = 'Verifying Foundations Baseline';
   const existingCollections = await getExistingCollections();
   const managedCollections = existingCollections.filter(c => isAirdataManaged(c));
   if (managedCollections.length < 3) {
     throw new Error('Foundations baseline not found. Run Foundations Import before importing components.');
   }
 
-  // Load fonts
-  const fontFamilies = [
-    { family: 'Segoe UI', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Semibold' },
-    { family: 'Segoe UI', style: 'Bold' },
-    { family: 'Consolas', style: 'Regular' }
-  ];
-
-  for (const f of fontFamilies) {
-    try {
-      await figma.loadFontAsync(f);
-    } catch (e) {}
+  // Load default font (Inter Regular) so newly created text nodes are never in an unloaded default state
+  currentOperation = 'Loading Default Text Font (Inter Regular)';
+  try {
+    await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  } catch (e) {
+    console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
+
+  // Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
+  currentOperation = 'Resolving and Loading Segoe UI Typography Fonts';
+  const fontCheck = await checkFonts();
+  if (!fontCheck.available) {
+    throw new Error(`Typography fonts not available: ${fontCheck.missingFonts.map(m => m.message).join('; ')}`);
+  }
+
+  // Build style font map from verified resolution
+  const styleFontMap = new Map();
+  for (const s of TEXT_STYLES_DATA.styles) {
+    const resolved = fontCheck.resolvedStylesMap.get(s.id);
+    if (resolved) {
+      styleFontMap.set(s.figmaName, resolved);
+      try {
+        await figma.loadFontAsync(resolved);
+      } catch (e) {}
+    }
+  }
+
+  const resolvedRegularFont = styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
+  const resolvedLabelSmFont = styleFontMap.get('Typography / Label / Sm') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedLabelMdFont = styleFontMap.get('Typography / Label / Md') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedLabelLgFont = styleFontMap.get('Typography / Label / Lg') || { family: 'Segoe UI', style: 'Semibold' };
 
   // Look up cached variables and styles
   const allVariables = await getExistingVariables();
@@ -11831,14 +11863,6 @@ async function runComponentsImport(progressCallback) {
   allEffectStyles.forEach(s => effectStyleMap.set(s.name, s));
 
   const targetPage = figma.currentPage;
-
-  const stats = {
-    iconsCreated: 0,
-    iconsReconciled: 0,
-    componentsCreated: 0,
-    componentSetsCreated: 0,
-    variantsCreated: 0
-  };
 
   // Helper for binding color fills using supported Figma Paint Variable API
   function bindFillColor(node, variable, defaultRgb) {
@@ -11906,9 +11930,99 @@ async function runComponentsImport(progressCallback) {
     node.itemSpacing = spacing || 0;
   }
 
+  // Helper for loading all fonts currently used by a text node (new or existing)
+  async function loadExistingTextNodeFonts(textNode) {
+    if (!textNode || textNode.type !== 'TEXT') return;
+    if (typeof figma.mixed !== 'undefined' && textNode.fontName === figma.mixed) {
+      if (typeof textNode.getRangeFontName === 'function' && textNode.characters && textNode.characters.length > 0) {
+        try {
+          const loadedMap = new Set();
+          for (let i = 0; i < textNode.characters.length; i++) {
+            const rangeFont = textNode.getRangeFontName(i, i + 1);
+            if (rangeFont && typeof rangeFont === 'object' && rangeFont.family && rangeFont.style) {
+              const key = `${rangeFont.family}::${rangeFont.style}`;
+              if (!loadedMap.has(key)) {
+                loadedMap.add(key);
+                await figma.loadFontAsync(rangeFont);
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    } else if (textNode.fontName && typeof textNode.fontName === 'object') {
+      try {
+        await figma.loadFontAsync(textNode.fontName);
+      } catch (e) {}
+    }
+  }
+
+  // Helper for updating existing managed text nodes safely
+  async function safeUpdateTextNode(textNode, characters, options = {}) {
+    if (!textNode || textNode.type !== 'TEXT') return;
+    await loadExistingTextNodeFonts(textNode);
+    if (options.fontName) {
+      await figma.loadFontAsync(options.fontName);
+      textNode.fontName = options.fontName;
+    }
+    if (typeof characters === 'string') {
+      textNode.characters = characters;
+    }
+    if (options.textStyle && options.textStyle.id) {
+      textNode.textStyleId = options.textStyle.id;
+    }
+  }
+
+  // Helper for creating text nodes with guaranteed loaded fonts and exact order
+  async function safeCreateText(parent, options) {
+    const textNode = figma.createText();
+    textNode.name = options.name || 'Text';
+
+    let targetFont = options.fontName;
+    if (!targetFont && options.styleName && styleFontMap.has(options.styleName)) {
+      targetFont = styleFontMap.get(options.styleName);
+    }
+    if (!targetFont) {
+      targetFont = resolvedRegularFont;
+    }
+
+    // 1. Ensure node's initial font (Inter Regular) is loaded before fontName reassignment
+    await loadExistingTextNodeFonts(textNode);
+
+    // 2. Ensure target Segoe UI font is loaded
+    await figma.loadFontAsync(targetFont);
+
+    // 3. Set fontName to Segoe UI BEFORE setting characters
+    textNode.fontName = targetFont;
+
+    if (typeof options.fontSize === 'number') {
+      textNode.fontSize = options.fontSize;
+    }
+
+    // Set characters only after fontName is loaded and assigned
+    textNode.characters = options.characters || '';
+
+    // Bind text style if provided
+    const styleObj = options.textStyle || (options.styleName ? textStyleMap.get(options.styleName) : null);
+    if (styleObj && styleObj.id) {
+      textNode.textStyleId = styleObj.id;
+    }
+
+    if (options.fills) {
+      textNode.fills = options.fills;
+    }
+
+    if (parent && typeof parent.appendChild === 'function') {
+      parent.appendChild(textNode);
+    }
+
+    return textNode;
+  }
+
   // =========================================================================
   // STEP 1: Create 27 Native Vector Icon Components
   // =========================================================================
+  currentComponent = 'Icons';
+  currentOperation = 'Importing 27 native vector icon components';
   notify('icons', 1, 10, 'Importing 27 native vector icon components...');
 
   // Find or create Section on canvas for Icons
@@ -12038,6 +12152,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 2: Button Family (15 variants: 5 variants x 3 sizes)
   // =========================================================================
+  currentComponent = 'Button';
+  currentOperation = 'Building Button component set (15 variants)';
   notify('button', 2, 10, 'Building Button component set (15 variants)...');
   let buttonSet = findExistingSet('Button');
   if (buttonSet) {
@@ -12088,20 +12204,24 @@ async function runComponentsImport(progressCallback) {
       leadingIconSlot.visible = false;
       c.appendChild(leadingIconSlot);
 
-      // Text label
-      const txt = figma.createText();
-      txt.name = 'Label';
-      txt.characters = 'Button';
-      txt.fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 14;
-      const textStyle = textStyleMap.get(size === 'sm' ? 'Typography / Label / Sm' : size === 'lg' ? 'Typography / Label / Lg' : 'Typography / Label / Md');
-      if (textStyle) txt.textStyleId = textStyle.id;
-      if (variant === 'primary' || variant === 'danger') {
-        txt.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
-      } else {
+      // Text label created with guaranteed Segoe UI font loading and assignment order
+      const textStyleName = size === 'sm' ? 'Typography / Label / Sm' : size === 'lg' ? 'Typography / Label / Lg' : 'Typography / Label / Md';
+      const targetFont = size === 'sm' ? resolvedLabelSmFont : size === 'lg' ? resolvedLabelLgFont : resolvedLabelMdFont;
+      const textStyle = textStyleMap.get(textStyleName);
+
+      const txt = await safeCreateText(c, {
+        name: 'Label',
+        characters: 'Button',
+        fontSize: size === 'sm' ? 13 : size === 'lg' ? 16 : 14,
+        fontName: targetFont,
+        textStyle: textStyle,
+        fills: (variant === 'primary' || variant === 'danger') ? [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }] : undefined
+      });
+
+      if (variant !== 'primary' && variant !== 'danger') {
         const textVar = varMap.get('Semantic / Color / Text / Primary');
         bindFillColor(txt, textVar, { r: 0.06, g: 0.09, b: 0.16 });
       }
-      c.appendChild(txt);
 
       // Trailing icon slot frame
       const trailingIconSlot = figma.createFrame();
@@ -12155,6 +12275,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 3: IconButton Family (15 variants: 5 variants x 3 sizes)
   // =========================================================================
+  currentComponent = 'IconButton';
+  currentOperation = 'Building IconButton component set (15 variants)';
   notify('iconButton', 3, 10, 'Building IconButton component set (15 variants)...');
   let iconButtonSet = findExistingSet('IconButton');
   if (iconButtonSet) {
@@ -12226,6 +12348,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 4: Input Family (8 representative variants)
   // =========================================================================
+  currentComponent = 'Input';
+  currentOperation = 'Building Input component set (8 structural composition variants)';
   notify('input', 4, 10, 'Building Input component set (8 structural composition variants)...');
   let inputSet = findExistingSet('Input');
   if (inputSet) {
@@ -12255,14 +12379,15 @@ async function runComponentsImport(progressCallback) {
     c.resize(260, 68);
     setupAutoLayout(c, 'VERTICAL', 0, 0, 4, 'MIN');
 
-    // Label
-    const lbl = figma.createText();
-    lbl.name = 'LabelText';
-    lbl.characters = 'Email Address';
-    lbl.fontSize = 13;
+    // Label created with guaranteed Segoe UI font loading and assignment order
     const labelStyle = textStyleMap.get('Typography / Label / Md');
-    if (labelStyle) lbl.textStyleId = labelStyle.id;
-    c.appendChild(lbl);
+    await safeCreateText(c, {
+      name: 'LabelText',
+      characters: 'Email Address',
+      fontSize: 13,
+      fontName: resolvedLabelMdFont,
+      textStyle: labelStyle
+    });
 
     // Box
     const box = figma.createFrame();
@@ -12275,11 +12400,14 @@ async function runComponentsImport(progressCallback) {
     const activeBorderVar = def.error ? borderErrorVar : def.state === 'focus' ? focusVar : borderDefaultVar;
     bindStrokeColor(box, activeBorderVar);
 
-    const val = figma.createText();
-    val.name = 'Placeholder';
-    val.characters = 'user@airdata.aero';
-    val.fontSize = 14;
-    box.appendChild(val);
+    const bodyStyle = textStyleMap.get('Typography / Body / Md');
+    await safeCreateText(box, {
+      name: 'Placeholder',
+      characters: 'user@airdata.aero',
+      fontSize: 14,
+      fontName: resolvedRegularFont,
+      textStyle: bodyStyle
+    });
     c.appendChild(box);
 
     setAirdataOwnership(c, 'Input', c.name, 'variant');
@@ -12332,6 +12460,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 5: Textarea Family (9 representative variants)
   // =========================================================================
+  currentComponent = 'Textarea';
+  currentOperation = 'Building Textarea component set (9 structural composition variants)';
   notify('textarea', 5, 10, 'Building Textarea component set (9 structural composition variants)...');
   let textareaSet = findExistingSet('Textarea');
   if (textareaSet) {
@@ -12361,10 +12491,14 @@ async function runComponentsImport(progressCallback) {
     c.resize(280, 110);
     setupAutoLayout(c, 'VERTICAL', 0, 0, 4, 'MIN');
 
-    const lbl = figma.createText();
-    lbl.name = 'LabelText';
-    lbl.characters = 'Flight Notes';
-    c.appendChild(lbl);
+    const labelStyle = textStyleMap.get('Typography / Label / Md');
+    await safeCreateText(c, {
+      name: 'LabelText',
+      characters: 'Flight Notes',
+      fontSize: 13,
+      fontName: resolvedLabelMdFont,
+      textStyle: labelStyle
+    });
 
     const box = figma.createFrame();
     box.name = 'TextareaBox';
@@ -12376,10 +12510,14 @@ async function runComponentsImport(progressCallback) {
     const activeBorderVar = def.error ? borderErrorVar : def.state === 'focus' ? focusVar : borderDefaultVar;
     bindStrokeColor(box, activeBorderVar);
 
-    const val = figma.createText();
-    val.name = 'Placeholder';
-    val.characters = 'Enter flight remarks...';
-    box.appendChild(val);
+    const bodyStyle = textStyleMap.get('Typography / Body / Md');
+    await safeCreateText(box, {
+      name: 'Placeholder',
+      characters: 'Enter flight remarks...',
+      fontSize: 14,
+      fontName: resolvedRegularFont,
+      textStyle: bodyStyle
+    });
     c.appendChild(box);
 
     setAirdataOwnership(c, 'Textarea', c.name, 'variant');
@@ -12431,7 +12569,9 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 6: Badge Family (36 variants)
   // =========================================================================
-  notify('badge', 6, 10, 'Building Badge component set (36 variants)...');
+  currentComponent = 'Badge';
+  currentOperation = 'Building Badge component set (36 variants)';
+  notify('badge', 6, 10, 'Building Badge component set (36 variants: 6 tones x 3 appearances x 2 sizes)...');
   let badgeSet = findExistingSet('Badge');
   if (badgeSet) {
     stats.componentSetsReconciled = (stats.componentSetsReconciled || 0) + 1;
@@ -12481,16 +12621,17 @@ async function runComponentsImport(progressCallback) {
         ico.resize(size === 'sm' ? 12 : 14, size === 'sm' ? 12 : 14);
         c.appendChild(ico);
 
-        const lbl = figma.createText();
-        lbl.name = 'Label';
-        lbl.characters = 'Active';
-        lbl.fontSize = size === 'sm' ? 12 : 13;
-        const style = textStyleMap.get(size === 'sm' ? 'Typography / Label / Sm' : 'Typography / Label / Md');
-        if (style) lbl.textStyleId = style.id;
-        if (appearance === 'solid') {
-          lbl.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
-        }
-        c.appendChild(lbl);
+        const badgeStyleName = size === 'sm' ? 'Typography / Label / Sm' : 'Typography / Label / Md';
+        const badgeFont = size === 'sm' ? resolvedLabelSmFont : resolvedLabelMdFont;
+        const badgeStyle = textStyleMap.get(badgeStyleName);
+        await safeCreateText(c, {
+          name: 'Label',
+          characters: 'Active',
+          fontSize: size === 'sm' ? 12 : 13,
+          fontName: badgeFont,
+          textStyle: badgeStyle,
+          fills: appearance === 'solid' ? [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }] : undefined
+        });
 
         setAirdataOwnership(c, 'Badge', c.name, 'variant');
         badgeVariants.push(c);
@@ -12529,6 +12670,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 7: Checkbox Family (12 variants)
   // =========================================================================
+  currentComponent = 'Checkbox';
+  currentOperation = 'Building Checkbox component set (12 variants)';
   notify('checkbox', 7, 10, 'Building Checkbox component set (12 variants)...');
   let checkboxSet = findExistingSet('Checkbox');
   if (checkboxSet) {
@@ -12560,11 +12703,16 @@ async function runComponentsImport(progressCallback) {
       bindStrokeColor(box, state === 'focus' ? focusVar : borderDefaultVar);
       c.appendChild(box);
 
-      const lbl = figma.createText();
-      lbl.name = 'LabelText';
-      lbl.characters = 'Confirm pre-flight checklist';
-      lbl.fontSize = 14;
-      c.appendChild(lbl);
+      const bodyStyle = textStyleMap.get('Typography / Body / Md');
+      const lbl = await safeCreateText(c, {
+        name: 'LabelText',
+        characters: 'Confirm pre-flight checklist',
+        fontSize: 14,
+        fontName: resolvedRegularFont,
+        textStyle: bodyStyle
+      });
+      const textVar = varMap.get('Semantic / Color / Text / Primary');
+      bindFillColor(lbl, textVar, { r: 0.06, g: 0.09, b: 0.16 });
 
       setAirdataOwnership(c, 'Checkbox', c.name, 'variant');
       checkboxVariants.push(c);
@@ -12609,6 +12757,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 8: Radio Family (12 variants)
   // =========================================================================
+  currentComponent = 'Radio';
+  currentOperation = 'Building Radio component set (12 variants)';
   notify('radio', 8, 10, 'Building Radio component set (12 variants)...');
   let radioSet = findExistingSet('Radio');
   if (radioSet) {
@@ -12640,11 +12790,16 @@ async function runComponentsImport(progressCallback) {
       bindStrokeColor(ring, state === 'focus' ? focusVar : borderDefaultVar);
       c.appendChild(ring);
 
-      const lbl = figma.createText();
-      lbl.name = 'LabelText';
-      lbl.characters = 'IFR Flight Plan';
-      lbl.fontSize = 14;
-      c.appendChild(lbl);
+      const bodyStyle = textStyleMap.get('Typography / Body / Md');
+      const lbl = await safeCreateText(c, {
+        name: 'LabelText',
+        characters: 'IFR Flight Plan',
+        fontSize: 14,
+        fontName: resolvedRegularFont,
+        textStyle: bodyStyle
+      });
+      const textVar = varMap.get('Semantic / Color / Text / Primary');
+      bindFillColor(lbl, textVar, { r: 0.06, g: 0.09, b: 0.16 });
 
       setAirdataOwnership(c, 'Radio', c.name, 'variant');
       radioVariants.push(c);
@@ -12687,6 +12842,8 @@ async function runComponentsImport(progressCallback) {
   // =========================================================================
   // STEP 9: Switch Family (12 variants)
   // =========================================================================
+  currentComponent = 'Switch';
+  currentOperation = 'Building Switch component set (12 variants)';
   notify('switch', 9, 10, 'Building Switch component set (12 variants)...');
   let switchSet = findExistingSet('Switch');
   if (switchSet) {
@@ -12716,11 +12873,16 @@ async function runComponentsImport(progressCallback) {
       bindFillColor(track, borderDefaultVar, { r: 0.8, g: 0.8, b: 0.8 });
       c.appendChild(track);
 
-      const lbl = figma.createText();
-      lbl.name = 'LabelText';
-      lbl.characters = 'Live ADS-B Broadcast';
-      lbl.fontSize = 14;
-      c.appendChild(lbl);
+      const bodyStyle = textStyleMap.get('Typography / Body / Md');
+      const lbl = await safeCreateText(c, {
+        name: 'LabelText',
+        characters: 'Live ADS-B Broadcast',
+        fontSize: 14,
+        fontName: resolvedRegularFont,
+        textStyle: bodyStyle
+      });
+      const textVar = varMap.get('Semantic / Color / Text / Primary');
+      bindFillColor(lbl, textVar, { r: 0.06, g: 0.09, b: 0.16 });
 
       setAirdataOwnership(c, 'Switch', c.name, 'variant');
       switchVariants.push(c);
@@ -12780,6 +12942,11 @@ async function runComponentsImport(progressCallback) {
       families: familiesSummary
     }
   };
+  } catch (err) {
+    const errorDetails = `[Airdata Component Import Error] Failed at component "${currentComponent}" during "${currentOperation}": ${err.message}. Progress before failure: ${stats.iconsCreated} icons created (${stats.iconsReconciled} reconciled), ${stats.componentSetsCreated} sets created (${stats.variantsCreated} variants). Safe to retry.`;
+    console.error(errorDetails);
+    throw new Error(errorDetails);
+  }
 }
 
 /**
