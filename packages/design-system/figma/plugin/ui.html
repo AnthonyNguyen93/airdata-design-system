@@ -655,7 +655,7 @@
       <div class="callout info" id="compPreflightCallout">
         <div>
           <strong>Phase 06B.1: Real Figma Icons & Basic Components</strong><br>
-          Extend your Figma file with 27 real editable vector icons and 8 basic component families (239 variants) with Auto Layout, text properties, and token bindings.
+          Extend your Figma file with 27 real editable vector icons and 8 basic component families (119 variants) with Auto Layout, text properties, and token bindings.
         </div>
       </div>
 
@@ -689,8 +689,8 @@
             <div class="metric-label">Component Sets</div>
           </div>
           <div class="metric-box">
-            <div class="metric-num">239</div>
-            <div class="metric-label">Total Variants (All ≤ 120)</div>
+            <div class="metric-num">119</div>
+            <div class="metric-label">Total Variants (Rationalized ≤ 120)</div>
           </div>
           <div class="metric-box">
             <div class="metric-num">320</div>
@@ -905,9 +905,9 @@
           if (statusEl) statusEl.innerHTML = '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Validated (3 collections, 337 variables)</span>';
           if (callout) {
             callout.className = 'callout success';
-            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations prerequisite verified. Ready to create 27 icon components and 8 component sets (239 variants).`;
+            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations prerequisite verified. Ready to create 27 icon components and 8 component sets (119 variants).`;
           }
-          compLog(`Preflight PASSED: Foundations verified, plan: 27 icons, 8 component sets, 239 variants.`);
+          compLog(`Preflight PASSED: Foundations verified, plan: 27 icons, 8 component sets, 119 variants.`);
         } else {
           if (btnCompImport) btnCompImport.disabled = true;
           if (statusEl) statusEl.innerHTML = '<span style="color: var(--color-error-text); font-weight: 600;">✗ Missing Foundations</span>';
@@ -1013,7 +1013,7 @@
       if (callout) {
         if (audit.passed) {
           callout.className = 'callout success';
-          callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 27 icons and 8 basic component sets (239 variants) verified on canvas.`;
+          callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 27 icons and 8 basic component sets (119 variants) verified on canvas.`;
         } else {
           callout.className = 'callout error';
           callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;

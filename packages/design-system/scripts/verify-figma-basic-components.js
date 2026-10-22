@@ -86,6 +86,7 @@ class MockBaseNode extends MockPluginDataStore {
     this.parent = null;
     this.children = [];
     this.boundVariables = {};
+    this.componentPropertyReferences = {};
   }
   resize(w, h) {
     this.width = w;
@@ -108,6 +109,18 @@ class MockBaseNode extends MockPluginDataStore {
     }
   }
   setBoundVariable(field, variable) {
+    const supportedNodeFields = [
+      'topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius', 'cornerRadius',
+      'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing', 'counterAxisSpacing',
+      'width', 'height', 'minWidth', 'maxWidth', 'minHeight', 'maxHeight',
+      'opacity', 'strokeWeight', 'strokeMiterLimit', 'visible', 'componentPropertyReferences'
+    ];
+    if (field === 'fills' || field === 'strokes') {
+      throw new Error(`[Figma API Violation] Unsupported node variable binding field: "${field}". Figma Plugin API requires setBoundVariableForPaint(paint, "color", variable) on individual paint objects.`);
+    }
+    if (!supportedNodeFields.includes(field)) {
+      throw new Error(`[Figma API Violation] Unsupported node setBoundVariable field: "${field}". Supported fields are: ${supportedNodeFields.join(', ')}`);
+    }
     this.boundVariables[field] = variable;
   }
 }
@@ -137,8 +150,9 @@ class MockComponentNode extends MockFrameNode {
     this.componentPropertyDefinitions = {};
   }
   addComponentProperty(name, type, defaultValue, options) {
-    this.componentPropertyDefinitions[name] = { type, defaultValue, options };
-    return `${name}#prop`;
+    const propKey = `${name}#propKey_${Math.random().toString(36).substr(2, 6)}`;
+    this.componentPropertyDefinitions[name] = { type, defaultValue, options, propKey };
+    return propKey;
   }
 }
 
@@ -148,8 +162,9 @@ class MockComponentSetNode extends MockBaseNode {
     this.componentPropertyDefinitions = {};
   }
   addComponentProperty(name, type, defaultValue, options) {
-    this.componentPropertyDefinitions[name] = { type, defaultValue, options };
-    return `${name}#prop`;
+    const propKey = `${name}#propKey_${Math.random().toString(36).substr(2, 6)}`;
+    this.componentPropertyDefinitions[name] = { type, defaultValue, options, propKey };
+    return propKey;
   }
 }
 
@@ -327,7 +342,19 @@ function createMockFigma(options = {}) {
         variables.push(v);
         return v;
       },
-      createVariableAlias: (targetVar) => ({ type: 'VARIABLE_ALIAS', id: targetVar.id })
+      createVariableAlias: (targetVar) => ({ type: 'VARIABLE_ALIAS', id: targetVar.id }),
+      setBoundVariableForPaint: (paint, property, variable) => {
+        if (property !== 'color') {
+          throw new Error(`[Figma API Violation] Unsupported property "${property}" in setBoundVariableForPaint. Only "color" is supported.`);
+        }
+        return {
+          ...paint,
+          boundVariables: {
+            ...(paint.boundVariables || {}),
+            color: { type: 'VARIABLE_ALIAS', id: variable.id, name: variable.name }
+          }
+        };
+      }
     },
     createTextStyle: () => {
       const s = new MockTextStyle(`txt_style_${nextId++}`);
@@ -430,8 +457,8 @@ async function runTests() {
   // 4. Variant Bounds & Explosion Control
   console.log('\n4. Auditing Variant Bounds & Explosion Control:');
   const expectedVariantCounts = {
-    Button: 75,
-    IconButton: 75,
+    Button: 15,
+    IconButton: 15,
     Input: 8,
     Textarea: 9,
     Badge: 36,
@@ -450,7 +477,7 @@ async function runTests() {
     assert(vCount === expectedVariantCounts[comp.componentName], `${comp.componentName} variant count is exactly ${expectedVariantCounts[comp.componentName]} (found: ${vCount})`);
   });
 
-  assert(totalVariants === 239, `Total basic component variants count is exactly 239 (found: ${totalVariants})`);
+  assert(totalVariants === 119, `Total basic component variants count is exactly 119 (found: ${totalVariants})`);
   assert(allWithinLimit, 'All component sets conform to Variant Explosion Rule (<= 120 variants per set)');
 
   // 5. Component Token & Style Bindings
@@ -460,6 +487,74 @@ async function runTests() {
     totalBindings += comp.bindingsCount;
   });
   assert(totalBindings === 320, `Total scoped component token bindings is 320 (found: ${totalBindings})`);
+
+  // 5B. Real Figma Variable Binding API Guard & Paint Binding Verification
+  console.log('\n5B. Auditing Real Figma Variable Binding API Guard & Paint Binding Verification:');
+  const testNode = new MockBaseNode('test_node', 'FRAME');
+  const dummyVar = new MockVariable('dummy_var', 'Theme / Color / Brand', 'coll_1', 'COLOR');
+
+  // Verify unsupported node binding fields are rejected with Figma API violation
+  let fillsRejected = false;
+  try {
+    testNode.setBoundVariable('fills', dummyVar);
+  } catch (err) {
+    fillsRejected = err.message.includes('[Figma API Violation]');
+  }
+  assert(fillsRejected, 'node.setBoundVariable("fills", var) strictly rejected with [Figma API Violation]');
+
+  let strokesRejected = false;
+  try {
+    testNode.setBoundVariable('strokes', dummyVar);
+  } catch (err) {
+    strokesRejected = err.message.includes('[Figma API Violation]');
+  }
+  assert(strokesRejected, 'node.setBoundVariable("strokes", var) strictly rejected with [Figma API Violation]');
+
+  let invalidFieldRejected = false;
+  try {
+    testNode.setBoundVariable('unsupportedProperty', dummyVar);
+  } catch (err) {
+    invalidFieldRejected = err.message.includes('[Figma API Violation]');
+  }
+  assert(invalidFieldRejected, 'node.setBoundVariable with unknown property strictly rejected with [Figma API Violation]');
+
+  // Verify supported numeric/layout fields are accepted
+  testNode.setBoundVariable('topLeftRadius', dummyVar);
+  testNode.setBoundVariable('itemSpacing', dummyVar);
+  assert(testNode.boundVariables.topLeftRadius === dummyVar, 'Supported node.setBoundVariable("topLeftRadius", var) accepted');
+  assert(testNode.boundVariables.itemSpacing === dummyVar, 'Supported node.setBoundVariable("itemSpacing", var) accepted');
+
+  // Verify Figma Paint Variable API
+  const basePaint = { type: 'SOLID', color: { r: 0.1, g: 0.5, b: 0.9 } };
+  const mockFigmaVariables = createMockFigma().mockFigma.variables;
+  const boundPaint = mockFigmaVariables.setBoundVariableForPaint(basePaint, 'color', dummyVar);
+  assert(boundPaint && boundPaint.boundVariables?.color?.id === dummyVar.id, 'figma.variables.setBoundVariableForPaint(paint, "color", var) produces valid paint variable alias');
+
+  let invalidPaintPropRejected = false;
+  try {
+    mockFigmaVariables.setBoundVariableForPaint(basePaint, 'opacity', dummyVar);
+  } catch (err) {
+    invalidPaintPropRejected = err.message.includes('[Figma API Violation]');
+  }
+  assert(invalidPaintPropRejected, 'figma.variables.setBoundVariableForPaint with non-color property strictly rejected');
+
+  // 5C. Radius Source Fidelity Audit (Theme Tokens & 06A Variable Identity)
+  console.log('\n5C. Auditing Radius Source Fidelity (Theme Tokens & 06A Variable Identity):');
+  const variablesData = JSON.parse(fs.readFileSync(path.join(FOUNDATIONS_DIR, 'variables.json'), 'utf8'));
+  const themeCollDef = variablesData.collections.find(c => c.name === 'DS / Theme');
+  assert(Boolean(themeCollDef), 'DS / Theme collection exists in foundations manifest');
+
+  const radiusNoneVar = themeCollDef.variables.find(v => v.figmaName === 'Radius / None');
+  const radiusSmVar = themeCollDef.variables.find(v => v.figmaName === 'Radius / Sm');
+  const radiusMdVar = themeCollDef.variables.find(v => v.figmaName === 'Radius / Md');
+  const radiusLgVar = themeCollDef.variables.find(v => v.figmaName === 'Radius / Lg');
+  const radiusFullVar = themeCollDef.variables.find(v => v.figmaName === 'Radius / Full');
+
+  assert(radiusNoneVar && radiusNoneVar.resolvedValue === 0, 'Theme Radius / None value is 0px');
+  assert(radiusSmVar && radiusSmVar.resolvedValue === 4, 'Theme Radius / Sm value is 4px');
+  assert(radiusMdVar && radiusMdVar.resolvedValue === 8, 'Theme Radius / Md value is 8px (Authoritative locked value, not 6px)');
+  assert(radiusLgVar && radiusLgVar.resolvedValue === 12, 'Theme Radius / Lg value is 12px (Authoritative locked value, not 8px)');
+  assert(radiusFullVar && radiusFullVar.resolvedValue === 9999, 'Theme Radius / Full value is 9999px (Pill shape)');
 
   // 6. Mock Runtime Preflight / Dry-Run
   console.log('\n6. Auditing Mock Runtime Preflight / Dry-Run:');
@@ -480,7 +575,7 @@ async function runTests() {
   assert(preflightReady.readyToImport, 'Preflight passes cleanly when foundations are present');
   assert(preflightReady.plan.icons.count === 27, 'Preflight plans to create 27 icon components');
   assert(preflightReady.plan.components.count === 8, 'Preflight plans to create 8 component sets');
-  assert(preflightReady.plan.components.variantCount === 239, 'Preflight plans 239 total component variants');
+  assert(preflightReady.plan.components.variantCount === 119, 'Preflight plans 119 total component variants');
 
   // Confirm zero canvas mutations in dry run
   const initialCanvasChildren = envState.rootPage.children.length;
@@ -492,7 +587,7 @@ async function runTests() {
   assert(importResult1.success, 'Components Import Run 1 completes with success === true');
   assert(importResult1.stats.iconsCreated === 27, '27 icon components created');
   assert(importResult1.stats.componentSetsCreated === 8, '8 component sets created');
-  assert(importResult1.stats.variantsCreated === 239, '239 component variants created');
+  assert(importResult1.stats.variantsCreated === 119, '119 component variants created');
 
   // Verify created icon components on canvas
   const canvasIcons = envState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
@@ -502,31 +597,107 @@ async function runTests() {
   const canvasSets = envState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
   assert(canvasSets.length === 8, `Document contains exactly 8 managed component sets (found: ${canvasSets.length})`);
 
-  // Verify Button Component Set
+  // Verify Button Component Set & Property Reference Linking
   const buttonSet = canvasSets.find(s => s.name === 'Button');
-  assert(buttonSet && buttonSet.children.length === 75, 'Button component set contains exactly 75 variants');
+  assert(buttonSet && buttonSet.children.length === 15, 'Button component set contains exactly 15 rationalized variants (5 variants x 3 sizes)');
   assert(buttonSet && buttonSet.componentPropertyDefinitions.Label, 'Button exposes "Label" text property');
+  assert(buttonSet && buttonSet.componentPropertyDefinitions.HasLeadingIcon, 'Button exposes "HasLeadingIcon" boolean property');
+  assert(buttonSet && buttonSet.componentPropertyDefinitions.HasTrailingIcon, 'Button exposes "HasTrailingIcon" boolean property');
+  assert(buttonSet && buttonSet.componentPropertyDefinitions.Disabled, 'Button exposes "Disabled" boolean property');
   assert(buttonSet && buttonSet.componentPropertyDefinitions.Loading, 'Button exposes "Loading" boolean property');
 
-  // Verify Badge Component Set
+  // Verify Button Component Property Reference Linking on child layers
+  const sampleButton = buttonSet.children[0];
+  const btnLabelChild = sampleButton.children.find(c => c.name === 'Label');
+  const btnLeadingChild = sampleButton.children.find(c => c.name === 'LeadingIcon');
+  const btnTrailingChild = sampleButton.children.find(c => c.name === 'TrailingIcon');
+  assert(btnLabelChild && btnLabelChild.componentPropertyReferences?.characters, 'Button Label child links componentPropertyReferences.characters to Label property');
+  assert(btnLeadingChild && btnLeadingChild.componentPropertyReferences?.visible, 'Button LeadingIcon child links componentPropertyReferences.visible to HasLeadingIcon property');
+  assert(btnTrailingChild && btnTrailingChild.componentPropertyReferences?.visible, 'Button TrailingIcon child links componentPropertyReferences.visible to HasTrailingIcon property');
+
+  // Verify Button Radius Fidelity across sizes
+  const btnSm = buttonSet.children.find(c => c.name.includes('Size=sm'));
+  const btnMd = buttonSet.children.find(c => c.name.includes('Size=md'));
+  const btnLg = buttonSet.children.find(c => c.name.includes('Size=lg'));
+  assert(btnSm && btnSm.cornerRadius === 4 && btnSm.boundVariables?.topLeftRadius?.name === 'Radius / Sm', 'Button sm variant cornerRadius is 4px bound to Radius / Sm');
+  assert(btnMd && btnMd.cornerRadius === 8 && btnMd.boundVariables?.topLeftRadius?.name === 'Radius / Md', 'Button md variant cornerRadius is 8px bound to Radius / Md');
+  assert(btnLg && btnLg.cornerRadius === 12 && btnLg.boundVariables?.topLeftRadius?.name === 'Radius / Lg', 'Button lg variant cornerRadius is 12px bound to Radius / Lg');
+
+  // Verify Button Paint Variable Bindings
+  const btnPrimary = buttonSet.children.find(c => c.name.includes('Variant=primary'));
+  assert(btnPrimary && btnPrimary.fills[0]?.boundVariables?.color?.name === 'Brand / Primary', 'Button primary variant fill bound to Brand / Primary paint variable');
+
+  // Verify IconButton Component Set
+  const iconButtonSet = canvasSets.find(s => s.name === 'IconButton');
+  assert(iconButtonSet && iconButtonSet.children.length === 15, 'IconButton component set contains exactly 15 rationalized variants (5 variants x 3 sizes)');
+  assert(iconButtonSet && iconButtonSet.componentPropertyDefinitions.AriaLabel, 'IconButton exposes "AriaLabel" text property');
+  assert(iconButtonSet && iconButtonSet.componentPropertyDefinitions.Disabled, 'IconButton exposes "Disabled" boolean property');
+  assert(iconButtonSet && iconButtonSet.componentPropertyDefinitions.Loading, 'IconButton exposes "Loading" boolean property');
+
+  // Verify Input Component Set & Radius / Property References
+  const inputSet = canvasSets.find(s => s.name === 'Input');
+  assert(inputSet && inputSet.children.length === 8, 'Input component set contains exactly 8 variants');
+  const sampleInput = inputSet.children[0];
+  const inputContainer = sampleInput.children.find(c => c.name === 'InputBox');
+  assert(inputContainer && inputContainer.cornerRadius === 8 && inputContainer.boundVariables?.topLeftRadius?.name === 'Radius / Md', 'InputBox cornerRadius is 8px bound to Radius / Md');
+  const inputLblChild = sampleInput.children.find(c => c.name === 'LabelText');
+  assert(inputLblChild && inputLblChild.componentPropertyReferences?.characters, 'Input LabelText child links componentPropertyReferences.characters');
+
+  // Verify Textarea Component Set & Radius
+  const textareaSet = canvasSets.find(s => s.name === 'Textarea');
+  assert(textareaSet && textareaSet.children.length === 9, 'Textarea component set contains exactly 9 variants');
+  const sampleTextarea = textareaSet.children[0];
+  const textareaContainer = sampleTextarea.children.find(c => c.name === 'TextareaBox');
+  assert(textareaContainer && textareaContainer.cornerRadius === 8 && textareaContainer.boundVariables?.topLeftRadius?.name === 'Radius / Md', 'TextareaBox cornerRadius is 8px bound to Radius / Md');
+
+  // Verify Badge Component Set & Full Radius
   const badgeSet = canvasSets.find(s => s.name === 'Badge');
   assert(badgeSet && badgeSet.children.length === 36, 'Badge component set contains exactly 36 variants');
   assert(badgeSet && badgeSet.componentPropertyDefinitions.Label, 'Badge exposes "Label" text property');
+  const sampleBadge = badgeSet.children[0];
+  assert(sampleBadge && sampleBadge.cornerRadius === 9999 && sampleBadge.boundVariables?.topLeftRadius?.name === 'Radius / Full', 'Badge cornerRadius is 9999px bound to Radius / Full');
+  const badgeLabelChild = sampleBadge.children.find(c => c.name === 'Label');
+  assert(badgeLabelChild && badgeLabelChild.componentPropertyReferences?.characters, 'Badge Label child links componentPropertyReferences.characters');
 
-  // Verify Checkbox Component Set
+  // Verify Checkbox Component Set & Sm Radius
   const checkboxSet = canvasSets.find(s => s.name === 'Checkbox');
   assert(checkboxSet && checkboxSet.children.length === 12, 'Checkbox component set contains exactly 12 variants');
   assert(checkboxSet && checkboxSet.componentPropertyDefinitions.Checked, 'Checkbox exposes "Checked" boolean property');
+  const sampleCheckbox = checkboxSet.children[0];
+  const chkBox = sampleCheckbox.children.find(c => c.name === 'ControlBox');
+  assert(chkBox && chkBox.cornerRadius === 4 && chkBox.boundVariables?.topLeftRadius?.name === 'Radius / Sm', 'Checkbox ControlBox cornerRadius is 4px bound to Radius / Sm');
+  const chkLbl = sampleCheckbox.children.find(c => c.name === 'LabelText');
+  assert(chkLbl && chkLbl.componentPropertyReferences?.characters, 'Checkbox LabelText child links componentPropertyReferences.characters');
 
-  // Verify Switch Component Set
+  // Verify Switch Component Set & Full Radius
   const switchSet = canvasSets.find(s => s.name === 'Switch');
   assert(switchSet && switchSet.children.length === 12, 'Switch component set contains exactly 12 variants');
   assert(switchSet && switchSet.componentPropertyDefinitions.On, 'Switch exposes "On" boolean property');
+  const sampleSwitch = switchSet.children[0];
+  const swTrack = sampleSwitch.children.find(c => c.name === 'Track');
+  assert(swTrack && swTrack.cornerRadius === 9999 && swTrack.boundVariables?.topLeftRadius?.name === 'Radius / Full', 'Switch Track cornerRadius is 9999px bound to Radius / Full');
+  const swLbl = sampleSwitch.children.find(c => c.name === 'LabelText');
+  assert(swLbl && swLbl.componentPropertyReferences?.characters, 'Switch LabelText child links componentPropertyReferences.characters');
 
-  // Verify Radio Component Set
+  // Verify Radio Component Set & Full Radius
   const radioSet = canvasSets.find(s => s.name === 'Radio');
   assert(radioSet && radioSet.children.length === 12, 'Radio component set contains exactly 12 variants');
   assert(radioSet && radioSet.componentPropertyDefinitions.Selected, 'Radio exposes "Selected" boolean property');
+  const sampleRadio = radioSet.children[0];
+  const radRing = sampleRadio.children.find(c => c.name === 'OuterRing');
+  assert(radRing && radRing.cornerRadius === 9999 && radRing.boundVariables?.topLeftRadius?.name === 'Radius / Full', 'Radio OuterRing cornerRadius is 9999px bound to Radius / Full');
+  const radLbl = sampleRadio.children.find(c => c.name === 'LabelText');
+  assert(radLbl && radLbl.componentPropertyReferences?.characters, 'Radio LabelText child links componentPropertyReferences.characters');
+
+  // Verify Icon Paint Variable Bindings & Signature Accent Property
+  const sampleStatusIcon = canvasIcons.find(i => i.name.includes('Success'));
+  assert(sampleStatusIcon && sampleStatusIcon.children[0]?.strokes[0]?.boundVariables?.color?.name === 'Semantic / Color / Feedback / Success / Icon', 'Status icon stroke bound to Semantic / Color / Feedback / Success / Icon');
+
+  const sampleSignatureIcon = canvasIcons.find(i => i.name.includes('Aircraft'));
+  assert(sampleSignatureIcon && sampleSignatureIcon.componentPropertyDefinitions.Accent, 'Signature Aviation icon exposes "Accent" boolean property');
+  const sigAccentLayer = sampleSignatureIcon.children[sampleSignatureIcon.children.length - 1];
+  assert(sigAccentLayer && sigAccentLayer.componentPropertyReferences?.visible, 'Signature Aviation icon accent vector links componentPropertyReferences.visible to Accent property');
+  assert(sigAccentLayer && sigAccentLayer.strokes[0]?.boundVariables?.color?.name === 'Brand / Primary', 'Signature icon accent vector stroke bound to Brand / Primary');
 
   // 8. Mock Runtime Idempotency (Run 2)
   console.log('\n8. Auditing Mock Runtime Idempotency (Run 2):');
@@ -557,7 +728,7 @@ async function runTests() {
   assert(auditResult.passed, `Components document audit PASSED completely (${auditResult.passedCount}/${auditResult.totalChecks} checks)`);
   assert(auditResult.summary.iconsCount === 27, 'Audit confirms 27 managed icons');
   assert(auditResult.summary.componentSetsCount === 8, 'Audit confirms 8 managed component sets');
-  assert(auditResult.summary.totalVariants === 239, 'Audit confirms 239 total component variants');
+  assert(auditResult.summary.totalVariants === 119, 'Audit confirms 119 total component variants');
 
   // 11. Production Code & Token Integrity
   console.log('\n11. Auditing Production Code & Token Integrity:');

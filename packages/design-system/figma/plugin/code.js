@@ -9,8 +9,8 @@
  * - 100% Foundations coverage: 337 unique variables across 3 collections, 13 text styles, 4 effect styles.
  * - Real Figma Icons: 27 editable native vector icons (14 Mono, 6 Signature, 4 Status, 3 Sort Targets).
  * - Real Basic Components: 8 component sets with Auto Layout, component properties, variants, and variable bindings:
- *   Button (75), IconButton (75), Input (8), Textarea (9), Badge (36), Checkbox (12), Radio (12), Switch (12).
- *   Total basic component variants: 239.
+ *   Button (15), IconButton (15), Input (8), Textarea (9), Badge (36), Checkbox (12), Radio (12), Switch (12).
+ *   Total basic component variants: 119.
  * - Zero external network calls.
  * - Zero personal access tokens or credentials.
  * - Default DRY RUN preflight mode before any writes.
@@ -8878,7 +8878,7 @@ const BASIC_COMPONENTS_DATA = [
         }
       ],
       "booleanPropertiesCount": 5,
-      "controlledVariantCount": 75,
+      "controlledVariantCount": 15,
       "explosionSafe": true
     },
     "bindingsCount": 66,
@@ -9099,7 +9099,7 @@ const BASIC_COMPONENTS_DATA = [
         }
       ],
       "booleanPropertiesCount": 2,
-      "controlledVariantCount": 75,
+      "controlledVariantCount": 15,
       "explosionSafe": true
     },
     "bindingsCount": 60,
@@ -11748,7 +11748,7 @@ async function runComponentsPreflight() {
     },
     components: {
       count: BASIC_COMPONENTS_DATA.length,
-      variantCount: 239,
+      variantCount: 119,
       families: BASIC_COMPONENTS_DATA.map(c => ({
         name: c.componentName,
         variants: c.variants?.controlledVariantCount || 0,
@@ -11840,6 +11840,72 @@ async function runComponentsImport(progressCallback) {
     variantsCreated: 0
   };
 
+  // Helper for binding color fills using supported Figma Paint Variable API
+  function bindFillColor(node, variable, defaultRgb) {
+    if (!node) return;
+    const color = defaultRgb || { r: 1, g: 1, b: 1 };
+    const paint = { type: 'SOLID', color };
+    if (variable && typeof figma !== 'undefined' && figma.variables && typeof figma.variables.setBoundVariableForPaint === 'function') {
+      try {
+        const boundPaint = figma.variables.setBoundVariableForPaint(paint, 'color', variable);
+        node.fills = [boundPaint];
+        return;
+      } catch (e) {
+        console.warn('setBoundVariableForPaint error on fills:', e);
+      }
+    }
+    node.fills = [paint];
+  }
+
+  // Helper for binding color strokes using supported Figma Paint Variable API
+  function bindStrokeColor(node, variable, defaultRgb) {
+    if (!node) return;
+    const color = defaultRgb || { r: 0.8, g: 0.8, b: 0.8 };
+    const paint = { type: 'SOLID', color };
+    if (variable && typeof figma !== 'undefined' && figma.variables && typeof figma.variables.setBoundVariableForPaint === 'function') {
+      try {
+        const boundPaint = figma.variables.setBoundVariableForPaint(paint, 'color', variable);
+        node.strokes = [boundPaint];
+        return;
+      } catch (e) {
+        console.warn('setBoundVariableForPaint error on strokes:', e);
+      }
+    }
+    node.strokes = [paint];
+  }
+
+  // Helper for binding corner radius using supported node setBoundVariable fields
+  function bindCornerRadius(node, variable, defaultRadius) {
+    if (!node) return;
+    if (typeof defaultRadius === 'number') {
+      node.cornerRadius = defaultRadius;
+    }
+    if (!variable || typeof node.setBoundVariable !== 'function') return;
+    try {
+      node.setBoundVariable('topLeftRadius', variable);
+      node.setBoundVariable('topRightRadius', variable);
+      node.setBoundVariable('bottomLeftRadius', variable);
+      node.setBoundVariable('bottomRightRadius', variable);
+    } catch (e) {
+      try {
+        node.setBoundVariable('cornerRadius', variable);
+      } catch (err) {}
+    }
+  }
+
+  // Helper for creating Auto Layout components
+  function setupAutoLayout(node, direction, padX, padY, spacing, align) {
+    if (!node) return;
+    node.layoutMode = direction || 'HORIZONTAL';
+    node.primaryAxisAlignItems = align || 'CENTER';
+    node.counterAxisAlignItems = 'CENTER';
+    node.paddingLeft = padX;
+    node.paddingRight = padX;
+    node.paddingTop = padY;
+    node.paddingBottom = padY;
+    node.itemSpacing = spacing || 0;
+  }
+
   // =========================================================================
   // STEP 1: Create 27 Native Vector Icon Components
   // =========================================================================
@@ -11906,47 +11972,43 @@ async function runComponentsImport(progressCallback) {
       }
     }
 
-    // Bind colors to variables
-    const statusVarName = iconDef.name === 'Success' ? 'Semantic / Color / Status / Success' :
-                          iconDef.name === 'Warning' ? 'Semantic / Color / Status / Warning' :
-                          iconDef.name === 'Error' ? 'Semantic / Color / Status / Danger' :
-                          iconDef.name === 'Info' ? 'Semantic / Color / Status / Info' : null;
+    // Bind colors to variables using supported Paint Variable API
+    const statusVarName = iconDef.name === 'Success' ? 'Semantic / Color / Feedback / Success / Icon' :
+                          iconDef.name === 'Warning' ? 'Semantic / Color / Feedback / Warning / Icon' :
+                          iconDef.name === 'Error' ? 'Semantic / Color / Feedback / Error / Icon' :
+                          iconDef.name === 'Info' ? 'Semantic / Color / Feedback / Info / Icon' : null;
 
     if (statusVarName && varMap.has(statusVarName)) {
       const v = varMap.get(statusVarName);
       for (const child of comp.children) {
-        if (typeof child.setBoundVariable === 'function') {
-          try { child.setBoundVariable('strokes', v); } catch (e) {}
-        }
+        bindStrokeColor(child, v);
       }
     } else if (iconDef.category === 'Signature') {
       // Signature icon accent property
+      let accentPropKey = null;
       if (typeof comp.addComponentProperty === 'function') {
         try {
-          comp.addComponentProperty('Accent', 'BOOLEAN', false);
+          accentPropKey = comp.addComponentProperty('Accent', 'BOOLEAN', false);
         } catch (e) {}
       }
       const brandVar = varMap.get('Brand / Primary');
       const textVar = varMap.get('Semantic / Color / Text / Primary');
       if (comp.children.length > 1 && brandVar) {
         const accentLayer = comp.children[comp.children.length - 1];
-        if (typeof accentLayer.setBoundVariable === 'function') {
-          try { accentLayer.setBoundVariable('strokes', brandVar); } catch (e) {}
+        bindStrokeColor(accentLayer, brandVar);
+        if (accentPropKey && typeof accentLayer === 'object') {
+          accentLayer.componentPropertyReferences = { visible: accentPropKey };
         }
       }
       if (comp.children.length > 0 && textVar) {
         const baseLayer = comp.children[0];
-        if (typeof baseLayer.setBoundVariable === 'function') {
-          try { baseLayer.setBoundVariable('strokes', textVar); } catch (e) {}
-        }
+        bindStrokeColor(baseLayer, textVar);
       }
     } else {
       const textVar = varMap.get('Semantic / Color / Text / Primary');
       if (textVar) {
         for (const child of comp.children) {
-          if (typeof child.setBoundVariable === 'function') {
-            try { child.setBoundVariable('strokes', textVar); } catch (e) {}
-          }
+          bindStrokeColor(child, textVar);
         }
       }
     }
@@ -11958,19 +12020,6 @@ async function runComponentsImport(progressCallback) {
     comp.y = (iconsSection ? iconsSection.y + 40 : 0) + row * 90;
 
     createdIconComponents.set(iconDef.exportName, comp);
-  }
-
-  // Helper for creating Auto Layout components
-  function setupAutoLayout(node, direction, padX, padY, spacing, align) {
-    if (!node) return;
-    node.layoutMode = direction || 'HORIZONTAL';
-    node.primaryAxisAlignItems = align || 'CENTER';
-    node.counterAxisAlignItems = 'CENTER';
-    node.paddingLeft = padX;
-    node.paddingRight = padX;
-    node.paddingTop = padY;
-    node.paddingBottom = padY;
-    node.itemSpacing = spacing || 0;
   }
 
   // Helper for checking existing component sets
@@ -11987,9 +12036,9 @@ async function runComponentsImport(progressCallback) {
   const controlStates = ['default', 'hover', 'focus', 'disabled'];
 
   // =========================================================================
-  // STEP 2: Button Family (75 variants)
+  // STEP 2: Button Family (15 variants: 5 variants x 3 sizes)
   // =========================================================================
-  notify('button', 2, 10, 'Building Button component set (75 variants)...');
+  notify('button', 2, 10, 'Building Button component set (15 variants)...');
   let buttonSet = findExistingSet('Button');
   if (buttonSet) {
     stats.componentSetsReconciled = (stats.componentSetsReconciled || 0) + 1;
@@ -11998,73 +12047,72 @@ async function runComponentsImport(progressCallback) {
 
   for (const variant of buttonVariantsList) {
     for (const size of buttonSizes) {
-      for (const state of buttonStates) {
-        const c = figma.createComponent();
-        c.name = `Variant=${variant}, Size=${size}, State=${state}`;
+      const c = figma.createComponent();
+      c.name = `Variant=${variant}, Size=${size}`;
 
-        const height = size === 'sm' ? 32 : size === 'lg' ? 48 : 40;
-        const padX = size === 'sm' ? 12 : size === 'lg' ? 20 : 16;
-        const padY = size === 'sm' ? 6 : size === 'lg' ? 12 : 8;
-        const radius = size === 'sm' ? 4 : size === 'lg' ? 8 : 6;
-        const radiusVar = varMap.get(size === 'sm' ? 'Radius / Sm' : size === 'lg' ? 'Radius / Lg' : 'Radius / Md');
+      const height = size === 'sm' ? 32 : size === 'lg' ? 48 : 40;
+      const padX = size === 'sm' ? 12 : size === 'lg' ? 20 : 16;
+      const padY = size === 'sm' ? 6 : size === 'lg' ? 12 : 8;
+      const radius = size === 'sm' ? 4 : size === 'lg' ? 12 : 8;
+      const radiusVar = varMap.get(size === 'sm' ? 'Radius / Sm' : size === 'lg' ? 'Radius / Lg' : 'Radius / Md');
 
-        c.resize(height * 2.5, height);
-        setupAutoLayout(c, 'HORIZONTAL', padX, padY, 8, 'CENTER');
-        c.cornerRadius = radius;
-        if (radiusVar && typeof c.setBoundVariable === 'function') {
-          try {
-            c.setBoundVariable('topLeftRadius', radiusVar);
-            c.setBoundVariable('topRightRadius', radiusVar);
-            c.setBoundVariable('bottomLeftRadius', radiusVar);
-            c.setBoundVariable('bottomRightRadius', radiusVar);
-          } catch (e) {}
-        }
+      c.resize(height * 2.5, height);
+      setupAutoLayout(c, 'HORIZONTAL', padX, padY, 8, 'CENTER');
+      bindCornerRadius(c, radiusVar, radius);
 
-        // Fills and strokes
-        if (variant === 'primary') {
-          const brandVar = varMap.get(state === 'hover' ? 'Brand / Primary Hover' : state === 'active' ? 'Brand / Primary Active' : 'Brand / Primary');
-          if (brandVar && typeof c.setBoundVariable === 'function') {
-            try { c.setBoundVariable('fills', brandVar); } catch (e) {}
-          }
-        } else if (variant === 'secondary') {
-          c.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
-          const borderVar = varMap.get('Semantic / Color / Action / Secondary / Border');
-          c.strokeWeight = 1;
-          if (borderVar && typeof c.setBoundVariable === 'function') {
-            try { c.setBoundVariable('strokes', borderVar); } catch (e) {}
-          }
-        } else if (variant === 'subtle') {
-          const subtleVar = varMap.get('Brand / Primary Subtle');
-          if (subtleVar && typeof c.setBoundVariable === 'function') {
-            try { c.setBoundVariable('fills', subtleVar); } catch (e) {}
-          }
-        } else if (variant === 'danger') {
-          const dangerVar = varMap.get('Semantic / Color / Action / Destructive / Default');
-          if (dangerVar && typeof c.setBoundVariable === 'function') {
-            try { c.setBoundVariable('fills', dangerVar); } catch (e) {}
-          }
-        }
-
-        if (state === 'focus') {
-          const focusVar = varMap.get('Brand / Focus');
-          c.strokeWeight = 2;
-          if (focusVar && typeof c.setBoundVariable === 'function') {
-            try { c.setBoundVariable('strokes', focusVar); } catch (e) {}
-          }
-        }
-
-        // Text label
-        const txt = figma.createText();
-        txt.name = 'Label';
-        txt.characters = 'Button';
-        txt.fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 14;
-        const textStyle = textStyleMap.get(size === 'sm' ? 'Typography / Label / Sm' : size === 'lg' ? 'Typography / Label / Lg' : 'Typography / Label / Md');
-        if (textStyle) txt.textStyleId = textStyle.id;
-        c.appendChild(txt);
-
-        setAirdataOwnership(c, 'Button', c.name, 'variant');
-        buttonVariants.push(c);
+      // Fills and strokes via supported Figma Paint Variable API
+      if (variant === 'primary') {
+        const brandVar = varMap.get('Brand / Primary');
+        bindFillColor(c, brandVar, { r: 0.086, g: 0.38, b: 0.055 });
+      } else if (variant === 'secondary') {
+        c.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+        const borderVar = varMap.get('Semantic / Color / Action / Secondary / Border') || varMap.get('Semantic / Color / Border / Default');
+        c.strokeWeight = 1;
+        bindStrokeColor(c, borderVar);
+      } else if (variant === 'subtle') {
+        const subtleVar = varMap.get('Brand / Primary Subtle');
+        bindFillColor(c, subtleVar, { r: 0.93, g: 0.98, b: 0.93 });
+      } else if (variant === 'ghost') {
+        c.fills = [];
+      } else if (variant === 'danger') {
+        const dangerVar = varMap.get('Semantic / Color / Action / Destructive / Default');
+        bindFillColor(c, dangerVar, { r: 0.85, g: 0.15, b: 0.15 });
       }
+
+      // Leading icon slot frame
+      const leadingIconSlot = figma.createFrame();
+      leadingIconSlot.name = 'LeadingIcon';
+      const iconDim = size === 'sm' ? 16 : 20;
+      leadingIconSlot.resize(iconDim, iconDim);
+      leadingIconSlot.fills = [];
+      leadingIconSlot.visible = false;
+      c.appendChild(leadingIconSlot);
+
+      // Text label
+      const txt = figma.createText();
+      txt.name = 'Label';
+      txt.characters = 'Button';
+      txt.fontSize = size === 'sm' ? 13 : size === 'lg' ? 16 : 14;
+      const textStyle = textStyleMap.get(size === 'sm' ? 'Typography / Label / Sm' : size === 'lg' ? 'Typography / Label / Lg' : 'Typography / Label / Md');
+      if (textStyle) txt.textStyleId = textStyle.id;
+      if (variant === 'primary' || variant === 'danger') {
+        txt.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+      } else {
+        const textVar = varMap.get('Semantic / Color / Text / Primary');
+        bindFillColor(txt, textVar, { r: 0.06, g: 0.09, b: 0.16 });
+      }
+      c.appendChild(txt);
+
+      // Trailing icon slot frame
+      const trailingIconSlot = figma.createFrame();
+      trailingIconSlot.name = 'TrailingIcon';
+      trailingIconSlot.resize(iconDim, iconDim);
+      trailingIconSlot.fills = [];
+      trailingIconSlot.visible = false;
+      c.appendChild(trailingIconSlot);
+
+      setAirdataOwnership(c, 'Button', c.name, 'variant');
+      buttonVariants.push(c);
     }
   }
 
@@ -12076,14 +12124,28 @@ async function runComponentsImport(progressCallback) {
     stats.variantsCreated += buttonVariants.length;
 
     // Component properties
+    let propKeys = {};
     try {
-      buttonSet.addComponentProperty('Label', 'TEXT', 'Button');
-      buttonSet.addComponentProperty('Loading', 'BOOLEAN', false);
-      buttonSet.addComponentProperty('Disabled', 'BOOLEAN', false);
-      buttonSet.addComponentProperty('FullWidth', 'BOOLEAN', false);
-      buttonSet.addComponentProperty('HasLeadingIcon', 'BOOLEAN', false);
-      buttonSet.addComponentProperty('HasTrailingIcon', 'BOOLEAN', false);
+      propKeys.Label = buttonSet.addComponentProperty('Label', 'TEXT', 'Button');
+      propKeys.Disabled = buttonSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      propKeys.Loading = buttonSet.addComponentProperty('Loading', 'BOOLEAN', false);
+      propKeys.FullWidth = buttonSet.addComponentProperty('FullWidth', 'BOOLEAN', false);
+      propKeys.HasLeadingIcon = buttonSet.addComponentProperty('HasLeadingIcon', 'BOOLEAN', false);
+      propKeys.HasTrailingIcon = buttonSet.addComponentProperty('HasTrailingIcon', 'BOOLEAN', false);
     } catch (e) {}
+
+    // Link component property references to children across all variants
+    for (const variantComp of buttonVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'Label' && propKeys.Label) {
+          child.componentPropertyReferences = { characters: propKeys.Label };
+        } else if (child.name === 'LeadingIcon' && propKeys.HasLeadingIcon) {
+          child.componentPropertyReferences = { visible: propKeys.HasLeadingIcon };
+        } else if (child.name === 'TrailingIcon' && propKeys.HasTrailingIcon) {
+          child.componentPropertyReferences = { visible: propKeys.HasTrailingIcon };
+        }
+      }
+    }
 
     buttonSet.x = 1300;
     buttonSet.y = 0;
@@ -12091,9 +12153,9 @@ async function runComponentsImport(progressCallback) {
   }
 
   // =========================================================================
-  // STEP 3: IconButton Family (75 variants)
+  // STEP 3: IconButton Family (15 variants: 5 variants x 3 sizes)
   // =========================================================================
-  notify('iconButton', 3, 10, 'Building IconButton component set (75 variants)...');
+  notify('iconButton', 3, 10, 'Building IconButton component set (15 variants)...');
   let iconButtonSet = findExistingSet('IconButton');
   if (iconButtonSet) {
     stats.componentSetsReconciled = (stats.componentSetsReconciled || 0) + 1;
@@ -12101,35 +12163,45 @@ async function runComponentsImport(progressCallback) {
   const iconButtonVariants = [];
   for (const variant of buttonVariantsList) {
     for (const size of buttonSizes) {
-      for (const state of buttonStates) {
-        const c = figma.createComponent();
-        c.name = `Variant=${variant}, Size=${size}, State=${state}`;
+      const c = figma.createComponent();
+      c.name = `Variant=${variant}, Size=${size}`;
 
-        const dim = size === 'sm' ? 32 : size === 'lg' ? 48 : 40;
-        const radius = size === 'sm' ? 4 : size === 'lg' ? 8 : 6;
-        c.resize(dim, dim);
-        setupAutoLayout(c, 'HORIZONTAL', 0, 0, 0, 'CENTER');
-        c.cornerRadius = radius;
+      const dim = size === 'sm' ? 32 : size === 'lg' ? 48 : 40;
+      const radius = size === 'sm' ? 4 : size === 'lg' ? 12 : 8;
+      const radiusVar = varMap.get(size === 'sm' ? 'Radius / Sm' : size === 'lg' ? 'Radius / Lg' : 'Radius / Md');
 
-        if (variant === 'primary') {
-          const brandVar = varMap.get('Brand / Primary');
-          if (brandVar && typeof c.setBoundVariable === 'function') {
-            try { c.setBoundVariable('fills', brandVar); } catch (e) {}
-          }
-        } else if (variant === 'secondary') {
-          c.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
-          c.strokeWeight = 1;
-        }
+      c.resize(dim, dim);
+      setupAutoLayout(c, 'HORIZONTAL', 0, 0, 0, 'CENTER');
+      bindCornerRadius(c, radiusVar, radius);
 
-        // Inner icon placeholder frame
-        const iconSlot = figma.createFrame();
-        iconSlot.name = 'IconSlot';
-        iconSlot.resize(20, 20);
-        c.appendChild(iconSlot);
-
-        setAirdataOwnership(c, 'IconButton', c.name, 'variant');
-        iconButtonVariants.push(c);
+      if (variant === 'primary') {
+        const brandVar = varMap.get('Brand / Primary');
+        bindFillColor(c, brandVar, { r: 0.086, g: 0.38, b: 0.055 });
+      } else if (variant === 'secondary') {
+        c.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+        const borderVar = varMap.get('Semantic / Color / Action / Secondary / Border') || varMap.get('Semantic / Color / Border / Default');
+        c.strokeWeight = 1;
+        bindStrokeColor(c, borderVar);
+      } else if (variant === 'subtle') {
+        const subtleVar = varMap.get('Brand / Primary Subtle');
+        bindFillColor(c, subtleVar, { r: 0.93, g: 0.98, b: 0.93 });
+      } else if (variant === 'ghost') {
+        c.fills = [];
+      } else if (variant === 'danger') {
+        const dangerVar = varMap.get('Semantic / Color / Action / Destructive / Default');
+        bindFillColor(c, dangerVar, { r: 0.85, g: 0.15, b: 0.15 });
       }
+
+      // Inner icon placeholder frame
+      const iconSlot = figma.createFrame();
+      iconSlot.name = 'IconSlot';
+      const iconDim = size === 'sm' ? 16 : size === 'lg' ? 24 : 20;
+      iconSlot.resize(iconDim, iconDim);
+      iconSlot.fills = [];
+      c.appendChild(iconSlot);
+
+      setAirdataOwnership(c, 'IconButton', c.name, 'variant');
+      iconButtonVariants.push(c);
     }
   }
 
@@ -12141,8 +12213,9 @@ async function runComponentsImport(progressCallback) {
     stats.variantsCreated += iconButtonVariants.length;
 
     try {
-      iconButtonSet.addComponentProperty('Loading', 'BOOLEAN', false);
       iconButtonSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      iconButtonSet.addComponentProperty('Loading', 'BOOLEAN', false);
+      iconButtonSet.addComponentProperty('AriaLabel', 'TEXT', 'Action');
     } catch (e) {}
 
     iconButtonSet.x = 2400;
@@ -12170,6 +12243,11 @@ async function runComponentsImport(progressCallback) {
   ];
 
   const inputVariants = [];
+  const radiusMdVar = varMap.get('Radius / Md');
+  const borderDefaultVar = varMap.get('Semantic / Color / Border / Default');
+  const borderErrorVar = varMap.get('Semantic / Color / Border / Error');
+  const focusVar = varMap.get('Brand / Focus');
+
   for (const def of inputVariantsDefs) {
     const c = figma.createComponent();
     c.name = def.name;
@@ -12191,9 +12269,11 @@ async function runComponentsImport(progressCallback) {
     box.name = 'InputBox';
     box.resize(260, height);
     setupAutoLayout(box, 'HORIZONTAL', 12, 8, 8, 'CENTER');
-    box.cornerRadius = 6;
+    bindCornerRadius(box, radiusMdVar, 8);
     box.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
     box.strokeWeight = def.state === 'focus' || def.error ? 2 : 1;
+    const activeBorderVar = def.error ? borderErrorVar : def.state === 'focus' ? focusVar : borderDefaultVar;
+    bindStrokeColor(box, activeBorderVar);
 
     const val = figma.createText();
     val.name = 'Placeholder';
@@ -12213,18 +12293,36 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsCreated++;
     stats.variantsCreated += inputVariants.length;
 
+    let propKeys = {};
     try {
-      inputSet.addComponentProperty('LabelText', 'TEXT', 'Email Address');
-      inputSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
-      inputSet.addComponentProperty('Placeholder', 'TEXT', 'user@airdata.aero');
-      inputSet.addComponentProperty('Value', 'TEXT', '');
-      inputSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
-      inputSet.addComponentProperty('HelperText', 'TEXT', 'Enter corporate email.');
-      inputSet.addComponentProperty('HasErrorMessage', 'BOOLEAN', false);
-      inputSet.addComponentProperty('ErrorMessage', 'TEXT', 'Invalid email format.');
-      inputSet.addComponentProperty('Required', 'BOOLEAN', false);
-      inputSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      propKeys.LabelText = inputSet.addComponentProperty('LabelText', 'TEXT', 'Email Address');
+      propKeys.HasLabel = inputSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
+      propKeys.Placeholder = inputSet.addComponentProperty('Placeholder', 'TEXT', 'user@airdata.aero');
+      propKeys.Value = inputSet.addComponentProperty('Value', 'TEXT', '');
+      propKeys.HasHelperText = inputSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
+      propKeys.HelperText = inputSet.addComponentProperty('HelperText', 'TEXT', 'Enter corporate email.');
+      propKeys.HasErrorMessage = inputSet.addComponentProperty('HasErrorMessage', 'BOOLEAN', false);
+      propKeys.ErrorMessage = inputSet.addComponentProperty('ErrorMessage', 'TEXT', 'Invalid email format.');
+      propKeys.Required = inputSet.addComponentProperty('Required', 'BOOLEAN', false);
+      propKeys.Disabled = inputSet.addComponentProperty('Disabled', 'BOOLEAN', false);
     } catch (e) {}
+
+    for (const variantComp of inputVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'LabelText' && propKeys.LabelText) {
+          child.componentPropertyReferences = {
+            characters: propKeys.LabelText,
+            visible: propKeys.HasLabel
+          };
+        } else if (child.name === 'InputBox') {
+          for (const sub of child.children) {
+            if (sub.name === 'Placeholder' && propKeys.Placeholder) {
+              sub.componentPropertyReferences = { characters: propKeys.Placeholder };
+            }
+          }
+        }
+      }
+    }
 
     inputSet.x = 3500;
     inputSet.y = 0;
@@ -12240,18 +12338,23 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsReconciled = (stats.componentSetsReconciled || 0) + 1;
   } else {
   const textareaVariantsDefs = [
-    { name: 'Size=md, Resize=vertical, State=default, Validation=default', size: 'md', state: 'default' },
-    { name: 'Size=md, Resize=vertical, State=hover, Validation=default', size: 'md', state: 'hover' },
-    { name: 'Size=md, Resize=vertical, State=focus, Validation=default', size: 'md', state: 'focus' },
-    { name: 'Size=md, Resize=vertical, State=disabled, Validation=default', size: 'md', state: 'disabled' },
-    { name: 'Size=md, Resize=vertical, State=default, Validation=error', size: 'md', state: 'default' },
-    { name: 'Size=md, Resize=vertical, State=readonly, Validation=default', size: 'md', state: 'readonly' },
-    { name: 'Size=sm, Resize=vertical, State=default, Validation=default', size: 'sm', state: 'default' },
-    { name: 'Size=lg, Resize=vertical, State=default, Validation=default', size: 'lg', state: 'default' },
-    { name: 'Size=md, Resize=none, State=default, Validation=default', size: 'md', state: 'default' }
+    { name: 'Size=md, Resize=vertical, State=default, Validation=default', size: 'md', state: 'default', error: false },
+    { name: 'Size=md, Resize=vertical, State=hover, Validation=default', size: 'md', state: 'hover', error: false },
+    { name: 'Size=md, Resize=vertical, State=focus, Validation=default', size: 'md', state: 'focus', error: false },
+    { name: 'Size=md, Resize=vertical, State=disabled, Validation=default', size: 'md', state: 'disabled', error: false },
+    { name: 'Size=md, Resize=vertical, State=default, Validation=error', size: 'md', state: 'default', error: true },
+    { name: 'Size=md, Resize=vertical, State=readonly, Validation=default', size: 'md', state: 'readonly', error: false },
+    { name: 'Size=sm, Resize=vertical, State=default, Validation=default', size: 'sm', state: 'default', error: false },
+    { name: 'Size=lg, Resize=vertical, State=default, Validation=default', size: 'lg', state: 'default', error: false },
+    { name: 'Size=md, Resize=none, State=default, Validation=default', size: 'md', state: 'default', error: false }
   ];
 
   const textareaVariants = [];
+  const radiusMdVar = varMap.get('Radius / Md');
+  const borderDefaultVar = varMap.get('Semantic / Color / Border / Default');
+  const borderErrorVar = varMap.get('Semantic / Color / Border / Error');
+  const focusVar = varMap.get('Brand / Focus');
+
   for (const def of textareaVariantsDefs) {
     const c = figma.createComponent();
     c.name = def.name;
@@ -12267,9 +12370,11 @@ async function runComponentsImport(progressCallback) {
     box.name = 'TextareaBox';
     box.resize(280, 80);
     setupAutoLayout(box, 'HORIZONTAL', 12, 10, 8, 'MIN');
-    box.cornerRadius = 6;
+    bindCornerRadius(box, radiusMdVar, 8);
     box.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
-    box.strokeWeight = 1;
+    box.strokeWeight = def.state === 'focus' || def.error ? 2 : 1;
+    const activeBorderVar = def.error ? borderErrorVar : def.state === 'focus' ? focusVar : borderDefaultVar;
+    bindStrokeColor(box, activeBorderVar);
 
     const val = figma.createText();
     val.name = 'Placeholder';
@@ -12288,17 +12393,35 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsCreated++;
     stats.variantsCreated += textareaVariants.length;
 
+    let propKeys = {};
     try {
-      textareaSet.addComponentProperty('LabelText', 'TEXT', 'Flight Notes');
-      textareaSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
-      textareaSet.addComponentProperty('Placeholder', 'TEXT', 'Enter flight remarks...');
-      textareaSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
-      textareaSet.addComponentProperty('HelperText', 'TEXT', 'Provide detailed remarks.');
-      textareaSet.addComponentProperty('HasErrorMessage', 'BOOLEAN', false);
-      textareaSet.addComponentProperty('ErrorMessage', 'TEXT', 'Flight notes required.');
-      textareaSet.addComponentProperty('Required', 'BOOLEAN', false);
-      textareaSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      propKeys.LabelText = textareaSet.addComponentProperty('LabelText', 'TEXT', 'Flight Notes');
+      propKeys.HasLabel = textareaSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
+      propKeys.Placeholder = textareaSet.addComponentProperty('Placeholder', 'TEXT', 'Enter flight remarks...');
+      propKeys.HasHelperText = textareaSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
+      propKeys.HelperText = textareaSet.addComponentProperty('HelperText', 'TEXT', 'Provide detailed remarks.');
+      propKeys.HasErrorMessage = textareaSet.addComponentProperty('HasErrorMessage', 'BOOLEAN', false);
+      propKeys.ErrorMessage = textareaSet.addComponentProperty('ErrorMessage', 'TEXT', 'Flight notes required.');
+      propKeys.Required = textareaSet.addComponentProperty('Required', 'BOOLEAN', false);
+      propKeys.Disabled = textareaSet.addComponentProperty('Disabled', 'BOOLEAN', false);
     } catch (e) {}
+
+    for (const variantComp of textareaVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'LabelText' && propKeys.LabelText) {
+          child.componentPropertyReferences = {
+            characters: propKeys.LabelText,
+            visible: propKeys.HasLabel
+          };
+        } else if (child.name === 'TextareaBox') {
+          for (const sub of child.children) {
+            if (sub.name === 'Placeholder' && propKeys.Placeholder) {
+              sub.componentPropertyReferences = { characters: propKeys.Placeholder };
+            }
+          }
+        }
+      }
+    }
 
     textareaSet.x = 4200;
     textareaSet.y = 0;
@@ -12318,6 +12441,9 @@ async function runComponentsImport(progressCallback) {
   const badgeSizes = ['sm', 'md'];
 
   const badgeVariants = [];
+  const radiusFullVar = varMap.get('Radius / Full');
+  const borderDefaultVar = varMap.get('Semantic / Color / Border / Default');
+
   for (const variant of badgeVariantsList) {
     for (const appearance of badgeAppearances) {
       for (const size of badgeSizes) {
@@ -12330,24 +12456,24 @@ async function runComponentsImport(progressCallback) {
 
         c.resize(height * 2.5, height);
         setupAutoLayout(c, 'HORIZONTAL', padX, padY, 4, 'CENTER');
-        c.cornerRadius = 9999;
+        bindCornerRadius(c, radiusFullVar, 9999);
 
         if (appearance === 'solid') {
-          if (variant === 'brand') {
-            const v = varMap.get('Brand / Primary');
-            if (v && typeof c.setBoundVariable === 'function') {
-              try { c.setBoundVariable('fills', v); } catch (e) {}
-            }
-          }
+          const solidVar = variant === 'brand' ? varMap.get('Brand / Primary') :
+                           variant === 'success' ? varMap.get('Semantic / Color / Feedback / Success / Solid') :
+                           variant === 'warning' ? varMap.get('Semantic / Color / Feedback / Warning / Solid') :
+                           variant === 'error' ? varMap.get('Semantic / Color / Feedback / Error / Solid') :
+                           variant === 'info' ? varMap.get('Semantic / Color / Feedback / Info / Solid') :
+                           varMap.get('Semantic / Color / Surface / Inverse');
+          bindFillColor(c, solidVar);
         } else if (appearance === 'subtle') {
-          if (variant === 'brand') {
-            const v = varMap.get('Brand / Primary Subtle');
-            if (v && typeof c.setBoundVariable === 'function') {
-              try { c.setBoundVariable('fills', v); } catch (e) {}
-            }
-          }
+          const subtleVar = variant === 'brand' ? varMap.get('Brand / Primary Subtle') :
+                            varMap.get('Semantic / Color / Surface / Subtle') || varMap.get('Semantic / Color / Surface / Default');
+          bindFillColor(c, subtleVar);
         } else if (appearance === 'outline') {
+          c.fills = [];
           c.strokeWeight = 1;
+          bindStrokeColor(c, borderDefaultVar);
         }
 
         const lbl = figma.createText();
@@ -12356,6 +12482,9 @@ async function runComponentsImport(progressCallback) {
         lbl.fontSize = size === 'sm' ? 12 : 13;
         const style = textStyleMap.get(size === 'sm' ? 'Typography / Label / Sm' : 'Typography / Label / Md');
         if (style) lbl.textStyleId = style.id;
+        if (appearance === 'solid') {
+          lbl.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+        }
         c.appendChild(lbl);
 
         setAirdataOwnership(c, 'Badge', c.name, 'variant');
@@ -12371,10 +12500,19 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsCreated++;
     stats.variantsCreated += badgeVariants.length;
 
+    let propKeys = {};
     try {
-      badgeSet.addComponentProperty('Label', 'TEXT', 'Active');
-      badgeSet.addComponentProperty('HasIcon', 'BOOLEAN', false);
+      propKeys.Label = badgeSet.addComponentProperty('Label', 'TEXT', 'Active');
+      propKeys.HasIcon = badgeSet.addComponentProperty('HasIcon', 'BOOLEAN', false);
     } catch (e) {}
+
+    for (const variantComp of badgeVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'Label' && propKeys.Label) {
+          child.componentPropertyReferences = { characters: propKeys.Label };
+        }
+      }
+    }
 
     badgeSet.x = 4900;
     badgeSet.y = 0;
@@ -12393,6 +12531,10 @@ async function runComponentsImport(progressCallback) {
   const controlStates = ['default', 'hover', 'focus', 'disabled'];
 
   const checkboxVariants = [];
+  const radiusSmVar = varMap.get('Radius / Sm');
+  const borderDefaultVar = varMap.get('Semantic / Color / Border / Default');
+  const focusVar = varMap.get('Brand / Focus');
+
   for (const size of controlSizes) {
     for (const state of controlStates) {
       const c = figma.createComponent();
@@ -12405,9 +12547,10 @@ async function runComponentsImport(progressCallback) {
       const box = figma.createFrame();
       box.name = 'ControlBox';
       box.resize(boxDim, boxDim);
-      box.cornerRadius = 4;
-      box.strokeWeight = 1.5;
+      bindCornerRadius(box, radiusSmVar, 4);
+      box.strokeWeight = state === 'focus' ? 2 : 1.5;
       box.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+      bindStrokeColor(box, state === 'focus' ? focusVar : borderDefaultVar);
       c.appendChild(box);
 
       const lbl = figma.createText();
@@ -12428,16 +12571,28 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsCreated++;
     stats.variantsCreated += checkboxVariants.length;
 
+    let propKeys = {};
     try {
-      checkboxSet.addComponentProperty('Checked', 'BOOLEAN', false);
-      checkboxSet.addComponentProperty('Indeterminate', 'BOOLEAN', false);
-      checkboxSet.addComponentProperty('LabelText', 'TEXT', 'Confirm pre-flight checklist');
-      checkboxSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
-      checkboxSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
-      checkboxSet.addComponentProperty('HelperText', 'TEXT', 'Applies to pilot-in-command.');
-      checkboxSet.addComponentProperty('Disabled', 'BOOLEAN', false);
-      checkboxSet.addComponentProperty('Invalid', 'BOOLEAN', false);
+      propKeys.Checked = checkboxSet.addComponentProperty('Checked', 'BOOLEAN', false);
+      propKeys.Indeterminate = checkboxSet.addComponentProperty('Indeterminate', 'BOOLEAN', false);
+      propKeys.LabelText = checkboxSet.addComponentProperty('LabelText', 'TEXT', 'Confirm pre-flight checklist');
+      propKeys.HasLabel = checkboxSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
+      propKeys.HasHelperText = checkboxSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
+      propKeys.HelperText = checkboxSet.addComponentProperty('HelperText', 'TEXT', 'Applies to pilot-in-command.');
+      propKeys.Disabled = checkboxSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      propKeys.Invalid = checkboxSet.addComponentProperty('Invalid', 'BOOLEAN', false);
     } catch (e) {}
+
+    for (const variantComp of checkboxVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'LabelText' && propKeys.LabelText) {
+          child.componentPropertyReferences = {
+            characters: propKeys.LabelText,
+            visible: propKeys.HasLabel
+          };
+        }
+      }
+    }
 
     checkboxSet.x = 5500;
     checkboxSet.y = 0;
@@ -12456,6 +12611,10 @@ async function runComponentsImport(progressCallback) {
   const controlStates = ['default', 'hover', 'focus', 'disabled'];
 
   const radioVariants = [];
+  const radiusFullVar = varMap.get('Radius / Full');
+  const borderDefaultVar = varMap.get('Semantic / Color / Border / Default');
+  const focusVar = varMap.get('Brand / Focus');
+
   for (const size of controlSizes) {
     for (const state of controlStates) {
       const c = figma.createComponent();
@@ -12468,9 +12627,10 @@ async function runComponentsImport(progressCallback) {
       const ring = figma.createFrame();
       ring.name = 'OuterRing';
       ring.resize(ringDim, ringDim);
-      ring.cornerRadius = 9999;
-      ring.strokeWeight = 1.5;
+      bindCornerRadius(ring, radiusFullVar, 9999);
+      ring.strokeWeight = state === 'focus' ? 2 : 1.5;
       ring.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+      bindStrokeColor(ring, state === 'focus' ? focusVar : borderDefaultVar);
       c.appendChild(ring);
 
       const lbl = figma.createText();
@@ -12491,14 +12651,26 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsCreated++;
     stats.variantsCreated += radioVariants.length;
 
+    let propKeys = {};
     try {
-      radioSet.addComponentProperty('Selected', 'BOOLEAN', false);
-      radioSet.addComponentProperty('LabelText', 'TEXT', 'IFR Flight Plan');
-      radioSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
-      radioSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
-      radioSet.addComponentProperty('HelperText', 'TEXT', 'Instrument flight rules apply.');
-      radioSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      propKeys.Selected = radioSet.addComponentProperty('Selected', 'BOOLEAN', false);
+      propKeys.LabelText = radioSet.addComponentProperty('LabelText', 'TEXT', 'IFR Flight Plan');
+      propKeys.HasLabel = radioSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
+      propKeys.HasHelperText = radioSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
+      propKeys.HelperText = radioSet.addComponentProperty('HelperText', 'TEXT', 'Instrument flight rules apply.');
+      propKeys.Disabled = radioSet.addComponentProperty('Disabled', 'BOOLEAN', false);
     } catch (e) {}
+
+    for (const variantComp of radioVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'LabelText' && propKeys.LabelText) {
+          child.componentPropertyReferences = {
+            characters: propKeys.LabelText,
+            visible: propKeys.HasLabel
+          };
+        }
+      }
+    }
 
     radioSet.x = 6100;
     radioSet.y = 0;
@@ -12517,6 +12689,9 @@ async function runComponentsImport(progressCallback) {
   const controlStates = ['default', 'hover', 'focus', 'disabled'];
 
   const switchVariants = [];
+  const radiusFullVar = varMap.get('Radius / Full');
+  const borderDefaultVar = varMap.get('Semantic / Color / Border / Default');
+
   for (const size of controlSizes) {
     for (const state of controlStates) {
       const c = figma.createComponent();
@@ -12530,8 +12705,8 @@ async function runComponentsImport(progressCallback) {
       const track = figma.createFrame();
       track.name = 'Track';
       track.resize(trackW, trackH);
-      track.cornerRadius = 9999;
-      track.fills = [{ type: 'SOLID', color: { r: 0.8, g: 0.8, b: 0.8 } }];
+      bindCornerRadius(track, radiusFullVar, 9999);
+      bindFillColor(track, borderDefaultVar, { r: 0.8, g: 0.8, b: 0.8 });
       c.appendChild(track);
 
       const lbl = figma.createText();
@@ -12552,22 +12727,34 @@ async function runComponentsImport(progressCallback) {
     stats.componentSetsCreated++;
     stats.variantsCreated += switchVariants.length;
 
+    let propKeys = {};
     try {
-      switchSet.addComponentProperty('On', 'BOOLEAN', false);
-      switchSet.addComponentProperty('LabelText', 'TEXT', 'Live ADS-B Broadcast');
-      switchSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
-      switchSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
-      switchSet.addComponentProperty('HelperText', 'TEXT', 'Continuous beacon transponder.');
-      switchSet.addComponentProperty('Disabled', 'BOOLEAN', false);
-      switchSet.addComponentProperty('Invalid', 'BOOLEAN', false);
+      propKeys.On = switchSet.addComponentProperty('On', 'BOOLEAN', false);
+      propKeys.LabelText = switchSet.addComponentProperty('LabelText', 'TEXT', 'Live ADS-B Broadcast');
+      propKeys.HasLabel = switchSet.addComponentProperty('HasLabel', 'BOOLEAN', true);
+      propKeys.HasHelperText = switchSet.addComponentProperty('HasHelperText', 'BOOLEAN', false);
+      propKeys.HelperText = switchSet.addComponentProperty('HelperText', 'TEXT', 'Continuous beacon transponder.');
+      propKeys.Disabled = switchSet.addComponentProperty('Disabled', 'BOOLEAN', false);
+      propKeys.Invalid = switchSet.addComponentProperty('Invalid', 'BOOLEAN', false);
     } catch (e) {}
+
+    for (const variantComp of switchVariants) {
+      for (const child of variantComp.children) {
+        if (child.name === 'LabelText' && propKeys.LabelText) {
+          child.componentPropertyReferences = {
+            characters: propKeys.LabelText,
+            visible: propKeys.HasLabel
+          };
+        }
+      }
+    }
 
     switchSet.x = 6700;
     switchSet.y = 0;
   }
   }
 
-  notify('complete', 10, 10, 'Completed import of 27 icons and 8 basic component sets.');
+  notify('complete', 10, 10, 'Completed import of 27 icons and 8 basic component sets (119 variants).');
 
   return {
     success: true,
@@ -12575,8 +12762,8 @@ async function runComponentsImport(progressCallback) {
     summary: {
       iconsCount: ICONS_DATA.length,
       componentSetsCount: 8,
-      variantsCount: 239,
-      totalNativeComponents: ICONS_DATA.length + 239
+      variantsCount: 119,
+      totalNativeComponents: ICONS_DATA.length + 119
     }
   };
 }
@@ -12654,8 +12841,8 @@ async function runComponentsAudit() {
   }
 
   const expectedVariants = {
-    Button: 75,
-    IconButton: 75,
+    Button: 15,
+    IconButton: 15,
     Input: 8,
     Textarea: 9,
     Badge: 36,
@@ -12668,9 +12855,9 @@ async function runComponentsAudit() {
 
   addCheck(
     'variant-counts',
-    'Component variants conform strictly to Phase 04B matrix (Total: 239 variants)',
-    variantsMatch && totalVariants === 239,
-    `Total: ${totalVariants}/239 (Button: ${variantBreakdown.Button || 0}/75, IconButton: ${variantBreakdown.IconButton || 0}/75, Input: ${variantBreakdown.Input || 0}/8, Textarea: ${variantBreakdown.Textarea || 0}/9, Badge: ${variantBreakdown.Badge || 0}/36, Checkbox: ${variantBreakdown.Checkbox || 0}/12, Radio: ${variantBreakdown.Radio || 0}/12, Switch: ${variantBreakdown.Switch || 0}/12)`
+    'Component variants conform strictly to Phase 04B matrix (Total: 119 variants)',
+    variantsMatch && totalVariants === 119,
+    `Total: ${totalVariants}/119 (Button: ${variantBreakdown.Button || 0}/15, IconButton: ${variantBreakdown.IconButton || 0}/15, Input: ${variantBreakdown.Input || 0}/8, Textarea: ${variantBreakdown.Textarea || 0}/9, Badge: ${variantBreakdown.Badge || 0}/36, Checkbox: ${variantBreakdown.Checkbox || 0}/12, Radio: ${variantBreakdown.Radio || 0}/12, Switch: ${variantBreakdown.Switch || 0}/12)`
   );
 
   // 6. Variant Explosion Safety
@@ -12780,7 +12967,7 @@ if (typeof figma !== 'undefined' && typeof figma.showUI === 'function') {
           figma.ui.postMessage({ type: 'COMPONENTS_IMPORT_PROGRESS', payload: progress });
         });
         figma.ui.postMessage({ type: 'COMPONENTS_IMPORT_RESULT', payload: compImportResult });
-        figma.notify(`[Airdata] Imported 27 icons and 8 basic component sets (239 variants).`);
+        figma.notify(`[Airdata] Imported 27 icons and 8 basic component sets (119 variants).`);
       } else if (msg.type === 'RUN_COMPONENTS_AUDIT') {
         const compAuditResult = await runComponentsAudit();
         figma.ui.postMessage({ type: 'COMPONENTS_AUDIT_RESULT', payload: compAuditResult });

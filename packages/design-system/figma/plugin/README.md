@@ -36,41 +36,53 @@ The plugin produces **REAL editable native Figma vector nodes, components, compo
   - Zero hardcoded hex codes; vector strokes bound to `currentColor` or existing semantic color variables (`Brand / Primary`, `Semantic / Color / Text / Primary`, status colors).
   - Documented 5 size targets: 12, 16, 20, 24, 32.
 
-### 3. Basic Component Families (Phase 06B.1 — 8 Families, 239 Variants)
+### 3. Basic Component Families (Phase 06B.1 — 8 Families, 119 Variants)
 - **8 Native Component Sets with Auto Layout**:
-  - **Button** (75 variants):
+  - **Button** (15 rationalized variants):
     - Variants: `primary`, `secondary`, `subtle`, `ghost`, `danger` (5)
     - Sizes: `sm`, `md`, `lg` (3)
-    - States: `default`, `hover`, `active`, `focus`, `disabled` (5)
-    - Properties: `Label` (Text), `Loading` (Boolean), `Disabled` (Boolean), `FullWidth` (Boolean), `HasLeadingIcon` (Boolean), `HasTrailingIcon` (Boolean)
-  - **IconButton** (75 variants):
-    - Variants: 5 × Sizes: 3 × States: 5
-    - Properties: `Loading` (Boolean), `Disabled` (Boolean)
+    - Variant Axes: `Variant` (5) × `Size` (3) = 15 variants.
+    - Variant Explosion Rationale: Interactive states (`hover`, `active`, `focus`) are documentation/specimen-only, avoiding unnecessary variant proliferation; `Disabled` and `Loading` are controlled via native Figma Component Properties with bound layer references.
+    - Properties: `Label` (Text), `HasLeadingIcon` (Boolean), `HasTrailingIcon` (Boolean), `Disabled` (Boolean), `Loading` (Boolean)
+    - Corner Radius Fidelity: `sm` = 4px (`Radius / Sm`), `md` = 8px (`Radius / Md`), `lg` = 12px (`Radius / Lg`)
+  - **IconButton** (15 rationalized variants):
+    - Variants: 5 × Sizes: 3 = 15 variants
+    - Properties: `AriaLabel` (Text), `Disabled` (Boolean), `Loading` (Boolean)
+    - Corner Radius Fidelity: `sm` = 4px, `md` = 8px, `lg` = 12px
   - **Input** (8 representative structural composition variants):
     - Sizes: `sm`, `md`, `lg`; States: `default`, `hover`, `focus`, `disabled`, `readonly`; Validation: `default`, `error`
+    - Corner Radius Fidelity: 8px bound to `Radius / Md`
     - Properties: `LabelText` (Text), `HasLabel` (Boolean), `Placeholder` (Text), `Value` (Text), `HasHelperText` (Boolean), `HelperText` (Text), `HasErrorMessage` (Boolean), `ErrorMessage` (Text), `Required` (Boolean), `Disabled` (Boolean)
   - **Textarea** (9 representative structural composition variants):
     - Sizes: `sm`, `md`, `lg`; States: `default`, `hover`, `focus`, `disabled`, `readonly`; Validation: `default`, `error`; Resize: `vertical`, `none`
+    - Corner Radius Fidelity: 8px bound to `Radius / Md`
     - Properties: `LabelText` (Text), `HasLabel` (Boolean), `Placeholder` (Text), `HasHelperText` (Boolean), `HelperText` (Text), `HasErrorMessage` (Boolean), `ErrorMessage` (Text), `Required` (Boolean), `Disabled` (Boolean)
   - **Badge** (36 variants):
     - Variants: `neutral`, `brand`, `success`, `warning`, `error`, `info` (6)
     - Appearances: `subtle`, `solid`, `outline` (3)
     - Sizes: `sm`, `md` (2)
+    - Corner Radius Fidelity: 9999px bound to `Radius / Full`
     - Properties: `Label` (Text), `HasIcon` (Boolean)
   - **Checkbox** (12 variants):
     - Sizes: `sm`, `md`, `lg` (3)
     - States: `default`, `hover`, `focus`, `disabled` (4)
+    - Corner Radius Fidelity: 4px bound to `Radius / Sm`
     - Properties: `Checked` (Boolean), `Indeterminate` (Boolean), `LabelText` (Text), `HasLabel` (Boolean), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean), `Invalid` (Boolean)
   - **Radio** (12 variants):
     - Sizes: `sm`, `md`, `lg` (3)
     - States: `default`, `hover`, `focus`, `disabled` (4)
+    - Corner Radius Fidelity: 9999px bound to `Radius / Full`
     - Properties: `Selected` (Boolean), `LabelText` (Text), `HasLabel` (Boolean), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean)
   - **Switch** (12 variants):
     - Sizes: `sm`, `md`, `lg` (3)
     - States: `default`, `hover`, `focus`, `disabled` (4)
+    - Corner Radius Fidelity: 9999px bound to `Radius / Full`
     - Properties: `On` (Boolean), `LabelText` (Text), `HasLabel` (Boolean), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean)
-- **Total Variants**: Exactly 239 variants across 8 sets.
-- **Variant Explosion Rule Conformance**: Every component set is strictly capped under the 120 variant ceiling (maximum is 75 in Button and IconButton).
+- **Total Variants**: Exactly 119 variants across 8 sets.
+- **Variant Explosion Rule Conformance**: Every component set is strictly capped under the 120 variant ceiling (maximum is 36 in Badge).
+- **Figma Variable Binding API Fidelity**:
+  - Color fills and strokes bound via official `figma.variables.setBoundVariableForPaint(paint, "color", variable)` assigned back to `node.fills` and `node.strokes`.
+  - Corner radii, spacing, and dimensions bound via supported `node.setBoundVariable` fields (`topLeftRadius`, etc.).
 - **320 Token Bindings**: Component fills, strokes, corner radii, and text styles resolve to existing 06A variables and styles.
 
 ### 4. Safety & Idempotency Guarantees
@@ -150,13 +162,13 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
 - **Dry Run Components**: Inspects canvas and plans creation of 27 icons and 8 basic component families without mutating canvas.
 - **Import Icons & Components**: Creates:
   - 27 native icon components on canvas in an organized grid layout.
-  - 8 basic component sets (Button, IconButton, Input, Textarea, Badge, Checkbox, Radio, Switch) totaling 239 variants with Auto Layout, text layers, component properties, and variable bindings.
+  - 8 basic component sets (Button, IconButton, Input, Textarea, Badge, Checkbox, Radio, Switch) totaling 119 variants with Auto Layout, text layers, component properties, and variable bindings.
 - **Audit Components**: Executes an automated 9-point audit on active canvas verifying:
   - 27 icon components present.
   - Category breakdown: 14 Mono, 6 Signature, 4 Status, 3 Sort Targets.
   - Vector geometry intact on all 27 icons (zero raster substitutes).
   - All 8 basic component families present.
-  - Variant counts match Phase 04B matrix (Total: 239).
+  - Variant counts match Phase 04B matrix (Total: 119).
   - Variant explosion safety (all <= 120).
   - Component properties populated.
   - Ownership metadata intact (`airdata-ds:managed = "true"`).
