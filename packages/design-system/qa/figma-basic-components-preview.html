@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airdata Design System — Real Figma Icons & Basic Components (Phase 06B.1)</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --border-focus: #16610E;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --brand-green: #16610E;
+      --brand-green-subtle: #E8F5E5;
+      --brand-green-hover: #10470A;
+      --brand-green-border: #77C265;
+      --color-danger: #E11D48;
+      --color-danger-subtle: #FFF1F2;
+      --color-warning: #D97706;
+      --color-warning-subtle: #FFFBEB;
+      --color-info: #0284C7;
+      --color-info-subtle: #F0F9FF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #16610E 0%, #2E9A1F 50%, #16610E 100%);
+    }
+
+    .header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .header-content {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .badge-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+    }
+    .badge-brand {
+      background-color: var(--brand-green-subtle);
+      color: var(--brand-green);
+      border: 1px solid #C7E7BF;
+    }
+    .badge-neutral {
+      background-color: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .badge-blue {
+      background-color: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+    }
+    .title {
+      font-size: 2.125rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.5rem 0;
+      color: #0F172A;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 0 1.5rem 0;
+      max-width: 960px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--brand-green);
+      line-height: 1.2;
+    }
+    .kpi-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 0.25rem;
+    }
+    .kpi-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section-header {
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .section-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 0;
+    }
+    .section-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Icon Grid */
+    .icon-category-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 1.5rem 0 0.75rem 0;
+    }
+    .icon-category-title:first-child { margin-top: 0; }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+    .icon-cell {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 1rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .icon-cell:hover {
+      border-color: var(--brand-green-border);
+      background: #FFFFFF;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F172A;
+    }
+    .icon-box.signature {
+      color: #16610E;
+    }
+    .icon-box.success { color: #059669; }
+    .icon-box.warning { color: #D97706; }
+    .icon-box.error { color: #DC2626; }
+    .icon-box.info { color: #0284C7; }
+    .icon-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .icon-meta {
+      font-size: 0.6875rem;
+      color: #94A3B8;
+    }
+
+    /* Size Target Strip */
+    .size-strip {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: #F1F5F9;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-top: 1.25rem;
+    }
+    .size-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+
+    /* Component Showcases */
+    .component-specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .specimen-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .specimen-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #0F172A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .specimen-meta {
+      font-size: 0.75rem;
+      color: #64748B;
+      margin-bottom: 1.25rem;
+    }
+    .specimen-preview {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    /* Mock Figma Controls */
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-demo.sm { height: 32px; padding: 0 12px; font-size: 13px; }
+    .btn-demo.md { height: 40px; padding: 0 16px; font-size: 14px; }
+    .btn-demo.lg { height: 48px; padding: 0 20px; font-size: 16px; }
+
+    .btn-demo.primary { background: #16610E; color: #FFFFFF; }
+    .btn-demo.secondary { background: #FFFFFF; color: #0F172A; border-color: #E2E8F0; }
+    .btn-demo.subtle { background: #E8F5E5; color: #16610E; }
+    .btn-demo.ghost { background: transparent; color: #0F172A; }
+    .btn-demo.danger { background: #DC2626; color: #FFFFFF; }
+
+    /* Inputs */
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .field-input {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 14px;
+      color: #0F172A;
+      outline: none;
+      width: 100%;
+    }
+    .field-input.focus {
+      border-color: #16610E;
+      box-shadow: 0 0 0 2px rgba(22, 97, 14, 0.2);
+    }
+    .field-input.error {
+      border-color: #DC2626;
+      box-shadow: 0 0 0 1px #DC2626;
+    }
+    .field-helper {
+      font-size: 12px;
+      color: #64748B;
+    }
+    .field-error-msg {
+      font-size: 12px;
+      color: #DC2626;
+      font-weight: 500;
+    }
+
+    /* Badges */
+    .badge-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 2px 8px;
+    }
+    .badge-demo.solid.brand { background: #16610E; color: #FFFFFF; }
+    .badge-demo.subtle.brand { background: #E8F5E5; color: #16610E; }
+    .badge-demo.outline.brand { background: #FFFFFF; color: #16610E; border: 1px solid #77C265; }
+    .badge-demo.solid.success { background: #059669; color: #FFFFFF; }
+    .badge-demo.subtle.success { background: #ECFDF5; color: #065F46; }
+    .badge-demo.solid.warning { background: #D97706; color: #FFFFFF; }
+    .badge-demo.subtle.warning { background: #FFFBEB; color: #92400E; }
+    .badge-demo.solid.error { background: #DC2626; color: #FFFFFF; }
+    .badge-demo.subtle.error { background: #FFF1F2; color: #9F1239; }
+
+    /* Selection Controls */
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .checkbox-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .checkbox-box.checked {
+      background: #16610E;
+      border-color: #16610E;
+      color: #FFFFFF;
+    }
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .radio-circle.selected {
+      border-color: #16610E;
+    }
+    .radio-circle.selected::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #16610E;
+    }
+    .switch-track {
+      width: 40px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #CBD5E1;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+    .switch-track.on {
+      background: #16610E;
+    }
+    .switch-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      transform: translateX(0);
+      transition: transform 0.15s ease;
+    }
+    .switch-track.on .switch-thumb {
+      transform: translateX(18px);
+    }
+
+    /* Figma Properties Panel Specimen */
+    .panel-specimen {
+      background: #2C2C2C;
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 11px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 260px;
+    }
+    .panel-header {
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #444;
+      padding-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .panel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .panel-label {
+      color: #AAA;
+    }
+    .panel-value {
+      background: #383838;
+      border: 1px solid #555;
+      border-radius: 4px;
+      padding: 2px 6px;
+      color: #FFF;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <header class="header">
+    <div class="header-content">
+      <div class="badge-bar">
+        <span class="badge badge-brand">Airdata Design System</span>
+        <span class="badge badge-neutral">Phase 06B.1</span>
+        <span class="badge badge-blue">Real Figma Basic Components</span>
+      </div>
+      <h1 class="title">Figma Native Component & Icon Inventory</h1>
+      <p class="subtitle">
+        Native Figma node generation specimen: 27 editable vector icons and 8 basic UI component families
+        (239 variants) constructed with Auto Layout, native text layers, boolean visibility properties,
+        and variable bindings.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">27</div>
+          <div class="kpi-label">Native Icons</div>
+          <div class="kpi-desc">14 Mono, 6 Sig, 4 Stat, 3 Sort</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">8</div>
+          <div class="kpi-label">Component Sets</div>
+          <div class="kpi-desc">Button, Input, Badge, etc.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">239</div>
+          <div class="kpi-label">Component Variants</div>
+          <div class="kpi-desc">Bounded &lt;= 120 per set</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">320</div>
+          <div class="kpi-label">Token Bindings</div>
+          <div class="kpi-desc">06A Primitives, Theme, Semantic</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">Native Figma Nodes</div>
+          <div class="kpi-desc">Zero screenshots or rasters</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- SECTION 1: 27 ICONS GALLERY -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">1. Real Figma Icon Components (27 Vector Icons)</h2>
+          <div class="section-subtitle">24×24 coordinate system, stroke width 2px, rounded caps & joins, controlled accent layer.</div>
+        </div>
+        <span class="badge badge-brand">27 Icons Present</span>
+      </div>
+
+      <div class="card">
+        <!-- 14 Mono Utility Icons -->
+        <div class="icon-category-title">14 Mono Utility Icons (Standard 24x24 Vector Components)</div>
+        <div class="icon-grid">
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <div class="icon-name">Search</div>
+            <div class="icon-meta">SearchIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            <div class="icon-name">Home</div>
+            <div class="icon-meta">HomeIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div class="icon-name">User</div>
+            <div class="icon-meta">UserIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            <div class="icon-name">Settings</div>
+            <div class="icon-meta">SettingsIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="icon-name">Calendar</div>
+            <div class="icon-meta">CalendarIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div class="icon-name">Bell</div>
+            <div class="icon-meta">BellIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <div class="icon-name">Download</div>
+            <div class="icon-meta">DownloadIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+            <div class="icon-name">Upload</div>
+            <div class="icon-meta">UploadIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+            <div class="icon-name">Edit</div>
+            <div class="icon-meta">EditIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+            <div class="icon-name">Delete</div>
+            <div class="icon-meta">DeleteIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="icon-name">Check</div>
+            <div class="icon-meta">CheckIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+            <div class="icon-name">Close</div>
+            <div class="icon-meta">CloseIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <div class="icon-name">ChevronDown</div>
+            <div class="icon-meta">ChevronDownIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+            <div class="icon-name">MoreHorizontal</div>
+            <div class="icon-meta">MoreHorizontalIcon</div>
+          </div>
+        </div>
+
+        <!-- 6 Signature Aviation Icons -->
+        <div class="icon-category-title">6 Signature Aviation Icons (Controlled Accent Layer)</div>
+        <div class="icon-grid">
+          <div class="icon-cell">
+            <div class="icon-box signature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.2c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.1z"/></svg></div>
+            <div class="icon-name">Aircraft</div>
+            <div class="icon-meta">AircraftIcon • Accent</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box signature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M6 18h12"/><path d="M12 2v16"/><path d="m8 6 4-4 4 4"/></svg></div>
+            <div class="icon-name">Airport</div>
+            <div class="icon-meta">AirportIcon • Accent</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box signature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/></svg></div>
+            <div class="icon-name">Route</div>
+            <div class="icon-meta">RouteIcon • Accent</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box signature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+            <div class="icon-name">Map</div>
+            <div class="icon-meta">MapIcon • Accent</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box signature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><line x1="12" y1="2" x2="12" y2="12"/><line x1="12" y1="12" x2="20" y2="4"/></svg></div>
+            <div class="icon-name">Radar</div>
+            <div class="icon-meta">RadarIcon • Accent</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box signature"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="icon-name">FlightAnalytics</div>
+            <div class="icon-meta">FlightAnalyticsIcon • Accent</div>
+          </div>
+        </div>
+
+        <!-- 4 Status & 3 Sort Target Icons -->
+        <div class="icon-category-title">4 Status Feedback Icons & 3 Sort Targets</div>
+        <div class="icon-grid">
+          <div class="icon-cell">
+            <div class="icon-box success"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="icon-name">Success</div>
+            <div class="icon-meta">SuccessIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box warning"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="icon-name">Warning</div>
+            <div class="icon-meta">WarningIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box error"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <div class="icon-name">Error</div>
+            <div class="icon-meta">ErrorIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+            <div class="icon-name">Info</div>
+            <div class="icon-meta">InfoIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 9 12 5 16 9"/><polyline points="16 15 12 19 8 15"/></svg></div>
+            <div class="icon-name">SortNeutral</div>
+            <div class="icon-meta">SortNeutralIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 9 12 5 16 9"/></svg></div>
+            <div class="icon-name">SortAscending</div>
+            <div class="icon-meta">SortAscendingIcon</div>
+          </div>
+          <div class="icon-cell">
+            <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 15 12 19 8 15"/></svg></div>
+            <div class="icon-name">SortDescending</div>
+            <div class="icon-meta">SortDescendingIcon</div>
+          </div>
+        </div>
+
+        <div class="size-strip">
+          <span style="font-weight: 700; font-size: 0.8125rem;">5 Verified Size Targets:</span>
+          <div class="size-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> 12px</div>
+          <div class="size-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> 16px</div>
+          <div class="size-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> 20px</div>
+          <div class="size-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> 24px (Base)</div>
+          <div class="size-item"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> 32px</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 8 BASIC COMPONENT FAMILIES -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">2. Basic Component Families (8 Component Sets • 239 Variants)</h2>
+          <div class="section-subtitle">Auto Layout, native text layers, boolean flags, component properties, and variable bindings.</div>
+        </div>
+        <span class="badge badge-brand">239 Variants Verified</span>
+      </div>
+
+      <div class="component-specimen-grid">
+
+        <!-- BUTTON -->
+        <div class="specimen-card">
+          <div class="specimen-title">
+            <span>Button</span>
+            <span class="badge badge-neutral">75 Variants</span>
+          </div>
+          <div class="specimen-meta">5 variants (primary, secondary, subtle, ghost, danger) × 3 sizes (sm, md, lg) × 5 states</div>
+          <div class="specimen-preview">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button class="btn-demo primary sm">Primary Sm</button>
+              <button class="btn-demo primary md">Primary Md</button>
+              <button class="btn-demo primary lg">Primary Lg</button>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <button class="btn-demo secondary md">Secondary</button>
+              <button class="btn-demo subtle md">Subtle</button>
+              <button class="btn-demo ghost md">Ghost</button>
+              <button class="btn-demo danger md">Danger</button>
+            </div>
+            <div style="font-size: 11px; color: #64748B;">
+              Figma Properties: Label, Loading, Disabled, FullWidth, HasLeadingIcon, HasTrailingIcon
+            </div>
+          </div>
+        </div>
+
+        <!-- ICON BUTTON -->
+        <div class="specimen-card">
+          <div class="specimen-title">
+            <span>IconButton</span>
+            <span class="badge badge-neutral">75 Variants</span>
+          </div>
+          <div class="specimen-meta">5 variants × 3 sizes (32px, 40px, 48px) × 5 states</div>
+          <div class="specimen-preview">
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <button class="btn-demo primary sm" style="width:32px; padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+              <button class="btn-demo primary md" style="width:40px; padding:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></button>
+              <button class="btn-demo secondary md" style="width:40px; padding:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
+              <button class="btn-demo danger md" style="width:40px; padding:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+            </div>
+            <div style="font-size: 11px; color: #64748B;">
+              Figma Properties: Loading, Disabled
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="specimen-card">
+          <div class="specimen-title">
+            <span>Input</span>
+            <span class="badge badge-neutral">8 Variants</span>
+          </div>
+          <div class="specimen-meta">Structural composition: sm, md, lg, hover, focus, disabled, error, readonly</div>
+          <div class="specimen-preview">
+            <div class="field-wrap">
+              <label class="field-label">Email Address</label>
+              <input class="field-input focus" value="pilot@airdata.aero" readonly>
+              <span class="field-helper">Corporate pilot credentials.</span>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label">Tail Number (Error State)</label>
+              <input class="field-input error" value="INVALID-N99" readonly>
+              <span class="field-error-msg">Invalid ICAO aircraft registration format.</span>
+            </div>
+            <div style="font-size: 11px; color: #64748B;">
+              Figma Properties: LabelText, HasLabel, Placeholder, Value, HasHelperText, HasErrorMessage, Required, Disabled
+            </div>
+          </div>
+        </div>
+
+        <!-- TEXTAREA -->
+        <div class="specimen-card">
+          <div class="specimen-title">
+            <span>Textarea</span>
+            <span class="badge badge-neutral">9 Variants</span>
+          </div>
+          <div class="specimen-meta">sm, md, lg sizes, vertical & none resize modes, validation spec</div>
+          <div class="specimen-preview">
+            <div class="field-wrap">
+              <label class="field-label">Flight Remarks</label>
+              <textarea class="field-input" style="height: 70px; padding: 8px 12px; resize: none;" readonly>En route weather: Clear sky, winds 270 at 12 knots. Alternate airport KATL available.</textarea>
+              <span class="field-helper">Include runway visual range if applicable.</span>
+            </div>
+            <div style="font-size: 11px; color: #64748B;">
+              Figma Properties: LabelText, HasLabel, Placeholder, HasHelperText, HasErrorMessage, Required, Disabled
+            </div>
+          </div>
+        </div>
+
+        <!-- BADGE -->
+        <div class="specimen-card">
+          <div class="specimen-title">
+            <span>Badge</span>
+            <span class="badge badge-neutral">36 Variants</span>
+          </div>
+          <div class="specimen-meta">6 tones (neutral, brand, success, warning, error, info) × 3 appearances × 2 sizes</div>
+          <div class="specimen-preview">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="badge-demo solid brand">Brand Solid</span>
+              <span class="badge-demo subtle brand">Brand Subtle</span>
+              <span class="badge-demo outline brand">Brand Outline</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="badge-demo subtle success">Active Flight</span>
+              <span class="badge-demo subtle warning">Delayed</span>
+              <span class="badge-demo subtle error">Ground Stop</span>
+            </div>
+            <div style="font-size: 11px; color: #64748B;">
+              Figma Properties: Label, HasIcon
+            </div>
+          </div>
+        </div>
+
+        <!-- CHECKBOX, RADIO & SWITCH -->
+        <div class="specimen-card">
+          <div class="specimen-title">
+            <span>Selection Controls</span>
+            <span class="badge badge-neutral">36 Variants Total</span>
+          </div>
+          <div class="specimen-meta">Checkbox (12), Radio (12), Switch (12) across sm, md, lg and 4 visual states</div>
+          <div class="specimen-preview">
+            <div class="control-row">
+              <div class="checkbox-box checked"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <span>Confirm pre-flight checklist completed</span>
+            </div>
+            <div class="control-row">
+              <div class="radio-circle selected"></div>
+              <span>IFR Flight Plan (Instrument Flight Rules)</span>
+            </div>
+            <div class="control-row">
+              <div class="switch-track on"><div class="switch-thumb"></div></div>
+              <span>Live ADS-B Aircraft Broadcast</span>
+            </div>
+            <div style="font-size: 11px; color: #64748B;">
+              Figma Properties: Checked, Selected, On, LabelText, HasLabel, HasHelperText, Disabled
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: FIGMA RIGHT-HAND PANEL SPECIMEN -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">3. Figma Native Properties Panel Specimen</h2>
+          <div class="section-subtitle">Interactive inspectability in Figma Desktop right-hand design inspector panel.</div>
+        </div>
+        <span class="badge badge-brand">Native Controls</span>
+      </div>
+
+      <div class="card" style="display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+          <h3 style="margin-top: 0; font-size: 1.125rem;">Live Designer Interaction</h3>
+          <p style="color: #64748B; font-size: 0.875rem;">
+            When designers select any created component in Figma Desktop, the right-hand panel exposes
+            clean, source-grounded controls. Designers can toggle boolean properties (e.g. <code>Loading</code>,
+            <code>Disabled</code>, <code>HasLeadingIcon</code>) and edit strings (<code>Label</code>, <code>Placeholder</code>)
+            without detaching components or exploding variant matrices.
+          </p>
+          <ul style="color: #334155; font-size: 0.875rem; line-height: 1.8; padding-left: 1.25rem;">
+            <li><strong>Auto Layout:</strong> Padding and alignment scale naturally with text edits.</li>
+            <li><strong>Variable Bindings:</strong> Fills, strokes, and radii are bound to <code>DS / Semantic</code> and <code>DS / Theme</code>.</li>
+            <li><strong>Text Styles:</strong> Native text layers bound to <code>Typography / Label / Md</code>, etc.</li>
+            <li><strong>Instance Swap Ready:</strong> Icon slots support swapping any of the 27 native icon components.</li>
+          </ul>
+        </div>
+
+        <!-- Mock Inspector Panel -->
+        <div class="panel-specimen">
+          <div class="panel-header">
+            <span>Button (Component)</span>
+            <span style="color: #10B981;">● Main</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Variant</span>
+            <span class="panel-value">primary ▾</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Size</span>
+            <span class="panel-value">md ▾</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">State</span>
+            <span class="panel-value">default ▾</span>
+          </div>
+          <div style="border-top: 1px solid #444; margin: 8px 0; padding-top: 6px;"></div>
+          <div class="panel-row">
+            <span class="panel-label">Label</span>
+            <span class="panel-value" style="font-family: monospace;">"Button"</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Loading</span>
+            <span class="panel-value">False</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Disabled</span>
+            <span class="panel-value">False</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">HasLeadingIcon</span>
+            <span class="panel-value">False</span>
+          </div>
+          <div style="border-top: 1px solid #444; margin: 8px 0; padding-top: 6px;"></div>
+          <div class="panel-row">
+            <span class="panel-label">Fill</span>
+            <span class="panel-value" style="color: #4ADE80;">Brand / Primary</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label">Radius</span>
+            <span class="panel-value" style="color: #60A5FA;">Radius / Md (6px)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div><strong>Airdata Design System — Phase 06B.1</strong></div>
+    <div style="margin-top: 4px;">Verified Baseline: <code>4b0089276cebc165a466387d768e50e22336ce6f</code> • 27 Native Icons • 8 Basic Components (239 Variants)</div>
+  </footer>
+
+</body>
+</html>

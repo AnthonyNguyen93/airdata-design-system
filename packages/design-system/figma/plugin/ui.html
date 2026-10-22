@@ -435,12 +435,12 @@
       <div class="brand-logo">AD</div>
       <div>
         <div class="brand-title">Airdata Design System</div>
-        <div class="brand-subtitle">Foundations Importer (Phase 06A)</div>
+        <div class="brand-subtitle">Foundations & Basic Components (Phase 06A & 06B.1)</div>
       </div>
     </div>
     <div style="display: flex; gap: 6px;">
       <span class="badge dry-run" id="headerModeBadge">DRY RUN</span>
-      <span class="badge">v0.1.0</span>
+      <span class="badge">v0.2.0</span>
     </div>
   </header>
 
@@ -450,6 +450,7 @@
     <button class="tab-btn" data-tab="tab-import">2. Execution & Log</button>
     <button class="tab-btn" data-tab="tab-audit">3. Document Audit</button>
     <button class="tab-btn" data-tab="tab-fonts">4. Font Diagnostics</button>
+    <button class="tab-btn" data-tab="tab-components">5. Icons & Components</button>
   </nav>
 
   <!-- Content Area -->
@@ -649,6 +650,84 @@
       </div>
     </section>
 
+    <!-- TAB 5: ICONS & BASIC COMPONENTS -->
+    <section class="tab-pane" id="tab-components">
+      <div class="callout info" id="compPreflightCallout">
+        <div>
+          <strong>Phase 06B.1: Real Figma Icons & Basic Components</strong><br>
+          Extend your Figma file with 27 real editable vector icons and 8 basic component families (239 variants) with Auto Layout, text properties, and token bindings.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Foundations Prerequisite</div>
+        <div class="kv-list">
+          <div class="kv-item">
+            <span class="kv-label">Foundations Status</span>
+            <span class="kv-val" id="compFoundationsStatus">Checking...</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Required Collections</span>
+            <span class="kv-val">DS / Primitives, DS / Theme, DS / Semantic</span>
+          </div>
+          <div class="kv-item">
+            <span class="kv-label">Variable Contract</span>
+            <span class="kv-val">337 Unique Variables</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Scope & Inventory</div>
+        <div class="summary-grid">
+          <div class="metric-box">
+            <div class="metric-num">27</div>
+            <div class="metric-label">Native Icons (14 Mono, 6 Sig, 4 Stat, 3 Sort)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">8</div>
+            <div class="metric-label">Component Sets</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">239</div>
+            <div class="metric-label">Total Variants (All ≤ 120)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">320</div>
+            <div class="metric-label">Token Bindings (Phase 04B)</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;">
+          • <strong>Icons (27):</strong> 14 Mono Utility, 6 Signature Aviation (Aircraft, Airport, Route, Map, Radar, FlightAnalytics with controlled accent), 4 Status, 3 Sort Targets (SortNeutral, SortAscending, SortDescending). 5 size targets: 12, 16, 20, 24, 32.<br>
+          • <strong>Component Families (8):</strong> Button (75), IconButton (75), Input (8), Textarea (9), Badge (36), Checkbox (12), Radio (12), Switch (12). Native Auto Layout, text layers, component properties, token bindings.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Execution Controls</div>
+        <div class="btn-group" style="margin-bottom: 12px;">
+          <button class="btn" id="btnCompDryRun">Dry Run Components</button>
+          <button class="btn primary" id="btnCompImport" disabled>Import Icons & Components</button>
+          <button class="btn" id="btnCompAudit">Audit Components</button>
+        </div>
+        <div class="card-title">Component Runtime Log</div>
+        <div class="log-container" id="compRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="compAuditCard">
+        <div class="card-title">Component Verification Checklist</div>
+        <div class="check-list" id="compAuditChecklist">
+          <div class="check-item">
+            <span class="check-icon pass">✓</span>
+            <div class="check-desc">
+              <div>Awaiting component verification</div>
+              <div class="check-detail">Click "Audit Components" above to verify active document.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer Actions -->
@@ -814,14 +893,133 @@
       } else if (msg.type === 'AUDIT_RESULT') {
         btnAudit.disabled = false;
         renderAudit(msg.payload);
+      } else if (msg.type === 'COMPONENTS_PREFLIGHT_RESULT') {
+        const btnCompDryRun = document.getElementById('btnCompDryRun');
+        const btnCompImport = document.getElementById('btnCompImport');
+        if (btnCompDryRun) btnCompDryRun.disabled = false;
+        const res = msg.payload;
+        const statusEl = document.getElementById('compFoundationsStatus');
+        const callout = document.getElementById('compPreflightCallout');
+        if (res.readyToImport) {
+          if (btnCompImport) btnCompImport.disabled = false;
+          if (statusEl) statusEl.innerHTML = '<span style="color: var(--color-brand-primary); font-weight: 600;">✓ Validated (3 collections, 337 variables)</span>';
+          if (callout) {
+            callout.className = 'callout success';
+            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations prerequisite verified. Ready to create 27 icon components and 8 component sets (239 variants).`;
+          }
+          compLog(`Preflight PASSED: Foundations verified, plan: 27 icons, 8 component sets, 239 variants.`);
+        } else {
+          if (btnCompImport) btnCompImport.disabled = true;
+          if (statusEl) statusEl.innerHTML = '<span style="color: var(--color-error-text); font-weight: 600;">✗ Missing Foundations</span>';
+          if (callout) {
+            callout.className = 'callout error';
+            callout.innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}`;
+          }
+          compLog(`Preflight BLOCKED: ${res.blockingIssues.join('; ')}`);
+        }
+      } else if (msg.type === 'COMPONENTS_IMPORT_PROGRESS') {
+        const p = msg.payload;
+        compLog(`[Step ${p.current}/${p.total}] ${p.message}`);
+      } else if (msg.type === 'COMPONENTS_IMPORT_RESULT') {
+        const btnCompDryRun = document.getElementById('btnCompDryRun');
+        const btnCompImport = document.getElementById('btnCompImport');
+        if (btnCompImport) btnCompImport.disabled = false;
+        if (btnCompDryRun) btnCompDryRun.disabled = false;
+        const res = msg.payload;
+        compLog(`Import completed: ${res.stats.iconsCreated} icons created, ${res.stats.componentSetsCreated} sets created, ${res.stats.variantsCreated} variants created.`);
+        renderCompAudit(res.auditResult);
+      } else if (msg.type === 'COMPONENTS_AUDIT_RESULT') {
+        const btnCompAudit = document.getElementById('btnCompAudit');
+        if (btnCompAudit) btnCompAudit.disabled = false;
+        renderCompAudit(msg.payload);
       } else if (msg.type === 'ERROR') {
         log(`ERROR: ${msg.message}`);
         alert(`Airdata Foundations Error: ${msg.message}`);
         btnDryRun.disabled = false;
         btnImport.disabled = false;
         btnAudit.disabled = false;
+        const btnCompDryRun = document.getElementById('btnCompDryRun');
+        const btnCompImport = document.getElementById('btnCompImport');
+        const btnCompAudit = document.getElementById('btnCompAudit');
+        if (btnCompDryRun) btnCompDryRun.disabled = false;
+        if (btnCompImport) btnCompImport.disabled = false;
+        if (btnCompAudit) btnCompAudit.disabled = false;
       }
     };
+
+    // Component Buttons
+    const btnCompDryRun = document.getElementById('btnCompDryRun');
+    const btnCompImport = document.getElementById('btnCompImport');
+    const btnCompAudit = document.getElementById('btnCompAudit');
+
+    if (btnCompDryRun) {
+      btnCompDryRun.addEventListener('click', () => {
+        btnCompDryRun.disabled = true;
+        compLog('Running components preflight dry-run...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_PREFLIGHT' } }, '*');
+      });
+    }
+
+    if (btnCompImport) {
+      btnCompImport.addEventListener('click', () => {
+        btnCompImport.disabled = true;
+        if (btnCompDryRun) btnCompDryRun.disabled = true;
+        compLog('Executing components import (27 icons, 8 component families)...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_IMPORT' } }, '*');
+      });
+    }
+
+    if (btnCompAudit) {
+      btnCompAudit.addEventListener('click', () => {
+        btnCompAudit.disabled = true;
+        compLog('Auditing component document state...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_AUDIT' } }, '*');
+      });
+    }
+
+    // Auto-trigger components preflight when tab clicked
+    const compTabBtn = document.querySelector('[data-tab="tab-components"]');
+    if (compTabBtn) {
+      compTabBtn.addEventListener('click', () => {
+        parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_PREFLIGHT' } }, '*');
+      });
+    }
+
+    function compLog(message) {
+      const el = document.getElementById('compRuntimeLog');
+      if (!el) return;
+      const time = new Date().toLocaleTimeString();
+      el.textContent += `[${time}] ${message}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function renderCompAudit(audit) {
+      const listEl = document.getElementById('compAuditChecklist');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      audit.checks.forEach(check => {
+        const item = document.createElement('div');
+        item.className = 'check-item';
+        item.innerHTML = `
+          <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
+          <div class="check-desc">
+            <div><strong>${check.description}</strong></div>
+            <div class="check-detail">${check.details || ''}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+      const callout = document.getElementById('compPreflightCallout');
+      if (callout) {
+        if (audit.passed) {
+          callout.className = 'callout success';
+          callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 27 icons and 8 basic component sets (239 variants) verified on canvas.`;
+        } else {
+          callout.className = 'callout error';
+          callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
+        }
+      }
+    }
 
     function renderFontDiagnostics(diagnostics, missingFonts) {
       // Segoe UI
