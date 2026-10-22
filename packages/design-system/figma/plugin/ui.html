@@ -1020,14 +1020,16 @@
       const listEl = document.getElementById('compAuditChecklist');
       if (!listEl) return;
       listEl.innerHTML = '';
-      audit.checks.forEach(check => {
+      (audit.checks || []).forEach(check => {
         const item = document.createElement('div');
         item.className = 'check-item';
+        const title = check.name || check.description || check.id || 'Audit Check';
+        const detail = check.detail || check.details || '';
         item.innerHTML = `
           <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
           <div class="check-desc">
-            <div><strong>${check.description}</strong></div>
-            <div class="check-detail">${check.details || ''}</div>
+            <div><strong>${title}</strong></div>
+            <div class="check-detail">${detail}</div>
           </div>
         `;
         listEl.appendChild(item);
@@ -1155,14 +1157,16 @@
 
       const listEl = document.getElementById('auditChecklist');
       listEl.innerHTML = '';
-      audit.checks.forEach(check => {
+      (audit.checks || []).forEach(check => {
         const item = document.createElement('div');
         item.className = 'check-item';
+        const title = check.name || check.description || check.id || 'Audit Check';
+        const detail = check.detail || check.details || '';
         item.innerHTML = `
           <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
           <div class="check-desc">
-            <div><strong>${check.description}</strong></div>
-            <div class="check-detail">${check.details || ''}</div>
+            <div><strong>${title}</strong></div>
+            <div class="check-detail">${detail}</div>
           </div>
         `;
         listEl.appendChild(item);

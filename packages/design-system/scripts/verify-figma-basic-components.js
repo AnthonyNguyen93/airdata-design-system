@@ -904,6 +904,57 @@ async function runTests() {
   const allHaveCharacters = allTextNodes.every(t => typeof t.characters === 'string' && t.characters.length > 0);
   assert(allHaveCharacters, 'All text nodes have non-empty character content assigned');
 
+  // 7C. Auditing Real Visual Layout Quality & Geometry Integrity:
+  console.log('\n7C. Auditing Real Visual Layout Quality & Geometry Integrity:');
+  for (const set of canvasSets) {
+    const coords = new Set();
+    let hasOverlap = false;
+    for (const v of set.children) {
+      const key = `${Math.round(v.x)}:${Math.round(v.y)}`;
+      if (coords.has(key)) {
+        hasOverlap = true;
+        break;
+      }
+      coords.add(key);
+    }
+    assert(!hasOverlap, `Component set "${set.name}" variants have distinct, non-overlapping (x, y) coordinates on canvas`);
+  }
+
+  // Verify Checkbox, Radio, Switch HORIZONTAL layout & isolated transparent fills
+  assert(sampleCheckbox.layoutMode === 'HORIZONTAL', 'Checkbox variant uses HORIZONTAL Auto Layout');
+  assert(sampleCheckbox.primaryAxisSizingMode === 'AUTO', 'Checkbox variant uses primaryAxisSizingMode AUTO');
+  assert(!sampleCheckbox.fills || sampleCheckbox.fills.length === 0, 'Checkbox variant container has transparent fills (isolated control box)');
+  assert(sampleCheckbox.children.some(c => c.name === 'ControlBox') && sampleCheckbox.children.some(c => c.name === 'LabelText'), 'Checkbox variant structures ControlBox adjacent to LabelText');
+
+  assert(sampleRadio.layoutMode === 'HORIZONTAL', 'Radio variant uses HORIZONTAL Auto Layout');
+  assert(sampleRadio.primaryAxisSizingMode === 'AUTO', 'Radio variant uses primaryAxisSizingMode AUTO');
+  assert(!sampleRadio.fills || sampleRadio.fills.length === 0, 'Radio variant container has transparent fills');
+  assert(sampleRadio.children.some(c => c.name === 'OuterRing') && sampleRadio.children.some(c => c.name === 'LabelText'), 'Radio variant structures OuterRing adjacent to LabelText');
+
+  assert(sampleSwitch.layoutMode === 'HORIZONTAL', 'Switch variant uses HORIZONTAL Auto Layout');
+  assert(sampleSwitch.primaryAxisSizingMode === 'AUTO', 'Switch variant uses primaryAxisSizingMode AUTO');
+  assert(!sampleSwitch.fills || sampleSwitch.fills.length === 0, 'Switch variant container has transparent fills');
+  assert(sampleSwitch.children.some(c => c.name === 'Track') && sampleSwitch.children.some(c => c.name === 'LabelText'), 'Switch variant structures Track adjacent to LabelText');
+
+  // Verify IconButton has vector child inside IconSlot (not solid green rectangle)
+  const sampleIconButton = canvasSets.find(s => s.name === 'IconButton')?.children[0];
+  const iconSlot = sampleIconButton?.children.find(c => c.name === 'IconSlot');
+  const hasVectorInsideSlot = iconSlot?.children.some(c => c.type === 'VECTOR') || sampleIconButton?.children.some(c => c.type === 'VECTOR');
+  assert(hasVectorInsideSlot, 'IconButton includes native vector geometry inside IconSlot (prevents empty green placeholder)');
+
+  // Verify stroke-based icon vector fills are cleared
+  const strokeBasedIcons = canvasIcons.filter(i => !i.name.includes('MoreHorizontal'));
+  const allStrokeIconsHaveEmptyFills = strokeBasedIcons.every(i =>
+    i.children && i.children.every(c => !c.fills || c.fills.length === 0)
+  );
+  assert(allStrokeIconsHaveEmptyFills, '100% of stroke-based icon vectors have empty fills (child.fills = [])');
+
+  // Verify Icon Section reconciliation (no duplicate empty frames)
+  const allIconSections = envState.rootPage.children.filter(c =>
+    c.name === 'Airdata Design System / Icons'
+  );
+  assert(allIconSections.length === 1, 'Exactly 1 "Airdata Design System / Icons" section exists on canvas (no empty duplicates)');
+
   // 8. Mock Runtime Idempotency (Run 2)
   console.log('\n8. Auditing Mock Runtime Idempotency (Run 2):');
   const importResult2 = await pluginModule.runComponentsImport();
@@ -977,6 +1028,15 @@ async function runTests() {
   assert(auditResult.summary.iconsCount === 27, 'Audit confirms 27 managed icons');
   assert(auditResult.summary.componentSetsCount === 8, 'Audit confirms 8 managed component sets');
   assert(auditResult.summary.totalVariants === 119, 'Audit confirms 119 total component variants');
+  assert(auditResult.totalChecks >= 13, `Document audit includes at least 13 validation checks (found: ${auditResult.totalChecks})`);
+  const allChecksHaveCleanLabels = auditResult.checks.every(c =>
+    typeof c.id === 'string' && c.id.length > 0 &&
+    typeof c.name === 'string' && c.name !== 'undefined' && !c.name.includes('undefined') &&
+    typeof c.description === 'string' && c.description !== 'undefined' &&
+    typeof c.detail === 'string' && c.detail !== 'undefined' && !c.detail.includes('undefined') &&
+    typeof c.details === 'string'
+  );
+  assert(allChecksHaveCleanLabels, '100% of audit checklist items have meaningful names and details (zero "undefined" strings)');
 
   // 11. Production Code & Token Integrity
   console.log('\n11. Auditing Production Code & Token Integrity:');
