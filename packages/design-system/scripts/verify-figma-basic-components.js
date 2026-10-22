@@ -650,14 +650,49 @@ async function runTests() {
   const textareaContainer = sampleTextarea.children.find(c => c.name === 'TextareaBox');
   assert(textareaContainer && textareaContainer.cornerRadius === 8 && textareaContainer.boundVariables?.topLeftRadius?.name === 'Radius / Md', 'TextareaBox cornerRadius is 8px bound to Radius / Md');
 
-  // Verify Badge Component Set & Full Radius
+  // Verify Badge Component Set (36 variants: 6 tones x 3 appearances x 2 sizes)
   const badgeSet = canvasSets.find(s => s.name === 'Badge');
-  assert(badgeSet && badgeSet.children.length === 36, 'Badge component set contains exactly 36 variants');
+  assert(badgeSet && badgeSet.children.length === 36, 'Badge component set contains exactly 36 variants (6 variants x 3 appearances x 2 sizes)');
   assert(badgeSet && badgeSet.componentPropertyDefinitions.Label, 'Badge exposes "Label" text property');
+  assert(badgeSet && badgeSet.componentPropertyDefinitions.HasIcon, 'Badge exposes "HasIcon" boolean property');
+
+  // Verify Badge strictly rejects fake/unsupported properties and values
+  assert(!badgeSet.componentPropertyDefinitions.Removable, 'Badge strictly rejects fake "Removable" property');
+  assert(!badgeSet.componentPropertyDefinitions.onRemove, 'Badge strictly rejects fake "onRemove" property');
+  assert(!badgeSet.componentPropertyDefinitions.Disabled, 'Badge strictly rejects fake "Disabled" property');
+  const badgeHasFakeRemovableVariant = badgeSet.children.some(c => c.name.toLowerCase().includes('removable'));
+  assert(!badgeHasFakeRemovableVariant, 'Badge variants contain zero fake "Removable" variant axes');
+  const badgeHasUnsupportedLg = badgeSet.children.some(c => c.name.includes('Size=lg'));
+  assert(!badgeHasUnsupportedLg, 'Badge variants strictly exclude unsupported "Size=lg" (sm and md only)');
+  const badgeHasFakeStateVariant = badgeSet.children.some(c => c.name.includes('State='));
+  assert(!badgeHasFakeStateVariant, 'Badge variants contain zero fake "State=" variant axes');
+
+  // Verify all 36 variants adhere strictly to allowed values
+  const allowedBadgeVariants = ['neutral', 'brand', 'success', 'warning', 'error', 'info'];
+  const allowedBadgeAppearances = ['subtle', 'solid', 'outline'];
+  const allowedBadgeSizes = ['sm', 'md'];
+
+  let allBadgeVariantsConform = true;
+  for (const c of badgeSet.children) {
+    const vMatch = c.name.match(/Variant=([^,]+),\s*Appearance=([^,]+),\s*Size=([^,]+)/);
+    if (!vMatch) {
+      allBadgeVariantsConform = false;
+      break;
+    }
+    const [, v, a, s] = vMatch;
+    if (!allowedBadgeVariants.includes(v) || !allowedBadgeAppearances.includes(a) || !allowedBadgeSizes.includes(s)) {
+      allBadgeVariantsConform = false;
+      break;
+    }
+  }
+  assert(allBadgeVariantsConform, 'All 36 Badge variants strictly conform to allowed Variant (6), Appearance (3), and Size (2) values');
+
   const sampleBadge = badgeSet.children[0];
   assert(sampleBadge && sampleBadge.cornerRadius === 9999 && sampleBadge.boundVariables?.topLeftRadius?.name === 'Radius / Full', 'Badge cornerRadius is 9999px bound to Radius / Full');
   const badgeLabelChild = sampleBadge.children.find(c => c.name === 'Label');
   assert(badgeLabelChild && badgeLabelChild.componentPropertyReferences?.characters, 'Badge Label child links componentPropertyReferences.characters');
+  const badgeIconChild = sampleBadge.children.find(c => c.name === 'LeadingIcon');
+  assert(badgeIconChild && badgeIconChild.componentPropertyReferences?.visible, 'Badge LeadingIcon child links componentPropertyReferences.visible to HasIcon property');
 
   // Verify Checkbox Component Set & Sm Radius
   const checkboxSet = canvasSets.find(s => s.name === 'Checkbox');

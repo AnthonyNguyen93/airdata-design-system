@@ -1877,6 +1877,11 @@ async function runComponentsImport(progressCallback) {
           bindStrokeColor(c, borderDefaultVar);
         }
 
+        const ico = figma.createFrame();
+        ico.name = 'LeadingIcon';
+        ico.resize(size === 'sm' ? 12 : 14, size === 'sm' ? 12 : 14);
+        c.appendChild(ico);
+
         const lbl = figma.createText();
         lbl.name = 'Label';
         lbl.characters = 'Active';
@@ -1911,6 +1916,8 @@ async function runComponentsImport(progressCallback) {
       for (const child of variantComp.children) {
         if (child.name === 'Label' && propKeys.Label) {
           child.componentPropertyReferences = { characters: propKeys.Label };
+        } else if (child.name === 'LeadingIcon' && propKeys.HasIcon) {
+          child.componentPropertyReferences = { visible: propKeys.HasIcon };
         }
       }
     }
