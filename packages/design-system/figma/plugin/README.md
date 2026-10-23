@@ -1,38 +1,102 @@
-# Airdata Design System — Real Figma Foundations Import Plugin (Phase 06A)
+# Airdata Design System — Real Figma Foundations & Components Import Plugin (Phase 06A & Phase 06B.1)
 
-A functional, locally runnable Figma Desktop development plugin designed to import and reconcile the Airdata Design System foundations directly into any open Figma Design file (`.fig`).
+A functional, locally runnable Figma Desktop development plugin designed to import and reconcile the Airdata Design System foundations, icons, and basic UI components directly into any open Figma Design file (`.fig`).
+
+The plugin produces **REAL editable native Figma vector nodes, components, component sets, properties, variants, and variable bindings**. It does not substitute screenshots, raster images, JSON-only mappings, or non-editable SVG previews for native components.
 
 ---
 
 ## Scope & Architectural Guarantees
 
-1. **Scope: Foundations Only (Phase 06A)**
-   - **3 Variable Collections**:
-     - `DS / Primitives`: 165 unique variables (Mode: `Value`)
-     - `DS / Theme`: 12 unique variables (Mode: `Airdata`, bound via variable aliases to Primitives)
-     - `DS / Semantic`: 160 unique variables across 2 modes (`Light` and `Dark (Provisional)`, bound via variable aliases)
-     - **Total: 337 unique variables** (accounting for 320 semantic mode value assignments).
-   - **13 Typography Text Styles**:
-     - Canonical roles from Display Lg to Code.
-     - Segoe UI (Regular, Medium, Semibold, Bold) and Consolas (Regular).
-     - **Dynamic Font Resolution Engine**: Queries available font records via `figma.listAvailableFontsAsync()`. Resolves weight 500 to `Semibold` when native `Medium` is absent (such as standard Windows Segoe UI), preserving interactive label emphasis without silent family substitution.
-     - **Fail-stop font policy**: Sync halts immediately if required font families (`Segoe UI`, `Consolas`) are missing locally.
-   - **4 Elevation Effect Styles**:
-     - Level 0 (flat surface reset) through Level 3 (calibrated dual drop shadows).
-   - *Note: Components and iconography belong to Phase 06B.*
+### 1. Foundations Scope (Phase 06A — Preserved & Locked)
+- **3 Variable Collections**:
+  - `DS / Primitives`: 165 unique variables (Mode: `Value`)
+  - `DS / Theme`: 12 unique variables (Mode: `Airdata`, bound via variable aliases to Primitives)
+  - `DS / Semantic`: 160 unique variables across 2 modes (`Light` and `Dark (Provisional)`, bound via variable aliases)
+  - **Total: 337 unique variables** (accounting for 320 semantic mode value assignments).
+- **13 Typography Text Styles**:
+  - Canonical roles from Display Lg to Code.
+  - Segoe UI (Regular, Medium, Semibold, Bold) and Consolas (Regular).
+  - **Dynamic Font Resolution Engine**: Queries available font records via `figma.listAvailableFontsAsync()`. Resolves weight 500 to `Semibold` when native `Medium` is absent (such as standard Windows Segoe UI), preserving interactive label emphasis without silent family substitution.
+  - **Fail-stop font policy**: Sync halts immediately if required font families (`Segoe UI`, `Consolas`) are missing locally.
+- **4 Elevation Effect Styles**:
+  - Level 0 (flat surface reset) through Level 3 (calibrated dual drop shadows).
 
-2. **Security & Privacy Guarantees**
-   - **Zero Credentials**: No Figma Personal Access Tokens (PAT), OAuth tokens, or hardcoded secrets.
-   - **Zero External Network Calls**: Operates 100% locally on the active document within the user's authorized Figma session.
-   - **Safe Ownership & Collision Avoidance**: Uses `pluginData` namespace (`airdata-ds`) to track managed objects. Pre-existing user collections or styles with colliding names are skipped and never overwritten or deleted.
-   - **Idempotency**: Repeated execution reconciles existing objects and produces zero duplicate variables, collections, or styles.
+### 2. Icon Scope (Phase 06B.1 — 27 Native Editable Icons)
+- **27 Real Native Vector Icon Components**:
+  - **14 Mono Utility Icons**: Search, Home, User, Settings, Calendar, Bell, Download, Upload, Edit, Delete, Check, Close, ChevronDown, MoreHorizontal.
+  - **6 Signature Aviation Icons**: Aircraft, Airport, Route, Map, Radar, FlightAnalytics. Supports controlled accent layer.
+  - **4 Status Feedback Icons**: Success, Warning, Error, Info.
+  - **3 Sort Target Icons**: `SortNeutralIcon`, `SortAscendingIcon`, `SortDescendingIcon`.
+- **Fidelity Guarantees**:
+  - 24×24 coordinate system (`viewBox="0 0 24 24"`).
+  - Native editable Figma vector paths with stroke geometry.
+  - Rounded stroke caps and stroke joins (`strokeLinecap: ROUND`, `strokeLinejoin: ROUND`).
+  - Stroke width 2px (`strokeWeight: 2`).
+  - Zero hardcoded hex codes; vector strokes bound to `currentColor` or existing semantic color variables (`Brand / Primary`, `Semantic / Color / Text / Primary`, status colors).
+  - Documented 5 size targets: 12, 16, 20, 24, 32.
+
+### 3. Basic Component Families (Phase 06B.1 — 8 Families, 119 Variants)
+- **8 Native Component Sets with Auto Layout**:
+  - **Button** (15 rationalized variants):
+    - Variants: `primary`, `secondary`, `subtle`, `ghost`, `danger` (5)
+    - Sizes: `sm`, `md`, `lg` (3)
+    - Variant Axes: `Variant` (5) × `Size` (3) = 15 variants.
+    - Variant Explosion Rationale: Interactive states (`hover`, `active`, `focus`) are documentation/specimen-only, avoiding unnecessary variant proliferation; `Disabled` and `Loading` are controlled via native Figma Component Properties with bound layer references.
+    - Properties: `Label` (Text), `HasLeadingIcon` (Boolean), `HasTrailingIcon` (Boolean), `Disabled` (Boolean), `Loading` (Boolean)
+    - Corner Radius Fidelity: `sm` = 4px (`Radius / Sm`), `md` = 8px (`Radius / Md`), `lg` = 12px (`Radius / Lg`)
+  - **IconButton** (15 rationalized variants):
+    - Variants: 5 × Sizes: 3 = 15 variants
+    - Properties: `AriaLabel` (Text), `Disabled` (Boolean), `Loading` (Boolean)
+    - Corner Radius Fidelity: `sm` = 4px, `md` = 8px, `lg` = 12px
+  - **Input** (8 representative structural composition variants):
+    - Sizes: `sm`, `md`, `lg`; States: `default`, `hover`, `focus`, `disabled`, `readonly`; Validation: `default`, `error`
+    - Corner Radius Fidelity: 8px bound to `Radius / Md`
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean), `Placeholder` (Text), `Value` (Text), `HasHelperText` (Boolean), `HelperText` (Text), `HasErrorMessage` (Boolean), `ErrorMessage` (Text), `Required` (Boolean), `Disabled` (Boolean)
+  - **Textarea** (9 representative structural composition variants):
+    - Sizes: `sm`, `md`, `lg`; States: `default`, `hover`, `focus`, `disabled`, `readonly`; Validation: `default`, `error`; Resize: `vertical`, `none`
+    - Corner Radius Fidelity: 8px bound to `Radius / Md`
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean), `Placeholder` (Text), `HasHelperText` (Boolean), `HelperText` (Text), `HasErrorMessage` (Boolean), `ErrorMessage` (Text), `Required` (Boolean), `Disabled` (Boolean)
+  - **Badge** (36 variants):
+    - Variants: `neutral`, `brand`, `success`, `warning`, `error`, `info` (6)
+    - Appearances: `subtle`, `solid`, `outline` (3)
+    - Sizes: `sm`, `md` (2)
+    - Corner Radius Fidelity: 9999px bound to `Radius / Full`
+    - Properties: `Label` (Text), `HasIcon` (Boolean)
+  - **Checkbox** (12 variants):
+    - Sizes: `sm`, `md`, `lg` (3)
+    - States: `default`, `hover`, `focus`, `disabled` (4)
+    - Corner Radius Fidelity: 4px bound to `Radius / Sm`
+    - Properties: `Checked` (Boolean), `Indeterminate` (Boolean), `LabelText` (Text), `HasLabel` (Boolean), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean), `Invalid` (Boolean)
+  - **Radio** (12 variants):
+    - Sizes: `sm`, `md`, `lg` (3)
+    - States: `default`, `hover`, `focus`, `disabled` (4)
+    - Corner Radius Fidelity: 9999px bound to `Radius / Full`
+    - Properties: `Selected` (Boolean), `LabelText` (Text), `HasLabel` (Boolean), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean)
+  - **Switch** (12 variants):
+    - Sizes: `sm`, `md`, `lg` (3)
+    - States: `default`, `hover`, `focus`, `disabled` (4)
+    - Corner Radius Fidelity: 9999px bound to `Radius / Full`
+    - Properties: `On` (Boolean), `LabelText` (Text), `HasLabel` (Boolean), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean)
+- **Total Variants**: Exactly 119 variants across 8 sets.
+- **Variant Explosion Rule Conformance**: Every component set is strictly capped under the 120 variant ceiling (maximum is 36 in Badge).
+- **Figma Variable Binding API Fidelity**:
+  - Color fills and strokes bound via official `figma.variables.setBoundVariableForPaint(paint, "color", variable)` assigned back to `node.fills` and `node.strokes`.
+  - Corner radii, spacing, and dimensions bound via supported `node.setBoundVariable` fields (`topLeftRadius`, etc.).
+- **320 Token Bindings**: Component fills, strokes, corner radii, and text styles resolve to existing 06A variables and styles.
+
+### 4. Safety & Idempotency Guarantees
+- **Zero Credentials**: No Figma Personal Access Tokens (PAT), OAuth tokens, or hardcoded secrets.
+- **Zero External Network Calls**: Operates 100% locally on the active document within the user's authorized Figma session.
+- **Safe Ownership & Collision Avoidance**: Uses `pluginData` namespace (`airdata-ds`) to track managed objects. Pre-existing user components or styles with colliding names are skipped and never overwritten or deleted.
+- **Idempotency**: Repeated execution reconciles existing objects and produces zero duplicate icons, component sets, variables, collections, or styles.
 
 ---
 
 ## Prerequisites & System Requirements
 
 - **Operating System**: Windows 10/11 (or macOS / Linux).
-- **Figma App**: **Figma Desktop app** is required for local plugin development manifest loading. (Browser-based Figma does not allow loading unbundled local file paths from Windows disk).
+- **Figma App**: **Figma Desktop app** is required for local plugin development manifest loading.
 - **Target File**: An open **Figma Design file** (`figma.editorType === 'figma'`). FigJam and Figma Slides are not supported.
 - **Required Fonts**:
   - `Segoe UI` (Windows system font, weights: Regular, Semibold, Bold).
@@ -47,13 +111,13 @@ If you previously had the plugin open in Figma Desktop:
 1. Close the plugin window (click the **X** or press `Esc`).
 2. Re-launch the plugin:
    - **Option 1 (Shortcut)**: Press `Ctrl + Alt + P` (Windows) / `Cmd + Option + P` (macOS) to **Re-run last plugin**.
-   - **Option 2 (Menu)**: Go to **Plugins** → **Development** → **Airdata Design System — Foundations Import**.
-3. The plugin will immediately load the updated `code.js` and `ui.html` from disk and run Preflight.
+   - **Option 2 (Menu)**: Go to **Plugins** → **Development** → **Airdata Design System — Foundations & Components**.
+3. The plugin will immediately load the updated `code.js` and `ui.html` from disk.
 
 ### Initial Installation (Step-by-Step)
 
 #### Step 1: Pre-build Verification (Optional)
-The plugin runtime is pre-bundled and self-contained in `code.js`. If you have updated any source token manifests in `src/tokens/`, regenerate the bundle:
+The plugin runtime is pre-bundled and self-contained in `code.js`. To regenerate the bundle:
 
 ```powershell
 cd "C:\Users\ADMIN\Desktop\Design System\packages\design-system"
@@ -61,7 +125,7 @@ node scripts/build-figma-plugin.js
 ```
 
 #### Step 2: Open Figma Desktop
-Launch the Figma Desktop application and open or create any Figma Design file (`.fig`) where you want to import the Airdata foundations.
+Launch the Figma Desktop application and open or create any Figma Design file (`.fig`) where you want to import the Airdata foundations and components.
 
 #### Step 3: Import Plugin from Manifest
 
@@ -70,77 +134,67 @@ Exact path to manifest:
 C:\Users\ADMIN\Desktop\Design System\packages\design-system\figma\plugin\manifest.json
 ```
 
-Depending on your Figma Desktop version and UI layout, choose any of the following navigation paths:
+- Click the Figma menu icon (top left).
+- Select **Plugins** → **Development** → **Import plugin from manifest...**.
+- Select `manifest.json`.
 
-- **Method A (Top Menu Bar)**:
-  1. Click the Figma menu icon (top left).
-  2. Select **Plugins** → **Development** → **Import plugin from manifest...**.
-  3. Browse to `C:\Users\ADMIN\Desktop\Design System\packages\design-system\figma\plugin\manifest.json` and click **Open**.
-
-- **Method B (Right-Click Context Menu)**:
-  1. Right-click anywhere on the canvas.
-  2. Select **Plugins** → **Development** → **Import plugin from manifest...**.
-  3. Select `manifest.json`.
-
-- **Method C (Quick Actions Keyboard Shortcut)**:
-  1. Press `Ctrl + /` (Windows) or `Cmd + /` (macOS).
-  2. Type: `Import plugin from manifest...` and press `Enter`.
-  3. Select `manifest.json`.
-
-The plugin **Airdata Design System — Foundations Import** will appear under **Development Plugins**.
+The plugin **Airdata Design System — Foundations & Components** will appear under **Development Plugins**.
 
 ---
 
-## Plugin Workflow & Execution
+## Plugin Tabs & Execution Workflow
 
-### 1. Default Launch: Automatic Dry Run (Preflight)
-- Upon launch, the plugin automatically inspects the active Figma document in **DRY RUN** mode.
-- Preflight evaluates:
-  - Document type (Must be Figma Design file).
-  - Font resolution (Dynamic check of `Segoe UI` and `Consolas` styles).
-  - Manifest schema and SHA-256 fingerprint (`864fc7e1...`).
-  - Pre-existing collections, variables, and styles.
-- **Zero changes are written during Preflight.**
-- Review the planned actions in the **Preflight Plan** tab and font details in the **Font Diagnostics** tab.
+### Tab 1: Preflight Plan
+- Default launch runs Foundations Preflight in **DRY RUN** mode.
+- Validates environment, fonts, collections, and variables. Zero canvas mutations.
 
-### 2. Font Diagnostics (Tab 4)
-- Shows all styles discovered in Figma for `Segoe UI` and `Consolas`.
-- Shows how each typography role maps to an actual font face.
-- Explains any semantic weight fallback (e.g., Segoe UI 500 Medium resolving to Semibold).
+### Tab 2: Execution & Log
+- Click **Execute Import** in footer to create or reconcile Foundations (3 collections, 337 variables, 13 text styles, 4 effect styles).
 
-### 3. Execute Import
-- When Preflight checks pass, the **Execute Import** button becomes enabled.
-- Click **Execute Import**:
-  1. Step 1: Collections setup (`DS / Primitives`, `DS / Theme`, `DS / Semantic`) and modes (`Value`, `Airdata`, `Light`, `Dark (Provisional)`).
-  2. Step 2: Imports 165 primitive numerical scales, colors, and border widths into `DS / Primitives`.
-  3. Step 3: Imports 12 theme variables into `DS / Theme` and binds aliases to `DS / Primitives`.
-  4. Step 4: Imports 160 semantic variables across Light and Dark (Provisional) modes into `DS / Semantic`, establishing 294 variable aliases.
-  5. Step 5: Imports 13 typography text styles using resolved Segoe UI / Consolas font faces.
-  6. Step 6: Imports 4 elevation effect styles (Levels 0–3).
-  7. Step 7: Tags all created objects with `airdata-ds:managed = "true"` ownership.
-- The UI automatically advances to the **Execution & Log** tab and displays real-time step progress.
+### Tab 3: Document Audit
+- Read-only 9-point verification of foundational collections, variables, aliases, and styles.
 
-### 4. Read Post-Import Audit Results
-- Upon completion, the plugin automatically runs a comprehensive read-only audit on the active Figma document and navigates to the **Document Audit** tab.
-- Verifies:
-  - Exactly 3 collections present.
-  - Exactly 337 unique variables present.
-  - Correct modes: `Value`, `Airdata`, `Light`, `Dark (Provisional)`.
-  - Zero broken variable aliases.
-  - Core numerical values (Space 16 = `16px`, Radius Full = `9999px`, Brand Primary = `#16610E`).
-  - Exactly 13 text styles and 4 effect styles.
-  - Ownership metadata verified on 100% of objects.
-  - Zero duplicate variables.
-- You can re-run this audit at any time by clicking **Audit Document**.
+### Tab 4: Font Diagnostics
+- Displays discovered styles for Segoe UI and Consolas with role-to-style mappings.
+
+### Tab 5: Icons & Components (Phase 06B.1)
+- **Preflight Requirement**: Verifies that Foundations collections (`DS / Primitives`, `DS / Theme`, `DS / Semantic`) are present before component import.
+- **Dry Run Components**: Inspects canvas and plans creation of 27 icons and 8 basic component families without mutating canvas.
+- **Import Icons & Components**: Creates:
+  - 27 native icon components on canvas in an organized grid layout.
+  - 8 basic component sets (Button, IconButton, Input, Textarea, Badge, Checkbox, Radio, Switch) totaling 119 variants with Auto Layout, text layers, component properties, and variable bindings.
+- **Audit Components**: Executes an automated 9-point audit on active canvas verifying:
+  - 27 icon components present.
+  - Category breakdown: 14 Mono, 6 Signature, 4 Status, 3 Sort Targets.
+  - Vector geometry intact on all 27 icons (zero raster substitutes).
+  - All 8 basic component families present.
+  - Variant counts match Phase 04B matrix (Total: 119).
+  - Variant explosion safety (all <= 120).
+  - Component properties populated.
+  - Ownership metadata intact (`airdata-ds:managed = "true"`).
+  - Zero duplicate managed objects.
 
 ---
 
-## Failure Handling & Font Diagnostics
+## Automated Verification Suite
 
-| Error Type | Root Cause | Actionable Solution |
-| :--- | :--- | :--- |
-| `FAMILY_MISSING` | Required font family (`Segoe UI` or `Consolas`) is not present in Windows / Figma font cache. | Ensure font is installed in Windows Settings → Fonts, or restart Figma Desktop. The plugin will NEVER silently substitute another family. |
-| `STYLE_MISSING` | Font family is present, but no compatible weight style could be resolved. | Inspect Tab 4 (Font Diagnostics) to view discovered style names. |
-| `LOAD_FAILED` | Figma threw an error attempting to load the resolved font face. | Check Figma permissions or restart Figma Desktop. |
-| `Unsupported editor environment` | Plugin run inside FigJam or Figma Slides. | Open a standard Figma Design file (`.fig`) and run the plugin there. |
-| `Collection name collision` | Pre-existing unmanaged collection sharing name `DS / Primitives`. | Rename or move the user-owned collection. |
+Run all verification suites locally:
+
+```powershell
+cd "C:\Users\ADMIN\Desktop\Design System\packages\design-system"
+
+# Phase 06A Foundations Runtime & Diagnostics (96 checks)
+node scripts/verify-figma-runtime.js
+
+# Phase 04A Foundations Contract (112 checks)
+node scripts/verify-figma-foundations.js
+
+# Phase 04B Components Specification (175 checks)
+node scripts/verify-figma-components.js
+
+# Phase 06B.1 Icons & Basic Components Runtime (68 checks)
+node scripts/verify-figma-basic-components.js
+
+# Full project test suite (26 pipeline commands)
+npm test
+```
