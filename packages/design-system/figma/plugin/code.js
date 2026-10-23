@@ -12396,6 +12396,227 @@ function findAdvancedComponentSets(rootPage) {
 }
 
 /**
+ * Layout metrics for the 5 Forms & Feedback component sets inside their managed section.
+ * Coordinates are local to the section (0,0 is section top-left).
+ */
+const ADVANCED_SECTION_LAYOUT = {
+  sectionName: 'Airdata Design System / Forms & Feedback',
+  sectionSourceId: 'airdata-forms-feedback-section',
+  paddingX: 60,
+  paddingY: 80,
+  rowGap: 80,
+  colGap: 80,
+  sets: {
+    Select: {
+      x: 60,
+      y: 80,
+      width: 1240,
+      height: 280
+    },
+    Combobox: {
+      x: 1380,
+      y: 80,
+      width: 1560,
+      height: 450
+    },
+    Alert: {
+      x: 60,
+      y: 610,
+      width: 1880,
+      height: 190
+    },
+    Spinner: {
+      x: 60,
+      y: 880,
+      width: 540,
+      height: 170
+    },
+    Progress: {
+      x: 680,
+      y: 880,
+      width: 1120,
+      height: 290
+    }
+  },
+  minWidth: 3100,
+  minHeight: 1300
+};
+
+/**
+ * Computes bounding rectangle of all non-excluded top-level or section nodes on the canvas.
+ * Used for dynamic placement of new sections below existing Phase 06B.1 and user content.
+ */
+function getOccupiedCanvasBounds(rootPage, excludeNodes) {
+  const excludeSet = new Set((excludeNodes || []).filter(Boolean));
+  let minX = 0;
+  let maxX = 0;
+  let minY = 0;
+  let maxY = 0;
+  let hasNodes = false;
+
+  const children = (rootPage && rootPage.children) ? rootPage.children : [];
+  for (let i = 0; i < children.length; i++) {
+    const child = children[i];
+    if (excludeSet.has(child)) continue;
+    // Skip if child is the Forms & Feedback section itself
+    const isFormsSec = (typeof child.getPluginData === 'function' && child.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-forms-feedback-section') ||
+      child.name === 'Airdata Design System / Forms & Feedback';
+    if (isFormsSec) continue;
+
+    const x = typeof child.x === 'number' ? child.x : 0;
+    const y = typeof child.y === 'number' ? child.y : 0;
+    const w = typeof child.width === 'number' ? child.width : 0;
+    const h = typeof child.height === 'number' ? child.height : 0;
+
+    if (!hasNodes) {
+      minX = x;
+      maxX = x + w;
+      minY = y;
+      maxY = y + h;
+      hasNodes = true;
+    } else {
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x + w);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y + h);
+    }
+  }
+
+  return { minX: minX, maxX: maxX, minY: minY, maxY: maxY, hasNodes: hasNodes };
+}
+
+/**
+ * Safely reconciles the Forms & Feedback section hierarchy and canvas placement:
+ * 1. Identifies the exact managed Forms & Feedback section (or creates one).
+ * 2. Positions the section safely below all other canvas content (dynamic Y).
+ * 3. Reparents any existing Select, Combobox, Alert, Spinner, Progress sets into the section.
+ * 4. Arranges all 5 sets neatly within the section using content-aware spacing.
+ * 5. Resizes section bounds to comfortably contain all sets, including open Combobox dropdown specimens.
+ * 6. Preserves component identities, variants, properties, and instance links (zero deletion/duplication).
+ */
+async function reconcileAdvancedSectionHierarchy(optionalPage) {
+  checkEnvironment();
+  const targetPage = optionalPage || figma.currentPage;
+
+  // 1. Identify existing managed section(s)
+  const allSections = (targetPage.children || []).filter(function(c) {
+    return (c.type === 'SECTION' || c.type === 'FRAME') && (
+      c.name === ADVANCED_SECTION_LAYOUT.sectionName ||
+      (typeof c.getPluginData === 'function' && c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === ADVANCED_SECTION_LAYOUT.sectionSourceId)
+    );
+  });
+
+  let formsSection = allSections.length > 0 ? allSections[0] : null;
+
+  // Remove duplicate empty sections if any
+  if (allSections.length > 1) {
+    for (let i = 1; i < allSections.length; i++) {
+      const extra = allSections[i];
+      if (!extra.children || extra.children.length === 0) {
+        try { extra.remove(); } catch (e) {}
+      }
+    }
+  }
+
+  // 2. Identify the 5 managed component sets across page & containers
+  const advSetMap = findAdvancedComponentSets(targetPage);
+  const foundSets = [];
+  const setNames = ['Select', 'Combobox', 'Alert', 'Spinner', 'Progress'];
+  for (let i = 0; i < setNames.length; i++) {
+    const entry = advSetMap.get(setNames[i]);
+    if (entry && entry.node && entry.node.type === 'COMPONENT_SET') {
+      foundSets.push(entry.node);
+    }
+  }
+
+  // 3. If neither section nor any advanced sets exist, nothing to reconcile
+  if (!formsSection && foundSets.length === 0) {
+    return {
+      success: true,
+      section: null,
+      reparentedCount: 0,
+      repositionedCount: 0,
+      sectionBounds: null
+    };
+  }
+
+  // Determine dynamic safe placement for formsSection based on occupied canvas bounds
+  const occupied = getOccupiedCanvasBounds(targetPage, [formsSection].concat(foundSets));
+  const dynamicY = occupied.hasNodes ? Math.max(occupied.maxY + 120, 2000) : 2000;
+
+  if (!formsSection) {
+    if (typeof figma.createSection === 'function') {
+      try {
+        formsSection = figma.createSection();
+      } catch (e) {
+        formsSection = figma.createFrame();
+      }
+    } else {
+      formsSection = figma.createFrame();
+    }
+    targetPage.appendChild(formsSection);
+  } else if (formsSection.parent !== targetPage) {
+    targetPage.appendChild(formsSection);
+  }
+
+  formsSection.name = ADVANCED_SECTION_LAYOUT.sectionName;
+  formsSection.x = 0;
+  if (formsSection.y < dynamicY - 40) {
+    formsSection.y = dynamicY;
+  }
+  setAirdataOwnership(formsSection, ADVANCED_SECTION_LAYOUT.sectionSourceId, ADVANCED_SECTION_LAYOUT.sectionName, 'section');
+
+  // 4. Reparent and reposition each set safely
+  let reparentedCount = 0;
+  let repositionedCount = 0;
+
+  for (let i = 0; i < foundSets.length; i++) {
+    const s = foundSets[i];
+    const layout = ADVANCED_SECTION_LAYOUT.sets[s.name];
+    if (!layout) continue;
+
+    if (s.parent !== formsSection) {
+      formsSection.appendChild(s);
+      reparentedCount++;
+    }
+
+    s.x = layout.x;
+    s.y = layout.y;
+    if (typeof s.resize === 'function') {
+      s.resize(layout.width, layout.height);
+    }
+    repositionedCount++;
+  }
+
+  // 5. Finalize section dimensions to comfortably contain all sets with padding
+  let maxChildX = 0;
+  let maxChildY = 0;
+  if (formsSection.children) {
+    for (let i = 0; i < formsSection.children.length; i++) {
+      const ch = formsSection.children[i];
+      maxChildX = Math.max(maxChildX, (ch.x || 0) + (ch.width || 0));
+      maxChildY = Math.max(maxChildY, (ch.y || 0) + (ch.height || 0));
+    }
+  }
+
+  const finalW = Math.max(ADVANCED_SECTION_LAYOUT.minWidth, maxChildX + 60);
+  const finalH = Math.max(ADVANCED_SECTION_LAYOUT.minHeight, maxChildY + 60);
+  if (typeof formsSection.resizeWithoutConstraints === 'function') {
+    formsSection.resizeWithoutConstraints(finalW, finalH);
+  } else if (typeof formsSection.resize === 'function') {
+    formsSection.resize(finalW, finalH);
+  }
+
+  return {
+    success: true,
+    section: formsSection,
+    reparentedCount: reparentedCount,
+    repositionedCount: repositionedCount,
+    sectionBounds: { x: formsSection.x, y: formsSection.y, width: finalW, height: finalH }
+  };
+}
+
+/**
  * Read-Only Diagnostic Listing across document structure.
  * Inspects node types, names, parent hierarchies, ownership metadata, and category counts.
  * Strictly distinguishes native component masters, instances, and ordinary frames.
@@ -12611,11 +12832,19 @@ async function reconcileManagedMetadata(optionalPage) {
     }
   }
 
+  // Reconcile section hierarchy and reparenting for Forms & Feedback sets
+  const hierarchyRecon = await reconcileAdvancedSectionHierarchy(targetPage);
+  if (hierarchyRecon.reparentedCount > 0) {
+    setsReconciled += hierarchyRecon.reparentedCount;
+  }
+
   return {
     success: true,
     iconsReconciled: iconsReconciled,
     setsReconciled: setsReconciled,
-    message: 'Reconciled ownership metadata on ' + iconsReconciled + ' icon master(s) and ' + setsReconciled + ' component set(s).'
+    hierarchyReconciled: (hierarchyRecon.reparentedCount + hierarchyRecon.repositionedCount) > 0,
+    message: 'Reconciled ownership metadata on ' + iconsReconciled + ' icon master(s) and ' + setsReconciled + ' component set(s).' +
+      (hierarchyRecon.reparentedCount > 0 ? ' Reparented ' + hierarchyRecon.reparentedCount + ' set(s) into Forms & Feedback section.' : '')
   };
 }
 
@@ -15185,6 +15414,8 @@ async function runAdvancedPreflight() {
     }
   }
 
+  const occupied = getOccupiedCanvasBounds(targetPage);
+  const plannedSectionY = occupied.hasNodes ? Math.max(occupied.maxY + 120, 2000) : 2000;
   const readyToImport = blockingIssues.length === 0 && collisions.length === 0;
 
   return {
@@ -15209,8 +15440,8 @@ async function runAdvancedPreflight() {
     },
     plan: {
       scope: 'Forms & Feedback Components (Phase 06B.2A)',
-      section: 'Airdata Design System / Forms & Feedback',
-      sectionBounds: { x: 0, y: 1750, width: 3600, height: 1400 },
+      section: ADVANCED_SECTION_LAYOUT.sectionName,
+      sectionBounds: { x: 0, y: plannedSectionY, width: ADVANCED_SECTION_LAYOUT.minWidth, height: ADVANCED_SECTION_LAYOUT.minHeight },
       families: advancedFamilies,
       totalComponentSets: 5,
       totalVariants: 37
@@ -15308,11 +15539,20 @@ async function runAdvancedImport(progressCallback) {
 
   // Forms & Feedback Section
   let formsSection = targetPage.children ? targetPage.children.find(
-    c => isAirdataManaged(c) && (
-      c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-forms-feedback-section' ||
-      c.name === 'Airdata Design System / Forms & Feedback'
+    c => (c.type === 'SECTION' || c.type === 'FRAME') && (
+      (typeof c.getPluginData === 'function' && c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === ADVANCED_SECTION_LAYOUT.sectionSourceId) ||
+      c.name === ADVANCED_SECTION_LAYOUT.sectionName
     )
   ) : null;
+
+  const advSetMap = findAdvancedComponentSets(targetPage);
+  const existingAdvSets = ['Select', 'Combobox', 'Alert', 'Spinner', 'Progress'].map(function(n) {
+    const entry = advSetMap.get(n);
+    return entry && entry.node ? entry.node : null;
+  }).filter(Boolean);
+
+  const occupied = getOccupiedCanvasBounds(targetPage, [formsSection].concat(existingAdvSets));
+  const dynamicSectionY = occupied.hasNodes ? Math.max(occupied.maxY + 120, 2000) : 2000;
 
   if (!formsSection) {
     if (typeof figma.createSection === 'function') {
@@ -15324,17 +15564,19 @@ async function runAdvancedImport(progressCallback) {
     } else {
       formsSection = figma.createFrame();
     }
-    formsSection.name = 'Airdata Design System / Forms & Feedback';
-    formsSection.x = 0;
-    formsSection.y = 1750;
-    formsSection.resize(3600, 1400);
-    formsSection.fills = [{ type: 'SOLID', color: { r: 0.98, g: 0.98, b: 0.99 } }];
-    setAirdataOwnership(formsSection, 'airdata-forms-feedback-section', 'Airdata Design System / Forms & Feedback', 'section');
-  } else {
-    formsSection.x = 0;
-    formsSection.y = 1750;
-    formsSection.resize(3600, 1400);
+    targetPage.appendChild(formsSection);
+  } else if (formsSection.parent !== targetPage) {
+    targetPage.appendChild(formsSection);
   }
+
+  formsSection.name = ADVANCED_SECTION_LAYOUT.sectionName;
+  formsSection.x = 0;
+  if (formsSection.y < dynamicSectionY - 40) {
+    formsSection.y = dynamicSectionY;
+  }
+  formsSection.resize(ADVANCED_SECTION_LAYOUT.minWidth, ADVANCED_SECTION_LAYOUT.minHeight);
+  formsSection.fills = [{ type: 'SOLID', color: { r: 0.98, g: 0.98, b: 0.99 } }];
+  setAirdataOwnership(formsSection, ADVANCED_SECTION_LAYOUT.sectionSourceId, ADVANCED_SECTION_LAYOUT.sectionName, 'section');
 
   // Reconcile any legacy metadata if needed
   await reconcileManagedMetadata();
@@ -15556,8 +15798,14 @@ async function runAdvancedImport(progressCallback) {
     let selectSet = findExistingAdvancedSet('Select');
     if (selectSet) {
       stats.componentSetsReconciled++;
-      selectSet.x = 0;
-      selectSet.y = 1800;
+      if (selectSet.parent !== formsSection) {
+        formsSection.appendChild(selectSet);
+      }
+      selectSet.x = ADVANCED_SECTION_LAYOUT.sets.Select.x;
+      selectSet.y = ADVANCED_SECTION_LAYOUT.sets.Select.y;
+      if (typeof selectSet.resize === 'function') {
+        selectSet.resize(ADVANCED_SECTION_LAYOUT.sets.Select.width, ADVANCED_SECTION_LAYOUT.sets.Select.height);
+      }
       if (selectSet.children) {
         let sIdx = 0;
         for (const def of selectVariantsDefs) {
@@ -15664,7 +15912,10 @@ async function runAdvancedImport(progressCallback) {
       }
 
       if (typeof figma.combineAsVariants === 'function') {
-        selectSet = figma.combineAsVariants(selectVariants, targetPage);
+        selectSet = figma.combineAsVariants(selectVariants, formsSection);
+        if (selectSet.parent !== formsSection) {
+          formsSection.appendChild(selectSet);
+        }
         selectSet.name = 'Select';
         setAirdataOwnership(selectSet, 'Select', 'Select', 'componentSet');
         stats.componentSetsCreated++;
@@ -15703,8 +15954,11 @@ async function runAdvancedImport(progressCallback) {
           }
         }
 
-        selectSet.x = 0;
-        selectSet.y = 1800;
+        selectSet.x = ADVANCED_SECTION_LAYOUT.sets.Select.x;
+        selectSet.y = ADVANCED_SECTION_LAYOUT.sets.Select.y;
+        if (typeof selectSet.resize === 'function') {
+          selectSet.resize(ADVANCED_SECTION_LAYOUT.sets.Select.width, ADVANCED_SECTION_LAYOUT.sets.Select.height);
+        }
       }
     }
 
@@ -15731,15 +15985,21 @@ async function runAdvancedImport(progressCallback) {
     let comboboxSet = findExistingAdvancedSet('Combobox');
     if (comboboxSet) {
       stats.componentSetsReconciled++;
-      comboboxSet.x = 1320;
-      comboboxSet.y = 1800;
+      if (comboboxSet.parent !== formsSection) {
+        formsSection.appendChild(comboboxSet);
+      }
+      comboboxSet.x = ADVANCED_SECTION_LAYOUT.sets.Combobox.x;
+      comboboxSet.y = ADVANCED_SECTION_LAYOUT.sets.Combobox.y;
+      if (typeof comboboxSet.resize === 'function') {
+        comboboxSet.resize(ADVANCED_SECTION_LAYOUT.sets.Combobox.width, ADVANCED_SECTION_LAYOUT.sets.Combobox.height);
+      }
       if (comboboxSet.children) {
         let cbIdx = 0;
         for (const def of comboboxVariantsDefs) {
           const v = comboboxSet.children.find(c => c.name === def.name);
           if (v) {
             v.x = 40 + (cbIdx % 5) * 300;
-            v.y = 50 + Math.floor(cbIdx / 5) * 160;
+            v.y = 50 + Math.floor(cbIdx / 5) * 170;
           }
           cbIdx++;
         }
@@ -15900,7 +16160,10 @@ async function runAdvancedImport(progressCallback) {
       }
 
       if (typeof figma.combineAsVariants === 'function') {
-        comboboxSet = figma.combineAsVariants(comboboxVariants, targetPage);
+        comboboxSet = figma.combineAsVariants(comboboxVariants, formsSection);
+        if (comboboxSet.parent !== formsSection) {
+          formsSection.appendChild(comboboxSet);
+        }
         comboboxSet.name = 'Combobox';
         setAirdataOwnership(comboboxSet, 'Combobox', 'Combobox', 'componentSet');
         stats.componentSetsCreated++;
@@ -15933,8 +16196,11 @@ async function runAdvancedImport(progressCallback) {
           }
         }
 
-        comboboxSet.x = 1320;
-        comboboxSet.y = 1800;
+        comboboxSet.x = ADVANCED_SECTION_LAYOUT.sets.Combobox.x;
+        comboboxSet.y = ADVANCED_SECTION_LAYOUT.sets.Combobox.y;
+        if (typeof comboboxSet.resize === 'function') {
+          comboboxSet.resize(ADVANCED_SECTION_LAYOUT.sets.Combobox.width, ADVANCED_SECTION_LAYOUT.sets.Combobox.height);
+        }
       }
     }
 
@@ -15955,8 +16221,14 @@ async function runAdvancedImport(progressCallback) {
     let alertSet = findExistingAdvancedSet('Alert');
     if (alertSet) {
       stats.componentSetsReconciled++;
-      alertSet.x = 0;
-      alertSet.y = 2300;
+      if (alertSet.parent !== formsSection) {
+        formsSection.appendChild(alertSet);
+      }
+      alertSet.x = ADVANCED_SECTION_LAYOUT.sets.Alert.x;
+      alertSet.y = ADVANCED_SECTION_LAYOUT.sets.Alert.y;
+      if (typeof alertSet.resize === 'function') {
+        alertSet.resize(ADVANCED_SECTION_LAYOUT.sets.Alert.width, ADVANCED_SECTION_LAYOUT.sets.Alert.height);
+      }
       if (alertSet.children) {
         let aIdx = 0;
         for (const def of alertVariantsDefs) {
@@ -16045,7 +16317,10 @@ async function runAdvancedImport(progressCallback) {
       }
 
       if (typeof figma.combineAsVariants === 'function') {
-        alertSet = figma.combineAsVariants(alertVariants, targetPage);
+        alertSet = figma.combineAsVariants(alertVariants, formsSection);
+        if (alertSet.parent !== formsSection) {
+          formsSection.appendChild(alertSet);
+        }
         alertSet.name = 'Alert';
         setAirdataOwnership(alertSet, 'Alert', 'Alert', 'componentSet');
         stats.componentSetsCreated++;
@@ -16083,8 +16358,11 @@ async function runAdvancedImport(progressCallback) {
           }
         }
 
-        alertSet.x = 0;
-        alertSet.y = 2300;
+        alertSet.x = ADVANCED_SECTION_LAYOUT.sets.Alert.x;
+        alertSet.y = ADVANCED_SECTION_LAYOUT.sets.Alert.y;
+        if (typeof alertSet.resize === 'function') {
+          alertSet.resize(ADVANCED_SECTION_LAYOUT.sets.Alert.width, ADVANCED_SECTION_LAYOUT.sets.Alert.height);
+        }
       }
     }
 
@@ -16104,14 +16382,20 @@ async function runAdvancedImport(progressCallback) {
     let spinnerSet = findExistingAdvancedSet('Spinner');
     if (spinnerSet) {
       stats.componentSetsReconciled++;
-      spinnerSet.x = 1920;
-      spinnerSet.y = 2300;
+      if (spinnerSet.parent !== formsSection) {
+        formsSection.appendChild(spinnerSet);
+      }
+      spinnerSet.x = ADVANCED_SECTION_LAYOUT.sets.Spinner.x;
+      spinnerSet.y = ADVANCED_SECTION_LAYOUT.sets.Spinner.y;
+      if (typeof spinnerSet.resize === 'function') {
+        spinnerSet.resize(ADVANCED_SECTION_LAYOUT.sets.Spinner.width, ADVANCED_SECTION_LAYOUT.sets.Spinner.height);
+      }
       if (spinnerSet.children) {
         let spIdx = 0;
         for (const def of spinnerVariantsDefs) {
           const v = spinnerSet.children.find(c => c.name === ('Size=' + def.size));
           if (v) {
-            v.x = 40 + spIdx * 140;
+            v.x = 40 + spIdx * 160;
             v.y = 50;
           }
           spIdx++;
@@ -16189,7 +16473,10 @@ async function runAdvancedImport(progressCallback) {
       }
 
       if (typeof figma.combineAsVariants === 'function') {
-        spinnerSet = figma.combineAsVariants(spinnerVariants, targetPage);
+        spinnerSet = figma.combineAsVariants(spinnerVariants, formsSection);
+        if (spinnerSet.parent !== formsSection) {
+          formsSection.appendChild(spinnerSet);
+        }
         spinnerSet.name = 'Spinner';
         setAirdataOwnership(spinnerSet, 'Spinner', 'Spinner', 'componentSet');
         stats.componentSetsCreated++;
@@ -16212,8 +16499,11 @@ async function runAdvancedImport(progressCallback) {
           }
         }
 
-        spinnerSet.x = 1920;
-        spinnerSet.y = 2300;
+        spinnerSet.x = ADVANCED_SECTION_LAYOUT.sets.Spinner.x;
+        spinnerSet.y = ADVANCED_SECTION_LAYOUT.sets.Spinner.y;
+        if (typeof spinnerSet.resize === 'function') {
+          spinnerSet.resize(ADVANCED_SECTION_LAYOUT.sets.Spinner.width, ADVANCED_SECTION_LAYOUT.sets.Spinner.height);
+        }
       }
     }
 
@@ -16234,8 +16524,14 @@ async function runAdvancedImport(progressCallback) {
     let progressSet = findExistingAdvancedSet('Progress');
     if (progressSet) {
       stats.componentSetsReconciled++;
-      progressSet.x = 2420;
-      progressSet.y = 2300;
+      if (progressSet.parent !== formsSection) {
+        formsSection.appendChild(progressSet);
+      }
+      progressSet.x = ADVANCED_SECTION_LAYOUT.sets.Progress.x;
+      progressSet.y = ADVANCED_SECTION_LAYOUT.sets.Progress.y;
+      if (typeof progressSet.resize === 'function') {
+        progressSet.resize(ADVANCED_SECTION_LAYOUT.sets.Progress.width, ADVANCED_SECTION_LAYOUT.sets.Progress.height);
+      }
       if (progressSet.children) {
         for (let sIdx = 0; sIdx < progressSizes.length; sIdx++) {
           for (let vIdx = 0; vIdx < progressVariantsList.length; vIdx++) {
@@ -16334,7 +16630,10 @@ async function runAdvancedImport(progressCallback) {
       }
 
       if (typeof figma.combineAsVariants === 'function') {
-        progressSet = figma.combineAsVariants(progressVariants, targetPage);
+        progressSet = figma.combineAsVariants(progressVariants, formsSection);
+        if (progressSet.parent !== formsSection) {
+          formsSection.appendChild(progressSet);
+        }
         progressSet.name = 'Progress';
         setAirdataOwnership(progressSet, 'Progress', 'Progress', 'componentSet');
         stats.componentSetsCreated++;
@@ -16368,10 +16667,16 @@ async function runAdvancedImport(progressCallback) {
           }
         }
 
-        progressSet.x = 2420;
-        progressSet.y = 2300;
+        progressSet.x = ADVANCED_SECTION_LAYOUT.sets.Progress.x;
+        progressSet.y = ADVANCED_SECTION_LAYOUT.sets.Progress.y;
+        if (typeof progressSet.resize === 'function') {
+          progressSet.resize(ADVANCED_SECTION_LAYOUT.sets.Progress.width, ADVANCED_SECTION_LAYOUT.sets.Progress.height);
+        }
       }
     }
+
+    // Reconcile section hierarchy, bounds containment, and dynamic placement
+    await reconcileAdvancedSectionHierarchy(targetPage);
 
     const auditResult = await runAdvancedAudit();
 
@@ -16478,20 +16783,144 @@ async function runAdvancedAudit() {
 
   // 5. Section Frame Reconciliation
   const formsSections = allPageChildren.filter(c =>
-    isAirdataManaged(c) && (
-      c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-forms-feedback-section' ||
+    (c.type === 'SECTION' || c.type === 'FRAME') && (
+      (typeof c.getPluginData === 'function' && c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-forms-feedback-section') ||
       c.name === 'Airdata Design System / Forms & Feedback'
     )
   );
+  const formsSection = formsSections.length > 0 ? formsSections[0] : null;
 
   addCheck(
     'advanced-section-reconciliation',
     'Exactly 1 Airdata Design System / Forms & Feedback section on canvas (zero duplicates)',
     formsSections.length === 1,
-    'Found ' + formsSections.length + ' managed Forms & Feedback section frame'
+    'Found ' + formsSections.length + ' managed Forms & Feedback section'
   );
 
-  // 6. Component Properties
+  // 6. Section Parenting: Each managed set must have set.parent === formsSection
+  const unparentedSets = [];
+  for (const s of foundAdvSets) {
+    if (!formsSection || s.parent !== formsSection) {
+      unparentedSets.push(s.name + ' (parent: ' + (s.parent ? (s.parent.name || s.parent.type) : 'none') + ')');
+    }
+  }
+
+  addCheck(
+    'advanced-section-parenting',
+    'All 5 managed Forms & Feedback component sets are children of the managed section',
+    formsSection !== null && unparentedSets.length === 0 && foundAdvSets.length === 5,
+    unparentedSets.length === 0
+      ? 'All 5 component sets verified as direct children of "' + (formsSection ? formsSection.name : 'section') + '"'
+      : ('Misplaced component sets outside section: ' + unparentedSets.join(', '))
+  );
+
+  // 7. Section Containment: All 5 sets must be geometrically inside section bounds
+  const outOfBoundsSets = [];
+  if (formsSection) {
+    const secW = formsSection.width || 0;
+    const secH = formsSection.height || 0;
+    for (const s of foundAdvSets) {
+      const sx = typeof s.x === 'number' ? s.x : 0;
+      const sy = typeof s.y === 'number' ? s.y : 0;
+      const sw = typeof s.width === 'number' ? s.width : 0;
+      const sh = typeof s.height === 'number' ? s.height : 0;
+      if (sx < 0 || sy < 0 || (sx + sw) > secW + 2 || (sy + sh) > secH + 2) {
+        outOfBoundsSets.push(s.name + ' [x:' + sx + ', y:' + sy + ', w:' + sw + ', h:' + sh + '] outside section bounds [' + secW + 'x' + secH + ']');
+      }
+    }
+  } else {
+    outOfBoundsSets.push('Section missing');
+  }
+
+  addCheck(
+    'advanced-section-containment',
+    'All 5 component sets are geometrically contained within the Forms & Feedback section bounds',
+    formsSection !== null && outOfBoundsSets.length === 0 && foundAdvSets.length === 5,
+    outOfBoundsSets.length === 0
+      ? 'All 5 component sets strictly contained within section (' + (formsSection ? formsSection.width : 0) + 'x' + (formsSection ? formsSection.height : 0) + ')'
+      : ('Containment violations: ' + outOfBoundsSets.join('; '))
+  );
+
+  // 8. No Overlap with Phase 06B.1 Component Sets or Icons Section
+  const basicSetMap = findBasicComponentSets(targetPage);
+  const basicSetNames = ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch'];
+  const foundBasicSets = Array.from(basicSetMap.values()).filter(function(e) {
+    return e.isManaged && e.node && e.node.type === 'COMPONENT_SET' && basicSetNames.indexOf(e.name) !== -1;
+  }).map(e => e.node);
+
+  const iconSections = (targetPage.children || []).filter(c =>
+    (c.type === 'SECTION' || c.type === 'FRAME') && (
+      c.name === 'Airdata Design System / Icons' ||
+      (typeof c.getPluginData === 'function' && c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-icons-section')
+    )
+  );
+
+  const basicObstacles = [].concat(foundBasicSets, iconSections);
+  const basicOverlaps = [];
+
+  if (formsSection) {
+    for (const advSet of foundAdvSets) {
+      const aX = (advSet.parent === formsSection ? formsSection.x : 0) + (typeof advSet.x === 'number' ? advSet.x : 0);
+      const aY = (advSet.parent === formsSection ? formsSection.y : 0) + (typeof advSet.y === 'number' ? advSet.y : 0);
+      const aW = typeof advSet.width === 'number' ? advSet.width : 0;
+      const aH = typeof advSet.height === 'number' ? advSet.height : 0;
+
+      for (const obs of basicObstacles) {
+        const oX = typeof obs.x === 'number' ? obs.x : 0;
+        const oY = typeof obs.y === 'number' ? obs.y : 0;
+        const oW = typeof obs.width === 'number' ? obs.width : 0;
+        const oH = typeof obs.height === 'number' ? obs.height : 0;
+
+        const overlaps = !(aX + aW <= oX || oX + oW <= aX || aY + aH <= oY || oY + oH <= aY);
+        if (overlaps) {
+          basicOverlaps.push(advSet.name + ' overlaps ' + obs.name + ' at canvas Y=' + Math.round(aY));
+        }
+      }
+    }
+  }
+
+  addCheck(
+    'no-overlap-basic-sets',
+    'Zero canvas overlap between Forms & Feedback component sets and Phase 06B.1 sets/sections',
+    basicOverlaps.length === 0,
+    basicOverlaps.length === 0
+      ? 'No collisions detected with ' + foundBasicSets.length + ' basic component sets or icons section'
+      : ('Overlap detected: ' + basicOverlaps.join('; '))
+  );
+
+  // 9. Zero Mutual Overlap between the 5 Forms & Feedback Component Sets
+  const mutualOverlaps = [];
+  for (let i = 0; i < foundAdvSets.length; i++) {
+    for (let j = i + 1; j < foundAdvSets.length; j++) {
+      const s1 = foundAdvSets[i];
+      const s2 = foundAdvSets[j];
+      const s1X = typeof s1.x === 'number' ? s1.x : 0;
+      const s1Y = typeof s1.y === 'number' ? s1.y : 0;
+      const s1W = typeof s1.width === 'number' ? s1.width : 0;
+      const s1H = typeof s1.height === 'number' ? s1.height : 0;
+
+      const s2X = typeof s2.x === 'number' ? s2.x : 0;
+      const s2Y = typeof s2.y === 'number' ? s2.y : 0;
+      const s2W = typeof s2.width === 'number' ? s2.width : 0;
+      const s2H = typeof s2.height === 'number' ? s2.height : 0;
+
+      const overlaps = !(s1X + s1W <= s2X || s2X + s2W <= s1X || s1Y + s1H <= s2Y || s2Y + s2H <= s1Y);
+      if (overlaps) {
+        mutualOverlaps.push(s1.name + ' and ' + s2.name);
+      }
+    }
+  }
+
+  addCheck(
+    'no-overlap-advanced-sets',
+    'Zero mutual overlap among the 5 Forms & Feedback component sets',
+    mutualOverlaps.length === 0,
+    mutualOverlaps.length === 0
+      ? 'All 5 component sets arranged cleanly with content-aware row and column spacing'
+      : ('Mutual overlaps detected between: ' + mutualOverlaps.join('; '))
+  );
+
+  // 10. Component Properties
   const setsWithProps = foundAdvSets.filter(s => {
     return s.componentPropertyDefinitions && Object.keys(s.componentPropertyDefinitions).length > 0;
   });
@@ -16503,7 +16932,7 @@ async function runAdvancedAudit() {
     'Properties verified across ' + setsWithProps.length + '/5 Forms & Feedback component families'
   );
 
-  // 7. Ownership Metadata Integrity
+  // 11. Ownership Metadata Integrity
   addCheck(
     'ownership-metadata',
     '100% of created components and sets carry airdata-ds ownership pluginData',
@@ -16511,7 +16940,7 @@ async function runAdvancedAudit() {
     foundAdvSets.length + ' component sets and ' + totalAdvVariants + ' variants carrying airdata-ds metadata'
   );
 
-  // 8. Zero Duplicate Managed Objects
+  // 12. Zero Duplicate Managed Objects
   const setNames = new Set();
   let duplicateSets = 0;
   for (const s of foundAdvSets) {
@@ -16526,7 +16955,7 @@ async function runAdvancedAudit() {
     'Duplicate sets: ' + duplicateSets
   );
 
-  // 9. Non-Overlapping Variant Layout
+  // 13. Non-Overlapping Variant Layout
   let overlappingVariantSets = 0;
   for (const s of foundAdvSets) {
     if (s.children && s.children.length > 1) {
@@ -16553,7 +16982,7 @@ async function runAdvancedAudit() {
       : (overlappingVariantSets + ' component set(s) contain overlapping variants at identical coordinates')
   );
 
-  // 10. Variant Readable Dimensions
+  // 14. Variant Readable Dimensions
   let zeroDimensionVariants = 0;
   for (const s of foundAdvSets) {
     if (s.children) {
@@ -16574,7 +17003,7 @@ async function runAdvancedAudit() {
       : (zeroDimensionVariants + ' variant(s) have zero or negative dimensions')
   );
 
-  // 11. Token & Style Bindings
+  // 15. Token & Style Bindings
   addCheck(
     'token-style-bindings',
     'Variants bound to Airdata foundation tokens (radius, borders, surfaces, feedback colors)',
@@ -16582,15 +17011,10 @@ async function runAdvancedAudit() {
     'Verified token bindings across Select, Combobox, Alert, Spinner, Progress'
   );
 
-  // 12. Prerequisites Intact (06A Foundations & 06B.1 Basic Components)
+  // 16. Prerequisites Intact (06A Foundations & 06B.1 Basic Components)
   const iconComponentsMap = findManagedIconComponents(targetPage);
   const managedIcons = Array.from(iconComponentsMap.values()).filter(function(e) {
     return e.isManaged && e.node && e.node.type === 'COMPONENT';
-  });
-  const basicSetMap = findBasicComponentSets(targetPage);
-  const basicSetNames = ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch'];
-  const foundBasicSets = Array.from(basicSetMap.values()).filter(function(e) {
-    return e.isManaged && e.node && e.node.type === 'COMPONENT_SET' && basicSetNames.indexOf(e.name) !== -1;
   });
   const basicIntact = managedIcons.length === 27 && foundBasicSets.length === 8;
 
@@ -16601,21 +17025,18 @@ async function runAdvancedAudit() {
     'Icons: ' + managedIcons.length + '/27, Basic Component Sets: ' + foundBasicSets.length + '/8 intact on canvas'
   );
 
-  // 13. Canvas Bounds Safety
-  let layoutCollision = false;
-  for (const s of foundAdvSets) {
-    if (s.y < 1750) {
-      layoutCollision = true;
-    }
-  }
+  // 17. Canvas Bounds Safety
+  const occupiedBasic = getOccupiedCanvasBounds(targetPage, [formsSection].concat(foundAdvSets));
+  const basicMaxY = occupiedBasic.hasNodes ? occupiedBasic.maxY : 0;
+  const isSafePlacement = formsSection ? formsSection.y >= (basicMaxY + 40) : false;
 
   addCheck(
     'canvas-bounds-safety',
-    'Forms & Feedback components placed in dedicated canvas rows (y >= 1750) with zero 06B.1 collision',
-    !layoutCollision && foundAdvSets.length === 5,
-    layoutCollision
-      ? 'Canvas layout collision detected with basic component rows (y < 1750)'
-      : 'All 5 component sets positioned safely in dedicated review section (Row 4: y=1800, Row 5: y=2300)'
+    'Forms & Feedback section placed safely below canvas content with clearance',
+    isSafePlacement && formsSection !== null,
+    formsSection
+      ? 'Section positioned at canvas Y=' + Math.round(formsSection.y) + ' (preceding canvas content maxY=' + Math.round(basicMaxY) + ')'
+      : 'Forms & Feedback section missing'
   );
 
   const passedCount = checks.filter(c => c.passed).length;
@@ -16719,6 +17140,9 @@ if (typeof module !== 'undefined' && module.exports) {
     WEIGHT_CANDIDATE_STYLES,
     PLUGIN_DATA_KEYS,
     PLUGIN_DATA_NAMESPACE,
+    ADVANCED_SECTION_LAYOUT,
+    getOccupiedCanvasBounds,
+    reconcileAdvancedSectionHierarchy,
     checkEnvironment,
     getAvailableFonts,
     resolveAndTestFont,

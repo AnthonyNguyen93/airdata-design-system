@@ -213,9 +213,17 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
   - Phase 06A Foundations (337 variables across 3 collections).
   - Phase 06B.1 Basic Components (27 native icons, 8 basic component sets totaling 119 variants).
   - Supports deep canvas traversal (recognizes valid icons and sets nested inside sections, e.g. `Airdata Design System / Icons`).
-- **Dry Run Advanced Components**: Inspects active canvas, scans section hierarchies, verifies prerequisites, and checks collision safety with zero mutations.
-- **Import Forms & Feedback**: Creates 5 real native component sets (Select, Combobox, Alert, Spinner, Progress) totaling 37 variants in dedicated canvas section `Airdata Design System / Forms & Feedback` (y=1750).
-- **Audit Forms & Feedback**: Runs 13-point post-import document audit verifying variant breakdown, token bindings, layout coordinates, bounds safety, and prerequisite integrity.
+- **Section Hierarchy & Child Containment**:
+  - All 5 managed component sets (`Select`, `Combobox`, `Alert`, `Spinner`, `Progress`) are guaranteed direct children of the managed section (`set.parent === formsSection`).
+  - Section bounds dynamically resize (min 3100×1300) to comfortably contain all 5 sets with padding, accommodating open Combobox listbox specimens (162px height).
+  - Coordinates are section-local: Row 1 (`Select` x=60 y=80, `Combobox` x=1380 y=80); Row 2 (`Alert` x=60 y=610); Row 3 (`Spinner` x=60 y=880, `Progress` x=680 y=880).
+- **Dynamic Safe Placement**:
+  - Section position is computed dynamically using `getOccupiedCanvasBounds` based on existing canvas content (`dynamicY = Math.max(occupied.maxY + 120, 2000)`), preventing overlap with Phase 06B.1 basic components (which end at y ≈ 1830).
+- **Safe Hierarchy Reconciliation**:
+  - Reconciles pre-existing imports where component sets were misplaced at page root.
+  - Safely reparents them using `formsSection.appendChild(set)` while preserving component IDs, variants, component properties, and external instance links.
+- **Audit Forms & Feedback (17-point check)**:
+  - Validates section reconciliation (exactly 1 managed section), section parenting (`parent === formsSection`), geometric containment, zero overlap with basic components, zero mutual overlap between advanced sets, token bindings, component properties, ownership tags, and canvas bounds clearance.
 
 ### Prerequisite Diagnostic & Metadata Reconciliation Tools (Available in Tabs 5 & 6)
 - **Document Diagnostic Inspector**:
@@ -223,21 +231,28 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
   - Reports total nodes scanned, native icon masters (managed, legacy, inSection vs atPageRoot, 4 categories breakdown), basic component sets (managed, legacy, variants count), advanced sets, and section containers.
   - Displays interactive diagnostic table with node roles, types, hierarchies, and managed statuses.
   - Strictly distinguishes native `COMPONENT` masters from visual specimens, ordinary `FRAME` specimens, and `INSTANCE` nodes.
-- **Safe Managed-Object Reconciliation with Collision Protection**:
+- **Safe Managed-Object & Hierarchy Reconciliation**:
   - Restores official `airdata-ds` ownership metadata (`managed`, `sourceId`, `figmaName`, `category`, `kind`) on recognized native component masters and sets without duplicating nodes.
+  - Automatically identifies unparented Forms & Feedback sets and reparents them safely into the managed section.
   - Strictly preserves unmanaged user frames, shapes, and specimen objects untouched.
 
 ---
 
 ## Retesting Steps in Figma Desktop (Phase 06B.2A)
 
-1. **Reload Plugin**: Close the plugin in Figma Desktop and press `Ctrl + Alt + P` (or `Cmd + Option + P`).
+1. **Reload Plugin**: In Figma Desktop, close the plugin dialog and press `Ctrl + Alt + P` (Windows) or `Cmd + Option + P` (macOS).
 2. **Navigate to Tab 6 ("Forms & Feedback")**.
-3. **Inspect Document**: Click **Document Diagnostic** to view node hierarchy, section nesting, and ownership metadata breakdown.
-4. **If Legacy Metadata Detected**: Click **Reconcile Metadata** to restore official `airdata-ds` ownership tags on existing 06B.1 masters.
-5. **Run Dry Run**: Click **Dry Run Advanced Components** — confirm `Preflight Passed: Ready to Import` (27 icons and 8 basic sets recognized).
-6. **Import Forms & Feedback**: Click **Import Forms & Feedback** to instantiate the 5 component sets (37 variants).
-7. **Audit Document**: Click **Audit Forms & Feedback** — confirm 13/13 checks PASS.
+3. **Inspect Document**: Click **Document Diagnostic** to view the canvas hierarchy and verify node statuses.
+4. **Repair Misplaced Hierarchy (if existing document)**:
+   - Click **Reconcile Metadata** (or **Import Forms & Feedback**).
+   - Notice that `Select`, `Combobox`, `Alert`, `Spinner`, and `Progress` are safely moved inside `Airdata Design System / Forms & Feedback`.
+   - The section is dynamically positioned below Phase 06B.1 basic component rows with safe clearance.
+5. **Run Preflight**: Click **Dry Run Advanced Components** — confirm `Preflight Passed: Ready to Import` with 27 icons and 8 basic sets recognized.
+6. **Audit Document**: Click **Audit Forms & Feedback** — confirm all **17/17 checks PASS** with green checkmarks (specifically: `advanced-section-parenting`, `advanced-section-containment`, `no-overlap-basic-sets`, `no-overlap-advanced-sets`).
+7. **Visual Verification**:
+   - In Figma canvas, select the `Airdata Design System / Forms & Feedback` section.
+   - Expand the section in the Layers panel: verify that all 5 component sets are indented as direct child nodes of the section.
+   - Verify that all open Combobox dropdown specimens fit inside the section boundaries with padding.
 
 ---
 

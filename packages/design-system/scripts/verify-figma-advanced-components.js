@@ -564,14 +564,23 @@ async function runTestSuite() {
 
   // Inspect created nodes on canvas
   const allChildren = mockFigma1.currentPage.children;
-  const createdAdvSets = allChildren.filter(c => expectedAdvFamilies.map(f => f.name).includes(c.name));
-  assert(createdAdvSets.length === 5, `Found 5 advanced component set nodes on canvas (actual: ${createdAdvSets.length})`);
+  const formsSection = allChildren.find(c => c.name === 'Airdata Design System / Forms & Feedback');
+  assert(formsSection !== undefined, 'Dedicated review section "Airdata Design System / Forms & Feedback" created on canvas');
+  if (formsSection) {
+    assert(formsSection.x === 0 && formsSection.y >= 2000, `Forms & Feedback section positioned safely at dynamic canvas Y (actual: x=${formsSection.x}, y=${formsSection.y})`);
+    assert(formsSection.width >= 3100 && formsSection.height >= 1300, `Section dimensions contain all sets (${formsSection.width}x${formsSection.height})`);
+    assert(formsSection.children.length === 5, `Forms & Feedback section contains exactly 5 component sets as children (actual: ${formsSection.children.length})`);
+  }
+
+  const createdAdvSets = formsSection ? formsSection.children.filter(c => expectedAdvFamilies.map(f => f.name).includes(c.name)) : [];
+  assert(createdAdvSets.length === 5, `Found 5 advanced component set nodes inside Forms & Feedback section (actual: ${createdAdvSets.length})`);
 
   // Verify each family's variant count, properties, Auto Layout, and dimensions
   for (const exp of expectedAdvFamilies) {
     const compSet = createdAdvSets.find(s => s.name === exp.name);
-    assert(compSet !== undefined, `Component set "${exp.name}" found on canvas`);
+    assert(compSet !== undefined, `Component set "${exp.name}" found inside section`);
     if (compSet) {
+      assert(compSet.parent === formsSection, `"${exp.name}" set.parent === formsSection (actual: ${compSet.parent ? compSet.parent.name : 'null'})`);
       assert(compSet.type === 'COMPONENT_SET', `"${exp.name}" is native COMPONENT_SET`);
       assert(compSet.children.length === exp.expectedVariants, `"${exp.name}" contains exactly ${exp.expectedVariants} variants (actual: ${compSet.children.length})`);
 
@@ -600,29 +609,28 @@ async function runTestSuite() {
       const propDefs = compSet.componentPropertyDefinitions || {};
       const propKeys = Object.keys(propDefs);
       assert(propKeys.length > 0, `"${exp.name}" exposes component properties (${propKeys.join(', ')})`);
+
+      // Verify geometric containment within section bounds
+      if (formsSection) {
+        const insideX = compSet.x >= 0 && (compSet.x + compSet.width) <= formsSection.width + 2;
+        const insideY = compSet.y >= 0 && (compSet.y + compSet.height) <= formsSection.height + 2;
+        assert(insideX && insideY, `"${exp.name}" strictly contained within section bounds [x:${compSet.x}, y:${compSet.y}, w:${compSet.width}, h:${compSet.height}]`);
+      }
     }
   }
 
-  // Verify Section frame
-  const formsSection = allChildren.find(c => c.name === 'Airdata Design System / Forms & Feedback');
-  assert(formsSection !== undefined, 'Dedicated review section "Airdata Design System / Forms & Feedback" created on canvas');
-  if (formsSection) {
-    assert(formsSection.x === 0 && formsSection.y === 1750, `Forms & Feedback section positioned at x=0, y=1750 (actual: x=${formsSection.x}, y=${formsSection.y})`);
-    assert(formsSection.width === 3600 && formsSection.height === 1400, 'Section dimensions match 3600x1400 layout bounds');
-  }
-
-  // Verify canvas coordinates of component sets (Row 4 & Row 5, safe distance from basic components)
+  // Verify section coordinates of component sets (structured layout inside section)
   const selectSet = createdAdvSets.find(s => s.name === 'Select');
   const comboboxSet = createdAdvSets.find(s => s.name === 'Combobox');
   const alertSet = createdAdvSets.find(s => s.name === 'Alert');
   const spinnerSet = createdAdvSets.find(s => s.name === 'Spinner');
   const progressSet = createdAdvSets.find(s => s.name === 'Progress');
 
-  assert(selectSet && selectSet.y === 1800, 'Select positioned in Row 4 (y = 1800)');
-  assert(comboboxSet && comboboxSet.y === 1800, 'Combobox positioned in Row 4 (y = 1800)');
-  assert(alertSet && alertSet.y === 2300, 'Alert positioned in Row 5 (y = 2300)');
-  assert(spinnerSet && spinnerSet.y === 2300, 'Spinner positioned in Row 5 (y = 2300)');
-  assert(progressSet && progressSet.y === 2300, 'Progress positioned in Row 5 (y = 2300)');
+  assert(selectSet && selectSet.x === 60 && selectSet.y === 80, 'Select positioned at section local (x=60, y=80)');
+  assert(comboboxSet && comboboxSet.x === 1380 && comboboxSet.y === 80, 'Combobox positioned at section local (x=1380, y=80)');
+  assert(alertSet && alertSet.x === 60 && alertSet.y === 610, 'Alert positioned at section local (x=60, y=610)');
+  assert(spinnerSet && spinnerSet.x === 60 && spinnerSet.y === 880, 'Spinner positioned at section local (x=60, y=880)');
+  assert(progressSet && progressSet.x === 680 && progressSet.y === 880, 'Progress positioned at section local (x=680, y=880)');
 
   // -----------------------------------------------------------------------
   // TEST SECTION 5: Idempotency & Reconciliation (Run 2)
@@ -634,9 +642,12 @@ async function runTestSuite() {
   assert(importResultRun2.stats.componentSetsCreated === 0, `Run 2 created 0 new sets (actual: ${importResultRun2.stats.componentSetsCreated})`);
   assert(importResultRun2.stats.componentSetsReconciled === 5, `Run 2 reconciled 5 existing sets (actual: ${importResultRun2.stats.componentSetsReconciled})`);
 
-  // Confirm zero duplicate component sets
-  const postRun2AdvSets = mockFigma1.currentPage.children.filter(c => expectedAdvFamilies.map(f => f.name).includes(c.name));
-  assert(postRun2AdvSets.length === 5, `Canvas still contains exactly 5 advanced component sets after Run 2 (zero duplicates)`);
+  // Confirm zero duplicate component sets inside section or at canvas root
+  const postRun2AdvSets = formsSection ? formsSection.children.filter(c => expectedAdvFamilies.map(f => f.name).includes(c.name)) : [];
+  assert(postRun2AdvSets.length === 5, `Section still contains exactly 5 advanced component sets after Run 2 (zero duplicates)`);
+
+  const pageRootAdvSets = mockFigma1.currentPage.children.filter(c => expectedAdvFamilies.map(f => f.name).includes(c.name));
+  assert(pageRootAdvSets.length === 0, `Page root contains 0 orphaned advanced component sets (all 5 parented into section)`);
 
   // Confirm zero duplicate sections
   const postRun2Sections = mockFigma1.currentPage.children.filter(c => c.name === 'Airdata Design System / Forms & Feedback');
@@ -673,8 +684,8 @@ async function runTestSuite() {
   const audit = await pluginModule.runAdvancedAudit();
 
   assert(audit.passed === true, `Post-import audit passed (actual: ${audit.passed})`);
-  assert(audit.passedCount === 13, `Passed 13/13 audit checks (actual: ${audit.passedCount}/${audit.totalChecks})`);
-  assert(audit.totalChecks === 13, `Total checks is exactly 13 (actual: ${audit.totalChecks})`);
+  assert(audit.passedCount === 17, `Passed 17/17 audit checks (actual: ${audit.passedCount}/${audit.totalChecks})`);
+  assert(audit.totalChecks === 17, `Total checks is exactly 17 (actual: ${audit.totalChecks})`);
 
   const expectedCheckIds = [
     'advanced-sets-count',
@@ -682,6 +693,10 @@ async function runTestSuite() {
     'variant-breakdown-fidelity',
     'native-component-nodes',
     'advanced-section-reconciliation',
+    'advanced-section-parenting',
+    'advanced-section-containment',
+    'no-overlap-basic-sets',
+    'no-overlap-advanced-sets',
     'component-properties',
     'ownership-metadata',
     'no-duplicates',
@@ -865,6 +880,94 @@ async function runTestSuite() {
   assert(sampleItem.nodeType === 'COMPONENT', 'Sample item nodeType is COMPONENT');
   assert(sampleItem.isManaged === true, 'Sample item isManaged is true');
   assert(typeof sampleItem.parentHierarchy === 'string' && sampleItem.parentHierarchy.includes('Icons'), `Parent hierarchy reflects section nesting ("${sampleItem.parentHierarchy}")`);
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 12: Real Desktop Reproduction — Misplaced Sets & Hierarchy Repair
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 12: Real Desktop Reproduction — Misplaced Sets & Hierarchy Repair ---');
+
+  const mockFigmaRepro = createMockFigma();
+  global.figma = mockFigmaRepro;
+
+  // 1. Populate prerequisites (foundations + basic components)
+  await populatePrerequisites(mockFigmaRepro, pluginModule);
+
+  // 2. Simulate the defect: Empty Forms & Feedback section on canvas,
+  // with the 5 component sets mistakenly placed outside the section at page root
+  const emptyFormsSection = mockFigmaRepro.createSection();
+  emptyFormsSection.name = 'Airdata Design System / Forms & Feedback';
+  emptyFormsSection.x = 0;
+  emptyFormsSection.y = 1750;
+  emptyFormsSection.resize(3600, 1400);
+  pluginModule.setAirdataOwnership(emptyFormsSection, 'airdata-forms-feedback-section', 'Airdata Design System / Forms & Feedback', 'section');
+
+  const misplacedSets = [];
+  const advSpecs = [
+    { name: 'Select', variants: 8, x: 0, y: 1800, w: 1200, h: 400 },
+    { name: 'Combobox', variants: 10, x: 1320, y: 1800, w: 1600, h: 450 },
+    { name: 'Alert', variants: 4, x: 0, y: 2300, w: 1880, h: 200 },
+    { name: 'Spinner', variants: 3, x: 1920, y: 2300, w: 460, h: 160 },
+    { name: 'Progress', variants: 12, x: 2420, y: 2300, w: 1100, h: 280 }
+  ];
+
+  for (const spec of advSpecs) {
+    const s = new MockComponentSetNode(`misplaced_set_${spec.name}`);
+    s.name = spec.name;
+    s.x = spec.x;
+    s.y = spec.y;
+    s.resize(spec.w, spec.h);
+    pluginModule.setAirdataOwnership(s, spec.name, spec.name, 'componentSet');
+    s.addComponentProperty('ExampleProp', 'TEXT', 'Value');
+
+    for (let vIdx = 0; vIdx < spec.variants; vIdx++) {
+      const comp = new MockComponentNode(`misplaced_var_${spec.name}_${vIdx}`);
+      comp.name = `Variant=${vIdx}`;
+      comp.resize(200, 40);
+      comp.x = 40 + (vIdx % 4) * 240;
+      comp.y = 50 + Math.floor(vIdx / 4) * 80;
+      pluginModule.setAirdataOwnership(comp, spec.name, comp.name, 'variant');
+      s.appendChild(comp);
+    }
+
+    // Explicitly append to page root, NOT inside emptyFormsSection
+    mockFigmaRepro.currentPage.appendChild(s);
+    misplacedSets.push(s);
+  }
+
+  assert(emptyFormsSection.children.length === 0, 'Reproduction state: Forms & Feedback section is initially empty');
+  assert(misplacedSets.every(s => s.parent === mockFigmaRepro.currentPage), 'Reproduction state: All 5 component sets placed outside section at canvas page root');
+
+  // 3. Verify audit FAILS on the unparented/misplaced defect
+  const reproAuditBefore = await pluginModule.runAdvancedAudit();
+  assert(reproAuditBefore.passed === false, 'Audit correctly FAILS when sets are outside the section');
+  const parentingCheckBefore = reproAuditBefore.checks.find(c => c.id === 'advanced-section-parenting');
+  assert(parentingCheckBefore && parentingCheckBefore.passed === false, 'Audit check "advanced-section-parenting" specifically reports FAILURE');
+  const containmentCheckBefore = reproAuditBefore.checks.find(c => c.id === 'advanced-section-containment');
+  assert(containmentCheckBefore && containmentCheckBefore.passed === false, 'Audit check "advanced-section-containment" specifically reports FAILURE');
+
+  // 4. Run safe hierarchy reconciliation
+  const repairResult = await pluginModule.reconcileManagedMetadata(mockFigmaRepro.currentPage);
+  assert(repairResult.success === true, 'reconcileManagedMetadata succeeds on misplaced document');
+  assert(repairResult.hierarchyReconciled === true, 'Reconciliation confirms hierarchy repair');
+
+  // 5. Verify post-repair state
+  assert(emptyFormsSection.children.length === 5, `Forms & Feedback section now contains exactly 5 children (actual: ${emptyFormsSection.children.length})`);
+  for (const spec of advSpecs) {
+    const repairedSet = misplacedSets.find(s => s.name === spec.name);
+    assert(repairedSet.parent === emptyFormsSection, `Set "${spec.name}" reparented into Forms & Feedback section`);
+    assert(repairedSet.x >= 0 && repairedSet.y >= 0, `Set "${spec.name}" repositioned to local section coordinates (x=${repairedSet.x}, y=${repairedSet.y})`);
+    assert(repairedSet.x + repairedSet.width <= emptyFormsSection.width + 2, `Set "${spec.name}" contained horizontally within section bounds`);
+    assert(repairedSet.y + repairedSet.height <= emptyFormsSection.height + 2, `Set "${spec.name}" contained vertically within section bounds`);
+  }
+
+  // Verify page root now has 0 advanced sets
+  const remainingRootSets = mockFigmaRepro.currentPage.children.filter(c => advSpecs.map(s => s.name).includes(c.name));
+  assert(remainingRootSets.length === 0, 'Page root has 0 orphaned advanced component sets after repair');
+
+  // 6. Verify audit PASSES (17/17)
+  const reproAuditAfter = await pluginModule.runAdvancedAudit();
+  assert(reproAuditAfter.passed === true, `Audit PASSES after reconciliation (passed: ${reproAuditAfter.passedCount}/${reproAuditAfter.totalChecks})`);
+  assert(reproAuditAfter.passedCount === 17, 'All 17 checks pass after hierarchy reconciliation');
 
   // -----------------------------------------------------------------------
   // SUMMARY
