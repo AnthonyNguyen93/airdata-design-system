@@ -85,7 +85,41 @@ The plugin produces **REAL editable native Figma vector nodes, components, compo
   - Corner radii, spacing, and dimensions bound via supported `node.setBoundVariable` fields (`topLeftRadius`, etc.).
 - **320 Token Bindings**: Component fills, strokes, corner radii, and text styles resolve to existing 06A variables and styles.
 
-### 4. Safety & Idempotency Guarantees
+### 4. Forms & Feedback Component Families (Phase 06B.2A — 5 Families, 37 Variants)
+- **5 Native Component Sets with Auto Layout**:
+  - **Select** (8 representative structural composition variants):
+    - Sizes: `sm` (32px), `md` (40px), `lg` (48px)
+    - States: `default`, `hover`, `focus`, `disabled`
+    - Validation: `default`, `error`
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean), `ValueText` (Text), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean), `Required` (Boolean)
+    - Corner Radius: 8px bound to `Radius / Md`
+    - Chevron Down vector indicator, field shell label and helper/error text slots.
+  - **Combobox** (10 representative structural composition variants):
+    - Sizes: `sm` (32px), `md` (40px), `lg` (48px)
+    - PopupState: `closed`, `open`, `disabled`
+    - Validation: `default`, `error`
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean), `Placeholder` (Text), `Value` (Text), `Disabled` (Boolean), `Required` (Boolean)
+    - Corner Radius: 8px bound to `Radius / Md`
+    - Search glyph, clear button, chevron expand button, and attached `PopupListbox` with 3 option rows and `Elevation / 2` shadow for open variants.
+  - **Alert** (4 semantic intent variants):
+    - Variants: `info`, `success`, `warning`, `error`
+    - Properties: `TitleText` (Text), `DescriptionText` (Text), `HasTitle` (Boolean), `HasIcon` (Boolean), `HasAction` (Boolean)
+    - Semantic feedback variable bindings for subtle fills, borders, and status icons.
+    - Title/body text hierarchy and trailing dismiss button.
+  - **Spinner** (3 size variants):
+    - Sizes: `sm` (16px, 2px stroke), `md` (24px, 2.5px stroke), `lg` (36px, 3px stroke)
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean)
+    - Real vector circular arc geometry with subtle border track and primary brand active arc.
+  - **Progress** (12 size × variant combinations):
+    - Sizes: `sm` (4px), `md` (8px), `lg` (12px)
+    - Variants: `brand`, `success`, `warning`, `error`
+    - Properties: `LabelText` (Text), `Value` (Text), `HasLabel` (Boolean), `ShowValue` (Boolean)
+    - Corner Radius: 9999px bound to `Radius / Full`
+    - Representative 65% fill bar (156px) and header label/percentage value.
+- **Total Variants**: Exactly 37 variants across 5 sets.
+- **Canvas Section**: Dedicated review section `Airdata Design System / Forms & Feedback` (`x = 0, y = 1750, w = 3600, h = 1400`) with zero collision with basic component rows (y <= 1650).
+
+### 5. Safety & Idempotency Guarantees
 - **Zero Credentials**: No Figma Personal Access Tokens (PAT), OAuth tokens, or hardcoded secrets.
 - **Zero External Network Calls**: Operates 100% locally on the active document within the user's authorized Figma session.
 - **Safe Ownership & Collision Avoidance**: Uses `pluginData` namespace (`airdata-ds`) to track managed objects. Pre-existing user components or styles with colliding names are skipped and never overwritten or deleted.
@@ -174,6 +208,52 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
   - Ownership metadata intact (`airdata-ds:managed = "true"`).
   - Zero duplicate managed objects.
 
+### Tab 6: Forms & Feedback (Phase 06B.2A)
+- **Prerequisite Requirements**:
+  - Phase 06A Foundations (337 variables across 3 collections).
+  - Phase 06B.1 Basic Components (27 native icons, 8 basic component sets totaling 119 variants).
+  - Supports deep canvas traversal (recognizes valid icons and sets nested inside sections, e.g. `Airdata Design System / Icons`).
+- **Section Hierarchy & Child Containment**:
+  - All 5 managed component sets (`Select`, `Combobox`, `Alert`, `Spinner`, `Progress`) are guaranteed direct children of the managed section (`set.parent === formsSection`).
+  - Section bounds dynamically resize (min 3100×1300) to comfortably contain all 5 sets with padding, accommodating open Combobox listbox specimens (162px height).
+  - Coordinates are section-local: Row 1 (`Select` x=60 y=80, `Combobox` x=1380 y=80); Row 2 (`Alert` x=60 y=610); Row 3 (`Spinner` x=60 y=880, `Progress` x=680 y=880).
+- **Dynamic Safe Placement**:
+  - Section position is computed dynamically using `getOccupiedCanvasBounds` based on existing canvas content (`dynamicY = Math.max(occupied.maxY + 120, 2000)`), preventing overlap with Phase 06B.1 basic components (which end at y ≈ 1830).
+- **Safe Hierarchy Reconciliation**:
+  - Reconciles pre-existing imports where component sets were misplaced at page root.
+  - Safely reparents them using `formsSection.appendChild(set)` while preserving component IDs, variants, component properties, and external instance links.
+- **Audit Forms & Feedback (17-point check)**:
+  - Validates section reconciliation (exactly 1 managed section), section parenting (`parent === formsSection`), geometric containment, zero overlap with basic components, zero mutual overlap between advanced sets, token bindings, component properties, ownership tags, and canvas bounds clearance.
+
+### Prerequisite Diagnostic & Metadata Reconciliation Tools (Available in Tabs 5 & 6)
+- **Document Diagnostic Inspector**:
+  - Read-only inspection traversing the active Figma canvas up to depth 4.
+  - Reports total nodes scanned, native icon masters (managed, legacy, inSection vs atPageRoot, 4 categories breakdown), basic component sets (managed, legacy, variants count), advanced sets, and section containers.
+  - Displays interactive diagnostic table with node roles, types, hierarchies, and managed statuses.
+  - Strictly distinguishes native `COMPONENT` masters from visual specimens, ordinary `FRAME` specimens, and `INSTANCE` nodes.
+- **Safe Managed-Object & Hierarchy Reconciliation**:
+  - Restores official `airdata-ds` ownership metadata (`managed`, `sourceId`, `figmaName`, `category`, `kind`) on recognized native component masters and sets without duplicating nodes.
+  - Automatically identifies unparented Forms & Feedback sets and reparents them safely into the managed section.
+  - Strictly preserves unmanaged user frames, shapes, and specimen objects untouched.
+
+---
+
+## Retesting Steps in Figma Desktop (Phase 06B.2A)
+
+1. **Reload Plugin**: In Figma Desktop, close the plugin dialog and press `Ctrl + Alt + P` (Windows) or `Cmd + Option + P` (macOS).
+2. **Navigate to Tab 6 ("Forms & Feedback")**.
+3. **Inspect Document**: Click **Document Diagnostic** to view the canvas hierarchy and verify node statuses.
+4. **Repair Misplaced Hierarchy (if existing document)**:
+   - Click **Reconcile Metadata** (or **Import Forms & Feedback**).
+   - Notice that `Select`, `Combobox`, `Alert`, `Spinner`, and `Progress` are safely moved inside `Airdata Design System / Forms & Feedback`.
+   - The section is dynamically positioned below Phase 06B.1 basic component rows with safe clearance.
+5. **Run Preflight**: Click **Dry Run Advanced Components** — confirm `Preflight Passed: Ready to Import` with 27 icons and 8 basic sets recognized.
+6. **Audit Document**: Click **Audit Forms & Feedback** — confirm all **17/17 checks PASS** with green checkmarks (specifically: `advanced-section-parenting`, `advanced-section-containment`, `no-overlap-basic-sets`, `no-overlap-advanced-sets`).
+7. **Visual Verification**:
+   - In Figma canvas, select the `Airdata Design System / Forms & Feedback` section.
+   - Expand the section in the Layers panel: verify that all 5 component sets are indented as direct child nodes of the section.
+   - Verify that all open Combobox dropdown specimens fit inside the section boundaries with padding.
+
 ---
 
 ## Automated Verification Suite
@@ -194,6 +274,9 @@ node scripts/verify-figma-components.js
 
 # Phase 06B.1 Icons & Basic Components Runtime (68 checks)
 node scripts/verify-figma-basic-components.js
+
+# Phase 06B.2A Forms & Feedback Components Runtime (incl. diagnostic & reconciliation)
+node scripts/verify-figma-advanced-components.js
 
 # Full project test suite (26 pipeline commands)
 npm test

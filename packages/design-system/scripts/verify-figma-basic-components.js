@@ -692,12 +692,13 @@ async function runTests() {
   assert(importResult1.stats.componentSetsCreated === 8, '8 component sets created');
   assert(importResult1.stats.variantsCreated === 119, '119 component variants created');
 
-  // Verify created icon components on canvas
-  const canvasIcons = envState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
+  // Verify created icon components on canvas (including nested inside Icons section)
+  const allCanvasNodes = pluginModule.collectCanvasNodes(envState.rootPage).map(e => e.node);
+  const canvasIcons = allCanvasNodes.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
   assert(canvasIcons.length === 27, `Document contains exactly 27 managed icon components (found: ${canvasIcons.length})`);
 
   // Verify created component sets on canvas
-  const canvasSets = envState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
+  const canvasSets = allCanvasNodes.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
   assert(canvasSets.length === 8, `Document contains exactly 8 managed component sets (found: ${canvasSets.length})`);
 
   // 6B. Preflight Construction Plan & UI Inventory Consistency Audit
@@ -962,7 +963,7 @@ async function runTests() {
   assert(importResult2.stats.iconsCreated === 0, 'Run 2 creates 0 new icons (Idempotent)');
   assert(importResult2.stats.iconsReconciled === 27, 'Run 2 reconciles 27 existing icons');
 
-  const canvasIconsAfterRun2 = envState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
+  const canvasIconsAfterRun2 = pluginModule.collectCanvasNodes(envState.rootPage).map(e => e.node).filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
   assert(canvasIconsAfterRun2.length === 27, 'Total icon components remains strictly 27 (Zero duplicates)');
 
   // 9. Collision Strategy & User Object Protection
@@ -1013,9 +1014,10 @@ async function runTests() {
   failFigmaEnv.combineAsVariants = originalCombine;
   const retryResult = await pluginModule.runComponentsImport();
   assert(retryResult.success, 'Retry import after simulated failure completes with success === true');
-  const managedSetsOnCanvas = failEnvState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
+  const allRetryNodes = pluginModule.collectCanvasNodes(failEnvState.rootPage).map(e => e.node);
+  const managedSetsOnCanvas = allRetryNodes.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'componentSet');
   assert(managedSetsOnCanvas.length === 8, 'Retried import results in exactly 8 managed component sets (No duplicate sets)');
-  const managedIconsOnCanvas = failEnvState.rootPage.children.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
+  const managedIconsOnCanvas = allRetryNodes.filter(n => n.getPluginData(pluginModule.PLUGIN_DATA_KEYS.KIND) === 'icon');
   assert(managedIconsOnCanvas.length === 27, 'Retried import results in exactly 27 managed icons (No duplicate icons)');
 
   // Restore original environment for subsequent steps

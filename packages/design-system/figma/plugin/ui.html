@@ -451,6 +451,7 @@
     <button class="tab-btn" data-tab="tab-audit">3. Document Audit</button>
     <button class="tab-btn" data-tab="tab-fonts">4. Font Diagnostics</button>
     <button class="tab-btn" data-tab="tab-components">5. Icons & Components</button>
+    <button class="tab-btn" data-tab="tab-forms-feedback">6. Forms & Feedback</button>
   </nav>
 
   <!-- Content Area -->
@@ -705,13 +706,34 @@
 
       <div class="card">
         <div class="card-title">Execution Controls</div>
-        <div class="btn-group" style="margin-bottom: 12px;">
+        <div class="btn-group" style="margin-bottom: 12px; flex-wrap: wrap;">
           <button class="btn" id="btnCompDryRun">Dry Run Components</button>
           <button class="btn primary" id="btnCompImport" disabled>Import Icons & Components</button>
           <button class="btn" id="btnCompAudit">Audit Components</button>
+          <button class="btn" id="btnCompDiagnostic">Document Diagnostic</button>
+          <button class="btn" id="btnCompReconcile">Reconcile Metadata</button>
         </div>
         <div class="card-title">Component Runtime Log</div>
         <div class="log-container" id="compRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="compDiagCard" style="display: none;">
+        <div class="card-title">Document Diagnostic Inspector</div>
+        <div id="compDiagSummary" style="font-size: 11px; margin-bottom: 8px; line-height: 1.5;"></div>
+        <div style="max-height: 220px; overflow-y: auto;">
+          <table class="diag-table" id="compDiagTable" style="width: 100%; font-size: 11px;">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Hierarchy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="compDiagTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card" id="compAuditCard">
@@ -722,6 +744,88 @@
             <div class="check-desc">
               <div>Awaiting component verification</div>
               <div class="check-detail">Click "Audit Components" above to verify active document.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: FORMS & FEEDBACK -->
+    <section class="tab-pane" id="tab-forms-feedback">
+      <div class="callout info" id="advPreflightCallout">
+        <div>
+          <strong>Phase 06B.2A: Real Forms & Feedback Components</strong><br>
+          Extend verified Airdata Desktop plugin to create 5 real native component families: <strong>Select, Combobox, Alert, Spinner, Progress</strong> (37 total variants).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Scope & Inventory</div>
+        <div class="summary-grid">
+          <div class="metric-box">
+            <div class="metric-num">5</div>
+            <div class="metric-label">Component Sets</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="advMetricVariants">37</div>
+            <div class="metric-label">Total Variants (Rationalized)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">337</div>
+            <div class="metric-label">Foundation Variables Verified</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">27 + 8</div>
+            <div class="metric-label">06B.1 Prerequisites (Icons + Basic Sets)</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;">
+          • <strong>Forms Families:</strong> <strong>Select</strong> (8 variants: 4 states x 2 validation; chevron vector, field shell, placeholder, error text); <strong>Combobox</strong> (10 variants: 3 sizes x 3 popup states + 1 error; search icon, clear/expand controls, option listbox with elevation shadow).<br>
+          • <strong>Feedback Families:</strong> <strong>Alert</strong> (4 variants: info, success, warning, error; semantic status icon, title/body hierarchy, dismiss control); <strong>Spinner</strong> (3 variants: sm, md, lg; vector circular arcs, source stroke proportions); <strong>Progress</strong> (12 variants: 3 sizes x 4 variants; full radius track, representative 65% fill bar, value label).<br>
+          • <strong>Canvas Section:</strong> Dedicated review section <code>Airdata Design System / Forms & Feedback</code> positioned safely at y=1750 (Row 4: y=1800, Row 5: y=2300) with zero collision.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Execution Controls</div>
+        <div class="btn-group" style="margin-bottom: 12px; flex-wrap: wrap;">
+          <button class="btn" id="btnAdvDryRun">Dry Run Advanced Components</button>
+          <button class="btn primary" id="btnAdvImport" disabled>Import Forms & Feedback</button>
+          <button class="btn" id="btnAdvAudit">Audit Forms & Feedback</button>
+          <button class="btn" id="btnAdvDiagnostic">Document Diagnostic</button>
+          <button class="btn" id="btnAdvReconcile">Reconcile Metadata</button>
+        </div>
+        <div class="card-title">Forms & Feedback Runtime Log</div>
+        <div class="log-container" id="advRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="advDiagCard" style="display: none;">
+        <div class="card-title">Document Diagnostic Inspector</div>
+        <div id="advDiagSummary" style="font-size: 11px; margin-bottom: 8px; line-height: 1.5;"></div>
+        <div style="max-height: 220px; overflow-y: auto;">
+          <table class="diag-table" id="advDiagTable" style="width: 100%; font-size: 11px;">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Hierarchy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="advDiagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="advAuditCard">
+        <div class="card-title">Forms & Feedback Verification Checklist</div>
+        <div class="check-list" id="advAuditChecklist">
+          <div class="check-item">
+            <span class="check-icon pass">✓</span>
+            <div class="check-desc">
+              <div>Awaiting forms & feedback verification</div>
+              <div class="check-detail">Click "Audit Forms & Feedback" above to verify active document.</div>
             </div>
           </div>
         </div>
@@ -949,9 +1053,70 @@
         const btnCompAudit = document.getElementById('btnCompAudit');
         if (btnCompAudit) btnCompAudit.disabled = false;
         renderCompAudit(msg.payload);
+      } else if (msg.type === 'ADVANCED_PREFLIGHT_RESULT') {
+        const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+        const btnAdvImport = document.getElementById('btnAdvImport');
+        if (btnAdvDryRun) btnAdvDryRun.disabled = false;
+        const res = msg.payload;
+        const callout = document.getElementById('advPreflightCallout');
+
+        const families = res.plan && res.plan.families ? res.plan.families : [];
+        const familyStr = families.map(f => `${f.name} (${f.variants})`).join(', ');
+        const totalExpectedVariants = res.plan ? res.plan.totalVariants : 37;
+
+        if (res.readyToImport) {
+          if (btnAdvImport) btnAdvImport.disabled = false;
+          if (callout) {
+            callout.className = 'callout success';
+            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations (337 variables) and 06B.1 (27 icons, 8 basic component sets) verified. Ready to create 5 component sets (${totalExpectedVariants} variants):<br><span style="font-size: 11px; color: var(--color-text-secondary);">${familyStr}</span>`;
+          }
+          advLog(`Preflight PASSED: Foundations and 06B.1 verified.`);
+          advLog(`Plan: 5 component sets, ${totalExpectedVariants} total variants.`);
+          advLog(`Families: ${familyStr}`);
+        } else {
+          if (btnAdvImport) btnAdvImport.disabled = true;
+          if (callout) {
+            callout.className = 'callout error';
+            let reconHtml = '';
+            if (res.prerequisites && res.prerequisites.needsReconciliation) {
+              reconHtml = '<div style="margin-top: 10px;"><button class="btn" style="background: var(--color-brand-primary); color: #fff; font-weight: 600;" onclick="parent.postMessage({ pluginMessage: { type: \'RUN_METADATA_RECONCILIATION\' } }, \'*\')">Reconcile Ownership Metadata Now</button></div>';
+            }
+            callout.innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}${reconHtml}`;
+          }
+          advLog(`Preflight BLOCKED: ${res.blockingIssues.join('; ')}`);
+        }
+      } else if (msg.type === 'ADVANCED_IMPORT_PROGRESS') {
+        const p = msg.payload;
+        advLog(`[Step ${p.current}/${p.total}] ${p.message}`);
+      } else if (msg.type === 'ADVANCED_IMPORT_RESULT') {
+        const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+        const btnAdvImport = document.getElementById('btnAdvImport');
+        if (btnAdvImport) btnAdvImport.disabled = false;
+        if (btnAdvDryRun) btnAdvDryRun.disabled = false;
+        const res = msg.payload;
+        advLog(`Import completed: ${res.stats.componentSetsCreated} sets created, ${res.stats.variantsCreated} variants created (${res.stats.componentSetsReconciled} reconciled).`);
+        if (res.summary && res.summary.families) {
+          const executedSummaryStr = res.summary.families.map(f => `${f.name} (${f.variants})`).join(', ');
+          advLog(`Executed Forms & Feedback families (${res.summary.totalVariants} variants total): ${executedSummaryStr}`);
+        }
+        renderAdvAudit(res.auditResult);
+      } else if (msg.type === 'ADVANCED_AUDIT_RESULT') {
+        const btnAdvAudit = document.getElementById('btnAdvAudit');
+        if (btnAdvAudit) btnAdvAudit.disabled = false;
+        renderAdvAudit(msg.payload);
+      } else if (msg.type === 'DOCUMENT_DIAGNOSTIC_RESULT') {
+        renderDocumentDiagnostic(msg.payload);
+      } else if (msg.type === 'METADATA_RECONCILIATION_RESULT') {
+        const reconRes = msg.payload;
+        compLog(reconRes.message);
+        advLog(reconRes.message);
+        alert(reconRes.message);
+        parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_AUDIT' } }, '*');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
       } else if (msg.type === 'ERROR') {
         log(`ERROR: ${msg.message}`);
         compLog(`ERROR: ${msg.message}`);
+        advLog(`ERROR: ${msg.message}`);
         alert(`Airdata Foundations Error: ${msg.message}`);
         btnDryRun.disabled = false;
         btnImport.disabled = false;
@@ -962,10 +1127,21 @@
         if (btnCompDryRun) btnCompDryRun.disabled = false;
         if (btnCompImport) btnCompImport.disabled = false;
         if (btnCompAudit) btnCompAudit.disabled = false;
+        const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+        const btnAdvImport = document.getElementById('btnAdvImport');
+        const btnAdvAudit = document.getElementById('btnAdvAudit');
+        if (btnAdvDryRun) btnAdvDryRun.disabled = false;
+        if (btnAdvImport) btnAdvImport.disabled = false;
+        if (btnAdvAudit) btnAdvAudit.disabled = false;
         const compCallout = document.getElementById('compPreflightCallout');
         if (compCallout) {
           compCallout.className = 'callout error';
           compCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Execute Import to safely retry without duplicating existing items.</span>`;
+        }
+        const advCallout = document.getElementById('advPreflightCallout');
+        if (advCallout) {
+          advCallout.className = 'callout error';
+          advCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Import Forms & Feedback to safely retry.</span>`;
         }
       }
     };
@@ -997,6 +1173,22 @@
         btnCompAudit.disabled = true;
         compLog('Auditing component document state...');
         parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_AUDIT' } }, '*');
+      });
+    }
+
+    const btnCompDiag = document.getElementById('btnCompDiagnostic');
+    if (btnCompDiag) {
+      btnCompDiag.addEventListener('click', () => {
+        compLog('Running document diagnostic inspection...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_DOCUMENT_DIAGNOSTIC' } }, '*');
+      });
+    }
+
+    const btnCompRecon = document.getElementById('btnCompReconcile');
+    if (btnCompRecon) {
+      btnCompRecon.addEventListener('click', () => {
+        compLog('Reconciling managed ownership metadata...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_METADATA_RECONCILIATION' } }, '*');
       });
     }
 
@@ -1044,6 +1236,134 @@
           callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
         }
       }
+    }
+
+    // Advanced Forms & Feedback Buttons
+    const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+    const btnAdvImport = document.getElementById('btnAdvImport');
+    const btnAdvAudit = document.getElementById('btnAdvAudit');
+
+    if (btnAdvDryRun) {
+      btnAdvDryRun.addEventListener('click', () => {
+        btnAdvDryRun.disabled = true;
+        advLog('Running forms & feedback preflight dry-run...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
+      });
+    }
+
+    if (btnAdvImport) {
+      btnAdvImport.addEventListener('click', () => {
+        btnAdvImport.disabled = true;
+        if (btnAdvDryRun) btnAdvDryRun.disabled = true;
+        advLog('Executing forms & feedback import (5 component sets, 37 variants)...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_IMPORT' } }, '*');
+      });
+    }
+
+    if (btnAdvAudit) {
+      btnAdvAudit.addEventListener('click', () => {
+        btnAdvAudit.disabled = true;
+        advLog('Auditing forms & feedback document state...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_AUDIT' } }, '*');
+      });
+    }
+
+    const btnAdvDiag = document.getElementById('btnAdvDiagnostic');
+    if (btnAdvDiag) {
+      btnAdvDiag.addEventListener('click', () => {
+        advLog('Running document diagnostic inspection...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_DOCUMENT_DIAGNOSTIC' } }, '*');
+      });
+    }
+
+    const btnAdvRecon = document.getElementById('btnAdvReconcile');
+    if (btnAdvRecon) {
+      btnAdvRecon.addEventListener('click', () => {
+        advLog('Reconciling managed ownership metadata...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_METADATA_RECONCILIATION' } }, '*');
+      });
+    }
+
+    // Auto-trigger advanced preflight when tab 6 clicked
+    const advTabBtn = document.querySelector('[data-tab="tab-forms-feedback"]');
+    if (advTabBtn) {
+      advTabBtn.addEventListener('click', () => {
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
+      });
+    }
+
+    function advLog(message) {
+      const el = document.getElementById('advRuntimeLog');
+      if (!el) return;
+      const time = new Date().toLocaleTimeString();
+      el.textContent += `[${time}] ${message}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function renderAdvAudit(audit) {
+      const listEl = document.getElementById('advAuditChecklist');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      (audit.checks || []).forEach(check => {
+        const item = document.createElement('div');
+        item.className = 'check-item';
+        const title = check.name || check.description || check.id || 'Audit Check';
+        const detail = check.detail || check.details || '';
+        item.innerHTML = `
+          <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
+          <div class="check-desc">
+            <div><strong>${title}</strong></div>
+            <div class="check-detail">${detail}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+      const callout = document.getElementById('advPreflightCallout');
+      if (callout) {
+        if (audit.passed) {
+          callout.className = 'callout success';
+          callout.innerHTML = `<strong>FORMS & FEEDBACK DOCUMENT AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 5 component sets (37 variants) verified on canvas in dedicated review section.`;
+        } else {
+          callout.className = 'callout error';
+          callout.innerHTML = `<strong>FORMS & FEEDBACK DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
+        }
+      }
+    }
+
+    function renderDocumentDiagnostic(diag) {
+      const summaryText = `Scanned ${diag.totalNodesScanned} nodes on "${diag.pageName}". Found ${diag.icons.foundMasters}/27 icon masters (${diag.icons.managed} managed, ${diag.icons.legacy} legacy; ${diag.icons.locations.inSection} in section, ${diag.icons.locations.atPageRoot} at root), ${diag.basicSets.found}/8 basic component sets (${diag.basicSets.managed} managed, ${diag.basicSets.totalVariants} variants), ${diag.advancedSets.found}/5 advanced sets, ${diag.sectionsCount} sections.`;
+
+      compLog(`[Diagnostic] ${summaryText}`);
+      advLog(`[Diagnostic] ${summaryText}`);
+
+      ['comp', 'adv'].forEach(prefix => {
+        const card = document.getElementById(`${prefix}DiagCard`);
+        const summary = document.getElementById(`${prefix}DiagSummary`);
+        const tbody = document.getElementById(`${prefix}DiagTableBody`);
+        if (!card || !summary || !tbody) return;
+
+        card.style.display = 'block';
+        summary.innerHTML = `<strong>Active Canvas:</strong> ${diag.pageName} • <strong>Total Nodes Scanned:</strong> ${diag.totalNodesScanned}<br>` +
+          `• <strong>Icons:</strong> ${diag.icons.foundMasters}/27 masters (${diag.icons.managed} managed, ${diag.icons.legacy} legacy) • In Section: ${diag.icons.locations.inSection}, At Root: ${diag.icons.locations.atPageRoot}<br>` +
+          `• <strong>Categories:</strong> Mono: ${diag.icons.categories.Mono}/14, Signature: ${diag.icons.categories.Signature}/6, Status: ${diag.icons.categories.Status}/4, Sort: ${diag.icons.categories.Sort}/3<br>` +
+          `• <strong>Basic Sets:</strong> ${diag.basicSets.found}/8 sets (${diag.basicSets.totalVariants} variants; ${diag.basicSets.managed} managed, ${diag.basicSets.legacy} legacy)<br>` +
+          `• <strong>Forms & Feedback Sets:</strong> ${diag.advancedSets.found}/5 sets<br>` +
+          `• <strong>Sections:</strong> ${diag.sectionsCount} section container(s)`;
+
+        tbody.innerHTML = '';
+        (diag.detailedListing || []).forEach(item => {
+          const tr = document.createElement('tr');
+          const statusColor = item.status === 'MANAGED' ? 'var(--color-brand-primary)' : (item.status === 'LEGACY_MATCH_UNMANAGED' ? 'var(--color-warning-text)' : 'var(--color-text-muted)');
+          tr.innerHTML = `
+            <td><strong>${item.role}</strong></td>
+            <td>${item.name}</td>
+            <td><code>${item.nodeType}</code></td>
+            <td style="font-size: 10px; color: var(--color-text-muted);">${item.parentHierarchy}</td>
+            <td><span style="color: ${statusColor}; font-weight: 600;">${item.status}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
     }
 
     function renderFontDiagnostics(diagnostics, missingFonts) {
