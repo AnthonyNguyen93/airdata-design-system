@@ -208,6 +208,37 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
   - Ownership metadata intact (`airdata-ds:managed = "true"`).
   - Zero duplicate managed objects.
 
+### Tab 6: Forms & Feedback (Phase 06B.2A)
+- **Prerequisite Requirements**:
+  - Phase 06A Foundations (337 variables across 3 collections).
+  - Phase 06B.1 Basic Components (27 native icons, 8 basic component sets totaling 119 variants).
+  - Supports deep canvas traversal (recognizes valid icons and sets nested inside sections, e.g. `Airdata Design System / Icons`).
+- **Dry Run Advanced Components**: Inspects active canvas, scans section hierarchies, verifies prerequisites, and checks collision safety with zero mutations.
+- **Import Forms & Feedback**: Creates 5 real native component sets (Select, Combobox, Alert, Spinner, Progress) totaling 37 variants in dedicated canvas section `Airdata Design System / Forms & Feedback` (y=1750).
+- **Audit Forms & Feedback**: Runs 13-point post-import document audit verifying variant breakdown, token bindings, layout coordinates, bounds safety, and prerequisite integrity.
+
+### Prerequisite Diagnostic & Metadata Reconciliation Tools (Available in Tabs 5 & 6)
+- **Document Diagnostic Inspector**:
+  - Read-only inspection traversing the active Figma canvas up to depth 4.
+  - Reports total nodes scanned, native icon masters (managed, legacy, inSection vs atPageRoot, 4 categories breakdown), basic component sets (managed, legacy, variants count), advanced sets, and section containers.
+  - Displays interactive diagnostic table with node roles, types, hierarchies, and managed statuses.
+  - Strictly distinguishes native `COMPONENT` masters from visual specimens, ordinary `FRAME` specimens, and `INSTANCE` nodes.
+- **Safe Managed-Object Reconciliation with Collision Protection**:
+  - Restores official `airdata-ds` ownership metadata (`managed`, `sourceId`, `figmaName`, `category`, `kind`) on recognized native component masters and sets without duplicating nodes.
+  - Strictly preserves unmanaged user frames, shapes, and specimen objects untouched.
+
+---
+
+## Retesting Steps in Figma Desktop (Phase 06B.2A)
+
+1. **Reload Plugin**: Close the plugin in Figma Desktop and press `Ctrl + Alt + P` (or `Cmd + Option + P`).
+2. **Navigate to Tab 6 ("Forms & Feedback")**.
+3. **Inspect Document**: Click **Document Diagnostic** to view node hierarchy, section nesting, and ownership metadata breakdown.
+4. **If Legacy Metadata Detected**: Click **Reconcile Metadata** to restore official `airdata-ds` ownership tags on existing 06B.1 masters.
+5. **Run Dry Run**: Click **Dry Run Advanced Components** — confirm `Preflight Passed: Ready to Import` (27 icons and 8 basic sets recognized).
+6. **Import Forms & Feedback**: Click **Import Forms & Feedback** to instantiate the 5 component sets (37 variants).
+7. **Audit Document**: Click **Audit Forms & Feedback** — confirm 13/13 checks PASS.
+
 ---
 
 ## Automated Verification Suite
@@ -229,7 +260,7 @@ node scripts/verify-figma-components.js
 # Phase 06B.1 Icons & Basic Components Runtime (68 checks)
 node scripts/verify-figma-basic-components.js
 
-# Phase 06B.2A Forms & Feedback Components Runtime (72 checks)
+# Phase 06B.2A Forms & Feedback Components Runtime (incl. diagnostic & reconciliation)
 node scripts/verify-figma-advanced-components.js
 
 # Full project test suite (26 pipeline commands)

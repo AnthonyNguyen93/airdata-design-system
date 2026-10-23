@@ -706,13 +706,34 @@
 
       <div class="card">
         <div class="card-title">Execution Controls</div>
-        <div class="btn-group" style="margin-bottom: 12px;">
+        <div class="btn-group" style="margin-bottom: 12px; flex-wrap: wrap;">
           <button class="btn" id="btnCompDryRun">Dry Run Components</button>
           <button class="btn primary" id="btnCompImport" disabled>Import Icons & Components</button>
           <button class="btn" id="btnCompAudit">Audit Components</button>
+          <button class="btn" id="btnCompDiagnostic">Document Diagnostic</button>
+          <button class="btn" id="btnCompReconcile">Reconcile Metadata</button>
         </div>
         <div class="card-title">Component Runtime Log</div>
         <div class="log-container" id="compRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="compDiagCard" style="display: none;">
+        <div class="card-title">Document Diagnostic Inspector</div>
+        <div id="compDiagSummary" style="font-size: 11px; margin-bottom: 8px; line-height: 1.5;"></div>
+        <div style="max-height: 220px; overflow-y: auto;">
+          <table class="diag-table" id="compDiagTable" style="width: 100%; font-size: 11px;">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Hierarchy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="compDiagTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card" id="compAuditCard">
@@ -767,13 +788,34 @@
 
       <div class="card">
         <div class="card-title">Execution Controls</div>
-        <div class="btn-group" style="margin-bottom: 12px;">
+        <div class="btn-group" style="margin-bottom: 12px; flex-wrap: wrap;">
           <button class="btn" id="btnAdvDryRun">Dry Run Advanced Components</button>
           <button class="btn primary" id="btnAdvImport" disabled>Import Forms & Feedback</button>
           <button class="btn" id="btnAdvAudit">Audit Forms & Feedback</button>
+          <button class="btn" id="btnAdvDiagnostic">Document Diagnostic</button>
+          <button class="btn" id="btnAdvReconcile">Reconcile Metadata</button>
         </div>
         <div class="card-title">Forms & Feedback Runtime Log</div>
         <div class="log-container" id="advRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="advDiagCard" style="display: none;">
+        <div class="card-title">Document Diagnostic Inspector</div>
+        <div id="advDiagSummary" style="font-size: 11px; margin-bottom: 8px; line-height: 1.5;"></div>
+        <div style="max-height: 220px; overflow-y: auto;">
+          <table class="diag-table" id="advDiagTable" style="width: 100%; font-size: 11px;">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Hierarchy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="advDiagTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card" id="advAuditCard">
@@ -1035,7 +1077,11 @@
           if (btnAdvImport) btnAdvImport.disabled = true;
           if (callout) {
             callout.className = 'callout error';
-            callout.innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}`;
+            let reconHtml = '';
+            if (res.prerequisites && res.prerequisites.needsReconciliation) {
+              reconHtml = '<div style="margin-top: 10px;"><button class="btn" style="background: var(--color-brand-primary); color: #fff; font-weight: 600;" onclick="parent.postMessage({ pluginMessage: { type: \'RUN_METADATA_RECONCILIATION\' } }, \'*\')">Reconcile Ownership Metadata Now</button></div>';
+            }
+            callout.innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}${reconHtml}`;
           }
           advLog(`Preflight BLOCKED: ${res.blockingIssues.join('; ')}`);
         }
@@ -1058,6 +1104,15 @@
         const btnAdvAudit = document.getElementById('btnAdvAudit');
         if (btnAdvAudit) btnAdvAudit.disabled = false;
         renderAdvAudit(msg.payload);
+      } else if (msg.type === 'DOCUMENT_DIAGNOSTIC_RESULT') {
+        renderDocumentDiagnostic(msg.payload);
+      } else if (msg.type === 'METADATA_RECONCILIATION_RESULT') {
+        const reconRes = msg.payload;
+        compLog(reconRes.message);
+        advLog(reconRes.message);
+        alert(reconRes.message);
+        parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_AUDIT' } }, '*');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
       } else if (msg.type === 'ERROR') {
         log(`ERROR: ${msg.message}`);
         compLog(`ERROR: ${msg.message}`);
@@ -1118,6 +1173,22 @@
         btnCompAudit.disabled = true;
         compLog('Auditing component document state...');
         parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_AUDIT' } }, '*');
+      });
+    }
+
+    const btnCompDiag = document.getElementById('btnCompDiagnostic');
+    if (btnCompDiag) {
+      btnCompDiag.addEventListener('click', () => {
+        compLog('Running document diagnostic inspection...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_DOCUMENT_DIAGNOSTIC' } }, '*');
+      });
+    }
+
+    const btnCompRecon = document.getElementById('btnCompReconcile');
+    if (btnCompRecon) {
+      btnCompRecon.addEventListener('click', () => {
+        compLog('Reconciling managed ownership metadata...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_METADATA_RECONCILIATION' } }, '*');
       });
     }
 
@@ -1197,6 +1268,22 @@
       });
     }
 
+    const btnAdvDiag = document.getElementById('btnAdvDiagnostic');
+    if (btnAdvDiag) {
+      btnAdvDiag.addEventListener('click', () => {
+        advLog('Running document diagnostic inspection...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_DOCUMENT_DIAGNOSTIC' } }, '*');
+      });
+    }
+
+    const btnAdvRecon = document.getElementById('btnAdvReconcile');
+    if (btnAdvRecon) {
+      btnAdvRecon.addEventListener('click', () => {
+        advLog('Reconciling managed ownership metadata...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_METADATA_RECONCILIATION' } }, '*');
+      });
+    }
+
     // Auto-trigger advanced preflight when tab 6 clicked
     const advTabBtn = document.querySelector('[data-tab="tab-forms-feedback"]');
     if (advTabBtn) {
@@ -1241,6 +1328,42 @@
           callout.innerHTML = `<strong>FORMS & FEEDBACK DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
         }
       }
+    }
+
+    function renderDocumentDiagnostic(diag) {
+      const summaryText = `Scanned ${diag.totalNodesScanned} nodes on "${diag.pageName}". Found ${diag.icons.foundMasters}/27 icon masters (${diag.icons.managed} managed, ${diag.icons.legacy} legacy; ${diag.icons.locations.inSection} in section, ${diag.icons.locations.atPageRoot} at root), ${diag.basicSets.found}/8 basic component sets (${diag.basicSets.managed} managed, ${diag.basicSets.totalVariants} variants), ${diag.advancedSets.found}/5 advanced sets, ${diag.sectionsCount} sections.`;
+
+      compLog(`[Diagnostic] ${summaryText}`);
+      advLog(`[Diagnostic] ${summaryText}`);
+
+      ['comp', 'adv'].forEach(prefix => {
+        const card = document.getElementById(`${prefix}DiagCard`);
+        const summary = document.getElementById(`${prefix}DiagSummary`);
+        const tbody = document.getElementById(`${prefix}DiagTableBody`);
+        if (!card || !summary || !tbody) return;
+
+        card.style.display = 'block';
+        summary.innerHTML = `<strong>Active Canvas:</strong> ${diag.pageName} • <strong>Total Nodes Scanned:</strong> ${diag.totalNodesScanned}<br>` +
+          `• <strong>Icons:</strong> ${diag.icons.foundMasters}/27 masters (${diag.icons.managed} managed, ${diag.icons.legacy} legacy) • In Section: ${diag.icons.locations.inSection}, At Root: ${diag.icons.locations.atPageRoot}<br>` +
+          `• <strong>Categories:</strong> Mono: ${diag.icons.categories.Mono}/14, Signature: ${diag.icons.categories.Signature}/6, Status: ${diag.icons.categories.Status}/4, Sort: ${diag.icons.categories.Sort}/3<br>` +
+          `• <strong>Basic Sets:</strong> ${diag.basicSets.found}/8 sets (${diag.basicSets.totalVariants} variants; ${diag.basicSets.managed} managed, ${diag.basicSets.legacy} legacy)<br>` +
+          `• <strong>Forms & Feedback Sets:</strong> ${diag.advancedSets.found}/5 sets<br>` +
+          `• <strong>Sections:</strong> ${diag.sectionsCount} section container(s)`;
+
+        tbody.innerHTML = '';
+        (diag.detailedListing || []).forEach(item => {
+          const tr = document.createElement('tr');
+          const statusColor = item.status === 'MANAGED' ? 'var(--color-brand-primary)' : (item.status === 'LEGACY_MATCH_UNMANAGED' ? 'var(--color-warning-text)' : 'var(--color-text-muted)');
+          tr.innerHTML = `
+            <td><strong>${item.role}</strong></td>
+            <td>${item.name}</td>
+            <td><code>${item.nodeType}</code></td>
+            <td style="font-size: 10px; color: var(--color-text-muted);">${item.parentHierarchy}</td>
+            <td><span style="color: ${statusColor}; font-weight: 600;">${item.status}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
     }
 
     function renderFontDiagnostics(diagnostics, missingFonts) {

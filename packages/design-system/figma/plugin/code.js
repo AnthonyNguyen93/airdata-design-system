@@ -12208,6 +12208,417 @@ function setAirdataOwnership(obj, sourceId, figmaName, kind) {
   obj.setPluginData(PLUGIN_DATA_KEYS.VERSION, MANIFEST_METADATA.version);
 }
 
+/**
+ * Safely traverses the canvas starting from the given page root, visiting
+ * top-level nodes as well as container nodes (SECTION, FRAME, GROUP).
+ * Does NOT traverse inside COMPONENT or COMPONENT_SET nodes (variants/sub-elements).
+ */
+function collectCanvasNodes(rootPage, maxDepth) {
+  const depthLimit = typeof maxDepth === 'number' ? maxDepth : 4;
+  const result = [];
+  function walk(node, depth, parentHierarchy, parentNode) {
+    if (!node) return;
+    const nodeName = node.name || node.type || 'Node';
+    const currentHierarchy = parentHierarchy ? (parentHierarchy + ' > ' + nodeName) : nodeName;
+    result.push({
+      node: node,
+      name: node.name || '',
+      type: node.type,
+      parentHierarchy: currentHierarchy,
+      parentNode: parentNode,
+      depth: depth
+    });
+
+    // Do not descend into COMPONENT or COMPONENT_SET
+    if (node.type === 'COMPONENT' || node.type === 'COMPONENT_SET') {
+      return;
+    }
+
+    if (depth < depthLimit && node.children && Array.isArray(node.children)) {
+      for (let i = 0; i < node.children.length; i++) {
+        walk(node.children[i], depth + 1, currentHierarchy, node);
+      }
+    }
+  }
+
+  if (rootPage && rootPage.children && Array.isArray(rootPage.children)) {
+    const pageName = rootPage.name || 'Current Page';
+    for (let i = 0; i < rootPage.children.length; i++) {
+      walk(rootPage.children[i], 1, pageName, rootPage);
+    }
+  }
+  return result;
+}
+
+/**
+ * Finds all Airdata icon component masters across the active page, whether
+ * located directly at page root or nested inside a Section (e.g. "Airdata Design System / Icons").
+ * Strictly checks for native COMPONENT nodes (rejects ordinary frames and instances).
+ */
+function findManagedIconComponents(rootPage) {
+  const iconMap = new Map();
+  const aliasMap = new Map();
+  const canvasNodes = collectCanvasNodes(rootPage, 4);
+
+  for (let i = 0; i < canvasNodes.length; i++) {
+    const item = canvasNodes[i];
+    const node = item.node;
+
+    // Must be a native COMPONENT node (masters only)
+    if (node.type !== 'COMPONENT') continue;
+
+    const sourceId = typeof node.getPluginData === 'function' ? node.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) : '';
+    const kind = typeof node.getPluginData === 'function' ? node.getPluginData(PLUGIN_DATA_KEYS.KIND) : '';
+    const managed = isAirdataManaged(node);
+
+    // Match against ICONS_DATA by sourceId, figmaName, exportName, or base name
+    let iconDef = null;
+    if (sourceId) {
+      iconDef = ICONS_DATA.find(function(ic) { return ic.exportName === sourceId || ic.name === sourceId; });
+    }
+    if (!iconDef) {
+      iconDef = ICONS_DATA.find(function(ic) {
+        return ic.figmaName === node.name || ic.exportName === node.name || ic.name === node.name;
+      });
+    }
+
+    if (iconDef) {
+      const isNestedInSection = item.parentNode && (
+        item.parentNode.type === 'SECTION' ||
+        (item.parentNode.name && item.parentNode.name.toLowerCase().indexOf('icon') !== -1)
+      );
+
+      if (!iconMap.has(iconDef.exportName)) {
+        const entry = {
+          node: node,
+          iconDef: iconDef,
+          name: node.name,
+          exportName: iconDef.exportName,
+          category: iconDef.category,
+          parentHierarchy: item.parentHierarchy,
+          parentNode: item.parentNode,
+          isManaged: managed,
+          isNestedInSection: isNestedInSection,
+          kind: kind || 'icon',
+          sourceId: sourceId || iconDef.exportName
+        };
+        iconMap.set(iconDef.exportName, entry);
+        aliasMap.set(iconDef.name, iconDef.exportName);
+        aliasMap.set(iconDef.figmaName, iconDef.exportName);
+      }
+    }
+  }
+
+  const originalGet = iconMap.get.bind(iconMap);
+  iconMap.get = function(key) {
+    if (iconMap.has(key)) return originalGet(key);
+    const canonicalKey = aliasMap.get(key);
+    return canonicalKey ? originalGet(canonicalKey) : undefined;
+  };
+
+  return iconMap;
+}
+
+/**
+ * Finds all Basic Component Sets across the active page, whether located
+ * directly at page root or nested inside a Section or Frame.
+ * Strictly checks for native COMPONENT_SET nodes.
+ */
+function findBasicComponentSets(rootPage) {
+  const basicSetNames = ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch'];
+  const setMap = new Map();
+  const canvasNodes = collectCanvasNodes(rootPage, 4);
+
+  for (let i = 0; i < canvasNodes.length; i++) {
+    const item = canvasNodes[i];
+    const node = item.node;
+
+    if (node.type !== 'COMPONENT_SET') continue;
+    if (basicSetNames.indexOf(node.name) === -1) continue;
+
+    const managed = isAirdataManaged(node);
+    const kind = typeof node.getPluginData === 'function' ? node.getPluginData(PLUGIN_DATA_KEYS.KIND) : '';
+    const sourceId = typeof node.getPluginData === 'function' ? node.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) : '';
+    const variantsCount = node.children ? node.children.length : 0;
+
+    if (!setMap.has(node.name)) {
+      setMap.set(node.name, {
+        node: node,
+        name: node.name,
+        parentHierarchy: item.parentHierarchy,
+        parentNode: item.parentNode,
+        isManaged: managed,
+        kind: kind || 'componentSet',
+        sourceId: sourceId || node.name,
+        variantsCount: variantsCount
+      });
+    }
+  }
+
+  return setMap;
+}
+
+/**
+ * Finds all Forms & Feedback Advanced Component Sets across the active page.
+ */
+function findAdvancedComponentSets(rootPage) {
+  const advSetNames = ['Select', 'Combobox', 'Alert', 'Spinner', 'Progress'];
+  const setMap = new Map();
+  const canvasNodes = collectCanvasNodes(rootPage, 4);
+
+  for (let i = 0; i < canvasNodes.length; i++) {
+    const item = canvasNodes[i];
+    const node = item.node;
+
+    if (node.type !== 'COMPONENT_SET') continue;
+    if (advSetNames.indexOf(node.name) === -1) continue;
+
+    const managed = isAirdataManaged(node);
+    const kind = typeof node.getPluginData === 'function' ? node.getPluginData(PLUGIN_DATA_KEYS.KIND) : '';
+    const sourceId = typeof node.getPluginData === 'function' ? node.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) : '';
+    const variantsCount = node.children ? node.children.length : 0;
+
+    if (!setMap.has(node.name)) {
+      setMap.set(node.name, {
+        node: node,
+        name: node.name,
+        parentHierarchy: item.parentHierarchy,
+        parentNode: item.parentNode,
+        isManaged: managed,
+        kind: kind || 'componentSet',
+        sourceId: sourceId || node.name,
+        variantsCount: variantsCount
+      });
+    }
+  }
+
+  return setMap;
+}
+
+/**
+ * Read-Only Diagnostic Listing across document structure.
+ * Inspects node types, names, parent hierarchies, ownership metadata, and category counts.
+ * Strictly distinguishes native component masters, instances, and ordinary frames.
+ */
+async function runDocumentDiagnostic(optionalPage) {
+  checkEnvironment();
+  const targetPage = optionalPage || figma.currentPage;
+
+  const canvasNodes = collectCanvasNodes(targetPage, 4);
+  const iconComponentsMap = findManagedIconComponents(targetPage);
+  const basicSetMap = findBasicComponentSets(targetPage);
+  const advSetMap = findAdvancedComponentSets(targetPage);
+
+  const iconEntries = Array.from(iconComponentsMap.values());
+  const managedIconsCount = iconEntries.filter(function(i) { return i.isManaged; }).length;
+  const legacyIconsCount = iconEntries.filter(function(i) { return !i.isManaged; }).length;
+
+  const iconsByCategory = {
+    Mono: iconEntries.filter(function(i) { return i.category === 'Mono'; }).length,
+    Signature: iconEntries.filter(function(i) { return i.category === 'Signature'; }).length,
+    Status: iconEntries.filter(function(i) { return i.category === 'Status'; }).length,
+    Sort: iconEntries.filter(function(i) { return i.category === 'Sort'; }).length
+  };
+
+  const iconsByLocation = {
+    inSection: iconEntries.filter(function(i) { return i.isNestedInSection; }).length,
+    atPageRoot: iconEntries.filter(function(i) { return !i.isNestedInSection; }).length
+  };
+
+  const allIconNames = [];
+  for (let i = 0; i < ICONS_DATA.length; i++) {
+    allIconNames.push(ICONS_DATA[i].figmaName);
+    allIconNames.push(ICONS_DATA[i].exportName);
+    allIconNames.push(ICONS_DATA[i].name);
+  }
+
+  let iconInstancesCount = 0;
+  let iconFramesCount = 0;
+  for (let i = 0; i < canvasNodes.length; i++) {
+    const item = canvasNodes[i];
+    const isIconSpecimen = allIconNames.indexOf(item.node.name) !== -1 ||
+      (typeof item.node.name === 'string' && (
+        item.node.name.indexOf('Icon /') !== -1 ||
+        item.node.name.indexOf('Airdata /') !== -1
+      ));
+    if (isIconSpecimen) {
+      if (item.node.type === 'INSTANCE') iconInstancesCount++;
+      else if (item.node.type === 'FRAME') iconFramesCount++;
+    }
+  }
+
+  const basicSetEntries = Array.from(basicSetMap.values());
+  const managedBasicSetsCount = basicSetEntries.filter(function(s) { return s.isManaged; }).length;
+  const legacyBasicSetsCount = basicSetEntries.filter(function(s) { return !s.isManaged; }).length;
+
+  const sections = canvasNodes.filter(function(n) {
+    return n.node.type === 'SECTION' || (n.node.getPluginData && n.node.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'section');
+  });
+
+  const detailedListing = [];
+
+  for (let i = 0; i < iconEntries.length; i++) {
+    const item = iconEntries[i];
+    detailedListing.push({
+      role: 'Icon Master',
+      name: item.name,
+      nodeType: item.node.type,
+      parentHierarchy: item.parentHierarchy,
+      isManaged: item.isManaged,
+      sourceId: item.sourceId,
+      kind: item.kind,
+      category: item.category,
+      status: item.isManaged ? 'MANAGED' : 'LEGACY_MATCH_UNMANAGED'
+    });
+  }
+
+  for (let i = 0; i < basicSetEntries.length; i++) {
+    const item = basicSetEntries[i];
+    detailedListing.push({
+      role: 'Basic Component Set',
+      name: item.name,
+      nodeType: item.node.type,
+      parentHierarchy: item.parentHierarchy,
+      isManaged: item.isManaged,
+      sourceId: item.sourceId,
+      kind: item.kind,
+      variantsCount: item.variantsCount,
+      status: item.isManaged ? 'MANAGED' : 'LEGACY_MATCH_UNMANAGED'
+    });
+  }
+
+  const advSetEntries = Array.from(advSetMap.values());
+  for (let i = 0; i < advSetEntries.length; i++) {
+    const item = advSetEntries[i];
+    detailedListing.push({
+      role: 'Forms & Feedback Set',
+      name: item.name,
+      nodeType: item.node.type,
+      parentHierarchy: item.parentHierarchy,
+      isManaged: item.isManaged,
+      sourceId: item.sourceId,
+      kind: item.kind,
+      variantsCount: item.variantsCount,
+      status: item.isManaged ? 'MANAGED' : 'LEGACY_MATCH_UNMANAGED'
+    });
+  }
+
+  for (let i = 0; i < sections.length; i++) {
+    const item = sections[i];
+    detailedListing.push({
+      role: 'Section Container',
+      name: item.node.name,
+      nodeType: item.node.type,
+      parentHierarchy: item.parentHierarchy,
+      isManaged: isAirdataManaged(item.node),
+      sourceId: typeof item.node.getPluginData === 'function' ? item.node.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) : '',
+      kind: 'section',
+      status: isAirdataManaged(item.node) ? 'MANAGED' : 'UNMANAGED'
+    });
+  }
+
+  let totalVariants = 0;
+  for (let i = 0; i < basicSetEntries.length; i++) {
+    totalVariants += basicSetEntries[i].variantsCount;
+  }
+
+  return {
+    pageName: targetPage.name,
+    totalNodesScanned: canvasNodes.length,
+    icons: {
+      expected: 27,
+      foundMasters: iconEntries.length,
+      managed: managedIconsCount,
+      legacy: legacyIconsCount,
+      categories: iconsByCategory,
+      locations: iconsByLocation,
+      instancesFound: iconInstancesCount,
+      framesFound: iconFramesCount
+    },
+    basicSets: {
+      expected: 8,
+      found: basicSetEntries.length,
+      managed: managedBasicSetsCount,
+      legacy: legacyBasicSetsCount,
+      totalVariants: totalVariants,
+      sets: basicSetEntries.map(function(s) {
+        return { name: s.name, variants: s.variantsCount, isManaged: s.isManaged, hierarchy: s.parentHierarchy };
+      })
+    },
+    advancedSets: {
+      expected: 5,
+      found: advSetMap.size,
+      sets: advSetEntries.map(function(s) {
+        return { name: s.name, variants: s.variantsCount, isManaged: s.isManaged, hierarchy: s.parentHierarchy };
+      })
+    },
+    sectionsCount: sections.length,
+    needsMetadataReconciliation: legacyIconsCount > 0 || legacyBasicSetsCount > 0,
+    detailedListing: detailedListing
+  };
+}
+
+/**
+ * Safe Managed-Object Reconciliation with Collision Protection.
+ * If recognized native icon component masters or basic component sets exist on the canvas
+ * without airdata-ds pluginData (e.g. from a legacy import or clipboard paste), this path
+ * restores official ownership tags without duplicating nodes.
+ * Strictly preserves ordinary frames, shapes, and unmanaged user objects.
+ */
+async function reconcileManagedMetadata(optionalPage) {
+  checkEnvironment();
+  const targetPage = optionalPage || figma.currentPage;
+
+  const iconComponentsMap = findManagedIconComponents(targetPage);
+  const basicSetMap = findBasicComponentSets(targetPage);
+  const advSetMap = findAdvancedComponentSets(targetPage);
+
+  let iconsReconciled = 0;
+  let setsReconciled = 0;
+
+  for (const entry of iconComponentsMap.values()) {
+    if (!entry.isManaged) {
+      setAirdataOwnership(entry.node, entry.iconDef.exportName, entry.iconDef.figmaName, 'icon');
+      if (typeof entry.node.setPluginData === 'function') {
+        entry.node.setPluginData('category', entry.iconDef.category);
+      }
+      iconsReconciled++;
+    }
+  }
+
+  for (const entry of basicSetMap.values()) {
+    if (!entry.isManaged) {
+      setAirdataOwnership(entry.node, entry.name, entry.name, 'componentSet');
+      setsReconciled++;
+    }
+  }
+
+  for (const entry of advSetMap.values()) {
+    if (!entry.isManaged) {
+      setAirdataOwnership(entry.node, entry.name, entry.name, 'componentSet');
+      setsReconciled++;
+    }
+  }
+
+  const canvasNodes = collectCanvasNodes(targetPage, 2);
+  for (let i = 0; i < canvasNodes.length; i++) {
+    const item = canvasNodes[i];
+    if (item.node.name === 'Airdata Design System / Icons' && !isAirdataManaged(item.node)) {
+      setAirdataOwnership(item.node, 'airdata-icons-section', 'Airdata Design System / Icons', 'section');
+    }
+    if (item.node.name === 'Airdata Design System / Forms & Feedback' && !isAirdataManaged(item.node)) {
+      setAirdataOwnership(item.node, 'airdata-forms-feedback-section', 'Airdata Design System / Forms & Feedback', 'section');
+    }
+  }
+
+  return {
+    success: true,
+    iconsReconciled: iconsReconciled,
+    setsReconciled: setsReconciled,
+    message: 'Reconciled ownership metadata on ' + iconsReconciled + ' icon master(s) and ' + setsReconciled + ' component set(s).'
+  };
+}
+
 // =========================================================================
 // FOUNDATIONS PREFLIGHT, IMPORT & AUDIT (PHASE 06A)
 // =========================================================================
@@ -13183,22 +13594,24 @@ async function runComponentsImport(progressCallback) {
     setAirdataOwnership(iconsSection, 'airdata-icons-section', 'Airdata Design System / Icons', 'section');
   }
 
+  const existingIconsMap = findManagedIconComponents(targetPage);
   const createdIconComponents = new Map();
 
   for (let i = 0; i < ICONS_DATA.length; i++) {
     const iconDef = ICONS_DATA[i];
 
-    // Check if component already exists with airdata-ds ownership
-    let comp = null;
-    if (targetPage.children) {
-      comp = targetPage.children.find(
-        c => isAirdataManaged(c) && c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === iconDef.exportName
-      );
-    }
+    // Check if component already exists with airdata-ds ownership across page and sections
+    const existingIconEntry = existingIconsMap.get(iconDef.exportName);
+    let comp = existingIconEntry ? existingIconEntry.node : null;
 
     if (!comp) {
       comp = figma.createComponent();
       stats.iconsCreated++;
+      if (iconsSection && typeof iconsSection.appendChild === 'function') {
+        try {
+          iconsSection.appendChild(comp);
+        } catch (e) {}
+      }
     } else {
       stats.iconsReconciled++;
     }
@@ -13295,11 +13708,11 @@ async function runComponentsImport(progressCallback) {
     createdIconComponents.set(iconDef.exportName, comp);
   }
 
-  // Helper for checking existing component sets
+  // Helper for checking existing component sets across canvas and sections
   const findExistingSet = (name) => {
-    return targetPage.children ? targetPage.children.find(
-      n => isAirdataManaged(n) && (n.type === 'COMPONENT_SET' || n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'componentSet') && n.name === name
-    ) : null;
+    const setMap = findBasicComponentSets(targetPage);
+    const entry = setMap.get(name);
+    return entry ? entry.node : null;
   };
 
   const buttonVariantsList = ['primary', 'secondary', 'subtle', 'ghost', 'danger'];
@@ -14448,29 +14861,29 @@ async function runComponentsAudit() {
     checks.push({ id, name, description: name, passed, detail, details: detail });
   };
 
-  const allPageChildren = targetPage.children || [];
-  const managedNodes = allPageChildren.filter(n => isAirdataManaged(n));
+  const iconComponentsMap = findManagedIconComponents(targetPage);
+  const iconEntries = Array.from(iconComponentsMap.values());
+  const managedIcons = iconEntries.filter(e => e.isManaged && e.node && e.node.type === 'COMPONENT').map(e => e.node);
 
   // 1. Icons Count
-  const managedIcons = managedNodes.filter(n => n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'icon');
   addCheck(
     'icons-count',
     'Exactly 27 native icon components imported',
     managedIcons.length === 27,
-    `Found ${managedIcons.length}/27 managed icon components`
+    'Found ' + managedIcons.length + '/27 managed icon components'
   );
 
   // 2. Icon Categories
-  const monoIcons = managedIcons.filter(n => n.getPluginData('category') === 'Mono');
-  const signatureIcons = managedIcons.filter(n => n.getPluginData('category') === 'Signature');
-  const statusIcons = managedIcons.filter(n => n.getPluginData('category') === 'Status');
-  const sortIcons = managedIcons.filter(n => n.getPluginData('category') === 'Sort');
+  const monoIcons = iconEntries.filter(e => e.isManaged && e.category === 'Mono');
+  const signatureIcons = iconEntries.filter(e => e.isManaged && e.category === 'Signature');
+  const statusIcons = iconEntries.filter(e => e.isManaged && e.category === 'Status');
+  const sortIcons = iconEntries.filter(e => e.isManaged && e.category === 'Sort');
 
   addCheck(
     'icons-categories',
     'Icons accurately categorized (14 Mono, 6 Signature, 4 Status, 3 Sort Targets)',
     monoIcons.length === 14 && signatureIcons.length === 6 && statusIcons.length === 4 && sortIcons.length === 3,
-    `Mono: ${monoIcons.length}/14, Signature: ${signatureIcons.length}/6, Status: ${statusIcons.length}/4, Sort: ${sortIcons.length}/3`
+    'Mono: ' + monoIcons.length + '/14, Signature: ' + signatureIcons.length + '/6, Status: ' + statusIcons.length + '/4, Sort: ' + sortIcons.length + '/3'
   );
 
   // 3. Icon Geometry
@@ -14481,23 +14894,24 @@ async function runComponentsAudit() {
     'icons-vector-geometry',
     'All 27 icons retain native editable vector geometry (zero raster substitutes)',
     validVectorIcons.length === 27,
-    `${validVectorIcons.length}/27 icons verified with native vector child nodes`
+    validVectorIcons.length + '/27 icons verified with native vector child nodes'
   );
 
   // 4. Basic Component Sets Count
   const expectedSetNames = ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch'];
-  const managedComponentSets = managedNodes.filter(
-    n => (n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'componentSet' || n.type === 'COMPONENT_SET') &&
-         expectedSetNames.includes(n.name)
-  );
+  const basicSetMap = findBasicComponentSets(targetPage);
+  const basicSetEntries = Array.from(basicSetMap.values());
+  const managedComponentSets = basicSetEntries.filter(
+    e => e.isManaged && e.node && e.node.type === 'COMPONENT_SET' && expectedSetNames.indexOf(e.name) !== -1
+  ).map(e => e.node);
   const foundSetNames = managedComponentSets.map(s => s.name);
-  const allSetsPresent = expectedSetNames.every(name => foundSetNames.includes(name));
+  const allSetsPresent = expectedSetNames.every(name => foundSetNames.indexOf(name) !== -1);
 
   addCheck(
     'component-sets-count',
     'All 8 basic component families present as native component sets',
     allSetsPresent && managedComponentSets.length === 8,
-    `Found ${managedComponentSets.length}/8 component sets: [${foundSetNames.join(', ')}]`
+    'Found ' + managedComponentSets.length + '/8 component sets: [' + foundSetNames.join(', ') + ']'
   );
 
   // 5. Total Variant Count
@@ -14556,7 +14970,7 @@ async function runComponentsAudit() {
     'ownership-metadata',
     '100% of created components and sets carry airdata-ds ownership pluginData',
     managedIcons.length === 27 && managedComponentSets.length === 8,
-    `${managedIcons.length + managedComponentSets.length} root managed objects verified`
+    (managedIcons.length + managedComponentSets.length) + ' root managed objects verified (' + managedIcons.length + '/27 icons, ' + managedComponentSets.length + '/8 sets)'
   );
 
   // 9. Zero Duplicate Managed Objects
@@ -14578,7 +14992,7 @@ async function runComponentsAudit() {
     'no-duplicates',
     'Zero duplicate component sets or icon components on canvas',
     duplicateSets === 0 && duplicateIcons === 0,
-    `Duplicate sets: ${duplicateSets}, Duplicate icons: ${duplicateIcons}`
+    'Duplicate sets: ' + duplicateSets + ', Duplicate icons: ' + duplicateIcons
   );
 
   // 10. Non-Overlapping Variant Layout
@@ -14654,10 +15068,12 @@ async function runComponentsAudit() {
   );
 
   // 13. Zero Duplicate Icon Sections
-  const iconSections = allPageChildren.filter(c =>
-    isAirdataManaged(c) && (
-      c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-icons-section' ||
-      c.name === 'Airdata Design System / Icons'
+  const canvasNodes = collectCanvasNodes(targetPage, 2);
+  const iconSections = canvasNodes.filter(c =>
+    (c.node.type === 'SECTION' || (c.node.getPluginData && c.node.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'section')) &&
+    (
+      (c.node.getPluginData && c.node.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-icons-section') ||
+      c.node.name === 'Airdata Design System / Icons'
     )
   );
 
@@ -14723,18 +15139,32 @@ async function runAdvancedPreflight() {
   }
 
   // 2. Verify basic components prerequisite (27 icons, 8 basic component sets)
-  const allPageChildren = targetPage.children || [];
-  const managedNodes = allPageChildren.filter(n => isAirdataManaged(n));
-  const managedIcons = managedNodes.filter(n => n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'icon');
-  const managedBasicSets = managedNodes.filter(
-    n => (n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'componentSet' || n.type === 'COMPONENT_SET') &&
-         ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch'].includes(n.name)
-  );
+  const iconMap = findManagedIconComponents(targetPage);
+  const basicSetMap = findBasicComponentSets(targetPage);
+
+  const recognizedIconMasters = Array.from(iconMap.values()).filter(function(e) { return e.node && e.node.type === 'COMPONENT'; });
+  const managedIcons = recognizedIconMasters.filter(function(e) { return e.isManaged; });
+  const legacyIcons = recognizedIconMasters.filter(function(e) { return !e.isManaged; });
+
+  const recognizedBasicSets = Array.from(basicSetMap.values()).filter(function(e) { return e.node && e.node.type === 'COMPONENT_SET'; });
+  const managedBasicSets = recognizedBasicSets.filter(function(e) { return e.isManaged; });
+  const legacyBasicSets = recognizedBasicSets.filter(function(e) { return !e.isManaged; });
+
+  const iconsInSectionCount = recognizedIconMasters.filter(function(e) { return e.isNestedInSection; }).length;
+  const iconsAtRootCount = recognizedIconMasters.filter(function(e) { return !e.isNestedInSection; }).length;
 
   const basicIconsValid = managedIcons.length >= 27;
   const basicSetsValid = managedBasicSets.length >= 8;
+
   if (!basicIconsValid || !basicSetsValid) {
-    blockingIssues.push('Phase 06B.1 prerequisite missing: Found ' + managedIcons.length + '/27 icons, ' + managedBasicSets.length + '/8 basic component sets. Please run Icons & Basic Components Import first.');
+    if (recognizedIconMasters.length >= 27 && recognizedBasicSets.length >= 8) {
+      blockingIssues.push('Phase 06B.1 components detected on canvas but missing ownership metadata (' +
+        legacyIcons.length + ' legacy icons, ' + legacyBasicSets.length + ' legacy sets). Click "Reconcile Metadata" to restore official ownership.');
+    } else {
+      blockingIssues.push('Phase 06B.1 prerequisite missing: Found ' +
+        managedIcons.length + '/27 managed icons (' + recognizedIconMasters.length + ' total masters detected, ' + iconsInSectionCount + ' in section), ' +
+        managedBasicSets.length + '/8 basic component sets (' + recognizedBasicSets.length + ' total sets detected). Please run Icons & Basic Components Import first.');
+    }
   }
 
   // 3. Collision protection: Check for unmanaged objects with matching advanced component set names
@@ -14745,28 +15175,37 @@ async function runAdvancedPreflight() {
     { name: 'Spinner', variants: 3 },
     { name: 'Progress', variants: 12 }
   ];
-  const targetNames = advancedFamilies.map(f => f.name);
+  const targetNames = advancedFamilies.map(function(f) { return f.name; });
   const collisions = [];
-  for (const child of allPageChildren) {
-    if (!isAirdataManaged(child) && targetNames.includes(child.name)) {
-      collisions.push('Unmanaged node "' + child.name + '" detected on canvas. Airdata importer will not overwrite it.');
+  const canvasNodes = collectCanvasNodes(targetPage, 3);
+  for (let i = 0; i < canvasNodes.length; i++) {
+    const item = canvasNodes[i];
+    if (!isAirdataManaged(item.node) && targetNames.indexOf(item.node.name) !== -1) {
+      collisions.push('Unmanaged node "' + item.node.name + '" detected at ' + item.parentHierarchy + '. Airdata importer will not overwrite it.');
     }
   }
 
   const readyToImport = blockingIssues.length === 0 && collisions.length === 0;
 
   return {
-    readyToImport,
-    blockingIssues,
-    collisions,
+    readyToImport: readyToImport,
+    blockingIssues: blockingIssues,
+    collisions: collisions,
     prerequisites: {
-      collectionsFound,
-      totalVariables,
-      foundationsValid,
+      collectionsFound: collectionsFound,
+      totalVariables: totalVariables,
+      foundationsValid: foundationsValid,
+      recognizedIconsCount: recognizedIconMasters.length,
       managedIconsCount: managedIcons.length,
-      basicIconsValid,
+      legacyIconsCount: legacyIcons.length,
+      iconsInSectionCount: iconsInSectionCount,
+      iconsAtRootCount: iconsAtRootCount,
+      basicIconsValid: basicIconsValid,
+      recognizedBasicSetsCount: recognizedBasicSets.length,
       managedBasicSetsCount: managedBasicSets.length,
-      basicSetsValid
+      legacyBasicSetsCount: legacyBasicSets.length,
+      basicSetsValid: basicSetsValid,
+      needsReconciliation: legacyIcons.length > 0 || legacyBasicSets.length > 0
     },
     plan: {
       scope: 'Forms & Feedback Components (Phase 06B.2A)',
@@ -14897,11 +15336,14 @@ async function runAdvancedImport(progressCallback) {
     formsSection.resize(3600, 1400);
   }
 
-  // Helper for finding icon master from 06B.1
+  // Reconcile any legacy metadata if needed
+  await reconcileManagedMetadata();
+
+  const iconComponentsMap = findManagedIconComponents(targetPage);
+  // Helper for finding icon master from 06B.1 across canvas and sections
   const findIconMaster = (exportName) => {
-    return targetPage.children ? targetPage.children.find(
-      c => isAirdataManaged(c) && c.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === exportName && c.type === 'COMPONENT'
-    ) : null;
+    const entry = iconComponentsMap.get(exportName);
+    return entry && entry.node && entry.node.type === 'COMPONENT' ? entry.node : null;
   };
 
   // Helper for attaching icon instance or vector glyph
@@ -15084,9 +15526,9 @@ async function runAdvancedImport(progressCallback) {
   }
 
   const findExistingAdvancedSet = (name) => {
-    return targetPage.children ? targetPage.children.find(
-      n => isAirdataManaged(n) && (n.type === 'COMPONENT_SET' || n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'componentSet') && n.name === name
-    ) : null;
+    const advSetMap = findAdvancedComponentSets(targetPage);
+    const entry = advSetMap.get(name);
+    return entry && entry.node ? entry.node : null;
   };
 
   let currentComponent = 'Select';
@@ -15972,11 +16414,12 @@ async function runAdvancedAudit() {
   const managedNodes = allPageChildren.filter(n => isAirdataManaged(n));
 
   // 1. Exactly 5 managed component sets in Forms & Feedback
-  const managedComponentSets = managedNodes.filter(
-    n => n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'componentSet' || n.type === 'COMPONENT_SET'
-  );
+  const advSetMap = findAdvancedComponentSets(targetPage);
   const expectedAdvSets = ['Select', 'Combobox', 'Alert', 'Spinner', 'Progress'];
-  const foundAdvSets = managedComponentSets.filter(s => expectedAdvSets.includes(s.name));
+  const foundAdvSets = expectedAdvSets.map(function(name) {
+    const entry = advSetMap.get(name);
+    return entry && entry.isManaged ? entry.node : null;
+  }).filter(Boolean);
 
   addCheck(
     'advanced-sets-count',
@@ -16140,9 +16583,15 @@ async function runAdvancedAudit() {
   );
 
   // 12. Prerequisites Intact (06A Foundations & 06B.1 Basic Components)
-  const managedIcons = managedNodes.filter(n => n.getPluginData(PLUGIN_DATA_KEYS.KIND) === 'icon');
+  const iconComponentsMap = findManagedIconComponents(targetPage);
+  const managedIcons = Array.from(iconComponentsMap.values()).filter(function(e) {
+    return e.isManaged && e.node && e.node.type === 'COMPONENT';
+  });
+  const basicSetMap = findBasicComponentSets(targetPage);
   const basicSetNames = ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch'];
-  const foundBasicSets = managedComponentSets.filter(s => basicSetNames.includes(s.name));
+  const foundBasicSets = Array.from(basicSetMap.values()).filter(function(e) {
+    return e.isManaged && e.node && e.node.type === 'COMPONENT_SET' && basicSetNames.indexOf(e.name) !== -1;
+  });
   const basicIntact = managedIcons.length === 27 && foundBasicSets.length === 8;
 
   addCheck(
@@ -16240,6 +16689,13 @@ if (typeof figma !== 'undefined' && typeof figma.showUI === 'function') {
       } else if (msg.type === 'RUN_ADVANCED_AUDIT') {
         const advAuditResult = await runAdvancedAudit();
         figma.ui.postMessage({ type: 'ADVANCED_AUDIT_RESULT', payload: advAuditResult });
+      } else if (msg.type === 'RUN_DOCUMENT_DIAGNOSTIC') {
+        const diagResult = await runDocumentDiagnostic();
+        figma.ui.postMessage({ type: 'DOCUMENT_DIAGNOSTIC_RESULT', payload: diagResult });
+      } else if (msg.type === 'RUN_METADATA_RECONCILIATION') {
+        const reconResult = await reconcileManagedMetadata();
+        figma.ui.postMessage({ type: 'METADATA_RECONCILIATION_RESULT', payload: reconResult });
+        figma.notify('[Airdata] Metadata reconciliation completed: ' + reconResult.message);
       } else if (msg.type === 'CLOSE') {
         figma.closePlugin();
       }
@@ -16270,6 +16726,12 @@ if (typeof module !== 'undefined' && module.exports) {
     checkFonts,
     isAirdataManaged,
     setAirdataOwnership,
+    collectCanvasNodes,
+    findManagedIconComponents,
+    findBasicComponentSets,
+    findAdvancedComponentSets,
+    runDocumentDiagnostic,
+    reconcileManagedMetadata,
     runPreflight,
     runImport,
     runAudit,

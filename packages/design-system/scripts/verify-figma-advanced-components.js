@@ -716,6 +716,157 @@ async function runTestSuite() {
   assert(basicComponentsAudit.passed === true, `06B.1 Basic Components Audit PASSES on active document (${basicComponentsAudit.passedCount}/${basicComponentsAudit.totalChecks})`);
 
   // -----------------------------------------------------------------------
+  // TEST SECTION 9: Nested Icon Components Recognition & Non-Master Rejection
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 9: Nested Icon Components Recognition & Non-Master Rejection ---');
+
+  const mockFigmaSectionTest = createMockFigma();
+  global.figma = mockFigmaSectionTest;
+
+  // Populate foundations
+  await pluginModule.runImport();
+
+  // Create an explicit section "Airdata Design System / Icons" and nest all 27 icons inside it
+  const customIconsSection = mockFigmaSectionTest.createSection();
+  customIconsSection.name = 'Airdata Design System / Icons';
+  pluginModule.setAirdataOwnership(customIconsSection, 'airdata-icons-section', 'Airdata Design System / Icons', 'section');
+
+  for (let i = 0; i < pluginModule.ICONS_DATA.length; i++) {
+    const iconDef = pluginModule.ICONS_DATA[i];
+    const comp = new MockComponentNode(`icon_${i}`);
+    comp.name = iconDef.figmaName;
+    pluginModule.setAirdataOwnership(comp, iconDef.exportName, iconDef.figmaName, 'icon');
+    comp.setPluginData('category', iconDef.category);
+    const vec = new MockVectorNode(`vec_${i}`);
+    comp.appendChild(vec);
+    customIconsSection.appendChild(comp);
+  }
+
+  // Also create 8 basic component sets at root
+  for (const name of ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch']) {
+    const s = new MockComponentSetNode(`set_${name}`);
+    s.name = name;
+    pluginModule.setAirdataOwnership(s, name, name, 'componentSet');
+    mockFigmaSectionTest.currentPage.appendChild(s);
+  }
+
+  // Add specimen frames and instances to test strict rejection of non-masters
+  const specimenFrame = new MockFrameNode('specimen_frame');
+  specimenFrame.name = 'Airdata / Mono / Home';
+  customIconsSection.appendChild(specimenFrame);
+
+  const specimenInstance = new MockFrameNode('specimen_inst');
+  specimenInstance.type = 'INSTANCE';
+  specimenInstance.name = 'Home';
+  mockFigmaSectionTest.currentPage.appendChild(specimenInstance);
+
+  // Test traversal helper
+  const foundNestedIcons = pluginModule.findManagedIconComponents(mockFigmaSectionTest.currentPage);
+  assert(foundNestedIcons.size === 27, `findManagedIconComponents recognizes exactly 27 icons nested in section (actual: ${foundNestedIcons.size})`);
+  assert(foundNestedIcons.get('Home') !== undefined, 'Icon "Home" recognized inside section via alias lookup');
+  assert(foundNestedIcons.get('HomeIcon') !== undefined, 'Icon "HomeIcon" recognized inside section via canonical exportName');
+  assert(foundNestedIcons.get('Home').isNestedInSection === true, 'Icon "Home" flagged as nested in section');
+  assert(foundNestedIcons.get('Home').node.type === 'COMPONENT', 'Icon "Home" is verified native COMPONENT master');
+
+  // Verify specimen frame and instance are NEVER counted as masters
+  const iconsDiagnostic = pluginModule.runDocumentDiagnostic ? await pluginModule.runDocumentDiagnostic(mockFigmaSectionTest.currentPage) : null;
+  assert(iconsDiagnostic !== null, 'runDocumentDiagnostic returns valid diagnostic report');
+  assert(iconsDiagnostic.icons.foundMasters === 27, `Diagnostic reports exactly 27 masters (actual: ${iconsDiagnostic.icons.foundMasters})`);
+  assert(iconsDiagnostic.icons.locations.inSection === 27, `Diagnostic reports all 27 icons in section (actual: ${iconsDiagnostic.icons.locations.inSection})`);
+  assert(iconsDiagnostic.icons.instancesFound >= 1, 'Diagnostic detects specimen instance without counting it as master');
+  assert(iconsDiagnostic.icons.framesFound >= 1, 'Diagnostic detects specimen frame without counting it as master');
+
+  // Preflight check must pass
+  const nestedPreflight = await pluginModule.runAdvancedPreflight();
+  assert(nestedPreflight.readyToImport === true, 'runAdvancedPreflight recognizes nested icons in section and passes (readyToImport === true)');
+  assert(nestedPreflight.prerequisites.basicIconsValid === true, 'Prerequisite basicIconsValid is true with nested icons');
+  assert(nestedPreflight.prerequisites.iconsInSectionCount === 27, 'Prerequisite reports 27 icons in section');
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 10: Metadata Mismatch & Safe Legacy Reconciliation
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 10: Metadata Mismatch & Safe Legacy Reconciliation ---');
+
+  const mockFigmaLegacy = createMockFigma();
+  global.figma = mockFigmaLegacy;
+
+  await pluginModule.runImport();
+
+  // Create legacy unmanaged icon masters (simulating copy-paste or legacy file where pluginData is missing)
+  const legacySection = mockFigmaLegacy.createSection();
+  legacySection.name = 'Airdata Design System / Icons';
+
+  for (let i = 0; i < pluginModule.ICONS_DATA.length; i++) {
+    const iconDef = pluginModule.ICONS_DATA[i];
+    const comp = new MockComponentNode(`legacy_icon_${i}`);
+    comp.name = iconDef.figmaName; // has correct name but NO pluginData
+    const vec = new MockVectorNode(`vec_${i}`);
+    comp.appendChild(vec);
+    legacySection.appendChild(comp);
+  }
+
+  // Create legacy unmanaged basic component sets
+  for (const name of ['Button', 'IconButton', 'Input', 'Textarea', 'Badge', 'Checkbox', 'Radio', 'Switch']) {
+    const s = new MockComponentSetNode(`legacy_set_${name}`);
+    s.name = name; // has correct name but NO pluginData
+    mockFigmaLegacy.currentPage.appendChild(s);
+  }
+
+  // Add an unmanaged user frame (not matching any Airdata component)
+  const userFrame = new MockFrameNode('user_canvas_frame');
+  userFrame.name = 'My Custom Hero Banner';
+  mockFigmaLegacy.currentPage.appendChild(userFrame);
+
+  // Before reconciliation: run preflight
+  const legacyPreflight = await pluginModule.runAdvancedPreflight();
+  assert(legacyPreflight.readyToImport === false, 'Preflight correctly blocks import when ownership metadata is missing');
+  assert(legacyPreflight.prerequisites.needsReconciliation === true, 'Preflight flags that metadata reconciliation is required');
+  assert(legacyPreflight.prerequisites.legacyIconsCount === 27, `Preflight detects 27 legacy icons (actual: ${legacyPreflight.prerequisites.legacyIconsCount})`);
+  assert(legacyPreflight.prerequisites.legacyBasicSetsCount === 8, `Preflight detects 8 legacy basic sets (actual: ${legacyPreflight.prerequisites.legacyBasicSetsCount})`);
+  assert(legacyPreflight.blockingIssues[0].includes('Reconcile Metadata'), 'Preflight blocking message provides actionable guidance to Reconcile Metadata');
+
+  // Run reconciliation
+  const reconResult = await pluginModule.reconcileManagedMetadata();
+  assert(reconResult.success === true, 'reconcileManagedMetadata completes successfully');
+  assert(reconResult.iconsReconciled === 27, `Reconciled exactly 27 legacy icons (actual: ${reconResult.iconsReconciled})`);
+  assert(reconResult.setsReconciled === 8, `Reconciled exactly 8 legacy basic sets (actual: ${reconResult.setsReconciled})`);
+
+  // Verify unmanaged user frame was NOT touched or claimed
+  assert(pluginModule.isAirdataManaged(userFrame) === false, 'Unmanaged user frame remains completely untouched and unclaimed');
+
+  // Post-reconciliation preflight must now pass
+  const postReconPreflight = await pluginModule.runAdvancedPreflight();
+  assert(postReconPreflight.readyToImport === true, 'Post-reconciliation preflight passes (readyToImport === true)');
+  assert(postReconPreflight.prerequisites.managedIconsCount === 27, 'Managed icons count is 27');
+  assert(postReconPreflight.prerequisites.managedBasicSetsCount === 8, 'Managed basic sets count is 8');
+  assert(postReconPreflight.prerequisites.needsReconciliation === false, 'needsReconciliation is false');
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 11: Document Diagnostic Inspector Fidelity
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 11: Document Diagnostic Inspector Fidelity ---');
+
+  const diag = await pluginModule.runDocumentDiagnostic(mockFigmaLegacy.currentPage);
+  assert(typeof diag === 'object' && diag !== null, 'runDocumentDiagnostic returns diagnostic object');
+  assert(typeof diag.totalNodesScanned === 'number' && diag.totalNodesScanned > 35, `Scanned canvas nodes count > 35 (actual: ${diag.totalNodesScanned})`);
+  assert(diag.icons.foundMasters === 27, 'Diagnostic reports 27 found masters');
+  assert(diag.icons.managed === 27, 'Diagnostic reports 27 managed icons');
+  assert(diag.icons.categories.Mono === 14, 'Diagnostic reports 14 Mono icons');
+  assert(diag.icons.categories.Signature === 6, 'Diagnostic reports 6 Signature icons');
+  assert(diag.icons.categories.Status === 4, 'Diagnostic reports 4 Status icons');
+  assert(diag.icons.categories.Sort === 3, 'Diagnostic reports 3 Sort Target icons');
+  assert(diag.basicSets.found === 8, 'Diagnostic reports 8 basic component sets');
+  assert(diag.basicSets.managed === 8, 'Diagnostic reports 8 managed basic component sets');
+  assert(Array.isArray(diag.detailedListing), 'Diagnostic includes detailedListing array');
+  assert(diag.detailedListing.length >= 35, `Detailed listing contains all managed components (count: ${diag.detailedListing.length})`);
+
+  const sampleItem = diag.detailedListing.find(item => item.name === 'Icon / Mono / Home' || item.sourceId === 'HomeIcon');
+  assert(sampleItem !== undefined, 'Sample icon item present in detailed listing');
+  assert(sampleItem.nodeType === 'COMPONENT', 'Sample item nodeType is COMPONENT');
+  assert(sampleItem.isManaged === true, 'Sample item isManaged is true');
+  assert(typeof sampleItem.parentHierarchy === 'string' && sampleItem.parentHierarchy.includes('Icons'), `Parent hierarchy reflects section nesting ("${sampleItem.parentHierarchy}")`);
+
+  // -----------------------------------------------------------------------
   // SUMMARY
   // -----------------------------------------------------------------------
   console.log('\n=================================================================');
