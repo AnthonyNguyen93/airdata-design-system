@@ -451,6 +451,7 @@
     <button class="tab-btn" data-tab="tab-audit">3. Document Audit</button>
     <button class="tab-btn" data-tab="tab-fonts">4. Font Diagnostics</button>
     <button class="tab-btn" data-tab="tab-components">5. Icons & Components</button>
+    <button class="tab-btn" data-tab="tab-forms-feedback">6. Forms & Feedback</button>
   </nav>
 
   <!-- Content Area -->
@@ -728,6 +729,67 @@
       </div>
     </section>
 
+    <!-- TAB 6: FORMS & FEEDBACK -->
+    <section class="tab-pane" id="tab-forms-feedback">
+      <div class="callout info" id="advPreflightCallout">
+        <div>
+          <strong>Phase 06B.2A: Real Forms & Feedback Components</strong><br>
+          Extend verified Airdata Desktop plugin to create 5 real native component families: <strong>Select, Combobox, Alert, Spinner, Progress</strong> (37 total variants).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Scope & Inventory</div>
+        <div class="summary-grid">
+          <div class="metric-box">
+            <div class="metric-num">5</div>
+            <div class="metric-label">Component Sets</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="advMetricVariants">37</div>
+            <div class="metric-label">Total Variants (Rationalized)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">337</div>
+            <div class="metric-label">Foundation Variables Verified</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">27 + 8</div>
+            <div class="metric-label">06B.1 Prerequisites (Icons + Basic Sets)</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;">
+          • <strong>Forms Families:</strong> <strong>Select</strong> (8 variants: 4 states x 2 validation; chevron vector, field shell, placeholder, error text); <strong>Combobox</strong> (10 variants: 3 sizes x 3 popup states + 1 error; search icon, clear/expand controls, option listbox with elevation shadow).<br>
+          • <strong>Feedback Families:</strong> <strong>Alert</strong> (4 variants: info, success, warning, error; semantic status icon, title/body hierarchy, dismiss control); <strong>Spinner</strong> (3 variants: sm, md, lg; vector circular arcs, source stroke proportions); <strong>Progress</strong> (12 variants: 3 sizes x 4 variants; full radius track, representative 65% fill bar, value label).<br>
+          • <strong>Canvas Section:</strong> Dedicated review section <code>Airdata Design System / Forms & Feedback</code> positioned safely at y=1750 (Row 4: y=1800, Row 5: y=2300) with zero collision.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Execution Controls</div>
+        <div class="btn-group" style="margin-bottom: 12px;">
+          <button class="btn" id="btnAdvDryRun">Dry Run Advanced Components</button>
+          <button class="btn primary" id="btnAdvImport" disabled>Import Forms & Feedback</button>
+          <button class="btn" id="btnAdvAudit">Audit Forms & Feedback</button>
+        </div>
+        <div class="card-title">Forms & Feedback Runtime Log</div>
+        <div class="log-container" id="advRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="advAuditCard">
+        <div class="card-title">Forms & Feedback Verification Checklist</div>
+        <div class="check-list" id="advAuditChecklist">
+          <div class="check-item">
+            <span class="check-icon pass">✓</span>
+            <div class="check-desc">
+              <div>Awaiting forms & feedback verification</div>
+              <div class="check-detail">Click "Audit Forms & Feedback" above to verify active document.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer Actions -->
@@ -949,9 +1011,57 @@
         const btnCompAudit = document.getElementById('btnCompAudit');
         if (btnCompAudit) btnCompAudit.disabled = false;
         renderCompAudit(msg.payload);
+      } else if (msg.type === 'ADVANCED_PREFLIGHT_RESULT') {
+        const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+        const btnAdvImport = document.getElementById('btnAdvImport');
+        if (btnAdvDryRun) btnAdvDryRun.disabled = false;
+        const res = msg.payload;
+        const callout = document.getElementById('advPreflightCallout');
+
+        const families = res.plan && res.plan.families ? res.plan.families : [];
+        const familyStr = families.map(f => `${f.name} (${f.variants})`).join(', ');
+        const totalExpectedVariants = res.plan ? res.plan.totalVariants : 37;
+
+        if (res.readyToImport) {
+          if (btnAdvImport) btnAdvImport.disabled = false;
+          if (callout) {
+            callout.className = 'callout success';
+            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations (337 variables) and 06B.1 (27 icons, 8 basic component sets) verified. Ready to create 5 component sets (${totalExpectedVariants} variants):<br><span style="font-size: 11px; color: var(--color-text-secondary);">${familyStr}</span>`;
+          }
+          advLog(`Preflight PASSED: Foundations and 06B.1 verified.`);
+          advLog(`Plan: 5 component sets, ${totalExpectedVariants} total variants.`);
+          advLog(`Families: ${familyStr}`);
+        } else {
+          if (btnAdvImport) btnAdvImport.disabled = true;
+          if (callout) {
+            callout.className = 'callout error';
+            callout.innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}`;
+          }
+          advLog(`Preflight BLOCKED: ${res.blockingIssues.join('; ')}`);
+        }
+      } else if (msg.type === 'ADVANCED_IMPORT_PROGRESS') {
+        const p = msg.payload;
+        advLog(`[Step ${p.current}/${p.total}] ${p.message}`);
+      } else if (msg.type === 'ADVANCED_IMPORT_RESULT') {
+        const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+        const btnAdvImport = document.getElementById('btnAdvImport');
+        if (btnAdvImport) btnAdvImport.disabled = false;
+        if (btnAdvDryRun) btnAdvDryRun.disabled = false;
+        const res = msg.payload;
+        advLog(`Import completed: ${res.stats.componentSetsCreated} sets created, ${res.stats.variantsCreated} variants created (${res.stats.componentSetsReconciled} reconciled).`);
+        if (res.summary && res.summary.families) {
+          const executedSummaryStr = res.summary.families.map(f => `${f.name} (${f.variants})`).join(', ');
+          advLog(`Executed Forms & Feedback families (${res.summary.totalVariants} variants total): ${executedSummaryStr}`);
+        }
+        renderAdvAudit(res.auditResult);
+      } else if (msg.type === 'ADVANCED_AUDIT_RESULT') {
+        const btnAdvAudit = document.getElementById('btnAdvAudit');
+        if (btnAdvAudit) btnAdvAudit.disabled = false;
+        renderAdvAudit(msg.payload);
       } else if (msg.type === 'ERROR') {
         log(`ERROR: ${msg.message}`);
         compLog(`ERROR: ${msg.message}`);
+        advLog(`ERROR: ${msg.message}`);
         alert(`Airdata Foundations Error: ${msg.message}`);
         btnDryRun.disabled = false;
         btnImport.disabled = false;
@@ -962,10 +1072,21 @@
         if (btnCompDryRun) btnCompDryRun.disabled = false;
         if (btnCompImport) btnCompImport.disabled = false;
         if (btnCompAudit) btnCompAudit.disabled = false;
+        const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+        const btnAdvImport = document.getElementById('btnAdvImport');
+        const btnAdvAudit = document.getElementById('btnAdvAudit');
+        if (btnAdvDryRun) btnAdvDryRun.disabled = false;
+        if (btnAdvImport) btnAdvImport.disabled = false;
+        if (btnAdvAudit) btnAdvAudit.disabled = false;
         const compCallout = document.getElementById('compPreflightCallout');
         if (compCallout) {
           compCallout.className = 'callout error';
           compCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Execute Import to safely retry without duplicating existing items.</span>`;
+        }
+        const advCallout = document.getElementById('advPreflightCallout');
+        if (advCallout) {
+          advCallout.className = 'callout error';
+          advCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Import Forms & Feedback to safely retry.</span>`;
         }
       }
     };
@@ -1042,6 +1163,82 @@
         } else {
           callout.className = 'callout error';
           callout.innerHTML = `<strong>COMPONENT DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
+        }
+      }
+    }
+
+    // Advanced Forms & Feedback Buttons
+    const btnAdvDryRun = document.getElementById('btnAdvDryRun');
+    const btnAdvImport = document.getElementById('btnAdvImport');
+    const btnAdvAudit = document.getElementById('btnAdvAudit');
+
+    if (btnAdvDryRun) {
+      btnAdvDryRun.addEventListener('click', () => {
+        btnAdvDryRun.disabled = true;
+        advLog('Running forms & feedback preflight dry-run...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
+      });
+    }
+
+    if (btnAdvImport) {
+      btnAdvImport.addEventListener('click', () => {
+        btnAdvImport.disabled = true;
+        if (btnAdvDryRun) btnAdvDryRun.disabled = true;
+        advLog('Executing forms & feedback import (5 component sets, 37 variants)...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_IMPORT' } }, '*');
+      });
+    }
+
+    if (btnAdvAudit) {
+      btnAdvAudit.addEventListener('click', () => {
+        btnAdvAudit.disabled = true;
+        advLog('Auditing forms & feedback document state...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_AUDIT' } }, '*');
+      });
+    }
+
+    // Auto-trigger advanced preflight when tab 6 clicked
+    const advTabBtn = document.querySelector('[data-tab="tab-forms-feedback"]');
+    if (advTabBtn) {
+      advTabBtn.addEventListener('click', () => {
+        parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
+      });
+    }
+
+    function advLog(message) {
+      const el = document.getElementById('advRuntimeLog');
+      if (!el) return;
+      const time = new Date().toLocaleTimeString();
+      el.textContent += `[${time}] ${message}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function renderAdvAudit(audit) {
+      const listEl = document.getElementById('advAuditChecklist');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      (audit.checks || []).forEach(check => {
+        const item = document.createElement('div');
+        item.className = 'check-item';
+        const title = check.name || check.description || check.id || 'Audit Check';
+        const detail = check.detail || check.details || '';
+        item.innerHTML = `
+          <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
+          <div class="check-desc">
+            <div><strong>${title}</strong></div>
+            <div class="check-detail">${detail}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+      const callout = document.getElementById('advPreflightCallout');
+      if (callout) {
+        if (audit.passed) {
+          callout.className = 'callout success';
+          callout.innerHTML = `<strong>FORMS & FEEDBACK DOCUMENT AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 5 component sets (37 variants) verified on canvas in dedicated review section.`;
+        } else {
+          callout.className = 'callout error';
+          callout.innerHTML = `<strong>FORMS & FEEDBACK DOCUMENT AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
         }
       }
     }

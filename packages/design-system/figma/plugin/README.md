@@ -85,7 +85,41 @@ The plugin produces **REAL editable native Figma vector nodes, components, compo
   - Corner radii, spacing, and dimensions bound via supported `node.setBoundVariable` fields (`topLeftRadius`, etc.).
 - **320 Token Bindings**: Component fills, strokes, corner radii, and text styles resolve to existing 06A variables and styles.
 
-### 4. Safety & Idempotency Guarantees
+### 4. Forms & Feedback Component Families (Phase 06B.2A — 5 Families, 37 Variants)
+- **5 Native Component Sets with Auto Layout**:
+  - **Select** (8 representative structural composition variants):
+    - Sizes: `sm` (32px), `md` (40px), `lg` (48px)
+    - States: `default`, `hover`, `focus`, `disabled`
+    - Validation: `default`, `error`
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean), `ValueText` (Text), `HasHelperText` (Boolean), `HelperText` (Text), `Disabled` (Boolean), `Required` (Boolean)
+    - Corner Radius: 8px bound to `Radius / Md`
+    - Chevron Down vector indicator, field shell label and helper/error text slots.
+  - **Combobox** (10 representative structural composition variants):
+    - Sizes: `sm` (32px), `md` (40px), `lg` (48px)
+    - PopupState: `closed`, `open`, `disabled`
+    - Validation: `default`, `error`
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean), `Placeholder` (Text), `Value` (Text), `Disabled` (Boolean), `Required` (Boolean)
+    - Corner Radius: 8px bound to `Radius / Md`
+    - Search glyph, clear button, chevron expand button, and attached `PopupListbox` with 3 option rows and `Elevation / 2` shadow for open variants.
+  - **Alert** (4 semantic intent variants):
+    - Variants: `info`, `success`, `warning`, `error`
+    - Properties: `TitleText` (Text), `DescriptionText` (Text), `HasTitle` (Boolean), `HasIcon` (Boolean), `HasAction` (Boolean)
+    - Semantic feedback variable bindings for subtle fills, borders, and status icons.
+    - Title/body text hierarchy and trailing dismiss button.
+  - **Spinner** (3 size variants):
+    - Sizes: `sm` (16px, 2px stroke), `md` (24px, 2.5px stroke), `lg` (36px, 3px stroke)
+    - Properties: `LabelText` (Text), `HasLabel` (Boolean)
+    - Real vector circular arc geometry with subtle border track and primary brand active arc.
+  - **Progress** (12 size × variant combinations):
+    - Sizes: `sm` (4px), `md` (8px), `lg` (12px)
+    - Variants: `brand`, `success`, `warning`, `error`
+    - Properties: `LabelText` (Text), `Value` (Text), `HasLabel` (Boolean), `ShowValue` (Boolean)
+    - Corner Radius: 9999px bound to `Radius / Full`
+    - Representative 65% fill bar (156px) and header label/percentage value.
+- **Total Variants**: Exactly 37 variants across 5 sets.
+- **Canvas Section**: Dedicated review section `Airdata Design System / Forms & Feedback` (`x = 0, y = 1750, w = 3600, h = 1400`) with zero collision with basic component rows (y <= 1650).
+
+### 5. Safety & Idempotency Guarantees
 - **Zero Credentials**: No Figma Personal Access Tokens (PAT), OAuth tokens, or hardcoded secrets.
 - **Zero External Network Calls**: Operates 100% locally on the active document within the user's authorized Figma session.
 - **Safe Ownership & Collision Avoidance**: Uses `pluginData` namespace (`airdata-ds`) to track managed objects. Pre-existing user components or styles with colliding names are skipped and never overwritten or deleted.
@@ -194,6 +228,9 @@ node scripts/verify-figma-components.js
 
 # Phase 06B.1 Icons & Basic Components Runtime (68 checks)
 node scripts/verify-figma-basic-components.js
+
+# Phase 06B.2A Forms & Feedback Components Runtime (72 checks)
+node scripts/verify-figma-advanced-components.js
 
 # Full project test suite (26 pipeline commands)
 npm test
