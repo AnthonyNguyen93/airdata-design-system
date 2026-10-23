@@ -119,7 +119,42 @@ The plugin produces **REAL editable native Figma vector nodes, components, compo
 - **Total Variants**: Exactly 37 variants across 5 sets.
 - **Canvas Section**: Dedicated review section `Airdata Design System / Forms & Feedback` (`x = 0, y = 1750, w = 3600, h = 1400`) with zero collision with basic component rows (y <= 1650).
 
-### 5. Safety & Idempotency Guarantees
+### 5. Navigation & Overlays Component Families (Phase 06B.2B — 7 Families, 42 Variants)
+- **7 Native Component Sets with Auto Layout**:
+  - **Breadcrumb** (6 rationalized variants):
+    - Types: `link`, `current`
+    - Visual Axes: `HasIcon` (false/true), `HasSeparator` (false/true)
+    - Separator: Native ChevronRight chevron indicator between items.
+    - Properties: `Label` (Text), `HasIcon` (Boolean), `HasSeparator` (Boolean), `Current` (Boolean)
+    - Current-page item is visually distinguished (font weight 600, text primary color).
+  - **Tabs** (5 rationalized variants):
+    - Orientations: `horizontal` (4 states: default, hover, active, disabled), `vertical` (active)
+    - Visual Indicator: 2px active border indicator bound to `Brand / Primary` with zero layout shift.
+    - Properties: `Label` (Text), `HasIcon` (Boolean), `Active` (Boolean), `Disabled` (Boolean)
+  - **Pagination** (7 rationalized variants):
+    - Types: `page` (default, hover), `current` (active page), `ellipsis` (overflow boundary), `previous` (default, disabled), `next` (default)
+    - Controls: Supported ChevronLeft and ChevronRight chevron vector geometry without fabricating unauthorized icon masters.
+    - Properties: `Label` (Text), `Current` (Boolean), `Disabled` (Boolean)
+  - **Tooltip** (4 directional variants):
+    - Sides: `top`, `bottom`, `left`, `right` (Align: `center`)
+    - Arrow Pointer: Native directional triangular pointer attached to tooltip bubble with matching dark surface token (`Elevation / 3` surface).
+    - Properties: `Content` (Text)
+  - **Popover** (4 directional variants):
+    - Sides: `bottom`, `top`, `right`, `left` (Align: `start`)
+    - Surface: White card surface with `Elevation / 2` shadow, title header, body text, action button, and directional pointer notch.
+    - Properties: `Title` (Text), `Content` (Text), `HasClose` (Boolean)
+  - **Menu** (8 item and state variants):
+    - Types: `item` (default, hover, focus, disabled, destructive default, destructive hover), `separator`, `label`
+    - Layout: Auto Layout menu row with leading icon slot, text label, and trailing shortcut slot.
+    - Properties: `Label` (Text), `Shortcut` (Text), `HasIcon` (Boolean), `Disabled` (Boolean), `Destructive` (Boolean)
+  - **Dialog** (8 structural variants):
+    - Structural axes: `HasHeader` (false/true), `HasDescription` (false/true), `HasFooter` (false/true)
+    - Modal Composition: 480px width elevated container with title, description, close icon button, and secondary/primary action footer buttons.
+    - Properties: `Title` (Text), `Description` (Text), `ConfirmLabel` (Text), `CancelLabel` (Text), `HasClose` (Boolean)
+- **Total Variants**: Exactly 42 variants across 7 sets.
+- **Canvas Section**: Dedicated review section `Airdata Design System / Navigation & Overlays` (`x = 0, y = dynamicY, minWidth = 3160, minHeight = 1600`) with dynamic safe placement below all prior content (clearance >= 120px).
+
+### 6. Safety & Idempotency Guarantees
 - **Zero Credentials**: No Figma Personal Access Tokens (PAT), OAuth tokens, or hardcoded secrets.
 - **Zero External Network Calls**: Operates 100% locally on the active document within the user's authorized Figma session.
 - **Safe Ownership & Collision Avoidance**: Uses `pluginData` namespace (`airdata-ds`) to track managed objects. Pre-existing user components or styles with colliding names are skipped and never overwritten or deleted.
@@ -225,7 +260,27 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
 - **Audit Forms & Feedback (17-point check)**:
   - Validates section reconciliation (exactly 1 managed section), section parenting (`parent === formsSection`), geometric containment, zero overlap with basic components, zero mutual overlap between advanced sets, token bindings, component properties, ownership tags, and canvas bounds clearance.
 
-### Prerequisite Diagnostic & Metadata Reconciliation Tools (Available in Tabs 5 & 6)
+### Tab 7: Navigation & Overlays (Phase 06B.2B)
+- **Prerequisite Requirements**:
+  - Phase 06A Foundations (337 variables across 3 collections).
+  - Phase 06B.1 Basic Components (27 native icons, 8 basic component sets totaling 119 variants).
+  - Phase 06B.2A Forms & Feedback Components (5 component sets totaling 37 variants).
+- **Section Hierarchy & Child Containment**:
+  - All 7 managed component sets (`Breadcrumb`, `Tabs`, `Pagination`, `Tooltip`, `Popover`, `Menu`, `Dialog`) are guaranteed direct children of the managed section (`set.parent === navSection`).
+  - Section bounds dynamically resize (min 3160×1600) to comfortably contain all 7 sets with padding.
+  - Section-local layout:
+    - Row 1: `Breadcrumb` (x=60, y=80), `Tabs` (x=1040, y=80), `Pagination` (x=1920, y=80)
+    - Row 2: `Tooltip` (x=60, y=390), `Popover` (x=960, y=390), `Menu` (x=2080, y=390)
+    - Row 3: `Dialog` (x=60, y=770, w=2980, h=750)
+- **Dynamic Safe Placement**:
+  - Section position is computed dynamically using `getOccupiedCanvasBounds` based on existing canvas content (`dynamicY = Math.max(occupied.maxY + 120, 3600)`), preventing overlap with all prior sections and user artwork.
+- **Safe Hierarchy Reconciliation**:
+  - Reconciles existing imports where component sets were placed at page root.
+  - Safely reparents them into `Airdata Design System / Navigation & Overlays` while preserving component master IDs, variants, component properties, and external instance links.
+- **Audit Navigation & Overlays (17-point check)**:
+  - Validates section reconciliation (exactly 1 managed section), section parenting (`parent === navSection`), geometric containment, zero overlap with basic or advanced sets, zero mutual overlap between nav/overlay sets, token bindings, component properties, ownership tags, and canvas bounds clearance.
+
+### Prerequisite Diagnostic & Metadata Reconciliation Tools (Available in Tabs 5, 6 & 7)
 - **Document Diagnostic Inspector**:
   - Read-only inspection traversing the active Figma canvas up to depth 4.
   - Reports total nodes scanned, native icon masters (managed, legacy, inSection vs atPageRoot, 4 categories breakdown), basic component sets (managed, legacy, variants count), advanced sets, and section containers.
@@ -238,21 +293,27 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
 
 ---
 
-## Retesting Steps in Figma Desktop (Phase 06B.2A)
+## Retesting Steps in Figma Desktop (Phase 06B.2B Navigation & Overlays)
 
 1. **Reload Plugin**: In Figma Desktop, close the plugin dialog and press `Ctrl + Alt + P` (Windows) or `Cmd + Option + P` (macOS).
-2. **Navigate to Tab 6 ("Forms & Feedback")**.
+2. **Navigate to Tab 7 ("7. Navigation & Overlays")**.
 3. **Inspect Document**: Click **Document Diagnostic** to view the canvas hierarchy and verify node statuses.
-4. **Repair Misplaced Hierarchy (if existing document)**:
-   - Click **Reconcile Metadata** (or **Import Forms & Feedback**).
-   - Notice that `Select`, `Combobox`, `Alert`, `Spinner`, and `Progress` are safely moved inside `Airdata Design System / Forms & Feedback`.
-   - The section is dynamically positioned below Phase 06B.1 basic component rows with safe clearance.
-5. **Run Preflight**: Click **Dry Run Advanced Components** — confirm `Preflight Passed: Ready to Import` with 27 icons and 8 basic sets recognized.
-6. **Audit Document**: Click **Audit Forms & Feedback** — confirm all **17/17 checks PASS** with green checkmarks (specifically: `advanced-section-parenting`, `advanced-section-containment`, `no-overlap-basic-sets`, `no-overlap-advanced-sets`).
+4. **Run Preflight**: Click **Dry Run Navigation & Overlays** — confirm `Preflight Passed: Ready to Import` with 27 icons, 8 basic sets, and 5 forms sets recognized.
+5. **Import Navigation & Overlays**: Click **Import Navigation & Overlays**.
+   - Notice that the dedicated section `Airdata Design System / Navigation & Overlays` is created and placed safely below all prior canvas content.
+   - All 7 component sets (`Breadcrumb`, `Tabs`, `Pagination`, `Tooltip`, `Popover`, `Menu`, `Dialog`) totaling 42 variants are created with Auto Layout, typography bindings, color bindings, and editable component properties.
+6. **Audit Document**: Click **Audit Navigation & Overlays** — confirm all **17/17 checks PASS** with green checkmarks.
 7. **Visual Verification**:
-   - In Figma canvas, select the `Airdata Design System / Forms & Feedback` section.
-   - Expand the section in the Layers panel: verify that all 5 component sets are indented as direct child nodes of the section.
-   - Verify that all open Combobox dropdown specimens fit inside the section boundaries with padding.
+   - In Figma canvas, select the `Airdata Design System / Navigation & Overlays` section.
+   - Expand the section in the Layers panel: verify that all 7 component sets are indented as direct child nodes of the section.
+   - Inspect individual specimens:
+     - `Breadcrumb`: long labels, item hierarchy, separator chevron.
+     - `Tabs`: active 2px border indicator, hover, disabled.
+     - `Pagination`: current active page, boundary ellipsis, chevron controls.
+     - `Tooltip`: directional arrow pointers (top, bottom, left, right), dark surface.
+     - `Popover`: directional arrow pointers, elevated card layout, title, body, action.
+     - `Menu`: item states, destructive items, separators, labels.
+     - `Dialog`: header, description, footer layout, close button, actions, elevation.
 
 ---
 
@@ -277,6 +338,9 @@ node scripts/verify-figma-basic-components.js
 
 # Phase 06B.2A Forms & Feedback Components Runtime (incl. diagnostic & reconciliation)
 node scripts/verify-figma-advanced-components.js
+
+# Phase 06B.2B Navigation & Overlays Components Runtime
+node scripts/verify-figma-navigation-overlays.js
 
 # Full project test suite (26 pipeline commands)
 npm test
