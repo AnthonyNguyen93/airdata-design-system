@@ -174,14 +174,45 @@ class MockComponentSetNode extends MockBaseNode {
 }
 
 class MockTextNode extends MockBaseNode {
-  constructor(id) {
+  constructor(id, figmaEnv) {
     super(id, 'TEXT');
-    this.characters = '';
-    this.fontName = { family: 'Segoe UI', style: 'Regular' };
+    this._figmaEnv = figmaEnv;
+    this._fontName = { family: 'Inter', style: 'Regular' };
+    this._characters = '';
     this.fontSize = 14;
     this.textStyleId = '';
     this.fills = [];
   }
+
+  get fontName() {
+    return this._fontName;
+  }
+
+  set fontName(val) {
+    if (this._figmaEnv) {
+      if (!this._figmaEnv.isFontLoaded(this._fontName)) {
+        throw new Error("Cannot write to node with unloaded font '" + this._fontName.family + " " + this._fontName.style + "'. Please call figma.loadFontAsync({ family: '" + this._fontName.family + "', style: '" + this._fontName.style + "' }) and await the returned promise first.");
+      }
+      if (val && !this._figmaEnv.isFontLoaded(val)) {
+        throw new Error("Cannot write to node with unloaded font '" + val.family + " " + val.style + "'. Please call figma.loadFontAsync({ family: '" + val.family + "', style: '" + val.style + "' }) and await the returned promise first.");
+      }
+    }
+    this._fontName = val;
+  }
+
+  get characters() {
+    return this._characters;
+  }
+
+  set characters(val) {
+    if (this._figmaEnv) {
+      if (!this._figmaEnv.isFontLoaded(this._fontName)) {
+        throw new Error("Cannot write to node with unloaded font '" + this._fontName.family + " " + this._fontName.style + "'. Please call figma.loadFontAsync({ family: '" + this._fontName.family + "', style: '" + this._fontName.style + "' }) and await the returned promise first.");
+      }
+    }
+    this._characters = val;
+  }
+
   async setTextStyleIdAsync(styleId) {
     this.textStyleId = styleId;
   }
@@ -252,19 +283,20 @@ function createMockFigma() {
   const variables = new Map();
   const textStyles = new Map();
   const effectStyles = new Map();
+  const loadedFonts = new Set();
 
   let nextId = 1;
   const genId = prefix => `${prefix}_${nextId++}`;
 
   const rootPage = new MockPageNode('page_root');
 
-  return {
+  const mockInstance = {
     editorType: 'figma',
     currentPage: rootPage,
 
     createFrame: () => new MockFrameNode(genId('frame')),
     createComponent: () => new MockComponentNode(genId('comp')),
-    createText: () => new MockTextNode(genId('text')),
+    createText: () => new MockTextNode(genId('text'), mockInstance),
     createVector: () => new MockVectorNode(genId('vec')),
     createSection: () => new MockSectionNode(genId('section')),
     combineAsVariants: (components, parent) => {
@@ -276,8 +308,17 @@ function createMockFigma() {
       return setNode;
     },
 
-    loadFontAsync: async () => {},
+    loadFontAsync: async (font) => {
+      if (font && font.family && font.style) {
+        loadedFonts.add(font.family + '::' + font.style);
+      }
+    },
+    isFontLoaded: (font) => {
+      if (!font || !font.family || !font.style) return false;
+      return loadedFonts.has(font.family + '::' + font.style);
+    },
     listAvailableFontsAsync: async () => [
+      { fontName: { family: 'Inter', style: 'Regular' } },
       { fontName: { family: 'Segoe UI', style: 'Regular' } },
       { fontName: { family: 'Segoe UI', style: 'Semibold' } },
       { fontName: { family: 'Segoe UI', style: 'Bold' } },
@@ -334,6 +375,7 @@ function createMockFigma() {
     notify: (msg, opts) => {},
     closePlugin: () => {}
   };
+  return mockInstance;
 }
 
 /**
@@ -744,6 +786,127 @@ async function runTestSuite() {
     formsTotalVariants += s.children.length;
   }
   assert(formsTotalVariants === 37, 'All 37 Forms & Feedback variants remain intact');
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 13: Realistic Font Safety & Error Reproduction
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 13: Font Safety & Error Reproduction ---');
+
+  // Test 13A: Unloaded Inter Regular must throw exact error on character write
+  const testFigma = createMockFigma();
+  const rawTextNode = testFigma.createText();
+  assert(rawTextNode.fontName.family === 'Inter' && rawTextNode.fontName.style === 'Regular', 'Fresh text node starts with default font Inter Regular');
+
+  let errorThrownOnCharacters = false;
+  let exactErrorMsg = '';
+  try {
+    rawTextNode.characters = 'Test characters';
+  } catch (err) {
+    errorThrownOnCharacters = true;
+    exactErrorMsg = err.message;
+  }
+  assert(errorThrownOnCharacters === true, 'Writing characters on newly created node with unloaded Inter Regular throws error');
+  assert(exactErrorMsg.includes("Cannot write to node with unloaded font 'Inter Regular'"), 'Exact error message matches real Figma Desktop');
+
+  // Test 13B: Changing fontName without loading initial Inter Regular must also throw
+  let errorThrownOnFontChange = false;
+  try {
+    rawTextNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+  } catch (err) {
+    errorThrownOnFontChange = true;
+  }
+  assert(errorThrownOnFontChange === true, 'Reassigning fontName while initial Inter Regular is unloaded throws error');
+
+  // Test 13C: After loading Inter Regular and target font, reassignment and character write succeed
+  await testFigma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  await testFigma.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
+  rawTextNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+  rawTextNode.characters = 'Test characters succeeded';
+  assert(rawTextNode.characters === 'Test characters succeeded', 'Writing characters succeeds once fonts are loaded and assigned');
+  assert(rawTextNode.fontName.family === 'Segoe UI', 'Final text typography is Segoe UI (not Inter)');
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 14: Failed Import Recovery on Polluted Canvas
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 14: Failed Import Recovery on Polluted Canvas ---');
+
+  // Create a contaminated canvas simulating the exact partial failed import state:
+  const pollutedFigma = createMockFigma();
+  global.figma = pollutedFigma;
+  await populatePrerequisites(pollutedFigma, pluginModule);
+
+  // 1. Existing Navigation & Overlays section
+  const pollutedSection = pollutedFigma.createSection();
+  pollutedSection.name = 'Airdata Design System / Navigation & Overlays';
+  pollutedSection.x = 0;
+  pollutedSection.y = 3600;
+  pollutedSection.resize(3160, 1600);
+  pluginModule.setAirdataOwnership(pollutedSection, 'airdata-nav-overlays-section', 'Airdata Design System / Navigation & Overlays', 'section');
+  pollutedFigma.currentPage.appendChild(pollutedSection);
+
+  // 2. Orphan loose text node at canvas root (from crashed safeCreateText)
+  await pollutedFigma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  const orphanText = pollutedFigma.createText();
+  orphanText.name = 'ItemLabel';
+  pollutedFigma.currentPage.appendChild(orphanText);
+
+  // 3. Uncombined loose variant at canvas root (from crashed breadcrumb loop)
+  const orphanVariant = pollutedFigma.createComponent();
+  orphanVariant.name = 'ItemType=link, HasIcon=false, HasSeparator=true';
+  pollutedFigma.currentPage.appendChild(orphanVariant);
+
+  // 4. Incomplete Breadcrumb component set (only 1 variant instead of 6)
+  const partialBreadcrumbSet = new MockComponentSetNode('breadcrumb_partial');
+  partialBreadcrumbSet.name = 'Breadcrumb';
+  pluginModule.setAirdataOwnership(partialBreadcrumbSet, 'airdata-breadcrumb-set', 'Breadcrumb', 'componentSet');
+  const existingVar0 = pollutedFigma.createComponent();
+  existingVar0.name = 'ItemType=link, HasIcon=false, HasSeparator=true';
+  pluginModule.setAirdataOwnership(existingVar0, 'airdata-breadcrumb-0', existingVar0.name, 'variant');
+  partialBreadcrumbSet.appendChild(existingVar0);
+  pollutedSection.appendChild(partialBreadcrumbSet);
+
+  assert(pollutedFigma.currentPage.children.length === 13, 'Polluted canvas initially contains 13 top-level items (prerequisite sections/sets + nav section + 2 orphans)');
+
+  // Execute recovery import on the contaminated canvas
+  const recoveryImportResult = await pluginModule.runNavOverlaysImport();
+  assert(recoveryImportResult.success === true, 'runNavOverlaysImport succeeds on contaminated canvas');
+
+  // Verify orphan text node and loose component were cleaned up
+  const remainingOrphanText = pollutedFigma.currentPage.children.find(c => c.name === 'ItemLabel' && c.type === 'TEXT');
+  assert(remainingOrphanText === undefined, 'Orphan loose text node was safely cleaned up');
+
+  const remainingLooseVariant = pollutedFigma.currentPage.children.find(c => c.type === 'COMPONENT');
+  assert(remainingLooseVariant === undefined, 'Loose uncombined component variant was safely cleaned up');
+
+  // Verify Breadcrumb set was repaired to exactly 6 variants
+  const repairedBreadcrumbSet = pollutedSection.children.find(c => c.name === 'Breadcrumb');
+  assert(repairedBreadcrumbSet !== undefined, 'Breadcrumb component set exists inside section');
+  assert(repairedBreadcrumbSet.children.length === 6, 'Incomplete Breadcrumb set repaired from 1 to all 6 variants');
+
+  // Verify all 7 component sets exist inside section
+  assert(pollutedSection.children.length === 7, 'All 7 component sets are parented inside Navigation & Overlays section');
+
+  // Verify total 42 variants across all 7 sets
+  let totalRecoveredVariants = 0;
+  for (const setNode of pollutedSection.children) {
+    totalRecoveredVariants += setNode.children.length;
+  }
+  assert(totalRecoveredVariants === 42, 'Exactly 42 variants exist across all 7 sets after recovery');
+
+  // Verify audit passes 17/17 on recovered canvas
+  const recoveryAudit = await pluginModule.runNavOverlaysAudit();
+  assert(recoveryAudit.passed === true, 'Document audit passes completely (17/17) after recovery');
+
+  // Verify repeat import is 100% idempotent (0 duplicates)
+  const repeatRecoveryImportResult = await pluginModule.runNavOverlaysImport();
+  assert(repeatRecoveryImportResult.success === true, 'Repeat import on recovered canvas succeeds');
+  assert(pollutedSection.children.length === 7, 'Zero duplicate component sets created on repeat run');
+
+  let totalAfterRepeat = 0;
+  for (const setNode of pollutedSection.children) {
+    totalAfterRepeat += setNode.children.length;
+  }
+  assert(totalAfterRepeat === 42, 'Zero duplicate variants created on repeat run (exactly 42 remain)');
 
   // -----------------------------------------------------------------------
   // SUMMARY

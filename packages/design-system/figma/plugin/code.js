@@ -14098,6 +14098,105 @@ async function reconcileAdvancedSectionHierarchy(optionalPage) {
  * 5. Resizes section bounds to comfortably contain all sets with at least 60px padding.
  * 6. Preserves component identities, variants, properties, and instance links (zero deletion/duplication).
  */
+const NAV_OVERLAYS_VARIANT_NAMES = new Set([
+  // Breadcrumb (6)
+  'ItemType=link, HasIcon=false, HasSeparator=true',
+  'ItemType=link, HasIcon=true, HasSeparator=true',
+  'ItemType=link, HasIcon=false, HasSeparator=false',
+  'ItemType=current, HasIcon=false, HasSeparator=false',
+  'ItemType=current, HasIcon=true, HasSeparator=false',
+  'ItemType=current, HasIcon=false, HasSeparator=true',
+  // Tabs (5)
+  'Size=md, Orientation=horizontal, ItemState=active',
+  'Size=md, Orientation=horizontal, ItemState=default',
+  'Size=md, Orientation=horizontal, ItemState=hover',
+  'Size=md, Orientation=horizontal, ItemState=disabled',
+  'Size=md, Orientation=vertical, ItemState=active',
+  // Pagination (7)
+  'ItemType=page, ItemState=default',
+  'ItemType=page, ItemState=hover',
+  'ItemType=current, ItemState=default',
+  'ItemType=ellipsis, ItemState=default',
+  'ItemType=previous, ItemState=default',
+  'ItemType=previous, ItemState=disabled',
+  'ItemType=next, ItemState=default',
+  // Tooltip (4)
+  'Side=top, Align=center',
+  'Side=bottom, Align=center',
+  'Side=left, Align=center',
+  'Side=right, Align=center',
+  // Popover (4)
+  'Side=bottom, Align=start',
+  'Side=top, Align=start',
+  'Side=right, Align=start',
+  'Side=left, Align=start',
+  // Menu (8)
+  'ItemType=item, ItemState=default, Destructive=false',
+  'ItemType=item, ItemState=hover, Destructive=false',
+  'ItemType=item, ItemState=focus, Destructive=false',
+  'ItemType=item, ItemState=disabled, Destructive=false',
+  'ItemType=item, ItemState=default, Destructive=true',
+  'ItemType=item, ItemState=hover, Destructive=true',
+  'ItemType=separator, ItemState=default, Destructive=false',
+  'ItemType=label, ItemState=default, Destructive=false',
+  // Dialog (8)
+  'HasHeader=true, HasDescription=true, HasFooter=true',
+  'HasHeader=true, HasDescription=false, HasFooter=true',
+  'HasHeader=true, HasDescription=true, HasFooter=false',
+  'HasHeader=true, HasDescription=false, HasFooter=false',
+  'HasHeader=false, HasDescription=false, HasFooter=true',
+  'HasHeader=false, HasDescription=true, HasFooter=true',
+  'HasHeader=false, HasDescription=false, HasFooter=false',
+  'HasHeader=false, HasDescription=true, HasFooter=false'
+]);
+
+function cleanupNavOverlaysOrphans(targetPage, navSection) {
+  const recoveryLog = [];
+  if (!targetPage || !targetPage.children) return recoveryLog;
+
+  const candidates = [...targetPage.children];
+  if (navSection && navSection.children) {
+    candidates.push(...navSection.children);
+  }
+
+  for (const node of candidates) {
+    if (!node || node.removed) continue;
+    if (node.type === 'SECTION' || node.type === 'COMPONENT_SET') continue;
+
+    // Check for loose orphan text node from aborted import
+    if (node.type === 'TEXT') {
+      const isLoose = node.parent === targetPage || node.parent === navSection;
+      if (isLoose) {
+        const isEmptyOrLabel = node.characters === '' || node.name === 'ItemLabel' || node.name === 'Text';
+        const hasPhaseData = typeof node.getPluginData === 'function' && node.getPluginData(PLUGIN_DATA_KEYS.PHASE) === '06B.2B';
+        if (hasPhaseData || isEmptyOrLabel) {
+          try {
+            recoveryLog.push('Removed orphan text node: "' + node.name + '" (' + node.id + ')');
+            node.remove();
+          } catch (e) {}
+        }
+      }
+    }
+
+    // Check for loose uncombined component from aborted import
+    if (node.type === 'COMPONENT') {
+      const isLoose = node.parent === targetPage || node.parent === navSection;
+      if (isLoose) {
+        const isNavVariant = NAV_OVERLAYS_VARIANT_NAMES.has(node.name);
+        const hasPhaseData = typeof node.getPluginData === 'function' && node.getPluginData(PLUGIN_DATA_KEYS.PHASE) === '06B.2B';
+        if (isNavVariant || hasPhaseData) {
+          try {
+            recoveryLog.push('Removed orphan uncombined variant: "' + node.name + '" (' + node.id + ')');
+            node.remove();
+          } catch (e) {}
+        }
+      }
+    }
+  }
+
+  return recoveryLog;
+}
+
 async function reconcileNavOverlaysSectionHierarchy(optionalPage) {
   checkEnvironment();
   const targetPage = optionalPage || figma.currentPage;
@@ -14169,6 +14268,8 @@ async function reconcileNavOverlaysSectionHierarchy(optionalPage) {
     navSection.y = dynamicY;
   }
   setAirdataOwnership(navSection, NAV_OVERLAYS_SECTION_LAYOUT.sectionSourceId, NAV_OVERLAYS_SECTION_LAYOUT.sectionName, 'section');
+
+  cleanupNavOverlaysOrphans(targetPage, navSection);
 
   // 4. Reparent and reposition each set safely
   let reparentedCount = 0;
@@ -18822,11 +18923,34 @@ async function runNavOverlaysImport(progressCallback) {
     }
   };
 
-  // Font loading
-  const resolvedLabelFont = await resolveAndTestFont('Segoe UI', 'Medium');
-  const resolvedBodyFont = await resolveAndTestFont('Segoe UI', 'Regular');
-  const resolvedSemiboldFont = await resolveAndTestFont('Segoe UI', 'Semibold');
-  const resolvedMonoFont = await resolveAndTestFont('Consolas', 'Regular');
+  // 1. Load default font (Inter Regular) so newly created text nodes are never in an unloaded default state
+  try {
+    await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  } catch (e) {
+    console.warn('[Airdata] Inter Regular default font load notice:', e);
+  }
+
+  // 2. Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
+  const fontCheck = await checkFonts();
+  if (!fontCheck.available) {
+    throw new Error('Typography fonts not available: ' + fontCheck.missingFonts.map(m => m.message).join('; '));
+  }
+
+  const styleFontMap = new Map();
+  for (const s of TEXT_STYLES_DATA.styles) {
+    const resolved = fontCheck.resolvedStylesMap.get(s.id);
+    if (resolved) {
+      styleFontMap.set(s.figmaName, resolved);
+      try {
+        await figma.loadFontAsync(resolved);
+      } catch (e) {}
+    }
+  }
+
+  const resolvedBodyFont = styleFontMap.get('Typography / Body / Sm') || styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
+  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || styleFontMap.get('Typography / Label / Sm') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedSemiboldFont = styleFontMap.get('Typography / Label / Lg') || styleFontMap.get('Typography / Heading / Lg') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedMonoFont = styleFontMap.get('Typography / Code') || { family: 'Consolas', style: 'Regular' };
 
   let allVariables = [];
   try {
@@ -18907,6 +19031,9 @@ async function runNavOverlaysImport(progressCallback) {
   navSection.resize(NAV_OVERLAYS_SECTION_LAYOUT.minWidth, NAV_OVERLAYS_SECTION_LAYOUT.minHeight);
   navSection.fills = [{ type: 'SOLID', color: { r: 0.98, g: 0.98, b: 0.99 } }];
   setAirdataOwnership(navSection, NAV_OVERLAYS_SECTION_LAYOUT.sectionSourceId, NAV_OVERLAYS_SECTION_LAYOUT.sectionName, 'section');
+
+  // Clean up any unparented orphan text nodes or loose component remnants from earlier aborted runs
+  cleanupNavOverlaysOrphans(targetPage, navSection);
 
   await reconcileManagedMetadata();
 
@@ -19021,22 +19148,86 @@ async function runNavOverlaysImport(progressCallback) {
     node.itemSpacing = spacing || 0;
   }
 
+  async function loadExistingTextNodeFonts(textNode) {
+    if (!textNode || textNode.type !== 'TEXT') return;
+    if (textNode.fontName === figma.mixed) {
+      const len = textNode.characters ? textNode.characters.length : 0;
+      if (len > 0) {
+        try {
+          const loadedMap = new Set();
+          for (let i = 0; i < len; i++) {
+            const rangeFont = textNode.getRangeFontName(i, i + 1);
+            if (rangeFont && typeof rangeFont === 'object' && rangeFont.family && rangeFont.style) {
+              const key = rangeFont.family + '::' + rangeFont.style;
+              if (!loadedMap.has(key)) {
+                loadedMap.add(key);
+                await figma.loadFontAsync(rangeFont);
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    } else if (textNode.fontName && typeof textNode.fontName === 'object') {
+      try {
+        await figma.loadFontAsync(textNode.fontName);
+      } catch (e) {}
+    }
+  }
+
   async function safeCreateText(parent, options) {
     const textNode = figma.createText();
-    const font = options.fontName || resolvedBodyFont;
-    try {
-      await figma.loadFontAsync(font);
-      textNode.fontName = font;
-    } catch (e) {}
-    textNode.characters = options.characters || '';
-    if (options.fontSize) textNode.fontSize = options.fontSize;
-    if (options.name) textNode.name = options.name;
-    if (options.textStyle && typeof textNode.setTextStyleIdAsync === 'function') {
-      try { await textNode.setTextStyleIdAsync(options.textStyle.id); } catch (e) {}
-    } else if (options.textStyle && textNode.textStyleId !== undefined) {
-      try { textNode.textStyleId = options.textStyle.id; } catch (e) {}
+    textNode.name = options.name || 'Text';
+
+    let targetFont = options.fontName;
+    if (!targetFont && options.styleName && styleFontMap.has(options.styleName)) {
+      targetFont = styleFontMap.get(options.styleName);
     }
-    parent.appendChild(textNode);
+    if (!targetFont) {
+      targetFont = resolvedBodyFont;
+    }
+
+    // 1. Ensure node's initial font (Inter Regular) is loaded before fontName reassignment
+    await loadExistingTextNodeFonts(textNode);
+
+    // 2. Ensure target font is loaded
+    await figma.loadFontAsync(targetFont);
+
+    // 3. Set fontName to target font BEFORE setting characters
+    textNode.fontName = targetFont;
+
+    if (typeof options.fontSize === 'number') {
+      textNode.fontSize = options.fontSize;
+    }
+
+    // 4. Set characters only after fontName is loaded and assigned
+    textNode.characters = options.characters || '';
+
+    // 5. Bind text style if provided
+    const styleObj = options.textStyle || (options.styleName ? textStyleMap.get(options.styleName) : null);
+    if (styleObj && styleObj.id) {
+      if (typeof textNode.setTextStyleIdAsync === 'function') {
+        try {
+          await textNode.setTextStyleIdAsync(styleObj.id);
+        } catch (e) {}
+      } else {
+        textNode.textStyleId = styleObj.id;
+      }
+    }
+
+    if (options.fills) {
+      textNode.fills = options.fills;
+    }
+
+    if (typeof textNode.setPluginData === 'function') {
+      try {
+        textNode.setPluginData(PLUGIN_DATA_KEYS.MANAGED, 'true');
+        textNode.setPluginData(PLUGIN_DATA_KEYS.PHASE, '06B.2B');
+      } catch (e) {}
+    }
+
+    if (parent && typeof parent.appendChild === 'function') {
+      parent.appendChild(textNode);
+    }
     return textNode;
   }
 
@@ -19086,6 +19277,64 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'ItemType=current, HasIcon=false, HasSeparator=true', itemType: 'current', hasIcon: false, hasSeparator: true }
     ];
 
+    async function buildBreadcrumbVariant(def, bIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(260, 48);
+      setupAutoLayout(c, 'HORIZONTAL', 8, 6, 8, 'CENTER');
+      c.primaryAxisSizingMode = 'AUTO';
+      c.counterAxisSizingMode = 'AUTO';
+      bindCornerRadius(c, radiusSmVar, 4);
+
+      if (def.hasIcon) {
+        const iconExport = def.itemType === 'current' ? 'AirportIcon' : 'HomeIcon';
+        attachIcon(c, iconExport, 16, 16, def.itemType === 'current' ? textPrimaryVar : textSecondaryVar);
+      }
+
+      const labelChars = def.itemType === 'current'
+        ? (def.hasIcon ? 'VVTS - Tan Son Nhat' : (def.hasSeparator ? 'Sector 4 Enroute' : 'Waypoint ALWAY'))
+        : (def.hasIcon ? 'Home' : 'Flight Operations');
+
+      const lbl = await safeCreateText(c, {
+        name: 'ItemLabel',
+        characters: labelChars,
+        fontSize: 14,
+        fontName: def.itemType === 'current' ? resolvedSemiboldFont : resolvedBodyFont,
+        textStyle: textStyleMap.get('Typography / Body / Sm')
+      });
+      if (lbl) {
+        lbl.textAutoResize = 'WIDTH_AND_HEIGHT';
+        if (def.itemType === 'current') {
+          bindFillColor(lbl, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
+        } else {
+          bindFillColor(lbl, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
+        }
+      }
+
+      if (def.hasSeparator) {
+        if (typeof figma.createNodeFromSvg === 'function') {
+          try {
+            const chevronSvg = figma.createNodeFromSvg('<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg>');
+            if (chevronSvg && chevronSvg.children) {
+              const sepWrap = figma.createFrame();
+              sepWrap.name = 'Separator';
+              sepWrap.resize(14, 14);
+              sepWrap.fills = [];
+              for (const ch of [...chevronSvg.children]) {
+                sepWrap.appendChild(ch);
+                bindStrokeColor(ch, textSubtleVar);
+              }
+              chevronSvg.remove();
+              c.appendChild(sepWrap);
+            }
+          } catch (e) {}
+        }
+      }
+
+      setAirdataOwnership(c, 'airdata-breadcrumb-' + bIdx, def.name, 'variant');
+      return c;
+    }
+
     let breadcrumbSet = findExistingNavSet('Breadcrumb');
     if (breadcrumbSet) {
       stats.componentSetsReconciled++;
@@ -19097,77 +19346,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof breadcrumbSet.resize === 'function') {
         breadcrumbSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Breadcrumb.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Breadcrumb.height);
       }
-      if (breadcrumbSet.children) {
-        let bIdx = 0;
-        for (const def of breadcrumbVariantsDefs) {
-          const v = breadcrumbSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + (bIdx % 3) * 280;
-            v.y = 50 + Math.floor(bIdx / 3) * 90;
-          }
-          bIdx++;
+      let bIdx = 0;
+      for (const def of breadcrumbVariantsDefs) {
+        let v = breadcrumbSet.children ? breadcrumbSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildBreadcrumbVariant(def, bIdx);
+          breadcrumbSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + (bIdx % 3) * 280;
+        v.y = 50 + Math.floor(bIdx / 3) * 90;
+        setAirdataOwnership(v, 'airdata-breadcrumb-' + bIdx, def.name, 'variant');
+        bIdx++;
       }
+      setAirdataOwnership(breadcrumbSet, 'airdata-breadcrumb-set', 'Breadcrumb', 'componentSet');
     } else {
       const breadcrumbVariants = [];
       let bIdx = 0;
       for (const def of breadcrumbVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(260, 48);
+        const c = await buildBreadcrumbVariant(def, bIdx);
         c.x = 40 + (bIdx % 3) * 280;
         c.y = 50 + Math.floor(bIdx / 3) * 90;
-        setupAutoLayout(c, 'HORIZONTAL', 8, 6, 8, 'CENTER');
-        c.primaryAxisSizingMode = 'AUTO';
-        c.counterAxisSizingMode = 'AUTO';
-        bindCornerRadius(c, radiusSmVar, 4);
-
-        if (def.hasIcon) {
-          const iconExport = def.itemType === 'current' ? 'AirportIcon' : 'HomeIcon';
-          attachIcon(c, iconExport, 16, 16, def.itemType === 'current' ? textPrimaryVar : textSecondaryVar);
-        }
-
-        const labelChars = def.itemType === 'current'
-          ? (def.hasIcon ? 'VVTS - Tan Son Nhat' : (def.hasSeparator ? 'Sector 4 Enroute' : 'Waypoint ALWAY'))
-          : (def.hasIcon ? 'Home' : 'Flight Operations');
-
-        const lbl = await safeCreateText(c, {
-          name: 'ItemLabel',
-          characters: labelChars,
-          fontSize: 14,
-          fontName: def.itemType === 'current' ? resolvedSemiboldFont : resolvedBodyFont,
-          textStyle: textStyleMap.get('Typography / Body / Sm')
-        });
-        if (lbl) {
-          lbl.textAutoResize = 'WIDTH_AND_HEIGHT';
-          if (def.itemType === 'current') {
-            bindFillColor(lbl, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
-          } else {
-            bindFillColor(lbl, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
-          }
-        }
-
-        if (def.hasSeparator) {
-          if (typeof figma.createNodeFromSvg === 'function') {
-            try {
-              const chevronSvg = figma.createNodeFromSvg('<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg>');
-              if (chevronSvg && chevronSvg.children) {
-                const sepWrap = figma.createFrame();
-                sepWrap.name = 'Separator';
-                sepWrap.resize(14, 14);
-                sepWrap.fills = [];
-                for (const ch of [...chevronSvg.children]) {
-                  sepWrap.appendChild(ch);
-                  bindStrokeColor(ch, textSubtleVar);
-                }
-                chevronSvg.remove();
-                c.appendChild(sepWrap);
-              }
-            } catch (e) {}
-          }
-        }
-
-        setAirdataOwnership(c, 'airdata-breadcrumb-' + bIdx, def.name, 'variant');
         breadcrumbVariants.push(c);
         bIdx++;
       }
@@ -19205,6 +19404,63 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'Size=md, Orientation=vertical, ItemState=active', size: 'md', orientation: 'vertical', state: 'active' }
     ];
 
+    async function buildTabsVariant(def, tIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(220, 52);
+
+      if (def.orientation === 'vertical') {
+        setupAutoLayout(c, 'HORIZONTAL', 12, 10, 8, 'MIN');
+        if (def.state === 'active') {
+          const indBar = figma.createFrame();
+          indBar.name = 'VerticalIndicator';
+          indBar.resize(3, 24);
+          bindFillColor(indBar, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
+          c.appendChild(indBar);
+        }
+      } else {
+        setupAutoLayout(c, 'VERTICAL', 16, 10, 6, 'CENTER');
+      }
+
+      if (def.state === 'hover') {
+        bindFillColor(c, surfaceSubtleVar, { r: 0.95, g: 0.96, b: 0.98 });
+        bindCornerRadius(c, radiusSmVar, 4);
+      } else {
+        c.fills = [];
+      }
+
+      const labelText = def.state === 'active' ? (def.orientation === 'vertical' ? 'Navigation Log' : 'Telemetry') : (def.state === 'hover' ? 'Waypoints' : (def.state === 'disabled' ? 'Weather Radar' : 'Flight Plan'));
+      const lbl = await safeCreateText(c, {
+        name: 'ItemLabel',
+        characters: labelText,
+        fontSize: 14,
+        fontName: def.state === 'active' ? resolvedSemiboldFont : resolvedLabelFont,
+        textStyle: textStyleMap.get('Typography / Label / Md')
+      });
+      if (lbl) {
+        lbl.textAutoResize = 'WIDTH_AND_HEIGHT';
+        if (def.state === 'active') {
+          bindFillColor(lbl, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
+        } else if (def.state === 'disabled') {
+          bindFillColor(lbl, textSubtleVar, { r: 0.58, g: 0.64, b: 0.72 });
+          lbl.opacity = 0.5;
+        } else {
+          bindFillColor(lbl, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
+        }
+      }
+
+      if (def.orientation === 'horizontal' && def.state === 'active') {
+        const underline = figma.createFrame();
+        underline.name = 'ActiveUnderline';
+        underline.resize(180, 2);
+        bindFillColor(underline, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
+        c.appendChild(underline);
+      }
+
+      setAirdataOwnership(c, 'airdata-tabs-' + tIdx, def.name, 'variant');
+      return c;
+    }
+
     let tabsSet = findExistingNavSet('Tabs');
     if (tabsSet) {
       stats.componentSetsReconciled++;
@@ -19216,76 +19472,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof tabsSet.resize === 'function') {
         tabsSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Tabs.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Tabs.height);
       }
-      if (tabsSet.children) {
-        let tIdx = 0;
-        for (const def of tabsVariantsDefs) {
-          const v = tabsSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + (tIdx % 3) * 240;
-            v.y = 50 + Math.floor(tIdx / 3) * 90;
-          }
-          tIdx++;
+      let tIdx = 0;
+      for (const def of tabsVariantsDefs) {
+        let v = tabsSet.children ? tabsSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildTabsVariant(def, tIdx);
+          tabsSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + (tIdx % 3) * 240;
+        v.y = 50 + Math.floor(tIdx / 3) * 90;
+        setAirdataOwnership(v, 'airdata-tabs-' + tIdx, def.name, 'variant');
+        tIdx++;
       }
+      setAirdataOwnership(tabsSet, 'airdata-tabs-set', 'Tabs', 'componentSet');
     } else {
       const tabsVariants = [];
       let tIdx = 0;
       for (const def of tabsVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(220, 52);
+        const c = await buildTabsVariant(def, tIdx);
         c.x = 40 + (tIdx % 3) * 240;
         c.y = 50 + Math.floor(tIdx / 3) * 90;
-
-        if (def.orientation === 'vertical') {
-          setupAutoLayout(c, 'HORIZONTAL', 12, 10, 8, 'MIN');
-          if (def.state === 'active') {
-            const indBar = figma.createFrame();
-            indBar.name = 'VerticalIndicator';
-            indBar.resize(3, 24);
-            bindFillColor(indBar, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
-            c.appendChild(indBar);
-          }
-        } else {
-          setupAutoLayout(c, 'VERTICAL', 16, 10, 6, 'CENTER');
-        }
-
-        if (def.state === 'hover') {
-          bindFillColor(c, surfaceSubtleVar, { r: 0.95, g: 0.96, b: 0.98 });
-          bindCornerRadius(c, radiusSmVar, 4);
-        } else {
-          c.fills = [];
-        }
-
-        const labelText = def.state === 'active' ? (def.orientation === 'vertical' ? 'Navigation Log' : 'Telemetry') : (def.state === 'hover' ? 'Waypoints' : (def.state === 'disabled' ? 'Weather Radar' : 'Flight Plan'));
-        const lbl = await safeCreateText(c, {
-          name: 'ItemLabel',
-          characters: labelText,
-          fontSize: 14,
-          fontName: def.state === 'active' ? resolvedSemiboldFont : resolvedLabelFont,
-          textStyle: textStyleMap.get('Typography / Label / Md')
-        });
-        if (lbl) {
-          lbl.textAutoResize = 'WIDTH_AND_HEIGHT';
-          if (def.state === 'active') {
-            bindFillColor(lbl, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
-          } else if (def.state === 'disabled') {
-            bindFillColor(lbl, textSubtleVar, { r: 0.58, g: 0.64, b: 0.72 });
-            lbl.opacity = 0.5;
-          } else {
-            bindFillColor(lbl, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
-          }
-        }
-
-        if (def.orientation === 'horizontal' && def.state === 'active') {
-          const underline = figma.createFrame();
-          underline.name = 'ActiveIndicator';
-          underline.resize(180, 2);
-          bindFillColor(underline, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
-          c.appendChild(underline);
-        }
-
-        setAirdataOwnership(c, 'airdata-tabs-' + tIdx, def.name, 'variant');
         tabsVariants.push(c);
         tIdx++;
       }
@@ -19325,6 +19532,67 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'ItemType=next, ItemState=default', itemType: 'next', state: 'default', icon: 'right' }
     ];
 
+    async function buildPaginationVariant(def, pIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(36, 36);
+      setupAutoLayout(c, 'HORIZONTAL', 0, 0, 0, 'CENTER');
+      bindCornerRadius(c, radiusMdVar, 6);
+
+      if (def.itemType === 'current') {
+        bindFillColor(c, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
+        c.strokeWeight = 1;
+        bindStrokeColor(c, actionPrimaryVar);
+      } else if (def.state === 'hover') {
+        bindFillColor(c, surfaceSubtleVar, { r: 0.95, g: 0.96, b: 0.98 });
+        c.strokeWeight = 1;
+        bindStrokeColor(c, borderDefaultVar);
+      } else if (def.itemType === 'ellipsis') {
+        c.fills = [];
+      } else {
+        c.fills = [];
+        c.strokeWeight = 1;
+        bindStrokeColor(c, def.state === 'disabled' ? borderSubtleVar : borderDefaultVar);
+      }
+
+      if (def.text) {
+        const t = await safeCreateText(c, {
+          name: 'PageNumber',
+          characters: def.text,
+          fontSize: 14,
+          fontName: def.itemType === 'current' ? resolvedSemiboldFont : resolvedLabelFont,
+          textStyle: textStyleMap.get('Typography / Label / Md')
+        });
+        if (t) {
+          t.textAutoResize = 'WIDTH_AND_HEIGHT';
+          bindFillColor(t, def.itemType === 'current' ? textOnBrandVar : textPrimaryVar);
+        }
+      } else if (def.icon && typeof figma.createNodeFromSvg === 'function') {
+        try {
+          const svgStr = def.icon === 'left'
+            ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12l-4-4 4-4"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg>';
+          const iconSvg = figma.createNodeFromSvg(svgStr);
+          if (iconSvg && iconSvg.children) {
+            const iconWrap = figma.createFrame();
+            iconWrap.name = def.icon === 'left' ? 'PrevIcon' : 'NextIcon';
+            iconWrap.resize(16, 16);
+            iconWrap.fills = [];
+            for (const ch of [...iconSvg.children]) {
+              iconWrap.appendChild(ch);
+              bindStrokeColor(ch, def.state === 'disabled' ? textSubtleVar : textPrimaryVar);
+              if (def.state === 'disabled') ch.opacity = 0.4;
+            }
+            iconSvg.remove();
+            c.appendChild(iconWrap);
+          }
+        } catch (e) {}
+      }
+
+      setAirdataOwnership(c, 'airdata-pagination-' + pIdx, def.name, 'variant');
+      return c;
+    }
+
     let paginationSet = findExistingNavSet('Pagination');
     if (paginationSet) {
       stats.componentSetsReconciled++;
@@ -19336,80 +19604,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof paginationSet.resize === 'function') {
         paginationSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Pagination.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Pagination.height);
       }
-      if (paginationSet.children) {
-        let pIdx = 0;
-        for (const def of paginationVariantsDefs) {
-          const v = paginationSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + pIdx * 140;
-            v.y = 80;
-          }
-          pIdx++;
+      let pIdx = 0;
+      for (const def of paginationVariantsDefs) {
+        let v = paginationSet.children ? paginationSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildPaginationVariant(def, pIdx);
+          paginationSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + pIdx * 140;
+        v.y = 80;
+        setAirdataOwnership(v, 'airdata-pagination-' + pIdx, def.name, 'variant');
+        pIdx++;
       }
+      setAirdataOwnership(paginationSet, 'airdata-pagination-set', 'Pagination', 'componentSet');
     } else {
       const paginationVariants = [];
       let pIdx = 0;
       for (const def of paginationVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(36, 36);
+        const c = await buildPaginationVariant(def, pIdx);
         c.x = 40 + pIdx * 140;
         c.y = 80;
-        setupAutoLayout(c, 'HORIZONTAL', 0, 0, 0, 'CENTER');
-        bindCornerRadius(c, radiusMdVar, 6);
-
-        if (def.itemType === 'current') {
-          bindFillColor(c, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
-          c.strokeWeight = 1;
-          bindStrokeColor(c, actionPrimaryVar);
-        } else if (def.state === 'hover') {
-          bindFillColor(c, surfaceSubtleVar, { r: 0.95, g: 0.96, b: 0.98 });
-          c.strokeWeight = 1;
-          bindStrokeColor(c, borderDefaultVar);
-        } else if (def.itemType === 'ellipsis') {
-          c.fills = [];
-        } else {
-          c.fills = [];
-          c.strokeWeight = 1;
-          bindStrokeColor(c, def.state === 'disabled' ? borderSubtleVar : borderDefaultVar);
-        }
-
-        if (def.text) {
-          const t = await safeCreateText(c, {
-            name: 'PageNumber',
-            characters: def.text,
-            fontSize: 14,
-            fontName: def.itemType === 'current' ? resolvedSemiboldFont : resolvedLabelFont,
-            textStyle: textStyleMap.get('Typography / Label / Md')
-          });
-          if (t) {
-            t.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(t, def.itemType === 'current' ? textOnBrandVar : textPrimaryVar);
-          }
-        } else if (def.icon && typeof figma.createNodeFromSvg === 'function') {
-          try {
-            const svgStr = def.icon === 'left'
-              ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12l-4-4 4-4"/></svg>'
-              : '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l4-4-4-4"/></svg>';
-            const iconSvg = figma.createNodeFromSvg(svgStr);
-            if (iconSvg && iconSvg.children) {
-              const iconWrap = figma.createFrame();
-              iconWrap.name = def.icon === 'left' ? 'PrevIcon' : 'NextIcon';
-              iconWrap.resize(16, 16);
-              iconWrap.fills = [];
-              for (const ch of [...iconSvg.children]) {
-                iconWrap.appendChild(ch);
-                bindStrokeColor(ch, def.state === 'disabled' ? textSubtleVar : textPrimaryVar);
-                if (def.state === 'disabled') ch.opacity = 0.4;
-              }
-              iconSvg.remove();
-              c.appendChild(iconWrap);
-            }
-          } catch (e) {}
-        }
-
-        setAirdataOwnership(c, 'airdata-pagination-' + pIdx, def.name, 'variant');
         paginationVariants.push(c);
         pIdx++;
       }
@@ -19446,6 +19661,57 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'Side=right, Align=center', side: 'right', align: 'center' }
     ];
 
+    async function buildTooltipVariant(def, ttIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(320, 60);
+      setupAutoLayout(c, 'VERTICAL', 0, 0, 0, 'CENTER');
+      c.fills = [];
+
+      const bubble = figma.createFrame();
+      bubble.name = 'TooltipBubble';
+      setupAutoLayout(bubble, 'HORIZONTAL', 10, 6, 6, 'CENTER');
+      bindFillColor(bubble, surfaceInverseVar, { r: 0.06, g: 0.09, b: 0.16 });
+      bindCornerRadius(bubble, radiusSmVar, 4);
+
+      const txt = await safeCreateText(bubble, {
+        name: 'ContentText',
+        characters: 'Flight status: Enroute on schedule',
+        fontSize: 12,
+        fontName: resolvedBodyFont,
+        textStyle: textStyleMap.get('Typography / Caption')
+      });
+      if (txt) {
+        txt.textAutoResize = 'WIDTH_AND_HEIGHT';
+        bindFillColor(txt, textOnBrandVar, { r: 1, g: 1, b: 1 });
+      }
+
+      const arrow = figma.createFrame();
+      arrow.name = 'Arrow';
+      arrow.resize(8, 5);
+      bindFillColor(arrow, surfaceInverseVar, { r: 0.06, g: 0.09, b: 0.16 });
+
+      if (def.side === 'top') {
+        c.appendChild(bubble);
+        c.appendChild(arrow);
+      } else if (def.side === 'bottom') {
+        c.appendChild(arrow);
+        c.appendChild(bubble);
+      } else {
+        setupAutoLayout(c, 'HORIZONTAL', 0, 0, 0, 'CENTER');
+        if (def.side === 'left') {
+          c.appendChild(bubble);
+          c.appendChild(arrow);
+        } else {
+          c.appendChild(arrow);
+          c.appendChild(bubble);
+        }
+      }
+
+      setAirdataOwnership(c, 'airdata-tooltip-' + ttIdx, def.name, 'variant');
+      return c;
+    }
+
     let tooltipSet = findExistingNavSet('Tooltip');
     if (tooltipSet) {
       stats.componentSetsReconciled++;
@@ -19457,70 +19723,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof tooltipSet.resize === 'function') {
         tooltipSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Tooltip.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Tooltip.height);
       }
-      if (tooltipSet.children) {
-        let ttIdx = 0;
-        for (const def of tooltipVariantsDefs) {
-          const v = tooltipSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + (ttIdx % 2) * 380;
-            v.y = 50 + Math.floor(ttIdx / 2) * 110;
-          }
-          ttIdx++;
+      let ttIdx = 0;
+      for (const def of tooltipVariantsDefs) {
+        let v = tooltipSet.children ? tooltipSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildTooltipVariant(def, ttIdx);
+          tooltipSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + (ttIdx % 2) * 380;
+        v.y = 50 + Math.floor(ttIdx / 2) * 110;
+        setAirdataOwnership(v, 'airdata-tooltip-' + ttIdx, def.name, 'variant');
+        ttIdx++;
       }
+      setAirdataOwnership(tooltipSet, 'airdata-tooltip-set', 'Tooltip', 'componentSet');
     } else {
       const tooltipVariants = [];
       let ttIdx = 0;
       for (const def of tooltipVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(320, 60);
+        const c = await buildTooltipVariant(def, ttIdx);
         c.x = 40 + (ttIdx % 2) * 380;
         c.y = 50 + Math.floor(ttIdx / 2) * 110;
-        setupAutoLayout(c, 'VERTICAL', 0, 0, 0, 'CENTER');
-        c.fills = [];
-
-        const bubble = figma.createFrame();
-        bubble.name = 'TooltipBubble';
-        setupAutoLayout(bubble, 'HORIZONTAL', 10, 6, 6, 'CENTER');
-        bindFillColor(bubble, surfaceInverseVar, { r: 0.06, g: 0.09, b: 0.16 });
-        bindCornerRadius(bubble, radiusSmVar, 4);
-
-        const txt = await safeCreateText(bubble, {
-          name: 'ContentText',
-          characters: 'Flight status: Enroute on schedule',
-          fontSize: 12,
-          fontName: resolvedBodyFont,
-          textStyle: textStyleMap.get('Typography / Caption')
-        });
-        if (txt) {
-          txt.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(txt, textOnBrandVar, { r: 1, g: 1, b: 1 });
-        }
-
-        const arrow = figma.createFrame();
-        arrow.name = 'Arrow';
-        arrow.resize(8, 5);
-        bindFillColor(arrow, surfaceInverseVar, { r: 0.06, g: 0.09, b: 0.16 });
-
-        if (def.side === 'top') {
-          c.appendChild(bubble);
-          c.appendChild(arrow);
-        } else if (def.side === 'bottom') {
-          c.appendChild(arrow);
-          c.appendChild(bubble);
-        } else {
-          setupAutoLayout(c, 'HORIZONTAL', 0, 0, 0, 'CENTER');
-          if (def.side === 'left') {
-            c.appendChild(bubble);
-            c.appendChild(arrow);
-          } else {
-            c.appendChild(arrow);
-            c.appendChild(bubble);
-          }
-        }
-
-        setAirdataOwnership(c, 'airdata-tooltip-' + ttIdx, def.name, 'variant');
         tooltipVariants.push(c);
         ttIdx++;
       }
@@ -19555,6 +19778,44 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'Side=left, Align=start', side: 'left', align: 'start' }
     ];
 
+    async function buildPopoverVariant(def, popIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(260, 110);
+      setupAutoLayout(c, 'VERTICAL', 16, 14, 8, 'MIN');
+      bindFillColor(c, surfaceDefaultVar, { r: 1, g: 1, b: 1 });
+      c.strokeWeight = 1;
+      bindStrokeColor(c, borderDefaultVar);
+      bindCornerRadius(c, radiusMdVar, 6);
+
+      const heading = await safeCreateText(c, {
+        name: 'PopoverTitle',
+        characters: 'Waypoint Details',
+        fontSize: 14,
+        fontName: resolvedSemiboldFont,
+        textStyle: textStyleMap.get('Typography / Label / Md')
+      });
+      if (heading) {
+        heading.textAutoResize = 'WIDTH_AND_HEIGHT';
+        bindFillColor(heading, textPrimaryVar);
+      }
+
+      const body = await safeCreateText(c, {
+        name: 'PopoverBody',
+        characters: 'Coordinates: 10.82° N, 106.66° E\nAltitude: FL330',
+        fontSize: 12,
+        fontName: resolvedBodyFont,
+        textStyle: textStyleMap.get('Typography / Body / Sm')
+      });
+      if (body) {
+        body.textAutoResize = 'WIDTH_AND_HEIGHT';
+        bindFillColor(body, textSecondaryVar);
+      }
+
+      setAirdataOwnership(c, 'airdata-popover-' + popIdx, def.name, 'variant');
+      return c;
+    }
+
     let popoverSet = findExistingNavSet('Popover');
     if (popoverSet) {
       stats.componentSetsReconciled++;
@@ -19566,57 +19827,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof popoverSet.resize === 'function') {
         popoverSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Popover.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Popover.height);
       }
-      if (popoverSet.children) {
-        let popIdx = 0;
-        for (const def of popoverVariantsDefs) {
-          const v = popoverSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + (popIdx % 2) * 480;
-            v.y = 50 + Math.floor(popIdx / 2) * 120;
-          }
-          popIdx++;
+      let popIdx = 0;
+      for (const def of popoverVariantsDefs) {
+        let v = popoverSet.children ? popoverSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildPopoverVariant(def, popIdx);
+          popoverSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + (popIdx % 2) * 480;
+        v.y = 50 + Math.floor(popIdx / 2) * 120;
+        setAirdataOwnership(v, 'airdata-popover-' + popIdx, def.name, 'variant');
+        popIdx++;
       }
+      setAirdataOwnership(popoverSet, 'airdata-popover-set', 'Popover', 'componentSet');
     } else {
       const popoverVariants = [];
       let popIdx = 0;
       for (const def of popoverVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(260, 110);
+        const c = await buildPopoverVariant(def, popIdx);
         c.x = 40 + (popIdx % 2) * 480;
         c.y = 50 + Math.floor(popIdx / 2) * 120;
-        setupAutoLayout(c, 'VERTICAL', 16, 14, 8, 'MIN');
-        bindFillColor(c, surfaceDefaultVar, { r: 1, g: 1, b: 1 });
-        c.strokeWeight = 1;
-        bindStrokeColor(c, borderDefaultVar);
-        bindCornerRadius(c, radiusMdVar, 6);
-
-        const heading = await safeCreateText(c, {
-          name: 'PopoverTitle',
-          characters: 'Waypoint Details',
-          fontSize: 14,
-          fontName: resolvedSemiboldFont,
-          textStyle: textStyleMap.get('Typography / Label / Md')
-        });
-        if (heading) {
-          heading.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(heading, textPrimaryVar);
-        }
-
-        const body = await safeCreateText(c, {
-          name: 'PopoverBody',
-          characters: 'Coordinates: 10.82° N, 106.66° E\nAltitude: FL330',
-          fontSize: 12,
-          fontName: resolvedBodyFont,
-          textStyle: textStyleMap.get('Typography / Body / Sm')
-        });
-        if (body) {
-          body.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(body, textSecondaryVar);
-        }
-
-        setAirdataOwnership(c, 'airdata-popover-' + popIdx, def.name, 'variant');
         popoverVariants.push(c);
         popIdx++;
       }
@@ -19657,6 +19888,94 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'ItemType=label, ItemState=default, Destructive=false', itemType: 'label', state: 'default', destructive: false, label: 'NAVIGATION ACTIONS' }
     ];
 
+    async function buildMenuVariant(def, mIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(def.itemType === 'separator' ? 220 : 240, def.itemType === 'separator' ? 12 : 36);
+
+      if (def.itemType === 'separator') {
+        setupAutoLayout(c, 'HORIZONTAL', 0, 5, 0, 'CENTER');
+        c.fills = [];
+        const line = figma.createFrame();
+        line.name = 'SeparatorLine';
+        line.resize(220, 1);
+        bindFillColor(line, borderSubtleVar, { r: 0.9, g: 0.92, b: 0.95 });
+        c.appendChild(line);
+      } else if (def.itemType === 'label') {
+        setupAutoLayout(c, 'HORIZONTAL', 12, 6, 0, 'CENTER');
+        c.fills = [];
+        const lbl = await safeCreateText(c, {
+          name: 'MenuSectionLabel',
+          characters: def.label,
+          fontSize: 11,
+          fontName: resolvedSemiboldFont,
+          textStyle: textStyleMap.get('Typography / Label / Sm')
+        });
+        if (lbl) {
+          lbl.textAutoResize = 'WIDTH_AND_HEIGHT';
+          bindFillColor(lbl, textSubtleVar, { r: 0.45, g: 0.52, b: 0.62 });
+        }
+      } else {
+        setupAutoLayout(c, 'HORIZONTAL', 12, 8, 8, 'CENTER');
+        bindCornerRadius(c, radiusSmVar, 4);
+
+        if (def.state === 'hover' && def.destructive) {
+          bindFillColor(c, errorSurfaceVar, { r: 1, g: 0.94, b: 0.95 });
+        } else if (def.state === 'hover' || def.state === 'focus') {
+          bindFillColor(c, surfaceSubtleVar, { r: 0.95, g: 0.96, b: 0.98 });
+          if (def.state === 'focus') {
+            c.strokeWeight = 1.5;
+            bindStrokeColor(c, focusVar);
+          }
+        } else {
+          c.fills = [];
+        }
+
+        if (def.iconName) {
+          const iconStroke = def.destructive ? errorTextVar : (def.state === 'disabled' ? textSubtleVar : textSecondaryVar);
+          const inst = attachIcon(c, def.iconName, 16, 16, iconStroke);
+          if (def.state === 'disabled' && inst) inst.opacity = 0.4;
+        }
+
+        const txt = await safeCreateText(c, {
+          name: 'ItemLabel',
+          characters: def.label,
+          fontSize: 13,
+          fontName: resolvedBodyFont,
+          textStyle: textStyleMap.get('Typography / Body / Sm')
+        });
+        if (txt) {
+          txt.textAutoResize = 'WIDTH_AND_HEIGHT';
+          if (def.destructive) {
+            bindFillColor(txt, errorTextVar, { r: 0.62, g: 0.07, b: 0.22 });
+          } else if (def.state === 'disabled') {
+            bindFillColor(txt, textSubtleVar, { r: 0.58, g: 0.64, b: 0.72 });
+            txt.opacity = 0.4;
+          } else {
+            bindFillColor(txt, textPrimaryVar);
+          }
+        }
+
+        if (def.shortcut) {
+          const sc = await safeCreateText(c, {
+            name: 'Shortcut',
+            characters: def.shortcut,
+            fontSize: 12,
+            fontName: resolvedMonoFont,
+            textStyle: textStyleMap.get('Typography / Caption')
+          });
+          if (sc) {
+            sc.textAutoResize = 'WIDTH_AND_HEIGHT';
+            bindFillColor(sc, textSubtleVar);
+            if (def.state === 'disabled') sc.opacity = 0.4;
+          }
+        }
+      }
+
+      setAirdataOwnership(c, 'airdata-menu-' + mIdx, def.name, 'variant');
+      return c;
+    }
+
     let menuSet = findExistingNavSet('Menu');
     if (menuSet) {
       stats.componentSetsReconciled++;
@@ -19668,107 +19987,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof menuSet.resize === 'function') {
         menuSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Menu.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Menu.height);
       }
-      if (menuSet.children) {
-        let mIdx = 0;
-        for (const def of menuVariantsDefs) {
-          const v = menuSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + (mIdx % 2) * 440;
-            v.y = 40 + Math.floor(mIdx / 2) * 60;
-          }
-          mIdx++;
+      let mIdx = 0;
+      for (const def of menuVariantsDefs) {
+        let v = menuSet.children ? menuSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildMenuVariant(def, mIdx);
+          menuSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + (mIdx % 2) * 440;
+        v.y = 40 + Math.floor(mIdx / 2) * 60;
+        setAirdataOwnership(v, 'airdata-menu-' + mIdx, def.name, 'variant');
+        mIdx++;
       }
+      setAirdataOwnership(menuSet, 'airdata-menu-set', 'Menu', 'componentSet');
     } else {
       const menuVariants = [];
       let mIdx = 0;
       for (const def of menuVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(def.itemType === 'separator' ? 220 : 240, def.itemType === 'separator' ? 12 : 36);
+        const c = await buildMenuVariant(def, mIdx);
         c.x = 40 + (mIdx % 2) * 440;
         c.y = 40 + Math.floor(mIdx / 2) * 60;
-
-        if (def.itemType === 'separator') {
-          setupAutoLayout(c, 'HORIZONTAL', 0, 5, 0, 'CENTER');
-          c.fills = [];
-          const line = figma.createFrame();
-          line.name = 'SeparatorLine';
-          line.resize(220, 1);
-          bindFillColor(line, borderSubtleVar, { r: 0.9, g: 0.92, b: 0.95 });
-          c.appendChild(line);
-        } else if (def.itemType === 'label') {
-          setupAutoLayout(c, 'HORIZONTAL', 12, 6, 0, 'CENTER');
-          c.fills = [];
-          const lbl = await safeCreateText(c, {
-            name: 'MenuSectionLabel',
-            characters: def.label,
-            fontSize: 11,
-            fontName: resolvedSemiboldFont,
-            textStyle: textStyleMap.get('Typography / Label / Sm')
-          });
-          if (lbl) {
-            lbl.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(lbl, textSubtleVar, { r: 0.45, g: 0.52, b: 0.62 });
-          }
-        } else {
-          setupAutoLayout(c, 'HORIZONTAL', 12, 8, 8, 'CENTER');
-          bindCornerRadius(c, radiusSmVar, 4);
-
-          if (def.state === 'hover' && def.destructive) {
-            bindFillColor(c, errorSurfaceVar, { r: 1, g: 0.94, b: 0.95 });
-          } else if (def.state === 'hover' || def.state === 'focus') {
-            bindFillColor(c, surfaceSubtleVar, { r: 0.95, g: 0.96, b: 0.98 });
-            if (def.state === 'focus') {
-              c.strokeWeight = 1.5;
-              bindStrokeColor(c, focusVar);
-            }
-          } else {
-            c.fills = [];
-          }
-
-          if (def.iconName) {
-            const iconStroke = def.destructive ? errorTextVar : (def.state === 'disabled' ? textSubtleVar : textSecondaryVar);
-            const inst = attachIcon(c, def.iconName, 16, 16, iconStroke);
-            if (def.state === 'disabled' && inst) inst.opacity = 0.4;
-          }
-
-          const txt = await safeCreateText(c, {
-            name: 'ItemLabel',
-            characters: def.label,
-            fontSize: 13,
-            fontName: resolvedBodyFont,
-            textStyle: textStyleMap.get('Typography / Body / Sm')
-          });
-          if (txt) {
-            txt.textAutoResize = 'WIDTH_AND_HEIGHT';
-            if (def.destructive) {
-              bindFillColor(txt, errorTextVar, { r: 0.62, g: 0.07, b: 0.22 });
-            } else if (def.state === 'disabled') {
-              bindFillColor(txt, textSubtleVar, { r: 0.58, g: 0.64, b: 0.72 });
-              txt.opacity = 0.4;
-            } else {
-              bindFillColor(txt, textPrimaryVar);
-            }
-          }
-
-          if (def.shortcut) {
-            const sc = await safeCreateText(c, {
-              name: 'Shortcut',
-              characters: def.shortcut,
-              fontSize: 12,
-              fontName: resolvedMonoFont,
-              textStyle: textStyleMap.get('Typography / Caption')
-            });
-            if (sc) {
-              sc.textAutoResize = 'WIDTH_AND_HEIGHT';
-              bindFillColor(sc, textSubtleVar);
-              if (def.state === 'disabled') sc.opacity = 0.4;
-            }
-          }
-        }
-
-        setAirdataOwnership(c, 'airdata-menu-' + mIdx, def.name, 'variant');
         menuVariants.push(c);
         mIdx++;
       }
@@ -19811,6 +20050,124 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'HasHeader=false, HasDescription=true, HasFooter=false', hasHeader: false, hasDescription: true, hasFooter: false }
     ];
 
+    async function buildDialogVariant(def, dIdx) {
+      const c = figma.createComponent();
+      c.name = def.name;
+      c.resize(440, 280);
+      setupAutoLayout(c, 'VERTICAL', 20, 18, 12, 'MIN');
+      bindFillColor(c, surfaceDefaultVar, { r: 1, g: 1, b: 1 });
+      c.strokeWeight = 1;
+      bindStrokeColor(c, borderDefaultVar);
+      bindCornerRadius(c, radiusLgVar, 8);
+
+      if (def.hasHeader) {
+        const hdr = figma.createFrame();
+        hdr.name = 'DialogHeader';
+        hdr.resize(400, 28);
+        setupAutoLayout(hdr, 'HORIZONTAL', 0, 0, 8, 'CENTER');
+        hdr.fills = [];
+
+        const title = await safeCreateText(hdr, {
+          name: 'TitleText',
+          characters: 'Update Waypoint Coordinate',
+          fontSize: 16,
+          fontName: resolvedSemiboldFont,
+          textStyle: textStyleMap.get('Typography / Heading / Lg')
+        });
+        if (title) {
+          title.textAutoResize = 'WIDTH_AND_HEIGHT';
+          bindFillColor(title, textPrimaryVar);
+        }
+
+        attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
+        c.appendChild(hdr);
+      }
+
+      if (def.hasDescription) {
+        const desc = await safeCreateText(c, {
+          name: 'DescriptionText',
+          characters: 'Adjusting coordinates will re-sequence downstream navigation points.',
+          fontSize: 13,
+          fontName: resolvedBodyFont,
+          textStyle: textStyleMap.get('Typography / Body / Md')
+        });
+        if (desc) {
+          desc.textAutoResize = 'WIDTH_AND_HEIGHT';
+          bindFillColor(desc, textSecondaryVar);
+        }
+      }
+
+      const bodyBox = figma.createFrame();
+      bodyBox.name = 'DialogBody';
+      bodyBox.resize(400, 48);
+      setupAutoLayout(bodyBox, 'HORIZONTAL', 12, 10, 8, 'CENTER');
+      bindFillColor(bodyBox, surfaceSubtleVar, { r: 0.96, g: 0.97, b: 0.98 });
+      bindCornerRadius(bodyBox, radiusMdVar, 6);
+
+      const bodyTxt = await safeCreateText(bodyBox, {
+        name: 'CoordinateValue',
+        characters: 'Waypoint: ALWAY [10.8231° N, 106.6297° E]',
+        fontSize: 13,
+        fontName: resolvedMonoFont
+      });
+      if (bodyTxt) {
+        bodyTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
+        bindFillColor(bodyTxt, textPrimaryVar);
+      }
+      c.appendChild(bodyBox);
+
+      if (def.hasFooter) {
+        const ftr = figma.createFrame();
+        ftr.name = 'DialogFooter';
+        ftr.resize(400, 36);
+        setupAutoLayout(ftr, 'HORIZONTAL', 0, 0, 10, 'MAX');
+        ftr.fills = [];
+
+        const cancelBtn = figma.createFrame();
+        cancelBtn.name = 'CancelButton';
+        cancelBtn.resize(80, 32);
+        setupAutoLayout(cancelBtn, 'HORIZONTAL', 12, 6, 0, 'CENTER');
+        bindCornerRadius(cancelBtn, radiusMdVar, 6);
+        cancelBtn.strokeWeight = 1;
+        bindStrokeColor(cancelBtn, borderDefaultVar);
+        cancelBtn.fills = [];
+        const cancelTxt = await safeCreateText(cancelBtn, {
+          name: 'CancelLabel',
+          characters: 'Cancel',
+          fontSize: 13,
+          fontName: resolvedLabelFont
+        });
+        if (cancelTxt) {
+          cancelTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
+          bindFillColor(cancelTxt, textSecondaryVar);
+        }
+        ftr.appendChild(cancelBtn);
+
+        const saveBtn = figma.createFrame();
+        saveBtn.name = 'SaveButton';
+        saveBtn.resize(110, 32);
+        setupAutoLayout(saveBtn, 'HORIZONTAL', 14, 6, 0, 'CENTER');
+        bindCornerRadius(saveBtn, radiusMdVar, 6);
+        bindFillColor(saveBtn, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
+        const saveTxt = await safeCreateText(saveBtn, {
+          name: 'SaveLabel',
+          characters: 'Save Changes',
+          fontSize: 13,
+          fontName: resolvedSemiboldFont
+        });
+        if (saveTxt) {
+          saveTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
+          bindFillColor(saveTxt, textOnBrandVar);
+        }
+        ftr.appendChild(saveBtn);
+
+        c.appendChild(ftr);
+      }
+
+      setAirdataOwnership(c, 'airdata-dialog-' + dIdx, def.name, 'variant');
+      return c;
+    }
+
     let dialogSet = findExistingNavSet('Dialog');
     if (dialogSet) {
       stats.componentSetsReconciled++;
@@ -19822,137 +20179,27 @@ async function runNavOverlaysImport(progressCallback) {
       if (typeof dialogSet.resize === 'function') {
         dialogSet.resize(NAV_OVERLAYS_SECTION_LAYOUT.sets.Dialog.width, NAV_OVERLAYS_SECTION_LAYOUT.sets.Dialog.height);
       }
-      if (dialogSet.children) {
-        let dIdx = 0;
-        for (const def of dialogVariantsDefs) {
-          const v = dialogSet.children.find(c => c.name === def.name);
-          if (v) {
-            v.x = 40 + (dIdx % 4) * 720;
-            v.y = 50 + Math.floor(dIdx / 4) * 330;
-          }
-          dIdx++;
+      let dIdx = 0;
+      for (const def of dialogVariantsDefs) {
+        let v = dialogSet.children ? dialogSet.children.find(c => c.name === def.name) : null;
+        if (!v) {
+          v = await buildDialogVariant(def, dIdx);
+          dialogSet.appendChild(v);
+          stats.variantsCreated++;
         }
+        v.x = 40 + (dIdx % 4) * 720;
+        v.y = 50 + Math.floor(dIdx / 4) * 330;
+        setAirdataOwnership(v, 'airdata-dialog-' + dIdx, def.name, 'variant');
+        dIdx++;
       }
+      setAirdataOwnership(dialogSet, 'airdata-dialog-set', 'Dialog', 'componentSet');
     } else {
       const dialogVariants = [];
       let dIdx = 0;
       for (const def of dialogVariantsDefs) {
-        const c = figma.createComponent();
-        c.name = def.name;
-        c.resize(440, 280);
+        const c = await buildDialogVariant(def, dIdx);
         c.x = 40 + (dIdx % 4) * 720;
         c.y = 50 + Math.floor(dIdx / 4) * 330;
-        setupAutoLayout(c, 'VERTICAL', 20, 18, 12, 'MIN');
-        bindFillColor(c, surfaceDefaultVar, { r: 1, g: 1, b: 1 });
-        c.strokeWeight = 1;
-        bindStrokeColor(c, borderDefaultVar);
-        bindCornerRadius(c, radiusLgVar, 8);
-
-        if (def.hasHeader) {
-          const hdr = figma.createFrame();
-          hdr.name = 'DialogHeader';
-          hdr.resize(400, 28);
-          setupAutoLayout(hdr, 'HORIZONTAL', 0, 0, 8, 'CENTER');
-          hdr.fills = [];
-
-          const title = await safeCreateText(hdr, {
-            name: 'TitleText',
-            characters: 'Update Waypoint Coordinate',
-            fontSize: 16,
-            fontName: resolvedSemiboldFont,
-            textStyle: textStyleMap.get('Typography / Heading / Lg')
-          });
-          if (title) {
-            title.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(title, textPrimaryVar);
-          }
-
-          attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
-          c.appendChild(hdr);
-        }
-
-        if (def.hasDescription) {
-          const desc = await safeCreateText(c, {
-            name: 'DescriptionText',
-            characters: 'Adjusting coordinates will re-sequence downstream navigation points.',
-            fontSize: 13,
-            fontName: resolvedBodyFont,
-            textStyle: textStyleMap.get('Typography / Body / Md')
-          });
-          if (desc) {
-            desc.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(desc, textSecondaryVar);
-          }
-        }
-
-        const bodyBox = figma.createFrame();
-        bodyBox.name = 'DialogBody';
-        bodyBox.resize(400, 48);
-        setupAutoLayout(bodyBox, 'HORIZONTAL', 12, 10, 8, 'CENTER');
-        bindFillColor(bodyBox, surfaceSubtleVar, { r: 0.96, g: 0.97, b: 0.98 });
-        bindCornerRadius(bodyBox, radiusMdVar, 6);
-
-        const bodyTxt = await safeCreateText(bodyBox, {
-          name: 'CoordinateValue',
-          characters: 'Waypoint: ALWAY [10.8231° N, 106.6297° E]',
-          fontSize: 13,
-          fontName: resolvedMonoFont
-        });
-        if (bodyTxt) {
-          bodyTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(bodyTxt, textPrimaryVar);
-        }
-        c.appendChild(bodyBox);
-
-        if (def.hasFooter) {
-          const ftr = figma.createFrame();
-          ftr.name = 'DialogFooter';
-          ftr.resize(400, 36);
-          setupAutoLayout(ftr, 'HORIZONTAL', 0, 0, 10, 'MAX');
-          ftr.fills = [];
-
-          const cancelBtn = figma.createFrame();
-          cancelBtn.name = 'CancelButton';
-          cancelBtn.resize(80, 32);
-          setupAutoLayout(cancelBtn, 'HORIZONTAL', 12, 6, 0, 'CENTER');
-          bindCornerRadius(cancelBtn, radiusMdVar, 6);
-          cancelBtn.strokeWeight = 1;
-          bindStrokeColor(cancelBtn, borderDefaultVar);
-          cancelBtn.fills = [];
-          const cancelTxt = await safeCreateText(cancelBtn, {
-            name: 'CancelLabel',
-            characters: 'Cancel',
-            fontSize: 13,
-            fontName: resolvedLabelFont
-          });
-          if (cancelTxt) {
-            cancelTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(cancelTxt, textSecondaryVar);
-          }
-          ftr.appendChild(cancelBtn);
-
-          const saveBtn = figma.createFrame();
-          saveBtn.name = 'SaveButton';
-          saveBtn.resize(110, 32);
-          setupAutoLayout(saveBtn, 'HORIZONTAL', 14, 6, 0, 'CENTER');
-          bindCornerRadius(saveBtn, radiusMdVar, 6);
-          bindFillColor(saveBtn, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
-          const saveTxt = await safeCreateText(saveBtn, {
-            name: 'SaveLabel',
-            characters: 'Save Changes',
-            fontSize: 13,
-            fontName: resolvedSemiboldFont
-          });
-          if (saveTxt) {
-            saveTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(saveTxt, textOnBrandVar);
-          }
-          ftr.appendChild(saveBtn);
-
-          c.appendChild(ftr);
-        }
-
-        setAirdataOwnership(c, 'airdata-dialog-' + dIdx, def.name, 'variant');
         dialogVariants.push(c);
         dIdx++;
       }
