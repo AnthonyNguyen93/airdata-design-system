@@ -251,8 +251,33 @@ const PLUGIN_DATA_KEYS = {
   FIGMA_NAME: 'figmaName',
   KIND: 'kind',
   FINGERPRINT: 'fingerprint',
-  VERSION: 'version'
+  VERSION: 'version',
+  PHASE: 'phase',
+  CATEGORY: 'category'
 };
+
+/**
+ * Strict and safe wrappers around Figma pluginData APIs.
+ * Ensures the 'key' argument is always a validated non-empty string,
+ * preventing Figma runtime validation crashes.
+ */
+function safeGetPluginData(node, key) {
+  if (!node || typeof node.getPluginData !== 'function') return '';
+  if (typeof key !== 'string' || key.trim() === '') return '';
+  try {
+    return node.getPluginData(key) || '';
+  } catch (err) {
+    return '';
+  }
+}
+
+function safeSetPluginData(node, key, value) {
+  if (!node || typeof node.setPluginData !== 'function') return;
+  if (typeof key !== 'string' || key.trim() === '') return;
+  try {
+    node.setPluginData(key, String(value != null ? value : ''));
+  } catch (err) {}
+}
 
 /**
  * Ordered style candidate mapping for standard numerical weights.
@@ -537,18 +562,20 @@ async function getExistingEffectStyles() {
  * Ownership checking helper.
  */
 function isAirdataManaged(obj) {
-  if (!obj || typeof obj.getPluginData !== 'function') return false;
-  return obj.getPluginData(PLUGIN_DATA_KEYS.MANAGED) === 'true';
+  return safeGetPluginData(obj, PLUGIN_DATA_KEYS.MANAGED) === 'true';
 }
 
-function setAirdataOwnership(obj, sourceId, figmaName, kind) {
-  if (!obj || typeof obj.setPluginData !== 'function') return;
-  obj.setPluginData(PLUGIN_DATA_KEYS.MANAGED, 'true');
-  obj.setPluginData(PLUGIN_DATA_KEYS.SOURCE_ID, sourceId || '');
-  obj.setPluginData(PLUGIN_DATA_KEYS.FIGMA_NAME, figmaName || '');
-  obj.setPluginData(PLUGIN_DATA_KEYS.KIND, kind || '');
-  obj.setPluginData(PLUGIN_DATA_KEYS.FINGERPRINT, MANIFEST_METADATA.sourceFingerprint);
-  obj.setPluginData(PLUGIN_DATA_KEYS.VERSION, MANIFEST_METADATA.version);
+function setAirdataOwnership(obj, sourceId, figmaName, kind, phase) {
+  if (!obj) return;
+  safeSetPluginData(obj, PLUGIN_DATA_KEYS.MANAGED, 'true');
+  safeSetPluginData(obj, PLUGIN_DATA_KEYS.SOURCE_ID, sourceId || '');
+  safeSetPluginData(obj, PLUGIN_DATA_KEYS.FIGMA_NAME, figmaName || '');
+  safeSetPluginData(obj, PLUGIN_DATA_KEYS.KIND, kind || '');
+  safeSetPluginData(obj, PLUGIN_DATA_KEYS.FINGERPRINT, MANIFEST_METADATA.sourceFingerprint);
+  safeSetPluginData(obj, PLUGIN_DATA_KEYS.VERSION, MANIFEST_METADATA.version);
+  if (phase) {
+    safeSetPluginData(obj, PLUGIN_DATA_KEYS.PHASE, phase);
+  }
 }
 
 /**
@@ -1120,50 +1147,74 @@ const NAV_OVERLAYS_VARIANT_NAMES = new Set([
 ]);
 
 function cleanupNavOverlaysOrphans(targetPage, navSection) {
-  const recoveryLog = [];
-  if (!targetPage || !targetPage.children) return recoveryLog;
+  const result = {
+    removed: [],
+    unresolved: []
+  };
+  if (!targetPage || !targetPage.children) return result;
 
   const candidates = [...targetPage.children];
   if (navSection && navSection.children) {
-    candidates.push(...navSection.children);
+    for (const child of navSection.children) {
+      if (!candidates.includes(child)) {
+        candidates.push(child);
+      }
+    }
   }
 
   for (const node of candidates) {
     if (!node || node.removed) continue;
     if (node.type === 'SECTION' || node.type === 'COMPONENT_SET') continue;
 
-    // Check for loose orphan text node from aborted import
+    const isLoose = node.parent === targetPage || node.parent === navSection;
+    if (!isLoose) continue;
+
+    // Determine if the node is provably owned by Airdata pluginData
+    const isManaged = isAirdataManaged(node);
+    const sourceId = safeGetPluginData(node, PLUGIN_DATA_KEYS.SOURCE_ID);
+    const phase = safeGetPluginData(node, PLUGIN_DATA_KEYS.PHASE);
+    const isProvablyOwned = isManaged || (sourceId && sourceId.indexOf('airdata-') === 0) || phase === '06B.2B';
+
+    // 1. Text node check
     if (node.type === 'TEXT') {
-      const isLoose = node.parent === targetPage || node.parent === navSection;
-      if (isLoose) {
-        const isEmptyOrLabel = node.characters === '' || node.name === 'ItemLabel' || node.name === 'Text';
-        const hasPhaseData = typeof node.getPluginData === 'function' && node.getPluginData(PLUGIN_DATA_KEYS.PHASE) === '06B.2B';
-        if (hasPhaseData || isEmptyOrLabel) {
-          try {
-            recoveryLog.push('Removed orphan text node: "' + node.name + '" (' + node.id + ')');
-            node.remove();
-          } catch (e) {}
-        }
+      const looksLikeOrphan = node.characters === '' || node.name === 'ItemLabel' || node.name === 'Text';
+      if (isProvablyOwned) {
+        try {
+          result.removed.push('Removed provably plugin-owned orphan text node: "' + node.name + '" (' + node.id + ')');
+          node.remove();
+        } catch (e) {}
+      } else if (looksLikeOrphan) {
+        // Generic name or empty text is NOT sufficient proof of ownership; preserve for manual review
+        result.unresolved.push({
+          id: node.id,
+          name: node.name,
+          type: node.type,
+          reason: 'Unmarked text node lacks pluginData ownership metadata; preserved for manual review.'
+        });
       }
     }
 
-    // Check for loose uncombined component from aborted import
+    // 2. Component variant check
     if (node.type === 'COMPONENT') {
-      const isLoose = node.parent === targetPage || node.parent === navSection;
-      if (isLoose) {
-        const isNavVariant = NAV_OVERLAYS_VARIANT_NAMES.has(node.name);
-        const hasPhaseData = typeof node.getPluginData === 'function' && node.getPluginData(PLUGIN_DATA_KEYS.PHASE) === '06B.2B';
-        if (isNavVariant || hasPhaseData) {
-          try {
-            recoveryLog.push('Removed orphan uncombined variant: "' + node.name + '" (' + node.id + ')');
-            node.remove();
-          } catch (e) {}
-        }
+      const isNavVariant = NAV_OVERLAYS_VARIANT_NAMES.has(node.name);
+      if (isProvablyOwned) {
+        try {
+          result.removed.push('Removed provably plugin-owned orphan uncombined variant: "' + node.name + '" (' + node.id + ')');
+          node.remove();
+        } catch (e) {}
+      } else if (isNavVariant) {
+        // An unmarked variant-like name is NOT sufficient proof of ownership; preserve for manual review
+        result.unresolved.push({
+          id: node.id,
+          name: node.name,
+          type: node.type,
+          reason: 'Unmarked component with variant-like name lacks pluginData ownership metadata; preserved for manual review.'
+        });
       }
     }
   }
 
-  return recoveryLog;
+  return result;
 }
 
 async function reconcileNavOverlaysSectionHierarchy(optionalPage) {
@@ -6001,8 +6052,18 @@ async function runNavOverlaysImport(progressCallback) {
   navSection.fills = [{ type: 'SOLID', color: { r: 0.98, g: 0.98, b: 0.99 } }];
   setAirdataOwnership(navSection, NAV_OVERLAYS_SECTION_LAYOUT.sectionSourceId, NAV_OVERLAYS_SECTION_LAYOUT.sectionName, 'section');
 
-  // Clean up any unparented orphan text nodes or loose component remnants from earlier aborted runs
-  cleanupNavOverlaysOrphans(targetPage, navSection);
+  // Clean up any provably plugin-owned orphan text nodes or loose component remnants from earlier aborted runs
+  const orphanCleanup = cleanupNavOverlaysOrphans(targetPage, navSection);
+  if (orphanCleanup && orphanCleanup.removed && orphanCleanup.removed.length > 0) {
+    for (const msg of orphanCleanup.removed) {
+      console.log('[Airdata Recovery] ' + msg);
+    }
+  }
+  if (orphanCleanup && orphanCleanup.unresolved && orphanCleanup.unresolved.length > 0) {
+    for (const item of orphanCleanup.unresolved) {
+      console.warn('[Airdata Recovery] Unresolved orphan preserved: "' + item.name + '" (' + item.id + ') - ' + item.reason);
+    }
+  }
 
   await reconcileManagedMetadata();
 
@@ -6187,12 +6248,9 @@ async function runNavOverlaysImport(progressCallback) {
       textNode.fills = options.fills;
     }
 
-    if (typeof textNode.setPluginData === 'function') {
-      try {
-        textNode.setPluginData(PLUGIN_DATA_KEYS.MANAGED, 'true');
-        textNode.setPluginData(PLUGIN_DATA_KEYS.PHASE, '06B.2B');
-      } catch (e) {}
-    }
+    safeSetPluginData(textNode, PLUGIN_DATA_KEYS.MANAGED, 'true');
+    safeSetPluginData(textNode, PLUGIN_DATA_KEYS.SOURCE_ID, 'airdata-text-' + (options.name || 'item'));
+    safeSetPluginData(textNode, PLUGIN_DATA_KEYS.PHASE, '06B.2B');
 
     if (parent && typeof parent.appendChild === 'function') {
       parent.appendChild(textNode);
@@ -7722,6 +7780,10 @@ if (typeof module !== 'undefined' && module.exports) {
     NAV_OVERLAYS_SECTION_LAYOUT,
     findNavOverlaysComponentSets,
     reconcileNavOverlaysSectionHierarchy,
+    cleanupNavOverlaysOrphans,
+    safeGetPluginData,
+    safeSetPluginData,
+    isAirdataManaged,
     runNavOverlaysPreflight,
     runNavOverlaysImport,
     runNavOverlaysAudit

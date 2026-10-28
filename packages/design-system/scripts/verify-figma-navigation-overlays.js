@@ -67,12 +67,65 @@ function assert(condition, message) {
 class MockPluginDataStore {
   constructor() {
     this.data = new Map();
+    this.sharedData = new Map();
   }
   setPluginData(key, value) {
+    if (key === undefined || key === null || key === '') {
+      throw new Error("in setPluginData: Property 'key' failed validation: Required value missing");
+    }
+    if (typeof key !== 'string') {
+      throw new Error("in setPluginData: Property 'key' failed validation: Expected string");
+    }
+    if (value === undefined) {
+      throw new Error("in setPluginData: Property 'value' failed validation: Required value missing");
+    }
     this.data.set(key, String(value));
   }
   getPluginData(key) {
+    if (key === undefined || key === null || key === '') {
+      throw new Error("in getPluginData: Property 'key' failed validation: Required value missing");
+    }
+    if (typeof key !== 'string') {
+      throw new Error("in getPluginData: Property 'key' failed validation: Expected string");
+    }
     return this.data.get(key) || '';
+  }
+  getSharedPluginData(namespace, key) {
+    if (namespace === undefined || namespace === null || namespace === '') {
+      throw new Error("in getSharedPluginData: Property 'namespace' failed validation: Required value missing");
+    }
+    if (typeof namespace !== 'string') {
+      throw new Error("in getSharedPluginData: Property 'namespace' failed validation: Expected string");
+    }
+    if (key === undefined || key === null || key === '') {
+      throw new Error("in getSharedPluginData: Property 'key' failed validation: Required value missing");
+    }
+    if (typeof key !== 'string') {
+      throw new Error("in getSharedPluginData: Property 'key' failed validation: Expected string");
+    }
+    const nsMap = this.sharedData.get(namespace);
+    return nsMap ? (nsMap.get(key) || '') : '';
+  }
+  setSharedPluginData(namespace, key, value) {
+    if (namespace === undefined || namespace === null || namespace === '') {
+      throw new Error("in setSharedPluginData: Property 'namespace' failed validation: Required value missing");
+    }
+    if (typeof namespace !== 'string') {
+      throw new Error("in setSharedPluginData: Property 'namespace' failed validation: Expected string");
+    }
+    if (key === undefined || key === null || key === '') {
+      throw new Error("in setSharedPluginData: Property 'key' failed validation: Required value missing");
+    }
+    if (typeof key !== 'string') {
+      throw new Error("in setSharedPluginData: Property 'key' failed validation: Expected string");
+    }
+    if (value === undefined) {
+      throw new Error("in setSharedPluginData: Property 'value' failed validation: Required value missing");
+    }
+    if (!this.sharedData.has(namespace)) {
+      this.sharedData.set(namespace, new Map());
+    }
+    this.sharedData.get(namespace).set(key, String(value));
   }
 }
 
@@ -826,11 +879,11 @@ async function runTestSuite() {
   assert(rawTextNode.fontName.family === 'Segoe UI', 'Final text typography is Segoe UI (not Inter)');
 
   // -----------------------------------------------------------------------
-  // TEST SECTION 14: Failed Import Recovery on Polluted Canvas
+  // TEST SECTION 14: Failed Import Recovery on Polluted Canvas & Unmarked Preservation
   // -----------------------------------------------------------------------
   console.log('\n--- TEST SECTION 14: Failed Import Recovery on Polluted Canvas ---');
 
-  // Create a contaminated canvas simulating the exact partial failed import state:
+  // Create a contaminated canvas simulating real Figma Desktop failed-import state:
   const pollutedFigma = createMockFigma();
   global.figma = pollutedFigma;
   await populatePrerequisites(pollutedFigma, pluginModule);
@@ -844,18 +897,31 @@ async function runTestSuite() {
   pluginModule.setAirdataOwnership(pollutedSection, 'airdata-nav-overlays-section', 'Airdata Design System / Navigation & Overlays', 'section');
   pollutedFigma.currentPage.appendChild(pollutedSection);
 
-  // 2. Orphan loose text node at canvas root (from crashed safeCreateText)
+  // 2. Unmarked loose text node (from initial aborted run without metadata)
   await pollutedFigma.loadFontAsync({ family: 'Inter', style: 'Regular' });
-  const orphanText = pollutedFigma.createText();
-  orphanText.name = 'ItemLabel';
-  pollutedFigma.currentPage.appendChild(orphanText);
+  const unmarkedText = pollutedFigma.createText();
+  unmarkedText.name = 'ItemLabel';
+  pollutedFigma.currentPage.appendChild(unmarkedText);
 
-  // 3. Uncombined loose variant at canvas root (from crashed breadcrumb loop)
-  const orphanVariant = pollutedFigma.createComponent();
-  orphanVariant.name = 'ItemType=link, HasIcon=false, HasSeparator=true';
-  pollutedFigma.currentPage.appendChild(orphanVariant);
+  // 3. Unmarked loose component variant (from initial aborted run without metadata)
+  const unmarkedVariant = pollutedFigma.createComponent();
+  unmarkedVariant.name = 'ItemType=link, HasIcon=false, HasSeparator=true';
+  pollutedFigma.currentPage.appendChild(unmarkedVariant);
 
-  // 4. Incomplete Breadcrumb component set (only 1 variant instead of 6)
+  // 4. Provably plugin-owned orphan text node (has valid pluginData)
+  const markedOrphanText = pollutedFigma.createText();
+  markedOrphanText.name = 'ItemLabel';
+  pluginModule.safeSetPluginData(markedOrphanText, pluginModule.PLUGIN_DATA_KEYS.MANAGED, 'true');
+  pluginModule.safeSetPluginData(markedOrphanText, pluginModule.PLUGIN_DATA_KEYS.PHASE, '06B.2B');
+  pollutedFigma.currentPage.appendChild(markedOrphanText);
+
+  // 5. Provably plugin-owned loose component variant (has valid pluginData)
+  const markedOrphanVariant = pollutedFigma.createComponent();
+  markedOrphanVariant.name = 'ItemType=link, HasIcon=true, HasSeparator=true';
+  pluginModule.setAirdataOwnership(markedOrphanVariant, 'airdata-breadcrumb-1', markedOrphanVariant.name, 'variant', '06B.2B');
+  pollutedFigma.currentPage.appendChild(markedOrphanVariant);
+
+  // 6. Incomplete Breadcrumb component set inside section (only 1 variant instead of 6)
   const partialBreadcrumbSet = new MockComponentSetNode('breadcrumb_partial');
   partialBreadcrumbSet.name = 'Breadcrumb';
   pluginModule.setAirdataOwnership(partialBreadcrumbSet, 'airdata-breadcrumb-set', 'Breadcrumb', 'componentSet');
@@ -865,18 +931,23 @@ async function runTestSuite() {
   partialBreadcrumbSet.appendChild(existingVar0);
   pollutedSection.appendChild(partialBreadcrumbSet);
 
-  assert(pollutedFigma.currentPage.children.length === 13, 'Polluted canvas initially contains 13 top-level items (prerequisite sections/sets + nav section + 2 orphans)');
+  // 7. Unrelated user artwork (should remain completely untouched)
+  const userArt = new MockFrameNode('user_art_canvas');
+  userArt.name = 'User Airport Operations Chart';
+  pollutedFigma.currentPage.appendChild(userArt);
 
   // Execute recovery import on the contaminated canvas
   const recoveryImportResult = await pluginModule.runNavOverlaysImport();
-  assert(recoveryImportResult.success === true, 'runNavOverlaysImport succeeds on contaminated canvas');
+  assert(recoveryImportResult.success === true, 'runNavOverlaysImport succeeds on contaminated canvas without getPluginData validation errors');
 
-  // Verify orphan text node and loose component were cleaned up
-  const remainingOrphanText = pollutedFigma.currentPage.children.find(c => c.name === 'ItemLabel' && c.type === 'TEXT');
-  assert(remainingOrphanText === undefined, 'Orphan loose text node was safely cleaned up');
+  // Verify provably plugin-owned orphans were safely cleaned up
+  assert(!pollutedFigma.currentPage.children.includes(markedOrphanText), 'Provably plugin-owned orphan text node was safely cleaned up');
+  assert(!pollutedFigma.currentPage.children.includes(markedOrphanVariant), 'Provably plugin-owned loose variant was safely cleaned up');
 
-  const remainingLooseVariant = pollutedFigma.currentPage.children.find(c => c.type === 'COMPONENT');
-  assert(remainingLooseVariant === undefined, 'Loose uncombined component variant was safely cleaned up');
+  // Verify unmarked nodes were PRESERVED and not deleted (generic names are not proof of ownership)
+  assert(pollutedFigma.currentPage.children.includes(unmarkedText), 'Unmarked text node is safely preserved for manual review');
+  assert(pollutedFigma.currentPage.children.includes(unmarkedVariant), 'Unmarked component variant is safely preserved for manual review');
+  assert(pollutedFigma.currentPage.children.includes(userArt), 'Unrelated user artwork remains safely untouched');
 
   // Verify Breadcrumb set was repaired to exactly 6 variants
   const repairedBreadcrumbSet = pollutedSection.children.find(c => c.name === 'Breadcrumb');
@@ -907,6 +978,82 @@ async function runTestSuite() {
     totalAfterRepeat += setNode.children.length;
   }
   assert(totalAfterRepeat === 42, 'Zero duplicate variants created on repeat run (exactly 42 remain)');
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 15: Strict Plugin Data Key Validation & API Robustness
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 15: Strict Plugin Data Key Validation & API Robustness ---');
+
+  const testNode = pollutedFigma.createFrame();
+
+  // Test 15A: node.getPluginData() key validation (must throw exact Figma Desktop errors)
+  let threwNoKey = false;
+  try { testNode.getPluginData(); } catch (e) { threwNoKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwNoKey, 'node.getPluginData() with no argument throws required value missing');
+
+  let threwUndefinedKey = false;
+  try { testNode.getPluginData(undefined); } catch (e) { threwUndefinedKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwUndefinedKey, 'node.getPluginData(undefined) throws required value missing');
+
+  let threwNullKey = false;
+  try { testNode.getPluginData(null); } catch (e) { threwNullKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwNullKey, 'node.getPluginData(null) throws required value missing');
+
+  let threwEmptyKey = false;
+  try { testNode.getPluginData(''); } catch (e) { threwEmptyKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwEmptyKey, 'node.getPluginData("") throws required value missing');
+
+  let threwNonStringKey = false;
+  try { testNode.getPluginData(12345); } catch (e) { threwNonStringKey = e.message.includes("Property 'key' failed validation: Expected string"); }
+  assert(threwNonStringKey, 'node.getPluginData(12345) throws expected string');
+
+  // Test 15B: node.setPluginData() key and value validation
+  let threwSetUndefinedKey = false;
+  try { testNode.setPluginData(undefined, 'val'); } catch (e) { threwSetUndefinedKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwSetUndefinedKey, 'node.setPluginData(undefined, "val") throws required value missing');
+
+  let threwSetEmptyKey = false;
+  try { testNode.setPluginData('', 'val'); } catch (e) { threwSetEmptyKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwSetEmptyKey, 'node.setPluginData("", "val") throws required value missing');
+
+  let threwSetUndefinedValue = false;
+  try { testNode.setPluginData('validKey', undefined); } catch (e) { threwSetUndefinedValue = e.message.includes("Property 'value' failed validation: Required value missing"); }
+  assert(threwSetUndefinedValue, 'node.setPluginData("validKey", undefined) throws required value missing');
+
+  // Test 15C: Shared plugin data API validation
+  let threwSharedUndefinedNs = false;
+  try { testNode.getSharedPluginData(undefined, 'key'); } catch (e) { threwSharedUndefinedNs = e.message.includes("Property 'namespace' failed validation: Required value missing"); }
+  assert(threwSharedUndefinedNs, 'node.getSharedPluginData(undefined, "key") throws required value missing');
+
+  let threwSharedUndefinedKey = false;
+  try { testNode.getSharedPluginData('ns', undefined); } catch (e) { threwSharedUndefinedKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwSharedUndefinedKey, 'node.getSharedPluginData("ns", undefined) throws required value missing');
+
+  let threwSetSharedUndefinedKey = false;
+  try { testNode.setSharedPluginData('ns', undefined, 'val'); } catch (e) { threwSetSharedUndefinedKey = e.message.includes("Property 'key' failed validation: Required value missing"); }
+  assert(threwSetSharedUndefinedKey, 'node.setSharedPluginData("ns", undefined, "val") throws required value missing');
+
+  // Test 15D: Valid string keys work normally
+  testNode.setPluginData('testCustomKey', 'testCustomValue');
+  assert(testNode.getPluginData('testCustomKey') === 'testCustomValue', 'node.getPluginData with valid string key returns stored value');
+  assert(testNode.getPluginData('nonExistentKey') === '', 'node.getPluginData with non-existent key returns empty string');
+
+  // Test 15E: safeGetPluginData & safeSetPluginData helper resilience
+  assert(pluginModule.safeGetPluginData(testNode, undefined) === '', 'safeGetPluginData(node, undefined) returns "" without throwing');
+  assert(pluginModule.safeGetPluginData(testNode, null) === '', 'safeGetPluginData(node, null) returns "" without throwing');
+  assert(pluginModule.safeGetPluginData(testNode, '') === '', 'safeGetPluginData(node, "") returns "" without throwing');
+  assert(pluginModule.safeGetPluginData(testNode, 999) === '', 'safeGetPluginData(node, 999) returns "" without throwing');
+  assert(pluginModule.safeGetPluginData(null, 'key') === '', 'safeGetPluginData(null, "key") returns "" without throwing');
+
+  pluginModule.safeSetPluginData(testNode, undefined, 'val'); // must not throw
+  pluginModule.safeSetPluginData(testNode, '', 'val'); // must not throw
+  pluginModule.safeSetPluginData(testNode, 'safeKey', 'safeValue');
+  assert(testNode.getPluginData('safeKey') === 'safeValue', 'safeSetPluginData with valid key successfully writes to node');
+
+  // Test 15F: PLUGIN_DATA_KEYS definition integrity
+  assert(typeof pluginModule.PLUGIN_DATA_KEYS.PHASE === 'string' && pluginModule.PLUGIN_DATA_KEYS.PHASE === 'phase', 'PLUGIN_DATA_KEYS.PHASE is defined as "phase"');
+  assert(typeof pluginModule.PLUGIN_DATA_KEYS.MANAGED === 'string' && pluginModule.PLUGIN_DATA_KEYS.MANAGED === 'managed', 'PLUGIN_DATA_KEYS.MANAGED is defined as "managed"');
+  assert(typeof pluginModule.PLUGIN_DATA_KEYS.SOURCE_ID === 'string' && pluginModule.PLUGIN_DATA_KEYS.SOURCE_ID === 'sourceId', 'PLUGIN_DATA_KEYS.SOURCE_ID is defined as "sourceId"');
 
   // -----------------------------------------------------------------------
   // SUMMARY
