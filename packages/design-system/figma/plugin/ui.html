@@ -452,6 +452,7 @@
     <button class="tab-btn" data-tab="tab-fonts">4. Font Diagnostics</button>
     <button class="tab-btn" data-tab="tab-components">5. Icons & Components</button>
     <button class="tab-btn" data-tab="tab-forms-feedback">6. Forms & Feedback</button>
+    <button class="tab-btn" data-tab="tab-navigation-overlays">7. Navigation & Overlays</button>
   </nav>
 
   <!-- Content Area -->
@@ -832,6 +833,88 @@
       </div>
     </section>
 
+    <!-- TAB 7: NAVIGATION & OVERLAYS -->
+    <section class="tab-pane" id="tab-navigation-overlays">
+      <div class="callout info" id="navPreflightCallout">
+        <div>
+          <strong>Phase 06B.2B: Real Navigation & Overlays Components</strong><br>
+          Extend verified Airdata Desktop plugin to create 7 real native component families: <strong>Breadcrumb, Tabs, Pagination, Tooltip, Popover, Menu, Dialog</strong> (42 total variants).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Scope & Inventory</div>
+        <div class="summary-grid">
+          <div class="metric-box">
+            <div class="metric-num">7</div>
+            <div class="metric-label">Component Sets</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num" id="navMetricVariants">42</div>
+            <div class="metric-label">Total Variants (Rationalized)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">337</div>
+            <div class="metric-label">Foundation Variables Verified</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">27 + 8 + 5</div>
+            <div class="metric-label">Prerequisites (Icons, Basic & Advanced Sets)</div>
+          </div>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; color: var(--color-text-secondary); line-height: 1.6;">
+          • <strong>Navigation Families:</strong> <strong>Breadcrumb</strong> (6 variants: link/current x with/without icon x with/without separator); <strong>Tabs</strong> (5 variants: horizontal/vertical active/inactive/disabled states); <strong>Pagination</strong> (7 variants: page numbers, current active, ellipsis, prev/next buttons).<br>
+          • <strong>Overlay Families:</strong> <strong>Tooltip</strong> (4 variants: top, bottom, left, right with native directional pointer); <strong>Popover</strong> (4 variants: bottom, top, right, left with title, body, action, and pointer); <strong>Menu</strong> (8 variants: item states, destructive items, separators, labels); <strong>Dialog</strong> (8 variants: header, description, footer combinations with native modal elevation).<br>
+          • <strong>Canvas Section:</strong> Dedicated review section <code>Airdata Design System / Navigation & Overlays</code> placed dynamically below existing canvas content with zero collision.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Execution Controls</div>
+        <div class="btn-group" style="margin-bottom: 12px; flex-wrap: wrap;">
+          <button class="btn" id="btnNavDryRun">Dry Run Navigation & Overlays</button>
+          <button class="btn primary" id="btnNavImport" disabled>Import Navigation & Overlays</button>
+          <button class="btn" id="btnNavAudit">Audit Navigation & Overlays</button>
+          <button class="btn" id="btnNavDiagnostic">Document Diagnostic</button>
+          <button class="btn" id="btnNavReconcile">Reconcile Metadata</button>
+        </div>
+        <div class="card-title">Navigation & Overlays Runtime Log</div>
+        <div class="log-container" id="navRuntimeLog">Awaiting preflight command...</div>
+      </div>
+
+      <div class="card" id="navDiagCard" style="display: none;">
+        <div class="card-title">Document Diagnostic Inspector</div>
+        <div id="navDiagSummary" style="font-size: 11px; margin-bottom: 8px; line-height: 1.5;"></div>
+        <div style="max-height: 220px; overflow-y: auto;">
+          <table class="diag-table" id="navDiagTable" style="width: 100%; font-size: 11px;">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Hierarchy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="navDiagTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="navAuditCard">
+        <div class="card-title">Navigation & Overlays Verification Checklist</div>
+        <div class="check-list" id="navAuditChecklist">
+          <div class="check-item">
+            <span class="check-icon pass">✓</span>
+            <div class="check-desc">
+              <div>Awaiting navigation & overlays verification</div>
+              <div class="check-detail">Click "Audit Navigation & Overlays" above to verify active document.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer Actions -->
@@ -1104,19 +1187,69 @@
         const btnAdvAudit = document.getElementById('btnAdvAudit');
         if (btnAdvAudit) btnAdvAudit.disabled = false;
         renderAdvAudit(msg.payload);
+      } else if (msg.type === 'NAV_OVERLAYS_PREFLIGHT_RESULT') {
+        const btnNavDryRun = document.getElementById('btnNavDryRun');
+        const btnNavImport = document.getElementById('btnNavImport');
+        if (btnNavDryRun) btnNavDryRun.disabled = false;
+        const res = msg.payload;
+        const callout = document.getElementById('navPreflightCallout');
+
+        const families = res.plan && res.plan.families ? res.plan.families : [];
+        const familyStr = families.map(f => `${f.name} (${f.variants})`).join(', ');
+        const totalExpectedVariants = res.plan ? res.plan.totalVariants : 42;
+
+        if (res.readyToImport) {
+          if (btnNavImport) btnNavImport.disabled = false;
+          if (callout) {
+            callout.className = 'callout success';
+            callout.innerHTML = `<strong>Preflight Passed: Ready to Import</strong><br>Foundations (337 variables), 06B.1 (27 icons, 8 basic sets), and 06B.2A (5 forms sets) verified. Ready to create 7 component sets (${totalExpectedVariants} variants):<br><span style="font-size: 11px; color: var(--color-text-secondary);">${familyStr}</span>`;
+          }
+          navLog(`Preflight PASSED: Foundations, 06B.1, and 06B.2A verified.`);
+          navLog(`Plan: 7 component sets, ${totalExpectedVariants} total variants.`);
+          navLog(`Families: ${familyStr}`);
+        } else {
+          if (btnNavImport) btnNavImport.disabled = true;
+          if (callout) {
+            callout.className = 'callout error';
+            callout.innerHTML = `<strong>Preflight Blocked:</strong><br>${res.blockingIssues.join('<br>')}`;
+          }
+          navLog(`Preflight BLOCKED: ${res.blockingIssues.join('; ')}`);
+        }
+      } else if (msg.type === 'NAV_OVERLAYS_IMPORT_PROGRESS') {
+        const p = msg.payload;
+        navLog(`[Step ${p.current}/${p.total}] ${p.message}`);
+      } else if (msg.type === 'NAV_OVERLAYS_IMPORT_RESULT') {
+        const btnNavDryRun = document.getElementById('btnNavDryRun');
+        const btnNavImport = document.getElementById('btnNavImport');
+        if (btnNavImport) btnNavImport.disabled = false;
+        if (btnNavDryRun) btnNavDryRun.disabled = false;
+        const res = msg.payload;
+        navLog(`Import completed: ${res.stats.componentSetsCreated} sets created, ${res.stats.variantsCreated} variants created (${res.stats.reconciledCount || 0} reconciled).`);
+        if (res.summary && res.summary.families) {
+          const executedSummaryStr = res.summary.families.map(f => `${f.name} (${f.variants})`).join(', ');
+          navLog(`Executed Navigation & Overlays families (${res.summary.totalVariants} variants total): ${executedSummaryStr}`);
+        }
+        renderNavAudit(res.auditResult);
+      } else if (msg.type === 'NAV_OVERLAYS_AUDIT_RESULT') {
+        const btnNavAudit = document.getElementById('btnNavAudit');
+        if (btnNavAudit) btnNavAudit.disabled = false;
+        renderNavAudit(msg.payload);
       } else if (msg.type === 'DOCUMENT_DIAGNOSTIC_RESULT') {
         renderDocumentDiagnostic(msg.payload);
       } else if (msg.type === 'METADATA_RECONCILIATION_RESULT') {
         const reconRes = msg.payload;
         compLog(reconRes.message);
         advLog(reconRes.message);
+        navLog(reconRes.message);
         alert(reconRes.message);
         parent.postMessage({ pluginMessage: { type: 'RUN_COMPONENTS_AUDIT' } }, '*');
         parent.postMessage({ pluginMessage: { type: 'RUN_ADVANCED_PREFLIGHT' } }, '*');
+        parent.postMessage({ pluginMessage: { type: 'RUN_NAV_OVERLAYS_PREFLIGHT' } }, '*');
       } else if (msg.type === 'ERROR') {
         log(`ERROR: ${msg.message}`);
         compLog(`ERROR: ${msg.message}`);
         advLog(`ERROR: ${msg.message}`);
+        navLog(`ERROR: ${msg.message}`);
         alert(`Airdata Foundations Error: ${msg.message}`);
         btnDryRun.disabled = false;
         btnImport.disabled = false;
@@ -1133,6 +1266,12 @@
         if (btnAdvDryRun) btnAdvDryRun.disabled = false;
         if (btnAdvImport) btnAdvImport.disabled = false;
         if (btnAdvAudit) btnAdvAudit.disabled = false;
+        const btnNavDryRun = document.getElementById('btnNavDryRun');
+        const btnNavImport = document.getElementById('btnNavImport');
+        const btnNavAudit = document.getElementById('btnNavAudit');
+        if (btnNavDryRun) btnNavDryRun.disabled = false;
+        if (btnNavImport) btnNavImport.disabled = false;
+        if (btnNavAudit) btnNavAudit.disabled = false;
         const compCallout = document.getElementById('compPreflightCallout');
         if (compCallout) {
           compCallout.className = 'callout error';
@@ -1142,6 +1281,11 @@
         if (advCallout) {
           advCallout.className = 'callout error';
           advCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Import Forms & Feedback to safely retry.</span>`;
+        }
+        const navCallout = document.getElementById('navPreflightCallout');
+        if (navCallout) {
+          navCallout.className = 'callout error';
+          navCallout.innerHTML = `<strong>Import Execution Error:</strong><br>${msg.message}<br><span style="font-size: 11px; color: var(--color-text-secondary);">Resolve issue and click Import Navigation & Overlays to safely retry.</span>`;
         }
       }
     };
@@ -1330,13 +1474,107 @@
       }
     }
 
+    // Navigation & Overlays Buttons
+    const btnNavDryRun = document.getElementById('btnNavDryRun');
+    const btnNavImport = document.getElementById('btnNavImport');
+    const btnNavAudit = document.getElementById('btnNavAudit');
+
+    if (btnNavDryRun) {
+      btnNavDryRun.addEventListener('click', () => {
+        btnNavDryRun.disabled = true;
+        navLog('Running navigation & overlays preflight dry-run...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_NAV_OVERLAYS_PREFLIGHT' } }, '*');
+      });
+    }
+
+    if (btnNavImport) {
+      btnNavImport.addEventListener('click', () => {
+        btnNavImport.disabled = true;
+        if (btnNavDryRun) btnNavDryRun.disabled = true;
+        navLog('Executing navigation & overlays import (7 component sets, 42 variants)...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_NAV_OVERLAYS_IMPORT' } }, '*');
+      });
+    }
+
+    if (btnNavAudit) {
+      btnNavAudit.addEventListener('click', () => {
+        btnNavAudit.disabled = true;
+        navLog('Auditing navigation & overlays document state...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_NAV_OVERLAYS_AUDIT' } }, '*');
+      });
+    }
+
+    const btnNavDiag = document.getElementById('btnNavDiagnostic');
+    if (btnNavDiag) {
+      btnNavDiag.addEventListener('click', () => {
+        navLog('Running document diagnostic inspection...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_DOCUMENT_DIAGNOSTIC' } }, '*');
+      });
+    }
+
+    const btnNavRecon = document.getElementById('btnNavReconcile');
+    if (btnNavRecon) {
+      btnNavRecon.addEventListener('click', () => {
+        navLog('Reconciling managed ownership metadata...');
+        parent.postMessage({ pluginMessage: { type: 'RUN_METADATA_RECONCILIATION' } }, '*');
+      });
+    }
+
+    // Auto-trigger navigation preflight when tab 7 clicked
+    const navTabBtn = document.querySelector('[data-tab="tab-navigation-overlays"]');
+    if (navTabBtn) {
+      navTabBtn.addEventListener('click', () => {
+        parent.postMessage({ pluginMessage: { type: 'RUN_NAV_OVERLAYS_PREFLIGHT' } }, '*');
+      });
+    }
+
+    function navLog(message) {
+      const el = document.getElementById('navRuntimeLog');
+      if (!el) return;
+      const time = new Date().toLocaleTimeString();
+      el.textContent += `[${time}] ${message}\n`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function renderNavAudit(audit) {
+      const listEl = document.getElementById('navAuditChecklist');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      (audit.checks || []).forEach(check => {
+        const item = document.createElement('div');
+        item.className = 'check-item';
+        const title = check.name || check.description || check.id || 'Audit Check';
+        const detail = check.detail || check.details || '';
+        item.innerHTML = `
+          <span class="check-icon ${check.passed ? 'pass' : 'fail'}">${check.passed ? '✓' : '✗'}</span>
+          <div class="check-desc">
+            <div><strong>${title}</strong></div>
+            <div class="check-detail">${detail}</div>
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+      const callout = document.getElementById('navPreflightCallout');
+      if (callout) {
+        if (audit.passed) {
+          callout.className = 'callout success';
+          callout.innerHTML = `<strong>NAVIGATION & OVERLAYS AUDIT: PASSED (${audit.passedCount}/${audit.totalChecks} Checks)</strong><br>All 7 component sets (42 variants) verified on canvas in dedicated review section.`;
+        } else {
+          callout.className = 'callout error';
+          callout.innerHTML = `<strong>NAVIGATION & OVERLAYS AUDIT: FAILED (${audit.passedCount}/${audit.totalChecks} Passed)</strong><br>Discrepancies detected between source definitions and active Figma canvas.`;
+        }
+      }
+    }
+
     function renderDocumentDiagnostic(diag) {
-      const summaryText = `Scanned ${diag.totalNodesScanned} nodes on "${diag.pageName}". Found ${diag.icons.foundMasters}/27 icon masters (${diag.icons.managed} managed, ${diag.icons.legacy} legacy; ${diag.icons.locations.inSection} in section, ${diag.icons.locations.atPageRoot} at root), ${diag.basicSets.found}/8 basic component sets (${diag.basicSets.managed} managed, ${diag.basicSets.totalVariants} variants), ${diag.advancedSets.found}/5 advanced sets, ${diag.sectionsCount} sections.`;
+      const navSetsFound = diag.navOverlaysSets ? diag.navOverlaysSets.found : 0;
+      const summaryText = `Scanned ${diag.totalNodesScanned} nodes on "${diag.pageName}". Found ${diag.icons.foundMasters}/27 icon masters (${diag.icons.managed} managed, ${diag.icons.legacy} legacy; ${diag.icons.locations.inSection} in section, ${diag.icons.locations.atPageRoot} at root), ${diag.basicSets.found}/8 basic component sets (${diag.basicSets.managed} managed, ${diag.basicSets.totalVariants} variants), ${diag.advancedSets.found}/5 advanced sets, ${navSetsFound}/7 nav & overlay sets, ${diag.sectionsCount} sections.`;
 
       compLog(`[Diagnostic] ${summaryText}`);
       advLog(`[Diagnostic] ${summaryText}`);
+      navLog(`[Diagnostic] ${summaryText}`);
 
-      ['comp', 'adv'].forEach(prefix => {
+      ['comp', 'adv', 'nav'].forEach(prefix => {
         const card = document.getElementById(`${prefix}DiagCard`);
         const summary = document.getElementById(`${prefix}DiagSummary`);
         const tbody = document.getElementById(`${prefix}DiagTableBody`);
@@ -1348,6 +1586,7 @@
           `• <strong>Categories:</strong> Mono: ${diag.icons.categories.Mono}/14, Signature: ${diag.icons.categories.Signature}/6, Status: ${diag.icons.categories.Status}/4, Sort: ${diag.icons.categories.Sort}/3<br>` +
           `• <strong>Basic Sets:</strong> ${diag.basicSets.found}/8 sets (${diag.basicSets.totalVariants} variants; ${diag.basicSets.managed} managed, ${diag.basicSets.legacy} legacy)<br>` +
           `• <strong>Forms & Feedback Sets:</strong> ${diag.advancedSets.found}/5 sets<br>` +
+          `• <strong>Navigation & Overlays Sets:</strong> ${navSetsFound}/7 sets<br>` +
           `• <strong>Sections:</strong> ${diag.sectionsCount} section container(s)`;
 
         tbody.innerHTML = '';
