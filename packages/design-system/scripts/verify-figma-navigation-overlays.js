@@ -187,6 +187,9 @@ class MockFrameNode extends MockBaseNode {
     this.layoutMode = 'NONE';
     this.primaryAxisAlignItems = 'MIN';
     this.counterAxisAlignItems = 'MIN';
+    this.primaryAxisSizingMode = 'AUTO';
+    this.counterAxisSizingMode = 'AUTO';
+    this.layoutAlign = 'INHERIT';
     this.paddingLeft = 0;
     this.paddingRight = 0;
     this.paddingTop = 0;
@@ -235,6 +238,10 @@ class MockTextNode extends MockBaseNode {
     this.fontSize = 14;
     this.textStyleId = '';
     this.fills = [];
+    this.textAutoResize = 'WIDTH_AND_HEIGHT';
+    this.textAlignHorizontal = 'LEFT';
+    this.textAlignVertical = 'TOP';
+    this.layoutAlign = 'INHERIT';
   }
 
   get fontName() {
@@ -359,6 +366,15 @@ function createMockFigma() {
         parent.appendChild(setNode);
       }
       return setNode;
+    },
+
+    createNodeFromSvg: (svgString) => {
+      const frame = new MockFrameNode(genId('svg_root'));
+      frame.resize(16, 16);
+      const vec = new MockVectorNode(genId('svg_vec'));
+      vec.resize(16, 16);
+      frame.appendChild(vec);
+      return frame;
     },
 
     loadFontAsync: async (font) => {
@@ -1054,6 +1070,283 @@ async function runTestSuite() {
   assert(typeof pluginModule.PLUGIN_DATA_KEYS.PHASE === 'string' && pluginModule.PLUGIN_DATA_KEYS.PHASE === 'phase', 'PLUGIN_DATA_KEYS.PHASE is defined as "phase"');
   assert(typeof pluginModule.PLUGIN_DATA_KEYS.MANAGED === 'string' && pluginModule.PLUGIN_DATA_KEYS.MANAGED === 'managed', 'PLUGIN_DATA_KEYS.MANAGED is defined as "managed"');
   assert(typeof pluginModule.PLUGIN_DATA_KEYS.SOURCE_ID === 'string' && pluginModule.PLUGIN_DATA_KEYS.SOURCE_ID === 'sourceId', 'PLUGIN_DATA_KEYS.SOURCE_ID is defined as "sourceId"');
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 16: Visual QA: Dialog Layout & Text Bounds Containment
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 16: Visual QA: Dialog Layout & Text Bounds Containment ---');
+
+  const navSetsAfterImport = pluginModule.findNavOverlaysComponentSets(mockFigma.currentPage);
+  const dialogSetNode = navSetsAfterImport.get('Dialog').node;
+
+  assert(dialogSetNode !== null && dialogSetNode.children.length === 8, 'Dialog component set contains all 8 structural variants');
+
+  for (const variant of dialogSetNode.children) {
+    const isHasHeader = variant.name.includes('HasHeader=true');
+    const isHasDesc = variant.name.includes('HasDescription=true');
+    const isHasFooter = variant.name.includes('HasFooter=true');
+
+    // 16A: Dialog container dimensions and auto layout
+    assert(variant.width === 480, `Variant [${variant.name}] width is exactly 480px (within 520px max-width)`);
+    assert(variant.paddingLeft === 24 && variant.paddingRight === 24, `Variant [${variant.name}] horizontal padding is 24px (Primitive / Space / 24)`);
+    assert(variant.paddingTop === 24 && variant.paddingBottom === 24, `Variant [${variant.name}] vertical padding is 24px`);
+    assert(variant.layoutMode === 'VERTICAL', `Variant [${variant.name}] auto layout direction is VERTICAL`);
+    assert(variant.counterAxisAlignItems === 'MIN', `Variant [${variant.name}] horizontal alignment is MIN (left-aligned, not centered)`);
+    assert(variant.counterAxisSizingMode === 'FIXED', `Variant [${variant.name}] horizontal sizing is FIXED (480px)`);
+    assert(variant.primaryAxisSizingMode === 'AUTO', `Variant [${variant.name}] vertical sizing is AUTO (hugs content height)`);
+    assert(variant.itemSpacing === 16, `Variant [${variant.name}] item spacing is 16px`);
+
+    const availableInnerWidth = variant.width - variant.paddingLeft - variant.paddingRight; // 432px
+    assert(availableInnerWidth === 432, `Variant [${variant.name}] inner content width is exactly 432px`);
+
+    // 16B: Header containment & space-between alignment
+    const headerNode = variant.children.find(ch => ch.name === 'DialogHeader');
+    if (isHasHeader) {
+      assert(headerNode !== undefined, `Variant [${variant.name}] contains DialogHeader`);
+      assert(headerNode.width <= availableInnerWidth, `DialogHeader width (${headerNode.width}px) fits within 432px inner width`);
+      assert(headerNode.layoutAlign === 'STRETCH', `DialogHeader layoutAlign is STRETCH`);
+      assert(headerNode.primaryAxisAlignItems === 'SPACE_BETWEEN', `DialogHeader primaryAxisAlignItems is SPACE_BETWEEN`);
+      const titleText = headerNode.children.find(ch => ch.name === 'TitleText');
+      assert(titleText !== undefined, `DialogHeader contains TitleText`);
+      const closeIcon = headerNode.children.find(ch => ch.name === 'CloseIcon');
+      assert(closeIcon !== undefined, `DialogHeader contains CloseIcon`);
+    } else {
+      assert(headerNode === undefined, `Variant [${variant.name}] correctly omits DialogHeader`);
+    }
+
+    // 16C: Description containment & wrapping
+    const descNode = variant.children.find(ch => ch.name === 'DescriptionText');
+    if (isHasDesc) {
+      assert(descNode !== undefined, `Variant [${variant.name}] contains DescriptionText`);
+      assert(descNode.textAutoResize === 'HEIGHT', `DescriptionText textAutoResize is HEIGHT (auto-wrapping enabled)`);
+      assert(descNode.layoutAlign === 'STRETCH', `DescriptionText layoutAlign is STRETCH (spans container width)`);
+      assert(descNode.width <= availableInnerWidth, `DescriptionText width (${descNode.width}px) does not exceed 432px inner surface`);
+      assert(descNode.textAlignHorizontal === 'LEFT', `DescriptionText is left-aligned`);
+    } else {
+      assert(descNode === undefined, `Variant [${variant.name}] correctly omits DescriptionText`);
+    }
+
+    // 16D: Body containment
+    const bodyNode = variant.children.find(ch => ch.name === 'DialogBody');
+    assert(bodyNode !== undefined, `Variant [${variant.name}] contains DialogBody`);
+    assert(bodyNode.width <= availableInnerWidth, `DialogBody width (${bodyNode.width}px) fits within 432px inner width`);
+    assert(bodyNode.layoutAlign === 'STRETCH', `DialogBody layoutAlign is STRETCH`);
+
+    // 16E: Footer containment & action alignment
+    const footerNode = variant.children.find(ch => ch.name === 'DialogFooter');
+    if (isHasFooter) {
+      assert(footerNode !== undefined, `Variant [${variant.name}] contains DialogFooter`);
+      assert(footerNode.width <= availableInnerWidth, `DialogFooter width (${footerNode.width}px) fits within 432px inner width`);
+      assert(footerNode.layoutAlign === 'STRETCH', `DialogFooter layoutAlign is STRETCH`);
+      assert(footerNode.primaryAxisAlignItems === 'MAX', `DialogFooter primaryAxisAlignItems is MAX (right-aligned actions)`);
+    } else {
+      assert(footerNode === undefined, `Variant [${variant.name}] correctly omits DialogFooter`);
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 17: Visual QA: Pagination Sizing, Alignment, and Centering
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 17: Visual QA: Pagination Sizing, Alignment, and Centering ---');
+
+  const paginationSetNode = navSetsAfterImport.get('Pagination').node;
+  assert(paginationSetNode !== null && paginationSetNode.children.length === 7, 'Pagination component set contains all 7 item variants');
+
+  let pIdx = 0;
+  for (const variant of paginationSetNode.children) {
+    // 17A: Control dimensions match authoritative 36px token
+    assert(variant.width === 36, `Pagination variant [${variant.name}] width is exactly 36px`);
+    assert(variant.height === 36, `Pagination variant [${variant.name}] height is exactly 36px`);
+    assert(variant.primaryAxisSizingMode === 'FIXED', `Pagination variant [${variant.name}] primaryAxisSizingMode is FIXED`);
+    assert(variant.counterAxisSizingMode === 'FIXED', `Pagination variant [${variant.name}] counterAxisSizingMode is FIXED`);
+    assert(variant.primaryAxisAlignItems === 'CENTER', `Pagination variant [${variant.name}] primaryAxisAlignItems is CENTER`);
+    assert(variant.counterAxisAlignItems === 'CENTER', `Pagination variant [${variant.name}] counterAxisAlignItems is CENTER`);
+    assert(variant.cornerRadius === 8, `Pagination variant [${variant.name}] corner radius is 8px (Radius Md)`);
+
+    // 17B: Variant positioning and spacing in component set
+    const expectedX = 60 + pIdx * 80;
+    const expectedY = 112;
+    assert(variant.x === expectedX, `Pagination variant [${variant.name}] x-position is ${expectedX}px (uniform 80px pitch)`);
+    assert(variant.y === expectedY, `Pagination variant [${variant.name}] y-position is ${expectedY}px`);
+
+    // 17C: Content centering (text vs icon)
+    if (variant.name.includes('ItemType=page') || variant.name.includes('ItemType=current')) {
+      const pageNumText = variant.children.find(ch => ch.name === 'PageNumber');
+      assert(pageNumText !== undefined, `Page variant [${variant.name}] contains PageNumber text`);
+      assert(pageNumText.textAlignHorizontal === 'CENTER', `PageNumber text is centered horizontally`);
+      assert(pageNumText.textAlignVertical === 'CENTER', `PageNumber text is centered vertically`);
+    } else if (variant.name.includes('ItemType=ellipsis')) {
+      const ellipsisText = variant.children.find(ch => ch.name === 'PageNumber');
+      assert(ellipsisText !== undefined, `Ellipsis variant contains text node`);
+      assert(ellipsisText.characters === '…', `Ellipsis text is "…"`);
+      assert(ellipsisText.textAlignHorizontal === 'CENTER', `Ellipsis text is centered horizontally`);
+    } else if (variant.name.includes('ItemType=previous') || variant.name.includes('ItemType=next')) {
+      const isPrev = variant.name.includes('ItemType=previous');
+      const iconNode = variant.children.find(ch => ch.name === (isPrev ? 'PrevIcon' : 'NextIcon'));
+      assert(iconNode !== undefined, `Nav control [${variant.name}] contains icon frame`);
+      assert(iconNode.width === 16 && iconNode.height === 16, `Nav control icon frame is 16x16px`);
+      assert(iconNode.primaryAxisAlignItems === 'CENTER', `Nav control icon frame is centered`);
+    }
+    pIdx++;
+  }
+
+  // -----------------------------------------------------------------------
+  // TEST SECTION 18: In-Place Upgrade & Master Identity Preservation
+  // -----------------------------------------------------------------------
+  console.log('\n--- TEST SECTION 18: In-Place Upgrade & Master Identity Preservation ---');
+
+  // Create pre-populated document mimicking user's "Airdata DS — 06B.2B Recovery Test"
+  const populatedFigma = createMockFigma();
+  await populatePrerequisites(populatedFigma, pluginModule);
+
+  const existingNavSection = populatedFigma.createSection();
+  existingNavSection.name = 'Airdata Design System / Navigation & Overlays';
+  pluginModule.setAirdataOwnership(existingNavSection, 'airdata-navigation-overlays-section', existingNavSection.name, 'section');
+  populatedFigma.currentPage.appendChild(existingNavSection);
+
+  // Pre-seed all 7 sets with initial / legacy layouts
+  for (const setName of ['Breadcrumb', 'Tabs', 'Tooltip', 'Popover', 'Menu']) {
+    const s = new MockComponentSetNode('existing_' + setName.toLowerCase() + '_set');
+    s.name = setName;
+    pluginModule.setAirdataOwnership(s, 'airdata-' + setName.toLowerCase() + '-set', setName, 'componentSet');
+    existingNavSection.appendChild(s);
+  }
+
+  // Pre-seed Dialog with old flawed layout (width: 440, padding: 20, desc textAutoResize: WIDTH_AND_HEIGHT)
+  const existingDialogSet = new MockComponentSetNode('existing_dialog_set');
+  existingDialogSet.name = 'Dialog';
+  pluginModule.setAirdataOwnership(existingDialogSet, 'airdata-dialog-set', 'Dialog', 'componentSet');
+  existingNavSection.appendChild(existingDialogSet);
+
+  const dialogDefs = [
+    { name: 'HasHeader=true, HasDescription=true, HasFooter=true', hasHeader: true, hasDescription: true, hasFooter: true },
+    { name: 'HasHeader=true, HasDescription=false, HasFooter=true', hasHeader: true, hasDescription: false, hasFooter: true },
+    { name: 'HasHeader=true, HasDescription=true, HasFooter=false', hasHeader: true, hasDescription: true, hasFooter: false },
+    { name: 'HasHeader=true, HasDescription=false, HasFooter=false', hasHeader: true, hasDescription: false, hasFooter: false },
+    { name: 'HasHeader=false, HasDescription=false, HasFooter=true', hasHeader: false, hasDescription: false, hasFooter: true },
+    { name: 'HasHeader=false, HasDescription=true, HasFooter=true', hasHeader: false, hasDescription: true, hasFooter: true },
+    { name: 'HasHeader=false, HasDescription=false, HasFooter=false', hasHeader: false, hasDescription: false, hasFooter: false },
+    { name: 'HasHeader=false, HasDescription=true, HasFooter=false', hasHeader: false, hasDescription: true, hasFooter: false }
+  ];
+
+  await populatedFigma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+  const legacyDialogVarIds = [];
+  for (let i = 0; i < dialogDefs.length; i++) {
+    const def = dialogDefs[i];
+    const v = populatedFigma.createComponent();
+    v.id = 'legacy_dialog_variant_' + i;
+    v.name = def.name;
+    v.resize(440, 280);
+    v.paddingLeft = 20;
+    v.paddingRight = 20;
+    v.counterAxisAlignItems = 'CENTER';
+    if (def.hasDescription) {
+      const d = populatedFigma.createText();
+      d.name = 'DescriptionText';
+      d.characters = 'Adjusting coordinates will re-sequence downstream navigation points.';
+      d.textAutoResize = 'WIDTH_AND_HEIGHT';
+      v.appendChild(d);
+    }
+    existingDialogSet.appendChild(v);
+    legacyDialogVarIds.push(v.id);
+  }
+
+  // Pre-seed Pagination with old collapsed layout (width: 9, AUTO sizing mode)
+  const existingPaginationSet = new MockComponentSetNode('existing_pagination_set');
+  existingPaginationSet.name = 'Pagination';
+  pluginModule.setAirdataOwnership(existingPaginationSet, 'airdata-pagination-set', 'Pagination', 'componentSet');
+  existingNavSection.appendChild(existingPaginationSet);
+
+  const paginationDefs = [
+    { name: 'ItemType=page, ItemState=default', text: '2' },
+    { name: 'ItemType=page, ItemState=hover', text: '2' },
+    { name: 'ItemType=current, ItemState=default', text: '1' },
+    { name: 'ItemType=ellipsis, ItemState=default', text: '…' },
+    { name: 'ItemType=previous, ItemState=default', icon: 'left' },
+    { name: 'ItemType=previous, ItemState=disabled', icon: 'left' },
+    { name: 'ItemType=next, ItemState=default', icon: 'right' }
+  ];
+
+  const legacyPaginationVarIds = [];
+  for (let i = 0; i < paginationDefs.length; i++) {
+    const def = paginationDefs[i];
+    const v = populatedFigma.createComponent();
+    v.id = 'legacy_pagination_variant_' + i;
+    v.name = def.name;
+    v.resize(9, 17);
+    v.primaryAxisSizingMode = 'AUTO';
+    v.counterAxisSizingMode = 'AUTO';
+    if (def.text) {
+      const t = populatedFigma.createText();
+      t.name = 'PageNumber';
+      t.characters = def.text;
+      v.appendChild(t);
+    }
+    existingPaginationSet.appendChild(v);
+    legacyPaginationVarIds.push(v.id);
+  }
+
+  // Also include user artwork outside the managed section
+  const userDrawing = populatedFigma.createFrame();
+  userDrawing.id = 'user_custom_dashboard';
+  userDrawing.name = 'Flight Operations Dashboard Mockup';
+  populatedFigma.currentPage.appendChild(userDrawing);
+
+  // Run in-place upgrade import
+  const upgradeResult = await pluginModule.runNavOverlaysImport();
+  assert(upgradeResult.success === true, 'Import onto pre-populated document executes successfully');
+
+  // Verify master identities were PRESERVED for all Dialog variants
+  for (let i = 0; i < dialogDefs.length; i++) {
+    const def = dialogDefs[i];
+    const updatedVar = existingDialogSet.children.find(ch => ch.name === def.name);
+    assert(updatedVar !== undefined, `Dialog variant [${def.name}] exists in upgraded set`);
+    assert(updatedVar.id === legacyDialogVarIds[i], `Dialog variant [${def.name}] node ID preserved (${updatedVar.id}) - zero master recreation`);
+    assert(updatedVar.width === 480, `Dialog variant [${def.name}] width upgraded in place to 480px`);
+    assert(updatedVar.paddingLeft === 24 && updatedVar.paddingRight === 24, `Dialog variant [${def.name}] padding upgraded in place to 24px`);
+    assert(updatedVar.counterAxisAlignItems === 'MIN', `Dialog variant [${def.name}] alignment upgraded in place to MIN (left-aligned)`);
+    if (def.hasDescription) {
+      const desc = updatedVar.children.find(ch => ch.name === 'DescriptionText');
+      assert(desc !== undefined, `DescriptionText exists in upgraded variant`);
+      assert(desc.textAutoResize === 'HEIGHT', `DescriptionText textAutoResize upgraded in place to HEIGHT`);
+      assert(desc.layoutAlign === 'STRETCH', `DescriptionText layoutAlign upgraded in place to STRETCH`);
+      assert(desc.width <= 432, `DescriptionText width (${desc.width}px) contained within 432px inner surface`);
+    }
+  }
+
+  // Verify master identities were PRESERVED for all Pagination variants
+  for (let i = 0; i < paginationDefs.length; i++) {
+    const def = paginationDefs[i];
+    const updatedVar = existingPaginationSet.children.find(ch => ch.name === def.name);
+    assert(updatedVar !== undefined, `Pagination variant [${def.name}] exists in upgraded set`);
+    assert(updatedVar.id === legacyPaginationVarIds[i], `Pagination variant [${def.name}] node ID preserved (${updatedVar.id}) - zero master recreation`);
+    assert(updatedVar.width === 36 && updatedVar.height === 36, `Pagination variant [${def.name}] size upgraded in place to 36x36px`);
+    assert(updatedVar.primaryAxisSizingMode === 'FIXED', `Pagination variant [${def.name}] primaryAxisSizingMode upgraded in place to FIXED`);
+    assert(updatedVar.counterAxisSizingMode === 'FIXED', `Pagination variant [${def.name}] counterAxisSizingMode upgraded in place to FIXED`);
+    assert(updatedVar.primaryAxisAlignItems === 'CENTER', `Pagination variant [${def.name}] primaryAxisAlignItems upgraded in place to CENTER`);
+  }
+
+  // Verify user artwork untouched
+  assert(populatedFigma.currentPage.children.includes(userDrawing), 'User artwork completely untouched on pre-populated canvas');
+  assert(userDrawing.id === 'user_custom_dashboard', 'User artwork ID unchanged');
+
+  // Verify non-duplication
+  assert(existingNavSection.children.length === 7, 'Section contains exactly 7 component sets (zero duplicate sets)');
+  let totalUpgradedVars = 0;
+  for (const s of existingNavSection.children) {
+    totalUpgradedVars += s.children.length;
+  }
+  assert(totalUpgradedVars === 42, 'Section contains exactly 42 variants (zero duplicate variants)');
+
+  // Verify 17/17 audit passes on upgraded document
+  const upgradedAudit = await pluginModule.runNavOverlaysAudit();
+  assert(upgradedAudit.passed === true, '17/17 Audit passes on upgraded document');
+  assert(upgradedAudit.checks.length === 17, 'All 17 audit checks executed on upgraded document');
+
+  // Verify repeat import is idempotent on upgraded document
+  const repeatUpgradeResult = await pluginModule.runNavOverlaysImport();
+  assert(repeatUpgradeResult.success === true, 'Repeat import on upgraded document succeeds');
+  assert(existingNavSection.children.length === 7, 'Repeat import creates zero duplicate sets');
 
   // -----------------------------------------------------------------------
   // SUMMARY
