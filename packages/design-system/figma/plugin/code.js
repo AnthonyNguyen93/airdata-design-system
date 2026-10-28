@@ -19003,6 +19003,15 @@ async function runNavOverlaysImport(progressCallback) {
   const resolvedSemiboldFont = styleFontMap.get('Typography / Label / Lg') || styleFontMap.get('Typography / Heading / Lg') || { family: 'Segoe UI', style: 'Semibold' };
   const resolvedMonoFont = styleFontMap.get('Typography / Code') || { family: 'Consolas', style: 'Regular' };
 
+  let collections = [];
+  try {
+    collections = typeof figma.variables.getLocalVariableCollectionsAsync === 'function'
+      ? await figma.variables.getLocalVariableCollectionsAsync()
+      : (typeof figma.variables.getLocalVariableCollections === 'function' ? figma.variables.getLocalVariableCollections() : []);
+  } catch (e) {
+    collections = [];
+  }
+
   let allVariables = [];
   try {
     allVariables = typeof figma.variables.getLocalVariablesAsync === 'function'
@@ -19082,6 +19091,22 @@ async function runNavOverlaysImport(progressCallback) {
   navSection.resize(NAV_OVERLAYS_SECTION_LAYOUT.minWidth, NAV_OVERLAYS_SECTION_LAYOUT.minHeight);
   navSection.fills = [{ type: 'SOLID', color: { r: 0.98, g: 0.98, b: 0.99 } }];
   setAirdataOwnership(navSection, NAV_OVERLAYS_SECTION_LAYOUT.sectionSourceId, NAV_OVERLAYS_SECTION_LAYOUT.sectionName, 'section');
+
+  if (collections && collections.length > 0) {
+    const semanticColl = collections.find(c => c.name === 'DS / Semantic');
+    if (semanticColl && semanticColl.modes && semanticColl.modes.length > 0) {
+      const lightMode = semanticColl.modes.find(m => m.name === 'Light') || semanticColl.modes[0];
+      if (lightMode && typeof navSection.setExplicitVariableMode === 'function') {
+        try {
+          navSection.setExplicitVariableMode(semanticColl.id || semanticColl, lightMode.modeId);
+        } catch (e) {
+          try {
+            navSection.setExplicitVariableMode(semanticColl, lightMode.modeId);
+          } catch (err) {}
+        }
+      }
+    }
+  }
 
   // Clean up any provably plugin-owned orphan text nodes or loose component remnants from earlier aborted runs
   const orphanCleanup = cleanupNavOverlaysOrphans(targetPage, navSection);
@@ -20247,26 +20272,46 @@ async function runNavOverlaysImport(progressCallback) {
       { name: 'HasHeader=false, HasDescription=true, HasFooter=false', hasHeader: false, hasDescription: true, hasFooter: false }
     ];
 
+    function getDialogVariantExactHeight(def) {
+      const items = [];
+      if (def.hasHeader) items.push(32);
+      if (def.hasDescription) items.push(48);
+      items.push(48); // DialogBody
+      if (def.hasFooter) items.push(36);
+      const totalItemHeight = items.reduce((a, b) => a + b, 0);
+      const totalSpacing = (items.length - 1) * 16;
+      const totalPadding = 24 + 24;
+      return totalItemHeight + totalSpacing + totalPadding;
+    }
+
     async function buildDialogVariant(def, dIdx) {
       const c = figma.createComponent();
       c.name = def.name;
-      c.resize(480, 260);
+      const exactHeight = getDialogVariantExactHeight(def);
+      c.resize(480, exactHeight);
       setupAutoLayout(c, 'VERTICAL', 24, 24, 16, 'MIN');
       c.counterAxisAlignItems = 'MIN';
       c.counterAxisSizingMode = 'FIXED';
       c.primaryAxisSizingMode = 'AUTO';
+      c.clipsContent = false;
       bindFillColor(c, surfaceDefaultVar, { r: 1, g: 1, b: 1 });
       c.strokeWeight = 1;
-      bindStrokeColor(c, borderDefaultVar);
+      bindStrokeColor(c, borderDefaultVar, { r: 0.89, g: 0.91, b: 0.94 });
       bindCornerRadius(c, radiusLgVar, 12);
 
+      let hdr = null;
       if (def.hasHeader) {
-        const hdr = figma.createFrame();
+        hdr = figma.createFrame();
         hdr.name = 'DialogHeader';
-        hdr.resize(432, 28);
+        hdr.resize(432, 32);
         setupAutoLayout(hdr, 'HORIZONTAL', 0, 0, 8, 'CENTER');
         hdr.primaryAxisAlignItems = 'SPACE_BETWEEN';
+        hdr.counterAxisAlignItems = 'CENTER';
+        hdr.counterAxisSizingMode = 'AUTO';
         hdr.layoutAlign = 'STRETCH';
+        hdr.clipsContent = false;
+        hdr.visible = true;
+        hdr.opacity = 1;
         hdr.fills = [];
 
         const title = await safeCreateText(hdr, {
@@ -20278,15 +20323,23 @@ async function runNavOverlaysImport(progressCallback) {
         });
         if (title) {
           title.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(title, textPrimaryVar);
+          title.visible = true;
+          title.opacity = 1;
+          bindFillColor(title, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
         }
 
-        attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
+        const closeIcon = attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
+        if (closeIcon && closeIcon.children) {
+          for (const ch of closeIcon.children) {
+            bindStrokeColor(ch, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
+          }
+        }
         c.appendChild(hdr);
       }
 
+      let desc = null;
       if (def.hasDescription) {
-        const desc = await safeCreateText(c, {
+        desc = await safeCreateText(c, {
           name: 'DescriptionText',
           characters: 'Adjusting coordinates will re-sequence downstream navigation points.',
           fontSize: 14,
@@ -20294,11 +20347,13 @@ async function runNavOverlaysImport(progressCallback) {
           textStyle: textStyleMap.get('Typography / Body / Md')
         });
         if (desc) {
-          desc.layoutAlign = 'STRETCH';
+          desc.resize(432, 48);
           desc.textAutoResize = 'HEIGHT';
-          desc.resize(432, 40);
+          desc.layoutAlign = 'STRETCH';
           desc.textAlignHorizontal = 'LEFT';
-          bindFillColor(desc, textSecondaryVar);
+          desc.visible = true;
+          desc.opacity = 1;
+          bindFillColor(desc, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
         }
       }
 
@@ -20307,6 +20362,9 @@ async function runNavOverlaysImport(progressCallback) {
       bodyBox.resize(432, 48);
       setupAutoLayout(bodyBox, 'HORIZONTAL', 12, 10, 8, 'CENTER');
       bodyBox.layoutAlign = 'STRETCH';
+      bodyBox.clipsContent = false;
+      bodyBox.visible = true;
+      bodyBox.opacity = 1;
       bindFillColor(bodyBox, surfaceSubtleVar, { r: 0.96, g: 0.97, b: 0.98 });
       bindCornerRadius(bodyBox, radiusMdVar, 8);
 
@@ -20318,16 +20376,24 @@ async function runNavOverlaysImport(progressCallback) {
       });
       if (bodyTxt) {
         bodyTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-        bindFillColor(bodyTxt, textPrimaryVar);
+        bodyTxt.visible = true;
+        bodyTxt.opacity = 1;
+        bindFillColor(bodyTxt, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
       }
       c.appendChild(bodyBox);
 
+      let ftr = null;
       if (def.hasFooter) {
-        const ftr = figma.createFrame();
+        ftr = figma.createFrame();
         ftr.name = 'DialogFooter';
         ftr.resize(432, 36);
         setupAutoLayout(ftr, 'HORIZONTAL', 0, 0, 12, 'MAX');
+        ftr.primaryAxisAlignItems = 'MAX';
+        ftr.counterAxisAlignItems = 'CENTER';
         ftr.layoutAlign = 'STRETCH';
+        ftr.clipsContent = false;
+        ftr.visible = true;
+        ftr.opacity = 1;
         ftr.fills = [];
 
         const cancelBtn = figma.createFrame();
@@ -20336,7 +20402,7 @@ async function runNavOverlaysImport(progressCallback) {
         setupAutoLayout(cancelBtn, 'HORIZONTAL', 12, 6, 0, 'CENTER');
         bindCornerRadius(cancelBtn, radiusMdVar, 8);
         cancelBtn.strokeWeight = 1;
-        bindStrokeColor(cancelBtn, borderDefaultVar);
+        bindStrokeColor(cancelBtn, borderDefaultVar, { r: 0.89, g: 0.91, b: 0.94 });
         cancelBtn.fills = [];
         const cancelTxt = await safeCreateText(cancelBtn, {
           name: 'CancelLabel',
@@ -20346,7 +20412,9 @@ async function runNavOverlaysImport(progressCallback) {
         });
         if (cancelTxt) {
           cancelTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(cancelTxt, textSecondaryVar);
+          cancelTxt.visible = true;
+          cancelTxt.opacity = 1;
+          bindFillColor(cancelTxt, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
         }
         ftr.appendChild(cancelBtn);
 
@@ -20364,10 +20432,11 @@ async function runNavOverlaysImport(progressCallback) {
         });
         if (saveTxt) {
           saveTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(saveTxt, textOnBrandVar);
+          saveTxt.visible = true;
+          saveTxt.opacity = 1;
+          bindFillColor(saveTxt, textOnBrandVar, { r: 1, g: 1, b: 1 });
         }
         ftr.appendChild(saveBtn);
-
         c.appendChild(ftr);
       }
 
@@ -20378,14 +20447,16 @@ async function runNavOverlaysImport(progressCallback) {
     async function reconcileDialogVariantInPlace(v, def, dIdx) {
       if (!v) return;
       v.name = def.name;
-      v.resize(480, v.height > 0 ? v.height : 260);
+      const exactHeight = getDialogVariantExactHeight(def);
+      v.resize(480, exactHeight);
       setupAutoLayout(v, 'VERTICAL', 24, 24, 16, 'MIN');
       v.counterAxisAlignItems = 'MIN';
       v.counterAxisSizingMode = 'FIXED';
       v.primaryAxisSizingMode = 'AUTO';
+      v.clipsContent = false;
       bindFillColor(v, surfaceDefaultVar, { r: 1, g: 1, b: 1 });
       v.strokeWeight = 1;
-      bindStrokeColor(v, borderDefaultVar);
+      bindStrokeColor(v, borderDefaultVar, { r: 0.89, g: 0.91, b: 0.94 });
       bindCornerRadius(v, radiusLgVar, 12);
 
       const children = v.children ? [...v.children] : [];
@@ -20399,10 +20470,15 @@ async function runNavOverlaysImport(progressCallback) {
         if (!hdr) {
           hdr = figma.createFrame();
           hdr.name = 'DialogHeader';
-          hdr.resize(432, 28);
+          hdr.resize(432, 32);
           setupAutoLayout(hdr, 'HORIZONTAL', 0, 0, 8, 'CENTER');
           hdr.primaryAxisAlignItems = 'SPACE_BETWEEN';
+          hdr.counterAxisAlignItems = 'CENTER';
+          hdr.counterAxisSizingMode = 'AUTO';
           hdr.layoutAlign = 'STRETCH';
+          hdr.clipsContent = false;
+          hdr.visible = true;
+          hdr.opacity = 1;
           hdr.fills = [];
 
           const title = await safeCreateText(hdr, {
@@ -20414,33 +20490,74 @@ async function runNavOverlaysImport(progressCallback) {
           });
           if (title) {
             title.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(title, textPrimaryVar);
+            title.visible = true;
+            title.opacity = 1;
+            bindFillColor(title, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
           }
-          attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
-          v.appendChild(hdr);
+          const closeIcon = attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
+          if (closeIcon && closeIcon.children) {
+            for (const ch of closeIcon.children) {
+              bindStrokeColor(ch, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
+            }
+          }
         } else {
-          hdr.resize(432, 28);
+          hdr.resize(432, 32);
           setupAutoLayout(hdr, 'HORIZONTAL', 0, 0, 8, 'CENTER');
           hdr.primaryAxisAlignItems = 'SPACE_BETWEEN';
+          hdr.counterAxisAlignItems = 'CENTER';
+          hdr.counterAxisSizingMode = 'AUTO';
           hdr.layoutAlign = 'STRETCH';
+          hdr.clipsContent = false;
+          hdr.visible = true;
+          hdr.opacity = 1;
           hdr.fills = [];
-          const title = hdr.children ? hdr.children.find(ch => ch.name === 'TitleText') : null;
-          if (title) {
+
+          let title = hdr.children ? hdr.children.find(ch => ch.name === 'TitleText') : null;
+          if (!title) {
+            title = await safeCreateText(hdr, {
+              name: 'TitleText',
+              characters: 'Update Waypoint Coordinate',
+              fontSize: 18,
+              fontName: resolvedSemiboldFont,
+              textStyle: textStyleMap.get('Typography / Heading / Lg')
+            });
+          } else {
             await loadExistingTextNodeFonts(title);
             await figma.loadFontAsync(resolvedSemiboldFont);
             title.fontName = resolvedSemiboldFont;
             title.fontSize = 18;
             title.characters = 'Update Waypoint Coordinate';
-            title.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(title, textPrimaryVar);
+            const styleObj = textStyleMap.get('Typography / Heading / Lg');
+            if (styleObj && styleObj.id) {
+              if (typeof title.setTextStyleIdAsync === 'function') {
+                try { await title.setTextStyleIdAsync(styleObj.id); } catch (e) {}
+              } else {
+                title.textStyleId = styleObj.id;
+              }
+            }
           }
-          const closeIcon = hdr.children ? hdr.children.find(ch => ch.name === 'CloseIcon') : null;
+          if (title) {
+            title.textAutoResize = 'WIDTH_AND_HEIGHT';
+            title.visible = true;
+            title.opacity = 1;
+            bindFillColor(title, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
+          }
+
+          let closeIcon = hdr.children ? hdr.children.find(ch => ch.name === 'CloseIcon') : null;
           if (!closeIcon) {
-            attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
+            closeIcon = attachIcon(hdr, 'CloseIcon', 16, 16, textSecondaryVar);
+          }
+          if (closeIcon && closeIcon.children) {
+            for (const ch of closeIcon.children) {
+              bindStrokeColor(ch, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
+            }
           }
         }
       } else {
-        if (hdr) hdr.remove();
+        if (hdr) {
+          hdr.remove();
+          hdr = null;
+        }
       }
 
       // 2. Description
@@ -20453,27 +20570,35 @@ async function runNavOverlaysImport(progressCallback) {
             fontName: resolvedBodyFont,
             textStyle: textStyleMap.get('Typography / Body / Md')
           });
-          if (desc) {
-            desc.layoutAlign = 'STRETCH';
-            desc.textAutoResize = 'HEIGHT';
-            desc.resize(432, 40);
-            desc.textAlignHorizontal = 'LEFT';
-            bindFillColor(desc, textSecondaryVar);
-          }
         } else {
           await loadExistingTextNodeFonts(desc);
           await figma.loadFontAsync(resolvedBodyFont);
           desc.fontName = resolvedBodyFont;
           desc.fontSize = 14;
           desc.characters = 'Adjusting coordinates will re-sequence downstream navigation points.';
-          desc.layoutAlign = 'STRETCH';
+          const styleObj = textStyleMap.get('Typography / Body / Md');
+          if (styleObj && styleObj.id) {
+            if (typeof desc.setTextStyleIdAsync === 'function') {
+              try { await desc.setTextStyleIdAsync(styleObj.id); } catch (e) {}
+            } else {
+              desc.textStyleId = styleObj.id;
+            }
+          }
+        }
+        if (desc) {
+          desc.resize(432, 48);
           desc.textAutoResize = 'HEIGHT';
-          desc.resize(432, 40);
+          desc.layoutAlign = 'STRETCH';
           desc.textAlignHorizontal = 'LEFT';
-          bindFillColor(desc, textSecondaryVar);
+          desc.visible = true;
+          desc.opacity = 1;
+          bindFillColor(desc, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
         }
       } else {
-        if (desc) desc.remove();
+        if (desc) {
+          desc.remove();
+          desc = null;
+        }
       }
 
       // 3. Body
@@ -20483,6 +20608,9 @@ async function runNavOverlaysImport(progressCallback) {
         bodyBox.resize(432, 48);
         setupAutoLayout(bodyBox, 'HORIZONTAL', 12, 10, 8, 'CENTER');
         bodyBox.layoutAlign = 'STRETCH';
+        bodyBox.clipsContent = false;
+        bodyBox.visible = true;
+        bodyBox.opacity = 1;
         bindFillColor(bodyBox, surfaceSubtleVar, { r: 0.96, g: 0.97, b: 0.98 });
         bindCornerRadius(bodyBox, radiusMdVar, 8);
 
@@ -20494,24 +20622,39 @@ async function runNavOverlaysImport(progressCallback) {
         });
         if (bodyTxt) {
           bodyTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(bodyTxt, textPrimaryVar);
+          bodyTxt.visible = true;
+          bodyTxt.opacity = 1;
+          bindFillColor(bodyTxt, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
         }
-        v.appendChild(bodyBox);
       } else {
         bodyBox.resize(432, 48);
         setupAutoLayout(bodyBox, 'HORIZONTAL', 12, 10, 8, 'CENTER');
         bodyBox.layoutAlign = 'STRETCH';
+        bodyBox.clipsContent = false;
+        bodyBox.visible = true;
+        bodyBox.opacity = 1;
         bindFillColor(bodyBox, surfaceSubtleVar, { r: 0.96, g: 0.97, b: 0.98 });
         bindCornerRadius(bodyBox, radiusMdVar, 8);
-        const bodyTxt = bodyBox.children ? bodyBox.children.find(ch => ch.name === 'CoordinateValue') : null;
-        if (bodyTxt) {
+        let bodyTxt = bodyBox.children ? bodyBox.children.find(ch => ch.name === 'CoordinateValue') : null;
+        if (!bodyTxt) {
+          bodyTxt = await safeCreateText(bodyBox, {
+            name: 'CoordinateValue',
+            characters: 'Waypoint: ALWAY [10.8231° N, 106.6297° E]',
+            fontSize: 13,
+            fontName: resolvedMonoFont
+          });
+        } else {
           await loadExistingTextNodeFonts(bodyTxt);
           await figma.loadFontAsync(resolvedMonoFont);
           bodyTxt.fontName = resolvedMonoFont;
           bodyTxt.fontSize = 13;
           bodyTxt.characters = 'Waypoint: ALWAY [10.8231° N, 106.6297° E]';
+        }
+        if (bodyTxt) {
           bodyTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-          bindFillColor(bodyTxt, textPrimaryVar);
+          bodyTxt.visible = true;
+          bodyTxt.opacity = 1;
+          bindFillColor(bodyTxt, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
         }
       }
 
@@ -20522,7 +20665,12 @@ async function runNavOverlaysImport(progressCallback) {
           ftr.name = 'DialogFooter';
           ftr.resize(432, 36);
           setupAutoLayout(ftr, 'HORIZONTAL', 0, 0, 12, 'MAX');
+          ftr.primaryAxisAlignItems = 'MAX';
+          ftr.counterAxisAlignItems = 'CENTER';
           ftr.layoutAlign = 'STRETCH';
+          ftr.clipsContent = false;
+          ftr.visible = true;
+          ftr.opacity = 1;
           ftr.fills = [];
 
           const cancelBtn = figma.createFrame();
@@ -20531,7 +20679,7 @@ async function runNavOverlaysImport(progressCallback) {
           setupAutoLayout(cancelBtn, 'HORIZONTAL', 12, 6, 0, 'CENTER');
           bindCornerRadius(cancelBtn, radiusMdVar, 8);
           cancelBtn.strokeWeight = 1;
-          bindStrokeColor(cancelBtn, borderDefaultVar);
+          bindStrokeColor(cancelBtn, borderDefaultVar, { r: 0.89, g: 0.91, b: 0.94 });
           cancelBtn.fills = [];
           const cancelTxt = await safeCreateText(cancelBtn, {
             name: 'CancelLabel',
@@ -20541,7 +20689,9 @@ async function runNavOverlaysImport(progressCallback) {
           });
           if (cancelTxt) {
             cancelTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(cancelTxt, textSecondaryVar);
+            cancelTxt.visible = true;
+            cancelTxt.opacity = 1;
+            bindFillColor(cancelTxt, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
           }
           ftr.appendChild(cancelBtn);
 
@@ -20559,30 +20709,121 @@ async function runNavOverlaysImport(progressCallback) {
           });
           if (saveTxt) {
             saveTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
-            bindFillColor(saveTxt, textOnBrandVar);
+            saveTxt.visible = true;
+            saveTxt.opacity = 1;
+            bindFillColor(saveTxt, textOnBrandVar, { r: 1, g: 1, b: 1 });
           }
           ftr.appendChild(saveBtn);
-          v.appendChild(ftr);
         } else {
           ftr.resize(432, 36);
           setupAutoLayout(ftr, 'HORIZONTAL', 0, 0, 12, 'MAX');
+          ftr.primaryAxisAlignItems = 'MAX';
+          ftr.counterAxisAlignItems = 'CENTER';
           ftr.layoutAlign = 'STRETCH';
+          ftr.clipsContent = false;
+          ftr.visible = true;
+          ftr.opacity = 1;
           ftr.fills = [];
-          const cancelBtn = ftr.children ? ftr.children.find(ch => ch.name === 'CancelButton') : null;
-          if (cancelBtn) {
-            cancelBtn.resize(80, 32);
-            setupAutoLayout(cancelBtn, 'HORIZONTAL', 12, 6, 0, 'CENTER');
-            bindCornerRadius(cancelBtn, radiusMdVar, 8);
+
+          let cancelBtn = ftr.children ? ftr.children.find(ch => ch.name === 'CancelButton') : null;
+          if (!cancelBtn) {
+            cancelBtn = figma.createFrame();
+            cancelBtn.name = 'CancelButton';
+            ftr.appendChild(cancelBtn);
           }
-          const saveBtn = ftr.children ? ftr.children.find(ch => ch.name === 'SaveButton') : null;
-          if (saveBtn) {
-            saveBtn.resize(110, 32);
-            setupAutoLayout(saveBtn, 'HORIZONTAL', 14, 6, 0, 'CENTER');
-            bindCornerRadius(saveBtn, radiusMdVar, 8);
+          cancelBtn.resize(80, 32);
+          setupAutoLayout(cancelBtn, 'HORIZONTAL', 12, 6, 0, 'CENTER');
+          bindCornerRadius(cancelBtn, radiusMdVar, 8);
+          cancelBtn.strokeWeight = 1;
+          bindStrokeColor(cancelBtn, borderDefaultVar, { r: 0.89, g: 0.91, b: 0.94 });
+          cancelBtn.fills = [];
+          cancelBtn.visible = true;
+          cancelBtn.opacity = 1;
+
+          let cancelTxt = cancelBtn.children ? cancelBtn.children.find(ch => ch.name === 'CancelLabel') : null;
+          if (!cancelTxt) {
+            cancelTxt = await safeCreateText(cancelBtn, {
+              name: 'CancelLabel',
+              characters: 'Cancel',
+              fontSize: 13,
+              fontName: resolvedLabelFont
+            });
+          } else {
+            await loadExistingTextNodeFonts(cancelTxt);
+            await figma.loadFontAsync(resolvedLabelFont);
+            cancelTxt.fontName = resolvedLabelFont;
+            cancelTxt.fontSize = 13;
+            cancelTxt.characters = 'Cancel';
+          }
+          if (cancelTxt) {
+            cancelTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
+            cancelTxt.visible = true;
+            cancelTxt.opacity = 1;
+            bindFillColor(cancelTxt, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
+          }
+
+          let saveBtn = ftr.children ? ftr.children.find(ch => ch.name === 'SaveButton') : null;
+          if (!saveBtn) {
+            saveBtn = figma.createFrame();
+            saveBtn.name = 'SaveButton';
+            ftr.appendChild(saveBtn);
+          }
+          saveBtn.resize(110, 32);
+          setupAutoLayout(saveBtn, 'HORIZONTAL', 14, 6, 0, 'CENTER');
+          bindCornerRadius(saveBtn, radiusMdVar, 8);
+          bindFillColor(saveBtn, actionPrimaryVar, { r: 0.09, g: 0.38, b: 0.05 });
+          saveBtn.visible = true;
+          saveBtn.opacity = 1;
+
+          let saveTxt = saveBtn.children ? saveBtn.children.find(ch => ch.name === 'SaveLabel') : null;
+          if (!saveTxt) {
+            saveTxt = await safeCreateText(saveBtn, {
+              name: 'SaveLabel',
+              characters: 'Save Changes',
+              fontSize: 13,
+              fontName: resolvedSemiboldFont
+            });
+          } else {
+            await loadExistingTextNodeFonts(saveTxt);
+            await figma.loadFontAsync(resolvedSemiboldFont);
+            saveTxt.fontName = resolvedSemiboldFont;
+            saveTxt.fontSize = 13;
+            saveTxt.characters = 'Save Changes';
+          }
+          if (saveTxt) {
+            saveTxt.textAutoResize = 'WIDTH_AND_HEIGHT';
+            saveTxt.visible = true;
+            saveTxt.opacity = 1;
+            bindFillColor(saveTxt, textOnBrandVar, { r: 1, g: 1, b: 1 });
           }
         }
       } else {
-        if (ftr) ftr.remove();
+        if (ftr) {
+          ftr.remove();
+          ftr = null;
+        }
+      }
+
+      // Canonical child ordering & removal of stray unmanaged nodes
+      const expectedNodes = [];
+      if (def.hasHeader && hdr) expectedNodes.push(hdr);
+      if (def.hasDescription && desc) expectedNodes.push(desc);
+      if (bodyBox) expectedNodes.push(bodyBox);
+      if (def.hasFooter && ftr) expectedNodes.push(ftr);
+
+      const currentChildren = v.children ? [...v.children] : [];
+      for (const ch of currentChildren) {
+        if (!expectedNodes.includes(ch)) {
+          ch.remove();
+        }
+      }
+
+      for (let i = 0; i < expectedNodes.length; i++) {
+        if (typeof v.insertChild === 'function') {
+          v.insertChild(i, expectedNodes[i]);
+        } else {
+          v.appendChild(expectedNodes[i]);
+        }
       }
 
       setAirdataOwnership(v, 'airdata-dialog-' + dIdx, def.name, 'variant');

@@ -139,10 +139,25 @@ class MockBaseNode extends MockPluginDataStore {
     this.y = 0;
     this.width = 100;
     this.height = 100;
+    this.visible = true;
+    this.opacity = 1;
     this.parent = null;
     this.children = [];
     this.boundVariables = {};
     this.componentPropertyReferences = {};
+    this.explicitVariableModes = {};
+  }
+  setExplicitVariableMode(collectionId, modeId) {
+    const id = typeof collectionId === 'object' && collectionId.id ? collectionId.id : collectionId;
+    this.explicitVariableModes[id] = modeId;
+  }
+  insertChild(index, child) {
+    if (child.parent && child.parent.children) {
+      child.parent.children = child.parent.children.filter(c => c !== child);
+    }
+    child.parent = this;
+    const idx = Math.max(0, Math.min(index, this.children.length));
+    this.children.splice(idx, 0, child);
   }
   resize(w, h) {
     this.width = w;
@@ -184,6 +199,7 @@ class MockBaseNode extends MockPluginDataStore {
 class MockFrameNode extends MockBaseNode {
   constructor(id) {
     super(id, 'FRAME');
+    this.clipsContent = false;
     this.layoutMode = 'NONE';
     this.primaryAxisAlignItems = 'MIN';
     this.counterAxisAlignItems = 'MIN';
@@ -242,6 +258,11 @@ class MockTextNode extends MockBaseNode {
     this.textAlignHorizontal = 'LEFT';
     this.textAlignVertical = 'TOP';
     this.layoutAlign = 'INHERIT';
+  }
+  resize(w, h) {
+    this.width = w;
+    this.height = h;
+    this.textAutoResize = 'NONE';
   }
 
   get fontName() {
@@ -1072,9 +1093,25 @@ async function runTestSuite() {
   assert(typeof pluginModule.PLUGIN_DATA_KEYS.SOURCE_ID === 'string' && pluginModule.PLUGIN_DATA_KEYS.SOURCE_ID === 'sourceId', 'PLUGIN_DATA_KEYS.SOURCE_ID is defined as "sourceId"');
 
   // -----------------------------------------------------------------------
-  // TEST SECTION 16: Visual QA: Dialog Layout & Text Bounds Containment
+  // TEST SECTION 16: Visual QA: Dialog Layout, Text Contrast & Bounds Containment
   // -----------------------------------------------------------------------
-  console.log('\n--- TEST SECTION 16: Visual QA: Dialog Layout & Text Bounds Containment ---');
+  console.log('\n--- TEST SECTION 16: Visual QA: Dialog Layout, Text Contrast & Bounds Containment ---');
+
+  function getLuminance(r, g, b) {
+    const [rs, gs, bs] = [r, g, b].map(c => {
+      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs;
+  }
+
+  function getContrastRatio(rgb1, rgb2) {
+    if (!rgb1 || !rgb2) return 1;
+    const l1 = getLuminance(rgb1.r, rgb1.g, rgb1.b);
+    const l2 = getLuminance(rgb2.r, rgb2.g, rgb2.b);
+    const lighter = Math.max(l1, l2);
+    const darker = Math.min(l1, l2);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
 
   const navSetsAfterImport = pluginModule.findNavOverlaysComponentSets(mockFigma.currentPage);
   const dialogSetNode = navSetsAfterImport.get('Dialog').node;
@@ -1086,8 +1123,16 @@ async function runTestSuite() {
     const isHasDesc = variant.name.includes('HasDescription=true');
     const isHasFooter = variant.name.includes('HasFooter=true');
 
-    // 16A: Dialog container dimensions and auto layout
+    // 16A: Dialog container dimensions, auto layout & exact height
+    const items = [];
+    if (isHasHeader) items.push(32);
+    if (isHasDesc) items.push(48);
+    items.push(48); // DialogBody
+    if (isHasFooter) items.push(36);
+    const exactHeight = items.reduce((a, b) => a + b, 0) + (items.length - 1) * 16 + 48;
+
     assert(variant.width === 480, `Variant [${variant.name}] width is exactly 480px (within 520px max-width)`);
+    assert(variant.height === exactHeight, `Variant [${variant.name}] height (${variant.height}px) matches exact content height (${exactHeight}px) - no excessive whitespace`);
     assert(variant.paddingLeft === 24 && variant.paddingRight === 24, `Variant [${variant.name}] horizontal padding is 24px (Primitive / Space / 24)`);
     assert(variant.paddingTop === 24 && variant.paddingBottom === 24, `Variant [${variant.name}] vertical padding is 24px`);
     assert(variant.layoutMode === 'VERTICAL', `Variant [${variant.name}] auto layout direction is VERTICAL`);
@@ -1095,50 +1140,117 @@ async function runTestSuite() {
     assert(variant.counterAxisSizingMode === 'FIXED', `Variant [${variant.name}] horizontal sizing is FIXED (480px)`);
     assert(variant.primaryAxisSizingMode === 'AUTO', `Variant [${variant.name}] vertical sizing is AUTO (hugs content height)`);
     assert(variant.itemSpacing === 16, `Variant [${variant.name}] item spacing is 16px`);
+    assert(variant.visible === true && variant.opacity === 1, `Variant [${variant.name}] visibility is true and opacity is 1`);
+
+    const surfaceColor = variant.fills && variant.fills[0] ? variant.fills[0].color : { r: 1, g: 1, b: 1 };
+    assert(surfaceColor.r === 1 && surfaceColor.g === 1 && surfaceColor.b === 1, `Variant [${variant.name}] surface fill is white #FFFFFF`);
 
     const availableInnerWidth = variant.width - variant.paddingLeft - variant.paddingRight; // 432px
     assert(availableInnerWidth === 432, `Variant [${variant.name}] inner content width is exactly 432px`);
 
-    // 16B: Header containment & space-between alignment
+    // 16B: Canonical layer ordering & content-specific visibility
+    const expectedLayerOrder = [];
+    if (isHasHeader) expectedLayerOrder.push('DialogHeader');
+    if (isHasDesc) expectedLayerOrder.push('DescriptionText');
+    expectedLayerOrder.push('DialogBody');
+    if (isHasFooter) expectedLayerOrder.push('DialogFooter');
+
+    const actualLayerOrder = variant.children.map(ch => ch.name);
+    assert(JSON.stringify(actualLayerOrder) === JSON.stringify(expectedLayerOrder),
+      `Variant [${variant.name}] child layer order strictly matches canonical sequence [${expectedLayerOrder.join(' -> ')}]`);
+
+    // 16C: Header containment, visibility, contrast & clipping
     const headerNode = variant.children.find(ch => ch.name === 'DialogHeader');
     if (isHasHeader) {
       assert(headerNode !== undefined, `Variant [${variant.name}] contains DialogHeader`);
       assert(headerNode.width <= availableInnerWidth, `DialogHeader width (${headerNode.width}px) fits within 432px inner width`);
       assert(headerNode.layoutAlign === 'STRETCH', `DialogHeader layoutAlign is STRETCH`);
       assert(headerNode.primaryAxisAlignItems === 'SPACE_BETWEEN', `DialogHeader primaryAxisAlignItems is SPACE_BETWEEN`);
+      assert(headerNode.clipsContent === false, `DialogHeader clipsContent is false (prevents text clipping)`);
+      assert(headerNode.visible === true && headerNode.opacity === 1, `DialogHeader is visible with full opacity`);
+
       const titleText = headerNode.children.find(ch => ch.name === 'TitleText');
       assert(titleText !== undefined, `DialogHeader contains TitleText`);
+      assert(titleText.characters === 'Update Waypoint Coordinate', `TitleText characters are preserved`);
+      assert(titleText.visible === true && titleText.opacity === 1, `TitleText is visible with full opacity`);
+      assert(titleText.textAutoResize === 'WIDTH_AND_HEIGHT', `TitleText textAutoResize is WIDTH_AND_HEIGHT`);
+
+      const titleFill = titleText.fills && titleText.fills[0] ? titleText.fills[0].color : null;
+      assert(titleFill !== null, `TitleText has fill paint`);
+      const titleContrast = getContrastRatio(titleFill, surfaceColor);
+      assert(titleContrast >= 7.0, `TitleText contrast (${titleContrast.toFixed(2)}:1) meets WCAG AAA high contrast (no white-on-white)`);
+
       const closeIcon = headerNode.children.find(ch => ch.name === 'CloseIcon');
       assert(closeIcon !== undefined, `DialogHeader contains CloseIcon`);
+      assert(closeIcon.visible === true && closeIcon.opacity === 1, `CloseIcon is visible with full opacity`);
+      assert(closeIcon.width === 16 && closeIcon.height === 16, `CloseIcon dimensions are 16x16px`);
     } else {
       assert(headerNode === undefined, `Variant [${variant.name}] correctly omits DialogHeader`);
     }
 
-    // 16C: Description containment & wrapping
+    // 16D: Description containment, wrapping, visibility & contrast
     const descNode = variant.children.find(ch => ch.name === 'DescriptionText');
     if (isHasDesc) {
       assert(descNode !== undefined, `Variant [${variant.name}] contains DescriptionText`);
+      assert(descNode.characters === 'Adjusting coordinates will re-sequence downstream navigation points.', `DescriptionText characters are preserved`);
+      assert(descNode.visible === true && descNode.opacity === 1, `DescriptionText is visible with full opacity`);
       assert(descNode.textAutoResize === 'HEIGHT', `DescriptionText textAutoResize is HEIGHT (auto-wrapping enabled)`);
       assert(descNode.layoutAlign === 'STRETCH', `DescriptionText layoutAlign is STRETCH (spans container width)`);
       assert(descNode.width <= availableInnerWidth, `DescriptionText width (${descNode.width}px) does not exceed 432px inner surface`);
       assert(descNode.textAlignHorizontal === 'LEFT', `DescriptionText is left-aligned`);
+
+      const descFill = descNode.fills && descNode.fills[0] ? descNode.fills[0].color : null;
+      assert(descFill !== null, `DescriptionText has fill paint`);
+      const descContrast = getContrastRatio(descFill, surfaceColor);
+      assert(descContrast >= 4.5, `DescriptionText contrast (${descContrast.toFixed(2)}:1) meets WCAG AA/AAA body contrast (no white-on-white)`);
     } else {
       assert(descNode === undefined, `Variant [${variant.name}] correctly omits DescriptionText`);
     }
 
-    // 16D: Body containment
+    // 16E: Body containment, visibility & contrast
     const bodyNode = variant.children.find(ch => ch.name === 'DialogBody');
     assert(bodyNode !== undefined, `Variant [${variant.name}] contains DialogBody`);
     assert(bodyNode.width <= availableInnerWidth, `DialogBody width (${bodyNode.width}px) fits within 432px inner width`);
     assert(bodyNode.layoutAlign === 'STRETCH', `DialogBody layoutAlign is STRETCH`);
+    assert(bodyNode.visible === true && bodyNode.opacity === 1, `DialogBody is visible with full opacity`);
 
-    // 16E: Footer containment & action alignment
+    const bodyBg = bodyNode.fills && bodyNode.fills[0] ? bodyNode.fills[0].color : { r: 0.96, g: 0.97, b: 0.98 };
+    const bodyTxt = bodyNode.children.find(ch => ch.name === 'CoordinateValue');
+    assert(bodyTxt !== undefined, `DialogBody contains CoordinateValue text`);
+    assert(bodyTxt.characters === 'Waypoint: ALWAY [10.8231° N, 106.6297° E]', `CoordinateValue characters are preserved`);
+    assert(bodyTxt.visible === true && bodyTxt.opacity === 1, `CoordinateValue is visible with full opacity`);
+
+    const bodyTxtFill = bodyTxt.fills && bodyTxt.fills[0] ? bodyTxt.fills[0].color : null;
+    assert(bodyTxtFill !== null, `CoordinateValue has fill paint`);
+    const bodyContrast = getContrastRatio(bodyTxtFill, bodyBg);
+    assert(bodyContrast >= 7.0, `CoordinateValue contrast (${bodyContrast.toFixed(2)}:1) meets high contrast against subtle surface (no low-contrast regression)`);
+
+    // 16F: Footer containment, action alignment, visibility & contrast
     const footerNode = variant.children.find(ch => ch.name === 'DialogFooter');
     if (isHasFooter) {
       assert(footerNode !== undefined, `Variant [${variant.name}] contains DialogFooter`);
       assert(footerNode.width <= availableInnerWidth, `DialogFooter width (${footerNode.width}px) fits within 432px inner width`);
       assert(footerNode.layoutAlign === 'STRETCH', `DialogFooter layoutAlign is STRETCH`);
       assert(footerNode.primaryAxisAlignItems === 'MAX', `DialogFooter primaryAxisAlignItems is MAX (right-aligned actions)`);
+      assert(footerNode.visible === true && footerNode.opacity === 1, `DialogFooter is visible with full opacity`);
+
+      const cancelBtn = footerNode.children.find(ch => ch.name === 'CancelButton');
+      assert(cancelBtn !== undefined, `DialogFooter contains CancelButton`);
+      const cancelTxt = cancelBtn.children.find(ch => ch.name === 'CancelLabel');
+      assert(cancelTxt !== undefined, `CancelButton contains CancelLabel`);
+      assert(cancelTxt.characters === 'Cancel', `CancelLabel characters are 'Cancel'`);
+      assert(cancelTxt.visible === true && cancelTxt.opacity === 1, `CancelLabel is visible with full opacity`);
+      const cancelContrast = getContrastRatio(cancelTxt.fills[0]?.color, surfaceColor);
+      assert(cancelContrast >= 4.5, `CancelLabel contrast (${cancelContrast.toFixed(2)}:1) meets WCAG readability`);
+
+      const saveBtn = footerNode.children.find(ch => ch.name === 'SaveButton');
+      assert(saveBtn !== undefined, `DialogFooter contains SaveButton`);
+      const saveTxt = saveBtn.children.find(ch => ch.name === 'SaveLabel');
+      assert(saveTxt !== undefined, `SaveButton contains SaveLabel`);
+      assert(saveTxt.characters === 'Save Changes', `SaveLabel characters are 'Save Changes'`);
+      assert(saveTxt.visible === true && saveTxt.opacity === 1, `SaveLabel is visible with full opacity`);
+      const saveContrast = getContrastRatio(saveTxt.fills[0]?.color, saveBtn.fills[0]?.color);
+      assert(saveContrast >= 4.5, `SaveLabel contrast (${saveContrast.toFixed(2)}:1) meets WCAG on-brand contrast`);
     } else {
       assert(footerNode === undefined, `Variant [${variant.name}] correctly omits DialogFooter`);
     }
@@ -1296,21 +1408,85 @@ async function runTestSuite() {
   const upgradeResult = await pluginModule.runNavOverlaysImport();
   assert(upgradeResult.success === true, 'Import onto pre-populated document executes successfully');
 
-  // Verify master identities were PRESERVED for all Dialog variants
+  // Verify master identities, sizing, contrast & layer order were PRESERVED/UPGRADED for all Dialog variants
   for (let i = 0; i < dialogDefs.length; i++) {
     const def = dialogDefs[i];
     const updatedVar = existingDialogSet.children.find(ch => ch.name === def.name);
     assert(updatedVar !== undefined, `Dialog variant [${def.name}] exists in upgraded set`);
     assert(updatedVar.id === legacyDialogVarIds[i], `Dialog variant [${def.name}] node ID preserved (${updatedVar.id}) - zero master recreation`);
     assert(updatedVar.width === 480, `Dialog variant [${def.name}] width upgraded in place to 480px`);
+
+    const items = [];
+    if (def.hasHeader) items.push(32);
+    if (def.hasDescription) items.push(48);
+    items.push(48);
+    if (def.hasFooter) items.push(36);
+    const expectedH = items.reduce((a, b) => a + b, 0) + (items.length - 1) * 16 + 48;
+
+    assert(updatedVar.height === expectedH, `Dialog variant [${def.name}] height upgraded from legacy 280px to exact ${expectedH}px - zero excessive whitespace`);
     assert(updatedVar.paddingLeft === 24 && updatedVar.paddingRight === 24, `Dialog variant [${def.name}] padding upgraded in place to 24px`);
     assert(updatedVar.counterAxisAlignItems === 'MIN', `Dialog variant [${def.name}] alignment upgraded in place to MIN (left-aligned)`);
+    assert(updatedVar.visible === true && updatedVar.opacity === 1, `Dialog variant [${def.name}] visible is true, opacity is 1`);
+
+    const expectedOrder = [];
+    if (def.hasHeader) expectedOrder.push('DialogHeader');
+    if (def.hasDescription) expectedOrder.push('DescriptionText');
+    expectedOrder.push('DialogBody');
+    if (def.hasFooter) expectedOrder.push('DialogFooter');
+
+    const actualOrder = updatedVar.children.map(ch => ch.name);
+    assert(JSON.stringify(actualOrder) === JSON.stringify(expectedOrder),
+      `Upgraded variant [${def.name}] child order strictly canonical [${expectedOrder.join(' -> ')}]`);
+
+    const surfaceColor = updatedVar.fills && updatedVar.fills[0] ? updatedVar.fills[0].color : { r: 1, g: 1, b: 1 };
+
+    if (def.hasHeader) {
+      const hdr = updatedVar.children.find(ch => ch.name === 'DialogHeader');
+      assert(hdr !== undefined, `DialogHeader exists in upgraded variant`);
+      assert(hdr.clipsContent === false, `DialogHeader clipsContent is false in upgraded variant`);
+      const title = hdr.children.find(ch => ch.name === 'TitleText');
+      assert(title !== undefined, `TitleText exists in upgraded DialogHeader`);
+      assert(title.characters === 'Update Waypoint Coordinate', `TitleText characters verified`);
+      assert(title.visible === true && title.opacity === 1, `TitleText visible and opacity verified`);
+      const titleContrast = getContrastRatio(title.fills[0]?.color, surfaceColor);
+      assert(titleContrast >= 7.0, `TitleText contrast (${titleContrast.toFixed(2)}:1) meets WCAG AAA high contrast (no white-on-white)`);
+    }
+
     if (def.hasDescription) {
       const desc = updatedVar.children.find(ch => ch.name === 'DescriptionText');
       assert(desc !== undefined, `DescriptionText exists in upgraded variant`);
+      assert(desc.characters === 'Adjusting coordinates will re-sequence downstream navigation points.', `DescriptionText characters verified`);
+      assert(desc.visible === true && desc.opacity === 1, `DescriptionText visible and opacity verified`);
       assert(desc.textAutoResize === 'HEIGHT', `DescriptionText textAutoResize upgraded in place to HEIGHT`);
       assert(desc.layoutAlign === 'STRETCH', `DescriptionText layoutAlign upgraded in place to STRETCH`);
       assert(desc.width <= 432, `DescriptionText width (${desc.width}px) contained within 432px inner surface`);
+      const descContrast = getContrastRatio(desc.fills[0]?.color, surfaceColor);
+      assert(descContrast >= 4.5, `DescriptionText contrast (${descContrast.toFixed(2)}:1) meets WCAG AA/AAA body contrast (no white-on-white)`);
+    }
+
+    const bodyBox = updatedVar.children.find(ch => ch.name === 'DialogBody');
+    assert(bodyBox !== undefined, `DialogBody exists in upgraded variant`);
+    const bodyTxt = bodyBox.children.find(ch => ch.name === 'CoordinateValue');
+    assert(bodyTxt !== undefined, `CoordinateValue exists in upgraded variant`);
+    assert(bodyTxt.characters === 'Waypoint: ALWAY [10.8231° N, 106.6297° E]', `CoordinateValue characters verified`);
+    assert(bodyTxt.visible === true && bodyTxt.opacity === 1, `CoordinateValue visible and opacity verified`);
+    const bodyContrast = getContrastRatio(bodyTxt.fills[0]?.color, bodyBox.fills[0]?.color || { r: 0.96, g: 0.97, b: 0.98 });
+    assert(bodyContrast >= 7.0, `CoordinateValue contrast (${bodyContrast.toFixed(2)}:1) meets high contrast (no low contrast)`);
+
+    if (def.hasFooter) {
+      const ftr = updatedVar.children.find(ch => ch.name === 'DialogFooter');
+      assert(ftr !== undefined, `DialogFooter exists in upgraded variant`);
+      const cancelBtn = ftr.children.find(ch => ch.name === 'CancelButton');
+      const saveBtn = ftr.children.find(ch => ch.name === 'SaveButton');
+      assert(cancelBtn !== undefined && saveBtn !== undefined, `Footer buttons exist in upgraded variant`);
+      const cancelTxt = cancelBtn.children.find(ch => ch.name === 'CancelLabel');
+      assert(cancelTxt !== undefined && cancelTxt.characters === 'Cancel', `CancelLabel verified`);
+      const cancelContrast = getContrastRatio(cancelTxt.fills[0]?.color, surfaceColor);
+      assert(cancelContrast >= 4.5, `CancelLabel contrast (${cancelContrast.toFixed(2)}:1) meets WCAG`);
+      const saveTxt = saveBtn.children.find(ch => ch.name === 'SaveLabel');
+      assert(saveTxt !== undefined && saveTxt.characters === 'Save Changes', `SaveLabel verified`);
+      const saveContrast = getContrastRatio(saveTxt.fills[0]?.color, saveBtn.fills[0]?.color);
+      assert(saveContrast >= 4.5, `SaveLabel contrast (${saveContrast.toFixed(2)}:1) meets WCAG on-brand`);
     }
   }
 
