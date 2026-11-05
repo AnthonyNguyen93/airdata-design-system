@@ -43,11 +43,15 @@ const COMP_PROPS_FILE = path.join(COMPONENTS_DIR, 'properties.json');
 const COMP_VARIANTS_FILE = path.join(COMPONENTS_DIR, 'variants.json');
 const COMP_BINDINGS_FILE = path.join(COMPONENTS_DIR, 'bindings.json');
 const COMP_A11Y_FILE = path.join(COMPONENTS_DIR, 'accessibility.json');
+const COMP_06B2C_MANIFEST_FILE = path.join(COMPONENTS_DIR, '06b2c-components.manifest.json');
+const DATA_RUNTIME_FILE = path.join(__dirname, 'figma-data-components-runtime.js');
 
 const OUTPUT_CODE_FILE = path.join(PLUGIN_DIR, 'code.js');
 
 function build() {
   console.log('[build-figma-plugin] Reading foundation source manifests...');
+  const dataComponentsData = JSON.parse(fs.readFileSync(COMP_06B2C_MANIFEST_FILE, 'utf8'));
+  const dataComponentsRuntimeCode = fs.readFileSync(DATA_RUNTIME_FILE, 'utf8');
 
   const manifestData = JSON.parse(fs.readFileSync(MANIFEST_FILE, 'utf8'));
   const variablesData = JSON.parse(fs.readFileSync(VARIABLES_FILE, 'utf8'));
@@ -243,6 +247,9 @@ const ADVANCED_COMPONENTS_DATA = ${JSON.stringify(advancedComponentsData, null, 
 
 // Navigation & Overlays data bundle (7 components: Breadcrumb, Tabs, Pagination, Tooltip, Popover, Menu, Dialog)
 const NAV_OVERLAYS_COMPONENTS_DATA = ${JSON.stringify(navOverlaysComponentsData, null, 2)};
+
+// Data Components data bundle (Phase 06B.2C: Table / Cell, Table / Row, Table, DataTable)
+const DATA_COMPONENTS_DATA = ${JSON.stringify(dataComponentsData, null, 2)};
 
 const PLUGIN_DATA_NAMESPACE = 'airdata-ds';
 const PLUGIN_DATA_KEYS = {
@@ -931,6 +938,11 @@ function getOccupiedCanvasBounds(rootPage, excludeNodes) {
     const isNavSec = (typeof child.getPluginData === 'function' && child.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-navigation-overlays-section') ||
       child.name === 'Airdata Design System / Navigation & Overlays';
     if (isNavSec) continue;
+
+    // Skip if child is the Data Components section itself
+    const isDataSec = (typeof child.getPluginData === 'function' && child.getPluginData(PLUGIN_DATA_KEYS.SOURCE_ID) === 'airdata-data-components-section') ||
+      child.name === 'Airdata Design System / Data Components';
+    if (isDataSec) continue;
 
     const x = typeof child.x === 'number' ? child.x : 0;
     const y = typeof child.y === 'number' ? child.y : 0;
@@ -8256,6 +8268,12 @@ async function runNavOverlaysAudit() {
 }
 
 // =========================================================================
+// PHASE 06B.2C: DATA COMPONENTS RUNTIME (TABLE & DATATABLE)
+// =========================================================================
+
+${dataComponentsRuntimeCode}
+
+// =========================================================================
 // RUNTIME LAUNCHER & UI MESSAGE HANDLERS
 // =========================================================================
 
@@ -8324,6 +8342,18 @@ if (typeof figma !== 'undefined' && typeof figma.showUI === 'function') {
       } else if (msg.type === 'RUN_NAV_OVERLAYS_AUDIT') {
         const navAuditResult = await runNavOverlaysAudit();
         figma.ui.postMessage({ type: 'NAV_OVERLAYS_AUDIT_RESULT', payload: navAuditResult });
+      } else if (msg.type === 'RUN_DATA_COMPONENTS_PREFLIGHT') {
+        const dataPreflight = await runDataComponentsPreflight();
+        figma.ui.postMessage({ type: 'DATA_COMPONENTS_PREFLIGHT_RESULT', payload: dataPreflight });
+      } else if (msg.type === 'RUN_DATA_COMPONENTS_IMPORT') {
+        const dataImportResult = await runDataComponentsImport((progress) => {
+          figma.ui.postMessage({ type: 'DATA_COMPONENTS_IMPORT_PROGRESS', payload: progress });
+        });
+        figma.ui.postMessage({ type: 'DATA_COMPONENTS_IMPORT_RESULT', payload: dataImportResult });
+        figma.notify('[Airdata] Imported 4 data component sets (94 variants) and Visual QA Board.');
+      } else if (msg.type === 'RUN_DATA_COMPONENTS_AUDIT') {
+        const dataAuditResult = await runDataComponentsAudit();
+        figma.ui.postMessage({ type: 'DATA_COMPONENTS_AUDIT_RESULT', payload: dataAuditResult });
       } else if (msg.type === 'RUN_DOCUMENT_DIAGNOSTIC') {
         const diagResult = await runDocumentDiagnostic();
         figma.ui.postMessage({ type: 'DOCUMENT_DIAGNOSTIC_RESULT', payload: diagResult });
@@ -8389,7 +8419,20 @@ if (typeof module !== 'undefined' && module.exports) {
     isAirdataManaged,
     runNavOverlaysPreflight,
     runNavOverlaysImport,
-    runNavOverlaysAudit
+    runNavOverlaysAudit,
+    DATA_COMPONENTS_DATA,
+    DATA_COMPONENTS_SECTION_LAYOUT,
+    SORT_SVGS,
+    CELL_VARIANTS_TUPLES,
+    ROW_VARIANTS_TUPLES,
+    TABLE_VARIANTS_TUPLES,
+    DATA_TABLE_VARIANTS_TUPLES,
+    resolveInstancePropertyKey,
+    findDataComponentSets,
+    reconcileDataComponentsSectionHierarchy,
+    runDataComponentsPreflight,
+    runDataComponentsImport,
+    runDataComponentsAudit
   };
 }
 `;

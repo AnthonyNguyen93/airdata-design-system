@@ -1,0 +1,167 @@
+{
+  "phase": "06B.2C",
+  "name": "airdata-figma-data-components-manifest",
+  "version": "0.1.0",
+  "summary": "Phase 06B.2C Table and DataTable implementation contract, variant schema, and justified architectural deltas.",
+  "status": "IMPLEMENTED",
+  "components": [
+    {
+      "componentName": "TableCell",
+      "figmaComponentSetName": "Table / Cell",
+      "sourceId": "airdata-table-cell-set",
+      "category": "Data Display / Helper",
+      "strategy": "VARIANT_SET",
+      "variantCount": 42,
+      "dimensions": [
+        { "name": "Type", "values": ["head", "data"], "default": "data" },
+        { "name": "Size", "values": ["none", "sm", "md", "lg"], "default": "md" },
+        { "name": "Density", "values": ["comfortable", "compact"], "default": "comfortable" },
+        { "name": "Align", "values": ["left", "center", "right"], "default": "left" },
+        { "name": "Sortable", "values": ["false", "true", "none"], "default": "none" },
+        { "name": "SortDirection", "values": ["none", "asc", "desc"], "default": "none" }
+      ],
+      "properties": [
+        {
+          "name": "LabelText",
+          "type": "TEXT",
+          "defaultValue": "Cell text",
+          "targetNode": "Cell Text"
+        }
+      ],
+      "tokens": {
+        "headFont": "Segoe UI Semibold (600)",
+        "headFontSize": "12px",
+        "headLineHeight": "18px",
+        "headTextColor": "Semantic / Color / Text / Secondary (#475569)",
+        "headBorderColor": "Semantic / Color / Border / Default (#E2E8F0)",
+        "dataFont": "Segoe UI Regular (400)",
+        "dataFontSize": { "sm": "12px", "md": "14px", "lg": "16px" },
+        "dataLineHeight": { "sm": "18px", "md": "21px", "lg": "24px" },
+        "dataTextColor": "Semantic / Color / Text / Primary (#0F172A)",
+        "dataBorderColor": "Semantic / Color / Border / Subtle (#F1F5F9)",
+        "fills": "transparent (fills = [])",
+        "strokeRule": "bottom-only 1px (top=0, right=0, bottom=1, left=0)",
+        "sortGap": "6px (var(--ds-primitive-space-6))"
+      }
+    },
+    {
+      "componentName": "TableRow",
+      "figmaComponentSetName": "Table / Row",
+      "sourceId": "airdata-table-row-set",
+      "category": "Data Display / Helper",
+      "strategy": "VARIANT_SET",
+      "variantCount": 16,
+      "dimensions": [
+        { "name": "Background", "values": ["default", "striped", "hover", "selected"], "default": "default" },
+        { "name": "Disabled", "values": ["false", "true"], "default": "false" },
+        { "name": "Density", "values": ["comfortable", "compact"], "default": "comfortable" }
+      ],
+      "tokens": {
+        "fills": {
+          "default": "Semantic / Color / Surface / Default (#FFFFFF)",
+          "striped": "Semantic / Color / Surface / Subtle (#F8FAFC)",
+          "hover": "Semantic / Color / Action / Ghost / Hover (#F1F5F9, reverts to #FFFFFF when Disabled=true)",
+          "selected": "Semantic / Color / Surface / Brand Subtle (#E8F5E5)"
+        },
+        "disabledStyling": {
+          "frameOpacity": 0.5,
+          "cellTextColor": "Semantic / Color / Text / Disabled (#94A3B8)"
+        },
+        "strokes": "none (strokes = [], eliminates doubled row/cell borders per Table.css)",
+        "minHeight": { "comfortable": "44px", "compact": "34px" }
+      }
+    },
+    {
+      "componentName": "Table",
+      "figmaComponentSetName": "Table",
+      "sourceId": "airdata-table-set",
+      "category": "Data Display",
+      "strategy": "STRUCTURAL_COMPOSITION",
+      "variantCount": 12,
+      "dimensions": [
+        { "name": "Size", "values": ["sm", "md", "lg"], "default": "md" },
+        { "name": "Density", "values": ["comfortable", "compact"], "default": "comfortable" },
+        { "name": "Striped", "values": ["false", "true"], "default": "false" }
+      ],
+      "properties": [
+        { "name": "StickyHeader", "type": "BOOLEAN", "defaultValue": false }
+      ],
+      "tokens": {
+        "containerBackground": "Semantic / Color / Surface / Default (#FFFFFF)",
+        "containerBorder": "1px Semantic / Color / Border / Default (#E2E8F0)",
+        "containerRadius": "8px (theme.radius.lg)"
+      }
+    },
+    {
+      "componentName": "DataTable",
+      "figmaComponentSetName": "DataTable",
+      "sourceId": "airdata-data-table-set",
+      "category": "Data Display",
+      "strategy": "STRUCTURAL_COMPOSITION",
+      "variantCount": 24,
+      "dimensions": [
+        { "name": "State", "values": ["populated", "loading", "empty"], "default": "populated" },
+        { "name": "Selectable", "values": ["false", "true"], "default": "false" },
+        { "name": "Pagination", "values": ["false", "true"], "default": "false" },
+        { "name": "Density", "values": ["comfortable", "compact"], "default": "comfortable" }
+      ],
+      "tokens": {
+        "selectionColumnWidth": "48px",
+        "skeleton": {
+          "height": "16px",
+          "background": "Neutral 200 (#E2E8F0, component.data-table.loading.skeleton-bg)",
+          "radius": "4px (theme.radius.sm)",
+          "columnWidths": {
+            "first": "90%",
+            "middle": "75%",
+            "last": "45%"
+          },
+          "checkboxSkeleton": "16x16px, 2px radius (theme.radius.xs)"
+        },
+        "emptyState": {
+          "text": "No data available.",
+          "paddingBlock": "32px",
+          "color": "Semantic / Color / Text / Secondary (#475569)",
+          "fontSize": "14px",
+          "lineHeight": "21px",
+          "height": "85px"
+        },
+        "paginationFooter": {
+          "width": "100% (layoutAlign = STRETCH)",
+          "borderTop": "1px Semantic / Color / Border / Default (#E2E8F0)",
+          "paddingBlock": "12px",
+          "paddingInline": "16px",
+          "align": "flex-end",
+          "atomicItemsCount": 9
+        }
+      }
+    }
+  ],
+  "justifiedDeltas": [
+    {
+      "issue": "Mutually Exclusive Body States",
+      "sourceContract": "DataTable.tsx lines 349-376: loading ? skeleton : data.length === 0 ? emptyState : dataRows",
+      "decision": "Use single State variant (populated | loading | empty) on DataTable instead of independent booleans. Loading takes precedence over empty in React.",
+      "rationale": "Independent booleans Loading and Empty would allow impossible conflicting visual states (e.g. Loading=true and Empty=true). A single variant dimension matches React's ternary evaluation and provides 1-click state switching in Figma."
+    },
+    {
+      "issue": "Row Disabled Dual-Styling",
+      "sourceContract": "Table.css lines 174-204: .ds-table-row--disabled { opacity: 0.5; color: var(--ds-color-text-disabled); }",
+      "decision": "Disabled is an orthogonal variant dimension on Table / Row (16 variants total).",
+      "rationale": "Figma BOOLEAN properties cannot modify layer fills or frame opacity. Modeling Disabled as a variant dimension enables instant visual state changes with both 0.5 opacity and #94A3B8 text color."
+    },
+    {
+      "issue": "Non-Selectable Row Selection Retention",
+      "sourceContract": "DataTable.tsx: isRowSelectable === false sets disabled=true on Checkbox, but checked follows selectedSet.has(rowId)",
+      "decision": "Non-selectable rows that were previously selected display Checked=true and Disabled=true with 0.5 opacity and #94A3B8 text.",
+      "rationale": "Do not force Checked=false when a row is disabled. Preserves the React contract where selected state is decoupled from row selectability."
+    },
+    {
+      "issue": "Browser-Only Behavioral Contracts",
+      "sourceContract": "CSS position:sticky, :hover pseudo-class, smooth scrolling",
+      "decision": "Documented as browser-only. Static representations provide distinct variants (Hover background, StickyHeader property) for design specification without runtime script emulation.",
+      "rationale": "Figma does not execute browser scrolling or dynamic hover scripts inside component set variants."
+    }
+  ]
+}
+
