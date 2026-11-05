@@ -3,7 +3,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 
 async function main() {
@@ -18,68 +17,109 @@ async function main() {
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {})
   });
   try {
-    const page = await browser.newPage({ viewport: { width: 580, height: 750 } });
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    page.on('dialog', d => d.dismiss());
-    await page.addInitScript(() => {
-      window.sentMessages = [];
-      window.postMessage = msg => window.sentMessages.push(msg.pluginMessage);
-    });
-    await page.goto(pathToFileURL(uiPath).href);
-    const buttons = page.locator('.tab-btn');
-    assert.equal(await buttons.count(), 8);
-    for (let i = 0; i < 8; i++) {
-      const button = buttons.nth(i);
-      await button.click();
-      const target = await button.getAttribute('data-tab');
-      assert(await page.locator(`#${target}`).isVisible(), `Tab ${i + 1}`);
-      assert.equal(await page.locator('.tab-pane.active').count(), 1);
-      const bounds = await button.boundingBox();
-      assert(bounds.x >= 0 && bounds.x + bounds.width <= 580, `Tab ${i + 1} fits`);
-    }
-    const receive = msg => page.evaluate(data => window.dispatchEvent(
-      new MessageEvent('message', { data: { pluginMessage: data } })
-    ), msg);
-    const sent = type => page.evaluate(t => window.sentMessages.filter(m => m.type === t).length, type);
-    await page.locator('#btnDataDryRun').click();
-    assert(await sent('RUN_DATA_COMPONENTS_PREFLIGHT') >= 1);
-    await receive({ type: 'DATA_COMPONENTS_PREFLIGHT_RESULT', payload: {
-      readyToImport: false, blockingIssues: ['Missing required font'], plan: { totalVariants: 94 }
-    } });
-    assert(await page.locator('#btnDataImport').isDisabled());
-    assert.match(await page.locator('#dataPreflightCallout').innerText(), /Missing required font/);
-    await page.locator('#btnDataDryRun').click();
-    await receive({ type: 'DATA_COMPONENTS_PREFLIGHT_RESULT', payload: {
-      readyToImport: true, blockingIssues: [],
-      plan: { totalVariants: 94, families: [{ name: 'DataTable', variants: 24 }] }
-    } });
-    assert(await page.locator('#btnDataImport').isEnabled());
-    assert.match(await page.locator('#dataPreflightCallout').innerText(), /DataTable \(24\)/);
-    await page.locator('#btnDataImport').click();
-    assert.equal(await sent('RUN_DATA_COMPONENTS_IMPORT'), 1);
-    await receive({ type: 'DATA_COMPONENTS_IMPORT_RESULT', payload: {
-      stats: { componentSets: 4, variants: 94 }
-    } });
-    assert.equal(await sent('RUN_DATA_COMPONENTS_AUDIT'), 1);
-    await receive({ type: 'DATA_COMPONENTS_AUDIT_RESULT', payload: {
-      passed: true, passedCount: 1, totalChecks: 1,
-      checks: [{ name: 'Example runtime audit', passed: true, detail: 'DOM response fixture' }]
-    } });
-    assert.match(await page.locator('#dataAuditChecklist').innerText(), /Example runtime audit/);
-    await page.locator('#btnDataAudit').click();
-    assert.equal(await sent('RUN_DATA_COMPONENTS_AUDIT'), 2);
-    await receive({ type: 'ERROR', message: 'Expected test error' });
-    for (const id of ['btnDryRun', 'btnAudit', 'btnCompDryRun', 'btnAdvDryRun',
-      'btnNavDryRun', 'btnDataDryRun', 'btnDataImport', 'btnDataAudit']) {
-      assert(await page.locator(`#${id}`).isEnabled(), `${id} recovers after ERROR`);
-    }
+    console.log(`Browser: ${browser.version()}`);
     for (const width of [420, 580]) {
-      await page.setViewportSize({ width, height: 750 });
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No overflow at ${width}px`);
+      const page = await browser.newPage({ viewport: { width, height: 750 } });
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('dialog', d => d.dismiss());
+      // Load the exact HTML in a real DOM without file:// navigation, which managed
+      // Chromium policies may forbid. Keep the Figma transport explicitly mocked.
+      await page.evaluate(() => {
+        window.sentMessages = [];
+        window.postMessage = msg => window.sentMessages.push(msg.pluginMessage);
+      });
+      await page.setContent(html);
+      const buttons = page.locator('.tab-btn');
+      assert.equal(await buttons.count(), 8);
+      for (let i = 0; i < 8; i++) {
+        const button = buttons.nth(i);
+        await button.click();
+        const target = await button.getAttribute('data-tab');
+        assert(await page.locator(`#${target}`).isVisible(), `Tab ${i + 1}`);
+        assert.equal(await page.locator('.tab-pane.active').count(), 1);
+        const bounds = await button.boundingBox();
+        assert(bounds.x >= 0 && bounds.x + bounds.width <= width, `Tab ${i + 1} fits at ${width}px`);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          `Tab ${i + 1}: no page overflow at ${width}px`);
+        const pane = page.locator(`#${target}`);
+        assert(await pane.evaluate(el => el.scrollWidth <= el.clientWidth),
+          `Tab ${i + 1}: no clipped pane content at ${width}px`);
+        if (process.env.UI_TEST_ARTIFACT_DIR) {
+          fs.mkdirSync(process.env.UI_TEST_ARTIFACT_DIR, { recursive: true });
+          await page.screenshot({ path: path.join(process.env.UI_TEST_ARTIFACT_DIR,
+            `tab-${i + 1}-${width}.png`) });
+        }
+      }
+      const receive = msg => page.evaluate(data => window.dispatchEvent(
+        new MessageEvent('message', { data: { pluginMessage: data } })
+      ), msg);
+      const sent = type => page.evaluate(t => window.sentMessages.filter(m => m.type === t).length, type);
+      await page.locator('#btnDataDryRun').click();
+      assert(await page.locator('#btnDataDryRun').isDisabled());
+      assert(await sent('RUN_DATA_COMPONENTS_PREFLIGHT') >= 1);
+      await receive({ type: 'DATA_COMPONENTS_PREFLIGHT_RESULT', payload: {
+        readyToImport: false, blockingIssues: ['Missing required font'], plan: { totalVariants: 94 }
+      } });
+      assert(await page.locator('#btnDataImport').isDisabled());
+      assert.equal(await sent('RUN_DATA_COMPONENTS_IMPORT'), 0);
+      assert.match(await page.locator('#dataPreflightCallout').innerText(), /Missing required font/);
+      await page.locator('#btnDataDryRun').click();
+      await receive({ type: 'DATA_COMPONENTS_PREFLIGHT_RESULT', payload: {
+        readyToImport: true, blockingIssues: [],
+        plan: { totalVariants: 94, families: [{ name: 'DataTable', variants: 24 }] }
+      } });
+      assert(await page.locator('#btnDataImport').isEnabled());
+      assert.match(await page.locator('#dataPreflightCallout').innerText(), /DataTable \(24\)/);
+      await page.locator('#btnDataImport').click();
+      assert(await page.locator('#btnDataImport').isDisabled());
+      assert(await page.locator('#btnDataDryRun').isDisabled());
+      assert.equal(await sent('RUN_DATA_COMPONENTS_IMPORT'), 1);
+      await receive({ type: 'DATA_COMPONENTS_IMPORT_RESULT', payload: {
+        stats: { componentSets: 4, variants: 94 }
+      } });
+      assert.equal(await sent('RUN_DATA_COMPONENTS_AUDIT'), 1);
+      await receive({ type: 'DATA_COMPONENTS_AUDIT_RESULT', payload: {
+        passed: true, passedCount: 1, totalChecks: 1,
+        checks: [{ name: 'Example runtime audit', passed: true, detail: 'DOM response fixture' }]
+      } });
+      assert.match(await page.locator('#dataAuditChecklist').innerText(), /Example runtime audit/);
+      await page.locator('#btnDataAudit').click();
+      assert(await page.locator('#btnDataAudit').isDisabled());
+      assert.equal(await sent('RUN_DATA_COMPONENTS_AUDIT'), 2);
+      await receive({ type: 'ERROR', message: 'Expected test error' });
+      for (const id of ['btnDryRun', 'btnImport', 'btnAudit',
+        'btnCompDryRun', 'btnCompImport', 'btnCompAudit',
+        'btnAdvDryRun', 'btnAdvImport', 'btnAdvAudit',
+        'btnNavDryRun', 'btnNavImport', 'btnNavAudit',
+        'btnDataDryRun', 'btnDataImport', 'btnDataAudit']) {
+        assert(await page.locator(`#${id}`).isEnabled(), `${id} recovers after ERROR`);
+      }
+      assert.match(await page.locator('#dataRuntimeLog').innerText(), /Expected test error/);
+      const preflights = await sent('RUN_DATA_COMPONENTS_PREFLIGHT');
+      await page.locator('#btnDataDryRun').click();
+      assert.equal(await sent('RUN_DATA_COMPONENTS_PREFLIGHT'), preflights + 1);
+      await receive({ type: 'DATA_COMPONENTS_PREFLIGHT_RESULT', payload: {
+        readyToImport: true, blockingIssues: [], plan: { totalVariants: 94 }
+      } });
+      assert(await page.locator('#btnDataDryRun').isEnabled());
+      assert(await page.locator('#btnDataImport').isEnabled());
+      await page.locator('#btnDataImport').click();
+      assert.equal(await sent('RUN_DATA_COMPONENTS_IMPORT'), 2);
+      await receive({ type: 'DATA_COMPONENTS_IMPORT_RESULT', payload: {
+        stats: { componentSets: 4, variants: 94 }
+      } });
+      assert.equal(await sent('RUN_DATA_COMPONENTS_AUDIT'), 3);
+      await receive({ type: 'DATA_COMPONENTS_AUDIT_RESULT', payload: {
+        passed: true, passedCount: 1, totalChecks: 1,
+        checks: [{ name: 'Retry audit', passed: true, detail: 'DOM response fixture after ERROR' }]
+      } });
+      assert.match(await page.locator('#dataAuditChecklist').innerText(), /Retry audit/);
+      assert(await page.locator('#btnDataAudit').isEnabled());
+      assert.deepEqual(errors, []);
+      console.log(`PASS at ${width}px: full inline scripts; tabs 1–8; tab/pane bounds; blocked/passed Dry Run; Import; auto/manual Audit; ERROR recovery and retry; zero page errors.`);
+      await page.close();
     }
-    assert.deepEqual(errors, []);
-    console.log('PASS: full inline scripts; tabs 1–8; layout at 420/580px; blocked/passed Dry Run; Import; auto/manual Audit; ERROR recovery; zero page errors.');
     console.log('UI responses are fixtures; actual Figma Desktop import/audit remains separate.');
   } finally {
     await browser.close();
