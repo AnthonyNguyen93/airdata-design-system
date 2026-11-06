@@ -153,8 +153,8 @@
     {
       "path": "packages/design-system/figma/expansion/build-expansion.ts",
       "zipSha256": "999658a922d26ce347b81088c9faf5a6bc85b530aeb1b652b8052bb7c5f18ef8",
-      "workingSha256": "999658a922d26ce347b81088c9faf5a6bc85b530aeb1b652b8052bb7c5f18ef8",
-      "resolution": "restored-missing"
+      "workingSha256": "2105ae46450ea108b9088a162270e05e52916a9f5bcf8a07d1d0f5d2f91a2d13",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/expansion/capture-ant.js",
@@ -165,14 +165,14 @@
     {
       "path": "packages/design-system/figma/expansion/code.ts",
       "zipSha256": "4bdfe4717ed95114a196eb0651adf6a3d16849bb6c5d81e7a443b3be34a6ecb1",
-      "workingSha256": "4bdfe4717ed95114a196eb0651adf6a3d16849bb6c5d81e7a443b3be34a6ecb1",
-      "resolution": "restored-missing"
+      "workingSha256": "b61c98c8c1afa1fa8f23268dcf5d9fe2e481442967dc003b07625b7787f37c99",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/expansion/finish-v5.ts",
       "zipSha256": "a4a47faaf961e512c801f4b68e8d5e2b1fe3e8e03f4001b1e323763a70bceee9",
-      "workingSha256": "a4a47faaf961e512c801f4b68e8d5e2b1fe3e8e03f4001b1e323763a70bceee9",
-      "resolution": "restored-missing"
+      "workingSha256": "00a79ec48d360a5a0b96e275acf48b693fec02ebd5be4f56999131dec5cff37d",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/expansion/geometry-patches.json",
@@ -201,8 +201,8 @@
     {
       "path": "packages/design-system/figma/expansion/ui.html",
       "zipSha256": "d08c3eaf715c591498990f279d142aad370b11728f4df831fde585663018c874",
-      "workingSha256": "d08c3eaf715c591498990f279d142aad370b11728f4df831fde585663018c874",
-      "resolution": "restored-missing"
+      "workingSha256": "ea6e929d2866c30ca6788d1e9c9351df892b634149f831733bc80b2bbd6c6189",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/expansion/v4-base.html",
@@ -213,8 +213,8 @@
     {
       "path": "packages/design-system/figma/expansion/v4-base.ts",
       "zipSha256": "5e3270fa1332bd6a7badcdf11b97e43db09081e125ae83d499358dee4ae0bd14",
-      "workingSha256": "5e3270fa1332bd6a7badcdf11b97e43db09081e125ae83d499358dee4ae0bd14",
-      "resolution": "restored-missing"
+      "workingSha256": "d9db538317122f150974dd5157ff0169b36d417c4c2578f0932ffe5178be0a6a",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/expansion/v5-README.md",
@@ -231,8 +231,8 @@
     {
       "path": "packages/design-system/figma/expansion/v5-code.ts",
       "zipSha256": "51be8bc5db7d62e39fb4560ab3033412f82636c8363d0a0bdbec7814f5cf3876",
-      "workingSha256": "51be8bc5db7d62e39fb4560ab3033412f82636c8363d0a0bdbec7814f5cf3876",
-      "resolution": "restored-missing"
+      "workingSha256": "c4772d66ad3d011ecb01ea2637fb8945944fe57192160968f1f20247b6ac9554",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/expansion/v5-inputnumber-contract.json",
@@ -267,8 +267,8 @@
     {
       "path": "packages/design-system/figma/pilot/hosted/code.ts",
       "zipSha256": "38e127ad9aa10b1461cebfaa8f1f98bd1e0effca9d7016e49ee734689622c79a",
-      "workingSha256": "38e127ad9aa10b1461cebfaa8f1f98bd1e0effca9d7016e49ee734689622c79a",
-      "resolution": "restored-missing"
+      "workingSha256": "c9288e66dd13b1a8edc05acdca24ec51823e21fdf4a7bbc1987280e78022655b",
+      "resolution": "repaired-master-rendering-recovery"
     },
     {
       "path": "packages/design-system/figma/pilot/hosted/ui.html",

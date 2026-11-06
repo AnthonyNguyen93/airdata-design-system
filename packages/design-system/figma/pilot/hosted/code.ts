@@ -11,6 +11,33 @@ function pilotVariants(set:ComponentSetNode):ComponentNode[]{
 function pilotFrame(node:SceneNode|null|undefined):FrameNode{if(!node||node.type!=='FRAME')throw Error('Missing frame');return node;}
 function pilotInstance(node:SceneNode|null|undefined):InstanceNode{if(!node||node.type!=='INSTANCE')throw Error('Missing instance');return node;}
 function pilotText(node:SceneNode|null|undefined):TextNode{if(!node||node.type!=='TEXT')throw Error('Missing text');return node;}
+function resolveColorForConsumer(v:Variable,consumer?:SceneNode|PageNode):RGB{
+ const round8=(c:number)=>Math.round(c*255)/255;
+ try{
+  const target=consumer||('currentPage'in figma?figma.currentPage:undefined);
+  if(target&&typeof v.resolveForConsumer==='function'){
+   const resolved=v.resolveForConsumer(target);
+   const val=resolved?.value;
+   if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+    return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+   }
+  }
+ }catch{}
+ if(v.valuesByMode){
+  for(const modeId of Object.keys(v.valuesByMode)){
+   const val=v.valuesByMode[modeId];
+   if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+    return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+   }
+  }
+ }
+ return {r:1,g:1,b:1};
+}
+function boundColorPaint(v:Variable,consumer?:SceneNode|PageNode,opacity=1):SolidPaint{
+ const color=resolveColorForConsumer(v,consumer);
+ const bound=figma.variables.setBoundVariableForPaint({type:'SOLID',color,opacity},'color',v);
+ return {...bound,opacity};
+}
 
 /* Declarative, bounded configuration. No expressions, arbitrary node IDs or JS. */
 function validatePilotConfig(config:PilotConfig) {
@@ -204,7 +231,7 @@ async function wireAirdataPilotInputs(figma:PluginAPI, options:PilotInputOptions
         text.componentPropertyReferences = {...text.componentPropertyReferences, characters:key};
         pilotFrame(box).primaryAxisAlignItems = 'MIN';
         // Do not read variantProperties until every variant has the new Content axis.
-        if (content === 'value') text.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}}, 'color', originalName.includes('State=disabled') ? disabled : primary)];
+        if (content === 'value') text.fills = [boundColorPaint(originalName.includes('State=disabled') ? disabled : primary, text)];
       }
     }
     pilotVariants(wired).forEach((c, i) => { c.x = 32 + (i % 4) * 308; c.y = 48 + Math.floor(i / 4) * 128; });

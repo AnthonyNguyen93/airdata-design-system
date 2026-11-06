@@ -11,6 +11,33 @@ function pilotVariants(set:ComponentSetNode):ComponentNode[]{
 function pilotFrame(node:SceneNode|null|undefined):FrameNode{if(!node||node.type!=='FRAME')throw Error('Missing frame');return node;}
 function pilotInstance(node:SceneNode|null|undefined):InstanceNode{if(!node||node.type!=='INSTANCE')throw Error('Missing instance');return node;}
 function pilotText(node:SceneNode|null|undefined):TextNode{if(!node||node.type!=='TEXT')throw Error('Missing text');return node;}
+function resolveColorForConsumer(v:Variable,consumer?:SceneNode|PageNode):RGB{
+ const round8=(c:number)=>Math.round(c*255)/255;
+ try{
+  const target=consumer||('currentPage'in figma?figma.currentPage:undefined);
+  if(target&&typeof v.resolveForConsumer==='function'){
+   const resolved=v.resolveForConsumer(target);
+   const val=resolved?.value;
+   if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+    return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+   }
+  }
+ }catch{}
+ if(v.valuesByMode){
+  for(const modeId of Object.keys(v.valuesByMode)){
+   const val=v.valuesByMode[modeId];
+   if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+    return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+   }
+  }
+ }
+ return {r:1,g:1,b:1};
+}
+function boundColorPaint(v:Variable,consumer?:SceneNode|PageNode,opacity=1):SolidPaint{
+ const color=resolveColorForConsumer(v,consumer);
+ const bound=figma.variables.setBoundVariableForPaint({type:'SOLID',color,opacity},'color',v);
+ return {...bound,opacity};
+}
 
 /* Declarative, bounded configuration. No expressions, arbitrary node IDs or JS. */
 function validatePilotConfig(config:PilotConfig) {
@@ -204,7 +231,7 @@ async function wireAirdataPilotInputs(figma:PluginAPI, options:PilotInputOptions
         text.componentPropertyReferences = {...text.componentPropertyReferences, characters:key};
         pilotFrame(box).primaryAxisAlignItems = 'MIN';
         // Do not read variantProperties until every variant has the new Content axis.
-        if (content === 'value') text.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}}, 'color', originalName.includes('State=disabled') ? disabled : primary)];
+        if (content === 'value') text.fills = [boundColorPaint(originalName.includes('State=disabled') ? disabled : primary, text)];
       }
     }
     pilotVariants(wired).forEach((c, i) => { c.x = 32 + (i % 4) * 308; c.y = 48 + Math.floor(i / 4) * 128; });
@@ -506,7 +533,34 @@ async function finishAirdataV5(refs:AirdataSetRef[]){
  const styles=await figma.getLocalTextStylesAsync();for(const s of styles)await figma.loadFontAsync(s.fontName);
  const vars=await figma.variables.getLocalVariablesAsync();
  const token=(name:string)=>{const v=vars.find(v=>v.name===name);if(!v)throw Error('Thiếu token '+name);return v;};
- const color=(role:string)=>figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',token('Semantic / Color / '+role));
+ function resolveColorForConsumer(v:Variable,consumer?:SceneNode|PageNode):RGB{
+  const round8=(c:number)=>Math.round(c*255)/255;
+  try{
+   const target=consumer||('currentPage'in figma?figma.currentPage:undefined);
+   if(target&&typeof v.resolveForConsumer==='function'){
+    const resolved=v.resolveForConsumer(target);
+    const val=resolved?.value;
+    if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+     return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+    }
+   }
+  }catch{}
+  if(v.valuesByMode){
+   for(const modeId of Object.keys(v.valuesByMode)){
+    const val=v.valuesByMode[modeId];
+    if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+     return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+    }
+   }
+  }
+  return {r:1,g:1,b:1};
+ }
+ function boundColorPaint(v:Variable,consumer?:SceneNode|PageNode,opacity=1):SolidPaint{
+  const color=resolveColorForConsumer(v,consumer);
+  const bound=figma.variables.setBoundVariableForPaint({type:'SOLID',color,opacity},'color',v);
+  return {...bound,opacity};
+ }
+ const color=(role:string,consumer?:SceneNode|PageNode)=>boundColorPaint(token('Semantic / Color / '+role),consumer);
  const brand=color('Text / Brand'),border=color('Border / Default');
  const textStyle=(bold=false,size=14)=>{const s=styles.find(s=>s.fontName.family==='Segoe UI'&&s.fontSize===size&&s.fontName.style===(bold?'Semibold':'Regular'));if(!s)throw Error('Thiếu style Segoe UI '+size);return s;};
  const made=<T extends BaseNode>(n:T):T=>{createdNodeIds.push(n.id);return n;};
@@ -572,6 +626,28 @@ async function finishAirdataV5(refs:AirdataSetRef[]){
   const width=Math.max(...components.map(c=>c.width))+40,height=Math.max(...components.map(c=>c.height))+56;
   components.forEach((c,i)=>{c.x=24+(i%4)*width;c.y=24+Math.floor(i/4)*height;});set.resize(width*4+48,height*Math.ceil(components.length/4)+48);
   stateCoverage.push({family,variants:components.length,states:Array.from(new Set(components.map(c=>airdataNameFields(c.name).State)))});
+ }
+ function countOverlaps(list:ComponentSetNode[]){
+  let count=0;
+  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+   const a=list[i],b=list[j];
+   if(a.parent!==b.parent)continue;
+   if(Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>1&&Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>1)count++;
+  }
+  return count;
+ }
+ const expansionList=refs.map(r=>sets[r.family]).filter((n):n is ComponentSetNode=>Boolean(n)&&n.parent?.id==='4085:9840');
+ const overlapBefore=countOverlaps(expansionList);
+ if(overlapBefore>0){
+  const owned=new Set(expansionList.map(n=>n.id));
+  const other=expansion.children.filter(n=>!owned.has(n.id));
+  const x=other.length?Math.max(...other.map(n=>n.x+n.width))+160:160;
+  const colWidth=Math.max(...expansionList.map(n=>n.width))+160;let y=80;
+  for(let i=0;i<expansionList.length;i+=2){
+   const row=expansionList.slice(i,i+2);
+   row.forEach((n,j)=>{n.x=x+j*colWidth;n.y=y;mutatedNodeIds.push(n.id);});
+   y+=Math.max(...row.map(n=>n.height))+160;
+  }
  }
  let page=figma.root.children.find(p=>p.name==='Airdata / States & DatePicker');if(!page){page=made(figma.createPage());page.name='Airdata / States & DatePicker';}await figma.setCurrentPageAsync(page);const workPage=page;
  const resolveSet=(name:string,count:number)=>{const n=workPage.children.find(n=>n.name===name);if(n&&(n.type!=='COMPONENT_SET'||n.children.length!==count))throw Error('Bộ đang dở hoặc đã sửa: '+name);return n?.type==='COMPONENT_SET'?n:null;};

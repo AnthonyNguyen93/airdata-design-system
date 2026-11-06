@@ -11,6 +11,33 @@ function pilotVariants(set:ComponentSetNode):ComponentNode[]{
 function pilotFrame(node:SceneNode|null|undefined):FrameNode{if(!node||node.type!=='FRAME')throw Error('Missing frame');return node;}
 function pilotInstance(node:SceneNode|null|undefined):InstanceNode{if(!node||node.type!=='INSTANCE')throw Error('Missing instance');return node;}
 function pilotText(node:SceneNode|null|undefined):TextNode{if(!node||node.type!=='TEXT')throw Error('Missing text');return node;}
+function resolveColorForConsumer(v:Variable,consumer?:SceneNode|PageNode):RGB{
+ const round8=(c:number)=>Math.round(c*255)/255;
+ try{
+  const target=consumer||('currentPage'in figma?figma.currentPage:undefined);
+  if(target&&typeof v.resolveForConsumer==='function'){
+   const resolved=v.resolveForConsumer(target);
+   const val=resolved?.value;
+   if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+    return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+   }
+  }
+ }catch{}
+ if(v.valuesByMode){
+  for(const modeId of Object.keys(v.valuesByMode)){
+   const val=v.valuesByMode[modeId];
+   if(typeof val==='object'&&val!==null&&'r'in val&&'g'in val&&'b'in val){
+    return {r:round8(val.r),g:round8(val.g),b:round8(val.b)};
+   }
+  }
+ }
+ return {r:1,g:1,b:1};
+}
+function boundColorPaint(v:Variable,consumer?:SceneNode|PageNode,opacity=1):SolidPaint{
+ const color=resolveColorForConsumer(v,consumer);
+ const bound=figma.variables.setBoundVariableForPaint({type:'SOLID',color,opacity},'color',v);
+ return {...bound,opacity};
+}
 
 /* Declarative, bounded configuration. No expressions, arbitrary node IDs or JS. */
 function validatePilotConfig(config:PilotConfig) {
@@ -204,7 +231,7 @@ async function wireAirdataPilotInputs(figma:PluginAPI, options:PilotInputOptions
         text.componentPropertyReferences = {...text.componentPropertyReferences, characters:key};
         pilotFrame(box).primaryAxisAlignItems = 'MIN';
         // Do not read variantProperties until every variant has the new Content axis.
-        if (content === 'value') text.fills = [figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}}, 'color', originalName.includes('State=disabled') ? disabled : primary)];
+        if (content === 'value') text.fills = [boundColorPaint(originalName.includes('State=disabled') ? disabled : primary, text)];
       }
     }
     pilotVariants(wired).forEach((c, i) => { c.x = 32 + (i % 4) * 308; c.y = 48 + Math.floor(i / 4) * 128; });
@@ -553,7 +580,7 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
   if(!style){const name='Typography / Expansion / '+size+' / '+face;style=styles.find(s=>s.name===name)||figma.createTextStyle();if(!style.name){style.name=name;}style.name=name;style.fontName={family:'Segoe UI',style:face};style.fontSize=size;style.lineHeight={unit:'PERCENT',value:150};newStyles.push(style.id);styles.push(style);}
   customStyles.set(key,style);return style;
  };
- function paint(p:ExpansionPaint,kind:'fill'|'stroke'|'text'):Paint{
+ function paint(p:ExpansionPaint,kind:'fill'|'stroke'|'text',consumer?:SceneNode|PageNode):Paint{
   if(p.type!=='SOLID')return p;
   const {r,g,b}=p.color;let token:Variable;
   if(Math.max(r,g,b)-Math.min(r,g,b)<.1){
@@ -569,7 +596,7 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
   else token=brand;
   let opacity=p.opacity??1;
   if(kind!=='text'&&Math.max(r,g,b)>.9&&Math.min(r,g,b)>.65&&Math.max(r,g,b)-Math.min(r,g,b)>.1){token=semantic('Surface / Brand Subtle');opacity=1;}
-  const bound=figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0},opacity},'color',token);return {...bound,opacity};
+  return boundColorPaint(token,consumer||targetPage,opacity);
  }
  const bindNumber=(node:FrameNode|ComponentNode,field:'paddingTop'|'paddingRight'|'paddingBottom'|'paddingLeft'|'itemSpacing'|'cornerRadius',value:number)=>{
   const v=field==='cornerRadius'?vars.find(v=>v.name===(value<=4?'Radius / Sm':'Radius / Md')):vars.find(v=>v.name==='Primitive / Space / '+value);
@@ -606,9 +633,9 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
     if(n.type==='VECTOR'&&p.vectorPaths)n.vectorPaths=p.vectorPaths;
     if('resize'in n)n.resize(Math.max(w,.01),Math.max(h,.01));
    }
-   if('fills'in n)n.fills=(p.fills||[]).map(f=>paint(f,n.type==='TEXT'?'text':'fill'));
+   if('fills'in n)n.fills=(p.fills||[]).map(f=>paint(f,n.type==='TEXT'?'text':'fill',n));
    if('fills'in n&&(type==='BOOLEAN_OPERATION'||(type==='INSTANCE'&&children.length===1&&source.nodes[children[0]][0]==='VECTOR')))n.fills=[];
-   if('strokes'in n)n.strokes=(p.strokes||[]).map(f=>paint(f,'stroke'));
+   if('strokes'in n)n.strokes=(p.strokes||[]).map(f=>paint(f,'stroke',n));
    if('strokeWeight'in n)n.strokeWeight=p.strokeWeight??1;
    if('strokeAlign'in n)n.strokeAlign=p.strokeAlign||'INSIDE';
    if('cornerRadius'in n&&typeof p.cornerRadius==='number')n.cornerRadius=p.cornerRadius;
@@ -705,7 +732,7 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
    const name=root.name.replace(/,\s*/g,', '),variant=avatar.children.find(n=>n.name===name);
    if(!variant||variant.type!=='COMPONENT')continue;const row=avatarSource.nodes[root.node];
    variant.resize(row[4],row[5]);variant.primaryAxisSizingMode='FIXED';variant.counterAxisSizingMode='FIXED';variant.setBoundVariable('cornerRadius',null);variant.cornerRadius=root.name.includes('Shape=circle')?100:4;variant.clipsContent=false;
-   variant.fills=[figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',semantic('Surface / Brand Subtle'))];
+   variant.fills=[boundColorPaint(semantic('Surface / Brand Subtle'),variant)];
    const anchor=variant.children.find(n=>n.name==='badge-anchor');if(anchor)anchor.visible=false;
    const widthHelper=variant.children.find(n=>n.name==='width <- change size here');if(widthHelper)widthHelper.visible=false;
    const wrapper=variant.children.find(n=>n.name==='wrapper'||n.name==='icon-wrapper-h');
@@ -724,14 +751,14 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
    if(numeric||dot){
     if(!badge){badge=figma.createFrame();made.push(badge.id);badge.name='Airdata Avatar Badge';variant.appendChild(badge);}
     if(badge.type==='FRAME'){
-     badge.visible=true;badge.layoutMode='HORIZONTAL';badge.primaryAxisAlignItems='CENTER';badge.counterAxisAlignItems='CENTER';badge.resize(numeric?24:8,numeric?16:8);badge.primaryAxisSizingMode='FIXED';badge.counterAxisSizingMode='FIXED';badge.cornerRadius=100;badge.fills=[figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',danger)];badge.layoutPositioning='ABSOLUTE';badge.x=row[4]-(numeric?12:4);badge.y=numeric?-6:-4;
+     badge.visible=true;badge.layoutMode='HORIZONTAL';badge.primaryAxisAlignItems='CENTER';badge.counterAxisAlignItems='CENTER';badge.resize(numeric?24:8,numeric?16:8);badge.primaryAxisSizingMode='FIXED';badge.counterAxisSizingMode='FIXED';badge.cornerRadius=100;badge.fills=[boundColorPaint(danger,badge)];badge.layoutPositioning='ABSOLUTE';badge.x=row[4]-(numeric?12:4);badge.y=numeric?-6:-4;
      if(numeric&&!badge.children.some(n=>n.type==='TEXT')){const t=figma.createText();made.push(t.id);const s=await textStyle(12,600);t.fontName=s.fontName;await t.setTextStyleIdAsync(s.id);t.characters='99';t.fills=[figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:1,g:1,b:1}},'color',semantic('Text / On Brand'))];badge.appendChild(t);}
      if(numeric){const sourceCount=variant.findAllWithCriteria({types:['TEXT']}).find(t=>t.characters==='99'&&t.componentPropertyReferences?.characters);const renderedCount=badge.children.find((n):n is TextNode=>n.type==='TEXT');if(sourceCount&&renderedCount)renderedCount.componentPropertyReferences={...renderedCount.componentPropertyReferences,characters:sourceCount.componentPropertyReferences?.characters};}
     }
    }else if(badge)badge.visible=false;
   }
  }
- for(const family of ['Collapse','Drawer']){const r=results.find(r=>r.family===family);if(!r)continue;const set=await figma.getNodeByIdAsync(r.id);if(!set||set.type!=='COMPONENT_SET')continue;for(const t of set.findAllWithCriteria({types:['TEXT']})){if(t.characters!=='Nội dung chi tiết đặt chỗ')continue;const style=await textStyle(14,400);await t.setTextStyleIdAsync(style.id);t.textAutoResize='HEIGHT';const parent=t.parent;if(parent&&parent.type==='FRAME'){parent.clipsContent=false;t.resize(Math.max(parent.width-16,120),21);}t.fills=[paint({type:'SOLID',color:{r:0,g:0,b:0},opacity:.65},'text')];}}
+ for(const family of ['Collapse','Drawer']){const r=results.find(r=>r.family===family);if(!r)continue;const set=await figma.getNodeByIdAsync(r.id);if(!set||set.type!=='COMPONENT_SET')continue;for(const t of set.findAllWithCriteria({types:['TEXT']})){if(t.characters!=='Nội dung chi tiết đặt chỗ')continue;const style=await textStyle(14,400);await t.setTextStyleIdAsync(style.id);t.textAutoResize='HEIGHT';const parent=t.parent;if(parent&&parent.type==='FRAME'){parent.clipsContent=false;t.resize(Math.max(parent.width-16,120),21);}t.fills=[paint({type:'SOLID',color:{r:0,g:0,b:0},opacity:.65},'text',t)];}}
  let packedY=80;for(const result of results){const set=await figma.getNodeByIdAsync(result.id);if(set&&set.type==='COMPONENT_SET'){set.x=160;set.y=packedY;packedY+=set.height+140;}}
  postPilotProgress('Đang ghép catalog 40 nhóm component...');
  const baseline=await figma.getNodeByIdAsync('0:1');if(!baseline||baseline.type!=='PAGE')throw Error('Thiếu baseline');await baseline.loadAsync();
@@ -752,7 +779,7 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
  if(board&&board.type!=='FRAME')throw Error('Catalog có xung đột.');
  if(!board){
   const layout=(name:string,width:number,direction:'VERTICAL'|'HORIZONTAL'='VERTICAL')=>{const f=figma.createFrame();made.push(f.id);f.name=name;f.layoutMode=direction;f.fills=[];f.itemSpacing=24;f.resize(width,100);f.primaryAxisSizingMode='AUTO';f.counterAxisSizingMode='FIXED';return f;};
-  const fill=(n:GeometryMixin,role:string)=>{n.fills=[figma.variables.setBoundVariableForPaint({type:'SOLID',color:{r:0,g:0,b:0}},'color',semantic(role))];};
+  const fill=(n:GeometryMixin,role:string)=>{n.fills=[boundColorPaint(semantic(role),n as SceneNode)];};
   const text=async(value:string,size=16,bold=false)=>{const t=figma.createText();made.push(t.id);const s=await textStyle(size,bold?600:400);t.fontName=s.fontName;await t.setTextStyleIdAsync(s.id);t.characters=value;fill(t,'Text / Primary');return t;};
   const root=layout('Airdata / Component catalog v1',2000);catalogPage.appendChild(root);root.x=160;root.y=160;root.paddingTop=64;root.paddingBottom=64;root.paddingLeft=64;root.paddingRight=64;root.itemSpacing=32;fill(root,'Surface / Subtle');root.clipsContent=false;
   const header=layout('Airdata / Library overview',1872);fill(header,'Surface / Default');header.paddingTop=32;header.paddingBottom=32;header.paddingLeft=32;header.paddingRight=32;
