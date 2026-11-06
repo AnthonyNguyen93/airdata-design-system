@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><style>
+body{font-family:'Segoe UI',sans-serif;margin:20px;line-height:1.5;color:#0f172a;background:#f8fafc}
+button{font:inherit;padding:10px 16px;color:white;background:#16610e;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}button:focus-visible{outline:2px solid #16610e;outline-offset:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+</style></head><body><h2>Airdata · Hai màn hình nghiệp vụ</h2>
+<p>Đặt chỗ/vé và hóa đơn/kế toán, ở 1440/1024px. Dùng instance hiện có; không thay master, baseline hoặc nội dung designer.</p>
+<p>Chạy lại giữ nguyên màn hình đã tạo và các sửa tay. Đây là thiết kế; chưa có API nghiệp vụ. Cần QA native sau khi ráp.</p>
+<button id="compose">Ráp hai màn hình</button><pre id="status" role="status" aria-live="polite">Chưa chạy trong Figma.</pre>
+<script>
+const button=document.getElementById('compose'),status=document.getElementById('status');
+button.onclick=()=>{button.disabled=true;status.textContent='Đang kiểm tra prerequisite và ráp instance...';parent.postMessage({pluginMessage:{type:'COMPOSE_SCREENS'}},'*');};
+window.onmessage=({data})=>{const r=data.pluginMessage;if(!r||!['RESULT','ERROR'].includes(r.type))return;button.disabled=false;
+status.textContent=r.type==='ERROR'?'Chưa hoàn tất: '+r.message:JSON.stringify(r,null,2)+'\nĐã ráp thiết kế; chưa nghiệm thu native layout hoặc production parity.';};
+</script></body></html>

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-06",
+  "branch": "codex/v1-screen-composition",
+  "baseGitCommit": "ce52c635eb8ef48ebb9a9fd482468812a7a8de99",
+  "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "inheritedHostedPlugin": {
+    "id": "58a39ca2-f4b9-4fe4-a952-1625a65914cd",
+    "version": "5d03c74618d4750f71d924e9b8a0ec60b5efdbf3",
+    "verifiedLiveInThisSession": false
+  },
+  "inheritedNativeQA": {
+    "passed": 81,
+    "total": 81,
+    "rerun": false
+  },
+  "recovery": {
+    "sourceEntriesCompared": 78,
+    "missingFilesRestored": 67,
+    "existingFilesOverwritten": 0,
+    "v5BuildByteIdentical": true,
+    "v5StrictTypeCheck": "passed"
+  },
+  "composition": {
+    "plannedBusinessScreens": [
+      "booking",
+      "accounting"
+    ],
+    "widths": [
+      1440,
+      1024
+    ],
+    "hostMockFramesCreated": 4,
+    "liveFigmaFramesCreated": 0,
+    "liveScreenIds": [],
+    "nativeExecution": "blocked-no-callable-figma-or-desktop-tool",
+    "nativeLayoutQA": "not-run",
+    "masterMutation": "none-by-design-and-host-regression",
+    "reactScreens": "not-implemented"
+  },
+  "checks": {
+    "recoveryIntegrity": "passed",
+    "inputWiringHost": "passed",
+    "configUIVM": "passed",
+    "composerStrictTypes": "passed",
+    "composerGeneratedCodeHost": "passed",
+    "composerBrowserUI": "passed-with-fixture-responses"
+  },
+  "tooling": {
+    "typescript": "5.6.2",
+    "figmaPluginTypings": "1.142.0",
+    "playwright": "1.62.1",
+    "chromium": "155.0.8059.79"
+  },
+  "merge": false,
+  "publish": false,
+  "finalLock": false
+}

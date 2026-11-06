@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "checkpoint": "5d03c74618d4750f71d924e9b8a0ec60b5efdbf3",
+  "widths": [
+    1440,
+    1024
+  ],
+  "screens": [
+    {
+      "key": "booking",
+      "title": "Quản lý đặt chỗ & vé máy bay",
+      "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ",
+      "searchLabel": "Mã đặt chỗ / hành khách",
+      "searchValue": "AD26HN · Nguyễn Thị Minh Anh",
+      "dateLabel": "Ngày khởi hành",
+      "dateValue": "06/11/2026",
+      "primaryAction": "Tạo đặt chỗ",
+      "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy",
+      "headers": [
+        "Mã đặt chỗ",
+        "Hành khách / hành trình",
+        "Khởi hành",
+        "Trạng thái",
+        "Tổng tiền"
+      ],
+      "rows": [
+        [
+          "AD26HN",
+          "Nguyễn Thị Minh Anh · HAN → SGN · VN 216",
+          "06/11 · 08:30",
+          "Đã xuất vé",
+          "2.450.000 ₫"
+        ],
+        [
+          "AD26DN",
+          "Trần Hoàng Long · HAN → DAD · VJ 503",
+          "06/11 · 09:15",
+          "Đã xuất vé",
+          "1.280.000 ₫"
+        ],
+        [
+          "AD26PQ",
+          "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203",
+          "06/11 · 10:45",
+          "Chờ xuất vé",
+          "1.950.000 ₫"
+        ],
+        [
+          "AD26CX",
+          "Lê Quốc Bảo · SGN → CXR · VN 725",
+          "06/11 · 12:10",
+          "Đã hủy",
+          "1.650.000 ₫"
+        ]
+      ],
+      "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.",
+      "disabledRows": [
+        3
+      ]
+    },
+    {
+      "key": "accounting",
+      "title": "Quản lý hóa đơn & kế toán",
+      "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật",
+      "searchLabel": "Số hóa đơn / khách hàng",
+      "searchValue": "HD-2026 · Công ty Du lịch Hàng không",
+      "dateLabel": "Ngày hạch toán",
+      "dateValue": "06/11/2026",
+      "primaryAction": "Lập hóa đơn",
+      "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫",
+      "headers": [
+        "Số hóa đơn",
+        "Khách hàng / diễn giải",
+        "Hạn thanh toán",
+        "Trạng thái",
+        "Còn phải thu"
+      ],
+      "rows": [
+        [
+          "HD-00126",
+          "Công ty Du lịch Hàng không · Vé AD26HN",
+          "06/11/2026",
+          "Đã thanh toán",
+          "0 ₫"
+        ],
+        [
+          "HD-00127",
+          "Trần Hoàng Long · Vé AD26DN",
+          "08/11/2026",
+          "Đã thanh toán",
+          "0 ₫"
+        ],
+        [
+          "HD-00128",
+          "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11",
+          "05/11/2026",
+          "Quá hạn",
+          "1.950.000 ₫"
+        ],
+        [
+          "HD-00129",
+          "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ",
+          "12/11/2026",
+          "Chưa thanh toán",
+          "1.650.000 ₫"
+        ]
+      ],
+      "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.",
+      "disabledRows": []
+    }
+  ]
+}
