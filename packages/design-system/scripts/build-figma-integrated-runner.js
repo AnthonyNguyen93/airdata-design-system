@@ -1,0 +1,420 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ts = require(path.resolve(__dirname, '../node_modules/typescript'));
+
+const root = path.resolve(__dirname, '..');
+const figmaDir = path.join(root, 'figma');
+const expDir = path.join(figmaDir, 'expansion');
+const screensDir = path.join(figmaDir, 'screens');
+const recoveryDir = path.join(figmaDir, 'native-recovery');
+const outDir = path.join(figmaDir, 'integrated-runner');
+
+fs.mkdirSync(outDir, { recursive: true });
+
+// 1. Base v5 runtime
+const v5Code = fs.readFileSync(path.join(expDir, 'v5-code.ts'), 'utf8');
+
+// 2. Recovery refs and logic
+const state = JSON.parse(fs.readFileSync(path.join(expDir, 'state.json'), 'utf8'));
+const refs = state.entities.sets.map(s => ({ family: s.family, id: s.id }));
+if (state.entities.calendarSets) {
+  state.entities.calendarSets.forEach(s => refs.push({ family: s.family, id: s.id }));
+}
+const recoveryTs = fs.readFileSync(path.join(recoveryDir, 'repair-master-rendering.ts'), 'utf8');
+
+// 3. Screen composer spec and logic
+const scenarios = JSON.parse(fs.readFileSync(path.join(screensDir, 'scenarios.json'), 'utf8'));
+const composeTs = fs.readFileSync(path.join(screensDir, 'compose-screens.ts'), 'utf8');
+const postflightTs = fs.readFileSync(path.join(screensDir, 'native-postflight.ts'), 'utf8');
+
+// 4. Unified orchestration handler
+const unifiedHandler = `
+const AIRDATA_RECOVERY_REFS = ${JSON.stringify(refs)};
+const AIRDATA_SCREEN_SPEC = ${JSON.stringify(scenarios)};
+
+figma.showUI(__html__, { width: 500, height: 640 });
+
+const integratedPriorHandler = figma.ui.onmessage;
+figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperties) => {
+  if (message.type === 'RUN_ALL_PIPELINE') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') {
+        throw Error('Mở đúng file Airdata DS (MMpjP9AnveDuv43uqRxMsQ).');
+      }
+      figma.ui.postMessage({ type: 'PROGRESS', phase: '1/3: Đang kiểm tra màu master và vị trí component sets...' });
+      const audit = await recoverAirdataMasterRendering(false, AIRDATA_RECOVERY_REFS);
+      let repair = null;
+      if (audit.mismatchesBefore > 0 || audit.overlapsBefore > 0) {
+        figma.ui.postMessage({ type: 'PROGRESS', phase: '2/3: Đang sửa màu fallback master và xếp lại 20 sets...' });
+        repair = await recoverAirdataMasterRendering(true, AIRDATA_RECOVERY_REFS);
+      } else {
+        figma.ui.postMessage({ type: 'PROGRESS', phase: '2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.' });
+      }
+      figma.ui.postMessage({ type: 'PROGRESS', phase: '3/3: Đang ráp 2 màn hình (1440 & 1024), kiểm tra postflight và xuất PNG...' });
+      const screens = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
+      figma.ui.postMessage({
+        type: 'RESULT',
+        action: 'RUN_ALL',
+        recovery: repair || audit,
+        wasRepaired: Boolean(repair),
+        screens,
+      });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', message: String(error) });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  if (message.type === 'COMPOSE_SCREENS') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: 'Đang tiền kiểm tra chỉ đọc...' });
+      const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
+      figma.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', action: 'COMPOSE_SCREENS', message: String(error) });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  if (['AUDIT_RENDERING', 'REPAIR_RENDERING'].includes(message.type || '')) {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') {
+        throw Error('Mở đúng file Airdata DS (MMpjP9AnveDuv43uqRxMsQ).');
+      }
+      postPilotProgress(message.type === 'REPAIR_RENDERING' ? 'Đang sửa hiển thị master...' : 'Đang kiểm tra màu master...');
+      const recovery = await recoverAirdataMasterRendering(message.type === 'REPAIR_RENDERING', AIRDATA_RECOVERY_REFS);
+      figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery });
+    } catch (e) {
+      figma.ui.postMessage({ type: 'ERROR', message: String(e) });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  if (integratedPriorHandler) await integratedPriorHandler(message, props);
+};
+`;
+
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + unifiedHandler;
+
+console.log('Transpiling integrated runner with TypeScript 5.6.2...');
+const compiled = ts.transpileModule(fullTs, {
+  compilerOptions: { target: ts.ScriptTarget.ES2020, strict: false },
+  reportDiagnostics: true,
+});
+
+if (compiled.diagnostics && compiled.diagnostics.length > 0) {
+  const errs = ts.formatDiagnosticsWithColorAndContext(compiled.diagnostics, {
+    getCanonicalFileName: n => n,
+    getCurrentDirectory: () => root,
+    getNewLine: () => '\n',
+  });
+  throw new Error('Transpile errors:\n' + errs);
+}
+
+// Verify script syntax in VM
+new vm.Script(compiled.outputText);
+console.log('Script syntax verified in VM.');
+
+fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
+
+// UI with Segoe UI and clear workflow
+const uiHtml = `<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Airdata · Integrated Master & Screen Runner</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+      color: #0f172a;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+      color: #0f172a;
+    }
+    p.desc {
+      margin: 0 0 12px 0;
+      color: #475569;
+      font-size: 12px;
+    }
+    .actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      font: inherit;
+      padding: 9px 14px;
+      color: white;
+      background: #0284c7;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    button:hover:not(:disabled) {
+      background: #0369a1;
+    }
+    button.primary-run {
+      background: #16a34a;
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+    button.primary-run:hover:not(:disabled) {
+      background: #15803d;
+    }
+    button.secondary-btn {
+      background: #334155;
+      font-size: 12px;
+      padding: 7px 12px;
+    }
+    button.secondary-btn:hover:not(:disabled) {
+      background: #1e293b;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    .secondary-row {
+      display: flex;
+      gap: 6px;
+    }
+    .secondary-row button {
+      flex: 1;
+    }
+    pre#status {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin: 0 0 12px 0;
+    }
+    #artifacts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .artifact-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .artifact-card a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .artifact-card a:hover {
+      text-decoration: underline;
+    }
+    .artifact-card img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      display: block;
+    }
+    .download-all-link {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .badge-success {
+      color: #16a34a;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h2>Airdata · Master Recovery & Screen Composer</h2>
+  <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
+
+  <div class="actions-grid">
+    <button id="runAll" class="primary-run">▶ Chạy toàn bộ (1-Click): Master + 2 Màn hình</button>
+    <div class="secondary-row">
+      <button id="compose" class="secondary-btn">Dựng 2 màn hình</button>
+      <button id="renderAudit" class="secondary-btn">Kiểm tra master</button>
+      <button id="renderFix" class="secondary-btn">Sửa hiển thị master</button>
+    </div>
+  </div>
+
+  <pre id="status" role="status" aria-live="polite">Sẵn sàng. Nhấn nút bên trên để thực hiện.</pre>
+  <div id="artifacts"></div>
+
+  <script>
+    const runAllBtn = document.getElementById('runAll');
+    const composeBtn = document.getElementById('compose');
+    const auditBtn = document.getElementById('renderAudit');
+    const fixBtn = document.getElementById('renderFix');
+    const status = document.getElementById('status');
+    const artifacts = document.getElementById('artifacts');
+
+    const allButtons = [runAllBtn, composeBtn, auditBtn, fixBtn];
+    function setBusy(busy, msg) {
+      allButtons.forEach(b => b.disabled = busy);
+      if (msg) status.textContent = msg;
+    }
+
+    runAllBtn.onclick = () => {
+      setBusy(true, 'Khởi động quy trình tích hợp toàn bộ...');
+      artifacts.replaceChildren();
+      parent.postMessage({ pluginMessage: { type: 'RUN_ALL_PIPELINE' } }, '*');
+    };
+
+    composeBtn.onclick = () => {
+      setBusy(true, 'Đang tiền kiểm tra và ráp 2 màn hình...');
+      artifacts.replaceChildren();
+      parent.postMessage({ pluginMessage: { type: 'COMPOSE_SCREENS' } }, '*');
+    };
+
+    auditBtn.onclick = () => {
+      setBusy(true, 'Đang kiểm tra màu master và độ chồng lấn...');
+      parent.postMessage({ pluginMessage: { type: 'AUDIT_RENDERING' } }, '*');
+    };
+
+    fixBtn.onclick = () => {
+      setBusy(true, 'Đang sửa hiển thị master và xếp lại component sets...');
+      parent.postMessage({ pluginMessage: { type: 'REPAIR_RENDERING' } }, '*');
+    };
+
+    window.onmessage = ({ data }) => {
+      const r = data.pluginMessage;
+      if (!r) return;
+
+      if (r.type === 'PROGRESS') {
+        status.textContent = r.phase || r.action || 'Đang xử lý...';
+        return;
+      }
+
+      setBusy(false);
+
+      if (r.type === 'ERROR') {
+        status.textContent = 'LỖI: ' + r.message;
+        return;
+      }
+
+      if (r.action === 'RECOVERY') {
+        status.textContent = (r.apply ? 'ĐÃ SỬA HIỂN THỊ MASTER:' : 'KIỂM TRA MASTER:') +
+          '\\n- Nodes quét: ' + r.scannedNodes + ' (23 sets, ' + r.variants + ' variants)' +
+          '\\n- Màu sai fallback: ' + r.mismatchesBefore + ' → ' + r.mismatchesAfter +
+          '\\n- Sets chồng lấn: ' + r.overlapsBefore + ' → ' + r.overlapsAfter +
+          '\\n- Giữ token aliases: ' + r.bindingsPreserved + ', text: ' + r.textPreserved +
+          '\\n- Baseline giữ nguyên: ' + r.baselinePreserved;
+        return;
+      }
+
+      if (r.action === 'COMPOSE_SCREENS') {
+        renderScreensResult(r);
+        return;
+      }
+
+      if (r.action === 'RUN_ALL') {
+        let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\\n';
+        if (r.recovery) {
+          msg += '1. MASTER: Màu sai = ' + r.recovery.mismatchesAfter +
+                 ', Chồng lấn = ' + r.recovery.overlapsAfter +
+                 (r.wasRepaired ? ' (đã sửa)' : ' (đã chuẩn)') + '\\n';
+        }
+        msg += '2. MÀN HÌNH: Đã tạo 4 frames tại trang \"Airdata / Product Screens\".\\n';
+        status.textContent = msg;
+        if (r.screens) renderScreensResult(r.screens);
+        return;
+      }
+    };
+
+    function renderScreensResult(r) {
+      const { screenshots = [], ...audit } = r.postflight || {};
+      let txt = status.textContent + '\\n' +
+        (audit.passed ? '✓ Postflight tự động: ĐẠT toàn bộ kiểm tra.' : '⚠ Cần rà soát postflight:') +
+        '\\n- Issues: ' + (audit.issues ? audit.issues.length : 0) +
+        '\\n- Resize probes: ' + (audit.resizeProbes ? audit.resizeProbes.length : 0) +
+        '\\n- Screenshots xuất được: ' + screenshots.length + ' PNGs';
+      status.textContent = txt;
+
+      // Report JSON download
+      const reportLink = document.createElement('a');
+      reportLink.className = 'download-all-link';
+      reportLink.textContent = '📥 Tải file báo cáo kết quả (JSON)';
+      reportLink.download = 'airdata-integrated-result.json';
+      reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
+      artifacts.appendChild(reportLink);
+
+      // Render screenshot cards
+      for (const shot of screenshots) {
+        const card = document.createElement('div');
+        card.className = 'artifact-card';
+
+        const link = document.createElement('a');
+        link.textContent = '📥 Tải ảnh: ' + shot.name + ' (1x PNG)';
+        link.download = 'airdata-screen-' + shot.nodeId.replace(/[^\\w-]/g, '-') + '.png';
+        link.href = 'data:image/png;base64,' + shot.pngBase64;
+
+        const img = document.createElement('img');
+        img.src = link.href;
+        img.alt = shot.name;
+
+        card.appendChild(link);
+        card.appendChild(img);
+        artifacts.appendChild(card);
+      }
+    }
+  </script>
+</body>
+</html>
+`;
+
+fs.writeFileSync(path.join(outDir, 'ui.html'), uiHtml, 'utf8');
+
+// Manifest
+const manifest = {
+  name: 'Airdata · Integrated Master & Screen Runner',
+  id: 'airdata-integrated-master-and-screens',
+  api: '1.0.0',
+  main: 'code.js',
+  ui: 'ui.html',
+  editorType: ['figma'],
+  documentAccess: 'dynamic-page',
+  networkAccess: { allowedDomains: ['none'] },
+};
+fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+console.log('Successfully built integrated runner in', outDir);
+console.log('Artifacts: code.js (' + Buffer.byteLength(compiled.outputText) + ' bytes), ui.html, manifest.json');

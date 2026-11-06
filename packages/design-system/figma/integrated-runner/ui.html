@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Airdata · Integrated Master & Screen Runner</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.5;
+      color: #0f172a;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+      color: #0f172a;
+    }
+    p.desc {
+      margin: 0 0 12px 0;
+      color: #475569;
+      font-size: 12px;
+    }
+    .actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      font: inherit;
+      padding: 9px 14px;
+      color: white;
+      background: #0284c7;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    button:hover:not(:disabled) {
+      background: #0369a1;
+    }
+    button.primary-run {
+      background: #16a34a;
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+    button.primary-run:hover:not(:disabled) {
+      background: #15803d;
+    }
+    button.secondary-btn {
+      background: #334155;
+      font-size: 12px;
+      padding: 7px 12px;
+    }
+    button.secondary-btn:hover:not(:disabled) {
+      background: #1e293b;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    .secondary-row {
+      display: flex;
+      gap: 6px;
+    }
+    .secondary-row button {
+      flex: 1;
+    }
+    pre#status {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin: 0 0 12px 0;
+    }
+    #artifacts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .artifact-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px;
+    }
+    .artifact-card a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .artifact-card a:hover {
+      text-decoration: underline;
+    }
+    .artifact-card img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      display: block;
+    }
+    .download-all-link {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .badge-success {
+      color: #16a34a;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h2>Airdata · Master Recovery & Screen Composer</h2>
+  <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
+
+  <div class="actions-grid">
+    <button id="runAll" class="primary-run">▶ Chạy toàn bộ (1-Click): Master + 2 Màn hình</button>
+    <div class="secondary-row">
+      <button id="compose" class="secondary-btn">Dựng 2 màn hình</button>
+      <button id="renderAudit" class="secondary-btn">Kiểm tra master</button>
+      <button id="renderFix" class="secondary-btn">Sửa hiển thị master</button>
+    </div>
+  </div>
+
+  <pre id="status" role="status" aria-live="polite">Sẵn sàng. Nhấn nút bên trên để thực hiện.</pre>
+  <div id="artifacts"></div>
+
+  <script>
+    const runAllBtn = document.getElementById('runAll');
+    const composeBtn = document.getElementById('compose');
+    const auditBtn = document.getElementById('renderAudit');
+    const fixBtn = document.getElementById('renderFix');
+    const status = document.getElementById('status');
+    const artifacts = document.getElementById('artifacts');
+
+    const allButtons = [runAllBtn, composeBtn, auditBtn, fixBtn];
+    function setBusy(busy, msg) {
+      allButtons.forEach(b => b.disabled = busy);
+      if (msg) status.textContent = msg;
+    }
+
+    runAllBtn.onclick = () => {
+      setBusy(true, 'Khởi động quy trình tích hợp toàn bộ...');
+      artifacts.replaceChildren();
+      parent.postMessage({ pluginMessage: { type: 'RUN_ALL_PIPELINE' } }, '*');
+    };
+
+    composeBtn.onclick = () => {
+      setBusy(true, 'Đang tiền kiểm tra và ráp 2 màn hình...');
+      artifacts.replaceChildren();
+      parent.postMessage({ pluginMessage: { type: 'COMPOSE_SCREENS' } }, '*');
+    };
+
+    auditBtn.onclick = () => {
+      setBusy(true, 'Đang kiểm tra màu master và độ chồng lấn...');
+      parent.postMessage({ pluginMessage: { type: 'AUDIT_RENDERING' } }, '*');
+    };
+
+    fixBtn.onclick = () => {
+      setBusy(true, 'Đang sửa hiển thị master và xếp lại component sets...');
+      parent.postMessage({ pluginMessage: { type: 'REPAIR_RENDERING' } }, '*');
+    };
+
+    window.onmessage = ({ data }) => {
+      const r = data.pluginMessage;
+      if (!r) return;
+
+      if (r.type === 'PROGRESS') {
+        status.textContent = r.phase || r.action || 'Đang xử lý...';
+        return;
+      }
+
+      setBusy(false);
+
+      if (r.type === 'ERROR') {
+        status.textContent = 'LỖI: ' + r.message;
+        return;
+      }
+
+      if (r.action === 'RECOVERY') {
+        status.textContent = (r.apply ? 'ĐÃ SỬA HIỂN THỊ MASTER:' : 'KIỂM TRA MASTER:') +
+          '\n- Nodes quét: ' + r.scannedNodes + ' (23 sets, ' + r.variants + ' variants)' +
+          '\n- Màu sai fallback: ' + r.mismatchesBefore + ' → ' + r.mismatchesAfter +
+          '\n- Sets chồng lấn: ' + r.overlapsBefore + ' → ' + r.overlapsAfter +
+          '\n- Giữ token aliases: ' + r.bindingsPreserved + ', text: ' + r.textPreserved +
+          '\n- Baseline giữ nguyên: ' + r.baselinePreserved;
+        return;
+      }
+
+      if (r.action === 'COMPOSE_SCREENS') {
+        renderScreensResult(r);
+        return;
+      }
+
+      if (r.action === 'RUN_ALL') {
+        let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\n';
+        if (r.recovery) {
+          msg += '1. MASTER: Màu sai = ' + r.recovery.mismatchesAfter +
+                 ', Chồng lấn = ' + r.recovery.overlapsAfter +
+                 (r.wasRepaired ? ' (đã sửa)' : ' (đã chuẩn)') + '\n';
+        }
+        msg += '2. MÀN HÌNH: Đã tạo 4 frames tại trang "Airdata / Product Screens".\n';
+        status.textContent = msg;
+        if (r.screens) renderScreensResult(r.screens);
+        return;
+      }
+    };
+
+    function renderScreensResult(r) {
+      const { screenshots = [], ...audit } = r.postflight || {};
+      let txt = status.textContent + '\n' +
+        (audit.passed ? '✓ Postflight tự động: ĐẠT toàn bộ kiểm tra.' : '⚠ Cần rà soát postflight:') +
+        '\n- Issues: ' + (audit.issues ? audit.issues.length : 0) +
+        '\n- Resize probes: ' + (audit.resizeProbes ? audit.resizeProbes.length : 0) +
+        '\n- Screenshots xuất được: ' + screenshots.length + ' PNGs';
+      status.textContent = txt;
+
+      // Report JSON download
+      const reportLink = document.createElement('a');
+      reportLink.className = 'download-all-link';
+      reportLink.textContent = '📥 Tải file báo cáo kết quả (JSON)';
+      reportLink.download = 'airdata-integrated-result.json';
+      reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
+      artifacts.appendChild(reportLink);
+
+      // Render screenshot cards
+      for (const shot of screenshots) {
+        const card = document.createElement('div');
+        card.className = 'artifact-card';
+
+        const link = document.createElement('a');
+        link.textContent = '📥 Tải ảnh: ' + shot.name + ' (1x PNG)';
+        link.download = 'airdata-screen-' + shot.nodeId.replace(/[^\w-]/g, '-') + '.png';
+        link.href = 'data:image/png;base64,' + shot.pngBase64;
+
+        const img = document.createElement('img');
+        img.src = link.href;
+        img.alt = shot.name;
+
+        card.appendChild(link);
+        card.appendChild(img);
+        artifacts.appendChild(card);
+      }
+    }
+  </script>
+</body>
+</html>
