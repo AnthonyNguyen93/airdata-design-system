@@ -1,0 +1,32 @@
+{
+  "runId": "airdata-v5-states-calendar",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "baseHostedVersion": "c52ced68566de3a245c5e4997c2124a6b669df40",
+  "sourcePolicy": "Use v4-base.html cached snapshot and exact state.json IDs; no whole-source Ant scan.",
+  "scope": {
+    "controlStates": [
+      "InputNumber",
+      "Slider",
+      "Rate",
+      "Upload",
+      "Segmented",
+      "Tag",
+      "Collapse"
+    ],
+    "states": [
+      "default",
+      "hover",
+      "focus",
+      "disabled"
+    ],
+    "dayVariants": 10,
+    "panelVariants": 6,
+    "datePickerVariants": 12,
+    "publicProperties": "Rename generic Text N while preserving defaults and suffix IDs",
+    "prototype": "Open/close only; month navigation/day selection/date validation are not runtime implemented"
+  },
+  "baselineProtected": true,
+  "merge": false,
+  "publish": false,
+  "acceptancePending": true
+}

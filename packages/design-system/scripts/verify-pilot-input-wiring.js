@@ -1,0 +1,82 @@
+/* Behavioral regressions in host mocks. Native verification runs separately in Figma. */
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {fixture,Component,SetNode,Base}=require('./verify-figma-pilot');
+const {buildAirdataPilotDesktop}=require('./figma-pilot-desktop');
+const {repairAirdataPilotVisualQA}=require('./figma-pilot-visual-repair');
+const {wireAirdataPilotInputs,verifyAirdataPilotInputWiring}=require('./figma-pilot-input-runtime');
+const {applyAirdataPilotConfig}=require('./figma-pilot-config');
+const {wireAirdataPilotCheckboxes,verifyAirdataPilotCheckboxWiring}=require('./figma-pilot-checkbox-runtime');
+const {verifyAirdataPilotConfigIntegration}=require('./figma-pilot-integration-qa');
+Base.prototype.rescale=function(scale){this.resize(this.width*scale,this.height*scale);};
+for(const Constructor of [Component,SetNode])Constructor.prototype.clone=function(){
+  const copy=new Constructor(this.name);this._copyPropertiesTo(copy);
+  copy.componentPropertyDefinitions=JSON.parse(JSON.stringify(this.componentPropertyDefinitions));
+  if(Constructor===Component)for(const node of copy.findAll(()=>true))node.componentPropertyReferences={};
+  if(Constructor===SetNode)restoreFixtureRefs(this,copy);
+  return copy;
+};
+function restoreFixtureRefs(source,copy){copy.componentPropertyReferences={...source.componentPropertyReferences};source.children.forEach((n,i)=>restoreFixtureRefs(n,copy.children[i]));}
+const readVariant=Object.getOwnPropertyDescriptor(Base.prototype,'variantProperties').get;
+Object.defineProperty(Base.prototype,'variantProperties',{configurable:true,get(){const p=this.parent;if(p&&p.type==='COMPONENT_SET'&&p.children.some(n=>n.name.includes('Content='))&&p.children.some(n=>!n.name.includes('Content=')))throw Error('Component set has existing variant errors');return readVariant.call(this);}});
+const snapshot=node=>JSON.stringify(node,(key,value)=>key==='_parent'?undefined:value);
+async function prepared(){
+  const f=fixture();
+  const source=await f.api.getNodeByIdAsync('1:657');
+  source.children[6].name='Size=sm, State=default, Validation=default';
+  source.children[7].name='Size=lg, State=default, Validation=default';
+  const result=await buildAirdataPilotDesktop(f.api);
+  await repairAirdataPilotVisualQA(f.api,result);
+  for(const c of (await f.api.getNodeByIdAsync(result.sets.forms)).children)c.children.find(n=>n.name==='Flight Fields').children[0].name='Input';
+  return {...f,result};
+}
+async function main(){
+  const f=await prepared();
+  const baseline=snapshot(f.baseline);
+  const config=JSON.parse(fs.readFileSync(__dirname+'/../figma/pilot/pilot-config.json','utf8'));
+  await applyAirdataPilotConfig(f.api,config,f.result);
+  const forms=await f.api.getNodeByIdAsync(f.result.sets.forms);
+  const input=forms.children[0].findOne(n=>n.type==='INSTANCE'&&n.name==='Input');
+  const legacyKey=Object.keys(input.componentProperties).find(k=>k.split('#')[0]==='Placeholder');
+  input.setProperties({[legacyKey]:'Designer booking'});
+  const migrated=await wireAirdataPilotInputs(f.api,{reviewId:f.result.reviewId,formsId:forms.id,datesId:f.result.sets.datePicker});
+  assert.equal(migrated.variants,16);assert.equal(migrated.migrated,5);
+  const valueKey=Object.keys(input.componentProperties).find(k=>k.split('#')[0]==='Value');
+  assert.equal(input.componentProperties[valueKey].value,'Designer booking');
+  assert.equal(input.findOne(n=>n.name==='Value').characters,'Designer booking');
+  assert.equal(snapshot(f.baseline),baseline);
+  const checkbox=await wireAirdataPilotCheckboxes(f.api,f.result);
+  assert.equal((await verifyAirdataPilotCheckboxWiring(f.api,checkbox.setId)).passed,48);
+  assert.equal((await wireAirdataPilotCheckboxes(f.api,f.result)).createdNodeIds.length,0);
+  const copiesBefore=f.pilot.children.length;
+  const integration=await verifyAirdataPilotConfigIntegration(f.api,config,f.result,require('./figma-pilot-config'));
+  assert(integration.designerEditPreserved&&integration.visibleValueUpdated);assert.equal(integration.repeatUpdated,0);
+  assert.equal(f.pilot.children.length,copiesBefore);
+  const qa=await verifyAirdataPilotInputWiring(f.api,migrated.setId);assert.equal(qa.passed,32);
+  const again=await wireAirdataPilotInputs(f.api,{reviewId:f.result.reviewId,formsId:forms.id,datesId:f.result.sets.datePicker});
+  assert.equal(again.migrated,0);assert.equal(again.createdNodeIds.length,0);
+  const next=structuredClone(config);next.revision='wired-002';next.form.reference='CONFIG123';next.form.departureDate='07/11/2026';
+  const updated=await applyAirdataPilotConfig(f.api,next,f.result);
+  assert.equal(updated.preservedDesignerEdits,1);
+  assert.equal(input.findOne(n=>n.name==='Value').characters,'Designer booking');
+  const dates=await f.api.getNodeByIdAsync(f.result.sets.datePicker);
+  for(const date of dates.children)assert.equal(date.findOne(n=>n.type==='TEXT'&&n.name==='Value').characters,'07/11/2026');
+  assert.equal((await applyAirdataPilotConfig(f.api,next,f.result)).updated,0);
+  const review=await f.api.getNodeByIdAsync(f.result.reviewId);assert.equal(review.getPluginData('airdataPilotComplete'),'v2');
+  const builder=await buildAirdataPilotDesktop(f.api);assert(builder.existing);assert.equal(builder.reviewId,review.id);
+  const errorForm=forms.children.find(n=>n.variantProperties.Validation==='error');
+  assert.equal(errorForm.findOne(n=>n.name==='Placeholder').characters,'Nhập mã đặt chỗ');
+  assert.equal(snapshot(f.baseline),baseline);
+  const missing=await prepared();const before=missing.pilot.children.length;
+  missing.api.loadFontAsync=async()=>{throw Error('Missing Segoe UI');};
+  await assert.rejects(()=>wireAirdataPilotInputs(missing.api,{reviewId:missing.result.reviewId,formsId:missing.result.sets.forms,datesId:missing.result.sets.datePicker}),/Missing Segoe/);
+  assert.equal(missing.pilot.children.length,before);
+  const partial=await prepared();partial.pilot.appendChild(new SetNode('Pilot / Input (wired)'));
+  await assert.rejects(()=>wireAirdataPilotInputs(partial.api,{reviewId:partial.result.reviewId,formsId:partial.result.sets.forms,datesId:partial.result.sets.datePicker}),/đang dở/);
+  const recovery=await prepared();const inputSource=await recovery.api.getNodeByIdAsync('1:657');const partialCopy=inputSource.clone();recovery.pilot.appendChild(partialCopy);partialCopy.name='Pilot / Input (wired)';partialCopy.id='4075:2462';const saved=partialCopy.children[0].id;const hint=partialCopy.children[0].clone();partialCopy.appendChild(hint);hint.name+=', Content=placeholder';partialCopy.children[0].name+=', Content=value';
+  const recovered=await wireAirdataPilotInputs(recovery.api,{reviewId:recovery.result.reviewId,formsId:recovery.result.sets.forms,datesId:recovery.result.sets.datePicker});
+  assert.equal(recovered.setId,'4075:2462');assert.equal(partialCopy.children.length,16);assert.equal(partialCopy.children[0].id,saved);
+  for(const c of partialCopy.children)assert(c.children.find(n=>n.name==='LabelText').componentPropertyReferences.characters);
+  console.log('PASS: 16 variants × empty/populated = 32 bindings; five-field migration; manual text preserved; JSON writes visible Value; reruns create nothing; v2 gate; font/ownership guards; baseline unchanged. Host mocks, not native rendering.');
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

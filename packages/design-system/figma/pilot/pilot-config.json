@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "revision": "pilot-config-001",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "reviewTitle": "Airdata · Pilot Review",
+  "table": {
+    "headers": ["Chuyến bay", "Hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"],
+    "rows": [
+      ["VN 216", "HAN → SGN", "08:30 · 06/11", "Đã xác nhận", "2.450.000 ₫"],
+      ["VJ 503", "HAN → DAD", "09:15 · 06/11", "Đã xuất vé", "1.280.000 ₫"],
+      ["QH 203", "HAN → PQC", "10:45 · 06/11", "Chờ xuất vé", "1.950.000 ₫"],
+      ["VN 725", "SGN → CXR", "12:10 · 06/11", "Không khả dụng", "1.650.000 ₫"]
+    ]
+  },
+  "form": {
+    "reference": "AD26HN",
+    "departureDate": "06/11/2026",
+    "origin": "HAN · Nội Bài",
+    "destination": "SGN · Tân Sơn Nhất",
+    "requiredMessage": "Vui lòng nhập mã đặt chỗ."
+  }
+}

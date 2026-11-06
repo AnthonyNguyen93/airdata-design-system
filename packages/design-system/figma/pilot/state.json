@@ -1,0 +1,94 @@
+{
+  "runId": "airdata-pilot",
+  "scope": "Table/Form/12-icon review pilot",
+  "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "sessionId": "2ce9d09f-80d6-444a-8a82-417cf35080b6",
+  "entities": {
+    "pages": {
+      "pilot": "4034:84"
+    },
+    "frames": {
+      "iconReview": "4038:302",
+      "tableFormReview": "4045:2339"
+    },
+    "collections": {
+      "iconPalette": "VariableCollectionId:4038:84"
+    },
+    "variables": {
+      "iconPrimary": "VariableID:4038:85",
+      "iconAccent": "VariableID:4038:86"
+    },
+    "components": {
+      "iconSlot": "4038:301",
+      "cells": "4042:814",
+      "rows": "4045:966",
+      "tables": "4045:2249",
+      "datePicker": "4045:2265",
+      "forms": "4045:2338",
+      "wiredCheckbox": "4072:1973",
+      "wiredInput": "4075:2462"
+    }
+  },
+  "completedSteps": [
+    "icon-source-export",
+    "icon-native-build-36-glyphs-3-slots-108-previews",
+    "native-icon-swap-108-pass",
+    "desktop-runner-built",
+    "desktop-runner-host-mocks-pass",
+    "native-Desktop-build-completed",
+    "native-Segoe-UI-verified",
+    "native-table-selection-layout-repair-verified",
+    "declarative-config-updater-built",
+    "config-updater-host-and-UI-VM-tests-pass",
+    "native-pilot-typography-repair-0-remaining",
+    "native-Checkbox-wired-copy-48-pass-and-52-instance-propagation",
+    "native-Input-wired-copy-16-variants-32-pass",
+    "native-five-field-migration-preserves-visible-content",
+    "native-JSON-integration-values-manual-edit-rerun-pass",
+    "native-full-plugin-rerun-zero-new-masters",
+    "native-Input-label-and-content-bindings-verified",
+    "native-temporary-QA-roots-removed-from-page",
+    "standalone-and-hosted-source-synchronized",
+    "strict-typescript-and-compiled-hosted-VM-pass",
+    "legacy-v1-binary-blocking-verified"
+  ],
+  "pendingValidations": [
+    "design acceptance",
+    "production baseline Input/Checkbox property reconciliation (protected)",
+    "closed DatePicker calendar behavior outside pilot scope",
+    "legacy Phase 06B.2C Desktop QA",
+    "optional localhost transport from user machine not independently verified"
+  ],
+  "baseline": "20 sets / 198 variants, 27 icons, 337 original variables, 13 text styles, 4 effects",
+  "notes": "Pilot adds 2 palette variables in a separate collection; original foundations unchanged.",
+  "hostedPlugin": {
+    "id": "58a39ca2-f4b9-4fe4-a952-1625a65914cd",
+    "version": "3181294629579a89b62f472042f3451063e3a01a",
+    "name": "Airdata · Pilot Repair",
+    "revision": 3
+  },
+  "nativeQA": {
+    "input": {
+      "passed": 32,
+      "total": 32
+    },
+    "checkbox": {
+      "passed": 48,
+      "total": 48
+    },
+    "config": {
+      "visibleValueUpdated": true,
+      "visibleDatesUpdated": 3,
+      "designerEditPreserved": true,
+      "repeatUpdated": 0
+    },
+    "fullRerun": {
+      "newInputNodes": 0,
+      "newCheckboxNodes": 0,
+      "migratedFields": 0
+    },
+    "unstyledTargetsRemaining": 0,
+    "baselinePreserved": true,
+    "visualReview": "Passed on target board after migration; not design acceptance"
+  }
+}

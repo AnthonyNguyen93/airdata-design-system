@@ -1,0 +1,284 @@
+{
+  "runId": "airdata-expansion-v1",
+  "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "sourceFileKey": "dbvNE5aLRcNGpijITbzgEo",
+  "scope": "20 new Ant-derived families / 93 representative variants; 40-family catalog",
+  "sourceReadPolicy": "Use cached ant-Family.json; do not re-read source unless cache lacks required states or source changes.",
+  "baselineProtected": true,
+  "publish": false,
+  "families": [
+    {
+      "family": "Avatar",
+      "sourceId": "48746:91142",
+      "variants": 6,
+      "snapshot": "ant-Avatar.json",
+      "sha256": "6909f47ccf465226212155d55f14006f35a2feb15123a488ce07172bcb033b7a",
+      "sourceVariantIds": [
+        "49030:190",
+        "49021:1115",
+        "48756:94",
+        "49030:164",
+        "49030:156",
+        "49030:182"
+      ]
+    },
+    {
+      "family": "Card",
+      "sourceId": "76005:84538",
+      "variants": 6,
+      "snapshot": "ant-Card.json",
+      "sha256": "5baa0edeecbc6d90437446b48d01daed25bc68f79bd750bf081969a929321882",
+      "sourceVariantIds": [
+        "76005:84649",
+        "76005:84587",
+        "76005:84645",
+        "76005:84599",
+        "76005:84591",
+        "76005:84640"
+      ]
+    },
+    {
+      "family": "Collapse",
+      "sourceId": "121004:183506",
+      "variants": 6,
+      "snapshot": "ant-Collapse.json",
+      "sha256": "839e35ce1111fc745b338e6f1453bcb2bd704f61a8271eac8fef9348aac43ef9",
+      "sourceVariantIds": [
+        "121004:183507",
+        "121004:183552",
+        "121004:183514",
+        "121004:183519",
+        "121004:183525",
+        "121004:183532"
+      ]
+    },
+    {
+      "family": "Descriptions",
+      "sourceId": "57591:1075",
+      "variants": 2,
+      "snapshot": "ant-Descriptions.json",
+      "sha256": "31839b07892c58edcb677103416eb796d3451b1d601ed3d34db02186663be8f9",
+      "sourceVariantIds": [
+        "57978:114774",
+        "57660:112516"
+      ]
+    },
+    {
+      "family": "Divider",
+      "sourceId": "59909:0",
+      "variants": 6,
+      "snapshot": "ant-Divider.json",
+      "sha256": "14520a9156e2bdb0def064a32e9480aa9ac5bfbc87b9aa44ae223a612d2ca3e0",
+      "sourceVariantIds": [
+        "59935:92",
+        "354:768",
+        "59935:100",
+        "59935:96",
+        "59935:72",
+        "354:729"
+      ]
+    },
+    {
+      "family": "Drawer",
+      "sourceId": "151227:190188",
+      "variants": 2,
+      "snapshot": "ant-Drawer.json",
+      "sha256": "0b668741a488a9f7fae8d889d1d92a95e8cd0eb4856585000a11409f8b2cfc2f",
+      "sourceVariantIds": [
+        "40061:93766",
+        "151227:190189"
+      ]
+    },
+    {
+      "family": "Empty",
+      "sourceId": "806:4478",
+      "variants": 1,
+      "snapshot": "ant-Empty.json",
+      "sha256": "1fc4fd3e7d3f4f304ecccbfe57808c0c61a287c9c5ef8888577e4b84bdeda5b1",
+      "sourceVariantIds": [
+        "806:4478"
+      ]
+    },
+    {
+      "family": "InputNumber",
+      "sourceId": "39050:54",
+      "variants": 6,
+      "snapshot": "ant-InputNumber.json",
+      "sha256": "d3e5439ba12f10c348df80c39cd1db5558e8dd7baa70e1d0ca24ad07cc09433f",
+      "sourceVariantIds": [
+        "118993:171233",
+        "118993:170412",
+        "118993:171220",
+        "118993:171269",
+        "118993:170378",
+        "118993:170355"
+      ]
+    },
+    {
+      "family": "List",
+      "sourceId": "70188:43",
+      "variants": 6,
+      "snapshot": "ant-List.json",
+      "sha256": "fa0979814b38f564a4ef41b10d4f0c5a133550f0ac67d2b384bd44598fdf305b",
+      "sourceVariantIds": [
+        "70188:2255",
+        "70188:1774",
+        "70188:190",
+        "70188:2243",
+        "70188:196",
+        "70188:1777"
+      ]
+    },
+    {
+      "family": "Notification",
+      "sourceId": "147864:182257",
+      "variants": 2,
+      "snapshot": "ant-Notification.json",
+      "sha256": "83fdb0ad78c1e10f2cd459861f10925caa047d2d265188540f2fd42159642825",
+      "sourceVariantIds": [
+        "734:19",
+        "147864:182258"
+      ]
+    },
+    {
+      "family": "Rate",
+      "sourceId": "48683:374",
+      "variants": 6,
+      "snapshot": "ant-Rate.json",
+      "sha256": "f1c1989f03be95b481e46c95195f80fdc3278f92adfa02b98c8f4854f0789882",
+      "sourceVariantIds": [
+        "48683:8167",
+        "48683:575",
+        "48683:8189",
+        "48683:8183",
+        "48683:8173",
+        "48683:8209"
+      ]
+    },
+    {
+      "family": "Result",
+      "sourceId": "53581:104554",
+      "variants": 6,
+      "snapshot": "ant-Result.json",
+      "sha256": "aa379aeff001822ddd482e441e427fb8ec3bd7ce8732cf4f523b6dff6e9fad9e",
+      "sourceVariantIds": [
+        "53802:2829",
+        "53802:1854",
+        "53802:2611",
+        "53802:3033",
+        "53802:2617",
+        "1107:9888"
+      ]
+    },
+    {
+      "family": "Segmented",
+      "sourceId": "155207:159342",
+      "variants": 6,
+      "snapshot": "ant-Segmented.json",
+      "sha256": "41a58464fccd84e8ef712e8cadc5d2ca0507744075eda92d5ab0e882318d6327",
+      "sourceVariantIds": [
+        "155207:157884",
+        "155207:160140",
+        "155207:159375",
+        "155207:160138",
+        "155207:159343",
+        "155207:160142"
+      ]
+    },
+    {
+      "family": "Skeleton",
+      "sourceId": "10105:69616",
+      "variants": 1,
+      "snapshot": "ant-Skeleton.json",
+      "sha256": "46c2f5c1a214f663b9ddb2b8569a37dae9574dcc1761c7a603f948b213e17400",
+      "sourceVariantIds": [
+        "10105:69616"
+      ]
+    },
+    {
+      "family": "Slider",
+      "sourceId": "53608:108819",
+      "variants": 6,
+      "snapshot": "ant-Slider.json",
+      "sha256": "9e711e5e2e83f35df888b2d929049497f5f9d8a4e2fd16dec823dc40e47a1315",
+      "sourceVariantIds": [
+        "53622:1201",
+        "53608:108818",
+        "53622:501",
+        "53622:1214",
+        "53622:506",
+        "53622:1209"
+      ]
+    },
+    {
+      "family": "Statistic",
+      "sourceId": "76494:38",
+      "variants": 6,
+      "snapshot": "ant-Statistic.json",
+      "sha256": "e12240b792916778ad6e1129fb433061413992f5305ee8977f6b59ddc9602f4c",
+      "sourceVariantIds": [
+        "76639:105004",
+        "76617:423",
+        "76639:104928",
+        "76639:104993",
+        "76639:104996",
+        "76639:104984"
+      ]
+    },
+    {
+      "family": "Steps",
+      "sourceId": "77888:86497",
+      "variants": 6,
+      "snapshot": "ant-Steps.json",
+      "sha256": "37f5a03a52e6df06397689c0cb96b3da6697a3e637bfebc5066b5f7232a44b5e",
+      "sourceVariantIds": [
+        "77888:86512",
+        "77888:88981",
+        "77888:88479",
+        "77888:88043",
+        "77888:86519",
+        "77888:88963"
+      ]
+    },
+    {
+      "family": "Tag",
+      "sourceId": "66303:1438",
+      "variants": 6,
+      "snapshot": "ant-Tag.json",
+      "sha256": "a58f9a5c80d7c9a00b79045dd7a8081b0f07bede95e0d6bc826a44c843352c19",
+      "sourceVariantIds": [
+        "45:2787",
+        "162239:175152",
+        "45:2790",
+        "45:2796",
+        "45:2799",
+        "45:2802"
+      ]
+    },
+    {
+      "family": "Timeline",
+      "sourceId": "163345:172747",
+      "variants": 3,
+      "snapshot": "ant-Timeline.json",
+      "sha256": "b7617a15557d97f8330a9a9bc613e27dd381595100702a2202949d2045d5a8df",
+      "sourceVariantIds": [
+        "163345:172748",
+        "163345:174811",
+        "163345:172790"
+      ]
+    },
+    {
+      "family": "Upload",
+      "sourceId": "86898:41",
+      "variants": 4,
+      "snapshot": "ant-Upload.json",
+      "sha256": "57ecb5cbc334d796bc9df26462cbaa8f1197d7d32b37fefc8e1c48654dc64284",
+      "sourceVariantIds": [
+        "86898:40",
+        "86985:162",
+        "86898:39",
+        "86985:4"
+      ]
+    }
+  ]
+}

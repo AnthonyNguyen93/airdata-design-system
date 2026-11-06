@@ -1,0 +1,50 @@
+{
+  "id": "4085:10587",
+  "variants": 24,
+  "publicProperties": [
+    "Value",
+    "Addon label",
+    "Prefix label",
+    "Preset",
+    "State"
+  ],
+  "presets": {
+    "small / suffix / empty": [
+      "focus",
+      "default",
+      "hover",
+      "disabled"
+    ],
+    "large / prefix / value": [
+      "disabled",
+      "default",
+      "hover",
+      "focus"
+    ],
+    "medium / suffix / empty": [
+      "focus",
+      "default",
+      "hover",
+      "disabled"
+    ],
+    "large / suffix / empty": [
+      "focus",
+      "default",
+      "hover",
+      "disabled"
+    ],
+    "small / prefix / empty": [
+      "focus",
+      "default",
+      "hover",
+      "disabled"
+    ],
+    "large / prefix / empty": [
+      "focus",
+      "default",
+      "hover",
+      "disabled"
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,403 @@
+{
+  "review": {
+    "id": "4103:7098",
+    "width": 1600,
+    "height": 2589.4814453125,
+    "children": [
+      {
+        "id": "4103:7099",
+        "name": "AIRDATA / STATES & DATEPICKER",
+        "width": 364,
+        "height": 33
+      },
+      {
+        "id": "4103:7100",
+        "name": "7 control families \u00b7 default / hover / focus / disabled \u00b7 native single / range calendars",
+        "width": 593,
+        "height": 24
+      },
+      {
+        "id": "4103:7101",
+        "name": "InputNumber",
+        "width": 1536,
+        "height": 154
+      },
+      {
+        "id": "4103:7181",
+        "name": "Slider",
+        "width": 1536,
+        "height": 144
+      },
+      {
+        "id": "4103:7264",
+        "name": "Rate",
+        "width": 1536,
+        "height": 143
+      },
+      {
+        "id": "4103:7359",
+        "name": "Upload",
+        "width": 1536,
+        "height": 145
+      },
+      {
+        "id": "4103:7390",
+        "name": "Segmented",
+        "width": 1536,
+        "height": 143
+      },
+      {
+        "id": "4103:7449",
+        "name": "Tag",
+        "width": 1536,
+        "height": 132
+      },
+      {
+        "id": "4103:7476",
+        "name": "Collapse",
+        "width": 1536,
+        "height": 167.65420532226562
+      },
+      {
+        "id": "4103:7559",
+        "name": "Day states",
+        "width": 1536,
+        "height": 70
+      },
+      {
+        "id": "4103:7600",
+        "name": "DatePicker / single",
+        "width": 1536,
+        "height": 566
+      },
+      {
+        "id": "4103:7988",
+        "name": "DatePicker / range",
+        "width": 1536,
+        "height": 446.8271484375
+      },
+      {
+        "id": "4103:8706",
+        "name": "Prototype: click date field to open; H\u1ee7y / \u00c1p d\u1ee5ng closes. Calendar selection and formatting are visual specimens; runtime date validation and React parity remain separate checks.",
+        "width": 1100,
+        "height": 21
+      }
+    ]
+  },
+  "publicProperties": [
+    {
+      "family": "Avatar",
+      "properties": [
+        "Initials",
+        "Count",
+        "Size",
+        "Type",
+        "Shape",
+        "Badge"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Card",
+      "properties": [
+        "Subtitle",
+        "Description",
+        "Title",
+        "Action label",
+        "Size",
+        "Bordered",
+        "Head",
+        "Cover",
+        "Actions"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Collapse",
+      "properties": [
+        "Panel title",
+        "Content",
+        "Panel title 2",
+        "Panel title 3",
+        "Panel title 4",
+        "Panel title 5",
+        "Panel title 6",
+        "Panel title 7",
+        "Item Count",
+        "Borderless",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Descriptions",
+      "properties": [
+        "Field / Title",
+        "Field / Edit",
+        "Field / Xu\u1ea5t v\u00e9 t\u1ef1 \u0111\u1ed9ng",
+        "Field / Thanh to\u00e1n",
+        "Field / S\u1ea3n ph\u1ea9m",
+        "Field / YES",
+        "Field / Prepaid",
+        "Field / Chuy\u1ebfn bay VN216",
+        "Field / Ng\u00e0y t\u1ea1o",
+        "Field / Kh\u1edfi h\u00e0nh",
+        "Field / 2018-04-24 18:00:00",
+        "Field / 2018-04-24 18:00:00 2",
+        "Field / Tr\u1ea1ng th\u00e1i",
+        "Field / \u0110\u00e3 x\u00e1c nh\u1eadn",
+        "Field / T\u1ed5ng ti\u1ec1n",
+        "Field / Gi\u1ea3m gi\u00e1",
+        "Field / H\u00f3a \u0111\u01a1n",
+        "Field / $80.00",
+        "Field / $20.00",
+        "Field / $60.00",
+        "Field / Config Info",
+        "Field / Data disk type: MongoDB Database versi",
+        "Field / Thanh to\u00e1n 2",
+        "Field / Prepaid 2",
+        "Field / Xu\u1ea5t v\u00e9 t\u1ef1 \u0111\u1ed9ng 2",
+        "Field / YES 2",
+        "Field / 2021-04-24 18:00:00",
+        "Field / Kh\u1edfi h\u00e0nh 2",
+        "Field / 2021-04-24 18:00:00 2",
+        "Field / Gi\u1ea3m gi\u00e1 2",
+        "Field / $20.00 2",
+        "Field / H\u00f3a \u0111\u01a1n 2",
+        "Field / $60.00 2",
+        "Layout",
+        "Size",
+        "Title",
+        "Extra",
+        "Bordered"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Divider",
+      "properties": [
+        "Label / Right Text",
+        "Label / Left Text",
+        "Label / Text line",
+        "Type",
+        "Dashed",
+        "Title",
+        "\u2b11Orientation"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Drawer",
+      "properties": [
+        "Title",
+        "Cancel label",
+        "Confirm label",
+        "Content",
+        "Placement"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Empty",
+      "properties": [
+        "Message",
+        "Variant"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "InputNumber",
+      "properties": [
+        "Value",
+        "Addon label",
+        "Prefix label",
+        "Preset",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "List",
+      "properties": [
+        "Title",
+        "Item label",
+        "Item label 2",
+        "Item label 3",
+        "Item label 4",
+        "Item label 5",
+        "Action label",
+        "Title 2",
+        "Size",
+        "Header",
+        "Footer",
+        "Load More"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Notification",
+      "properties": [
+        "Title",
+        "Description",
+        "Action label",
+        "Icon"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Rate",
+      "properties": [
+        "Items",
+        "Rating",
+        "Custom Icon",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Result",
+      "properties": [
+        "Label / Kh\u00f4ng th\u1ec3 ho\u00e0n t\u1ea5t y\u00eau c\u1ea7u",
+        "Description",
+        "Label / Vui l\u00f2ng ki\u1ec3m tra l\u1ea1i th\u00f4ng tin \u0111\u1eb7t ch",
+        "Label / Thi\u1ebfu th\u00f4ng tin h\u00e0nh kh\u00e1ch.",
+        "Label / Thaw immediately >",
+        "Label / Vui l\u00f2ng b\u1ed5 sung th\u00f4ng tin chuy\u1ebfn bay.",
+        "Label / Apply Unlock >",
+        "Label / There are some problems with your oper",
+        "Label / Go Console",
+        "Label / C\u1eadp nh\u1eadt th\u00e0nh c\u00f4ng",
+        "Description 2",
+        "Label / Your operation has been executed",
+        "Label / Order number: 2017182818828182881 has ",
+        "Label / Buy Again",
+        "Status",
+        "Subtitle",
+        "Extra"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Segmented",
+      "properties": [
+        "Option / Ng\u00e0y",
+        "Option / Tu\u1ea7n",
+        "Option / Th\u00e1ng",
+        "Option / Qu\u00fd",
+        "Option / N\u0103m",
+        "Size",
+        "Icon",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Skeleton",
+      "properties": [
+        "Variant"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Slider",
+      "properties": [
+        "Mark / 0",
+        "Mark / 8",
+        "Mark / 16",
+        "Mark / 24",
+        "Range",
+        "Icon",
+        "Marks",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Statistic",
+      "properties": [
+        "Currency",
+        "Value 2",
+        "Value 3",
+        "Trend label",
+        "Title 2",
+        "Trend value",
+        "Trend label 2",
+        "Title",
+        "\u2b11 Status",
+        "Value",
+        "\u2b11 Prefix",
+        "\u2b11 Suffix",
+        "Trend",
+        "Button"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Steps",
+      "properties": [
+        "Completed label",
+        "Step number",
+        "Current label",
+        "Step number 2",
+        "Pending label",
+        "Description 2",
+        "Description 3",
+        "Description 4",
+        "Step number 3",
+        "Pending label 2",
+        "Description 5",
+        "Step number 4",
+        "Pending label 3",
+        "Description 6",
+        "Step number 5",
+        "Pending label 4",
+        "Description 7",
+        "Item Count",
+        "Direction",
+        "Size",
+        "Description"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Tag",
+      "properties": [
+        "Label / magenta",
+        "Label / volcano",
+        "Label / red",
+        "Label / orange",
+        "Label / gold",
+        "Label / lime",
+        "Color",
+        "Icon",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Timeline",
+      "properties": [
+        "Event label",
+        "Event label 2",
+        "Event label 3",
+        "Event label 4",
+        "Mode"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Upload",
+      "properties": [
+        "Upload label",
+        "File name",
+        "File name 2",
+        "Upload label 2",
+        "File name 3",
+        "Uploaded",
+        "Type",
+        "State"
+      ],
+      "genericRemaining": 0
+    }
+  ]
+}

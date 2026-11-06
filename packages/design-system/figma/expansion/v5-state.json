@@ -1,0 +1,351 @@
+{
+  "type": "RESULT",
+  "action": "STATES",
+  "counts": {
+    "families": 43,
+    "variants": 447,
+    "calendarDay": 10,
+    "calendarPanel": 6,
+    "datePicker": 12
+  },
+  "stateCoverage": [
+    {
+      "family": "InputNumber",
+      "variants": 24,
+      "states": [
+        "focus",
+        "disabled",
+        "default",
+        "hover"
+      ]
+    },
+    {
+      "family": "Slider",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Rate",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Upload",
+      "variants": 16,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Segmented",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Tag",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Collapse",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    }
+  ],
+  "aliases": [],
+  "qa": [
+    {
+      "family": "Avatar",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Card",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Collapse",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "Descriptions",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Divider",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Drawer",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Empty",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "InputNumber",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "List",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Notification",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Rate",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "Result",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Segmented",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "Skeleton",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Slider",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "Statistic",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Steps",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Tag",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "Timeline",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "family": "Upload",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "family": "Calendar grids",
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "family": "Calendar Day",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "family": "DatePicker Value",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "family": "DatePicker prototype",
+      "passed": 12,
+      "total": 12
+    }
+  ],
+  "pageId": "4103:3162",
+  "reviewId": "4103:7098",
+  "sets": [
+    {
+      "family": "Avatar",
+      "id": "4085:9910",
+      "variants": 6
+    },
+    {
+      "family": "Card",
+      "id": "4085:10005",
+      "variants": 6
+    },
+    {
+      "family": "Collapse",
+      "id": "4085:10231",
+      "variants": 24
+    },
+    {
+      "family": "Descriptions",
+      "id": "4085:10398",
+      "variants": 2
+    },
+    {
+      "family": "Divider",
+      "id": "4085:10431",
+      "variants": 6
+    },
+    {
+      "family": "Drawer",
+      "id": "4085:10460",
+      "variants": 2
+    },
+    {
+      "family": "Empty",
+      "id": "4085:10475",
+      "variants": 1
+    },
+    {
+      "family": "InputNumber",
+      "id": "4085:10587",
+      "variants": 24
+    },
+    {
+      "family": "List",
+      "id": "4085:10729",
+      "variants": 6
+    },
+    {
+      "family": "Notification",
+      "id": "4085:10767",
+      "variants": 2
+    },
+    {
+      "family": "Rate",
+      "id": "4085:10876",
+      "variants": 24
+    },
+    {
+      "family": "Result",
+      "id": "4085:10956",
+      "variants": 6
+    },
+    {
+      "family": "Segmented",
+      "id": "4085:11074",
+      "variants": 24
+    },
+    {
+      "family": "Skeleton",
+      "id": "4085:11101",
+      "variants": 1
+    },
+    {
+      "family": "Slider",
+      "id": "4085:11223",
+      "variants": 24
+    },
+    {
+      "family": "Statistic",
+      "id": "4085:11309",
+      "variants": 6
+    },
+    {
+      "family": "Steps",
+      "id": "4085:11552",
+      "variants": 6
+    },
+    {
+      "family": "Tag",
+      "id": "4085:11581",
+      "variants": 24
+    },
+    {
+      "family": "Timeline",
+      "id": "4085:11680",
+      "variants": 3
+    },
+    {
+      "family": "Upload",
+      "id": "4085:11741",
+      "variants": 16
+    },
+    {
+      "family": "Calendar Day",
+      "id": "4103:3183",
+      "variants": 10
+    },
+    {
+      "family": "Calendar Panel",
+      "id": "4103:4186",
+      "variants": 6
+    },
+    {
+      "family": "DatePicker",
+      "id": "4103:5307",
+      "variants": 12
+    }
+  ],
+  "baselinePreserved": true,
+  "sourceReread": false,
+  "acceptancePending": true,
+  "createdCount": 242,
+  "mutatedCount": 29,
+  "hostedPlugin": {
+    "id": "58a39ca2-f4b9-4fe4-a952-1625a65914cd",
+    "version": "5d03c74618d4750f71d924e9b8a0ec60b5efdbf3"
+  },
+  "repeatRun": {
+    "sameReviewId": true,
+    "sameSetIds": true,
+    "families": 43,
+    "createdPersistentNodes": 0,
+    "temporaryInstancesRemoved": 63,
+    "nativePassed": 81,
+    "nativeTotal": 81,
+    "note": "Repeat of the 437-variant checkpoint passed; final InputNumber preset completion separately passed 81/81."
+  },
+  "visualQA": {
+    "reviewBoard": "passed",
+    "singleCalendar": "passed",
+    "rangeCalendar": "passed",
+    "genericTextPropertiesRemaining": 0
+  },
+  "nativeVersionReason": "Final preset completion passed 81/81. Prefix label renamed in place from the misleading Value 2 role without changing values or suffix ID."
+}

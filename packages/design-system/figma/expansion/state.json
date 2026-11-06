@@ -1,0 +1,945 @@
+{
+  "runId": "airdata-expansion-v1",
+  "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "scope": "43-family Airdata v1 library draft / v5 state-calendar pass",
+  "entities": {
+    "pages": {
+      "expansion": "4085:9840",
+      "catalog": "4085:11742",
+      "statesCalendar": "4103:3162"
+    },
+    "catalog": "4085:11743",
+    "sets": [
+      {
+        "family": "Avatar",
+        "id": "4085:9910",
+        "variants": 6,
+        "sourceId": "48746:91142",
+        "sourceVariants": [
+          "49030:190",
+          "49021:1115",
+          "48756:94",
+          "49030:164",
+          "49030:156",
+          "49030:182"
+        ]
+      },
+      {
+        "family": "Card",
+        "id": "4085:10005",
+        "variants": 6,
+        "sourceId": "76005:84538",
+        "sourceVariants": [
+          "76005:84649",
+          "76005:84587",
+          "76005:84645",
+          "76005:84599",
+          "76005:84591",
+          "76005:84640"
+        ]
+      },
+      {
+        "family": "Collapse",
+        "id": "4085:10231",
+        "variants": 24,
+        "sourceId": "121004:183506",
+        "sourceVariants": [
+          "121004:183507",
+          "121004:183552",
+          "121004:183514",
+          "121004:183519",
+          "121004:183525",
+          "121004:183532"
+        ]
+      },
+      {
+        "family": "Descriptions",
+        "id": "4085:10398",
+        "variants": 2,
+        "sourceId": "57591:1075",
+        "sourceVariants": [
+          "57978:114774",
+          "57660:112516"
+        ]
+      },
+      {
+        "family": "Divider",
+        "id": "4085:10431",
+        "variants": 6,
+        "sourceId": "59909:0",
+        "sourceVariants": [
+          "59935:92",
+          "354:768",
+          "59935:100",
+          "59935:96",
+          "59935:72",
+          "354:729"
+        ]
+      },
+      {
+        "family": "Drawer",
+        "id": "4085:10460",
+        "variants": 2,
+        "sourceId": "151227:190188",
+        "sourceVariants": [
+          "40061:93766",
+          "151227:190189"
+        ]
+      },
+      {
+        "family": "Empty",
+        "id": "4085:10475",
+        "variants": 1,
+        "sourceId": "806:4478",
+        "sourceVariants": [
+          "806:4478"
+        ]
+      },
+      {
+        "family": "InputNumber",
+        "id": "4085:10587",
+        "variants": 24,
+        "sourceId": "39050:54",
+        "sourceVariants": [
+          "118993:171233",
+          "118993:170412",
+          "118993:171220",
+          "118993:171269",
+          "118993:170378",
+          "118993:170355"
+        ]
+      },
+      {
+        "family": "List",
+        "id": "4085:10729",
+        "variants": 6,
+        "sourceId": "70188:43",
+        "sourceVariants": [
+          "70188:2255",
+          "70188:1774",
+          "70188:190",
+          "70188:2243",
+          "70188:196",
+          "70188:1777"
+        ]
+      },
+      {
+        "family": "Notification",
+        "id": "4085:10767",
+        "variants": 2,
+        "sourceId": "147864:182257",
+        "sourceVariants": [
+          "734:19",
+          "147864:182258"
+        ]
+      },
+      {
+        "family": "Rate",
+        "id": "4085:10876",
+        "variants": 24,
+        "sourceId": "48683:374",
+        "sourceVariants": [
+          "48683:8167",
+          "48683:575",
+          "48683:8189",
+          "48683:8183",
+          "48683:8173",
+          "48683:8209"
+        ]
+      },
+      {
+        "family": "Result",
+        "id": "4085:10956",
+        "variants": 6,
+        "sourceId": "53581:104554",
+        "sourceVariants": [
+          "53802:2829",
+          "53802:1854",
+          "53802:2611",
+          "53802:3033",
+          "53802:2617",
+          "1107:9888"
+        ]
+      },
+      {
+        "family": "Segmented",
+        "id": "4085:11074",
+        "variants": 24,
+        "sourceId": "155207:159342",
+        "sourceVariants": [
+          "155207:157884",
+          "155207:160140",
+          "155207:159375",
+          "155207:160138",
+          "155207:159343",
+          "155207:160142"
+        ]
+      },
+      {
+        "family": "Skeleton",
+        "id": "4085:11101",
+        "variants": 1,
+        "sourceId": "10105:69616",
+        "sourceVariants": [
+          "10105:69616"
+        ]
+      },
+      {
+        "family": "Slider",
+        "id": "4085:11223",
+        "variants": 24,
+        "sourceId": "53608:108819",
+        "sourceVariants": [
+          "53622:1201",
+          "53608:108818",
+          "53622:501",
+          "53622:1214",
+          "53622:506",
+          "53622:1209"
+        ]
+      },
+      {
+        "family": "Statistic",
+        "id": "4085:11309",
+        "variants": 6,
+        "sourceId": "76494:38",
+        "sourceVariants": [
+          "76639:105004",
+          "76617:423",
+          "76639:104928",
+          "76639:104993",
+          "76639:104996",
+          "76639:104984"
+        ]
+      },
+      {
+        "family": "Steps",
+        "id": "4085:11552",
+        "variants": 6,
+        "sourceId": "77888:86497",
+        "sourceVariants": [
+          "77888:86512",
+          "77888:88981",
+          "77888:88479",
+          "77888:88043",
+          "77888:86519",
+          "77888:88963"
+        ]
+      },
+      {
+        "family": "Tag",
+        "id": "4085:11581",
+        "variants": 24,
+        "sourceId": "66303:1438",
+        "sourceVariants": [
+          "45:2787",
+          "162239:175152",
+          "45:2790",
+          "45:2796",
+          "45:2799",
+          "45:2802"
+        ]
+      },
+      {
+        "family": "Timeline",
+        "id": "4085:11680",
+        "variants": 3,
+        "sourceId": "163345:172747",
+        "sourceVariants": [
+          "163345:172748",
+          "163345:174811",
+          "163345:172790"
+        ]
+      },
+      {
+        "family": "Upload",
+        "id": "4085:11741",
+        "variants": 16,
+        "sourceId": "86898:41",
+        "sourceVariants": [
+          "86898:40",
+          "86985:162",
+          "86898:39",
+          "86985:4"
+        ]
+      }
+    ],
+    "statesCalendarReview": "4103:7098",
+    "calendarSets": [
+      {
+        "family": "Calendar Day",
+        "id": "4103:3183",
+        "variants": 10
+      },
+      {
+        "family": "Calendar Panel",
+        "id": "4103:4186",
+        "variants": 6
+      },
+      {
+        "family": "DatePicker",
+        "id": "4103:5307",
+        "variants": 12
+      }
+    ]
+  },
+  "counts": {
+    "families": 43,
+    "variants": 447,
+    "calendarDay": 10,
+    "calendarPanel": 6,
+    "datePicker": 12
+  },
+  "nativeQA": {
+    "counts": {
+      "families": 40,
+      "newFamilies": 20,
+      "newVariants": 93,
+      "totalCatalogVariants": 299
+    },
+    "propertyQA": [
+      {
+        "family": "Avatar",
+        "passed": true
+      },
+      {
+        "family": "Card",
+        "passed": true
+      },
+      {
+        "family": "Collapse",
+        "passed": true
+      },
+      {
+        "family": "Descriptions",
+        "passed": true
+      },
+      {
+        "family": "Divider",
+        "passed": true
+      },
+      {
+        "family": "Drawer",
+        "passed": true
+      },
+      {
+        "family": "Empty",
+        "passed": true
+      },
+      {
+        "family": "InputNumber",
+        "passed": true
+      },
+      {
+        "family": "List",
+        "passed": true
+      },
+      {
+        "family": "Notification",
+        "passed": true
+      },
+      {
+        "family": "Rate",
+        "passed": true
+      },
+      {
+        "family": "Result",
+        "passed": true
+      },
+      {
+        "family": "Segmented",
+        "passed": true
+      },
+      {
+        "family": "Skeleton",
+        "passed": true
+      },
+      {
+        "family": "Slider",
+        "passed": true
+      },
+      {
+        "family": "Statistic",
+        "passed": true
+      },
+      {
+        "family": "Steps",
+        "passed": true
+      },
+      {
+        "family": "Tag",
+        "passed": true
+      },
+      {
+        "family": "Timeline",
+        "passed": true
+      },
+      {
+        "family": "Upload",
+        "passed": true
+      }
+    ],
+    "polished": 93,
+    "created": 20,
+    "baselinePreserved": true,
+    "checks": "One visible text property on a disposable instance where available; geometry-only families instantiate. This is not full state-matrix verification.",
+    "v5": {
+      "passed": 81,
+      "total": 81,
+      "checks": [
+        {
+          "family": "Avatar",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Card",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Collapse",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "Descriptions",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Divider",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Drawer",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Empty",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "InputNumber",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "List",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Notification",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Rate",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "Result",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Segmented",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "Skeleton",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Slider",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "Statistic",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Steps",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Tag",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "Timeline",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "family": "Upload",
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "family": "Calendar grids",
+          "passed": 6,
+          "total": 6
+        },
+        {
+          "family": "Calendar Day",
+          "passed": 10,
+          "total": 10
+        },
+        {
+          "family": "DatePicker Value",
+          "passed": 12,
+          "total": 12
+        },
+        {
+          "family": "DatePicker prototype",
+          "passed": 12,
+          "total": 12
+        }
+      ],
+      "genericPropertiesRemaining": 0
+    }
+  },
+  "sourceSnapshot": {
+    "families": 20,
+    "variants": 93,
+    "cacheDirectory": "figma/expansion",
+    "readPolicy": "Do not reread whole source. Use cached snapshots and geometry-patches.json."
+  },
+  "hostedPlugin": {
+    "id": "58a39ca2-f4b9-4fe4-a952-1625a65914cd",
+    "version": "5d03c74618d4750f71d924e9b8a0ec60b5efdbf3"
+  },
+  "pending": [
+    "Composed booking/accounting screens and design acceptance",
+    "Full code parity / Code Connect",
+    "Arbitrary date selection, month navigation, parsing and validation in runtime",
+    "Accessibility and responsive behavior beyond the scoped visual/state checks"
+  ],
+  "baselinePreserved": true,
+  "published": false,
+  "completedSteps": [
+    "source inventory cached",
+    "20 complete representative source trees captured",
+    "20 native sets / 93 variants built",
+    "40-family / 299-variant / 100-instance catalog composed",
+    "Segoe UI and shared text-style coverage verified",
+    "20-family native smoke QA passed",
+    "baseline inventory preserved",
+    "legacy pilot exact compiled runtime regression passed",
+    "compressed source payload verified lossless",
+    "seven control family state coverage",
+    "twenty family public text names reconciled",
+    "Calendar Day 10 / Calendar Panel 6 / DatePicker 12 native variants",
+    "native QA 81/81",
+    "review board visual check passed"
+  ],
+  "structuralQA": {
+    "newFamilyTextNodes": 344,
+    "missingTextStyle": 0,
+    "wrongFont": 0,
+    "boundPaintNodes": 1139,
+    "catalogInstances": 100,
+    "baselineSets": 20,
+    "baselineVariants": 198
+  },
+  "stateCoverage": [
+    {
+      "family": "InputNumber",
+      "variants": 24,
+      "states": [
+        "focus",
+        "disabled",
+        "default",
+        "hover"
+      ]
+    },
+    {
+      "family": "Slider",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Rate",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Upload",
+      "variants": 16,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Segmented",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Tag",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    },
+    {
+      "family": "Collapse",
+      "variants": 24,
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled"
+      ]
+    }
+  ],
+  "publicProperties": [
+    {
+      "family": "Avatar",
+      "properties": [
+        "Initials",
+        "Count",
+        "Size",
+        "Type",
+        "Shape",
+        "Badge"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Card",
+      "properties": [
+        "Subtitle",
+        "Description",
+        "Title",
+        "Action label",
+        "Size",
+        "Bordered",
+        "Head",
+        "Cover",
+        "Actions"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Collapse",
+      "properties": [
+        "Panel title",
+        "Content",
+        "Panel title 2",
+        "Panel title 3",
+        "Panel title 4",
+        "Panel title 5",
+        "Panel title 6",
+        "Panel title 7",
+        "Item Count",
+        "Borderless",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Descriptions",
+      "properties": [
+        "Field / Title",
+        "Field / Edit",
+        "Field / Xu\u1ea5t v\u00e9 t\u1ef1 \u0111\u1ed9ng",
+        "Field / Thanh to\u00e1n",
+        "Field / S\u1ea3n ph\u1ea9m",
+        "Field / YES",
+        "Field / Prepaid",
+        "Field / Chuy\u1ebfn bay VN216",
+        "Field / Ng\u00e0y t\u1ea1o",
+        "Field / Kh\u1edfi h\u00e0nh",
+        "Field / 2018-04-24 18:00:00",
+        "Field / 2018-04-24 18:00:00 2",
+        "Field / Tr\u1ea1ng th\u00e1i",
+        "Field / \u0110\u00e3 x\u00e1c nh\u1eadn",
+        "Field / T\u1ed5ng ti\u1ec1n",
+        "Field / Gi\u1ea3m gi\u00e1",
+        "Field / H\u00f3a \u0111\u01a1n",
+        "Field / $80.00",
+        "Field / $20.00",
+        "Field / $60.00",
+        "Field / Config Info",
+        "Field / Data disk type: MongoDB Database versi",
+        "Field / Thanh to\u00e1n 2",
+        "Field / Prepaid 2",
+        "Field / Xu\u1ea5t v\u00e9 t\u1ef1 \u0111\u1ed9ng 2",
+        "Field / YES 2",
+        "Field / 2021-04-24 18:00:00",
+        "Field / Kh\u1edfi h\u00e0nh 2",
+        "Field / 2021-04-24 18:00:00 2",
+        "Field / Gi\u1ea3m gi\u00e1 2",
+        "Field / $20.00 2",
+        "Field / H\u00f3a \u0111\u01a1n 2",
+        "Field / $60.00 2",
+        "Layout",
+        "Size",
+        "Title",
+        "Extra",
+        "Bordered"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Divider",
+      "properties": [
+        "Label / Right Text",
+        "Label / Left Text",
+        "Label / Text line",
+        "Type",
+        "Dashed",
+        "Title",
+        "\u2b11Orientation"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Drawer",
+      "properties": [
+        "Title",
+        "Cancel label",
+        "Confirm label",
+        "Content",
+        "Placement"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Empty",
+      "properties": [
+        "Message",
+        "Variant"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "InputNumber",
+      "properties": [
+        "Value",
+        "Addon label",
+        "Prefix label",
+        "Preset",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "List",
+      "properties": [
+        "Title",
+        "Item label",
+        "Item label 2",
+        "Item label 3",
+        "Item label 4",
+        "Item label 5",
+        "Action label",
+        "Title 2",
+        "Size",
+        "Header",
+        "Footer",
+        "Load More"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Notification",
+      "properties": [
+        "Title",
+        "Description",
+        "Action label",
+        "Icon"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Rate",
+      "properties": [
+        "Items",
+        "Rating",
+        "Custom Icon",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Result",
+      "properties": [
+        "Label / Kh\u00f4ng th\u1ec3 ho\u00e0n t\u1ea5t y\u00eau c\u1ea7u",
+        "Description",
+        "Label / Vui l\u00f2ng ki\u1ec3m tra l\u1ea1i th\u00f4ng tin \u0111\u1eb7t ch",
+        "Label / Thi\u1ebfu th\u00f4ng tin h\u00e0nh kh\u00e1ch.",
+        "Label / Thaw immediately >",
+        "Label / Vui l\u00f2ng b\u1ed5 sung th\u00f4ng tin chuy\u1ebfn bay.",
+        "Label / Apply Unlock >",
+        "Label / There are some problems with your oper",
+        "Label / Go Console",
+        "Label / C\u1eadp nh\u1eadt th\u00e0nh c\u00f4ng",
+        "Description 2",
+        "Label / Your operation has been executed",
+        "Label / Order number: 2017182818828182881 has ",
+        "Label / Buy Again",
+        "Status",
+        "Subtitle",
+        "Extra"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Segmented",
+      "properties": [
+        "Option / Ng\u00e0y",
+        "Option / Tu\u1ea7n",
+        "Option / Th\u00e1ng",
+        "Option / Qu\u00fd",
+        "Option / N\u0103m",
+        "Size",
+        "Icon",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Skeleton",
+      "properties": [
+        "Variant"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Slider",
+      "properties": [
+        "Mark / 0",
+        "Mark / 8",
+        "Mark / 16",
+        "Mark / 24",
+        "Range",
+        "Icon",
+        "Marks",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Statistic",
+      "properties": [
+        "Currency",
+        "Value 2",
+        "Value 3",
+        "Trend label",
+        "Title 2",
+        "Trend value",
+        "Trend label 2",
+        "Title",
+        "\u2b11 Status",
+        "Value",
+        "\u2b11 Prefix",
+        "\u2b11 Suffix",
+        "Trend",
+        "Button"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Steps",
+      "properties": [
+        "Completed label",
+        "Step number",
+        "Current label",
+        "Step number 2",
+        "Pending label",
+        "Description 2",
+        "Description 3",
+        "Description 4",
+        "Step number 3",
+        "Pending label 2",
+        "Description 5",
+        "Step number 4",
+        "Pending label 3",
+        "Description 6",
+        "Step number 5",
+        "Pending label 4",
+        "Description 7",
+        "Item Count",
+        "Direction",
+        "Size",
+        "Description"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Tag",
+      "properties": [
+        "Label / magenta",
+        "Label / volcano",
+        "Label / red",
+        "Label / orange",
+        "Label / gold",
+        "Label / lime",
+        "Color",
+        "Icon",
+        "State"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Timeline",
+      "properties": [
+        "Event label",
+        "Event label 2",
+        "Event label 3",
+        "Event label 4",
+        "Mode"
+      ],
+      "genericRemaining": 0
+    },
+    {
+      "family": "Upload",
+      "properties": [
+        "Upload label",
+        "File name",
+        "File name 2",
+        "Upload label 2",
+        "File name 3",
+        "Uploaded",
+        "Type",
+        "State"
+      ],
+      "genericRemaining": 0
+    }
+  ]
+}
