@@ -2,7 +2,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '../figma/screens');
-const source = fs.readFileSync(path.join(root, 'compose-screens.ts'), 'utf8');
+const source = ['compose-screens.ts','native-postflight.ts','screen-action.ts'].map(n => fs.readFileSync(path.join(root,n),'utf8')).join('\n');
 const spec = JSON.parse(fs.readFileSync(path.join(root, 'scenarios.json'), 'utf8'));
 const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2020, strict: true }, reportDiagnostics: true });
 if (compiled.diagnostics?.length) throw Error(ts.formatDiagnosticsWithColorAndContext(compiled.diagnostics, {
@@ -11,15 +11,7 @@ if (compiled.diagnostics?.length) throw Error(ts.formatDiagnosticsWithColorAndCo
 const handler = `
 const AIRDATA_SCREEN_SPEC = ${JSON.stringify(spec)};
 figma.showUI(__html__, { width: 460, height: 420 });
-let airdataScreenBusy = false;
-figma.ui.onmessage = async message => {
-  if (message.type !== 'COMPOSE_SCREENS' || airdataScreenBusy) return;
-  airdataScreenBusy = true;
-  try { const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
-    figma.ui.postMessage({type:'RESULT', ...result});
-  } catch (error) { figma.ui.postMessage({type:'ERROR', message:String(error)}); }
-  finally { airdataScreenBusy = false; }
-};
+installAirdataScreenAction(figma,AIRDATA_SCREEN_SPEC);
 `;
 new vm.Script(compiled.outputText + handler);
 const out = path.join(root, 'plugin'); fs.mkdirSync(out, { recursive: true });

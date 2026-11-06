@@ -5,6 +5,11 @@ checkpoint. **It has not run against the live Figma document in this session.**
 It is not the old standalone pilot runner, does not rebuild the 43-family
 library, and does not change the hosted Library Builder version.
 
+The current bounded action and Anti integration instructions are in
+[ANTI_HANDOFF.md](ANTI_HANDOFF.md). The user reports repaired Expansion masters
+at hosted version `f722891ff31aab1b53c4e5b8ddacff621f6df90e`; that native evidence
+was not rerun here. Preserve it; do not rebuild the library.
+
 `scenarios.json` contains realistic Vietnamese booking/ticket and invoice/AR
 content, including long company names. `compose-screens.ts` creates a separate
 owned page with four frames: two screens at 1440px and 1024px. Each frame uses
@@ -21,6 +26,11 @@ The original baseline must remain 20 sets / 198 variants. No Ant read is needed.
 The strict file-key guard requires `figma.fileKey` to equal
 `MMpjP9AnveDuv43uqRxMsQ`; an unavailable key is a blocker, never permission to
 mutate an unknown file.
+
+The action now runs read-only preflight, scoped import and native postflight in
+one invocation. `native-postflight.ts` returns PNG exports and explicit geometry,
+clipping, overlap, text, linkage, alias and disposable resize findings. Native
+visual inspection remains separate from these automated checks.
 
 The generated development plugin is at `plugin/manifest.json`. Its permitted
 network list is `none`; it does not contact localhost or a remote service. It
@@ -44,6 +54,8 @@ NODE_PATH=/tmp/airdata-v1-tooling/node_modules \
   node packages/design-system/scripts/build-figma-screen-composer.js
 /tmp/airdata-v1-tooling/node_modules/.bin/tsc \
   packages/design-system/figma/screens/compose-screens.ts \
+  packages/design-system/figma/screens/native-postflight.ts \
+  packages/design-system/figma/screens/screen-action.ts \
   --strict --noEmit --target ES2020 --lib ES2020 --skipLibCheck \
   --types /tmp/airdata-v1-tooling/node_modules/@figma/plugin-typings
 node packages/design-system/scripts/verify-airdata-recovery.js
@@ -56,8 +68,9 @@ The browser command additionally needs Playwright resolvable by Node (1.62.1 was
 available in this environment). The generated JS is checked into this branch
 so Figma execution does not require a local compiler. Host tests execute that
 exact artifact under mocks enforcing immutable-instance structure. Chromium tests
-exercise runner UI messaging only, with fixture responses. Neither renders the
-native screen composition or certifies the Figma document.
+exercise runner UI messaging only, with fixture responses. Host and browser test results do not certify the Figma document. The native
+postflight code exports native screens only when the action actually runs in
+Figma; no such execution occurred here.
 
 ## What composition exposed and what remains unverified
 

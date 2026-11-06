@@ -6,8 +6,9 @@
   "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "inheritedHostedPlugin": {
     "id": "58a39ca2-f4b9-4fe4-a952-1625a65914cd",
-    "version": "5d03c74618d4750f71d924e9b8a0ec60b5efdbf3",
-    "verifiedLiveInThisSession": false
+    "version": "f722891ff31aab1b53c4e5b8ddacff621f6df90e",
+    "verifiedLiveInThisSession": false,
+    "evidence": "User-supplied native repair report; updated backup not available locally"
   },
   "inheritedNativeQA": {
     "passed": 81,
@@ -34,17 +35,25 @@
     "liveFigmaFramesCreated": 0,
     "liveScreenIds": [],
     "nativeExecution": "blocked-no-callable-figma-or-desktop-tool",
-    "nativeLayoutQA": "not-run",
+    "nativeLayoutQA": "not-run-in-live-Figma",
     "masterMutation": "none-by-design-and-host-regression",
-    "reactScreens": "not-implemented"
+    "reactScreens": "not-implemented",
+    "action": "COMPOSE_SCREENS",
+    "pipeline": [
+      "read-only-preflight",
+      "scoped-import",
+      "native-postflight-with-PNG-export"
+    ],
+    "nativePostflightCode": "implemented; host negative checks reject unsolved mock geometry",
+    "visualReview": "pending-live-PNG-inspection"
   },
   "checks": {
     "recoveryIntegrity": "passed",
     "inputWiringHost": "passed",
     "configUIVM": "passed",
-    "composerStrictTypes": "passed",
-    "composerGeneratedCodeHost": "passed",
-    "composerBrowserUI": "passed-with-fixture-responses"
+    "composerStrictTypes": "passed-this-continuation",
+    "composerGeneratedCodeHost": "passed-this-continuation; synthetic geometry, not native QA",
+    "composerBrowserUI": "passed-this-continuation; fixture responses only"
   },
   "tooling": {
     "typescript": "5.6.2",
@@ -54,5 +63,18 @@
   },
   "merge": false,
   "publish": false,
-  "finalLock": false
+  "finalLock": false,
+  "continuationBase": "cc85eac6686016b2a064b38e005b14979317a004",
+  "inheritedMasterRecovery": {
+    "nodesScanned": 4468,
+    "sets": 23,
+    "variants": 241,
+    "paintDiscrepancies": 0,
+    "overlaps": 0,
+    "unresolvedAliases": 0,
+    "tolerance": 0.00196078431372549,
+    "idempotent": true,
+    "rerunHere": false,
+    "ownership": "Anti; core files untouched"
+  }
 }
