@@ -32,6 +32,8 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
     if (matches.length !== 1 || matches[0].type !== 'COMPONENT') throw Error('Ambiguous/missing variant: ' + JSON.stringify(fields));
     return matches[0];
   };
+  const protectedRoots: BaseNode[] = [...baselineSets, input, table, dates];
+  const protectedBefore = airdataScreenSnapshot(protectedRoots);
   const inputMaster = variant(input, { Size: 'md', State: 'default', Validation: 'default', Content: 'value' });
   const dateMaster = variant(dates, { Mode: 'single', State: 'default', Open: 'false' });
   const buttonMaster = variant(buttons, { Variant: 'primary', Size: 'md' });
@@ -61,15 +63,60 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
     for (const t of c.findAllWithCriteria({ types: ['TEXT'] }))
       for (const seg of t.getStyledTextSegments(['fontName'])) fonts.set(JSON.stringify(seg.fontName), seg.fontName);
   for (const font of fonts.values()) await api.loadFontAsync(font);
+  const requireProperties = (n: ComponentNode | InstanceNode, names: string[]) => {
+    const defs = n.type === 'INSTANCE' ? n.componentProperties : {...(n.parent?.type === 'COMPONENT_SET' ? n.parent.componentPropertyDefinitions : {}), ...n.componentPropertyDefinitions};
+    for (const name of names) {
+      const keys = Object.keys(defs).filter(k => k.split('#')[0] === name);
+      if (keys.length !== 1) throw Error('Preflight missing property '+name+' on '+n.name);
+      if (defs[keys[0]].type !== (name.startsWith('Has') ? 'BOOLEAN' : 'TEXT')) throw Error('Preflight invalid property type '+name);
+    }
+  };
+  requireProperties(inputMaster,['LabelText','Value','HasLabel','HasHelperText','HasErrorMessage']);
+  requireProperties(buttonMaster,['Label']);
+  const dateField = dateMaster.children.find(n => n.name === 'Date value');
+  if (!dateField || dateField.type !== 'INSTANCE') throw Error('Preflight missing DatePicker Input');
+  requireProperties(dateField,['LabelText','Value']);
+  for (const master of tableMasters) for (const band of master.children) if (band.name === 'Header' || band.name.startsWith('Booking')) {
+    if (!('children' in band) || band.children.length !== 6) throw Error('Preflight invalid table structure');
+    if (band.type === 'INSTANCE' && band.name.startsWith('Booking')) {
+      const main = await band.getMainComponentAsync();
+      if (!main || main.parent?.type !== 'COMPONENT_SET') throw Error('Preflight missing row master');
+      for (const State of ['default','disabled']) variant(main.parent,{Density:'comfortable',State});
+    }
+    for (const cell of band.children.slice(1)) { if (cell.type !== 'INSTANCE') throw Error('Preflight invalid cell'); requireProperties(cell,['Text']); }
+  }
+  for (const role of roles) {
+    const value = token('Semantic / Color / '+role).resolveForConsumer(inputMaster);
+    if (value.resolvedType !== 'COLOR' || !value.value || typeof value.value !== 'object' || !('r' in value.value) || ![value.value.r,value.value.g,value.value.b].every(c=>Number.isFinite(c)&&c>=0&&c<=1)) throw Error('Unresolved color '+role);
+  }
+  const preflight = {passed:true,readOnly:true,documentWrites:0,baselineSets:20,baselineVariants:198,fontCount:fonts.size};
   const owner = 'airdata-v1-screen-composition-v1';
   const pages = api.root.children.filter(p => p.getPluginData('airdataScreenOwner') === owner);
   if (pages.length > 1) throw Error('Multiple owned screen pages; manual review required.');
   let page = pages[0];
+  if (page) await page.loadAsync();
+  const reusedRoots: FrameNode[] = [];
+  if (page) for (const scenario of spec.screens) for (const width of spec.widths) {
+    const key = scenario.key+':'+width;
+    const found = page.children.filter(n => n.getPluginData('airdataScreenKey') === key);
+    if (found.length && (found.length !== 1 || found[0].type !== 'FRAME' || found[0].getPluginData('airdataScreenStatus') !== 'complete')) throw Error('Partial/duplicate screen; preserve and review: '+key);
+    if (found[0]?.type === 'FRAME') reusedRoots.push(found[0]);
+  }
+  const reusedBefore = airdataScreenSnapshot(reusedRoots);
   const pageCreated = !page;
   if (!page) { page = api.createPage(); page.name = 'Airdata / Product Screens'; page.setPluginData('airdataScreenOwner', owner); }
   await api.setCurrentPageAsync(page);
   const created: FrameNode[] = [], reused: string[] = [];
-  const paint = (role: string) => api.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', token('Semantic / Color / ' + role));
+  // Only composer-created surfaces/text: seed resolved RGB and retain the alias.
+  // Core generators and repaired source masters are not rewritten.
+  const paint = (role: string, consumer: SceneNode): SolidPaint => {
+    const variable = token('Semantic / Color / '+role), resolved = variable.resolveForConsumer(consumer);
+    if (resolved.resolvedType !== 'COLOR' || !resolved.value || typeof resolved.value !== 'object' || !('r' in resolved.value)) throw Error('Unresolved paint '+role);
+    const value = resolved.value as RGBA;
+    const bound = api.variables.setBoundVariableForPaint({type:'SOLID',color:{r:value.r,g:value.g,b:value.b}},'color',variable);
+    if (bound.boundVariables?.color?.id !== variable.id) throw Error('Paint alias not retained: '+role);
+    return {...bound,color:{r:value.r,g:value.g,b:value.b},opacity:'a' in value ? value.a : 1};
+  };
   const spacing = (n: FrameNode, field: 'itemSpacing' | 'paddingTop' | 'paddingBottom' | 'paddingLeft' | 'paddingRight', value: number) => {
     n[field] = value; n.setBoundVariable(field, token('Primitive / Space / ' + value));
   };
@@ -81,19 +128,19 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
   };
   const text = async (parent: FrameNode, value: string, title = false) => {
     const n = api.createText(), s = title ? heading : body; parent.appendChild(n);
-    await n.setTextStyleIdAsync(s.id); n.characters = value; n.fills = [paint(title ? 'Text / Primary' : 'Text / Secondary')];
+    await n.setTextStyleIdAsync(s.id); n.characters = value; n.fills = [paint(title ? 'Text / Primary' : 'Text / Secondary', n)];
     n.textAutoResize = 'HEIGHT'; n.layoutAlign = 'STRETCH'; return n;
   };
   // Only new instances are overridden. Originals, designer edits and old pages are never traversed for writes.
   const makeInstance = (parent: FrameNode, master: ComponentNode, name: string) => {
-    const n = master.createInstance(); parent.appendChild(n); n.name = name; return n;
+    const n = master.createInstance(); parent.appendChild(n); n.name = name; n.setPluginData('airdataExpectedMain',master.id); return n;
   };
   const layoutTable = async (n: InstanceNode, width: number, scenario: AirdataScreenScenario, populated: boolean) => {
     const widths = [48, 120, width - 568, 144, 136, 120];
     n.resize(width, n.height); n.primaryAxisSizingMode = 'AUTO'; n.counterAxisSizingMode = 'FIXED';
     for (const band of n.children) {
       if (!('resize' in band)) continue;
-      band.resize(width, band.height);
+      band.resize(width, band.height); if ('layoutAlign' in band) band.layoutAlign = 'STRETCH';
       if (band.name !== 'Header' && !band.name.startsWith('Booking')) continue;
       if (!('children' in band) || band.children.length !== 6) throw Error('Unexpected table column structure.');
       const rowIndex = band.name === 'Header' ? -1 : Number(band.name.split(' ')[1]) - 1;
@@ -107,18 +154,18 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       band.resize(width, height);
       for (let col = 0; col < 6; col++) {
         const cell = band.children[col]; if (cell.type !== 'INSTANCE') throw Error('Expected linked table cell.');
-        cell.resize(widths[col], height);
+        cell.resize(widths[col], height); cell.layoutGrow = col === 2 ? 1 : 0;
         if (!col) continue;
         property(cell, 'Text', rowIndex < 0 ? scenario.headers[col - 1] : scenario.rows[rowIndex][col - 1]);
         for (const label of cell.findAllWithCriteria({ types: ['TEXT'] })) {
-          label.textAutoResize = 'HEIGHT'; label.resize(Math.max(24, widths[col] - 32), label.height);
+          label.textAutoResize = 'HEIGHT'; label.layoutGrow = 1; label.resize(Math.max(24, widths[col] - 32), label.height);
         }
       }
     }
     if (populated && n.children.filter(c => c.name.startsWith('Booking')).length !== 4) throw Error('Expected four linked rows.');
   };
   try {
-    for (const [screenIndex, scenario] of spec.screens.entries()) for (const [widthIndex, width] of spec.widths.entries()) {
+    for (const scenario of spec.screens) for (const width of spec.widths) {
       const key = scenario.key + ':' + width;
       const existing = page.children.filter(n => n.getPluginData('airdataScreenKey') === key);
       if (existing.length) {
@@ -127,11 +174,11 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       }
       const root = frame(scenario.title + ' / ' + width, width); created.push(root); page.appendChild(root);
       root.setPluginData('airdataScreenKey', key); root.setPluginData('airdataScreenStatus', 'building');
-      root.fills = [paint('Surface / Subtle')]; root.x = widthIndex * 1560; root.y = screenIndex * 2000;
+      root.fills = [paint('Surface / Subtle', root)];
       for (const field of ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'] as const) spacing(root, field, 32);
       const contentWidth = width - 64;
       await text(root, scenario.title, true); await text(root, scenario.subtitle);
-      const filters = frame('Filters / linked components', contentWidth, true); root.appendChild(filters);
+      const filters = frame('Filters / linked components', contentWidth, true); root.appendChild(filters); filters.layoutAlign = 'STRETCH';
       const search = makeInstance(filters, inputMaster, 'Search / wired Input');
       for (const [name, value] of Object.entries({ LabelText: scenario.searchLabel, Value: scenario.searchValue, HasLabel: true, HasHelperText: false, HasErrorMessage: false })) property(search, name, value);
       search.resize(contentWidth - 344, search.height); search.layoutGrow = 1;
@@ -144,12 +191,14 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       await text(root, scenario.summary);
       for (let i = 0; i < tableMasters.length; i++) {
         await text(root, ['Dữ liệu / nội dung dài', 'Trạng thái tải (thiết kế)', 'Không có kết quả (thiết kế)'][i]);
-        const n = makeInstance(root, tableMasters[i], ['Results / populated', 'Results / loading', 'Results / empty'][i]);
+        const n = makeInstance(root, tableMasters[i], ['Results / populated', 'Results / loading', 'Results / empty'][i]); n.layoutAlign = 'STRETCH';
         await layoutTable(n, contentWidth, scenario, i === 0);
       }
       await text(root, scenario.limitations);
       root.setPluginData('airdataScreenCheckpoint', spec.checkpoint);
       root.setPluginData('airdataScreenStatus', 'complete');
+      await new Promise<void>(resolve => setTimeout(resolve,0));
+      root.x = 0; root.y = Math.max(0,...page.children.filter(n=>n!==root).map(n=>n.y+n.height))+80;
     }
   } catch (error) {
     // Roll back only nodes created by this invocation; never delete user nodes.
@@ -158,8 +207,15 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
     throw error;
   }
   const all = [...created.map(n => n.id), ...reused];
+  const postflight = await auditAirdataScreens(api,[...created,...reusedRoots],
+    airdataScreenSnapshot(protectedRoots) === protectedBefore,airdataScreenSnapshot(reusedRoots) === reusedBefore);
+  // Postflight clones must also leave protected masters and reused screens untouched.
+  postflight.protectedUnchanged &&= airdataScreenSnapshot(protectedRoots) === protectedBefore;
+  postflight.reusedUnchanged &&= airdataScreenSnapshot(reusedRoots) === reusedBefore;
+  postflight.passed &&= postflight.protectedUnchanged && postflight.reusedUnchanged;
   if (created.length) { page.selection = created; api.viewport.scrollAndZoomIntoView(created); }
   return { pageId: page.id, screenIds: all, created: created.length, reused: reused.length,
-    evidence: 'Native composition code; requires live Figma execution and layout audit',
-    nativeQARun: false, productionParity: false, checkpoint: spec.checkpoint };
+    preflight,postflight,
+    evidence: 'Execution context must be recorded: host mocks are not native proof; inspect exported PNGs in a real Figma run',
+    productionParity: false, checkpoint: spec.checkpoint };
 }

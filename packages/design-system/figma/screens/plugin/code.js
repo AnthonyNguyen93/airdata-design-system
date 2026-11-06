@@ -28,6 +28,8 @@ async function composeAirdataScreens(api, spec) {
             throw Error('Ambiguous/missing variant: ' + JSON.stringify(fields));
         return matches[0];
     };
+    const protectedRoots = [...baselineSets, input, table, dates];
+    const protectedBefore = airdataScreenSnapshot(protectedRoots);
     const inputMaster = variant(input, { Size: 'md', State: 'default', Validation: 'default', Content: 'value' });
     const dateMaster = variant(dates, { Mode: 'single', State: 'default', Open: 'false' });
     const buttonMaster = variant(buttons, { Variant: 'primary', Size: 'md' });
@@ -66,11 +68,65 @@ async function composeAirdataScreens(api, spec) {
                 fonts.set(JSON.stringify(seg.fontName), seg.fontName);
     for (const font of fonts.values())
         await api.loadFontAsync(font);
+    const requireProperties = (n, names) => {
+        const defs = n.type === 'INSTANCE' ? n.componentProperties : { ...(n.parent?.type === 'COMPONENT_SET' ? n.parent.componentPropertyDefinitions : {}), ...n.componentPropertyDefinitions };
+        for (const name of names) {
+            const keys = Object.keys(defs).filter(k => k.split('#')[0] === name);
+            if (keys.length !== 1)
+                throw Error('Preflight missing property ' + name + ' on ' + n.name);
+            if (defs[keys[0]].type !== (name.startsWith('Has') ? 'BOOLEAN' : 'TEXT'))
+                throw Error('Preflight invalid property type ' + name);
+        }
+    };
+    requireProperties(inputMaster, ['LabelText', 'Value', 'HasLabel', 'HasHelperText', 'HasErrorMessage']);
+    requireProperties(buttonMaster, ['Label']);
+    const dateField = dateMaster.children.find(n => n.name === 'Date value');
+    if (!dateField || dateField.type !== 'INSTANCE')
+        throw Error('Preflight missing DatePicker Input');
+    requireProperties(dateField, ['LabelText', 'Value']);
+    for (const master of tableMasters)
+        for (const band of master.children)
+            if (band.name === 'Header' || band.name.startsWith('Booking')) {
+                if (!('children' in band) || band.children.length !== 6)
+                    throw Error('Preflight invalid table structure');
+                if (band.type === 'INSTANCE' && band.name.startsWith('Booking')) {
+                    const main = await band.getMainComponentAsync();
+                    if (!main || main.parent?.type !== 'COMPONENT_SET')
+                        throw Error('Preflight missing row master');
+                    for (const State of ['default', 'disabled'])
+                        variant(main.parent, { Density: 'comfortable', State });
+                }
+                for (const cell of band.children.slice(1)) {
+                    if (cell.type !== 'INSTANCE')
+                        throw Error('Preflight invalid cell');
+                    requireProperties(cell, ['Text']);
+                }
+            }
+    for (const role of roles) {
+        const value = token('Semantic / Color / ' + role).resolveForConsumer(inputMaster);
+        if (value.resolvedType !== 'COLOR' || !value.value || typeof value.value !== 'object' || !('r' in value.value) || ![value.value.r, value.value.g, value.value.b].every(c => Number.isFinite(c) && c >= 0 && c <= 1))
+            throw Error('Unresolved color ' + role);
+    }
+    const preflight = { passed: true, readOnly: true, documentWrites: 0, baselineSets: 20, baselineVariants: 198, fontCount: fonts.size };
     const owner = 'airdata-v1-screen-composition-v1';
     const pages = api.root.children.filter(p => p.getPluginData('airdataScreenOwner') === owner);
     if (pages.length > 1)
         throw Error('Multiple owned screen pages; manual review required.');
     let page = pages[0];
+    if (page)
+        await page.loadAsync();
+    const reusedRoots = [];
+    if (page)
+        for (const scenario of spec.screens)
+            for (const width of spec.widths) {
+                const key = scenario.key + ':' + width;
+                const found = page.children.filter(n => n.getPluginData('airdataScreenKey') === key);
+                if (found.length && (found.length !== 1 || found[0].type !== 'FRAME' || found[0].getPluginData('airdataScreenStatus') !== 'complete'))
+                    throw Error('Partial/duplicate screen; preserve and review: ' + key);
+                if (found[0]?.type === 'FRAME')
+                    reusedRoots.push(found[0]);
+            }
+    const reusedBefore = airdataScreenSnapshot(reusedRoots);
     const pageCreated = !page;
     if (!page) {
         page = api.createPage();
@@ -79,7 +135,18 @@ async function composeAirdataScreens(api, spec) {
     }
     await api.setCurrentPageAsync(page);
     const created = [], reused = [];
-    const paint = (role) => api.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', token('Semantic / Color / ' + role));
+    // Only composer-created surfaces/text: seed resolved RGB and retain the alias.
+    // Core generators and repaired source masters are not rewritten.
+    const paint = (role, consumer) => {
+        const variable = token('Semantic / Color / ' + role), resolved = variable.resolveForConsumer(consumer);
+        if (resolved.resolvedType !== 'COLOR' || !resolved.value || typeof resolved.value !== 'object' || !('r' in resolved.value))
+            throw Error('Unresolved paint ' + role);
+        const value = resolved.value;
+        const bound = api.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: value.r, g: value.g, b: value.b } }, 'color', variable);
+        if (bound.boundVariables?.color?.id !== variable.id)
+            throw Error('Paint alias not retained: ' + role);
+        return { ...bound, color: { r: value.r, g: value.g, b: value.b }, opacity: 'a' in value ? value.a : 1 };
+    };
     const spacing = (n, field, value) => {
         n[field] = value;
         n.setBoundVariable(field, token('Primitive / Space / ' + value));
@@ -101,7 +168,7 @@ async function composeAirdataScreens(api, spec) {
         parent.appendChild(n);
         await n.setTextStyleIdAsync(s.id);
         n.characters = value;
-        n.fills = [paint(title ? 'Text / Primary' : 'Text / Secondary')];
+        n.fills = [paint(title ? 'Text / Primary' : 'Text / Secondary', n)];
         n.textAutoResize = 'HEIGHT';
         n.layoutAlign = 'STRETCH';
         return n;
@@ -111,6 +178,7 @@ async function composeAirdataScreens(api, spec) {
         const n = master.createInstance();
         parent.appendChild(n);
         n.name = name;
+        n.setPluginData('airdataExpectedMain', master.id);
         return n;
     };
     const layoutTable = async (n, width, scenario, populated) => {
@@ -122,6 +190,8 @@ async function composeAirdataScreens(api, spec) {
             if (!('resize' in band))
                 continue;
             band.resize(width, band.height);
+            if ('layoutAlign' in band)
+                band.layoutAlign = 'STRETCH';
             if (band.name !== 'Header' && !band.name.startsWith('Booking'))
                 continue;
             if (!('children' in band) || band.children.length !== 6)
@@ -142,11 +212,13 @@ async function composeAirdataScreens(api, spec) {
                 if (cell.type !== 'INSTANCE')
                     throw Error('Expected linked table cell.');
                 cell.resize(widths[col], height);
+                cell.layoutGrow = col === 2 ? 1 : 0;
                 if (!col)
                     continue;
                 property(cell, 'Text', rowIndex < 0 ? scenario.headers[col - 1] : scenario.rows[rowIndex][col - 1]);
                 for (const label of cell.findAllWithCriteria({ types: ['TEXT'] })) {
                     label.textAutoResize = 'HEIGHT';
+                    label.layoutGrow = 1;
                     label.resize(Math.max(24, widths[col] - 32), label.height);
                 }
             }
@@ -155,8 +227,8 @@ async function composeAirdataScreens(api, spec) {
             throw Error('Expected four linked rows.');
     };
     try {
-        for (const [screenIndex, scenario] of spec.screens.entries())
-            for (const [widthIndex, width] of spec.widths.entries()) {
+        for (const scenario of spec.screens)
+            for (const width of spec.widths) {
                 const key = scenario.key + ':' + width;
                 const existing = page.children.filter(n => n.getPluginData('airdataScreenKey') === key);
                 if (existing.length) {
@@ -170,9 +242,7 @@ async function composeAirdataScreens(api, spec) {
                 page.appendChild(root);
                 root.setPluginData('airdataScreenKey', key);
                 root.setPluginData('airdataScreenStatus', 'building');
-                root.fills = [paint('Surface / Subtle')];
-                root.x = widthIndex * 1560;
-                root.y = screenIndex * 2000;
+                root.fills = [paint('Surface / Subtle', root)];
                 for (const field of ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'])
                     spacing(root, field, 32);
                 const contentWidth = width - 64;
@@ -180,6 +250,7 @@ async function composeAirdataScreens(api, spec) {
                 await text(root, scenario.subtitle);
                 const filters = frame('Filters / linked components', contentWidth, true);
                 root.appendChild(filters);
+                filters.layoutAlign = 'STRETCH';
                 const search = makeInstance(filters, inputMaster, 'Search / wired Input');
                 for (const [name, value] of Object.entries({ LabelText: scenario.searchLabel, Value: scenario.searchValue, HasLabel: true, HasHelperText: false, HasErrorMessage: false }))
                     property(search, name, value);
@@ -199,11 +270,15 @@ async function composeAirdataScreens(api, spec) {
                 for (let i = 0; i < tableMasters.length; i++) {
                     await text(root, ['Dữ liệu / nội dung dài', 'Trạng thái tải (thiết kế)', 'Không có kết quả (thiết kế)'][i]);
                     const n = makeInstance(root, tableMasters[i], ['Results / populated', 'Results / loading', 'Results / empty'][i]);
+                    n.layoutAlign = 'STRETCH';
                     await layoutTable(n, contentWidth, scenario, i === 0);
                 }
                 await text(root, scenario.limitations);
                 root.setPluginData('airdataScreenCheckpoint', spec.checkpoint);
                 root.setPluginData('airdataScreenStatus', 'complete');
+                await new Promise(resolve => setTimeout(resolve, 0));
+                root.x = 0;
+                root.y = Math.max(0, ...page.children.filter(n => n !== root).map(n => n.y + n.height)) + 80;
             }
     }
     catch (error) {
@@ -216,23 +291,230 @@ async function composeAirdataScreens(api, spec) {
         throw error;
     }
     const all = [...created.map(n => n.id), ...reused];
+    const postflight = await auditAirdataScreens(api, [...created, ...reusedRoots], airdataScreenSnapshot(protectedRoots) === protectedBefore, airdataScreenSnapshot(reusedRoots) === reusedBefore);
+    // Postflight clones must also leave protected masters and reused screens untouched.
+    postflight.protectedUnchanged && (postflight.protectedUnchanged = airdataScreenSnapshot(protectedRoots) === protectedBefore);
+    postflight.reusedUnchanged && (postflight.reusedUnchanged = airdataScreenSnapshot(reusedRoots) === reusedBefore);
+    postflight.passed && (postflight.passed = postflight.protectedUnchanged && postflight.reusedUnchanged);
     if (created.length) {
         page.selection = created;
         api.viewport.scrollAndZoomIntoView(created);
     }
     return { pageId: page.id, screenIds: all, created: created.length, reused: reused.length,
-        evidence: 'Native composition code; requires live Figma execution and layout audit',
-        nativeQARun: false, productionParity: false, checkpoint: spec.checkpoint };
+        preflight, postflight,
+        evidence: 'Execution context must be recorded: host mocks are not native proof; inspect exported PNGs in a real Figma run',
+        productionParity: false, checkpoint: spec.checkpoint };
+}
+function airdataScreenSnapshot(roots) {
+    const nodes = [];
+    const walk = (n) => {
+        const row = { id: n.id, name: n.name, type: n.type };
+        for (const key of ['x', 'y', 'width', 'height', 'fills', 'strokes', 'boundVariables', 'characters', 'fontName', 'fontSize', 'textStyleId',
+            'componentPropertyReferences', 'componentPropertyDefinitions', 'componentProperties', 'layoutMode', 'layoutAlign', 'layoutGrow',
+            'primaryAxisSizingMode', 'counterAxisSizingMode', 'visible', 'opacity', 'clipsContent', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'])
+            if (key in n)
+                row[key] = n[key];
+        if ('getPluginDataKeys' in n)
+            row.pluginData = n.getPluginDataKeys().sort().map(k => [k, n.getPluginData(k)]);
+        nodes.push(row);
+        if ('children' in n)
+            for (const child of n.children)
+                walk(child);
+    };
+    roots.forEach(walk);
+    return JSON.stringify(nodes);
+}
+async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchanged) {
+    const localVariables = await api.variables.getLocalVariablesAsync();
+    const issues = [], screenshots = [];
+    const resizeProbes = [];
+    const add = (check, n, detail) => issues.push({ check, nodeId: n.id, detail });
+    const box = (n) => n.absoluteBoundingBox;
+    const intersects = (a, b) => Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > .5 && Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > .5;
+    const outside = (a, b) => a.x < b.x - .5 || a.y < b.y - .5 || a.x + a.width > b.x + b.width + .5 || a.y + a.height > b.y + b.height + .5;
+    const visible = (n, root) => {
+        let current = n;
+        while (current && current !== root.parent) {
+            if ('visible' in current && !current.visible)
+                return false;
+            current = current.parent;
+        }
+        return true;
+    };
+    const ownPaintNodes = (n) => n.type === 'INSTANCE' || !n.visible ? [] : [n, ...('children' in n ? n.children.flatMap(c => ownPaintNodes(c)) : [])];
+    const walk = (n) => [n, ...('children' in n && n.visible ? n.children.flatMap(c => walk(c)) : [])];
+    const validateWidth = (root, expected) => {
+        if (Math.abs(root.width - expected) > .5)
+            add('screen-width', root, `Expected ${expected}, got ${root.width}`);
+        for (const n of root.children) {
+            if ('width' in n && n.width > expected - 64 + .5)
+                add('responsive-width', n, `Content ${n.width} exceeds ${expected - 64}`);
+            if (n.type === 'INSTANCE' && n.name.startsWith('Results /')) {
+                if (Math.abs(n.width - (expected - 64)) > .5)
+                    add('table-stretch', n, `Expected ${expected - 64}, got ${n.width}`);
+                for (const band of n.children)
+                    if ('children' in band && (band.name === 'Header' || band.name.startsWith('Booking'))) {
+                        const sum = band.children.reduce((s, c) => s + c.width, 0);
+                        if (Math.abs(sum - n.width) > .5)
+                            add('column-widths', band, `${sum} does not fill table ${n.width}`);
+                    }
+            }
+        }
+    };
+    for (const root of roots) {
+        const expected = Number(root.getPluginData('airdataScreenKey').split(':')[1]);
+        validateWidth(root, expected);
+        const nodes = walk(root), rb = box(root);
+        // Read-only paint checks on composer surfaces/text, excluding INSTANCE trees.
+        for (const n of ownPaintNodes(root))
+            for (const field of ['fills', 'strokes']) {
+                if (!(field in n))
+                    continue;
+                const paints = n[field];
+                if (!Array.isArray(paints))
+                    continue;
+                for (const paint of paints)
+                    if (paint.type === 'SOLID' && paint.boundVariables?.color) {
+                        const variable = localVariables.find(v => v.id === paint.boundVariables.color.id);
+                        if (!variable) {
+                            add('paint-alias', n, 'Unresolved ' + field + ' alias');
+                            continue;
+                        }
+                        const resolved = variable.resolveForConsumer(n), value = resolved.value;
+                        if (resolved.resolvedType !== 'COLOR' || !value || typeof value !== 'object' || !('r' in value))
+                            add('paint-alias', n, 'Non-color ' + variable.name);
+                        else if (Math.max(...['r', 'g', 'b'].map(c => Math.abs(paint.color[c] - value[c]))) > 1 / 510)
+                            add('paint-fallback', n, field + ' differs from resolved color; no repair applied');
+                    }
+            }
+        if (!rb || rb.width <= 0 || rb.height <= 0)
+            add('geometry-unavailable', root, 'Native screen bounds missing');
+        for (const n of nodes) {
+            if (!visible(n, root))
+                continue;
+            const rect = box(n);
+            if (!rect) {
+                add('geometry-unavailable', n, 'Native bounds missing');
+                continue;
+            }
+            if (rb && n !== root && outside(rect, rb))
+                add('screen-overflow', n, 'Visible content outside screen');
+            let parent = n.parent;
+            while (parent && parent !== root.parent) {
+                if ('clipsContent' in parent && parent.clipsContent && 'absoluteBoundingBox' in parent) {
+                    const pb = parent.absoluteBoundingBox;
+                    if (pb && outside(rect, pb))
+                        add('clipping', n, 'Clipped by ' + parent.id);
+                }
+                parent = parent.parent;
+            }
+            if (n.type === 'INSTANCE') {
+                const master = await n.getMainComponentAsync();
+                if (!master)
+                    add('mainComponent', n, 'Missing linked master');
+                const expectedMain = n.getPluginData('airdataExpectedMain');
+                if (master && expectedMain && master.id !== expectedMain)
+                    add('mainComponent', n, 'Changed master: ' + master.id);
+            }
+            if (n.type === 'TEXT') {
+                const parentBox = n.parent && 'absoluteBoundingBox' in n.parent ? n.parent.absoluteBoundingBox : null;
+                if (parentBox && outside(rect, parentBox))
+                    add('text-overflow', n, 'Text exceeds its containing layer');
+                if (!n.textStyleId || n.textStyleId === api.mixed)
+                    add('text-style', n, 'Missing/mixed Airdata text style');
+                for (const seg of n.getStyledTextSegments(['fontName']))
+                    if (seg.fontName.family !== 'Segoe UI')
+                        add('font', n, seg.fontName.family);
+                if (n.hasMissingFont)
+                    add('font', n, 'Missing installed font');
+                // HEIGHT wrapping is used on new cells; no truncation is accepted as long-text proof.
+                if (n.textTruncation === 'ENDING')
+                    add('text-truncation', n, 'Ellipsis requires visual review');
+            }
+        }
+        // Direct stacked siblings must not overlap. Nested icon/text compositions are intentional.
+        for (const container of [root, ...root.children.filter((n) => n.type === 'FRAME' && ['Filters / linked components', 'Actions / linked Button'].includes(n.name))]) {
+            const children = container.children.filter(n => n.visible);
+            for (let i = 0; i < children.length; i++)
+                for (let j = i + 1; j < children.length; j++) {
+                    const a = box(children[i]), b = box(children[j]);
+                    if (a && b && intersects(a, b))
+                        add('sibling-overlap', children[j], children[i].id);
+                }
+        }
+        // This mutates only a disposable clone; actual screen overrides are never resized/reset.
+        let probe;
+        const targetWidth = expected === 1440 ? 1024 : 1440;
+        try {
+            probe = root.clone();
+            probe.name = 'Temporary / resize QA';
+            probe.visible = false;
+            probe.resize(targetWidth, probe.height);
+            await new Promise(resolve => setTimeout(resolve, 0));
+            const count = issues.length;
+            validateWidth(probe, targetWidth);
+            if (issues.length > count)
+                add('resize-probe', root, `Native resize to ${targetWidth} requires review`);
+        }
+        catch (error) {
+            add('resize-probe', root, String(error));
+        }
+        finally {
+            if (probe && !probe.removed)
+                probe.remove();
+            resizeProbes.push({ screenId: root.id, targetWidth, removed: !probe || probe.removed });
+        }
+        try {
+            const png = await root.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1 } });
+            if (png.length < 8 || png[0] !== 137 || png[1] !== 80 || png[2] !== 78 || png[3] !== 71)
+                throw Error('PNG export did not return PNG bytes');
+            screenshots.push({ nodeId: root.id, name: root.name, pngBase64: api.base64Encode(png) });
+        }
+        catch (error) {
+            add('screenshot-export', root, String(error));
+        }
+    }
+    for (let i = 0; i < roots.length; i++)
+        for (let j = i + 1; j < roots.length; j++) {
+            const a = box(roots[i]), b = box(roots[j]);
+            if (a && b && intersects(a, b))
+                add('screen-overlap', roots[j], roots[i].id);
+        }
+    if (!protectedUnchanged && roots[0])
+        add('protected-sources', roots[0], 'Protected master snapshot changed');
+    if (!reusedUnchanged && roots[0])
+        add('preservation', roots[0], 'Reused screen snapshot changed');
+    return { scope: 'screen geometry, clipping, text, linkage, disposable resize, PNG exports; not full library QA',
+        executed: true, passed: issues.length === 0, issues, screenshots, resizeProbes,
+        protectedUnchanged, reusedUnchanged, visualReview: 'pending-human-or-capable-agent-inspection-of-exported-PNGs' };
+}
+/* Append this action to the hosted builder without replacing its existing actions. */
+function installAirdataScreenAction(api, spec) {
+    const previous = api.ui.onmessage;
+    let busy = false;
+    api.ui.onmessage = async (message, props) => {
+        if (message.type !== 'COMPOSE_SCREENS') {
+            if (previous)
+                await previous(message, props);
+            return;
+        }
+        if (busy)
+            return;
+        busy = true;
+        try {
+            api.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: 'read-only-preflight' });
+            const result = await composeAirdataScreens(api, spec);
+            api.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result });
+        }
+        catch (error) {
+            api.ui.postMessage({ type: 'ERROR', action: 'COMPOSE_SCREENS', message: String(error) });
+        }
+        finally {
+            busy = false;
+        }
+    };
 }
 
-const AIRDATA_SCREEN_SPEC = {"schemaVersion":1,"fileKey":"MMpjP9AnveDuv43uqRxMsQ","checkpoint":"5d03c74618d4750f71d924e9b8a0ec60b5efdbf3","widths":[1440,1024],"screens":[{"key":"booking","title":"Quản lý đặt chỗ & vé máy bay","subtitle":"Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ","searchLabel":"Mã đặt chỗ / hành khách","searchValue":"AD26HN · Nguyễn Thị Minh Anh","dateLabel":"Ngày khởi hành","dateValue":"06/11/2026","primaryAction":"Tạo đặt chỗ","summary":"4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy","headers":["Mã đặt chỗ","Hành khách / hành trình","Khởi hành","Trạng thái","Tổng tiền"],"rows":[["AD26HN","Nguyễn Thị Minh Anh · HAN → SGN · VN 216","06/11 · 08:30","Đã xuất vé","2.450.000 ₫"],["AD26DN","Trần Hoàng Long · HAN → DAD · VJ 503","06/11 · 09:15","Đã xuất vé","1.280.000 ₫"],["AD26PQ","Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203","06/11 · 10:45","Chờ xuất vé","1.950.000 ₫"],["AD26CX","Lê Quốc Bảo · SGN → CXR · VN 725","06/11 · 12:10","Đã hủy","1.650.000 ₫"]],"limitations":"Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.","disabledRows":[3]},{"key":"accounting","title":"Quản lý hóa đơn & kế toán","subtitle":"Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật","searchLabel":"Số hóa đơn / khách hàng","searchValue":"HD-2026 · Công ty Du lịch Hàng không","dateLabel":"Ngày hạch toán","dateValue":"06/11/2026","primaryAction":"Lập hóa đơn","summary":"4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫","headers":["Số hóa đơn","Khách hàng / diễn giải","Hạn thanh toán","Trạng thái","Còn phải thu"],"rows":[["HD-00126","Công ty Du lịch Hàng không · Vé AD26HN","06/11/2026","Đã thanh toán","0 ₫"],["HD-00127","Trần Hoàng Long · Vé AD26DN","08/11/2026","Đã thanh toán","0 ₫"],["HD-00128","Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11","05/11/2026","Quá hạn","1.950.000 ₫"],["HD-00129","Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ","12/11/2026","Chưa thanh toán","1.650.000 ₫"]],"limitations":"Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.","disabledRows":[]}]};
+const AIRDATA_SCREEN_SPEC = {"schemaVersion":1,"fileKey":"MMpjP9AnveDuv43uqRxMsQ","checkpoint":"f722891ff31aab1b53c4e5b8ddacff621f6df90e","widths":[1440,1024],"screens":[{"key":"booking","title":"Quản lý đặt chỗ & vé máy bay","subtitle":"Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ","searchLabel":"Mã đặt chỗ / hành khách","searchValue":"AD26HN · Nguyễn Thị Minh Anh","dateLabel":"Ngày khởi hành","dateValue":"06/11/2026","primaryAction":"Tạo đặt chỗ","summary":"4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy","headers":["Mã đặt chỗ","Hành khách / hành trình","Khởi hành","Trạng thái","Tổng tiền"],"rows":[["AD26HN","Nguyễn Thị Minh Anh · HAN → SGN · VN 216","06/11 · 08:30","Đã xuất vé","2.450.000 ₫"],["AD26DN","Trần Hoàng Long · HAN → DAD · VJ 503","06/11 · 09:15","Đã xuất vé","1.280.000 ₫"],["AD26PQ","Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203","06/11 · 10:45","Chờ xuất vé","1.950.000 ₫"],["AD26CX","Lê Quốc Bảo · SGN → CXR · VN 725","06/11 · 12:10","Đã hủy","1.650.000 ₫"]],"limitations":"Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.","disabledRows":[3]},{"key":"accounting","title":"Quản lý hóa đơn & kế toán","subtitle":"Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật","searchLabel":"Số hóa đơn / khách hàng","searchValue":"HD-2026 · Công ty Du lịch Hàng không","dateLabel":"Ngày hạch toán","dateValue":"06/11/2026","primaryAction":"Lập hóa đơn","summary":"4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫","headers":["Số hóa đơn","Khách hàng / diễn giải","Hạn thanh toán","Trạng thái","Còn phải thu"],"rows":[["HD-00126","Công ty Du lịch Hàng không · Vé AD26HN","06/11/2026","Đã thanh toán","0 ₫"],["HD-00127","Trần Hoàng Long · Vé AD26DN","08/11/2026","Đã thanh toán","0 ₫"],["HD-00128","Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11","05/11/2026","Quá hạn","1.950.000 ₫"],["HD-00129","Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ","12/11/2026","Chưa thanh toán","1.650.000 ₫"]],"limitations":"Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.","disabledRows":[]}]};
 figma.showUI(__html__, { width: 460, height: 420 });
-let airdataScreenBusy = false;
-figma.ui.onmessage = async message => {
-  if (message.type !== 'COMPOSE_SCREENS' || airdataScreenBusy) return;
-  airdataScreenBusy = true;
-  try { const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
-    figma.ui.postMessage({type:'RESULT', ...result});
-  } catch (error) { figma.ui.postMessage({type:'ERROR', message:String(error)}); }
-  finally { airdataScreenBusy = false; }
-};
+installAirdataScreenAction(figma,AIRDATA_SCREEN_SPEC);

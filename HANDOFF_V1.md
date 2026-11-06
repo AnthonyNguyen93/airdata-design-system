@@ -52,3 +52,20 @@ ant-*.json only for a specific missing detail. Do not rerun broad Ant inventory
 or replace preserved Git UI tests with older ZIP versions. Keep separate
 source/host/browser evidence from future native canvas evidence and append
 actual created screen IDs and layout findings only after live execution.
+
+## Screen-owner continuation after reported native master recovery
+
+Continue from `cc85eac6686016b2a064b38e005b14979317a004`. See
+`packages/design-system/figma/screens/ANTI_HANDOFF.md` for the compact integration
+handoff and actual evidence. The user reports repaired native masters at hosted
+version `f722891ff31aab1b53c4e5b8ddacff621f6df90e`, with zero paint discrepancies
+and overlaps; this is inherited evidence, not rerun here. Anti owns generator /
+paint / layout recovery. No files in that ownership were changed.
+
+The screen-owned action now includes read-only preflight, scoped import, native
+postflight (geometry, clipping, text, mainComponent, disposable resize, snapshot
+preservation) and PNG/report export. Strict TypeScript, generated-code host tests
+and Chromium UI tests passed. No callable Figma execution tool was available;
+zero canvas screens or native PNGs were created in this continuation. The backup
+native-recovery instructions were not available locally. Native visual checks,
+responsive behavior and the two business screens' acceptance remain pending.

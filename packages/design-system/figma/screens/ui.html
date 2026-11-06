@@ -3,14 +3,21 @@
 body{font-family:'Segoe UI',sans-serif;margin:20px;line-height:1.5;color:#0f172a;background:#f8fafc}
 button{font:inherit;padding:10px 16px;color:white;background:#16610e;border:0;border-radius:8px;cursor:pointer}
 button:disabled{opacity:.5;cursor:wait}button:focus-visible{outline:2px solid #16610e;outline-offset:3px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}img{max-width:100%;height:auto}a{color:#16610e}figure{margin:16px 0}
 </style></head><body><h2>Airdata · Hai màn hình nghiệp vụ</h2>
 <p>Đặt chỗ/vé và hóa đơn/kế toán, ở 1440/1024px. Dùng instance hiện có; không thay master, baseline hoặc nội dung designer.</p>
-<p>Chạy lại giữ nguyên màn hình đã tạo và các sửa tay. Đây là thiết kế; chưa có API nghiệp vụ. Cần QA native sau khi ráp.</p>
-<button id="compose">Ráp hai màn hình</button><pre id="status" role="status" aria-live="polite">Chưa chạy trong Figma.</pre>
+<p>Một lượt: kiểm tra chỉ đọc → ráp màn hình do runner quản lý → kiểm tra geometry/linkage, resize trên bản sao tạm và xuất PNG. Chạy lại giữ nguyên sửa tay; đây chưa phải ứng dụng nghiệp vụ.</p>
+<button id="compose">Kiểm tra & ráp hai màn hình</button><pre id="status" role="status" aria-live="polite">Chưa chạy trong Figma.</pre><div id="artifacts"></div>
 <script>
-const button=document.getElementById('compose'),status=document.getElementById('status');
-button.onclick=()=>{button.disabled=true;status.textContent='Đang kiểm tra prerequisite và ráp instance...';parent.postMessage({pluginMessage:{type:'COMPOSE_SCREENS'}},'*');};
-window.onmessage=({data})=>{const r=data.pluginMessage;if(!r||!['RESULT','ERROR'].includes(r.type))return;button.disabled=false;
-status.textContent=r.type==='ERROR'?'Chưa hoàn tất: '+r.message:JSON.stringify(r,null,2)+'\nĐã ráp thiết kế; chưa nghiệm thu native layout hoặc production parity.';};
+const button=document.getElementById('compose'),status=document.getElementById('status'),artifacts=document.getElementById('artifacts');
+button.onclick=()=>{button.disabled=true;artifacts.replaceChildren();status.textContent='Preflight chỉ đọc...';parent.postMessage({pluginMessage:{type:'COMPOSE_SCREENS'}},'*');};
+window.onmessage=({data})=>{
+ const r=data.pluginMessage;if(!r||r.action!=='COMPOSE_SCREENS')return;
+ if(r.type==='PROGRESS'){status.textContent=r.phase;return;}if(!['RESULT','ERROR'].includes(r.type))return;
+ button.disabled=false;if(r.type==='ERROR'){status.textContent='Chưa hoàn tất: '+r.message;return;}
+ const {screenshots=[],...audit}=r.postflight||{};
+ status.textContent=(audit.passed?'Geometry/linkage: đạt các kiểm tra tự động.':'Cần rà soát kết quả postflight.')+'\n'+JSON.stringify({...r,postflight:audit},null,2)+'\nPNG cần kiểm tra trực quan; chưa nghiệm thu toàn bộ thư viện hoặc production parity.';
+ const report=document.createElement('a');report.textContent='Lưu báo cáo của lượt chạy';report.download='airdata-screens-result.json';report.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(r,null,2));artifacts.appendChild(report);
+ for(const shot of screenshots){const figure=document.createElement('figure'),link=document.createElement('a'),image=document.createElement('img');link.textContent=shot.name;link.download='airdata-screen-'+shot.nodeId.replace(/[^\w-]/g,'-')+'.png';link.href='data:image/png;base64,'+shot.pngBase64;image.src=link.href;image.alt=shot.name;figure.append(link,image);artifacts.appendChild(figure);}
+};
 </script></body></html>
