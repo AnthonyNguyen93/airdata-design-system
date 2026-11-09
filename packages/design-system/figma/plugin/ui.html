@@ -129,6 +129,7 @@
     /* Navigation Tabs */
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       background: var(--color-surface);
       border-bottom: 1px solid var(--color-border);
       padding: 0 16px;
@@ -1389,13 +1390,6 @@
         if (btnDataDryRun) btnDataDryRun.disabled = false;
         if (btnDataImport) btnDataImport.disabled = false;
         if (btnDataAudit) btnDataAudit.disabled = false;
-        if (btnAdvAudit) btnAdvAudit.disabled = false;
-        const btnNavDryRun = document.getElementById('btnNavDryRun');
-        const btnNavImport = document.getElementById('btnNavImport');
-        const btnNavAudit = document.getElementById('btnNavAudit');
-        if (btnNavDryRun) btnNavDryRun.disabled = false;
-        if (btnNavImport) btnNavImport.disabled = false;
-        if (btnNavAudit) btnNavAudit.disabled = false;
         const compCallout = document.getElementById('compPreflightCallout');
         if (compCallout) {
           compCallout.className = 'callout error';
@@ -1951,3 +1945,4 @@
   </script>
 </body>
 </html>
+
