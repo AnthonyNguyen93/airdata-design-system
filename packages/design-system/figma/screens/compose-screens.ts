@@ -178,7 +178,7 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
             const cell = band.children[col];
             if ('layoutSizingHorizontal' in cell) (cell as unknown as Record<string, unknown>).layoutSizingHorizontal = col === 2 ? 'FILL' : 'FIXED';
             if ('layoutGrow' in cell) cell.layoutGrow = col === 2 ? 1 : 0;
-            if ('resize' in cell) cell.resize(widths[col], height);
+            cell.resize(widths[col], height);
             if ('resizeWithoutConstraints' in cell) {
               try { (cell as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(widths[col], height); } catch (_) {}
             }
@@ -256,36 +256,65 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
 
         // In-place layout repair for existing frames (e.g. from previous runs)
         const populatedTable = root.children.find(n => n.name === 'Results / populated');
-        const needsLayoutUpdate = populatedTable && populatedTable.type === 'INSTANCE' && (
+        const filters = root.children.find(n => n.name === 'Filters / linked components') as FrameNode | undefined;
+        const search = filters?.children.find(n => n.name.startsWith('Search')) as InstanceNode | undefined;
+        const box = search?.children.find(n => n.type === 'FRAME' && n.name === 'InputBox') as FrameNode | undefined;
+        const valText = box?.children.find(n => n.type === 'TEXT') as TextNode | undefined;
+
+        // Check if search text was bugged to single char or textAutoResize was set to NONE
+        const searchNeedsFix = Boolean(valText && (valText.textAutoResize !== 'WIDTH_AND_HEIGHT' || valText.characters === 'A' || valText.characters === 'H'));
+
+        let tableInterior = contentWidth;
+        if (populatedTable && populatedTable.type === 'INSTANCE') {
+          let sL = 0, sR = 0;
+          if (populatedTable.strokes && populatedTable.strokes.length > 0) {
+            if ('strokeLeftWeight' in populatedTable && typeof populatedTable.strokeLeftWeight === 'number') sL = populatedTable.strokeLeftWeight;
+            else if ('strokeWeight' in populatedTable && typeof populatedTable.strokeWeight === 'number') sL = populatedTable.strokeWeight;
+            if ('strokeRightWeight' in populatedTable && typeof populatedTable.strokeRightWeight === 'number') sR = populatedTable.strokeRightWeight;
+            else if ('strokeWeight' in populatedTable && typeof populatedTable.strokeWeight === 'number') sR = populatedTable.strokeWeight;
+          }
+          const pL = 'paddingLeft' in populatedTable && typeof populatedTable.paddingLeft === 'number' ? populatedTable.paddingLeft : 0;
+          const pR = 'paddingRight' in populatedTable && typeof populatedTable.paddingRight === 'number' ? populatedTable.paddingRight : 0;
+          tableInterior = populatedTable.width - sL - sR - pL - pR;
+        }
+
+        const needsLayoutUpdate = searchNeedsFix || Boolean(populatedTable && populatedTable.type === 'INSTANCE' && (
           Math.abs(populatedTable.width - contentWidth) > 0.5 ||
-          populatedTable.children.some(b => 'children' in b && (b.name === 'Header' || b.name.startsWith('Booking')) && Math.abs(b.children.reduce((s, c) => s + c.width, 0) - contentWidth) > 0.5)
-        );
+          populatedTable.children.some(b => 'children' in b && (b.name === 'Header' || b.name.startsWith('Booking')) && Math.abs(b.children.reduce((s, c) => s + c.width, 0) - tableInterior) > 0.5)
+        ));
 
         if (needsLayoutUpdate) {
           // 1. Actions stretch
           const actions = root.children.find(n => n.name === 'Actions / linked Button');
           if (actions && 'layoutAlign' in actions) (actions as FrameNode).layoutAlign = 'STRETCH';
 
-          // 2. Filters / search stretch
-          const filters = root.children.find(n => n.name === 'Filters / linked components');
-          if (filters && 'layoutAlign' in filters) (filters as FrameNode).layoutAlign = 'STRETCH';
-          const search = filters && 'children' in filters && (filters as FrameNode).children.find(n => n.name.startsWith('Search'));
+          // 2. Filters / search stretch and input value repair
+          if (filters && 'layoutAlign' in filters) filters.layoutAlign = 'STRETCH';
           if (search && search.type === 'INSTANCE') {
             search.resize(contentWidth - 344, search.height);
             search.layoutGrow = 1;
             if ('layoutAlign' in search) search.layoutAlign = 'STRETCH';
             if ('layoutSizingHorizontal' in search) (search as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
-            const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
-            if (box && 'resize' in box) {
-              box.resize(search.width, box.height);
+
+            // Inspect instance Value property and text layer separately
+            const valPropKey = Object.keys(search.componentProperties).find(k => k.split('#')[0] === 'Value');
+            const instanceVal = valPropKey ? (search.componentProperties[valPropKey] as { value?: string }).value : undefined;
+            const textLayerVal = valText ? valText.characters : undefined;
+
+            // Preserve designer override if custom; if corrupted to single char 'A'/'H' or empty, restore scenario.searchValue
+            const isDesignerOverride = Boolean(instanceVal && instanceVal !== 'A' && instanceVal !== 'H' && instanceVal !== scenario.searchValue);
+            const targetVal = isDesignerOverride ? instanceVal! : (textLayerVal && textLayerVal !== 'A' && textLayerVal !== 'H' && textLayerVal !== scenario.searchValue ? textLayerVal : scenario.searchValue);
+            property(search, 'Value', targetVal);
+
+            if (box) {
               if ('layoutAlign' in box) box.layoutAlign = 'STRETCH';
               if ('layoutSizingHorizontal' in box) (box as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
-              const valText = box.children.find(n => n.type === 'TEXT');
-              if (valText && 'resize' in valText) {
-                valText.textAutoResize = 'NONE';
-                valText.resize(box.width - 24, valText.height);
-                if ('resizeWithoutConstraints' in valText) {
-                  try { (valText as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(box.width - 24, valText.height); } catch (_) {}
+              if ('primaryAxisAlignItems' in box) (box as unknown as Record<string, unknown>).primaryAxisAlignItems = 'MIN';
+              if (valText) {
+                // Restore natural auto-resize so full text is visible with no single-glyph clamping
+                valText.textAutoResize = 'WIDTH_AND_HEIGHT';
+                if (valText.characters !== targetVal) {
+                  try { valText.characters = targetVal; } catch (_) {}
                 }
               }
             }
@@ -317,17 +346,13 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       if ('layoutAlign' in search) search.layoutAlign = 'STRETCH';
       if ('layoutSizingHorizontal' in search) (search as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
       const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
-      if (box && 'resize' in box) {
-        box.resize(search.width, box.height);
+      if (box) {
         if ('layoutAlign' in box) box.layoutAlign = 'STRETCH';
         if ('layoutSizingHorizontal' in box) (box as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
-        const valText = box.children.find(n => n.type === 'TEXT');
-        if (valText && 'resize' in valText) {
-          valText.textAutoResize = 'NONE';
-          valText.resize(box.width - 24, valText.height);
-          if ('resizeWithoutConstraints' in valText) {
-            try { (valText as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(box.width - 24, valText.height); } catch (_) {}
-          }
+        if ('primaryAxisAlignItems' in box) (box as unknown as Record<string, unknown>).primaryAxisAlignItems = 'MIN';
+        const valText = box.children.find(n => n.type === 'TEXT') as TextNode | undefined;
+        if (valText) {
+          valText.textAutoResize = 'WIDTH_AND_HEIGHT';
         }
       }
       const date = makeInstance(filters, dateMaster, 'Date / v5 DatePicker');

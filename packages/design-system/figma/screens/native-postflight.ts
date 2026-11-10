@@ -41,9 +41,20 @@ async function auditAirdataScreens(api: PluginAPI, roots: FrameNode[], protected
       if ('width' in n && n.width > expected-64+.5) add('responsive-width', n, `Content ${n.width} exceeds ${expected-64}`);
       if (n.type === 'INSTANCE' && n.name.startsWith('Results /')) {
         if (Math.abs(n.width-(expected-64)) > .5) add('table-stretch', n, `Expected ${expected-64}, got ${n.width}`);
+        let strokeL = 0, strokeR = 0;
+        if (n.strokes && n.strokes.length > 0) {
+          if ('strokeLeftWeight' in n && typeof n.strokeLeftWeight === 'number') strokeL = n.strokeLeftWeight;
+          else if ('strokeWeight' in n && typeof n.strokeWeight === 'number') strokeL = n.strokeWeight;
+          if ('strokeRightWeight' in n && typeof n.strokeRightWeight === 'number') strokeR = n.strokeRightWeight;
+          else if ('strokeWeight' in n && typeof n.strokeWeight === 'number') strokeR = n.strokeWeight;
+        }
+        const padL = 'paddingLeft' in n && typeof n.paddingLeft === 'number' ? n.paddingLeft : 0;
+        const padR = 'paddingRight' in n && typeof n.paddingRight === 'number' ? n.paddingRight : 0;
+        const tableInterior = n.width - strokeL - strokeR - padL - padR;
         for (const band of n.children) if ('children' in band && (band.name === 'Header' || band.name.startsWith('Booking'))) {
           const sum = band.children.reduce((s,c) => s+c.width,0);
-          if (Math.abs(sum-n.width) > .5) add('column-widths', band, `${sum} does not fill table ${n.width}`);
+          const targetWidth = 'width' in band && Math.abs(band.width - tableInterior) <= 0.5 ? band.width : tableInterior;
+          if (Math.abs(sum - targetWidth) > .5) add('column-widths', band, `${sum} does not fill table interior ${targetWidth} (outer: ${n.width})`);
         }
       }
     }
@@ -106,7 +117,10 @@ async function auditAirdataScreens(api: PluginAPI, roots: FrameNode[], protected
       probe = root.clone(); probe.name = 'Temporary / resize QA'; probe.visible = false;
       probe.resize(targetWidth,probe.height); await new Promise<void>(resolve => setTimeout(resolve,0));
       const count = issues.length; validateWidth(probe,targetWidth);
-      if (issues.length > count) add('resize-probe',root,`Native resize to ${targetWidth} requires review`);
+      if (issues.length > count) {
+        const probeIssues = issues.slice(count).map(i => `${i.check}: ${i.detail}`).join('; ');
+        add('resize-probe',root,`Native resize to ${targetWidth} requires review: ${probeIssues}`);
+      }
     } catch (error) { add('resize-probe',root,String(error)); }
     finally { if (probe && !probe.removed) probe.remove(); resizeProbes.push({screenId:root.id,targetWidth,removed:!probe||probe.removed}); }
     try {

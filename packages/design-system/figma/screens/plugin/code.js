@@ -230,8 +230,7 @@ async function composeAirdataScreens(api, spec) {
                             cell.layoutSizingHorizontal = col === 2 ? 'FILL' : 'FIXED';
                         if ('layoutGrow' in cell)
                             cell.layoutGrow = col === 2 ? 1 : 0;
-                        if ('resize' in cell)
-                            cell.resize(widths[col], height);
+                        cell.resize(widths[col], height);
                         if ('resizeWithoutConstraints' in cell) {
                             try {
                                 cell.resizeWithoutConstraints(widths[col], height);
@@ -333,18 +332,39 @@ async function composeAirdataScreens(api, spec) {
                     const contentWidth = width - 64;
                     // In-place layout repair for existing frames (e.g. from previous runs)
                     const populatedTable = root.children.find(n => n.name === 'Results / populated');
-                    const needsLayoutUpdate = populatedTable && populatedTable.type === 'INSTANCE' && (Math.abs(populatedTable.width - contentWidth) > 0.5 ||
-                        populatedTable.children.some(b => 'children' in b && (b.name === 'Header' || b.name.startsWith('Booking')) && Math.abs(b.children.reduce((s, c) => s + c.width, 0) - contentWidth) > 0.5));
+                    const filters = root.children.find(n => n.name === 'Filters / linked components');
+                    const search = filters?.children.find(n => n.name.startsWith('Search'));
+                    const box = search?.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
+                    const valText = box?.children.find(n => n.type === 'TEXT');
+                    // Check if search text was bugged to single char or textAutoResize was set to NONE
+                    const searchNeedsFix = Boolean(valText && (valText.textAutoResize !== 'WIDTH_AND_HEIGHT' || valText.characters === 'A' || valText.characters === 'H'));
+                    let tableInterior = contentWidth;
+                    if (populatedTable && populatedTable.type === 'INSTANCE') {
+                        let sL = 0, sR = 0;
+                        if (populatedTable.strokes && populatedTable.strokes.length > 0) {
+                            if ('strokeLeftWeight' in populatedTable && typeof populatedTable.strokeLeftWeight === 'number')
+                                sL = populatedTable.strokeLeftWeight;
+                            else if ('strokeWeight' in populatedTable && typeof populatedTable.strokeWeight === 'number')
+                                sL = populatedTable.strokeWeight;
+                            if ('strokeRightWeight' in populatedTable && typeof populatedTable.strokeRightWeight === 'number')
+                                sR = populatedTable.strokeRightWeight;
+                            else if ('strokeWeight' in populatedTable && typeof populatedTable.strokeWeight === 'number')
+                                sR = populatedTable.strokeWeight;
+                        }
+                        const pL = 'paddingLeft' in populatedTable && typeof populatedTable.paddingLeft === 'number' ? populatedTable.paddingLeft : 0;
+                        const pR = 'paddingRight' in populatedTable && typeof populatedTable.paddingRight === 'number' ? populatedTable.paddingRight : 0;
+                        tableInterior = populatedTable.width - sL - sR - pL - pR;
+                    }
+                    const needsLayoutUpdate = searchNeedsFix || Boolean(populatedTable && populatedTable.type === 'INSTANCE' && (Math.abs(populatedTable.width - contentWidth) > 0.5 ||
+                        populatedTable.children.some(b => 'children' in b && (b.name === 'Header' || b.name.startsWith('Booking')) && Math.abs(b.children.reduce((s, c) => s + c.width, 0) - tableInterior) > 0.5)));
                     if (needsLayoutUpdate) {
                         // 1. Actions stretch
                         const actions = root.children.find(n => n.name === 'Actions / linked Button');
                         if (actions && 'layoutAlign' in actions)
                             actions.layoutAlign = 'STRETCH';
-                        // 2. Filters / search stretch
-                        const filters = root.children.find(n => n.name === 'Filters / linked components');
+                        // 2. Filters / search stretch and input value repair
                         if (filters && 'layoutAlign' in filters)
                             filters.layoutAlign = 'STRETCH';
-                        const search = filters && 'children' in filters && filters.children.find(n => n.name.startsWith('Search'));
                         if (search && search.type === 'INSTANCE') {
                             search.resize(contentWidth - 344, search.height);
                             search.layoutGrow = 1;
@@ -352,20 +372,27 @@ async function composeAirdataScreens(api, spec) {
                                 search.layoutAlign = 'STRETCH';
                             if ('layoutSizingHorizontal' in search)
                                 search.layoutSizingHorizontal = 'FILL';
-                            const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
-                            if (box && 'resize' in box) {
-                                box.resize(search.width, box.height);
+                            // Inspect instance Value property and text layer separately
+                            const valPropKey = Object.keys(search.componentProperties).find(k => k.split('#')[0] === 'Value');
+                            const instanceVal = valPropKey ? search.componentProperties[valPropKey].value : undefined;
+                            const textLayerVal = valText ? valText.characters : undefined;
+                            // Preserve designer override if custom; if corrupted to single char 'A'/'H' or empty, restore scenario.searchValue
+                            const isDesignerOverride = Boolean(instanceVal && instanceVal !== 'A' && instanceVal !== 'H' && instanceVal !== scenario.searchValue);
+                            const targetVal = isDesignerOverride ? instanceVal : (textLayerVal && textLayerVal !== 'A' && textLayerVal !== 'H' && textLayerVal !== scenario.searchValue ? textLayerVal : scenario.searchValue);
+                            property(search, 'Value', targetVal);
+                            if (box) {
                                 if ('layoutAlign' in box)
                                     box.layoutAlign = 'STRETCH';
                                 if ('layoutSizingHorizontal' in box)
                                     box.layoutSizingHorizontal = 'FILL';
-                                const valText = box.children.find(n => n.type === 'TEXT');
-                                if (valText && 'resize' in valText) {
-                                    valText.textAutoResize = 'NONE';
-                                    valText.resize(box.width - 24, valText.height);
-                                    if ('resizeWithoutConstraints' in valText) {
+                                if ('primaryAxisAlignItems' in box)
+                                    box.primaryAxisAlignItems = 'MIN';
+                                if (valText) {
+                                    // Restore natural auto-resize so full text is visible with no single-glyph clamping
+                                    valText.textAutoResize = 'WIDTH_AND_HEIGHT';
+                                    if (valText.characters !== targetVal) {
                                         try {
-                                            valText.resizeWithoutConstraints(box.width - 24, valText.height);
+                                            valText.characters = targetVal;
                                         }
                                         catch (_) { }
                                     }
@@ -409,22 +436,16 @@ async function composeAirdataScreens(api, spec) {
                 if ('layoutSizingHorizontal' in search)
                     search.layoutSizingHorizontal = 'FILL';
                 const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
-                if (box && 'resize' in box) {
-                    box.resize(search.width, box.height);
+                if (box) {
                     if ('layoutAlign' in box)
                         box.layoutAlign = 'STRETCH';
                     if ('layoutSizingHorizontal' in box)
                         box.layoutSizingHorizontal = 'FILL';
+                    if ('primaryAxisAlignItems' in box)
+                        box.primaryAxisAlignItems = 'MIN';
                     const valText = box.children.find(n => n.type === 'TEXT');
-                    if (valText && 'resize' in valText) {
-                        valText.textAutoResize = 'NONE';
-                        valText.resize(box.width - 24, valText.height);
-                        if ('resizeWithoutConstraints' in valText) {
-                            try {
-                                valText.resizeWithoutConstraints(box.width - 24, valText.height);
-                            }
-                            catch (_) { }
-                        }
+                    if (valText) {
+                        valText.textAutoResize = 'WIDTH_AND_HEIGHT';
                     }
                 }
                 const date = makeInstance(filters, dateMaster, 'Date / v5 DatePicker');
@@ -531,11 +552,26 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
             if (n.type === 'INSTANCE' && n.name.startsWith('Results /')) {
                 if (Math.abs(n.width - (expected - 64)) > .5)
                     add('table-stretch', n, `Expected ${expected - 64}, got ${n.width}`);
+                let strokeL = 0, strokeR = 0;
+                if (n.strokes && n.strokes.length > 0) {
+                    if ('strokeLeftWeight' in n && typeof n.strokeLeftWeight === 'number')
+                        strokeL = n.strokeLeftWeight;
+                    else if ('strokeWeight' in n && typeof n.strokeWeight === 'number')
+                        strokeL = n.strokeWeight;
+                    if ('strokeRightWeight' in n && typeof n.strokeRightWeight === 'number')
+                        strokeR = n.strokeRightWeight;
+                    else if ('strokeWeight' in n && typeof n.strokeWeight === 'number')
+                        strokeR = n.strokeWeight;
+                }
+                const padL = 'paddingLeft' in n && typeof n.paddingLeft === 'number' ? n.paddingLeft : 0;
+                const padR = 'paddingRight' in n && typeof n.paddingRight === 'number' ? n.paddingRight : 0;
+                const tableInterior = n.width - strokeL - strokeR - padL - padR;
                 for (const band of n.children)
                     if ('children' in band && (band.name === 'Header' || band.name.startsWith('Booking'))) {
                         const sum = band.children.reduce((s, c) => s + c.width, 0);
-                        if (Math.abs(sum - n.width) > .5)
-                            add('column-widths', band, `${sum} does not fill table ${n.width}`);
+                        const targetWidth = 'width' in band && Math.abs(band.width - tableInterior) <= 0.5 ? band.width : tableInterior;
+                        if (Math.abs(sum - targetWidth) > .5)
+                            add('column-widths', band, `${sum} does not fill table interior ${targetWidth} (outer: ${n.width})`);
                     }
             }
         }
@@ -632,8 +668,10 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
             await new Promise(resolve => setTimeout(resolve, 0));
             const count = issues.length;
             validateWidth(probe, targetWidth);
-            if (issues.length > count)
-                add('resize-probe', root, `Native resize to ${targetWidth} requires review`);
+            if (issues.length > count) {
+                const probeIssues = issues.slice(count).map(i => `${i.check}: ${i.detail}`).join('; ');
+                add('resize-probe', root, `Native resize to ${targetWidth} requires review: ${probeIssues}`);
+            }
         }
         catch (error) {
             add('resize-probe', root, String(error));
