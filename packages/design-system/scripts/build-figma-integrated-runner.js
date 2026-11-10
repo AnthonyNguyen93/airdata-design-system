@@ -33,6 +33,84 @@ const unifiedHandler = `
 const AIRDATA_RECOVERY_REFS = ${JSON.stringify(refs)};
 const AIRDATA_SCREEN_SPEC = ${JSON.stringify(scenarios)};
 
+async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {
+  if (api.fileKey && api.fileKey !== targetFileKey) {
+    throw Error('Đang mở sai file Figma (' + api.fileKey + '). Cần mở đúng file Airdata ' + targetFileKey + '.');
+  }
+
+  // Baseline page 0:1 check
+  const baseline = await api.getNodeByIdAsync('0:1');
+  if (!baseline || baseline.type !== 'PAGE') {
+    throw Error('Preflight chỉ đọc thất bại: Thiếu trang baseline (0:1). Đây không phải file Airdata DS.');
+  }
+  if (typeof baseline.loadAsync === 'function') {
+    await baseline.loadAsync();
+  }
+  const baselineSets = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+  if (baselineSets.length !== 20 || baselineSets.reduce((n, s) => n + s.children.length, 0) !== 198) {
+    throw Error('Preflight chỉ đọc thất bại: Baseline inventory không khớp (tìm thấy ' + baselineSets.length + ' sets / ' + baselineSets.reduce((n, s) => n + s.children.length, 0) + ' variants, yêu cầu 20 sets / 198 variants).');
+  }
+
+  // Required component sets & variant counts
+  const required = [
+    { id: '4075:2462', count: 16, name: 'Input' },
+    { id: '4045:2249', count: 18, name: 'Table' },
+    { id: '4103:5307', count: 12, name: 'DatePicker' },
+    { id: '1:548', count: 15, name: 'Button' },
+  ];
+  for (const req of required) {
+    const set = await api.getNodeByIdAsync(req.id);
+    if (!set || set.type !== 'COMPONENT_SET' || set.children.length !== req.count) {
+      throw Error('Preflight chỉ đọc thất bại: Thiếu hoặc sai số variants của ' + req.name + ' (' + req.id + ', yêu cầu ' + req.count + ' variants).');
+    }
+  }
+
+  // Required Segoe UI styles
+  const styles = await api.getLocalTextStylesAsync();
+  for (const name of ['Typography / Heading / Lg', 'Typography / Body / Sm']) {
+    const found = styles.find(s => s.name === name && s.fontName?.family === 'Segoe UI');
+    if (!found) {
+      throw Error('Preflight chỉ đọc thất bại: Thiếu text style Segoe UI "' + name + '".');
+    }
+  }
+
+  // Required Airdata tokens & spaces
+  const variables = await api.variables.getLocalVariablesAsync();
+  const requiredTokens = [
+    'Semantic / Color / Surface / Default',
+    'Semantic / Color / Surface / Subtle',
+    'Semantic / Color / Text / Primary',
+    'Semantic / Color / Text / Secondary',
+    'Primitive / Space / 8',
+    'Primitive / Space / 16',
+    'Primitive / Space / 32'
+  ];
+  for (const name of requiredTokens) {
+    const found = variables.find(v => v.name === name);
+    if (!found) {
+      throw Error('Preflight chỉ đọc thất bại: Thiếu token Airdata "' + name + '".');
+    }
+  }
+
+  // Airdata variable collection / mode markers
+  const collections = typeof api.variables?.getLocalVariableCollectionsAsync === 'function'
+    ? await api.variables.getLocalVariableCollectionsAsync()
+    : [];
+  if (collections && collections.length > 0) {
+    const hasCollection = collections.some(c =>
+      c.id === 'VariableCollectionId:4038:84' ||
+      c.name.includes('DS') ||
+      c.name.includes('Airdata') ||
+      c.modes?.some(m => m.name === 'Brand' || m.name === 'Light')
+    );
+    if (!hasCollection && !api.fileKey) {
+      throw Error('Preflight chỉ đọc thất bại: Không tìm thấy bộ collection/mode Airdata nhận diện.');
+    }
+  }
+
+  return { passed: true, verifiedBy: api.fileKey ? 'fileKey' : 'structural-preflight' };
+}
+
 figma.showUI(__html__, { width: 500, height: 640 });
 
 const integratedPriorHandler = figma.ui.onmessage;
@@ -41,9 +119,9 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
     if (pilotBusy) return;
     pilotBusy = true;
     try {
-      if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') {
-        throw Error('Mở đúng file Airdata DS (MMpjP9AnveDuv43uqRxMsQ).');
-      }
+      figma.ui.postMessage({ type: 'PROGRESS', phase: '0/3: Đang tiền kiểm tra chỉ đọc file Airdata...' });
+      await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+
       figma.ui.postMessage({ type: 'PROGRESS', phase: '1/3: Đang kiểm tra màu master và vị trí component sets...' });
       const audit = await recoverAirdataMasterRendering(false, AIRDATA_RECOVERY_REFS);
       let repair = null;
@@ -75,6 +153,7 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
     pilotBusy = true;
     try {
       figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: 'Đang tiền kiểm tra chỉ đọc...' });
+      await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
       const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
       figma.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result });
     } catch (error) {
@@ -89,9 +168,8 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
     if (pilotBusy) return;
     pilotBusy = true;
     try {
-      if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') {
-        throw Error('Mở đúng file Airdata DS (MMpjP9AnveDuv43uqRxMsQ).');
-      }
+      postPilotProgress('Đang tiền kiểm tra chỉ đọc...');
+      await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
       postPilotProgress(message.type === 'REPAIR_RENDERING' ? 'Đang sửa hiển thị master...' : 'Đang kiểm tra màu master...');
       const recovery = await recoverAirdataMasterRendering(message.type === 'REPAIR_RENDERING', AIRDATA_RECOVERY_REFS);
       figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery });

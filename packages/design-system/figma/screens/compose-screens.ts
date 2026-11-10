@@ -6,7 +6,9 @@ type AirdataScreenScenario = {
 };
 type AirdataScreenSpec = { schemaVersion: number; fileKey: string; checkpoint: string; widths: number[]; screens: AirdataScreenScenario[] };
 async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
-  if (spec.schemaVersion !== 1 || spec.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ' || api.fileKey !== spec.fileKey)
+  if (spec.schemaVersion !== 1 || spec.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ')
+    throw Error('Invalid bounded screen scenario.');
+  if (api.fileKey && api.fileKey !== spec.fileKey)
     throw Error('Open the exact Airdata file; no changes made.');
   if (spec.screens.length !== 2 || new Set(spec.screens.map(s => s.key)).size !== 2 ||
       spec.widths.length !== 2 || spec.widths.some(w => ![1024, 1440].includes(w)) || new Set(spec.widths).size !== 2 ||
@@ -51,6 +53,19 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
   const roles = ['Surface / Default', 'Surface / Subtle', 'Text / Primary', 'Text / Secondary'];
   roles.forEach(role => token('Semantic / Color / ' + role));
   const spaces = [8, 16, 32]; spaces.forEach(n => token('Primitive / Space / ' + n));
+  const collections = typeof api.variables?.getLocalVariableCollectionsAsync === 'function'
+    ? await api.variables.getLocalVariableCollectionsAsync()
+    : [];
+  if (collections.length > 0) {
+    const hasAirdataCollection = collections.some(c =>
+      c.id === 'VariableCollectionId:4038:84' ||
+      c.name.includes('DS') ||
+      c.name.includes('Airdata') ||
+      c.modes.some(m => m.name === 'Brand' || m.name === 'Light')
+    );
+    if (!hasAirdataCollection && !api.fileKey)
+      throw Error('Missing Airdata variable collection evidence; stopped before creation.');
+  }
   const property = (n: InstanceNode, name: string, value: string | boolean) => {
     const keys = Object.keys(n.componentProperties).filter(k => k.split('#')[0] === name);
     if (keys.length !== 1) throw Error('Missing/ambiguous public property ' + name + ' on ' + n.name);
