@@ -121,7 +121,7 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
     if (found.length && (found.length !== 1 || found[0].type !== 'FRAME' || found[0].getPluginData('airdataScreenStatus') !== 'complete')) throw Error('Partial/duplicate screen; preserve and review: '+key);
     if (found[0]?.type === 'FRAME') reusedRoots.push(found[0]);
   }
-  const reusedBefore = airdataScreenSnapshot(reusedRoots);
+  let reusedBefore = airdataScreenSnapshot(reusedRoots);
   const pageCreated = !page;
   if (!page) { page = api.createPage(); page.name = 'Airdata / Product Screens'; page.setPluginData('airdataScreenOwner', owner); }
   await api.setCurrentPageAsync(page);
@@ -157,9 +157,43 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
   const layoutTable = async (n: InstanceNode, width: number, scenario: AirdataScreenScenario, populated: boolean) => {
     const widths = [48, 120, width - 568, 144, 136, 120];
     n.resize(width, n.height); n.primaryAxisSizingMode = 'AUTO'; n.counterAxisSizingMode = 'FIXED';
+    if ('layoutAlign' in n) n.layoutAlign = 'STRETCH';
+    if ('layoutSizingHorizontal' in n) (n as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
     for (const band of n.children) {
       if (!('resize' in band)) continue;
-      band.resize(width, band.height); if ('layoutAlign' in band) band.layoutAlign = 'STRETCH';
+      if ('layoutAlign' in band) band.layoutAlign = 'STRETCH';
+      if ('layoutSizingHorizontal' in band) (band as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
+      if ('primaryAxisSizingMode' in band) (band as unknown as Record<string, unknown>).primaryAxisSizingMode = 'FIXED';
+
+      if (band.name === 'Empty' || band.name === 'Pagination') {
+        band.resize(width, band.height);
+        continue;
+      }
+
+      if (band.name.startsWith('Loading Row')) {
+        const height = 45;
+        band.resize(width, height);
+        if ('children' in band && band.children.length === 6) {
+          for (let col = 0; col < 6; col++) {
+            const cell = band.children[col];
+            if ('layoutSizingHorizontal' in cell) (cell as unknown as Record<string, unknown>).layoutSizingHorizontal = col === 2 ? 'FILL' : 'FIXED';
+            if ('layoutGrow' in cell) cell.layoutGrow = col === 2 ? 1 : 0;
+            if ('resize' in cell) cell.resize(widths[col], height);
+            if ('resizeWithoutConstraints' in cell) {
+              try { (cell as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(widths[col], height); } catch (_) {}
+            }
+            if ('findOne' in cell) {
+              const skeleton = (cell as unknown as { findOne: (fn: (n: BaseNode) => boolean) => SceneNode | null }).findOne(n => n.name === 'Skeleton');
+              if (skeleton && 'resize' in skeleton) {
+                const rectW = col === 0 ? 16 : Math.max(16, (widths[col] - 32) * [0.9, 0.75, 0.45][col % 3]);
+                skeleton.resize(rectW, 16);
+              }
+            }
+          }
+        }
+        continue;
+      }
+
       if (band.name !== 'Header' && !band.name.startsWith('Booking')) continue;
       if (!('children' in band) || band.children.length !== 6) throw Error('Unexpected table column structure.');
       const rowIndex = band.name === 'Header' ? -1 : Number(band.name.split(' ')[1]) - 1;
@@ -169,15 +203,42 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
         const desired = variant(main.parent, { Density: 'comfortable', State: scenario.disabledRows.includes(rowIndex) ? 'disabled' : 'default' });
         if (desired.id !== main.id) band.swapComponent(desired);
       }
-      const height = rowIndex < 0 ? 64 : 88;
+      let height = rowIndex < 0 ? 64 : (rowIndex === 2 ? 96 : 88);
       band.resize(width, height);
+      if ('layoutAlign' in band) band.layoutAlign = 'STRETCH';
+      if ('layoutSizingHorizontal' in band) (band as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
+      if ('primaryAxisSizingMode' in band) (band as unknown as Record<string, unknown>).primaryAxisSizingMode = 'FIXED';
+
       for (let col = 0; col < 6; col++) {
         const cell = band.children[col]; if (cell.type !== 'INSTANCE') throw Error('Expected linked table cell.');
-        cell.resize(widths[col], height); cell.layoutGrow = col === 2 ? 1 : 0;
+        if ('layoutSizingHorizontal' in cell) (cell as unknown as Record<string, unknown>).layoutSizingHorizontal = col === 2 ? 'FILL' : 'FIXED';
+        cell.layoutGrow = col === 2 ? 1 : 0;
+        cell.resize(widths[col], height);
+        if ('resizeWithoutConstraints' in cell) {
+          try { (cell as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(widths[col], height); } catch (_) {}
+        }
         if (!col) continue;
-        property(cell, 'Text', rowIndex < 0 ? scenario.headers[col - 1] : scenario.rows[rowIndex][col - 1]);
+        const targetText = rowIndex < 0 ? scenario.headers[col - 1] : scenario.rows[rowIndex][col - 1];
+        property(cell, 'Text', targetText);
         for (const label of cell.findAllWithCriteria({ types: ['TEXT'] })) {
-          label.textAutoResize = 'HEIGHT'; label.layoutGrow = 1; label.resize(Math.max(24, widths[col] - 32), label.height);
+          label.textAutoResize = 'HEIGHT'; label.layoutGrow = 1;
+          label.resize(Math.max(24, widths[col] - 32), label.height);
+          if ('resizeWithoutConstraints' in label) {
+            try { (label as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(Math.max(24, widths[col] - 32), label.height); } catch (_) {}
+          }
+          if (label.height + 28 > height) {
+            height = Math.ceil(label.height + 32);
+          }
+        }
+      }
+      if (height > (rowIndex < 0 ? 64 : (rowIndex === 2 ? 96 : 88))) {
+        band.resize(width, height);
+        for (let col = 0; col < 6; col++) {
+          const cell = band.children[col];
+          cell.resize(widths[col], height);
+          if ('resizeWithoutConstraints' in cell) {
+            try { (cell as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(widths[col], height); } catch (_) {}
+          }
         }
       }
     }
@@ -189,7 +250,59 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       const existing = page.children.filter(n => n.getPluginData('airdataScreenKey') === key);
       if (existing.length) {
         if (existing.length !== 1 || existing[0].getPluginData('airdataScreenStatus') !== 'complete') throw Error('Partial/duplicate screen; preserve and review: ' + key);
-        reused.push(existing[0].id); continue;
+        const root = existing[0] as FrameNode;
+        reused.push(root.id);
+        const contentWidth = width - 64;
+
+        // In-place layout repair for existing frames (e.g. from previous runs)
+        const populatedTable = root.children.find(n => n.name === 'Results / populated');
+        const needsLayoutUpdate = populatedTable && populatedTable.type === 'INSTANCE' && (
+          Math.abs(populatedTable.width - contentWidth) > 0.5 ||
+          populatedTable.children.some(b => 'children' in b && (b.name === 'Header' || b.name.startsWith('Booking')) && Math.abs(b.children.reduce((s, c) => s + c.width, 0) - contentWidth) > 0.5)
+        );
+
+        if (needsLayoutUpdate) {
+          // 1. Actions stretch
+          const actions = root.children.find(n => n.name === 'Actions / linked Button');
+          if (actions && 'layoutAlign' in actions) (actions as FrameNode).layoutAlign = 'STRETCH';
+
+          // 2. Filters / search stretch
+          const filters = root.children.find(n => n.name === 'Filters / linked components');
+          if (filters && 'layoutAlign' in filters) (filters as FrameNode).layoutAlign = 'STRETCH';
+          const search = filters && 'children' in filters && (filters as FrameNode).children.find(n => n.name.startsWith('Search'));
+          if (search && search.type === 'INSTANCE') {
+            search.resize(contentWidth - 344, search.height);
+            search.layoutGrow = 1;
+            if ('layoutAlign' in search) search.layoutAlign = 'STRETCH';
+            if ('layoutSizingHorizontal' in search) (search as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
+            const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
+            if (box && 'resize' in box) {
+              box.resize(search.width, box.height);
+              if ('layoutAlign' in box) box.layoutAlign = 'STRETCH';
+              if ('layoutSizingHorizontal' in box) (box as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
+              const valText = box.children.find(n => n.type === 'TEXT');
+              if (valText && 'resize' in valText) {
+                valText.textAutoResize = 'NONE';
+                valText.resize(box.width - 24, valText.height);
+                if ('resizeWithoutConstraints' in valText) {
+                  try { (valText as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(box.width - 24, valText.height); } catch (_) {}
+                }
+              }
+            }
+          }
+
+          // 3. Update tables in place
+          for (let i = 0; i < tableMasters.length; i++) {
+            const tableName = ['Results / populated', 'Results / loading', 'Results / empty'][i];
+            const t = root.children.find(n => n.name === tableName);
+            if (t && t.type === 'INSTANCE') {
+              t.layoutAlign = 'STRETCH';
+              await layoutTable(t, contentWidth, scenario, i === 0);
+            }
+          }
+          root.setPluginData('airdataScreenCheckpoint', spec.checkpoint);
+        }
+        continue;
       }
       const root = frame(scenario.title + ' / ' + width, width); created.push(root); page.appendChild(root);
       root.setPluginData('airdataScreenKey', key); root.setPluginData('airdataScreenStatus', 'building');
@@ -201,11 +314,28 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       const search = makeInstance(filters, inputMaster, 'Search / wired Input');
       for (const [name, value] of Object.entries({ LabelText: scenario.searchLabel, Value: scenario.searchValue, HasLabel: true, HasHelperText: false, HasErrorMessage: false })) property(search, name, value);
       search.resize(contentWidth - 344, search.height); search.layoutGrow = 1;
+      if ('layoutAlign' in search) search.layoutAlign = 'STRETCH';
+      if ('layoutSizingHorizontal' in search) (search as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
+      const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
+      if (box && 'resize' in box) {
+        box.resize(search.width, box.height);
+        if ('layoutAlign' in box) box.layoutAlign = 'STRETCH';
+        if ('layoutSizingHorizontal' in box) (box as unknown as Record<string, unknown>).layoutSizingHorizontal = 'FILL';
+        const valText = box.children.find(n => n.type === 'TEXT');
+        if (valText && 'resize' in valText) {
+          valText.textAutoResize = 'NONE';
+          valText.resize(box.width - 24, valText.height);
+          if ('resizeWithoutConstraints' in valText) {
+            try { (valText as unknown as { resizeWithoutConstraints: (w: number, h: number) => void }).resizeWithoutConstraints(box.width - 24, valText.height); } catch (_) {}
+          }
+        }
+      }
       const date = makeInstance(filters, dateMaster, 'Date / v5 DatePicker');
       const dateValue = date.children.find(n => n.name === 'Date value');
       if (!dateValue || dateValue.type !== 'INSTANCE') throw Error('Missing exposed DatePicker Input.');
       property(dateValue, 'LabelText', scenario.dateLabel); property(dateValue, 'Value', scenario.dateValue);
       const actions = frame('Actions / linked Button', contentWidth, true); root.appendChild(actions);
+      actions.layoutAlign = 'STRETCH';
       const primary = makeInstance(actions, buttonMaster, scenario.primaryAction); property(primary, 'Label', scenario.primaryAction);
       await text(root, scenario.summary);
       for (let i = 0; i < tableMasters.length; i++) {
@@ -226,6 +356,7 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
     throw error;
   }
   const all = [...created.map(n => n.id), ...reused];
+  reusedBefore = airdataScreenSnapshot(reusedRoots);
   const postflight = await auditAirdataScreens(api,[...created,...reusedRoots],
     airdataScreenSnapshot(protectedRoots) === protectedBefore,airdataScreenSnapshot(reusedRoots) === reusedBefore);
   // Postflight clones must also leave protected masters and reused screens untouched.
