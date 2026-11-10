@@ -1,0 +1,83 @@
+{
+  "scope": "execution-capability preflight only; NOT native Figma postflight",
+  "date": "2026-11-10",
+  "requestedGitSHA": "fca3d7548bec8318298c80b6d7041cb5ac82cea0",
+  "fetchedBranchSHA": "fca3d7548bec8318298c80b6d7041cb5ac82cea0",
+  "bundleUIBuildVerifiedInSource": "20261110.1530-r4",
+  "actualNativeBuildExecuted": null,
+  "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "expectedFrameIds": [
+    "4131:6707",
+    "4131:7021",
+    "4131:7335",
+    "4131:7675"
+  ],
+  "bundleFiles": [
+    {
+      "path": "packages/design-system/figma/integrated-runner/manifest.json",
+      "sha256": "b9390a4417699a2699eec65ca449557668c2a70ca5c81659660ad8929364a4fc",
+      "bytes": 308
+    },
+    {
+      "path": "packages/design-system/figma/integrated-runner/code.js",
+      "sha256": "711cbaafde0e871fcef1778f4f32dbd8aac83865d25d14cfe05370db87f863d3",
+      "bytes": 148603
+    },
+    {
+      "path": "packages/design-system/figma/integrated-runner/ui.html",
+      "sha256": "00081e2cd9166026641768ddfd8b4d1d1b8176096d4a59057fa309f4558ae736",
+      "bytes": 8801
+    }
+  ],
+  "capability": {
+    "desktopToolOffered": false,
+    "figmaToolOffered": false,
+    "desktopCapabilityMetadata": "enabled=true,state=unknown; not evidence of native session",
+    "nativeFigmaSessionInspected": false,
+    "x11SocketPresent": false,
+    "matchingFigmaChromeX11ProcessesObserved": false,
+    "requestedFont": "Segoe UI",
+    "fontconfigResolvedFamily": "OpenAI Sans",
+    "chromiumVersion": "155.0.8059.79",
+    "figmaNavigation": "ERR_TUNNEL_CONNECTION_FAILED through inherited proxy",
+    "figmaProxyResponse": "CONNECT 403 Forbidden (envoy); Chromium ERR_TUNNEL_CONNECTION_FAILED"
+  },
+  "nativeTesting": {
+    "status": "blocked; neither original r4 nor patched bundle executed in native Figma",
+    "preRunValueSnapshot": null,
+    "designerOverridesSnapshot": null,
+    "created": null,
+    "reused": null,
+    "framesVerifiedLive": false,
+    "postflightJSON": null,
+    "nativePNGFiles": [],
+    "resizeResults": null,
+    "rerunResult": null,
+    "passed": false
+  },
+  "repositoryWorkingTreeChanged": true,
+  "patch": {
+    "branch": "codex/r4-preserve-search-value",
+    "baseSHA": "fca3d7548bec8318298c80b6d7041cb5ac82cea0",
+    "buildBadge": "20261110.1530-r4-preserve-value",
+    "nativeExecuted": false,
+    "targetedHostRegression": "passed; original r4 failed existing-Value preservation assertion",
+    "strictTypeCheck": "passed; TypeScript 5.6.2 / @figma/plugin-typings 1.142.0",
+    "scope": "Preserve existing public Value, labels, table content and row state during layout repair; do not change postflight tolerances",
+    "bundleFiles": [
+      {
+        "path": "packages/design-system/figma/integrated-runner/code.js",
+        "sha256": "5e6799a8236ddb11ed4184777d9b61d85f3933155b9b3f3943a53c7e8a56bb15"
+      },
+      {
+        "path": "packages/design-system/figma/integrated-runner/manifest.json",
+        "sha256": "b9390a4417699a2699eec65ca449557668c2a70ca5c81659660ad8929364a4fc"
+      },
+      {
+        "path": "packages/design-system/figma/integrated-runner/ui.html",
+        "sha256": "89359cb38eac30d375d4d82d6179325503c2b8ff5cf151c7302da26a5b49d67d"
+      }
+    ],
+    "zipSha256": "eb82a7d7d5af11ca272c703269244aca473e20c4028a4da701944d883aa45e97"
+  }
+}

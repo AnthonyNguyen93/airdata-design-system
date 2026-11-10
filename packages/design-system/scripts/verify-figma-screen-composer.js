@@ -100,4 +100,5 @@ async function main(){
  console.log('PASS: read-only property/alias preflight; materialized owned paint aliases; synthetic postflight catches clipping/font/alias/overlap errors; action preserves legacy dispatch and blocks concurrent imports; postflight flags unsolved mock geometry/resize and exports fixture PNGs; exact generated composer; four screen frames; linked native-instance mocks; business text overrides; 1024/1440 column widths; baseline/masters unchanged; rerun preserves edits; partial-screen/font/wrong-file guards; rollback removes only newly created roots.');
  console.log('HOST MOCKS ONLY: no Figma layout, canvas execution or 81/81 native QA rerun.');
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={prepared,spec,context};

@@ -1,4 +1,15 @@
 "use strict";
+// Existing public Value is authoritative, including intentional A/H and empty strings.
+// Rendered glyphs cannot establish that a designer's property value is corrupt.
+function airdataExistingSearchValue(search) {
+    const keys = Object.keys(search.componentProperties).filter(k => k.split('#')[0] === 'Value');
+    if (keys.length !== 1)
+        throw Error('Cannot repair search display: missing/ambiguous Value');
+    const value = search.componentProperties[keys[0]];
+    if (value.type !== 'TEXT' || typeof value.value !== 'string')
+        throw Error('Cannot repair search display: invalid Value');
+    return value.value;
+}
 async function composeAirdataScreens(api, spec) {
     if (spec.schemaVersion !== 1 || spec.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ')
         throw Error('Invalid bounded screen scenario.');
@@ -198,7 +209,7 @@ async function composeAirdataScreens(api, spec) {
         n.setPluginData('airdataExpectedMain', master.id);
         return n;
     };
-    const layoutTable = async (n, width, scenario, populated) => {
+    const layoutTable = async (n, width, scenario, populated, preserveContent = false) => {
         const widths = [48, 120, width - 568, 144, 136, 120];
         n.resize(width, n.height);
         n.primaryAxisSizingMode = 'AUTO';
@@ -226,6 +237,8 @@ async function composeAirdataScreens(api, spec) {
                 if ('children' in band && band.children.length === 6) {
                     for (let col = 0; col < 6; col++) {
                         const cell = band.children[col];
+                        if (!('resize' in cell))
+                            throw Error('Loading cell cannot resize');
                         if ('layoutSizingHorizontal' in cell)
                             cell.layoutSizingHorizontal = col === 2 ? 'FILL' : 'FIXED';
                         if ('layoutGrow' in cell)
@@ -253,7 +266,7 @@ async function composeAirdataScreens(api, spec) {
             if (!('children' in band) || band.children.length !== 6)
                 throw Error('Unexpected table column structure.');
             const rowIndex = band.name === 'Header' ? -1 : Number(band.name.split(' ')[1]) - 1;
-            if (rowIndex >= 0 && band.type === 'INSTANCE') {
+            if (!preserveContent && rowIndex >= 0 && band.type === 'INSTANCE') {
                 const main = await band.getMainComponentAsync();
                 if (!main || main.parent?.type !== 'COMPONENT_SET')
                     throw Error('Missing linked row master.');
@@ -286,7 +299,8 @@ async function composeAirdataScreens(api, spec) {
                 if (!col)
                     continue;
                 const targetText = rowIndex < 0 ? scenario.headers[col - 1] : scenario.rows[rowIndex][col - 1];
-                property(cell, 'Text', targetText);
+                if (!preserveContent)
+                    property(cell, 'Text', targetText);
                 for (const label of cell.findAllWithCriteria({ types: ['TEXT'] })) {
                     label.textAutoResize = 'HEIGHT';
                     label.layoutGrow = 1;
@@ -306,6 +320,8 @@ async function composeAirdataScreens(api, spec) {
                 band.resize(width, height);
                 for (let col = 0; col < 6; col++) {
                     const cell = band.children[col];
+                    if (!('resize' in cell))
+                        throw Error('Table cell cannot resize');
                     cell.resize(widths[col], height);
                     if ('resizeWithoutConstraints' in cell) {
                         try {
@@ -336,8 +352,9 @@ async function composeAirdataScreens(api, spec) {
                     const search = filters?.children.find(n => n.name.startsWith('Search'));
                     const box = search?.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
                     const valText = box?.children.find(n => n.type === 'TEXT');
-                    // Check if search text was bugged to single char or textAutoResize was set to NONE
-                    const searchNeedsFix = Boolean(valText && (valText.textAutoResize !== 'WIDTH_AND_HEIGHT' || valText.characters === 'A' || valText.characters === 'H'));
+                    // Repair layout/rendering against the existing public property, never a sample fallback.
+                    const existingSearchValue = search?.type === 'INSTANCE' ? airdataExistingSearchValue(search) : undefined;
+                    const searchNeedsFix = Boolean(valText && (valText.textAutoResize !== 'WIDTH_AND_HEIGHT' || valText.characters !== existingSearchValue));
                     let tableInterior = contentWidth;
                     if (populatedTable && populatedTable.type === 'INSTANCE') {
                         let sL = 0, sR = 0;
@@ -372,15 +389,9 @@ async function composeAirdataScreens(api, spec) {
                                 search.layoutAlign = 'STRETCH';
                             if ('layoutSizingHorizontal' in search)
                                 search.layoutSizingHorizontal = 'FILL';
-                            // Inspect instance Value property and text layer separately
-                            const valPropKey = Object.keys(search.componentProperties).find(k => k.split('#')[0] === 'Value');
-                            const instanceVal = valPropKey ? search.componentProperties[valPropKey].value : undefined;
-                            const textLayerVal = valText ? valText.characters : undefined;
-                            // Preserve designer override if custom; if corrupted to single char 'A'/'H' or empty, restore scenario.searchValue
-                            const isDesignerOverride = Boolean(instanceVal && instanceVal !== 'A' && instanceVal !== 'H' && instanceVal !== scenario.searchValue);
-                            const targetVal = isDesignerOverride ? instanceVal : (textLayerVal && textLayerVal !== 'A' && textLayerVal !== 'H' && textLayerVal !== scenario.searchValue ? textLayerVal : scenario.searchValue);
-                            property(search, 'Value', targetVal);
-                            if (box) {
+                            const targetVal = airdataExistingSearchValue(search);
+                            // Do not call setProperties for Value on a reused screen.
+                            if (box?.type === 'FRAME') {
                                 if ('layoutAlign' in box)
                                     box.layoutAlign = 'STRETCH';
                                 if ('layoutSizingHorizontal' in box)
@@ -391,10 +402,7 @@ async function composeAirdataScreens(api, spec) {
                                     // Restore natural auto-resize so full text is visible with no single-glyph clamping
                                     valText.textAutoResize = 'WIDTH_AND_HEIGHT';
                                     if (valText.characters !== targetVal) {
-                                        try {
-                                            valText.characters = targetVal;
-                                        }
-                                        catch (_) { }
+                                        valText.characters = targetVal;
                                     }
                                 }
                             }
@@ -405,7 +413,7 @@ async function composeAirdataScreens(api, spec) {
                             const t = root.children.find(n => n.name === tableName);
                             if (t && t.type === 'INSTANCE') {
                                 t.layoutAlign = 'STRETCH';
-                                await layoutTable(t, contentWidth, scenario, i === 0);
+                                await layoutTable(t, contentWidth, scenario, i === 0, true);
                             }
                         }
                         root.setPluginData('airdataScreenCheckpoint', spec.checkpoint);
@@ -436,7 +444,7 @@ async function composeAirdataScreens(api, spec) {
                 if ('layoutSizingHorizontal' in search)
                     search.layoutSizingHorizontal = 'FILL';
                 const box = search.children.find(n => n.type === 'FRAME' && n.name === 'InputBox');
-                if (box) {
+                if (box?.type === 'FRAME') {
                     if ('layoutAlign' in box)
                         box.layoutAlign = 'STRETCH';
                     if ('layoutSizingHorizontal' in box)
