@@ -115,23 +115,28 @@ figma.showUI(__html__, { width: 500, height: 640 });
 
 const integratedPriorHandler = figma.ui.onmessage;
 figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperties) => {
+  let currentStep = 'Khởi tạo quy trình';
   if (message.type === 'RUN_ALL_PIPELINE') {
     if (pilotBusy) return;
     pilotBusy = true;
     try {
-      figma.ui.postMessage({ type: 'PROGRESS', phase: '0/3: Đang tiền kiểm tra chỉ đọc file Airdata...' });
+      currentStep = 'Bước 0/3: Tiền kiểm tra chỉ đọc file Airdata';
+      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
       await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
 
-      figma.ui.postMessage({ type: 'PROGRESS', phase: '1/3: Đang kiểm tra màu master và vị trí component sets...' });
+      currentStep = 'Bước 1/3: Kiểm tra màu master và vị trí component sets';
+      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
       const audit = await recoverAirdataMasterRendering(false, AIRDATA_RECOVERY_REFS);
       let repair = null;
       if (audit.mismatchesBefore > 0 || audit.overlapsBefore > 0) {
-        figma.ui.postMessage({ type: 'PROGRESS', phase: '2/3: Đang sửa màu fallback master và xếp lại 20 sets...' });
+        currentStep = 'Bước 2/3: Sửa màu fallback master và xếp lại 20 sets';
+        figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
         repair = await recoverAirdataMasterRendering(true, AIRDATA_RECOVERY_REFS);
       } else {
-        figma.ui.postMessage({ type: 'PROGRESS', phase: '2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.' });
+        figma.ui.postMessage({ type: 'PROGRESS', phase: 'Bước 2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.' });
       }
-      figma.ui.postMessage({ type: 'PROGRESS', phase: '3/3: Đang ráp 2 màn hình (1440 & 1024), kiểm tra postflight và xuất PNG...' });
+      currentStep = 'Bước 3/3: Ráp 2 màn hình (1440 & 1024), kiểm tra postflight và xuất PNG';
+      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
       const screens = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
       figma.ui.postMessage({
         type: 'RESULT',
@@ -141,7 +146,7 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
         screens,
       });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', message: String(error) });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(error) });
     } finally {
       pilotBusy = false;
     }
@@ -152,12 +157,14 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
     if (pilotBusy) return;
     pilotBusy = true;
     try {
-      figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: 'Đang tiền kiểm tra chỉ đọc...' });
+      currentStep = 'Tiền kiểm tra chỉ đọc trước khi dựng màn hình';
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: currentStep + '...' });
       await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+      currentStep = 'Dựng 2 màn hình và kiểm tra postflight';
       const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
       figma.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', action: 'COMPOSE_SCREENS', message: String(error) });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'COMPOSE_SCREENS', message: String(error) });
     } finally {
       pilotBusy = false;
     }
@@ -168,13 +175,15 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
     if (pilotBusy) return;
     pilotBusy = true;
     try {
-      postPilotProgress('Đang tiền kiểm tra chỉ đọc...');
+      currentStep = 'Tiền kiểm tra chỉ đọc file Airdata';
+      postPilotProgress(currentStep + '...');
       await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+      currentStep = message.type === 'REPAIR_RENDERING' ? 'Sửa hiển thị master và xếp lại 20 sets' : 'Kiểm tra màu master và độ chồng lấn';
       postPilotProgress(message.type === 'REPAIR_RENDERING' ? 'Đang sửa hiển thị master...' : 'Đang kiểm tra màu master...');
       const recovery = await recoverAirdataMasterRendering(message.type === 'REPAIR_RENDERING', AIRDATA_RECOVERY_REFS);
       figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery });
     } catch (e) {
-      figma.ui.postMessage({ type: 'ERROR', message: String(e) });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(e) });
     } finally {
       pilotBusy = false;
     }
@@ -209,6 +218,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
+const BUILD_CODE = '20261110.1435-r2';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -342,7 +352,10 @@ const uiHtml = `<!doctype html>
   </style>
 </head>
 <body>
-  <h2>Airdata · Master Recovery & Screen Composer</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+    <h2 style="margin:0;">Airdata · Master Recovery & Screen Composer</h2>
+    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: ${BUILD_CODE}</span>
+  </div>
   <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
 
   <div class="actions-grid">
@@ -405,7 +418,8 @@ const uiHtml = `<!doctype html>
       setBusy(false);
 
       if (r.type === 'ERROR') {
-        status.textContent = 'LỖI: ' + r.message;
+        const stepHeader = r.step ? ('[Thất bại tại: ' + r.step + ']\\n') : '';
+        status.textContent = '❌ LỖI:\\n' + stepHeader + r.message;
         return;
       }
 
@@ -493,6 +507,15 @@ const manifest = {
   networkAccess: { allowedDomains: ['none'] },
 };
 fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+
+const { execSync } = require('node:child_process');
+const zipPath = path.join(figmaDir, 'airdata-integrated-runner.zip');
+try {
+  execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${outDir}\\*' -DestinationPath '${zipPath}' -Force"`, { stdio: 'pipe' });
+  console.log('Pre-built ZIP packaged at:', zipPath);
+} catch (e) {
+  console.warn('Warning: Failed to create ZIP via PowerShell:', e.message);
+}
 
 console.log('Successfully built integrated runner in', outDir);
 console.log('Artifacts: code.js (' + Buffer.byteLength(compiled.outputText) + ' bytes), ui.html, manifest.json');

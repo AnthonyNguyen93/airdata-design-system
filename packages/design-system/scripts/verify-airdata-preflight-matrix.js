@@ -23,7 +23,7 @@ for (const C of [Component, SetNode]) {
   C.prototype.clone = function() {
     const c = new C(this.name);
     this._copyPropertiesTo(c);
-    c.componentPropertyDefinitions = structuredClone(this.componentPropertyDefinitions);
+    if (this.parent?.type !== 'COMPONENT_SET') c.componentPropertyDefinitions = structuredClone(this.componentPropertyDefinitions);
     return c;
   };
 }
@@ -418,13 +418,64 @@ async function runTestMatrix() {
 
     // Verify progress: phase 0 (preflight) was emitted, but phase 1/2/3 were NEVER reached
     const progressMsgs = messages.filter(m => m.type === 'PROGRESS').map(m => m.phase);
-    assert.ok(progressMsgs.some(p => p.includes('0/3: Đang tiền kiểm tra')), 'Phase 0 preflight started');
-    assert.ok(!progressMsgs.some(p => p.includes('1/3')), 'Phase 1 was NEVER reached');
-    assert.ok(!progressMsgs.some(p => p.includes('2/3')), 'Phase 2 was NEVER reached');
-    assert.ok(!progressMsgs.some(p => p.includes('3/3')), 'Phase 3 was NEVER reached');
+    assert.ok(progressMsgs.some(p => p && p.includes('0/3:') && p.toLowerCase().includes('tiền kiểm tra')), 'Phase 0 preflight started');
+    assert.ok(!progressMsgs.some(p => p && p.includes('1/3')), 'Phase 1 was NEVER reached');
+    assert.ok(!progressMsgs.some(p => p && p.includes('2/3')), 'Phase 2 was NEVER reached');
+    assert.ok(!progressMsgs.some(p => p && p.includes('3/3')), 'Phase 3 was NEVER reached');
+
+    const err = messages.find(m => m.type === 'ERROR');
+    assert.ok(err, 'Must produce ERROR message');
+    assert.equal(err.step, 'Bước 0/3: Tiền kiểm tra chỉ đọc file Airdata', 'Error must record the exact step of failure');
 
     assert.equal(snapshot(f.api.root), beforeRoot, 'Zero writes occurred across the entire document');
     console.log('  -> PASS: RUN_ALL_PIPELINE strictly stopped at preflight before any repair or composition.\n');
+  }
+
+  // --------------------------------------------------------------------------
+  // CASE 5: Native Figma Desktop variant getter throwing regression test
+  // --------------------------------------------------------------------------
+  console.log('CASE 5: Native Figma Desktop variant getter throwing regression test');
+  {
+    const set = new SetNode('TestSet');
+    set.componentPropertyDefinitions = { 'Prop#1:1': { type: 'TEXT', defaultValue: 'val' } };
+    const variantComp = new Component('VariantComp');
+    set.appendChild(variantComp);
+
+    // 5.1: Direct access on variant component MUST throw exact Figma Desktop error
+    assert.throws(
+      () => variantComp.componentPropertyDefinitions,
+      /Can only get component property definitions of a component set or non-variant component/
+    );
+    console.log('  -> PASS: variant.componentPropertyDefinitions throws exact Figma Desktop error.');
+
+    // 5.2: Standalone component access succeeds
+    const standalone = new Component('Standalone');
+    standalone.componentPropertyDefinitions = { 'Custom#2:1': { type: 'BOOLEAN', defaultValue: true } };
+    assert.deepEqual(standalone.componentPropertyDefinitions['Custom#2:1'].type, 'BOOLEAN');
+    console.log('  -> PASS: standalone.componentPropertyDefinitions succeeds.');
+
+    // 5.3: Set access succeeds
+    assert.ok(set.componentPropertyDefinitions['Prop#1:1']);
+    console.log('  -> PASS: set.componentPropertyDefinitions succeeds.');
+
+    // 5.4: airdataScreenSnapshot walks component sets with variant children without throwing
+    const f = await buildValidAirdataFixture();
+    const { context } = createRunnerSandbox(f.api);
+    const snap = context.airdataScreenSnapshot([set]);
+    assert.ok(typeof snap === 'string' && snap.length > 0);
+    const parsed = JSON.parse(snap);
+    const parsedVariant = parsed.find(n => n.name === 'VariantComp');
+    assert.ok(parsedVariant, 'Variant must be recorded in snapshot');
+    assert.equal(parsedVariant.componentPropertyDefinitions, undefined, 'Variant must not have definitions in snapshot');
+    const parsedSet = parsed.find(n => n.name === 'TestSet');
+    assert.ok(parsedSet.componentPropertyDefinitions, 'Set must have definitions in snapshot');
+    console.log('  -> PASS: airdataScreenSnapshot safely walks variant hierarchy without accessing variant getter.');
+
+    // 5.5: UI HTML contains build identifier badge
+    const uiContent = fs.readFileSync(path.join(root, 'figma/integrated-runner/ui.html'), 'utf8');
+    assert.ok(uiContent.includes('Build: 20261110.1435-r2'), 'UI must contain build code');
+    assert.ok(uiContent.includes('[Thất bại tại:'), 'UI must display step on failure');
+    console.log('  -> PASS: UI contains build badge and failure step display.\n');
   }
 
   console.log('===============================================================');

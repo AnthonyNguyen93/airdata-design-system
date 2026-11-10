@@ -13,11 +13,30 @@ vm.runInContext(oldTests.slice(0, oldTests.indexOf('async function runTests()'))
   '\nthis.hostClasses={MockBaseNode,MockFrameNode,MockComponentNode,MockComponentSetNode,MockTextNode,MockInstanceNode};', context);
 const { MockBaseNode: Base, MockFrameNode: Frame, MockComponentNode: Component,
   MockComponentSetNode: SetNode, MockTextNode: Text, MockInstanceNode: Instance } = context.hostClasses;
+Object.defineProperty(Component.prototype, 'componentPropertyDefinitions', {
+  configurable: true,
+  get() {
+    if (this.parent && this.parent.type === 'COMPONENT_SET') {
+      throw new Error('get_componentPropertyDefinitions: Can only get component property definitions of a component set or non-variant component.');
+    }
+    return this._componentPropertyDefinitions || (this._componentPropertyDefinitions = {});
+  },
+  set(v) {
+    if (this.parent && this.parent.type === 'COMPONENT_SET') {
+      throw new Error('set_componentPropertyDefinitions: Can only set component property definitions of a component set or non-variant component.');
+    }
+    this._componentPropertyDefinitions = v;
+  }
+});
 Object.defineProperty(Instance.prototype,'componentProperties',{
   get(){
     const values=this._nativeProperties || (this._nativeProperties={});
     const main=this.mainComponent;
-    const defs=Object.assign({},main&&main.parent&&main.parent.componentPropertyDefinitions,main&&main.componentPropertyDefinitions);
+    const defs=Object.assign({},
+      main && main.parent && main.parent.type === 'COMPONENT_SET'
+        ? main.parent.componentPropertyDefinitions
+        : (main && main.componentPropertyDefinitions)
+    );
     for(const [key,def] of Object.entries(defs))if(!values[key])values[key]={type:def.type,value:def.defaultValue};
     return values;
   },set(value){this._nativeProperties=value;}

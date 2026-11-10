@@ -82,7 +82,11 @@ async function composeAirdataScreens(api, spec) {
     for (const font of fonts.values())
         await api.loadFontAsync(font);
     const requireProperties = (n, names) => {
-        const defs = n.type === 'INSTANCE' ? n.componentProperties : { ...(n.parent?.type === 'COMPONENT_SET' ? n.parent.componentPropertyDefinitions : {}), ...n.componentPropertyDefinitions };
+        const defs = n.type === 'INSTANCE'
+            ? n.componentProperties
+            : (n.parent?.type === 'COMPONENT_SET'
+                ? n.parent.componentPropertyDefinitions
+                : n.componentPropertyDefinitions);
         for (const name of names) {
             const keys = Object.keys(defs).filter(k => k.split('#')[0] === name);
             if (keys.length !== 1)
@@ -323,10 +327,16 @@ function airdataScreenSnapshot(roots) {
     const walk = (n) => {
         const row = { id: n.id, name: n.name, type: n.type };
         for (const key of ['x', 'y', 'width', 'height', 'fills', 'strokes', 'boundVariables', 'characters', 'fontName', 'fontSize', 'textStyleId',
-            'componentPropertyReferences', 'componentPropertyDefinitions', 'componentProperties', 'layoutMode', 'layoutAlign', 'layoutGrow',
+            'componentPropertyReferences', 'layoutMode', 'layoutAlign', 'layoutGrow',
             'primaryAxisSizingMode', 'counterAxisSizingMode', 'visible', 'opacity', 'clipsContent', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'])
             if (key in n)
                 row[key] = n[key];
+        if (n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && (!n.parent || n.parent.type !== 'COMPONENT_SET'))) {
+            row.componentPropertyDefinitions = n.componentPropertyDefinitions;
+        }
+        if (n.type === 'INSTANCE') {
+            row.componentProperties = n.componentProperties;
+        }
         if ('getPluginDataKeys' in n)
             row.pluginData = n.getPluginDataKeys().sort().map(k => [k, n.getPluginData(k)]);
         nodes.push(row);

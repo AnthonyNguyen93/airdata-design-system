@@ -79,7 +79,11 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
       for (const seg of t.getStyledTextSegments(['fontName'])) fonts.set(JSON.stringify(seg.fontName), seg.fontName);
   for (const font of fonts.values()) await api.loadFontAsync(font);
   const requireProperties = (n: ComponentNode | InstanceNode, names: string[]) => {
-    const defs = n.type === 'INSTANCE' ? n.componentProperties : {...(n.parent?.type === 'COMPONENT_SET' ? n.parent.componentPropertyDefinitions : {}), ...n.componentPropertyDefinitions};
+    const defs = n.type === 'INSTANCE'
+      ? n.componentProperties
+      : (n.parent?.type === 'COMPONENT_SET'
+          ? (n.parent as ComponentSetNode).componentPropertyDefinitions
+          : (n as ComponentNode).componentPropertyDefinitions);
     for (const name of names) {
       const keys = Object.keys(defs).filter(k => k.split('#')[0] === name);
       if (keys.length !== 1) throw Error('Preflight missing property '+name+' on '+n.name);

@@ -306,8 +306,8 @@ class MockInstanceNode extends MockBaseNode {
     if (mainComponent) {
       const defs = Object.assign(
         {},
-        mainComponent.parent && mainComponent.parent.componentPropertyDefinitions ? mainComponent.parent.componentPropertyDefinitions : {},
-        mainComponent.componentPropertyDefinitions || {}
+        mainComponent.parent && mainComponent.parent.type === 'COMPONENT_SET' ? mainComponent.parent.componentPropertyDefinitions : {},
+        (!mainComponent.parent || mainComponent.parent.type !== 'COMPONENT_SET') ? (mainComponent.componentPropertyDefinitions || {}) : {}
       );
       for (const [k, def] of Object.entries(defs)) {
         this.componentProperties[k] = { type: def.type, value: def.defaultValue };

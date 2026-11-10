@@ -131,7 +131,10 @@
   </style>
 </head>
 <body>
-  <h2>Airdata · Master Recovery & Screen Composer</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+    <h2 style="margin:0;">Airdata · Master Recovery & Screen Composer</h2>
+    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1435-r2</span>
+  </div>
   <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
 
   <div class="actions-grid">
@@ -194,7 +197,8 @@
       setBusy(false);
 
       if (r.type === 'ERROR') {
-        status.textContent = 'LỖI: ' + r.message;
+        const stepHeader = r.step ? ('[Thất bại tại: ' + r.step + ']\n') : '';
+        status.textContent = '❌ LỖI:\n' + stepHeader + r.message;
         return;
       }
 

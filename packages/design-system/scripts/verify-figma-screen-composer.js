@@ -4,7 +4,7 @@ const {fixture,Base,Frame,Text,Component,SetNode}=require('./verify-figma-pilot'
 const {buildAirdataPilotDesktop}=require('./figma-pilot-desktop');
 const {repairAirdataPilotVisualQA}=require('./figma-pilot-visual-repair');
 const {wireAirdataPilotInputs}=require('./figma-pilot-input-runtime');
-for(const C of [Component,SetNode])C.prototype.clone=function(){const c=new C(this.name);this._copyPropertiesTo(c);c.componentPropertyDefinitions=structuredClone(this.componentPropertyDefinitions);return c;};
+for(const C of [Component,SetNode])C.prototype.clone=function(){const c=new C(this.name);this._copyPropertiesTo(c);if(this.parent?.type!=='COMPONENT_SET')c.componentPropertyDefinitions=structuredClone(this.componentPropertyDefinitions);return c;};
 const root=path.resolve(__dirname,'../figma/screens');
 const context={figma:{showUI(){},ui:{}},__html__:'',console,setTimeout};
 Base.prototype.getPluginDataKeys=function(){return [...this.pluginData.keys()];};

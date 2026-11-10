@@ -1740,7 +1740,11 @@ async function composeAirdataScreens(api, spec) {
     for (const font of fonts.values())
         await api.loadFontAsync(font);
     const requireProperties = (n, names) => {
-        const defs = n.type === 'INSTANCE' ? n.componentProperties : { ...(n.parent?.type === 'COMPONENT_SET' ? n.parent.componentPropertyDefinitions : {}), ...n.componentPropertyDefinitions };
+        const defs = n.type === 'INSTANCE'
+            ? n.componentProperties
+            : (n.parent?.type === 'COMPONENT_SET'
+                ? n.parent.componentPropertyDefinitions
+                : n.componentPropertyDefinitions);
         for (const name of names) {
             const keys = Object.keys(defs).filter(k => k.split('#')[0] === name);
             if (keys.length !== 1)
@@ -1981,10 +1985,16 @@ function airdataScreenSnapshot(roots) {
     const walk = (n) => {
         const row = { id: n.id, name: n.name, type: n.type };
         for (const key of ['x', 'y', 'width', 'height', 'fills', 'strokes', 'boundVariables', 'characters', 'fontName', 'fontSize', 'textStyleId',
-            'componentPropertyReferences', 'componentPropertyDefinitions', 'componentProperties', 'layoutMode', 'layoutAlign', 'layoutGrow',
+            'componentPropertyReferences', 'layoutMode', 'layoutAlign', 'layoutGrow',
             'primaryAxisSizingMode', 'counterAxisSizingMode', 'visible', 'opacity', 'clipsContent', 'paddingLeft', 'paddingRight', 'paddingTop', 'paddingBottom', 'itemSpacing'])
             if (key in n)
                 row[key] = n[key];
+        if (n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && (!n.parent || n.parent.type !== 'COMPONENT_SET'))) {
+            row.componentPropertyDefinitions = n.componentPropertyDefinitions;
+        }
+        if (n.type === 'INSTANCE') {
+            row.componentProperties = n.componentProperties;
+        }
         if ('getPluginDataKeys' in n)
             row.pluginData = n.getPluginDataKeys().sort().map(k => [k, n.getPluginData(k)]);
         nodes.push(row);
@@ -2233,24 +2243,29 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
 figma.showUI(__html__, { width: 500, height: 640 });
 const integratedPriorHandler = figma.ui.onmessage;
 figma.ui.onmessage = async (message, props) => {
+    let currentStep = 'Khởi tạo quy trình';
     if (message.type === 'RUN_ALL_PIPELINE') {
         if (pilotBusy)
             return;
         pilotBusy = true;
         try {
-            figma.ui.postMessage({ type: 'PROGRESS', phase: '0/3: Đang tiền kiểm tra chỉ đọc file Airdata...' });
+            currentStep = 'Bước 0/3: Tiền kiểm tra chỉ đọc file Airdata';
+            figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
             await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
-            figma.ui.postMessage({ type: 'PROGRESS', phase: '1/3: Đang kiểm tra màu master và vị trí component sets...' });
+            currentStep = 'Bước 1/3: Kiểm tra màu master và vị trí component sets';
+            figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
             const audit = await recoverAirdataMasterRendering(false, AIRDATA_RECOVERY_REFS);
             let repair = null;
             if (audit.mismatchesBefore > 0 || audit.overlapsBefore > 0) {
-                figma.ui.postMessage({ type: 'PROGRESS', phase: '2/3: Đang sửa màu fallback master và xếp lại 20 sets...' });
+                currentStep = 'Bước 2/3: Sửa màu fallback master và xếp lại 20 sets';
+                figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
                 repair = await recoverAirdataMasterRendering(true, AIRDATA_RECOVERY_REFS);
             }
             else {
-                figma.ui.postMessage({ type: 'PROGRESS', phase: '2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.' });
+                figma.ui.postMessage({ type: 'PROGRESS', phase: 'Bước 2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.' });
             }
-            figma.ui.postMessage({ type: 'PROGRESS', phase: '3/3: Đang ráp 2 màn hình (1440 & 1024), kiểm tra postflight và xuất PNG...' });
+            currentStep = 'Bước 3/3: Ráp 2 màn hình (1440 & 1024), kiểm tra postflight và xuất PNG';
+            figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
             const screens = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
             figma.ui.postMessage({
                 type: 'RESULT',
@@ -2261,7 +2276,7 @@ figma.ui.onmessage = async (message, props) => {
             });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', message: String(error) });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(error) });
         }
         finally {
             pilotBusy = false;
@@ -2273,13 +2288,15 @@ figma.ui.onmessage = async (message, props) => {
             return;
         pilotBusy = true;
         try {
-            figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: 'Đang tiền kiểm tra chỉ đọc...' });
+            currentStep = 'Tiền kiểm tra chỉ đọc trước khi dựng màn hình';
+            figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: currentStep + '...' });
             await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+            currentStep = 'Dựng 2 màn hình và kiểm tra postflight';
             const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
             figma.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', action: 'COMPOSE_SCREENS', message: String(error) });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'COMPOSE_SCREENS', message: String(error) });
         }
         finally {
             pilotBusy = false;
@@ -2291,14 +2308,16 @@ figma.ui.onmessage = async (message, props) => {
             return;
         pilotBusy = true;
         try {
-            postPilotProgress('Đang tiền kiểm tra chỉ đọc...');
+            currentStep = 'Tiền kiểm tra chỉ đọc file Airdata';
+            postPilotProgress(currentStep + '...');
             await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+            currentStep = message.type === 'REPAIR_RENDERING' ? 'Sửa hiển thị master và xếp lại 20 sets' : 'Kiểm tra màu master và độ chồng lấn';
             postPilotProgress(message.type === 'REPAIR_RENDERING' ? 'Đang sửa hiển thị master...' : 'Đang kiểm tra màu master...');
             const recovery = await recoverAirdataMasterRendering(message.type === 'REPAIR_RENDERING', AIRDATA_RECOVERY_REFS);
             figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery });
         }
         catch (e) {
-            figma.ui.postMessage({ type: 'ERROR', message: String(e) });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(e) });
         }
         finally {
             pilotBusy = false;

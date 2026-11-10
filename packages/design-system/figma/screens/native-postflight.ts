@@ -5,9 +5,15 @@ function airdataScreenSnapshot(roots: readonly BaseNode[]) {
   const walk = (n: BaseNode) => {
     const row: Record<string, unknown> = { id: n.id, name: n.name, type: n.type };
     for (const key of ['x','y','width','height','fills','strokes','boundVariables','characters','fontName','fontSize','textStyleId',
-      'componentPropertyReferences','componentPropertyDefinitions','componentProperties','layoutMode','layoutAlign','layoutGrow',
+      'componentPropertyReferences','layoutMode','layoutAlign','layoutGrow',
       'primaryAxisSizingMode','counterAxisSizingMode','visible','opacity','clipsContent','paddingLeft','paddingRight','paddingTop','paddingBottom','itemSpacing'])
       if (key in n) row[key] = (n as unknown as Record<string, unknown>)[key];
+    if (n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && (!n.parent || n.parent.type !== 'COMPONENT_SET'))) {
+      row.componentPropertyDefinitions = (n as ComponentSetNode | ComponentNode).componentPropertyDefinitions;
+    }
+    if (n.type === 'INSTANCE') {
+      row.componentProperties = (n as InstanceNode).componentProperties;
+    }
     if ('getPluginDataKeys' in n) row.pluginData = n.getPluginDataKeys().sort().map(k => [k, n.getPluginData(k)]);
     nodes.push(row);
     if ('children' in n) for (const child of n.children) walk(child);

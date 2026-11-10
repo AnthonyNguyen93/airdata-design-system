@@ -56,7 +56,18 @@ assert.ok(uiHtml.includes('AUDIT_RENDERING'), 'UI must dispatch AUDIT_RENDERING'
 assert.ok(uiHtml.includes('REPAIR_RENDERING'), 'UI must dispatch REPAIR_RENDERING');
 assert.ok(uiHtml.includes('renderScreensResult'), 'UI must render screens report and images');
 assert.ok(uiHtml.includes('airdata-integrated-result.json'), 'UI must provide report JSON download');
-console.log('  -> PASS: UI contains full 1-click and individual action buttons and PNG artifact download handlers.\n');
+assert.ok(uiHtml.includes('Build: 20261110.1435-r2'), 'UI must display build identifier');
+assert.ok(uiHtml.includes('[Thất bại tại:'), 'UI must display step where failure occurred');
+assert.ok(codeJs.includes('step: currentStep'), 'Runner must transmit currentStep on error');
+console.log('  -> PASS: UI contains full 1-click and individual action buttons, build code, step error info and PNG artifact download handlers.\n');
+
+// 3b. Pre-built ZIP archive checks
+console.log('TEST 3b: Pre-built ZIP archive verification');
+const zipPath = path.join(root, 'figma/airdata-integrated-runner.zip');
+assert.ok(fs.existsSync(zipPath), 'airdata-integrated-runner.zip must exist');
+const zipStats = fs.statSync(zipPath);
+assert.ok(zipStats.size > 20000, 'ZIP archive must contain valid compiled bundle and assets');
+console.log('  -> PASS: Pre-built ZIP exists (' + zipStats.size + ' bytes).\n');
 
 // 4. Host execution verification
 console.log('TEST 4: Host mock execution of integrated bundle');
