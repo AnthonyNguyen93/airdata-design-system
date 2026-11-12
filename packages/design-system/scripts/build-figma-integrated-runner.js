@@ -223,7 +223,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r4-diag-localhost';
+const BUILD_CODE = '20261110.1530-r4-diag-syntax-fix';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -418,13 +418,13 @@ const uiHtml = `<!doctype html>
     // Global error traps for sandboxed iframe
     window.onerror = function(msg, url, line, col, err) {
       updateDiag('ERR', 'Window Runtime Exception',
-        'Lỗi JavaScript trong UI:\n' + msg + '\nTại: ' + line + ':' + col + '\n' + (err && err.stack ? err.stack : ''), 'error');
+        'Lỗi JavaScript trong UI:\\n' + msg + '\\nTại: ' + line + ':' + col + '\\n' + (err && err.stack ? err.stack : ''), 'error');
     };
 
     window.onunhandledrejection = function(event) {
       const r = event.reason;
       updateDiag('ERR', 'Unhandled Promise Rejection',
-        'Promise bị từ chối:\n' + (r && r.stack ? r.stack : (r && r.message ? r.message : String(r))), 'error');
+        'Promise bị từ chối:\\n' + (r && r.stack ? r.stack : (r && r.message ? r.message : String(r))), 'error');
     };
 
     // Safe Storage with fallback
@@ -537,10 +537,10 @@ const uiHtml = `<!doctype html>
         } else {
           let errBody = '';
           try { errBody = await pairRes.text(); } catch (_) {}
-          updateDiag('2', 'Pairing bị từ chối', 'Endpoint: ' + pairUrl + '\nHTTP Status: ' + pairRes.status + ' ' + pairRes.statusText + '\nBody: ' + errBody, 'error');
+          updateDiag('2', 'Pairing bị từ chối', 'Endpoint: ' + pairUrl + '\\nHTTP Status: ' + pairRes.status + ' ' + pairRes.statusText + '\\nBody: ' + errBody, 'error');
         }
       } catch (err) {
-        updateDiag('2', 'Lỗi kết nối Pairing', 'Endpoint: ' + pairUrl + '\nError: ' + (err.name || 'Error') + ': ' + err.message + '\n(Kiểm tra server cổng 3846 hoặc quyền fetch localhost)', 'error');
+        updateDiag('2', 'Lỗi kết nối Pairing', 'Endpoint: ' + pairUrl + '\\nError: ' + (err.name || 'Error') + ': ' + err.message + '\\n(Kiểm tra server cổng 3846 hoặc quyền fetch localhost)', 'error');
       }
       return false;
     }
@@ -572,14 +572,14 @@ const uiHtml = `<!doctype html>
         if (!res.ok) {
           let errText = '';
           try { errText = await res.text(); } catch (_) {}
-          updateDiag('3', 'Polling HTTP ' + res.status, 'Endpoint: ' + pollUrl + '\nHTTP ' + res.status + ': ' + errText, 'error');
+          updateDiag('3', 'Polling HTTP ' + res.status, 'Endpoint: ' + pollUrl + '\\nHTTP ' + res.status + ': ' + errText, 'error');
           throw new Error('HTTP ' + res.status + ': ' + errText);
         }
         const data = await res.json();
         bridgeBadge.textContent = '● Bridge: Đã kết nối (localhost:3846)';
         bridgeBadge.style.color = '#16a34a';
 
-        updateDiag('4', 'Kết nối thành công (Live)', 'Heartbeat hoạt động bình thường.\nBuild: ' + PLUGIN_BUILD + '\nDocument: ' + (figmaDocName || 'Airdata') + ' (' + (figmaFileKey || 'undefined/preflight') + ')', 'success');
+        updateDiag('4', 'Kết nối thành công (Live)', 'Heartbeat hoạt động bình thường.\\nBuild: ' + PLUGIN_BUILD + '\\nDocument: ' + (figmaDocName || 'Airdata') + ' (' + (figmaFileKey || 'undefined/preflight') + ')', 'success');
 
         if (data.job && (!currentJobId || currentJobId !== data.job.id)) {
           currentJobId = data.job.id;
@@ -590,7 +590,7 @@ const uiHtml = `<!doctype html>
       } catch (err) {
         bridgeBadge.textContent = '○ Bridge: Mất kết nối (localhost:3846)';
         bridgeBadge.style.color = '#ef4444';
-        updateDiag('3', 'Lỗi Polling / Mạng', 'Endpoint: ' + BRIDGE_BASE + '/api/bridge/poll\nLỗi: ' + (err.name || 'Error') + ': ' + err.message, 'error');
+        updateDiag('3', 'Lỗi Polling / Mạng', 'Endpoint: ' + BRIDGE_BASE + '/api/bridge/poll\\nLỗi: ' + (err.name || 'Error') + ': ' + err.message, 'error');
       }
     }
     setInterval(pollBridge, 1200);
@@ -724,6 +724,24 @@ const uiHtml = `<!doctype html>
 `;
 
 fs.writeFileSync(path.join(outDir, 'ui.html'), uiHtml, 'utf8');
+
+// Parse and verify each inline script of generated ui.html using vm.Script
+const scriptTagRegex = /<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi;
+let scriptMatch;
+let inlineCount = 0;
+while ((scriptMatch = scriptTagRegex.exec(uiHtml)) !== null) {
+  inlineCount++;
+  const rawJs = scriptMatch[1];
+  try {
+    new vm.Script(rawJs, { filename: `ui.html#inline-script-${inlineCount}` });
+    console.log(`Verified inline script #${inlineCount} syntax with vm.Script (OK).`);
+  } catch (parseErr) {
+    throw new Error(`CRITICAL: Syntax error in generated ui.html inline script #${inlineCount}:\n${parseErr.stack || parseErr.message}`);
+  }
+}
+if (inlineCount === 0) {
+  throw new Error('CRITICAL: No <script> tags found in generated ui.html!');
+}
 
 // Manifest
 const manifest = {
