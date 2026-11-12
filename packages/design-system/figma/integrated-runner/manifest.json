@@ -11,6 +11,11 @@
   "networkAccess": {
     "allowedDomains": [
       "none"
-    ]
+    ],
+    "devAllowedDomains": [
+      "http://localhost:3846",
+      "http://127.0.0.1:3846"
+    ],
+    "reasoning": "Airdata local bridge runner communication with localhost on dedicated port 3846."
   }
 }

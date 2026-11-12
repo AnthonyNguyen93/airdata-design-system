@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require(path.resolve(__dirname, '../node_modules/typescript'));
+const { SESSION_TOKEN } = require('./figma-bridge-server');
 
 const root = path.resolve(__dirname, '..');
 const figmaDir = path.join(root, 'figma');
@@ -111,32 +112,36 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
   return { passed: true, verifiedBy: api.fileKey ? 'fileKey' : 'structural-preflight' };
 }
 
-figma.showUI(__html__, { width: 500, height: 640 });
+figma.showUI(__html__, { width: 500, height: 660 });
+try {
+  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '' });
+} catch (_) {}
 
 const integratedPriorHandler = figma.ui.onmessage;
-figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperties) => {
+figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: OnMessageProperties) => {
   let currentStep = 'Khởi tạo quy trình';
+  const jobId = message.jobId;
   if (message.type === 'RUN_ALL_PIPELINE') {
     if (pilotBusy) return;
     pilotBusy = true;
     try {
       currentStep = 'Bước 0/3: Tiền kiểm tra chỉ đọc file Airdata';
-      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
+      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...', jobId });
       await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
 
       currentStep = 'Bước 1/3: Kiểm tra màu master và vị trí component sets';
-      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
+      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...', jobId });
       const audit = await recoverAirdataMasterRendering(false, AIRDATA_RECOVERY_REFS);
       let repair = null;
       if (audit.mismatchesBefore > 0 || audit.overlapsBefore > 0) {
         currentStep = 'Bước 2/3: Sửa màu fallback master và xếp lại 20 sets';
-        figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
+        figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...', jobId });
         repair = await recoverAirdataMasterRendering(true, AIRDATA_RECOVERY_REFS);
       } else {
-        figma.ui.postMessage({ type: 'PROGRESS', phase: 'Bước 2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.' });
+        figma.ui.postMessage({ type: 'PROGRESS', phase: 'Bước 2/3: Master đã chuẩn (0 màu sai, 0 chồng lấn). Giữ nguyên.', jobId });
       }
       currentStep = 'Bước 3/3: Ráp 2 màn hình (1440 & 1024), kiểm tra postflight và xuất PNG';
-      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...' });
+      figma.ui.postMessage({ type: 'PROGRESS', phase: currentStep + '...', jobId });
       const screens = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
       figma.ui.postMessage({
         type: 'RESULT',
@@ -144,9 +149,10 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
         recovery: repair || audit,
         wasRepaired: Boolean(repair),
         screens,
+        jobId,
       });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(error) });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -158,13 +164,13 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
     pilotBusy = true;
     try {
       currentStep = 'Tiền kiểm tra chỉ đọc trước khi dựng màn hình';
-      figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: currentStep + '...' });
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'COMPOSE_SCREENS', phase: currentStep + '...', jobId });
       await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
       currentStep = 'Dựng 2 màn hình và kiểm tra postflight';
       const result = await composeAirdataScreens(figma, AIRDATA_SCREEN_SPEC);
-      figma.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result });
+      figma.ui.postMessage({ type: 'RESULT', action: 'COMPOSE_SCREENS', ...result, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'COMPOSE_SCREENS', message: String(error) });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'COMPOSE_SCREENS', message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -181,9 +187,9 @@ figma.ui.onmessage = async (message: { type?: string }, props: OnMessageProperti
       currentStep = message.type === 'REPAIR_RENDERING' ? 'Sửa hiển thị master và xếp lại 20 sets' : 'Kiểm tra màu master và độ chồng lấn';
       postPilotProgress(message.type === 'REPAIR_RENDERING' ? 'Đang sửa hiển thị master...' : 'Đang kiểm tra màu master...');
       const recovery = await recoverAirdataMasterRendering(message.type === 'REPAIR_RENDERING', AIRDATA_RECOVERY_REFS);
-      figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery });
+      figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery, jobId });
     } catch (e) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(e) });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, message: String(e), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -218,7 +224,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r4-preserve-value';
+const BUILD_CODE = '20261110.1530-r4-preserve-value-bridge';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -352,8 +358,8 @@ const uiHtml = `<!doctype html>
   </style>
 </head>
 <body>
-  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-    <h2 style="margin:0;">Airdata · Master Recovery & Screen Composer</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
+    <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối 127.0.0.1:3846...</span>
     <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: ${BUILD_CODE}</span>
   </div>
   <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
@@ -367,10 +373,16 @@ const uiHtml = `<!doctype html>
     </div>
   </div>
 
-  <pre id="status" role="status" aria-live="polite">Sẵn sàng. Nhấn nút bên trên để thực hiện.</pre>
+  <pre id="status" role="status" aria-live="polite">Sẵn sàng. Nhấn nút bên trên hoặc gửi lệnh từ bridge.</pre>
   <div id="artifacts"></div>
 
   <script>
+    const BRIDGE_TOKEN = "${SESSION_TOKEN}";
+    let currentJobId = null;
+    let figmaFileKey = '';
+    let figmaDocName = '';
+
+    const bridgeBadge = document.getElementById('bridgeBadge');
     const runAllBtn = document.getElementById('runAll');
     const composeBtn = document.getElementById('compose');
     const auditBtn = document.getElementById('renderAudit');
@@ -406,9 +418,41 @@ const uiHtml = `<!doctype html>
       parent.postMessage({ pluginMessage: { type: 'REPAIR_RENDERING' } }, '*');
     };
 
+    // Bridge polling loop
+    async function pollBridge() {
+      try {
+        const url = 'http://127.0.0.1:3846/api/bridge/poll?token=' + encodeURIComponent(BRIDGE_TOKEN) +
+          '&fileKey=' + encodeURIComponent(figmaFileKey) +
+          '&docName=' + encodeURIComponent(figmaDocName);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        bridgeBadge.textContent = '● Bridge: Đã kết nối (127.0.0.1:3846)';
+        bridgeBadge.style.color = '#16a34a';
+
+        if (data.job && (!currentJobId || currentJobId !== data.job.id)) {
+          currentJobId = data.job.id;
+          setBusy(true, '[Bridge Job ' + currentJobId + ']: Đang thực thi ' + data.job.action + '...');
+          artifacts.replaceChildren();
+          parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true } }, '*');
+        }
+      } catch (err) {
+        bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (127.0.0.1:3846)';
+        bridgeBadge.style.color = '#64748b';
+      }
+    }
+    setInterval(pollBridge, 1200);
+    pollBridge();
+
     window.onmessage = ({ data }) => {
       const r = data.pluginMessage;
       if (!r) return;
+
+      if (r.type === 'INIT') {
+        figmaFileKey = r.fileKey || '';
+        figmaDocName = r.docName || '';
+        return;
+      }
 
       if (r.type === 'PROGRESS') {
         status.textContent = r.phase || r.action || 'Đang xử lý...';
@@ -420,6 +464,7 @@ const uiHtml = `<!doctype html>
       if (r.type === 'ERROR') {
         const stepHeader = r.step ? ('[Thất bại tại: ' + r.step + ']\\n') : '';
         status.textContent = '❌ LỖI:\\n' + stepHeader + r.message;
+        reportBridgeResult(r, true);
         return;
       }
 
@@ -430,11 +475,13 @@ const uiHtml = `<!doctype html>
           '\\n- Sets chồng lấn: ' + r.overlapsBefore + ' → ' + r.overlapsAfter +
           '\\n- Giữ token aliases: ' + r.bindingsPreserved + ', text: ' + r.textPreserved +
           '\\n- Baseline giữ nguyên: ' + r.baselinePreserved;
+        reportBridgeResult(r, false);
         return;
       }
 
       if (r.action === 'COMPOSE_SCREENS') {
         renderScreensResult(r);
+        reportBridgeResult(r, false);
         return;
       }
 
@@ -448,9 +495,37 @@ const uiHtml = `<!doctype html>
         msg += '2. MÀN HÌNH: Đã tạo 4 frames tại trang \"Airdata / Product Screens\".\\n';
         status.textContent = msg;
         if (r.screens) renderScreensResult(r.screens);
+        reportBridgeResult(r, false);
         return;
       }
     };
+
+    function reportBridgeResult(r, isError) {
+      const activeId = r.jobId || currentJobId;
+      if (!activeId) return;
+
+      const screenshots = r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
+      fetch('http://127.0.0.1:3846/api/bridge/complete', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-airdata-token': BRIDGE_TOKEN
+        },
+        body: JSON.stringify({
+          jobId: activeId,
+          status: isError ? 'FAILED' : 'COMPLETED',
+          result: isError ? null : r,
+          error: isError ? r.message : null,
+          screenshots
+        })
+      }).then(resp => resp.json()).then(respData => {
+        status.textContent += '\\n\\n[Bridge] Đã gửi kết quả và ' + (respData.artifactsSaved || 0) + ' artifacts về repo!';
+      }).catch(sendErr => {
+        console.error('Failed to report completion to bridge:', sendErr);
+      });
+
+      currentJobId = null;
+    }
 
     function renderScreensResult(r) {
       const { screenshots = [], ...audit } = r.postflight || {};
@@ -504,7 +579,14 @@ const manifest = {
   ui: 'ui.html',
   editorType: ['figma'],
   documentAccess: 'dynamic-page',
-  networkAccess: { allowedDomains: ['none'] },
+  networkAccess: {
+    allowedDomains: ['none'],
+    devAllowedDomains: [
+      'http://localhost:3846',
+      'http://127.0.0.1:3846'
+    ],
+    reasoning: 'Airdata local bridge runner communication with localhost on dedicated port 3846.'
+  },
 };
 fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
