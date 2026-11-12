@@ -1,6 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SESSION_FILE = path.join(ROOT_DIR, 'figma/.bridge-session.json');
@@ -11,21 +12,35 @@ const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS'];
 const BUILD_BADGE = '20261110.1530-r4-preserve-value-bridge';
 
-// Ensure session file exists
-function getOrCreateSessionToken() {
+// Ensure cryptographically secure random session token
+function getOrCreateSessionToken(forceRotate = false) {
   try {
-    if (fs.existsSync(SESSION_FILE)) {
+    if (!forceRotate && fs.existsSync(SESSION_FILE)) {
       const data = JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8'));
-      if (data.token) return data.token;
+      // Require 64-char hex cryptographically secure token
+      if (data.token && /^[0-9a-f]{64}$/i.test(data.token)) {
+        return data.token;
+      }
     }
   } catch (_) {}
-  const token = 'airdata-bridge-' + Math.random().toString(36).slice(2) + '-' + Date.now();
+
+  // Generate 256-bit cryptographically secure random token
+  const token = crypto.randomBytes(32).toString('hex');
   fs.mkdirSync(path.dirname(SESSION_FILE), { recursive: true });
-  fs.writeFileSync(SESSION_FILE, JSON.stringify({ token, createdAt: new Date().toISOString() }, null, 2), 'utf8');
+  fs.writeFileSync(SESSION_FILE, JSON.stringify({
+    token,
+    createdAt: new Date().toISOString(),
+    rotatedAt: new Date().toISOString()
+  }, null, 2), 'utf8');
   return token;
 }
 
+// Invalidate any previously leaked token
+if (process.argv.includes('--rotate-token')) {
+  getOrCreateSessionToken(true);
+}
 const SESSION_TOKEN = getOrCreateSessionToken();
+const TOKEN_FINGERPRINT = crypto.createHash('sha256').update(SESSION_TOKEN).digest('hex').slice(0, 12);
 
 // In-memory state
 let activeJob = null;
@@ -61,7 +76,13 @@ function parseJsonBody(req) {
 
 function isAuthenticated(req, url) {
   const token = req.headers['x-airdata-token'] || url.searchParams.get('token');
-  return token === SESSION_TOKEN;
+  if (!token || typeof token !== 'string') return false;
+  if (token.length !== SESSION_TOKEN.length) return false;
+  try {
+    return crypto.timingSafeEqual(Buffer.from(token), Buffer.from(SESSION_TOKEN));
+  } catch (_) {
+    return false;
+  }
 }
 
 const server = http.createServer(async (req, res) => {
@@ -75,15 +96,16 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
   const pathname = url.pathname;
 
-  // 1. Status endpoint (public read for health check)
+  // 1. Status endpoint (public read for health check, redacts raw token)
   if (req.method === 'GET' && pathname === '/api/status') {
     const isPluginActive = (Date.now() - lastHeartbeat) < 5000;
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
-      bridgeVersion: '1.0.0',
+      bridgeVersion: '1.1.0',
       buildBadge: BUILD_BADGE,
       targetFileKey: TARGET_FILE_KEY,
+      tokenFingerprint: `sha256:${TOKEN_FINGERPRINT}`,
       pluginConnected: isPluginActive,
       lastHeartbeat: lastHeartbeat ? new Date(lastHeartbeat).toISOString() : null,
       pluginInfo: isPluginActive ? pluginInfo : null,
@@ -98,14 +120,41 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Authentication check for all /api/ endpoints below
-  if (!isAuthenticated(req, url)) {
-    res.writeHead(401, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'Unauthorized: Invalid or missing session token' }));
+  // 2. Local pairing endpoint (negotiates session token with local Figma plugin)
+  if (req.method === 'POST' && pathname === '/api/bridge/pair') {
+    const remoteAddr = req.socket.remoteAddress;
+    const isLocal = remoteAddr === '127.0.0.1' || remoteAddr === '::1' || remoteAddr === '::ffff:127.0.0.1';
+    if (!isLocal) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Pairing only allowed from localhost loopback' }));
+      return;
+    }
+
+    const origin = req.headers['origin'];
+    if (origin && origin !== 'null' && !origin.startsWith('http://127.0.0.1') && !origin.startsWith('http://localhost') && !origin.includes('figma.com')) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Forbidden origin for pairing' }));
+      return;
+    }
+
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      paired: true,
+      token: SESSION_TOKEN,
+      targetFileKey: TARGET_FILE_KEY,
+      buildBadge: BUILD_BADGE
+    }));
     return;
   }
 
-  // 2. Submit new Job
+  // Authentication check for all operations below
+  if (!isAuthenticated(req, url)) {
+    res.writeHead(401, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Unauthorized: Invalid or missing session token', needsPairing: true }));
+    return;
+  }
+
+  // 3. Submit new Job
   if (req.method === 'POST' && pathname === '/api/jobs') {
     try {
       const body = await parseJsonBody(req);
@@ -125,7 +174,6 @@ const server = http.createServer(async (req, res) => {
 
       // Concurrency guard: reject if active job is currently queued or running
       if (activeJob && (activeJob.status === 'QUEUED' || activeJob.status === 'RUNNING')) {
-        // Check for stale job (> 120s)
         const age = Date.now() - new Date(activeJob.createdAt).getTime();
         if (age < 120000) {
           res.writeHead(409, { 'Content-Type': 'application/json' });
@@ -138,7 +186,7 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      const jobId = 'job-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+      const jobId = 'job-' + Date.now() + '-' + crypto.randomBytes(4).toString('hex');
       activeJob = {
         id: jobId,
         action,
@@ -165,7 +213,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 3. Plugin Poll (called periodically by Figma plugin ui.html)
+  // 4. Plugin Poll (called periodically by Figma plugin ui.html)
   if (req.method === 'GET' && pathname === '/api/bridge/poll') {
     lastHeartbeat = Date.now();
     const clientFileKey = url.searchParams.get('fileKey');
@@ -193,7 +241,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 4. Plugin Complete (called by Figma plugin when job finishes)
+  // 5. Plugin Complete (called by Figma plugin when job finishes)
   if (req.method === 'POST' && pathname === '/api/bridge/complete') {
     try {
       const body = await parseJsonBody(req);
@@ -214,14 +262,14 @@ const server = http.createServer(async (req, res) => {
       fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
       const savedArtifacts = [];
 
-      // 4a. Save result JSON
+      // 5a. Save result JSON
       if (body.result) {
         const jsonPath = path.join(ARTIFACTS_DIR, 'airdata-integrated-result.json');
         fs.writeFileSync(jsonPath, JSON.stringify(body.result, null, 2), 'utf8');
         savedArtifacts.push(jsonPath);
       }
 
-      // 4b. Save PNG screenshots
+      // 5b. Save PNG screenshots
       const screenshots = body.screenshots || body.result?.postflight?.screenshots || [];
       for (const shot of screenshots) {
         if (shot.pngBase64) {
@@ -250,7 +298,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 5. Query Job Status
+  // 6. Query Job Status
   if (req.method === 'GET' && pathname.startsWith('/api/jobs/')) {
     const jobId = pathname.slice('/api/jobs/'.length);
     let job = (activeJob && activeJob.id === jobId) ? activeJob : jobHistory.find(j => j.id === jobId);
@@ -284,7 +332,7 @@ function startBridgeServer() {
   server.listen(PORT, '127.0.0.1', () => {
     console.log(`[Airdata Figma Bridge] Listening on http://127.0.0.1:${PORT}`);
     console.log(`[Airdata Figma Bridge] Target Document: ${TARGET_FILE_KEY}`);
-    console.log(`[Airdata Figma Bridge] Session Token: ${SESSION_TOKEN}`);
+    console.log(`[Airdata Figma Bridge] Session Token Fingerprint: sha256:${TOKEN_FINGERPRINT}`);
   });
   return server;
 }

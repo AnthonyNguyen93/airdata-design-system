@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require(path.resolve(__dirname, '../node_modules/typescript'));
-const { SESSION_TOKEN } = require('./figma-bridge-server');
 
 const root = path.resolve(__dirname, '..');
 const figmaDir = path.join(root, 'figma');
@@ -377,7 +376,7 @@ const uiHtml = `<!doctype html>
   <div id="artifacts"></div>
 
   <script>
-    const BRIDGE_TOKEN = "${SESSION_TOKEN}";
+    let bridgeToken = window.localStorage.getItem('airdata_bridge_token') || '';
     let currentJobId = null;
     let figmaFileKey = '';
     let figmaDocName = '';
@@ -418,13 +417,42 @@ const uiHtml = `<!doctype html>
       parent.postMessage({ pluginMessage: { type: 'REPAIR_RENDERING' } }, '*');
     };
 
-    // Bridge polling loop
+    // Ensure paired with local bridge
+    async function ensurePaired() {
+      if (bridgeToken) return true;
+      try {
+        const pairRes = await fetch('http://127.0.0.1:3846/api/bridge/pair', { method: 'POST' });
+        if (pairRes.ok) {
+          const pairData = await pairRes.json();
+          if (pairData.token) {
+            bridgeToken = pairData.token;
+            window.localStorage.setItem('airdata_bridge_token', bridgeToken);
+            return true;
+          }
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    // Bridge polling loop with local pairing
     async function pollBridge() {
       try {
-        const url = 'http://127.0.0.1:3846/api/bridge/poll?token=' + encodeURIComponent(BRIDGE_TOKEN) +
+        const paired = await ensurePaired();
+        if (!paired) {
+          bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (127.0.0.1:3846)';
+          bridgeBadge.style.color = '#64748b';
+          return;
+        }
+
+        const url = 'http://127.0.0.1:3846/api/bridge/poll?token=' + encodeURIComponent(bridgeToken) +
           '&fileKey=' + encodeURIComponent(figmaFileKey) +
           '&docName=' + encodeURIComponent(figmaDocName);
         const res = await fetch(url);
+        if (res.status === 401) {
+          bridgeToken = '';
+          window.localStorage.removeItem('airdata_bridge_token');
+          throw new Error('Unauthorized');
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         bridgeBadge.textContent = '● Bridge: Đã kết nối (127.0.0.1:3846)';
@@ -509,7 +537,7 @@ const uiHtml = `<!doctype html>
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-airdata-token': BRIDGE_TOKEN
+          'x-airdata-token': bridgeToken
         },
         body: JSON.stringify({
           jobId: activeId,

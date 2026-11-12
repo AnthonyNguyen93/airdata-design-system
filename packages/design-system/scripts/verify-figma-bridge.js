@@ -52,9 +52,35 @@ async function runBridgeVerification() {
   assert.equal(statusRes.body.status, 'ok');
   assert.equal(statusRes.body.targetFileKey, TARGET_FILE_KEY);
   assert.equal(statusRes.body.buildBadge, BUILD_BADGE);
-  console.log('  -> PASS: /api/status returns valid health and metadata.\n');
+  assert.ok(statusRes.body.tokenFingerprint.startsWith('sha256:'));
+  // Ensure raw token is NEVER exposed in status
+  assert.equal(statusRes.raw.includes(SESSION_TOKEN), false, 'Raw token must never appear in status output');
+  console.log('  -> PASS: /api/status returns valid health, redacted token fingerprint.\n');
 
-  console.log('TEST 2: Authentication security');
+  console.log('TEST 2: Local pairing handshake');
+  const pairRes = await request('POST', '/api/bridge/pair');
+  assert.equal(pairRes.status, 200);
+  assert.equal(pairRes.body.paired, true);
+  assert.equal(pairRes.body.targetFileKey, TARGET_FILE_KEY);
+  assert.equal(pairRes.body.token, SESSION_TOKEN);
+  assert.ok(/^[0-9a-f]{64}$/i.test(pairRes.body.token), 'Token must be 64-char cryptographically secure hex');
+  console.log('  -> PASS: Local pairing successfully negotiates 256-bit crypto token on localhost.\n');
+
+  console.log('TEST 3: Token secrecy in Git-tracked files');
+  const uiPath = path.resolve(__dirname, '../figma/integrated-runner/ui.html');
+  const codePath = path.resolve(__dirname, '../figma/integrated-runner/code.js');
+  if (fs.existsSync(uiPath)) {
+    const uiContent = fs.readFileSync(uiPath, 'utf8');
+    assert.equal(uiContent.includes(SESSION_TOKEN), false, 'ui.html must NOT contain hardcoded session token');
+    assert.equal(uiContent.includes('airdata-bridge-tgrbrok2iok-1794457343294'), false, 'Leaked token must be purged');
+  }
+  if (fs.existsSync(codePath)) {
+    const codeContent = fs.readFileSync(codePath, 'utf8');
+    assert.equal(codeContent.includes(SESSION_TOKEN), false, 'code.js must NOT contain hardcoded session token');
+  }
+  console.log('  -> PASS: Zero hardcoded session tokens in Git-tracked bundle files.\n');
+
+  console.log('TEST 4: Authentication security');
   const noAuth = await request('POST', '/api/jobs', { action: 'COMPOSE_SCREENS' });
   assert.equal(noAuth.status, 401, 'Request without token must be 401');
 
@@ -62,7 +88,7 @@ async function runBridgeVerification() {
   assert.equal(badAuth.status, 401, 'Request with invalid token must be 401');
   console.log('  -> PASS: Unauthenticated/invalid requests are rejected with 401.\n');
 
-  console.log('TEST 3: Target document & action whitelisting');
+  console.log('TEST 5: Target document & action whitelisting');
   const wrongDoc = await request('POST', '/api/jobs', { action: 'COMPOSE_SCREENS', targetFileKey: 'wrong-key-123' }, SESSION_TOKEN);
   assert.equal(wrongDoc.status, 400);
   assert.ok(wrongDoc.body.error.includes('Target file mismatch'));
@@ -72,26 +98,26 @@ async function runBridgeVerification() {
   assert.ok(badAction.body.error.includes('Invalid action'));
   console.log('  -> PASS: Non-target documents and unauthorized actions strictly rejected.\n');
 
-  console.log('TEST 4: Concurrency control & job lifecycle');
-  // 4a. Submit job 1
+  console.log('TEST 6: Concurrency control & job lifecycle');
+  // 6a. Submit job 1
   const job1Res = await request('POST', '/api/jobs', { action: 'COMPOSE_SCREENS', targetFileKey: TARGET_FILE_KEY }, SESSION_TOKEN);
   assert.equal(job1Res.status, 201);
   const job1Id = job1Res.body.jobId;
   assert.ok(job1Id);
 
-  // 4b. Plugin polls and receives job 1
+  // 6b. Plugin polls and receives job 1
   const poll1 = await request('GET', `/api/bridge/poll?token=${SESSION_TOKEN}&fileKey=${TARGET_FILE_KEY}&docName=Airdata+DS`);
   assert.equal(poll1.status, 200);
   assert.equal(poll1.body.job.id, job1Id);
   assert.equal(poll1.body.job.action, 'COMPOSE_SCREENS');
 
-  // 4c. Submit job 2 while job 1 is RUNNING -> Must be rejected with 409 Conflict
+  // 6c. Submit job 2 while job 1 is RUNNING -> Must be rejected with 409 Conflict
   const job2Conflict = await request('POST', '/api/jobs', { action: 'AUDIT_RENDERING', targetFileKey: TARGET_FILE_KEY }, SESSION_TOKEN);
   assert.equal(job2Conflict.status, 409, 'Concurrent job submission must return 409 Conflict');
   assert.ok(job2Conflict.body.error.includes('Concurrency lock'));
   console.log('  -> PASS: Concurrency mutex blocks overlapping jobs with 409 Conflict.\n');
 
-  console.log('TEST 5: Job completion & artifact delivery to repo');
+  console.log('TEST 7: Job completion & artifact delivery to repo');
   const mockResult = {
     created: 0,
     reused: 4,
@@ -137,7 +163,7 @@ async function runBridgeVerification() {
   }
   console.log('  -> PASS: Execution artifacts and 4 PNGs saved to disk in repository.\n');
 
-  console.log('TEST 6: Rerun capability after completion');
+  console.log('TEST 8: Rerun capability after completion');
   // Mutex is released, job 2 can now be submitted
   const job2Res = await request('POST', '/api/jobs', { action: 'COMPOSE_SCREENS', targetFileKey: TARGET_FILE_KEY }, SESSION_TOKEN);
   assert.equal(job2Res.status, 201);
