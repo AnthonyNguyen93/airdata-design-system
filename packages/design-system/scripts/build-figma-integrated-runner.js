@@ -223,7 +223,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r4-preserve-value-bridge-localhost';
+const BUILD_CODE = '20261110.1530-r4-diag-localhost';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -361,6 +361,22 @@ const uiHtml = `<!doctype html>
     <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
     <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: ${BUILD_CODE}</span>
   </div>
+
+  <!-- Real-time Diagnostic HUD -->
+  <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Consolas,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #1e293b; padding-bottom:4px;">
+      <span style="font-weight:700; color:#38bdf8;">CHẨN ĐOÁN BRIDGE & MẠNG</span>
+      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">${BUILD_CODE}</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      <div><span style="color:#64748b;">Bridge URL: </span><span id="diagTarget" style="color:#e2e8f0; font-weight:600;">http://localhost:3846</span></div>
+      <div><span style="color:#64748b;">Bộ nhớ token: </span><span id="diagStorage" style="color:#e2e8f0;">Đang kiểm tra...</span></div>
+      <div><span style="color:#64748b;">Document: </span><span id="diagDoc" style="color:#e2e8f0;">Chờ figma.ui INIT...</span></div>
+      <div><span style="color:#64748b;">Tiến trình: </span><span id="diagStep" style="color:#fbbf24; font-weight:700;">[1/4] UI Khởi động...</span></div>
+    </div>
+    <div id="diagDetail" style="background:#020617; border:1px solid #1e293b; border-radius:4px; padding:6px 8px; color:#cbd5e1; font-size:10px; min-height:36px; white-space:pre-wrap; word-break:break-all;">Đang nạp script runner...</div>
+  </div>
+
   <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
 
   <div class="actions-grid">
@@ -376,7 +392,84 @@ const uiHtml = `<!doctype html>
   <div id="artifacts"></div>
 
   <script>
-    let bridgeToken = window.localStorage.getItem('airdata_bridge_token') || '';
+    const BRIDGE_BASE = 'http://localhost:3846';
+    const PLUGIN_BUILD = '${BUILD_CODE}';
+
+    function updateDiag(stepNum, stepTitle, detail, state) {
+      const stepEl = document.getElementById('diagStep');
+      const detailEl = document.getElementById('diagDetail');
+      const colors = {
+        info: '#38bdf8',
+        warn: '#fbbf24',
+        success: '#4ade80',
+        error: '#f87171'
+      };
+      if (stepEl) {
+        stepEl.textContent = '[' + stepNum + '/4] ' + stepTitle;
+        stepEl.style.color = colors[state] || '#fbbf24';
+      }
+      if (detailEl) {
+        const timeStr = new Date().toTimeString().split(' ')[0];
+        detailEl.textContent = '[' + timeStr + '] ' + detail;
+        detailEl.style.color = state === 'error' ? '#fca5a5' : (state === 'success' ? '#86efac' : '#cbd5e1');
+      }
+    }
+
+    // Global error traps for sandboxed iframe
+    window.onerror = function(msg, url, line, col, err) {
+      updateDiag('ERR', 'Window Runtime Exception',
+        'Lỗi JavaScript trong UI:\n' + msg + '\nTại: ' + line + ':' + col + '\n' + (err && err.stack ? err.stack : ''), 'error');
+    };
+
+    window.onunhandledrejection = function(event) {
+      const r = event.reason;
+      updateDiag('ERR', 'Unhandled Promise Rejection',
+        'Promise bị từ chối:\n' + (r && r.stack ? r.stack : (r && r.message ? r.message : String(r))), 'error');
+    };
+
+    // Safe Storage with fallback
+    const safeStorage = {
+      isNative: false,
+      desc: 'Checking...',
+      mem: {},
+      init() {
+        try {
+          const testKey = '__airdata_test_key__';
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+          this.isNative = true;
+          this.desc = 'localStorage (Native Window)';
+        } catch (e) {
+          this.isNative = false;
+          this.desc = 'In-memory fallback (localStorage bị chặn: ' + (e.name || e.message) + ')';
+        }
+        const storageEl = document.getElementById('diagStorage');
+        if (storageEl) storageEl.textContent = this.desc;
+      },
+      get(k) {
+        if (this.isNative) {
+          try { return window.localStorage.getItem(k); } catch (_) {}
+        }
+        return this.mem[k] || null;
+      },
+      set(k, v) {
+        if (this.isNative) {
+          try { window.localStorage.setItem(k, v); return; } catch (_) {}
+        }
+        this.mem[k] = String(v);
+      },
+      remove(k) {
+        if (this.isNative) {
+          try { window.localStorage.removeItem(k); return; } catch (_) {}
+        }
+        delete this.mem[k];
+      }
+    };
+
+    safeStorage.init();
+    updateDiag('1', 'UI Khởi động thành công', 'Bộ nhớ: ' + safeStorage.desc + '. Đang chuẩn bị pairing...', 'info');
+
+    let bridgeToken = safeStorage.get('airdata_bridge_token') || '';
     let currentJobId = null;
     let figmaFileKey = '';
     let figmaDocName = '';
@@ -419,18 +512,36 @@ const uiHtml = `<!doctype html>
 
     // Ensure paired with local bridge
     async function ensurePaired() {
-      if (bridgeToken) return true;
+      if (bridgeToken) {
+        updateDiag('2', 'Token đã có sẵn', 'Đang dùng token đã lưu (' + bridgeToken.slice(0, 8) + '...). Bắt đầu polling...', 'info');
+        return true;
+      }
+      const pairUrl = BRIDGE_BASE + '/api/bridge/pair';
+      updateDiag('2', 'Đang gửi Pairing...', 'POST ' + pairUrl + '...', 'warn');
       try {
-        const pairRes = await fetch('http://localhost:3846/api/bridge/pair', { method: 'POST' });
+        const pairRes = await fetch(pairUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pluginBuild: PLUGIN_BUILD })
+        });
         if (pairRes.ok) {
           const pairData = await pairRes.json();
           if (pairData.token) {
             bridgeToken = pairData.token;
-            window.localStorage.setItem('airdata_bridge_token', bridgeToken);
+            safeStorage.set('airdata_bridge_token', bridgeToken);
+            updateDiag('2', 'Pairing thành công', 'Đã nhận token hợp lệ. Server build: ' + (pairData.serverBuild || 'ok'), 'success');
             return true;
+          } else {
+            updateDiag('2', 'Pairing thiếu token', 'HTTP 200 nhưng payload không có token.', 'error');
           }
+        } else {
+          let errBody = '';
+          try { errBody = await pairRes.text(); } catch (_) {}
+          updateDiag('2', 'Pairing bị từ chối', 'Endpoint: ' + pairUrl + '\nHTTP Status: ' + pairRes.status + ' ' + pairRes.statusText + '\nBody: ' + errBody, 'error');
         }
-      } catch (_) {}
+      } catch (err) {
+        updateDiag('2', 'Lỗi kết nối Pairing', 'Endpoint: ' + pairUrl + '\nError: ' + (err.name || 'Error') + ': ' + err.message + '\n(Kiểm tra server cổng 3846 hoặc quyền fetch localhost)', 'error');
+      }
       return false;
     }
 
@@ -439,24 +550,36 @@ const uiHtml = `<!doctype html>
       try {
         const paired = await ensurePaired();
         if (!paired) {
-          bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (localhost:3846)';
-          bridgeBadge.style.color = '#64748b';
+          bridgeBadge.textContent = '○ Bridge: Chờ ghép nối (localhost:3846)';
+          bridgeBadge.style.color = '#ef4444';
           return;
         }
 
-        const url = 'http://localhost:3846/api/bridge/poll?token=' + encodeURIComponent(bridgeToken) +
+        const pollUrl = BRIDGE_BASE + '/api/bridge/poll?token=' + encodeURIComponent(bridgeToken) +
           '&fileKey=' + encodeURIComponent(figmaFileKey) +
-          '&docName=' + encodeURIComponent(figmaDocName);
-        const res = await fetch(url);
+          '&docName=' + encodeURIComponent(figmaDocName) +
+          '&pluginBuild=' + encodeURIComponent(PLUGIN_BUILD) +
+          '&clientType=figma-desktop-plugin';
+
+        updateDiag('3', 'Đang Polling Heartbeat...', 'GET ' + BRIDGE_BASE + '/api/bridge/poll...', 'info');
+        const res = await fetch(pollUrl);
         if (res.status === 401) {
           bridgeToken = '';
-          window.localStorage.removeItem('airdata_bridge_token');
-          throw new Error('Unauthorized');
+          safeStorage.remove('airdata_bridge_token');
+          updateDiag('3', 'Token hết hạn (401)', 'Session token không khớp. Sẽ tự động pair lại lượt sau.', 'warn');
+          throw new Error('Unauthorized 401: Token rotated or invalid');
         }
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) {
+          let errText = '';
+          try { errText = await res.text(); } catch (_) {}
+          updateDiag('3', 'Polling HTTP ' + res.status, 'Endpoint: ' + pollUrl + '\nHTTP ' + res.status + ': ' + errText, 'error');
+          throw new Error('HTTP ' + res.status + ': ' + errText);
+        }
         const data = await res.json();
         bridgeBadge.textContent = '● Bridge: Đã kết nối (localhost:3846)';
         bridgeBadge.style.color = '#16a34a';
+
+        updateDiag('4', 'Kết nối thành công (Live)', 'Heartbeat hoạt động bình thường.\nBuild: ' + PLUGIN_BUILD + '\nDocument: ' + (figmaDocName || 'Airdata') + ' (' + (figmaFileKey || 'undefined/preflight') + ')', 'success');
 
         if (data.job && (!currentJobId || currentJobId !== data.job.id)) {
           currentJobId = data.job.id;
@@ -465,8 +588,9 @@ const uiHtml = `<!doctype html>
           parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true } }, '*');
         }
       } catch (err) {
-        bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (localhost:3846)';
-        bridgeBadge.style.color = '#64748b';
+        bridgeBadge.textContent = '○ Bridge: Mất kết nối (localhost:3846)';
+        bridgeBadge.style.color = '#ef4444';
+        updateDiag('3', 'Lỗi Polling / Mạng', 'Endpoint: ' + BRIDGE_BASE + '/api/bridge/poll\nLỗi: ' + (err.name || 'Error') + ': ' + err.message, 'error');
       }
     }
     setInterval(pollBridge, 1200);
@@ -479,6 +603,8 @@ const uiHtml = `<!doctype html>
       if (r.type === 'INIT') {
         figmaFileKey = r.fileKey || '';
         figmaDocName = r.docName || '';
+        const docEl = document.getElementById('diagDoc');
+        if (docEl) docEl.textContent = (figmaDocName || 'Airdata') + ' (' + (figmaFileKey || 'undefined/preflight') + ')';
         return;
       }
 
@@ -533,7 +659,7 @@ const uiHtml = `<!doctype html>
       if (!activeId) return;
 
       const screenshots = r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
-      fetch('http://localhost:3846/api/bridge/complete', {
+      fetch(BRIDGE_BASE + '/api/bridge/complete', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -544,7 +670,8 @@ const uiHtml = `<!doctype html>
           status: isError ? 'FAILED' : 'COMPLETED',
           result: isError ? null : r,
           error: isError ? r.message : null,
-          screenshots
+          screenshots,
+          pluginBuild: PLUGIN_BUILD
         })
       }).then(resp => resp.json()).then(respData => {
         status.textContent += '\\n\\n[Bridge] Đã gửi kết quả và ' + (respData.artifactsSaved || 0) + ' artifacts về repo!';

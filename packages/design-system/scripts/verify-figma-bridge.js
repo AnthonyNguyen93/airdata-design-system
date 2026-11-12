@@ -113,10 +113,15 @@ async function runBridgeVerification() {
   assert.ok(job1Id);
 
   // 6b. Plugin polls and receives job 1
-  const poll1 = await request('GET', `/api/bridge/poll?token=${SESSION_TOKEN}&fileKey=${TARGET_FILE_KEY}&docName=Airdata+DS`);
+  const poll1 = await request('GET', `/api/bridge/poll?token=${SESSION_TOKEN}&fileKey=${TARGET_FILE_KEY}&docName=Airdata+DS&pluginBuild=${BUILD_BADGE}`);
   assert.equal(poll1.status, 200);
   assert.equal(poll1.body.job.id, job1Id);
   assert.equal(poll1.body.job.action, 'COMPOSE_SCREENS');
+
+  // Verify status records pluginBuild and active connection
+  const statusActive = await request('GET', '/api/status');
+  assert.equal(statusActive.body.pluginConnected, true);
+  assert.equal(statusActive.body.pluginBuild, BUILD_BADGE);
 
   // 6c. Submit job 2 while job 1 is RUNNING -> Must be rejected with 409 Conflict
   const job2Conflict = await request('POST', '/api/jobs', { action: 'AUDIT_RENDERING', targetFileKey: TARGET_FILE_KEY }, SESSION_TOKEN);

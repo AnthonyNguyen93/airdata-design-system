@@ -53,7 +53,7 @@ function request(method, path, body = null, token = null) {
 async function main() {
   const args = process.argv.slice(2);
   let action = 'COMPOSE_SCREENS';
-  let waitTimeout = 60000;
+  let waitTimeout = 120000;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--action' && args[i + 1]) action = args[++i];
@@ -117,6 +117,7 @@ async function main() {
       if (s.pluginConnected) {
         connected = true;
         console.log(`[CONNECTED] Plugin connected from Figma Desktop!`);
+        console.log(`Plugin Build: ${s.pluginBuild || 'unknown'} (Server Build: ${s.serverBuild || s.buildBadge})`);
         break;
       }
     }

@@ -10,7 +10,7 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS'];
-const BUILD_BADGE = '20261110.1530-r4-preserve-value-bridge-localhost';
+const BUILD_BADGE = '20261110.1530-r4-diag-localhost';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -93,6 +93,8 @@ async function handleRequest(req, res) {
 
   const url = new URL(req.url, `http://localhost:${PORT}`);
   const pathname = url.pathname;
+  const remoteAddr = req.socket.remoteAddress;
+  console.log(`[Bridge Server ${new Date().toISOString()}] ${req.method} ${pathname} from ${remoteAddr} (origin: ${req.headers['origin'] || 'none'})`);
 
   // 1. Status endpoint (public read for health check, redacts raw token)
   if (req.method === 'GET' && pathname === '/api/status') {
@@ -100,11 +102,13 @@ async function handleRequest(req, res) {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
-      bridgeVersion: '1.2.0',
+      bridgeVersion: '1.3.0',
+      serverBuild: BUILD_BADGE,
       buildBadge: BUILD_BADGE,
       targetFileKey: TARGET_FILE_KEY,
       tokenFingerprint: `sha256:${TOKEN_FINGERPRINT}`,
       pluginConnected: isPluginActive,
+      pluginBuild: isPluginActive && pluginInfo ? pluginInfo.pluginBuild : null,
       lastHeartbeat: lastHeartbeat ? new Date(lastHeartbeat).toISOString() : null,
       pluginInfo: isPluginActive ? pluginInfo : null,
       activeJob: activeJob ? {
@@ -135,12 +139,18 @@ async function handleRequest(req, res) {
       return;
     }
 
+    let pairBody = {};
+    try { pairBody = await parseJsonBody(req); } catch (_) {}
+    const clientBuild = pairBody?.pluginBuild || url.searchParams.get('pluginBuild') || 'unknown';
+
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       paired: true,
       token: SESSION_TOKEN,
       targetFileKey: TARGET_FILE_KEY,
-      buildBadge: BUILD_BADGE
+      serverBuild: BUILD_BADGE,
+      buildBadge: BUILD_BADGE,
+      receivedPluginBuild: clientBuild
     }));
     return;
   }
@@ -216,9 +226,16 @@ async function handleRequest(req, res) {
     lastHeartbeat = Date.now();
     const clientFileKey = url.searchParams.get('fileKey');
     const clientDocumentName = url.searchParams.get('docName');
-    if (clientFileKey || clientDocumentName) {
-      pluginInfo = { fileKey: clientFileKey, docName: clientDocumentName };
-    }
+    const clientBuild = url.searchParams.get('pluginBuild') || url.searchParams.get('build') || 'unknown';
+    const clientType = url.searchParams.get('clientType') || 'figma-plugin';
+
+    pluginInfo = {
+      fileKey: clientFileKey || 'undefined',
+      docName: clientDocumentName || 'undefined',
+      pluginBuild: clientBuild,
+      clientType,
+      lastHeartbeat: new Date(lastHeartbeat).toISOString()
+    };
 
     if (activeJob && activeJob.status === 'QUEUED') {
       activeJob.status = 'RUNNING';
