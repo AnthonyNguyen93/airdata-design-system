@@ -1,0 +1,44 @@
+{
+  "verifiedAt": "2026-11-12T08:58:42.466Z",
+  "document": "MMpjP9AnveDuv43uqRxMsQ",
+  "serverBuild": "20261110.1530-r4-diag-syntax-fix",
+  "run1": {
+    "jobId": "job-1794473453552-e3556d4a",
+    "created": 0,
+    "reused": 4,
+    "screenIds": [
+      "4131:6707",
+      "4131:7021",
+      "4131:7335",
+      "4131:7675"
+    ],
+    "postflightPassed": true,
+    "issuesCount": 0
+  },
+  "run2": {
+    "jobId": "job-1794473888221-be8d620b",
+    "created": 0,
+    "reused": 4,
+    "screenIds": [
+      "4131:6707",
+      "4131:7021",
+      "4131:7335",
+      "4131:7675"
+    ],
+    "postflightPassed": true,
+    "issuesCount": 0,
+    "protectedUnchanged": true,
+    "reusedUnchanged": true
+  },
+  "idempotencePassed": true,
+  "artifacts": {
+    "run1Dir": "C:\\Users\\ADMIN\\Desktop\\Design System\\packages\\design-system\\figma\\screens\\native-validation\\run-1-job-1794473453552-e3556d4a",
+    "run2Dir": "C:\\Users\\ADMIN\\Desktop\\Design System\\packages\\design-system\\figma\\screens\\native-validation\\run-2-job-1794473888221-be8d620b",
+    "pngs": [
+      "airdata-screen-4131_6707.png",
+      "airdata-screen-4131_7021.png",
+      "airdata-screen-4131_7335.png",
+      "airdata-screen-4131_7675.png"
+    ]
+  }
+}
