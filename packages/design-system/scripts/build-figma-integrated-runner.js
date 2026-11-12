@@ -223,7 +223,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r4-preserve-value-bridge';
+const BUILD_CODE = '20261110.1530-r4-preserve-value-bridge-localhost';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -358,7 +358,7 @@ const uiHtml = `<!doctype html>
 </head>
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
-    <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối 127.0.0.1:3846...</span>
+    <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
     <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: ${BUILD_CODE}</span>
   </div>
   <p class="desc">Kiểm tra màu master, xếp phẳng 20 expansion sets, ráp 2 màn hình nghiệp vụ (1440 & 1024px) và xuất PNG native.</p>
@@ -421,7 +421,7 @@ const uiHtml = `<!doctype html>
     async function ensurePaired() {
       if (bridgeToken) return true;
       try {
-        const pairRes = await fetch('http://127.0.0.1:3846/api/bridge/pair', { method: 'POST' });
+        const pairRes = await fetch('http://localhost:3846/api/bridge/pair', { method: 'POST' });
         if (pairRes.ok) {
           const pairData = await pairRes.json();
           if (pairData.token) {
@@ -439,12 +439,12 @@ const uiHtml = `<!doctype html>
       try {
         const paired = await ensurePaired();
         if (!paired) {
-          bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (127.0.0.1:3846)';
+          bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (localhost:3846)';
           bridgeBadge.style.color = '#64748b';
           return;
         }
 
-        const url = 'http://127.0.0.1:3846/api/bridge/poll?token=' + encodeURIComponent(bridgeToken) +
+        const url = 'http://localhost:3846/api/bridge/poll?token=' + encodeURIComponent(bridgeToken) +
           '&fileKey=' + encodeURIComponent(figmaFileKey) +
           '&docName=' + encodeURIComponent(figmaDocName);
         const res = await fetch(url);
@@ -455,7 +455,7 @@ const uiHtml = `<!doctype html>
         }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        bridgeBadge.textContent = '● Bridge: Đã kết nối (127.0.0.1:3846)';
+        bridgeBadge.textContent = '● Bridge: Đã kết nối (localhost:3846)';
         bridgeBadge.style.color = '#16a34a';
 
         if (data.job && (!currentJobId || currentJobId !== data.job.id)) {
@@ -465,7 +465,7 @@ const uiHtml = `<!doctype html>
           parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true } }, '*');
         }
       } catch (err) {
-        bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (127.0.0.1:3846)';
+        bridgeBadge.textContent = '○ Bridge: Chờ máy chủ (localhost:3846)';
         bridgeBadge.style.color = '#64748b';
       }
     }
@@ -533,7 +533,7 @@ const uiHtml = `<!doctype html>
       if (!activeId) return;
 
       const screenshots = r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
-      fetch('http://127.0.0.1:3846/api/bridge/complete', {
+      fetch('http://localhost:3846/api/bridge/complete', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -610,8 +610,7 @@ const manifest = {
   networkAccess: {
     allowedDomains: ['none'],
     devAllowedDomains: [
-      'http://localhost:3846',
-      'http://127.0.0.1:3846'
+      'http://localhost:3846'
     ],
     reasoning: 'Airdata local bridge runner communication with localhost on dedicated port 3846.'
   },

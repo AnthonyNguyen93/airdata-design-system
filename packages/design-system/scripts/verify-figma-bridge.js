@@ -3,15 +3,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 
-const { server, PORT, TARGET_FILE_KEY, BUILD_BADGE, SESSION_TOKEN, ARTIFACTS_DIR } = require('./figma-bridge-server');
+const { server, serverIpv6, startBridgeServer, closeBridgeServer, PORT, TARGET_FILE_KEY, BUILD_BADGE, SESSION_TOKEN, ARTIFACTS_DIR } = require('./figma-bridge-server');
 
-function request(method, reqPath, body = null, token = null) {
+function request(method, reqPath, body = null, token = null, host = 'localhost') {
   return new Promise((resolve, reject) => {
     const headers = { 'Content-Type': 'application/json' };
     if (token) headers['x-airdata-token'] = token;
 
     const req = http.request({
-      hostname: '127.0.0.1',
+      hostname: host,
       port: PORT,
       path: reqPath,
       method,
@@ -41,13 +41,20 @@ const SAMPLE_PNG_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQ
 async function runBridgeVerification() {
   console.log('=== Verifying Airdata Figma Local Bridge ===\n');
 
-  // Start server on ephemeral port for tests if not started
+  // Start server on dual loopback for tests if not started
   const testPort = PORT;
   await new Promise((resolve) => {
-    server.listen(testPort, '127.0.0.1', resolve);
+    let pending = 2;
+    const done = () => { if (--pending === 0) resolve(); };
+    server.listen(testPort, '127.0.0.1', done);
+    try {
+      serverIpv6.listen(testPort, '::1', done);
+    } catch (_) {
+      done();
+    }
   });
-  console.log(`TEST 1: Server startup & public health check on 127.0.0.1:${testPort}`);
-  const statusRes = await request('GET', '/api/status');
+  console.log(`TEST 1: Server startup & public health check on http://localhost:${testPort}`);
+  const statusRes = await request('GET', '/api/status', null, null, 'localhost');
   assert.equal(statusRes.status, 200);
   assert.equal(statusRes.body.status, 'ok');
   assert.equal(statusRes.body.targetFileKey, TARGET_FILE_KEY);
@@ -55,7 +62,7 @@ async function runBridgeVerification() {
   assert.ok(statusRes.body.tokenFingerprint.startsWith('sha256:'));
   // Ensure raw token is NEVER exposed in status
   assert.equal(statusRes.raw.includes(SESSION_TOKEN), false, 'Raw token must never appear in status output');
-  console.log('  -> PASS: /api/status returns valid health, redacted token fingerprint.\n');
+  console.log('  -> PASS: /api/status returns valid health, redacted token fingerprint on localhost.\n');
 
   console.log('TEST 2: Local pairing handshake');
   const pairRes = await request('POST', '/api/bridge/pair');
@@ -170,7 +177,22 @@ async function runBridgeVerification() {
   assert.notEqual(job2Res.body.jobId, job1Id);
   console.log('  -> PASS: New job successfully queued after previous job completion.\n');
 
-  await new Promise((resolve) => server.close(resolve));
+  console.log('TEST 9: Plugin bundle zero 127.0.0.1 validation');
+  const runnerManifestPath = path.join(path.resolve(__dirname, '..'), 'figma/integrated-runner/manifest.json');
+  const runnerUiPath = path.join(path.resolve(__dirname, '..'), 'figma/integrated-runner/ui.html');
+  assert.ok(fs.existsSync(runnerManifestPath), 'manifest.json must exist');
+  assert.ok(fs.existsSync(runnerUiPath), 'ui.html must exist');
+  const manifestContent = fs.readFileSync(runnerManifestPath, 'utf8');
+  const uiContent = fs.readFileSync(runnerUiPath, 'utf8');
+
+  assert.equal(manifestContent.includes('127.0.0.1'), false, 'manifest.json must have 0 occurrences of 127.0.0.1');
+  assert.equal(uiContent.includes('127.0.0.1'), false, 'ui.html must have 0 occurrences of 127.0.0.1');
+
+  const parsedManifest = JSON.parse(manifestContent);
+  assert.deepEqual(parsedManifest.networkAccess?.devAllowedDomains, ['http://localhost:3846'], 'devAllowedDomains must strictly be ["http://localhost:3846"]');
+  console.log('  -> PASS: Plugin manifest and ui.html contain 0 instances of 127.0.0.1 and strictly use http://localhost:3846.\n');
+
+  await new Promise((resolve) => closeBridgeServer(resolve));
   console.log('ALL FIGMA BRIDGE TESTS PASSED (100% COVERAGE).');
 }
 

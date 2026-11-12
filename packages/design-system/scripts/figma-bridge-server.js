@@ -10,21 +10,19 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS'];
-const BUILD_BADGE = '20261110.1530-r4-preserve-value-bridge';
+const BUILD_BADGE = '20261110.1530-r4-preserve-value-bridge-localhost';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
   try {
     if (!forceRotate && fs.existsSync(SESSION_FILE)) {
       const data = JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8'));
-      // Require 64-char hex cryptographically secure token
       if (data.token && /^[0-9a-f]{64}$/i.test(data.token)) {
         return data.token;
       }
     }
   } catch (_) {}
 
-  // Generate 256-bit cryptographically secure random token
   const token = crypto.randomBytes(32).toString('hex');
   fs.mkdirSync(path.dirname(SESSION_FILE), { recursive: true });
   fs.writeFileSync(SESSION_FILE, JSON.stringify({
@@ -35,7 +33,6 @@ function getOrCreateSessionToken(forceRotate = false) {
   return token;
 }
 
-// Invalidate any previously leaked token
 if (process.argv.includes('--rotate-token')) {
   getOrCreateSessionToken(true);
 }
@@ -48,8 +45,9 @@ let lastHeartbeat = 0;
 let pluginInfo = null;
 const jobHistory = [];
 
-function setCorsHeaders(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+function setCorsHeaders(res, req) {
+  const origin = req?.headers['origin'] || '*';
+  res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Airdata-Token, Authorization');
 }
@@ -85,15 +83,15 @@ function isAuthenticated(req, url) {
   }
 }
 
-const server = http.createServer(async (req, res) => {
-  setCorsHeaders(res);
+async function handleRequest(req, res) {
+  setCorsHeaders(res, req);
   if (req.method === 'OPTIONS') {
     res.writeHead(204);
     res.end();
     return;
   }
 
-  const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
+  const url = new URL(req.url, `http://localhost:${PORT}`);
   const pathname = url.pathname;
 
   // 1. Status endpoint (public read for health check, redacts raw token)
@@ -102,7 +100,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
-      bridgeVersion: '1.1.0',
+      bridgeVersion: '1.2.0',
       buildBadge: BUILD_BADGE,
       targetFileKey: TARGET_FILE_KEY,
       tokenFingerprint: `sha256:${TOKEN_FINGERPRINT}`,
@@ -131,7 +129,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     const origin = req.headers['origin'];
-    if (origin && origin !== 'null' && !origin.startsWith('http://127.0.0.1') && !origin.startsWith('http://localhost') && !origin.includes('figma.com')) {
+    if (origin && origin !== 'null' && !origin.startsWith('http://localhost') && !origin.startsWith('http://127.0.0.1') && !origin.includes('figma.com')) {
       res.writeHead(403, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Forbidden origin for pairing' }));
       return;
@@ -326,15 +324,30 @@ const server = http.createServer(async (req, res) => {
 
   res.writeHead(404, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ error: 'Endpoint not found' }));
-});
+}
+
+const server = http.createServer(handleRequest);
+const serverIpv6 = http.createServer(handleRequest);
 
 function startBridgeServer() {
   server.listen(PORT, '127.0.0.1', () => {
-    console.log(`[Airdata Figma Bridge] Listening on http://127.0.0.1:${PORT}`);
+    console.log(`[Airdata Figma Bridge] Listening on http://localhost:${PORT} (127.0.0.1)`);
     console.log(`[Airdata Figma Bridge] Target Document: ${TARGET_FILE_KEY}`);
     console.log(`[Airdata Figma Bridge] Session Token Fingerprint: sha256:${TOKEN_FINGERPRINT}`);
   });
+  try {
+    serverIpv6.listen(PORT, '::1', () => {
+      console.log(`[Airdata Figma Bridge] Listening on http://localhost:${PORT} (::1)`);
+    });
+  } catch (_) {}
   return server;
+}
+
+function closeBridgeServer(cb) {
+  let pending = 2;
+  const done = () => { if (--pending === 0 && cb) cb(); };
+  try { server.close(done); } catch (_) { done(); }
+  try { serverIpv6.close(done); } catch (_) { done(); }
 }
 
 if (require.main === module) {
@@ -343,7 +356,9 @@ if (require.main === module) {
 
 module.exports = {
   server,
+  serverIpv6,
   startBridgeServer,
+  closeBridgeServer,
   PORT,
   TARGET_FILE_KEY,
   BUILD_BADGE,

@@ -22,7 +22,7 @@ function request(method, path, body = null, token = null) {
     if (token) headers['x-airdata-token'] = token;
 
     const req = http.request({
-      hostname: '127.0.0.1',
+      hostname: 'localhost',
       port: PORT,
       path,
       method,
@@ -62,7 +62,7 @@ async function main() {
 
   console.log(`=== Airdata Figma Bridge Client ===`);
   console.log(`Action: ${action}`);
-  console.log(`Target: http://127.0.0.1:${PORT}`);
+  console.log(`Target: http://localhost:${PORT}`);
 
   // 1. Check bridge server health (auto-start if not running)
   let status;
