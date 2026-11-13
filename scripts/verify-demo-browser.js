@@ -699,6 +699,199 @@ async function runVerification() {
     assert(finalPopupClosed, 'Escape key closed calendar popover');
     assert(finalActiveElementId === 'datepicker-single', `DOM focus restored to trigger element id "datepicker-single" (actual: "${finalActiveElementId}")`);
 
+    // 3.9 Date Range Selection (Chọn Range)
+    console.log('Testing Date Range selection (start and end date)...');
+    await client.evaluate('document.getElementById("datepicker-range").click()');
+    await sleep(300);
+
+    const isRangePopupOpen = await client.evaluate('document.querySelector(".ds-datepicker__popup") !== null');
+    assert(isRangePopupOpen, 'Click on range datepicker trigger opened calendar popup');
+
+    // Pick start date: day 10
+    await client.evaluate(`
+      (() => {
+        const cells = Array.from(document.querySelectorAll('.ds-datepicker__day:not(.ds-datepicker__day--outside)'));
+        const day10 = cells.find(c => c.innerText.trim() === '10');
+        if (day10) day10.click();
+      })()
+    `);
+    await sleep(250);
+
+    const rangePendingDisplay = await client.evaluate('document.getElementById("datepicker-range")?.innerText');
+    assert(rangePendingDisplay.includes('10/11/2026 – ...'), `Range display shows pending end: "${rangePendingDisplay.trim()}"`);
+
+    // Pick end date: day 20
+    await client.evaluate(`
+      (() => {
+        const cells = Array.from(document.querySelectorAll('.ds-datepicker__day:not(.ds-datepicker__day--outside)'));
+        const day20 = cells.find(c => c.innerText.trim() === '20');
+        if (day20) day20.click();
+      })()
+    `);
+    await sleep(250);
+
+    const rangeCompletePopup = await client.evaluate('document.querySelector(".ds-datepicker__popup") === null');
+    const rangeCompleteDisplay = await client.evaluate('document.getElementById("datepicker-range")?.innerText');
+    const rangeCompleteState = await client.evaluate('document.getElementById("range-date-state")?.innerText');
+    assert(rangeCompletePopup, 'Selecting end date completed range and closed popover');
+    assert(rangeCompleteDisplay.includes('10/11/2026 – 20/11/2026'), `Range display value verified: "${rangeCompleteDisplay.trim()}"`);
+    assert(rangeCompleteState.includes('10/11/2026 – 20/11/2026'), `Range state callback verified: "${rangeCompleteState.trim()}"`);
+
+    // 3.10 Clear Functionality (Nút Xóa Lựa Chọn)
+    console.log('Testing Clear button on Range and Single DatePicker...');
+    // Clear on Range DatePicker
+    await client.evaluate(`
+      (() => {
+        const clearBtn = document.querySelector('#datepicker-range .ds-datepicker__clear-button');
+        if (clearBtn) clearBtn.click();
+      })()
+    `);
+    await sleep(250);
+
+    const rangeClearedDisplay = await client.evaluate('document.getElementById("datepicker-range")?.innerText');
+    const rangeClearedState = await client.evaluate('document.getElementById("range-date-state")?.innerText');
+    assert(!rangeClearedDisplay.includes('10/11/2026'), 'Range trigger display cleared after clear button click');
+    assert(rangeClearedState.includes('(chưa chọn)'), `Range state callback reset to null: "${rangeClearedState.trim()}"`);
+
+    // Clear on Single DatePicker
+    await client.evaluate(`
+      (() => {
+        const clearBtn = document.querySelector('#datepicker-single .ds-datepicker__clear-button');
+        if (clearBtn) clearBtn.click();
+      })()
+    `);
+    await sleep(250);
+
+    const singleClearedDisplay = await client.evaluate('document.getElementById("datepicker-single")?.innerText');
+    const singleClearedState = await client.evaluate('document.getElementById("single-date-state")?.innerText');
+    assert(!singleClearedDisplay.includes('06/11/2026'), 'Single trigger display cleared after clear button click');
+    assert(singleClearedState.includes('(chưa chọn)'), `Single state callback reset to null: "${singleClearedState.trim()}"`);
+
+    // 3.11 Disabled State Enforcement
+    console.log('Testing Disabled DatePicker non-interactivity...');
+    const disabledAttrs = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('datepicker-disabled');
+        return {
+          ariaDisabled: el.getAttribute('aria-disabled'),
+          hasDisabledClass: el.classList.contains('ds-datepicker__trigger--disabled'),
+          text: el.innerText.trim(),
+        };
+      })()
+    `);
+    assert(disabledAttrs.ariaDisabled === 'true', 'Disabled DatePicker has aria-disabled="true"');
+    assert(disabledAttrs.hasDisabledClass, 'Disabled DatePicker has class .ds-datepicker__trigger--disabled');
+    assert(disabledAttrs.text.includes('06/11/2026'), `Disabled DatePicker retains locked date display: "${disabledAttrs.text}"`);
+
+    // Attempt mouse click on disabled trigger
+    await client.evaluate('document.getElementById("datepicker-disabled").click()');
+    await sleep(200);
+    const popupAfterDisabledClick = await client.evaluate('document.querySelector(".ds-datepicker__popup") !== null');
+    assert(!popupAfterDisabledClick, 'Mouse click on disabled DatePicker did not open calendar popup');
+
+    // Attempt keyboard Enter on disabled trigger
+    await client.evaluate('document.getElementById("datepicker-disabled").focus()');
+    await client.pressKey('Enter', 'Enter', 13);
+    await sleep(200);
+    const popupAfterDisabledKey = await client.evaluate('document.querySelector(".ds-datepicker__popup") !== null');
+    assert(!popupAfterDisabledKey, 'Keyboard Enter on disabled DatePicker did not open calendar popup');
+
+    // 3.12 maxDate Boundary Clamping & Selection Block
+    console.log('Testing maxDate boundary enforcement (min: 01/11/2026, max: 20/11/2026)...');
+    await client.evaluate('document.getElementById("datepicker-minmax").click()');
+    await sleep(300);
+
+    const boundaryCheck = await client.evaluate(`
+      (() => {
+        const cells = Array.from(document.querySelectorAll('.ds-datepicker__day:not(.ds-datepicker__day--outside)'));
+        const day20 = cells.find(c => c.innerText.trim() === '20');
+        const day21 = cells.find(c => c.innerText.trim() === '21');
+        return {
+          day20Disabled: day20 ? day20.disabled || day20.classList.contains('ds-datepicker__day--disabled') : null,
+          day21Disabled: day21 ? day21.disabled && day21.classList.contains('ds-datepicker__day--disabled') && day21.getAttribute('aria-disabled') === 'true' : null,
+        };
+      })()
+    `);
+    assert(boundaryCheck.day20Disabled === false, 'Day 20 (maxDate boundary) is enabled and selectable');
+    assert(boundaryCheck.day21Disabled === true, 'Day 21 (beyond maxDate) is disabled with aria-disabled="true"');
+
+    // Attempt to click disabled day 25
+    await client.evaluate(`
+      (() => {
+        const cells = Array.from(document.querySelectorAll('.ds-datepicker__day:not(.ds-datepicker__day--outside)'));
+        const day25 = cells.find(c => c.innerText.trim() === '25');
+        if (day25) day25.click();
+      })()
+    `);
+    await sleep(200);
+
+    const minmaxDisplayAfterDisabledClick = await client.evaluate('document.getElementById("datepicker-minmax")?.innerText');
+    const minmaxStateAfterDisabledClick = await client.evaluate('document.getElementById("minmax-date-state")?.innerText');
+    assert(minmaxDisplayAfterDisabledClick.includes('10/11/2026'), 'Clicking day beyond maxDate rejected: display remains 10/11/2026');
+    assert(minmaxStateAfterDisabledClick.includes('10/11/2026'), 'Clicking day beyond maxDate rejected: state remains 10/11/2026');
+
+    // Focus active/selected day cell in grid for keyboard navigation
+    await client.evaluate(`
+      (() => {
+        const activeCell = document.querySelector('.ds-datepicker__day--selected') || document.querySelector('.ds-datepicker__day--focused');
+        if (activeCell) activeCell.focus();
+      })()
+    `);
+    await sleep(150);
+
+    // Keyboard navigation beyond maxDate clamps at maxDate
+    // From day 10, ArrowDown twice (+14 days -> day 24, must clamp to maxDate day 20)
+    await client.pressKey('ArrowDown', 'ArrowDown', 40);
+    await sleep(150);
+    await client.pressKey('ArrowDown', 'ArrowDown', 40);
+    await sleep(150);
+
+    const clampedDayMax = await client.evaluate('document.activeElement.innerText.trim()');
+    assert(clampedDayMax === '20', `ArrowDown navigation clamped at maxDate boundary: day 20 (actual: "${clampedDayMax}")`);
+
+    // Press Enter to select clamped day 20
+    await client.pressKey('Enter', 'Enter', 13);
+    await sleep(250);
+
+    const minmaxDisplayAfterSelect = await client.evaluate('document.getElementById("datepicker-minmax")?.innerText');
+    const minmaxStateAfterSelect = await client.evaluate('document.getElementById("minmax-date-state")?.innerText');
+    assert(minmaxDisplayAfterSelect.includes('20/11/2026'), `maxDate selection display verified: "${minmaxDisplayAfterSelect.trim()}"`);
+    assert(minmaxStateAfterSelect.includes('20/11/2026'), `maxDate selection state callback verified: "${minmaxStateAfterSelect.trim()}"`);
+
+    // 3.13 Controlled Value Updated Externally
+    console.log('Testing controlled DatePicker value updated from outside...');
+    // Click external button to set date to 25/11/2026
+    await client.evaluate('document.getElementById("btn-set-external-date").click()');
+    await sleep(250);
+
+    const extDisplayValue = await client.evaluate('document.getElementById("datepicker-single")?.innerText');
+    const extStateValue = await client.evaluate('document.getElementById("single-date-state")?.innerText');
+    assert(extDisplayValue.includes('25/11/2026'), `External update reflected in trigger display: "${extDisplayValue.trim()}"`);
+    assert(extStateValue.includes('25/11/2026'), `External update reflected in state callback: "${extStateValue.trim()}"`);
+
+    // Open popup to verify calendar view synchronized to 25/11/2026
+    await client.evaluate('document.getElementById("datepicker-single").click()');
+    await sleep(250);
+
+    const syncYearTitle = await client.evaluate('document.querySelector(".ds-datepicker__year-title")?.innerText.trim()');
+    const syncMonthTitle = await client.evaluate('document.querySelector(".ds-datepicker__month-title")?.innerText.trim()');
+    const selectedDayText = await client.evaluate('document.querySelector(".ds-datepicker__day--selected")?.innerText.trim()');
+    assert(syncYearTitle === '2026' && syncMonthTitle === 'Tháng 11', `Calendar view synced to external month: ${syncMonthTitle} ${syncYearTitle}`);
+    assert(selectedDayText === '25', `Calendar selected cell synced to external day: day ${selectedDayText}`);
+
+    // Close popup
+    await client.pressKey('Escape', 'Escape', 27);
+    await sleep(200);
+
+    // Click external clear button (set to null)
+    await client.evaluate('document.getElementById("btn-clear-external-date").click()');
+    await sleep(250);
+
+    const extClearedDisplay = await client.evaluate('document.getElementById("datepicker-single")?.innerText');
+    const extClearedState = await client.evaluate('document.getElementById("single-date-state")?.innerText');
+    assert(!extClearedDisplay.includes('25/11/2026'), 'External null update cleared trigger display');
+    assert(extClearedState.includes('(chưa chọn)'), `External null update reflected in state callback: "${extClearedState.trim()}"`);
+
     client.close();
   } catch (err) {
     console.error('Verification failed with error:', err);

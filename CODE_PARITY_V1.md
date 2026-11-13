@@ -204,7 +204,7 @@ Thành phần cốt lõi duy nhất từng bị thiếu trên cả 4 frame canva
      - Tuân thủ Segoe UI, token màu Airdata (`--ds-theme-brand-primary` `#16610E`), phím điều hướng APG (Enter mở, Escape đóng và trả focus về trigger; Arrow/PageUp/PageDown di chuyển focus ô ngày; Enter/Space trên các nút điều hướng ngoài grid được cô lập chuẩn xác).
    - **Kiểm chứng thực tế:**
      - 5/5 unit & boundary test suites trong `packages/design-system/scripts/verify-datepicker.js`.
-     - 54/54 interactive browser tests trong Google Chrome qua CDP (`scripts/verify-demo-browser.js`).
+     - 81/81 interactive browser tests trong Google Chrome qua CDP (`scripts/verify-demo-browser.js`).
      - 4 ảnh chụp màn hình độ phân giải thực tại 1440px và 1024px: `demo/screenshots/booking-1440.png`, `demo/screenshots/booking-1024.png`, `demo/screenshots/accounting-1440.png`, `demo/screenshots/accounting-1024.png` cùng ảnh popup `demo/screenshots/datepicker-open.png`.
      - Lệnh chạy demo: `npm run demo` (mở tại `http://localhost:3847/demo/`, loopback 127.0.0.1 với containment bảo mật).
 
@@ -261,7 +261,7 @@ Tất cả các bộ kiểm thử nội bộ tự động có sẵn trong repo �
 | **Figma Foundations Spec** | `npm run audit:figma` | **PASSED** | 112/112 tests passed. 3 collections (Primitives, Theme, Semantic), 13 foundation text styles, 4 elevations. |
 | **Figma Component Mappings** | `npm run audit:figma-components` | **PASSED** | 175/175 tests passed. 23 component mappings cốt lõi, trần variant <= 165. |
 | **DatePicker Foundation & Boundary** | `node packages/design-system/scripts/verify-datepicker.js` | **PASSED** | 5/5 test suites. Export công khai, local date purity (0 timezone shift), leap year 2024 vs 2025, range & canonical CSS. |
-| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | 54/54 tests passed trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore). 4 ảnh chụp 1440px và 1024px cho 2 màn hình + datepicker open. |
+| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | 81/81 tests passed trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore, date range selection, clear functionality, disabled state, maxDate selection blocking, controlled value external sync). Lưu log kiểm chứng tại `qa/browser-verification.txt`. 4 ảnh chụp 1440px và 1024px cho 2 màn hình + datepicker open. |
 | **Handoff Documentation Suite** | `npm run audit:handoff` | **PASSED** | 171/171 tests passed. Tất cả liên kết markdown nội bộ đều phân giải chính xác. |
 
 ### Giới hạn Kỹ thuật Được Ghi nhận:

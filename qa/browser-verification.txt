@@ -1,0 +1,132 @@
+﻿===============================================================
+ AIRDATA DESIGN SYSTEM - COMPREHENSIVE BROWSER VERIFICATION
+===============================================================
+
+[1/6] Starting demo server on loopback 127.0.0.1:3847...
+Demo server listening on http://127.0.0.1:3847/demo/
+Testing server loopback binding and security allowlist...
+  [PASS] Server serves /demo/ with 200 OK
+  [PASS] Server rejects dotfile request (.bridge-session.json) with 403 Forbidden
+  [PASS] Server rejects .git access with 403 Forbidden
+  [PASS] Server rejects non-allowlisted repo file (package.json) with 404 Not Found
+
+[2/6] Launching headless Chrome with remote debugging on port 9222...
+
+[3/6] Testing Screen 1: Quản lý đặt chỗ & vé máy bay...
+  [PASS] Page title matches Airdata Design System
+  [PASS] Screen 1 heading verified
+  [PASS] Booking DataTable rendered 4 flight booking rows (matching scenarios.json)
+Testing booking search input filter...
+  [PASS] Search "AD26HN" filtered table to 1 row (actual: 1)
+  [PASS] Clearing search restored 4 table rows
+Testing booking date filter...
+  [PASS] Selecting non-matching date displays empty state message
+  [PASS] Clearing date filter restored all 4 booking rows
+Testing numeric sorting on "Tổng tiền" column...
+  [PASS] Numeric sort asc: lowest amount "1.280.000 ₫" is first row (actual: "1.280.000 ₫")
+  [PASS] Numeric sort desc: highest amount "2.450.000 ₫" is first row (actual: "2.450.000 ₫")
+Testing row selection and select-all...
+  [PASS] First row is selected by default matching scenario
+  [PASS] Second row selection checkbox toggled to checked
+Testing Data State selector (Loading and Empty)...
+  [PASS] Data state "loading" renders skeleton loading rows in DataTable
+  [PASS] Data state "empty" renders explicit empty state message
+Testing pagination navigation and auto-reset on multipage fixture...
+  [PASS] Multipage fixture initialized on page 1 with 2 pages (actual: page 1, total 2)
+  [PASS] Navigated to Page 2 (actual: page 2)
+  [PASS] Search filter change reset and clamped page back to Page 1 (actual: page 1)
+Capturing Booking Screen @ 1440px...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (89.1 KB)
+Capturing Booking Screen @ 1024px...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (76.3 KB)
+
+[4/6] Testing Screen 2: Quản lý hóa đơn & kế toán...
+  [PASS] Screen 2 heading verified
+  [PASS] Accounting DataTable rendered 4 invoice rows
+Testing invoice search filter...
+  [PASS] Invoice search "HD-00128" filtered to 1 row
+Testing numeric sorting on "Còn phải thu" column...
+  [PASS] Balance sort asc: "0 ₫" is at top (actual: "0 ₫")
+  [PASS] Balance sort desc: "1.950.000 ₫" is at top (actual: "1.950.000 ₫")
+Capturing Accounting Screen @ 1440px...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440.png (89.5 KB)
+Capturing Accounting Screen @ 1024px...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024.png (79.1 KB)
+
+[5/6] Testing DatePicker Keyboard, Focus, Navigation & ARIA Suite...
+Testing accessible name, helper/error links...
+  [PASS] Trigger has role="combobox"
+  [PASS] Trigger has aria-haspopup="dialog"
+  [PASS] Trigger has accessible name aria-label="Chọn ngày bay" (actual: "Chọn ngày bay")
+  [PASS] Trigger links to helper text via aria-describedby
+  [PASS] Invalid DatePicker has aria-invalid="true"
+  [PASS] Invalid DatePicker links to error message via aria-describedby
+Testing keyboard open (Enter key) and DOM focus transfer to valid date...
+  [PASS] Enter key on focused trigger opened calendar popup
+  [PASS] DOM focus transferred to BUTTON element (actual: BUTTON)
+  [PASS] DOM focus transferred to .ds-datepicker__day element
+  [PASS] DOM focus transferred to initial valid date (day 6, actual: "6")
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\datepicker-open.png (92.5 KB)
+Testing Arrow keys moving DOM focus...
+  [PASS] ArrowRight moved DOM focus to day 7 (actual: "7")
+  [PASS] ArrowDown moved DOM focus to day 14 (actual: "14")
+  [PASS] ArrowLeft moved DOM focus to day 13 (actual: "13")
+  [PASS] ArrowUp moved DOM focus back to day 6 (actual: "6")
+Testing PageDown / PageUp with leap year and end-of-month clamping...
+  [PASS] Leap datepicker focused on day 29 of Feb 2024 (actual: "29")
+  [PASS] PageUp moved to 29 Tháng 1 (actual: 29 Tháng 1)
+  [PASS] End key moved to last day of January: day 31 (actual: "31")
+  [PASS] PageDown clamped 31 Jan to leap day 29 Feb 2024 (actual: 29 Tháng 2)
+  [PASS] PageDown clamped 31 Jan 2025 to 28 Feb 2025 (actual: 28 Tháng 2)
+Testing keyboard min/max boundary clamping...
+  [PASS] Keyboard navigation clamped at minDate boundary: day 1 (actual: "1")
+Testing scoped keyboard handling (buttons outside grid not hijacked by day select)...
+  [PASS] Focus moved to "Năm trước" button
+  [PASS] Enter on "Năm trước" button natively decremented year to 2025 (actual: "2025")
+  [PASS] Calendar popover remained open and did not prematurely select a day
+Testing ARIA grid and role structure...
+  [PASS] Day grid container has role="grid"
+  [PASS] Grid contains 6 week rows with role="row" (actual: 6)
+  [PASS] Grid header contains 7 columnheaders with role="columnheader" (actual: 7)
+  [PASS] Grid contains 42 day cells with role="gridcell" (actual: 42)
+Testing Escape key focus restore...
+  [PASS] Escape key closed calendar popover
+  [PASS] DOM focus restored to trigger element id "datepicker-single" (actual: "datepicker-single")
+Testing Date Range selection (start and end date)...
+  [PASS] Click on range datepicker trigger opened calendar popup
+  [PASS] Range display shows pending end: "10/11/2026 – ..."
+  [PASS] Selecting end date completed range and closed popover
+  [PASS] Range display value verified: "10/11/2026 – 20/11/2026"
+  [PASS] Range state callback verified: "10/11/2026 – 20/11/2026"
+Testing Clear button on Range and Single DatePicker...
+  [PASS] Range trigger display cleared after clear button click
+  [PASS] Range state callback reset to null: "(chưa chọn)"
+  [PASS] Single trigger display cleared after clear button click
+  [PASS] Single state callback reset to null: "(chưa chọn)"
+Testing Disabled DatePicker non-interactivity...
+  [PASS] Disabled DatePicker has aria-disabled="true"
+  [PASS] Disabled DatePicker has class .ds-datepicker__trigger--disabled
+  [PASS] Disabled DatePicker retains locked date display: "06/11/2026"
+  [PASS] Mouse click on disabled DatePicker did not open calendar popup
+  [PASS] Keyboard Enter on disabled DatePicker did not open calendar popup
+Testing maxDate boundary enforcement (min: 01/11/2026, max: 20/11/2026)...
+  [PASS] Day 20 (maxDate boundary) is enabled and selectable
+  [PASS] Day 21 (beyond maxDate) is disabled with aria-disabled="true"
+  [PASS] Clicking day beyond maxDate rejected: display remains 10/11/2026
+  [PASS] Clicking day beyond maxDate rejected: state remains 10/11/2026
+  [PASS] ArrowDown navigation clamped at maxDate boundary: day 20 (actual: "20")
+  [PASS] maxDate selection display verified: "20/11/2026"
+  [PASS] maxDate selection state callback verified: "20/11/2026"
+Testing controlled DatePicker value updated from outside...
+  [PASS] External update reflected in trigger display: "25/11/2026"
+  [PASS] External update reflected in state callback: "25/11/2026"
+  [PASS] Calendar view synced to external month: Tháng 11 2026
+  [PASS] Calendar selected cell synced to external day: day 25
+  [PASS] External null update cleared trigger display
+  [PASS] External null update reflected in state callback: "(chưa chọn)"
+
+[6/6] Tearing down Chrome and demo server...
+
+===============================================================
+ VERIFICATION PASSED: 81/81 tests successful (100%)
+===============================================================

@@ -21,7 +21,7 @@ export function DatePickerShowcase() {
 
   // 3. Min/Max Bounded Date
   const minBoundary = React.useMemo(() => createLocalDate(2026, 10, 1), []);
-  const maxBoundary = React.useMemo(() => createLocalDate(2026, 10, 30), []);
+  const maxBoundary = React.useMemo(() => createLocalDate(2026, 10, 20), []);
   const [boundedDate, setBoundedDate] = React.useState<Date | null>(() =>
     createLocalDate(2026, 10, 10)
   );
@@ -67,7 +67,39 @@ export function DatePickerShowcase() {
             clearable={true}
           />
           <div style={{ marginTop: '12px', fontSize: '13px', color: '#64748B' }}>
-            <strong>Giá trị chọn:</strong> {formatDisplayDate(singleDate) || '(chưa chọn)'}
+            <strong>Giá trị chọn:</strong> <span id="single-date-state">{formatDisplayDate(singleDate) || '(chưa chọn)'}</span>
+          </div>
+          <div style={{ marginTop: '10px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              id="btn-set-external-date"
+              onClick={() => setSingleDate(createLocalDate(2026, 10, 25))}
+              style={{
+                padding: '4px 8px',
+                borderRadius: '4px',
+                border: '1px solid #CBD5E1',
+                backgroundColor: '#FFFFFF',
+                cursor: 'pointer',
+                fontSize: '12px',
+              }}
+            >
+              Đặt 25/11/2026 từ ngoài
+            </button>
+            <button
+              type="button"
+              id="btn-clear-external-date"
+              onClick={() => setSingleDate(null)}
+              style={{
+                padding: '4px 8px',
+                borderRadius: '4px',
+                border: '1px solid #CBD5E1',
+                backgroundColor: '#FFFFFF',
+                cursor: 'pointer',
+                fontSize: '12px',
+              }}
+            >
+              Xóa từ ngoài (null)
+            </button>
           </div>
         </div>
 
@@ -88,16 +120,20 @@ export function DatePickerShowcase() {
           />
           <div style={{ marginTop: '12px', fontSize: '13px', color: '#64748B' }}>
             <strong>Khoảng chọn:</strong>{' '}
-            {dateRange && dateRange[0] && dateRange[1]
-              ? `${formatDisplayDate(dateRange[0])} – ${formatDisplayDate(dateRange[1])}`
-              : '(chưa chọn đủ)'}
+            <span id="range-date-state">
+              {dateRange && dateRange[0] && dateRange[1]
+                ? `${formatDisplayDate(dateRange[0])} – ${formatDisplayDate(dateRange[1])}`
+                : dateRange && dateRange[0]
+                ? `${formatDisplayDate(dateRange[0])} – ...`
+                : '(chưa chọn)'}
+            </span>
           </div>
         </div>
 
         {/* Case 3: Min / Max Date Boundaries */}
         <div style={{ padding: '20px', border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#F8FAFC' }}>
           <h3 style={{ margin: '0 0 12px 0', fontSize: '16px', fontWeight: 600 }}>
-            3. Giới hạn Min / Max (Tháng 11/2026)
+            3. Giới hạn Min / Max (01/11/2026 – 20/11/2026)
           </h3>
           <DatePicker
             id="datepicker-minmax"
@@ -106,11 +142,11 @@ export function DatePickerShowcase() {
             onChange={setBoundedDate}
             minDate={minBoundary}
             maxDate={maxBoundary}
-            helperText="Chỉ được chọn từ 01/11/2026 đến 30/11/2026"
+            helperText="Chỉ được chọn từ 01/11/2026 đến 20/11/2026"
             size="md"
           />
           <div style={{ marginTop: '12px', fontSize: '13px', color: '#64748B' }}>
-            <strong>Giá trị chọn:</strong> {formatDisplayDate(boundedDate) || '(chưa chọn)'}
+            <strong>Giá trị chọn:</strong> <span id="minmax-date-state">{formatDisplayDate(boundedDate) || '(chưa chọn)'}</span>
           </div>
         </div>
 
