@@ -1171,9 +1171,228 @@ async function runVerification() {
     await client.evaluate('document.getElementById("btn-inline-toggle-card-skeleton").click()');
     await sleep(200);
 
-    // 4.5 Capture Library Showcase Screenshots
+    // 4.5 Descriptions Component Verifications
+    console.log('Testing Descriptions component variants and semantics...');
+    const descHorizontal = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('descriptions-bordered-horizontal');
+        if (!el) return null;
+        return {
+          hasHorizontal: el.classList.contains('ds-descriptions--horizontal'),
+          hasBordered: el.classList.contains('ds-descriptions--bordered'),
+          hasMd: el.classList.contains('ds-descriptions--md'),
+          title: el.querySelector('.ds-descriptions__title')?.innerText.trim(),
+          hasDl: el.querySelector('dl.ds-descriptions__view') !== null,
+          dtCount: el.querySelectorAll('dt.ds-descriptions__item-label').length,
+          ddCount: el.querySelectorAll('dd.ds-descriptions__item-content').length,
+          hasEditBtn: el.querySelector('#btn-desc-edit') !== null,
+          itemsCount: el.querySelectorAll('.ds-descriptions__item').length,
+        };
+      })()
+    `);
+    assert(descHorizontal && descHorizontal.hasHorizontal && descHorizontal.hasBordered && descHorizontal.hasMd, 'Descriptions horizontal medium bordered verified');
+    assert(descHorizontal && descHorizontal.title?.includes('VN216') && descHorizontal.hasDl && descHorizontal.dtCount >= 9 && descHorizontal.hasEditBtn, 'Descriptions semantics (dl/dt/dd) and edit button verified');
+
+    const descVerticalSmall = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('descriptions-bordered-vertical-sm');
+        if (!el) return null;
+        return {
+          hasVertical: el.classList.contains('ds-descriptions--vertical'),
+          hasSm: el.classList.contains('ds-descriptions--sm'),
+          hasBordered: el.classList.contains('ds-descriptions--bordered'),
+          itemsCount: el.querySelectorAll('.ds-descriptions__item').length,
+        };
+      })()
+    `);
+    assert(descVerticalSmall && descVerticalSmall.hasVertical && descVerticalSmall.hasSm && descVerticalSmall.hasBordered && descVerticalSmall.itemsCount === 6, 'Descriptions vertical small bordered with 6 items verified');
+
+    const descNonBordered = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('descriptions-non-bordered');
+        if (!el) return null;
+        return {
+          isNonBordered: !el.classList.contains('ds-descriptions--bordered'),
+          hasColonClass: el.querySelector('.ds-descriptions__item-label--colon') !== null,
+        };
+      })()
+    `);
+    assert(descNonBordered && descNonBordered.isNonBordered && descNonBordered.hasColonClass, 'Descriptions non-bordered horizontal with colon labels verified');
+
+    // 4.6 Statistic Component Verifications
+    console.log('Testing Statistic component variants, numbers, and trend indicators...');
+    const statRevenue = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('stat-revenue');
+        if (!el) return null;
+        return {
+          prefix: el.querySelector('.ds-statistic__prefix')?.innerText.trim(),
+          valueInt: el.querySelector('.ds-statistic__value-int')?.innerText.trim(),
+          suffix: el.querySelector('.ds-statistic__suffix')?.innerText.trim(),
+          hasUpTrend: el.querySelector('.ds-statistic__trend--up') !== null,
+          trendValue: el.querySelector('.ds-statistic__trend-value')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(statRevenue && statRevenue.prefix === '₫' && statRevenue.valueInt === '112.893.000' && statRevenue.suffix === 'VNĐ' && statRevenue.hasUpTrend && statRevenue.trendValue === '+14.5%', 'Statistic revenue formatting (prefix ₫, grouping dots, up trend +14.5%) verified');
+
+    const statZero = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('stat-zero');
+        if (!el) return null;
+        return {
+          valueInt: el.querySelector('.ds-statistic__value-int')?.innerText.trim(),
+          suffix: el.querySelector('.ds-statistic__suffix')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(statZero && statZero.valueInt === '0' && statZero.suffix === 'vé', 'Statistic zero value displayed cleanly as "0" without collapsing');
+
+    const statNegative = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('stat-negative');
+        if (!el) return null;
+        const valueText = el.querySelector('.ds-statistic__value')?.innerText.trim();
+        return {
+          hasMinus: valueText?.startsWith('-'),
+          valueInt: el.querySelector('.ds-statistic__value-int')?.innerText.trim(),
+          hasDownTrend: el.querySelector('.ds-statistic__trend--down') !== null,
+          trendValue: el.querySelector('.ds-statistic__trend-value')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(statNegative && statNegative.hasMinus && statNegative.valueInt === '15.250.000' && statNegative.hasDownTrend && statNegative.trendValue === '-8.2%', 'Statistic negative value (-15.250.000) and down trend verified');
+
+    const statCnyAction = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('stat-cny');
+        if (!el) return null;
+        return {
+          hasBtn: el.querySelector('#btn-stat-recharge') !== null,
+          btnText: el.querySelector('#btn-stat-recharge')?.innerText.trim(),
+          prefix: el.querySelector('.ds-statistic__prefix')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(statCnyAction && statCnyAction.hasBtn && statCnyAction.btnText === 'Recharge' && statCnyAction.prefix === '¥', 'Statistic with CNY prefix and Recharge action button verified');
+
+    const statLoading = await client.evaluate(`
+      document.querySelector('#stat-loading .ds-statistic__skeleton') !== null
+    `);
+    assert(statLoading === true, 'Statistic loading state with skeleton pulse element verified');
+
+    // 4.7 List Component Verifications
+    console.log('Testing List component sizes, actions, and empty state...');
+    const listFlights = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('list-flights-large');
+        if (!el) return null;
+        return {
+          hasLg: el.classList.contains('ds-list--lg'),
+          hasBordered: el.classList.contains('ds-list--bordered'),
+          hasSplit: el.classList.contains('ds-list--split'),
+          headerText: el.querySelector('.ds-list__header')?.innerText.trim(),
+          itemsCount: el.querySelectorAll('.ds-list__item').length,
+          hasLoadMore: el.querySelector('#btn-list-loadmore') !== null,
+          item1MetaTitle: el.querySelector('#list-item-flight-1 .ds-list__item-meta-title')?.innerText.trim(),
+          item1ActionsCount: el.querySelectorAll('#list-item-flight-1 .ds-list__item-action').length,
+        };
+      })()
+    `);
+    assert(listFlights && listFlights.hasLg && listFlights.hasBordered && listFlights.hasSplit && listFlights.headerText === 'Danh sách chuyến bay', 'List large bordered split with header verified');
+    assert(listFlights && listFlights.itemsCount === 5 && listFlights.hasLoadMore && listFlights.item1MetaTitle?.includes('VN216') && listFlights.item1ActionsCount === 2, 'List 5 items with Meta, actions and Load More button verified');
+
+    const listEmpty = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('list-empty-state');
+        if (!el) return null;
+        return {
+          hasEmpty: el.querySelector('.ds-list__empty') !== null,
+          emptyMsg: el.querySelector('.ds-empty__message')?.innerText.trim(),
+          hasSvg: el.querySelector('.ds-empty__image svg') !== null,
+        };
+      })()
+    `);
+    assert(listEmpty && listEmpty.hasEmpty && listEmpty.emptyMsg === 'Chưa có dữ liệu' && listEmpty.hasSvg, 'List empty state correctly renders Empty fallback with SVG');
+
+    // 4.8 Timeline Component Verifications
+    console.log('Testing Timeline component modes, stem lines, and non-color status indicators...');
+    const timelineLeft = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('timeline-demo-left');
+        if (!el) return null;
+        return {
+          hasLeft: el.classList.contains('ds-timeline--left'),
+          itemsCount: el.querySelectorAll('.ds-timeline__item').length,
+          lastItemHasNoTail: el.querySelector('.ds-timeline__item--last .ds-timeline__item-tail')?.offsetParent === null ||
+                             window.getComputedStyle(el.querySelector('.ds-timeline__item--last .ds-timeline__item-tail')).display === 'none',
+          completedBadges: el.querySelectorAll('.ds-timeline__status-badge--completed').length,
+          inProgressBadges: el.querySelectorAll('.ds-timeline__status-badge--in-progress').length,
+        };
+      })()
+    `);
+    assert(timelineLeft && timelineLeft.hasLeft && timelineLeft.itemsCount === 5, 'Timeline mode left with 5 items (4 events + 1 pending) verified');
+    assert(timelineLeft && timelineLeft.lastItemHasNoTail && timelineLeft.completedBadges === 3 && timelineLeft.inProgressBadges === 1, 'Timeline stem line termination and accessible status badges verified');
+
+    const timelineAlternate = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('timeline-demo-alternate');
+        if (!el) return null;
+        return {
+          hasAlternate: el.classList.contains('ds-timeline--alternate'),
+          hasLeftItem: el.querySelector('.ds-timeline__item--left') !== null,
+          hasRightItem: el.querySelector('.ds-timeline__item--right') !== null,
+        };
+      })()
+    `);
+    assert(timelineAlternate && timelineAlternate.hasAlternate && timelineAlternate.hasLeftItem && timelineAlternate.hasRightItem, 'Timeline alternate mode alternating left and right items verified');
+
+    const timelineRight = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('timeline-demo-right');
+        if (!el) return null;
+        return {
+          hasRight: el.classList.contains('ds-timeline--right'),
+          hasWarningBadge: el.querySelector('.ds-timeline__status-badge--warning')?.innerText.trim() === 'Cần chú ý',
+          hasFailedBadge: el.querySelector('.ds-timeline__status-badge--failed')?.innerText.trim() === 'Không thành công',
+        };
+      })()
+    `);
+    assert(timelineRight && timelineRight.hasRight && timelineRight.hasWarningBadge && timelineRight.hasFailedBadge, 'Timeline mode right with warning and failed accessible text badges verified');
+
+    // 4.9 Narrow Container 340px Overflow and Wrapping Verification
+    console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping...');
+    const narrowBoundingChecks = await client.evaluate(`
+      (() => {
+        const box = document.getElementById('narrow-box-340');
+        const desc = document.getElementById('desc-in-narrow-box');
+        const stat = document.getElementById('stat-in-narrow-box');
+        const list = document.getElementById('list-in-narrow-box');
+        const timeline = document.getElementById('timeline-in-narrow-box');
+
+        if (!box || !desc || !stat || !list || !timeline) {
+          return { foundAll: false };
+        }
+
+        return {
+          foundAll: true,
+          boxClientWidth: box.clientWidth,
+          descNoOverflow: desc.scrollWidth <= desc.clientWidth + 1,
+          statNoOverflow: stat.scrollWidth <= stat.clientWidth + 1,
+          listNoOverflow: list.scrollWidth <= list.clientWidth + 1,
+          timelineNoOverflow: timeline.scrollWidth <= timeline.clientWidth + 1,
+        };
+      })()
+    `);
+    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 4 components found in 340px narrow container test box');
+    assert(narrowBoundingChecks.descNoOverflow, 'Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.statNoOverflow, 'Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.listNoOverflow, 'Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.timelineNoOverflow, 'Narrow Timeline (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+
+    // 4.10 Capture Library Showcase Screenshots
     console.log('Capturing Library Showcase screenshot @ 1440px...');
-    await client.setViewport(1440, 1650);
+    await client.setViewport(1440, 3600);
     await sleep(600);
     const pShowcase1440 = path.join(SCREENSHOTS_DIR, 'library-showcase-1440.png');
     await client.captureScreenshot(pShowcase1440);
@@ -1182,7 +1401,7 @@ async function runVerification() {
 
     console.log('Capturing Library Showcase screenshot @ 1024px...');
     await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=showcase&viewport=1024` });
-    await client.setViewport(1024, 2100);
+    await client.setViewport(1024, 4600);
     await sleep(800);
     const pShowcase1024 = path.join(SCREENSHOTS_DIR, 'library-showcase-1024.png');
     await client.captureScreenshot(pShowcase1024);

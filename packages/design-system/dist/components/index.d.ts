@@ -54,4 +54,12 @@ export { Empty } from './Empty';
 export type { EmptyProps } from './Empty';
 export { Skeleton } from './Skeleton';
 export type { SkeletonProps, SkeletonButtonProps, SkeletonAvatarProps, SkeletonInputProps, SkeletonImageProps, SkeletonNodeProps, SkeletonParagraphProps, SkeletonTitleProps, } from './Skeleton';
+export { Descriptions, DescriptionsItem } from './Descriptions';
+export type { DescriptionsProps, DescriptionsItemProps, DescriptionsItemType, DescriptionsLayout, DescriptionsSize, } from './Descriptions';
+export { Statistic } from './Statistic';
+export type { StatisticProps, StatisticTrend, } from './Statistic';
+export { List, ListItem, ListItemMeta } from './List';
+export type { ListProps, ListItemProps, ListItemMetaProps, ListSize, } from './List';
+export { Timeline, TimelineItem } from './Timeline';
+export type { TimelineProps, TimelineItemProps, TimelineItemType, TimelineMode, TimelineItemStatus, } from './Timeline';
 //# sourceMappingURL=index.d.ts.map

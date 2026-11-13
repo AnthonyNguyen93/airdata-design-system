@@ -276,4 +276,38 @@ export type {
   SkeletonTitleProps,
 } from './Skeleton';
 
+// Data Display Expansion v1 Components
+export { Descriptions, DescriptionsItem } from './Descriptions';
+export type {
+  DescriptionsProps,
+  DescriptionsItemProps,
+  DescriptionsItemType,
+  DescriptionsLayout,
+  DescriptionsSize,
+} from './Descriptions';
+
+export { Statistic } from './Statistic';
+export type {
+  StatisticProps,
+  StatisticTrend,
+} from './Statistic';
+
+export { List, ListItem, ListItemMeta } from './List';
+export type {
+  ListProps,
+  ListItemProps,
+  ListItemMetaProps,
+  ListSize,
+} from './List';
+
+export { Timeline, TimelineItem } from './Timeline';
+export type {
+  TimelineProps,
+  TimelineItemProps,
+  TimelineItemType,
+  TimelineMode,
+  TimelineItemStatus,
+} from './Timeline';
+
+
 

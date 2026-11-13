@@ -4,6 +4,10 @@ import {
   Divider,
   Empty,
   Skeleton,
+  Descriptions,
+  Statistic,
+  List,
+  Timeline,
   Button,
   Badge,
 } from '@airdata/design-system';
@@ -39,16 +43,17 @@ export function LibraryShowcase() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
               <h1 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }}>
-                Thư viện Thành phần Nền tảng (Foundation Expansion v1)
+                Thư viện Thành phần Nền tảng & Trình diễn Dữ liệu (Expansion v1)
               </h1>
               <Badge variant="brand" appearance="subtle" size="sm">
-                4 Components Mới
+                8 Components Đã Hoàn Thiện
               </Badge>
             </div>
-            <p style={{ margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '800px', lineHeight: 1.5 }}>
-              Trình diễn 4 component mở rộng theo đặc tả Figma native audit: <strong>Card</strong> (4085:10005),{' '}
-              <strong>Divider</strong> (4085:10431), <strong>Empty</strong> (4085:10475), và <strong>Skeleton</strong> (4085:11101).
-              Đảm bảo hỗ trợ hiển thị tiếng Việt, các biến thể kích thước, bố cục hẹp/rộng và lồng ghép ngữ cảnh thực tế.
+            <p style={{ margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '850px', lineHeight: 1.5 }}>
+              Trình diễn 8 component mở rộng theo đặc tả Figma native audit: <strong>Card</strong> (4085:10005),{' '}
+              <strong>Divider</strong> (4085:10431), <strong>Empty</strong> (4085:10475), <strong>Skeleton</strong> (4085:11101),{' '}
+              <strong>Descriptions</strong> (4085:10398), <strong>Statistic</strong> (4085:11309), <strong>List</strong> (4085:10729),{' '}
+              và <strong>Timeline</strong> (4085:11680). Hỗ trợ đầy đủ tiếng Việt, xử lý nội dung dài, các biến thể kích thước và container hẹp (340px).
             </p>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -571,6 +576,718 @@ export function LibraryShowcase() {
               </div>
             </Skeleton>
           </Card>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 5: DESCRIPTIONS COMPONENT SHOWCASE */}
+      {/* ========================================================================= */}
+      <section
+        id="section-descriptions-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              5. Bảng mô tả chi tiết — Descriptions (Figma 4085:10398, 2 variants)
+            </h2>
+            <Badge variant="success" size="sm">Đã đối chiếu 2v</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ cấu trúc ngữ nghĩa key/value với thẻ dl/dt/dd, bố cục ngang (horizontal) và dọc (vertical), kích thước medium/small, viền bao (bordered) và khả năng gộp ô (span) với văn bản tiếng Việt dài không bị tràn.
+          </p>
+        </div>
+
+        {/* 5A: Bordered Horizontal Layout (Medium) */}
+        <div>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }}>
+            Bố cục Ngang có viền — Horizontal Bordered (Medium, 3 cột):
+          </div>
+          <Descriptions
+            id="descriptions-bordered-horizontal"
+            title="Chi tiết đặt chỗ chuyến bay VN216"
+            extra={<Button id="btn-desc-edit" variant="subtle" size="sm">Chỉnh sửa</Button>}
+            bordered={true}
+            size="medium"
+            column={3}
+          >
+            <Descriptions.Item label="Sản phẩm">Chuyến bay VN216</Descriptions.Item>
+            <Descriptions.Item label="Thanh toán">Prepaid</Descriptions.Item>
+            <Descriptions.Item label="Xuất vé tự động">
+              <Badge variant="brand" size="sm">YES</Badge>
+            </Descriptions.Item>
+            <Descriptions.Item label="Ngày tạo">2018-04-24 18:00:00</Descriptions.Item>
+            <Descriptions.Item label="Khởi hành">2018-04-24 20:30:00</Descriptions.Item>
+            <Descriptions.Item label="Trạng thái">
+              <Badge variant="success" size="sm">Đã xác nhận</Badge>
+            </Descriptions.Item>
+            <Descriptions.Item label="Tổng tiền">$80.00</Descriptions.Item>
+            <Descriptions.Item label="Giảm giá">$20.00</Descriptions.Item>
+            <Descriptions.Item label="Hóa đơn">$60.00</Descriptions.Item>
+            <Descriptions.Item label="Config Info" span={3}>
+              <div style={{ whiteSpace: 'pre-line', lineHeight: 1.6 }}>
+                Data disk type: MongoDB{'\n'}
+                Database version: 3.4{'\n'}
+                Package: dds.mongo.mid{'\n'}
+                Storage space: 10 GB{'\n'}
+                Replication factor: 3{'\n'}
+                Region: East China 1
+              </div>
+            </Descriptions.Item>
+          </Descriptions>
+        </div>
+
+        {/* 5B: Bordered Vertical Layout (Small) */}
+        <div style={{ marginTop: '8px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }}>
+            Bố cục Dọc có viền — Vertical Bordered (Small, 3 cột):
+          </div>
+          <Descriptions
+            id="descriptions-bordered-vertical-sm"
+            title="Thông số kỹ thuật đội tàu bay (Dọc, Size nhỏ)"
+            bordered={true}
+            layout="vertical"
+            size="small"
+            column={3}
+          >
+            <Descriptions.Item label="Dòng máy bay">Airbus A350-900 XWB</Descriptions.Item>
+            <Descriptions.Item label="Số đăng bạ">VN-A898</Descriptions.Item>
+            <Descriptions.Item label="Cấu hình ghế">305 ghế (29 Thương gia / 45 Phổ thông đặc biệt / 231 Phổ thông)</Descriptions.Item>
+            <Descriptions.Item label="Tầm bay tối đa">15.000 km</Descriptions.Item>
+            <Descriptions.Item label="Tốc độ hành trình">Mach 0.85 (903 km/h)</Descriptions.Item>
+            <Descriptions.Item label="Tiêu chuẩn an toàn">
+              <Badge variant="success" appearance="subtle" size="sm">Đạt chuẩn FAA & EASA</Badge>
+            </Descriptions.Item>
+          </Descriptions>
+        </div>
+
+        {/* 5C: Non-bordered Horizontal with Colon */}
+        <div style={{ marginTop: '8px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }}>
+            Bố cục Ngang không viền — Non-Bordered with Colons:
+          </div>
+          <Descriptions
+            id="descriptions-non-bordered"
+            title="Tóm tắt thông tin hành khách"
+            bordered={false}
+            layout="horizontal"
+            column={2}
+          >
+            <Descriptions.Item label="Họ và tên hành khách">Nguyễn Văn An</Descriptions.Item>
+            <Descriptions.Item label="Số giấy tờ tùy thân">001093004829</Descriptions.Item>
+            <Descriptions.Item label="Số thẻ Hội viên Bông Sen Vàng">GL-849204910 (Hạng Vàng)</Descriptions.Item>
+            <Descriptions.Item label="Yêu cầu suất ăn">Suất ăn chay kiểu Á (AVML)</Descriptions.Item>
+          </Descriptions>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 6: STATISTIC COMPONENT SHOWCASE */}
+      {/* ========================================================================= */}
+      <section
+        id="section-statistic-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              6. Chỉ số thống kê — Statistic (Figma 4085:11309, 6 variants)
+            </h2>
+            <Badge variant="success" size="sm">Đã đối chiếu 6v</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ đầy đủ biến thể tiền tố, hậu tố, hiển thị số 0 chính xác, số âm, định dạng tiền tệ Việt Nam (₫/VNĐ), xu hướng tăng/giảm (trend indicator) và tích hợp nút thao tác.
+          </p>
+        </div>
+
+        {/* Grid of Statistics */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: narrowContainer ? '340px' : 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '20px',
+          }}
+        >
+          {/* Stat 1: Revenue with VND currency prefix & suffix */}
+          <div
+            id="stat-box-revenue"
+            style={{
+              padding: '16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <Statistic
+              id="stat-revenue"
+              title="Tổng doanh thu vé hôm nay"
+              value={112893000}
+              prefix="₫"
+              suffix="VNĐ"
+              trend="up"
+              trendValue="+14.5%"
+              trendLabel="so với hôm qua"
+            />
+          </div>
+
+          {/* Stat 2: Zero value test */}
+          <div
+            id="stat-box-zero"
+            style={{
+              padding: '16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <Statistic
+              id="stat-zero"
+              title="Vé hủy chờ hoàn phí"
+              value={0}
+              suffix="vé"
+              trend="down"
+              trendValue="0.0%"
+              trendLabel="không có giao dịch trễ"
+            />
+          </div>
+
+          {/* Stat 3: Negative value test */}
+          <div
+            id="stat-box-negative"
+            style={{
+              padding: '16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <Statistic
+              id="stat-negative"
+              title="Chênh lệch hoàn vé & đối soát"
+              value={-15250000}
+              prefix="₫"
+              suffix="VNĐ"
+              trend="down"
+              trendValue="-8.2%"
+              trendLabel="chi hoàn vượt mức"
+            />
+          </div>
+
+          {/* Stat 4: Occupancy Rate with Percentage suffix */}
+          <div
+            id="stat-box-occupancy"
+            style={{
+              padding: '16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <Statistic
+              id="stat-occupancy"
+              title="Tỷ lệ lấp đầy ghế bình quân"
+              value={87.4}
+              precision={1}
+              suffix="%"
+              trend="up"
+              trendValue="+3.2%"
+              trendLabel="so với tuần trước"
+            />
+          </div>
+
+          {/* Stat 5: Agent Balance CNY with Recharge Action Button (Figma sample) */}
+          <div
+            id="stat-box-cny"
+            style={{
+              padding: '16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <Statistic
+              id="stat-cny"
+              title="Account Balance (CNY)"
+              value="112,893.00"
+              prefix="¥"
+              trend="up"
+              trendValue="70.5%"
+              trendLabel="trend title"
+              extra={<Button id="btn-stat-recharge" size="sm" variant="primary">Recharge</Button>}
+            />
+          </div>
+
+          {/* Stat 6: Loading State */}
+          <div
+            id="stat-box-loading"
+            style={{
+              padding: '16px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <Statistic
+              id="stat-loading"
+              title="Đang đồng bộ chỉ số trực tuyến..."
+              loading={true}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 7: LIST COMPONENT SHOWCASE */}
+      {/* ========================================================================= */}
+      <section
+        id="section-list-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              7. Danh sách thông tin — List (Figma 4085:10729, 6 variants)
+            </h2>
+            <Badge variant="success" size="sm">Đã đối chiếu 6v</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ 3 kích thước (small, medium, large), Header, Footer, nút 'Xem thêm' (Load More), chia ngăn (split), thẻ thông tin Meta (Avatar, Title, Description), thao tác item và trạng thái trống (Empty).
+          </p>
+        </div>
+
+        {/* 7A: Large Flight List with Header & Load More (Figma sample) */}
+        <div>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }}>
+            Danh sách chuyến bay cỡ lớn có Header & Nút Xem thêm (Large Size):
+          </div>
+          <List
+            id="list-flights-large"
+            size="large"
+            bordered={true}
+            header="Danh sách chuyến bay"
+            loadMore={
+              <div style={{ textAlign: 'center' }}>
+                <Button id="btn-list-loadmore" variant="subtle" size="sm">
+                  Xem thêm
+                </Button>
+              </div>
+            }
+          >
+            <List.Item
+              id="list-item-flight-1"
+              actions={[
+                <Button key="a1" variant="subtle" size="sm">Chi tiết</Button>,
+                <Button key="a2" variant="secondary" size="sm">Đặt vé</Button>,
+              ]}
+            >
+              <List.Item.Meta
+                avatar={
+                  <div style={{ width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#E8F5E5', color: '#16610E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }}>
+                    VN
+                  </div>
+                }
+                title="VN216 · Hà Nội → TP.HCM"
+                description="Khởi hành: 08:30 · Đến: 10:45 · Boeing 787-9 Dreamliner · Cửa 15"
+              />
+            </List.Item>
+
+            <List.Item
+              id="list-item-flight-2"
+              actions={[
+                <Button key="a1" variant="subtle" size="sm">Chi tiết</Button>,
+                <Button key="a2" variant="secondary" size="sm">Đặt vé</Button>,
+              ]}
+            >
+              <List.Item.Meta
+                avatar={
+                  <div style={{ width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }}>
+                    VJ
+                  </div>
+                }
+                title="VJ503 · Hà Nội → Đà Nẵng"
+                description="Khởi hành: 09:15 · Đến: 10:35 · Airbus A321 · Cửa 08"
+              />
+            </List.Item>
+
+            <List.Item
+              id="list-item-flight-3"
+              actions={[
+                <Button key="a1" variant="subtle" size="sm">Chi tiết</Button>,
+                <Button key="a2" variant="secondary" size="sm">Đặt vé</Button>,
+              ]}
+            >
+              <List.Item.Meta
+                avatar={
+                  <div style={{ width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#FEF3C7', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }}>
+                    QH
+                  </div>
+                }
+                title="QH203 · Hà Nội → Phú Quốc"
+                description="Khởi hành: 10:00 · Đến: 12:10 · Embraer E190 · Cửa 03"
+              />
+            </List.Item>
+
+            <List.Item
+              id="list-item-flight-4"
+              actions={[
+                <Button key="a1" variant="subtle" size="sm">Chi tiết</Button>,
+                <Button key="a2" variant="secondary" size="sm">Đặt vé</Button>,
+              ]}
+            >
+              <List.Item.Meta
+                avatar={
+                  <div style={{ width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#E8F5E5', color: '#16610E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }}>
+                    VN
+                  </div>
+                }
+                title="VN725 · TP.HCM → Cam Ranh"
+                description="Khởi hành: 11:20 · Đến: 12:25 · Airbus A320 · Cửa 02"
+              />
+            </List.Item>
+
+            <List.Item
+              id="list-item-flight-5"
+              actions={[
+                <Button key="a1" variant="subtle" size="sm">Chi tiết</Button>,
+                <Button key="a2" variant="secondary" size="sm">Đặt vé</Button>,
+              ]}
+            >
+              <List.Item.Meta
+                avatar={
+                  <div style={{ width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#E8F5E5', color: '#16610E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }}>
+                    VN
+                  </div>
+                }
+                title="VN155 · Hà Nội → Đà Lạt"
+                description="Khởi hành: 13:45 · Đến: 15:35 · Airbus A321 · Cửa 10"
+              />
+            </List.Item>
+          </List>
+        </div>
+
+        {/* 7B: Empty State in List */}
+        <div style={{ marginTop: '8px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }}>
+            Danh sách rỗng không có dữ liệu (Empty State):
+          </div>
+          <List
+            id="list-empty-state"
+            bordered={true}
+            size="medium"
+            header="Danh sách chuyến bay bị hủy chuyến"
+            dataSource={[]}
+            renderItem={() => null}
+          />
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 8: TIMELINE COMPONENT SHOWCASE */}
+      {/* ========================================================================= */}
+      <section
+        id="section-timeline-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              8. Dòng thời gian tiến trình — Timeline (Figma 4085:11680, 3 variants)
+            </h2>
+            <Badge variant="success" size="sm">Đã đối chiếu 3v</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ stem line liên tục, marker node tùy biến, 3 chế độ (left, right, alternate), và truyền tải trạng thái bằng nhãn văn bản + icon thay vì chỉ dựa vào màu sắc (WCAG Accessibility).
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: narrowContainer ? '340px' : 'repeat(auto-fit, minmax(360px, 1fr))',
+            gap: '24px',
+          }}
+        >
+          {/* 8A: Mode Left (Figma Flight Booking Lifecycle) */}
+          <div
+            style={{
+              padding: '20px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '16px' }}>
+              Tiến trình đặt chỗ (Mode Left, Figma Text Events):
+            </div>
+            <Timeline
+              id="timeline-demo-left"
+              mode="left"
+              pending="Hành khách làm thủ tục tại sân bay · Dự kiến 10:15"
+            >
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="08:30 · 14/11/2026"
+              >
+                Đã tạo đặt chỗ · 08:30
+              </Timeline.Item>
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="08:35 · 14/11/2026"
+              >
+                Đã xác nhận · 08:35
+              </Timeline.Item>
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="08:40 · 14/11/2026"
+              >
+                Đã thanh toán · 08:40
+              </Timeline.Item>
+              <Timeline.Item
+                color="primary"
+                status="in-progress"
+                label="08:45 · 14/11/2026"
+              >
+                Chờ xuất vé · 08:45
+              </Timeline.Item>
+            </Timeline>
+          </div>
+
+          {/* 8B: Mode Alternate */}
+          <div
+            style={{
+              padding: '20px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '16px' }}>
+              Chu trình chuẩn bị bay (Mode Alternate, Xen kẽ hai bên):
+            </div>
+            <Timeline
+              id="timeline-demo-alternate"
+              mode="alternate"
+            >
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="07:00"
+              >
+                Kiểm tra kỹ thuật tàu bay
+              </Timeline.Item>
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="07:30"
+              >
+                Nạp nhiên liệu & suất ăn
+              </Timeline.Item>
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="08:00"
+              >
+                Tổ bay nhận bàn giao
+              </Timeline.Item>
+              <Timeline.Item
+                color="primary"
+                status="in-progress"
+                label="08:15"
+              >
+                Bắt đầu đón khách Cửa 15
+              </Timeline.Item>
+              <Timeline.Item
+                color="gray"
+                status="pending"
+                label="08:40"
+              >
+                Đóng cửa máy bay
+              </Timeline.Item>
+            </Timeline>
+          </div>
+
+          {/* 8C: Mode Right & Warning/Failed States */}
+          <div
+            style={{
+              padding: '20px',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <div style={{ fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '16px' }}>
+              Cảnh báo & Xử lý sự cố (Mode Right, Non-color Status):
+            </div>
+            <Timeline
+              id="timeline-demo-right"
+              mode="right"
+            >
+              <Timeline.Item
+                color="success"
+                status="completed"
+                label="09:00"
+              >
+                Khởi tạo yêu cầu hoàn vé
+              </Timeline.Item>
+              <Timeline.Item
+                color="warning"
+                status="warning"
+                label="09:10"
+              >
+                Tài khoản ngân hàng đại lý thiếu số dư
+              </Timeline.Item>
+              <Timeline.Item
+                color="error"
+                status="failed"
+                label="09:20"
+              >
+                Giao dịch ngân hàng gián đoạn, cần đối soát thủ công
+              </Timeline.Item>
+            </Timeline>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 9: NARROW CONTAINER 340px OVERFLOW & WRAPPING TEST */}
+      {/* ========================================================================= */}
+      <section
+        id="section-narrow-container-test"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              9. Kiểm thử Bọc chữ & Không tràn Container 340px (Narrow Box QA)
+            </h2>
+            <Badge variant="brand" size="sm">Đạt chuẩn Responsive</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Xác minh độ ổn định hiển thị của Descriptions, Statistic, List, Timeline bên trong khung chứa giới hạn 340px với câu tiếng Việt dài và văn bản đa dòng.
+          </p>
+        </div>
+
+        <div
+          id="narrow-box-340"
+          style={{
+            width: '340px',
+            maxWidth: '100%',
+            padding: '16px',
+            border: '2px dashed #94A3B8',
+            borderRadius: '8px',
+            backgroundColor: '#F8FAFC',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            boxSizing: 'border-box',
+          }}
+        >
+          {/* Narrow Descriptions */}
+          <div id="narrow-desc-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Descriptions 340px:</div>
+            <Descriptions
+              id="desc-in-narrow-box"
+              bordered={true}
+              size="small"
+              layout="vertical"
+              column={1}
+            >
+              <Descriptions.Item label="Ghi chú điều hành bay đặc biệt">
+                Hành khách VIP yêu cầu hỗ trợ xe lăn từ sảnh đón khách đến tận cửa máy bay số 15 Nội Bài kèm thủ tục ưu tiên nhanh.
+              </Descriptions.Item>
+            </Descriptions>
+          </div>
+
+          {/* Narrow Statistic */}
+          <div id="narrow-stat-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Statistic 340px:</div>
+            <Statistic
+              id="stat-in-narrow-box"
+              title="Tổng hoàn vé & bồi hoàn hành khách"
+              value={-28490000}
+              prefix="₫"
+              suffix="VNĐ"
+              trend="down"
+              trendValue="-12.8%"
+              trendLabel="vượt định mức 24h"
+            />
+          </div>
+
+          {/* Narrow List */}
+          <div id="narrow-list-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>List 340px:</div>
+            <List
+              id="list-in-narrow-box"
+              size="small"
+              bordered={true}
+            >
+              <List.Item id="narrow-list-item-1">
+                <List.Item.Meta
+                  title="VN216 · Cập nhật cửa khởi hành"
+                  description="Cửa ra máy bay đã chuyển từ Cửa 12 sang Cửa 15 do lưu lượng sân đỗ tăng cao."
+                />
+              </List.Item>
+            </List>
+          </div>
+
+          {/* Narrow Timeline */}
+          <div id="narrow-timeline-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Timeline 340px:</div>
+            <Timeline
+              id="timeline-in-narrow-box"
+              mode="left"
+            >
+              <Timeline.Item color="success" status="completed">
+                08:30 · Đã hoàn tất đối soát chứng từ chuyến bay
+              </Timeline.Item>
+              <Timeline.Item color="primary" status="in-progress">
+                08:45 · Chờ xác nhận từ cơ quan quản lý không lưu
+              </Timeline.Item>
+            </Timeline>
+          </div>
         </div>
       </section>
     </div>

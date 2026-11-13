@@ -1,0 +1,185 @@
+/**
+ * Airdata Design System — List Component Styles
+ * BEM convention: .ds-list
+ */
+
+.ds-list {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+  width: 100%;
+}
+
+.ds-list *,
+.ds-list *::before,
+.ds-list *::after {
+  box-sizing: border-box;
+}
+
+/* Bordered variant */
+.ds-list--bordered {
+  border: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-md, 8px);
+  overflow: hidden;
+  background-color: var(--ds-color-surface-default, #ffffff);
+}
+
+/* Header */
+.ds-list__header {
+  padding: 16px 24px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ds-color-text-default, #0f172a);
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-list--md .ds-list__header {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.ds-list--sm .ds-list__header {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* Footer */
+.ds-list__footer {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: var(--ds-color-text-secondary, #475569);
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-list--md .ds-list__footer {
+  padding: 12px 20px;
+  font-size: 13px;
+}
+
+.ds-list--sm .ds-list__footer {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* Items list */
+.ds-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Item */
+.ds-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 16px;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.ds-list--md .ds-list__item {
+  padding: 12px 20px;
+}
+
+.ds-list--sm .ds-list__item {
+  padding: 8px 16px;
+}
+
+/* Split dividers */
+.ds-list--split .ds-list__item {
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-list--split .ds-list__item:last-child {
+  border-bottom: none;
+}
+
+/* Item Main / Content */
+.ds-list__item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Item Meta (avatar, title, description) */
+.ds-list__item-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-list__item-meta-avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ds-list__item-meta-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-list__item-meta-title {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ds-color-text-default, #0f172a);
+  line-height: 1.4;
+}
+
+.ds-list__item-meta-description {
+  font-size: 13px;
+  color: var(--ds-color-text-secondary, #64748B);
+  line-height: 1.4;
+}
+
+/* Item Actions */
+.ds-list__item-actions {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.ds-list__item-action {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ds-list__item-action-split {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  margin: 0 8px;
+  background-color: var(--ds-color-border-subtle, #e2e8f0);
+}
+
+/* Item Extra */
+.ds-list__item-extra {
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+/* Load More Container */
+.ds-list__loadmore {
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* Empty State */
+.ds-list__empty {
+  padding: 32px 16px;
+  text-align: center;
+}

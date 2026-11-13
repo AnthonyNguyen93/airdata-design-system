@@ -1,0 +1,246 @@
+/**
+ * Airdata Design System — Timeline Component Styles
+ * BEM convention: .ds-timeline
+ */
+
+.ds-timeline {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.ds-timeline *,
+.ds-timeline *::before,
+.ds-timeline *::after {
+  box-sizing: border-box;
+}
+
+/* Item */
+.ds-timeline__item {
+  position: relative;
+  padding-bottom: 24px;
+  margin: 0;
+  min-height: 48px;
+}
+
+.ds-timeline__item--last {
+  padding-bottom: 0;
+}
+
+/* Stem line (tail) */
+.ds-timeline__item-tail {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-timeline__item--last .ds-timeline__item-tail {
+  display: none;
+}
+
+/* Node marker (head) */
+.ds-timeline__item-head {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--ds-color-surface-default, #ffffff);
+  border: 2px solid var(--ds-primitive-brand-airdata-green, #16610E);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.ds-timeline__item-head--primary {
+  border-color: var(--ds-primitive-brand-airdata-green, #16610E);
+  color: var(--ds-primitive-brand-airdata-green, #16610E);
+}
+
+.ds-timeline__item-head--success {
+  border-color: #16A34A;
+  color: #16A34A;
+}
+
+.ds-timeline__item-head--warning {
+  border-color: #F59E0B;
+  color: #F59E0B;
+}
+
+.ds-timeline__item-head--error {
+  border-color: #E11D48;
+  color: #E11D48;
+}
+
+.ds-timeline__item-head--gray {
+  border-color: #94A3B8;
+  color: #94A3B8;
+}
+
+.ds-timeline__item-head--custom {
+  width: auto;
+  height: auto;
+  border: none;
+  background-color: transparent;
+  border-radius: 0;
+  line-height: 1;
+}
+
+/* Content */
+.ds-timeline__item-content {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ds-color-text-default, #0f172a);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Label (e.g. timestamp) */
+.ds-timeline__item-label {
+  font-size: 13px;
+  color: var(--ds-color-text-secondary, #64748B);
+  margin-bottom: 2px;
+}
+
+/* Accessible Status Badge (not conveying status only by color) */
+.ds-timeline__status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 6px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.ds-timeline__status-badge--completed {
+  background-color: #E8F5E5;
+  color: #16610E;
+}
+
+.ds-timeline__status-badge--in-progress {
+  background-color: #EFF6FF;
+  color: #2563EB;
+}
+
+.ds-timeline__status-badge--pending {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+.ds-timeline__status-badge--warning {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.ds-timeline__status-badge--failed {
+  background-color: #FFE4E6;
+  color: #E11D48;
+}
+
+/* ==========================================================================
+   Mode: Left (Default)
+   ========================================================================== */
+.ds-timeline--left .ds-timeline__item-tail {
+  left: 4px;
+}
+
+.ds-timeline--left .ds-timeline__item-head {
+  left: 0;
+  top: 5px;
+}
+
+.ds-timeline--left .ds-timeline__item-head--custom {
+  left: -2px;
+  top: 3px;
+}
+
+.ds-timeline--left .ds-timeline__item-content {
+  margin-left: 24px;
+}
+
+/* ==========================================================================
+   Mode: Right
+   ========================================================================== */
+.ds-timeline--right .ds-timeline__item-tail {
+  right: 4px;
+  left: auto;
+}
+
+.ds-timeline--right .ds-timeline__item-head {
+  right: 0;
+  left: auto;
+  top: 5px;
+}
+
+.ds-timeline--right .ds-timeline__item-head--custom {
+  right: -2px;
+  left: auto;
+  top: 3px;
+}
+
+.ds-timeline--right .ds-timeline__item-content {
+  margin-right: 24px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Mode: Alternate
+   ========================================================================== */
+.ds-timeline--alternate .ds-timeline__item-tail {
+  left: 50%;
+  margin-left: -1px;
+}
+
+.ds-timeline--alternate .ds-timeline__item-head {
+  left: 50%;
+  margin-left: -5px;
+  top: 5px;
+}
+
+.ds-timeline--alternate .ds-timeline__item-head--custom {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 3px;
+  margin-left: 0;
+}
+
+.ds-timeline--alternate .ds-timeline__item--left .ds-timeline__item-content {
+  width: calc(50% - 20px);
+  text-align: right;
+  margin-right: auto;
+}
+
+.ds-timeline--alternate .ds-timeline__item--right .ds-timeline__item-content {
+  width: calc(50% - 20px);
+  margin-left: calc(50% + 20px);
+  text-align: left;
+}
+
+/* Alternate with Label opposite */
+.ds-timeline--alternate .ds-timeline__item--left .ds-timeline__item-label {
+  position: absolute;
+  left: calc(50% + 20px);
+  top: 0;
+  width: calc(50% - 20px);
+  text-align: left;
+}
+
+.ds-timeline--alternate .ds-timeline__item--right .ds-timeline__item-label {
+  position: absolute;
+  right: calc(50% + 20px);
+  top: 0;
+  width: calc(50% - 20px);
+  text-align: right;
+}

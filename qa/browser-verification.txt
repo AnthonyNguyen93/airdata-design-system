@@ -1,8 +1,9 @@
-﻿===============================================================
+===============================================================
  AIRDATA DESIGN SYSTEM - COMPREHENSIVE BROWSER VERIFICATION
 ===============================================================
 
 [1/6] Starting demo server on loopback 127.0.0.1:3847...
+Demo server listening on http://127.0.0.1:3847/demo/
 Testing server loopback binding and security allowlist...
   [PASS] Server serves /demo/ with 200 OK
   [PASS] Server rejects dotfile request (.bridge-session.json) with 403 Forbidden
@@ -41,8 +42,8 @@ Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...
 Generating Booking Side-by-Side Comparisons (Figma vs React)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024-comparison.png (165.3 KB)
-  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024-comparison.png (165.3 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024-comparison.png (165.2 KB)
+  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024-comparison.png (165.2 KB)
 
 [4/6] Testing Screen 2: Quản lý hóa đơn & kế toán...
   [PASS] Screen 2 heading verified
@@ -169,15 +170,41 @@ Testing Skeleton component variants and interactive loading toggle...
 Testing interactive Skeleton loading toggle inside Card...
   [PASS] Card skeleton starts in loading state (aria-busy="true")
   [PASS] Toggling loading state revealed real Card content ("Boeing 787-9 Dreamliner")
+Testing Descriptions component variants and semantics...
+  [PASS] Descriptions horizontal medium bordered verified
+  [PASS] Descriptions semantics (dl/dt/dd) and edit button verified
+  [PASS] Descriptions vertical small bordered with 6 items verified
+  [PASS] Descriptions non-bordered horizontal with colon labels verified
+Testing Statistic component variants, numbers, and trend indicators...
+  [PASS] Statistic revenue formatting (prefix ₫, grouping dots, up trend +14.5%) verified
+  [PASS] Statistic zero value displayed cleanly as "0" without collapsing
+  [PASS] Statistic negative value (-15.250.000) and down trend verified
+  [PASS] Statistic with CNY prefix and Recharge action button verified
+  [PASS] Statistic loading state with skeleton pulse element verified
+Testing List component sizes, actions, and empty state...
+  [PASS] List large bordered split with header verified
+  [PASS] List 5 items with Meta, actions and Load More button verified
+  [PASS] List empty state correctly renders Empty fallback with SVG
+Testing Timeline component modes, stem lines, and non-color status indicators...
+  [PASS] Timeline mode left with 5 items (4 events + 1 pending) verified
+  [PASS] Timeline stem line termination and accessible status badges verified
+  [PASS] Timeline alternate mode alternating left and right items verified
+  [PASS] Timeline mode right with warning and failed accessible text badges verified
+Testing Narrow Container (340px) bounding box overflow and text wrapping...
+  [PASS] All 4 components found in 340px narrow container test box
+  [PASS] Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Timeline (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
 Capturing Library Showcase screenshot @ 1440px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (219.6 KB)
-  [PASS] Library Showcase @ 1440px captured (219.6 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (402.0 KB)
+  [PASS] Library Showcase @ 1440px captured (402.0 KB)
 Capturing Library Showcase screenshot @ 1024px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (214.2 KB)
-  [PASS] Library Showcase @ 1024px captured (214.2 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (389.5 KB)
+  [PASS] Library Showcase @ 1024px captured (389.5 KB)
 
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 112/112 tests successful (100%)
+ VERIFICATION PASSED: 133/133 tests successful (100%)
 ===============================================================

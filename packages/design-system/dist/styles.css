@@ -6034,6 +6034,784 @@
   }
 }
 
+/* --- Component: Descriptions (Descriptions/Descriptions.css) --- */
+/**
+ * Airdata Design System — Descriptions Component Styles
+ * BEM convention: .ds-descriptions
+ */
+
+.ds-descriptions {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  width: 100%;
+}
+
+.ds-descriptions *,
+.ds-descriptions *::before,
+.ds-descriptions *::after {
+  box-sizing: border-box;
+}
+
+/* Header with Title and Extra */
+.ds-descriptions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.ds-descriptions__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-color-text-default, #0f172a);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.ds-descriptions--sm .ds-descriptions__title {
+  font-size: 14px;
+}
+
+.ds-descriptions__extra {
+  font-size: 14px;
+  color: var(--ds-color-text-secondary, #475569);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* View Container (semantic dl) */
+.ds-descriptions__view {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Non-bordered row */
+.ds-descriptions__row {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.ds-descriptions__row:last-child {
+  margin-bottom: 0;
+}
+
+.ds-descriptions--sm .ds-descriptions__row {
+  margin-bottom: 8px;
+}
+
+/* Item */
+.ds-descriptions__item {
+  display: flex;
+  padding-bottom: 4px;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Horizontal Layout */
+.ds-descriptions--horizontal .ds-descriptions__item {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.ds-descriptions--horizontal .ds-descriptions__item-label {
+  flex-shrink: 0;
+  color: var(--ds-color-text-secondary, #475569);
+  font-weight: normal;
+  margin: 0;
+  padding-right: 8px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ds-descriptions--horizontal .ds-descriptions__item-label--colon::after {
+  content: ':';
+  position: relative;
+  top: -0.5px;
+  margin: 0 8px 0 2px;
+}
+
+.ds-descriptions--horizontal .ds-descriptions__item-content {
+  flex: 1;
+  color: var(--ds-color-text-default, #0f172a);
+  margin: 0;
+  min-width: 0;
+}
+
+/* Vertical Layout */
+.ds-descriptions--vertical .ds-descriptions__item {
+  flex-direction: column;
+}
+
+.ds-descriptions--vertical .ds-descriptions__item-label {
+  color: var(--ds-color-text-secondary, #475569);
+  font-size: 13px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.ds-descriptions--vertical .ds-descriptions__item-content {
+  color: var(--ds-color-text-default, #0f172a);
+  margin: 0;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Bordered Style
+   ========================================================================== */
+.ds-descriptions--bordered .ds-descriptions__view {
+  border: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-md, 8px);
+  overflow: hidden;
+  background-color: var(--ds-color-surface-default, #ffffff);
+}
+
+.ds-descriptions--bordered .ds-descriptions__row {
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-descriptions--bordered .ds-descriptions__row:last-child {
+  border-bottom: none;
+}
+
+.ds-descriptions--bordered .ds-descriptions__item {
+  padding: 0;
+  border-right: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  align-items: stretch;
+}
+
+.ds-descriptions--bordered .ds-descriptions__item:last-child {
+  border-right: none;
+}
+
+.ds-descriptions--bordered.ds-descriptions--horizontal .ds-descriptions__item-label {
+  background-color: var(--ds-color-bg-subtle, #f8fafc);
+  padding: 12px 16px;
+  border-right: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  font-weight: 500;
+  color: var(--ds-color-text-secondary, #475569);
+  min-width: 120px;
+}
+
+.ds-descriptions--bordered.ds-descriptions--horizontal .ds-descriptions__item-content {
+  padding: 12px 16px;
+  background-color: var(--ds-color-surface-default, #ffffff);
+}
+
+.ds-descriptions--bordered.ds-descriptions--vertical .ds-descriptions__item-label {
+  background-color: var(--ds-color-bg-subtle, #f8fafc);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  font-weight: 500;
+  color: var(--ds-color-text-secondary, #475569);
+  margin-bottom: 0;
+}
+
+.ds-descriptions--bordered.ds-descriptions--vertical .ds-descriptions__item-content {
+  padding: 12px 16px;
+  background-color: var(--ds-color-surface-default, #ffffff);
+}
+
+/* Small Bordered Size */
+.ds-descriptions--bordered.ds-descriptions--sm.ds-descriptions--horizontal .ds-descriptions__item-label,
+.ds-descriptions--bordered.ds-descriptions--sm.ds-descriptions--horizontal .ds-descriptions__item-content {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.ds-descriptions--bordered.ds-descriptions--sm.ds-descriptions--vertical .ds-descriptions__item-label,
+.ds-descriptions--bordered.ds-descriptions--sm.ds-descriptions--vertical .ds-descriptions__item-content {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* --- Component: Statistic (Statistic/Statistic.css) --- */
+/**
+ * Airdata Design System — Statistic Component Styles
+ * BEM convention: .ds-statistic
+ */
+
+.ds-statistic {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ds-statistic *,
+.ds-statistic *::before,
+.ds-statistic *::after {
+  box-sizing: border-box;
+}
+
+/* Title */
+.ds-statistic__title {
+  margin-bottom: 4px;
+  color: var(--ds-color-text-secondary, #475569);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Content wrapper */
+.ds-statistic__content {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Prefix */
+.ds-statistic__prefix {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+}
+
+/* Value */
+.ds-statistic__value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.ds-statistic__value-decimal {
+  font-size: 18px;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* Suffix */
+.ds-statistic__suffix {
+  display: inline-flex;
+  align-items: baseline;
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--ds-color-text-secondary, #475569);
+}
+
+/* Trend section */
+.ds-statistic__trend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ds-statistic__trend--up {
+  color: var(--ds-primitive-brand-airdata-green, #16610E);
+}
+
+.ds-statistic__trend--down {
+  color: #E11D48;
+}
+
+.ds-statistic__trend-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.ds-statistic__trend-icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+  stroke: currentColor;
+  fill: none;
+}
+
+.ds-statistic__trend-label {
+  color: var(--ds-color-text-secondary, #64748B);
+  font-weight: normal;
+}
+
+/* Extra action */
+.ds-statistic__extra {
+  margin-top: 10px;
+}
+
+/* Loading skeleton */
+.ds-statistic__skeleton {
+  display: inline-block;
+  width: 120px;
+  height: 28px;
+  background-color: var(--ds-color-bg-subtle, #f1f5f9);
+  border-radius: 4px;
+  animation: ds-stat-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ds-stat-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* --- Component: List (List/List.css) --- */
+/**
+ * Airdata Design System — List Component Styles
+ * BEM convention: .ds-list
+ */
+
+.ds-list {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+  width: 100%;
+}
+
+.ds-list *,
+.ds-list *::before,
+.ds-list *::after {
+  box-sizing: border-box;
+}
+
+/* Bordered variant */
+.ds-list--bordered {
+  border: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-md, 8px);
+  overflow: hidden;
+  background-color: var(--ds-color-surface-default, #ffffff);
+}
+
+/* Header */
+.ds-list__header {
+  padding: 16px 24px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ds-color-text-default, #0f172a);
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-list--md .ds-list__header {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.ds-list--sm .ds-list__header {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* Footer */
+.ds-list__footer {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: var(--ds-color-text-secondary, #475569);
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-list--md .ds-list__footer {
+  padding: 12px 20px;
+  font-size: 13px;
+}
+
+.ds-list--sm .ds-list__footer {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* Items list */
+.ds-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Item */
+.ds-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 16px;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.ds-list--md .ds-list__item {
+  padding: 12px 20px;
+}
+
+.ds-list--sm .ds-list__item {
+  padding: 8px 16px;
+}
+
+/* Split dividers */
+.ds-list--split .ds-list__item {
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-list--split .ds-list__item:last-child {
+  border-bottom: none;
+}
+
+/* Item Main / Content */
+.ds-list__item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Item Meta (avatar, title, description) */
+.ds-list__item-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-list__item-meta-avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ds-list__item-meta-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-list__item-meta-title {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ds-color-text-default, #0f172a);
+  line-height: 1.4;
+}
+
+.ds-list__item-meta-description {
+  font-size: 13px;
+  color: var(--ds-color-text-secondary, #64748B);
+  line-height: 1.4;
+}
+
+/* Item Actions */
+.ds-list__item-actions {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.ds-list__item-action {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ds-list__item-action-split {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  margin: 0 8px;
+  background-color: var(--ds-color-border-subtle, #e2e8f0);
+}
+
+/* Item Extra */
+.ds-list__item-extra {
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+/* Load More Container */
+.ds-list__loadmore {
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* Empty State */
+.ds-list__empty {
+  padding: 32px 16px;
+  text-align: center;
+}
+
+/* --- Component: Timeline (Timeline/Timeline.css) --- */
+/**
+ * Airdata Design System — Timeline Component Styles
+ * BEM convention: .ds-timeline
+ */
+
+.ds-timeline {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.ds-timeline *,
+.ds-timeline *::before,
+.ds-timeline *::after {
+  box-sizing: border-box;
+}
+
+/* Item */
+.ds-timeline__item {
+  position: relative;
+  padding-bottom: 24px;
+  margin: 0;
+  min-height: 48px;
+}
+
+.ds-timeline__item--last {
+  padding-bottom: 0;
+}
+
+/* Stem line (tail) */
+.ds-timeline__item-tail {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-timeline__item--last .ds-timeline__item-tail {
+  display: none;
+}
+
+/* Node marker (head) */
+.ds-timeline__item-head {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--ds-color-surface-default, #ffffff);
+  border: 2px solid var(--ds-primitive-brand-airdata-green, #16610E);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.ds-timeline__item-head--primary {
+  border-color: var(--ds-primitive-brand-airdata-green, #16610E);
+  color: var(--ds-primitive-brand-airdata-green, #16610E);
+}
+
+.ds-timeline__item-head--success {
+  border-color: #16A34A;
+  color: #16A34A;
+}
+
+.ds-timeline__item-head--warning {
+  border-color: #F59E0B;
+  color: #F59E0B;
+}
+
+.ds-timeline__item-head--error {
+  border-color: #E11D48;
+  color: #E11D48;
+}
+
+.ds-timeline__item-head--gray {
+  border-color: #94A3B8;
+  color: #94A3B8;
+}
+
+.ds-timeline__item-head--custom {
+  width: auto;
+  height: auto;
+  border: none;
+  background-color: transparent;
+  border-radius: 0;
+  line-height: 1;
+}
+
+/* Content */
+.ds-timeline__item-content {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ds-color-text-default, #0f172a);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Label (e.g. timestamp) */
+.ds-timeline__item-label {
+  font-size: 13px;
+  color: var(--ds-color-text-secondary, #64748B);
+  margin-bottom: 2px;
+}
+
+/* Accessible Status Badge (not conveying status only by color) */
+.ds-timeline__status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 6px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+.ds-timeline__status-badge--completed {
+  background-color: #E8F5E5;
+  color: #16610E;
+}
+
+.ds-timeline__status-badge--in-progress {
+  background-color: #EFF6FF;
+  color: #2563EB;
+}
+
+.ds-timeline__status-badge--pending {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+.ds-timeline__status-badge--warning {
+  background-color: #FEF3C7;
+  color: #B45309;
+}
+
+.ds-timeline__status-badge--failed {
+  background-color: #FFE4E6;
+  color: #E11D48;
+}
+
+/* ==========================================================================
+   Mode: Left (Default)
+   ========================================================================== */
+.ds-timeline--left .ds-timeline__item-tail {
+  left: 4px;
+}
+
+.ds-timeline--left .ds-timeline__item-head {
+  left: 0;
+  top: 5px;
+}
+
+.ds-timeline--left .ds-timeline__item-head--custom {
+  left: -2px;
+  top: 3px;
+}
+
+.ds-timeline--left .ds-timeline__item-content {
+  margin-left: 24px;
+}
+
+/* ==========================================================================
+   Mode: Right
+   ========================================================================== */
+.ds-timeline--right .ds-timeline__item-tail {
+  right: 4px;
+  left: auto;
+}
+
+.ds-timeline--right .ds-timeline__item-head {
+  right: 0;
+  left: auto;
+  top: 5px;
+}
+
+.ds-timeline--right .ds-timeline__item-head--custom {
+  right: -2px;
+  left: auto;
+  top: 3px;
+}
+
+.ds-timeline--right .ds-timeline__item-content {
+  margin-right: 24px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Mode: Alternate
+   ========================================================================== */
+.ds-timeline--alternate .ds-timeline__item-tail {
+  left: 50%;
+  margin-left: -1px;
+}
+
+.ds-timeline--alternate .ds-timeline__item-head {
+  left: 50%;
+  margin-left: -5px;
+  top: 5px;
+}
+
+.ds-timeline--alternate .ds-timeline__item-head--custom {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 3px;
+  margin-left: 0;
+}
+
+.ds-timeline--alternate .ds-timeline__item--left .ds-timeline__item-content {
+  width: calc(50% - 20px);
+  text-align: right;
+  margin-right: auto;
+}
+
+.ds-timeline--alternate .ds-timeline__item--right .ds-timeline__item-content {
+  width: calc(50% - 20px);
+  margin-left: calc(50% + 20px);
+  text-align: left;
+}
+
+/* Alternate with Label opposite */
+.ds-timeline--alternate .ds-timeline__item--left .ds-timeline__item-label {
+  position: absolute;
+  left: calc(50% + 20px);
+  top: 0;
+  width: calc(50% - 20px);
+  text-align: left;
+}
+
+.ds-timeline--alternate .ds-timeline__item--right .ds-timeline__item-label {
+  position: absolute;
+  right: calc(50% + 20px);
+  top: 0;
+  width: calc(50% - 20px);
+  text-align: right;
+}
+
 /* --- Component: Icon (Icon/Icon.css) --- */
 /**
  * Airdata Design System — Icon Component Styles

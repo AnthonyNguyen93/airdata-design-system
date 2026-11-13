@@ -1,8 +1,8 @@
 # Airdata Design System — Code Parity Audit & Implementation Gap Analysis v1
 
-- **Document Version:** `1.3.0`
+- **Document Version:** `1.4.0`
 - **Date:** 2026-11-13
-- **Git Branch:** `anti/v1-foundation-expansion` (based on `anti/v1-react-screen-demo` at `dd88956`)
+- **Git Branch:** `anti/v1-data-display-expansion` (based on `anti/v1-foundation-expansion` at `3c5c983`)
 - **Target Figma File:** `MMpjP9AnveDuv43uqRxMsQ` (`Airdata DS — 06B.2C Spike Test`)
 - **Package Audited:** `@airdata/design-system` v0.1.0 (`packages/design-system/src/components/`)
 
@@ -71,9 +71,9 @@ Thống kê chính xác được tổng hợp trực tiếp từ từng hàng tr
 
 | Phân loại Parity | Số lượng | Tỷ lệ | Định nghĩa & Tiêu chuẩn Bằng chứng |
 |---|:---:|:---:|---|
-| **Tương ứng** | **26** | **61.9%** | Component đã có mã nguồn trong `src/components/`, export công khai, và đã đối chiếu API contract / tokens với spec Figma. *(Đã kiểm chứng hiển thị thực tế trên 4 frame màn hình đối với các core controls, kiểm chứng tương tác trong trình duyệt thực đối với DatePicker, và kiểm chứng hiển thị đa dạng biến thể, responsive container và tương tác trong Library Showcase đối với Card, Divider, Empty, Skeleton).* |
+| **Tương ứng** | **30** | **71.4%** | Component đã có mã nguồn trong `src/components/`, export công khai, và đã đối chiếu API contract / tokens với spec Figma. *(Đã kiểm chứng hiển thị thực tế trên 4 frame màn hình đối với các core controls, kiểm chứng tương tác trong trình duyệt thực đối với DatePicker, và kiểm chứng hiển thị đa dạng biến thể, responsive container và tương tác trong Library Showcase đối với 8 components: Card, Divider, Empty, Skeleton, Descriptions, Statistic, List, Timeline).* |
 | **Một phần** | **4** | **9.5%** | Chưa có component độc lập chuyên trách; chức năng hiện được hỗ trợ gián tiếp qua prop, type fallback hoặc component tương tự (`InputNumber`, `Notification`, `Segmented`, `Tag`). |
-| **Chưa có** | **12** | **28.6%** | Tồn tại trên Figma canvas (Expansion v1), nhưng **hoàn toàn chưa có** mã nguồn trong `packages/design-system/src/components/`. |
+| **Chưa có** | **8** | **19.0%** | Tồn tại trên Figma canvas (Expansion v1), nhưng **hoàn toàn chưa có** mã nguồn trong `packages/design-system/src/components/` (`Avatar`, `Collapse`, `Drawer`, `Rate`, `Result`, `Slider`, `Steps`, `Upload`). |
 | **Chưa đủ bằng chứng** | **0** | **0.0%** | Toàn bộ 42 families đều đã được đối chiếu node ID Figma và rà soát source React. |
 | **Tổng cộng** | **42** | **100.0%** | Toàn bộ danh mục functional families đã loại bỏ trùng lặp. |
 
@@ -112,22 +112,22 @@ Dưới đây là chi tiết đối chiếu từng family dựa trên mã nguồ
 | 23 | **Avatar** | `Avatar`<br>([`4085:9910`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-9910), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (Size: small/medium/large/custom, Shape: square/circle, Badge: dot/numeric/none). | **Chưa có** |
 | 24 | **Card** | `Card`<br>([`4085:10005`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10005), 6v) | `src/components/Card/`<br>`export { Card }` | `size` (`small`/`sm`, `medium`/`md`), `bordered`, `hoverable`, `title`, `subtitle`, `extra`, `cover`, `actions`, `headStyle`, `bodyStyle`, `Card.Meta` (`avatar`, `title`, `description`) | **Source:** Có (`src/components/Card/`).<br>**API/Tokens:** Đã đối chiếu 6 variants Figma (Size sm/md, bordered, head, cover, actions), token layout, Segoe UI, token padding (16px/24px) và radius md (8px).<br>**Visual/Behavior:** Đã kiểm chứng tương tác trong trình duyệt thực Google Chrome qua CDP trong Library Showcase (1440px và 1024px), kiểm tra co giãn hẹp 340px, action bar, card with cover và Card.Meta. | **Tương ứng** |
 | 25 | **Collapse** | `Collapse`<br>([`4085:10231`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10231), 24v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 24 variants (Item Count: 2–7, Borderless, 4 states). | **Chưa có** |
-| 26 | **Descriptions** | `Descriptions`<br>([`4085:10398`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10398), 2v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 2 variants (Layout: horizontal/vertical, Size: small/medium). Thuộc backlog mở rộng luồng chi tiết. | **Chưa có** |
+| 26 | **Descriptions** | `Descriptions`<br>([`4085:10398`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10398), 2v) | `src/components/Descriptions/`<br>`export { Descriptions, DescriptionsItem }` | `layout` (`horizontal`, `vertical`), `size` (`small`, `medium`), `bordered`, `column`, `colon`, `items`, compound `Descriptions.Item` (`label`, `span`, `children`), `title`, `extra` | **Source:** Có (`src/components/Descriptions/`).<br>**API/Tokens:** Đã đối chiếu 2 variants Figma (`4085:10398`), cấu trúc ngữ nghĩa `<dl>`, `<dt>`, `<dd>`, token viền/nền và bọc chữ an toàn cho tiếng Việt dài.<br>**Visual/Behavior:** Đã kiểm chứng trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px), kiểm chứng hiển thị dạng bảng có viền, dạng dọc không viền, gộp cột span, và container hẹp 340px không tràn. | **Tương ứng** |
 | 27 | **Divider** | `Divider`<br>([`4085:10431`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10431), 6v) | `src/components/Divider/`<br>`export { Divider }` | `type` (`horizontal`, `vertical`), `dashed`, `orientation` (`left`, `center`, `right`), `orientationMargin`, `plain`, `children` | **Source:** Có (`src/components/Divider/`).<br>**API/Tokens:** Đã đối chiếu 6 variants Figma (horizontal/vertical, dashed, title orientations left/center/right). Sử dụng semantic `role="separator"` và `aria-orientation`.<br>**Visual/Behavior:** Đã kiểm chứng hiển thị trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px), kiểm chứng nét liền, nét đứt, nhãn tiêu đề 3 hướng và dải breadcrumb phân cách dọc. | **Tương ứng** |
 | 28 | **Drawer** | `Drawer`<br>([`4085:10460`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10460), 2v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 2 variants (Placement: Right/Left, Top/Bottom). React hiện chỉ có Dialog (center modal). | **Chưa có** |
 | 29 | **Empty** | `Empty`<br>([`4085:10475`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10475), 1v) | `src/components/Empty/`<br>`export { Empty }` | `message` (default: `"Chưa có dữ liệu"`), `description`, `image`, `imageStyle`, `extra`, `children` | **Source:** Có component độc lập `src/components/Empty/`.<br>**API/Tokens:** Đã đối chiếu 1 variant Figma (default), chuỗi mặc định `"Chưa có dữ liệu"` theo `Typography / Body / Sm`, vector illustration SVG đồng bộ bảng màu Airdata.<br>**Visual/Behavior:** Đã kiểm chứng trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px) cho cả trạng thái mặc định, tùy biến mô tả/nút hành động và khi lồng ghép bên trong Card. | **Tương ứng** |
 | 30 | **InputNumber** | `InputNumber`<br>([`4085:10587`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10587), 24v) | `src/components/Input/`<br>(qua `type="number"`) | Hỗ trợ nhập số qua `<Input type="number" />` | **Source:** Chưa có component độc lập `src/components/InputNumber`.<br>**API/Tokens:** Hỗ trợ native HTML type number.<br>**Visual:** Thiếu nút tăng/giảm (+/-), tiền tệ VND và min/max clamp UI. | **Một phần** |
-| 31 | **List** | `List`<br>([`4085:10729`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10729), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (Size: small/medium/large, Header, Footer, Load More). | **Chưa có** |
+| 31 | **List** | `List`<br>([`4085:10729`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10729), 6v) | `src/components/List/`<br>`export { List, ListItem, ListItemMeta }` | `size` (`small`, `medium`, `large`), `header`, `footer`, `loadMore`, `bordered`, `split`, `dataSource`, `renderItem`, `emptyText`, compound `List.Item` (`actions`, `extra`), `List.Item.Meta` (`avatar`, `title`, `description`) | **Source:** Có (`src/components/List/`).<br>**API/Tokens:** Đã đối chiếu 6 variants Figma (`4085:10729`), 3 sizes, divider split, semantic `<ul>`/`<li>`, lồng ghép Empty khi không có dữ liệu.<br>**Visual/Behavior:** Đã kiểm chứng trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px), kiểm chứng danh sách 5 chuyến bay có Meta/avatar/actions, nút "Xem thêm" (Load More), trạng thái rỗng và container hẹp 340px. | **Tương ứng** |
 | 32 | **Notification** | `Notification`<br>([`4085:10767`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10767), 2v) | `src/components/Alert/`<br>(Proxy qua banner tĩnh) | Render banner ngữ cảnh qua `<Alert />` | **Source:** Chưa có hệ thống toast nổi hay hook `useNotification`.<br>**API/Tokens:** Alert chỉ đáp ứng banner tĩnh gắn trong DOM.<br>**Visual:** Thiếu floating toast stack/animation. | **Một phần** |
 | 33 | **Rate** | `Rate`<br>([`4085:10876`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10876), 24v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 24 variants (đánh giá 1–5 sao, half-star, custom icon). | **Chưa có** |
 | 34 | **Result** | `Result`<br>([`4085:10956`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10956), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (Status: success, error, warning, info, 404, 500). Thuộc backlog mở rộng thông báo kết quả. | **Chưa có** |
 | 35 | **Segmented** | `Segmented`<br>([`4085:11074`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11074), 24v) | `src/components/Tabs/`<br>(Tạm dùng Tabs chuyển view) | `<Tabs />` có thể dùng để chuyển chế độ xem | **Source:** Chưa có component độc lập `src/components/Segmented`.<br>**API/Tokens:** Khác biệt lớn về semantics và layout.<br>**Visual:** Thiếu kiểu dáng pill bo tròn nhỏ gọn và animation chỉ báo trượt. | **Một phần** |
 | 36 | **Skeleton** | `Skeleton`<br>([`4085:11101`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11101), 1v) | `src/components/Skeleton/`<br>`export { Skeleton }` | `loading`, `active`, `avatar`, `title`, `paragraph`, `children`, compound primitives `Skeleton.Button`, `Skeleton.Avatar`, `Skeleton.Input`, `Skeleton.Image`, `Skeleton.Node` | **Source:** Có (`src/components/Skeleton/`).<br>**API/Tokens:** Đã đối chiếu 1 variant Figma (multiline placeholder), token surface subtle `#E2E8F0`, animation pulse 1.6s, hỗ trợ `prefers-reduced-motion` tự động tắt hiệu ứng theo WCAG 2.1 SC 2.3.3, `role="status"` và `aria-busy="true"`.<br>**Visual/Behavior:** Đã kiểm chứng trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px), kiểm chứng avatar tròn, đoạn văn 3 dòng, các khối riêng lẻ và kiểm thử tương tác chuyển đổi trạng thái loading/thực tế khi lồng ghép trong Card. | **Tương ứng** |
 | 37 | **Slider** | `Slider`<br>([`4085:11223`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11223), 24v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 24 variants (Range, Marks, Icon, 4 interaction states). | **Chưa có** |
-| 38 | **Statistic** | `Statistic`<br>([`4085:11309`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11309), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (Trend up/down, Prefix, Suffix, Title, Value). Thuộc backlog mở rộng chỉ số KPI. | **Chưa có** |
+| 38 | **Statistic** | `Statistic`<br>([`4085:11309`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11309), 6v) | `src/components/Statistic/`<br>`export { Statistic }` | `title`, `value` (`number` hoặc `string`), `precision`, `decimalSeparator`, `groupSeparator`, `prefix`, `suffix`, `trend` (`up`, `down`), `trendValue`, `trendLabel`, `extra`, `loading`, `formatter`, `valueStyle` | **Source:** Có (`src/components/Statistic/`).<br>**API/Tokens:** Đã đối chiếu 6 variants Figma (`4085:11309`), Segoe UI 24px (`Typography / Expansion / 24 / Regular`), chỉ số xu hướng (`trend="up"` hoặc `"down"`), token màu xanh thương hiệu `#16610E` / đỏ `#E11D48`, hỗ trợ tiền tố ₫/¥/$, hậu tố VNĐ/%/vé, xử lý chính xác giá trị 0 và số âm.<br>**Visual/Behavior:** Đã kiểm chứng trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px), kiểm thử định dạng tiền tệ, số 0 không bị ẩn, số âm, nút hành động Recharge, skeleton loading và container 340px. | **Tương ứng** |
 | 39 | **Steps** | `Steps`<br>([`4085:11552`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11552), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (3–5 items, horizontal/vertical, sm/md). Thuộc backlog mở rộng wizard đặt vé. | **Chưa có** |
 | 40 | **Tag** | `Tag`<br>([`4085:11581`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11581), 24v) | `src/components/Badge/`<br>(Tạm dùng Badge hiển thị) | Dùng `<Badge />` hiển thị nhãn trạng thái | **Source:** Chưa có component độc lập `src/components/Tag`.<br>**API/Tokens:** Khác biệt màu sắc (Figma Tag có 6 ramps Ant: `magenta`, `volcano`, `red`, `orange`, `gold`, `lime`, 0 neutral).<br>**Visual:** Thiếu hành vi dismiss/close tag tương tác. | **Một phần** |
-| 41 | **Timeline** | `Timeline`<br>([`4085:11680`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11680), 3v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 3 variants (Mode: left, alternate, right). | **Chưa có** |
+| 41 | **Timeline** | `Timeline`<br>([`4085:11680`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11680), 3v) | `src/components/Timeline/`<br>`export { Timeline, TimelineItem }` | `mode` (`left`, `right`, `alternate`), `pending`, `pendingDot`, `reverse`, `items`, compound `Timeline.Item` (`color`, `dot`, `status`, `statusText`, `label`, `children`, `position`) | **Source:** Có (`src/components/Timeline/`).<br>**API/Tokens:** Đã đối chiếu 3 variants Figma (`4085:11680`), đường dẫn stem line liên tục tự động ngắt ở node cuối, marker node tròn/icon, 3 chế độ (left, alternate, right), hỗ trợ WCAG non-color status indication qua nhãn văn bản và biểu tượng trạng thái.<br>**Visual/Behavior:** Đã kiểm chứng trong trình duyệt qua CDP tại Library Showcase (1440px và 1024px), kiểm chứng chu trình 4 sự kiện đặt vé theo Figma text properties + pending item, chế độ xen kẽ alternate, chế độ right với nhãn cảnh báo/thất bại và container 340px. | **Tương ứng** |
 | 42 | **Upload** | `Upload`<br>([`4085:11741`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11741), 16v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 16 variants (Type: file/picture, Uploaded: false/true, 4 states). | **Chưa có** |
 
 ---
@@ -233,37 +233,55 @@ Bổ sung hoàn chỉnh 4 components đa dụng nền tảng theo thư viện Fi
 
 ---
 
-### Mức P1 — Backlog Mở rộng Luồng Nghiệp vụ (Future Flow Extensions)
-Các components thuộc danh mục Expansion v1 nhằm phục vụ các luồng tính năng mở rộng trong các sprint tiếp theo:
+### Mức P0.75 — Đã Hoàn Thành (Data Display Expansion v1: 4 Components)
+Bổ sung hoàn chỉnh 4 components trình diễn dữ liệu theo thư viện Figma hiện có trên nhánh `anti/v1-data-display-expansion`:
 
-6. **`Statistic` Component (`Statistic`, `4085:11309`)**:
-   - Phục vụ widget/card tóm tắt chỉ số KPI tài chính (Tổng doanh thu, Số dư, Tỷ lệ tăng trưởng).
-   - Tích hợp chỉ số biến động (`trend="up" | "down"`), tiền tệ VND và style `Typography / Expansion / 24 / Regular`.
-7. **`Descriptions` Component (`Descriptions`, `4085:10398`)**:
-   - Phục vụ ngăn kéo (drawer) hoặc modal hiển thị chi tiết cặp dữ liệu key-value cho thông số chuyến bay, hạng vé và hành khách.
-8. **`Steps` Indicator (`Steps`, `4085:11552`)**:
-   - Phục vụ wizard tiến trình đặt chỗ đa bước (Tìm kiếm -> Chọn chuyến -> Điền thông tin -> Thanh toán -> Xuất vé).
-9. **`Result` Template (`Result`, `4085:10956`)**:
-   - Phục vụ trang phản hồi kết quả sau khi thực hiện giao dịch (Xác nhận xuất vé thành công, Lỗi cổng thanh toán).
-10. **`Segmented` Control (`Segmented`, `4085:11074`)**:
-   - Phục vụ nút gạt pill nhỏ gọn chuyển đổi nhanh phạm vi thời gian (Ngày / Tuần / Tháng / Quý / Năm) thay cho `<Tabs />`.
-11. **`InputNumber` Component (`InputNumber`, `4085:10587`)**:
-   - Phục vụ nhập giá vé, thuế, chiết khấu và số lượng hành khách với nút tăng/giảm (+/-) và giới hạn min/max.
+6. **`Descriptions` Component (`Descriptions`, `4085:10398`, 2 variants)**:
+   - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Descriptions/`, export công khai tại `@airdata/design-system`.
+   - **Khả năng:** Cấu trúc ngữ nghĩa key/value qua thẻ HTML5 chuẩn (`dl`, `dt`, `dd`), bố cục ngang (`horizontal`) và dọc (`vertical`), kích thước `small` và `medium`, viền bao dạng bảng (`bordered`), căn chia cột linh hoạt (`column={1..4}`), gộp ô (`span`), hiển thị dấu hai chấm (`colon`), nút thao tác góc trên (`extra`), và xử lý văn bản tiếng Việt dài an toàn (word-break/overflow-wrap).
+   - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase (1440px và 1024px), kiểm chứng hiển thị dạng bảng có viền, dạng dọc không viền, gộp cột span, và container hẹp 340px không tràn.
+
+7. **`Statistic` Component (`Statistic`, `4085:11309`, 6 variants)**:
+   - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Statistic/`, export công khai tại `@airdata/design-system`.
+   - **Khả năng:** Trình diễn chỉ số KPI tài chính với kích thước giá trị 24px Segoe UI (`Typography / Expansion / 24 / Regular`), chỉ số xu hướng (`trend="up" | "down"`), token màu xanh thương hiệu `#16610E` / đỏ `#E11D48`, hỗ trợ tiền tố tiền tệ ₫/¥/$, hậu tố VNĐ/%/vé, xử lý chính xác giá trị 0 và số âm (không bị ẩn hay rỗng), nút hành động (`extra`), và khung skeleton loading.
+   - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase (1440px và 1024px), kiểm thử định dạng tiền tệ, số 0 hiển thị rõ ràng, số âm, nút hành động Recharge, skeleton loading và container 340px.
+
+8. **`List` Component (`List`, `4085:10729`, 6 variants)**:
+   - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/List/`, export công khai tại `@airdata/design-system`.
+   - **Khả năng:** 3 kích thước (`small`, `medium`, `large`), tiêu đề (`header`), chân danh sách (`footer`), nút xem thêm (`loadMore`), đường kẻ ngăn cách giữa các mục (`split`), viền bao (`bordered`), compound `List.Item` với mảng nút thao tác (`actions`) và `extra`, thẻ `List.Item.Meta` (avatar, title, description), cùng trạng thái rỗng tự động lồng ghép `<Empty />`.
+   - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase (1440px và 1024px), kiểm chứng danh sách 5 chuyến bay có Meta/avatar/actions, nút "Xem thêm" (Load More), trạng thái rỗng và container hẹp 340px.
+
+9. **`Timeline` Component (`Timeline`, `4085:11680`, 3 variants)**:
+   - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Timeline/`, export công khai tại `@airdata/design-system`.
+   - **Khả năng:** Đường trục thời gian liên tục (stem line tail) tự động ngắt ở node cuối cùng, điểm mốc tròn chuẩn hoặc icon tùy biến (`dot`), 3 chế độ bố cục (`left`, `right`, `alternate`), mục chờ tiếp theo (`pending`), đảo ngược thứ tự (`reverse`), và hỗ trợ accessibility truyền tải trạng thái bằng nhãn văn bản + biểu tượng thay vì chỉ dựa vào màu sắc (WCAG non-color status indication).
+   - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase (1440px và 1024px), kiểm chứng chu trình 4 sự kiện đặt vé theo Figma text properties + pending item, chế độ xen kẽ alternate, chế độ right với nhãn cảnh báo/thất bại và container 340px.
 
 ---
 
-### Mức P2 — General Library Expansion (10 Components)
-Hoàn thiện độ phủ cho 10 components đa dụng còn lại trong hệ thống:
+### Mức P1 — Backlog Mở rộng Luồng Nghiệp vụ (Future Flow Extensions: 4 Components)
+Các components thuộc danh mục Expansion v1 nhằm phục vụ các luồng tính năng mở rộng trong các sprint tiếp theo:
 
-12. `Avatar` (`4085:9910`)
-13. `Collapse` (`4085:10231`)
-14. `Drawer` (`4085:10460`)
-15. `List` (`4085:10729`)
-16. `Notification` (`4085:10767`) *(Hiện tạm dùng qua Alert)*
-17. `Rate` (`4085:10876`)
-18. `Slider` (`4085:11223`)
-19. `Tag` (`4085:11581`) *(Hiện tạm dùng qua Badge)*
-20. `Timeline` (`4085:11680`)
+10. **`Steps` Indicator (`Steps`, `4085:11552`)**:
+    - Phục vụ wizard tiến trình đặt chỗ đa bước (Tìm kiếm -> Chọn chuyến -> Điền thông tin -> Thanh toán -> Xuất vé).
+11. **`Result` Template (`Result`, `4085:10956`)**:
+    - Phục vụ trang phản hồi kết quả sau khi thực hiện giao dịch (Xác nhận xuất vé thành công, Lỗi cổng thanh toán).
+12. **`Segmented` Control (`Segmented`, `4085:11074`)**:
+    - Phục vụ nút gạt pill nhỏ gọn chuyển đổi nhanh phạm vi thời gian (Ngày / Tuần / Tháng / Quý / Năm) thay cho `<Tabs />`.
+13. **`InputNumber` Component (`InputNumber`, `4085:10587`)**:
+    - Phục vụ nhập giá vé, thuế, chiết khấu và số lượng hành khách với nút tăng/giảm (+/-) và giới hạn min/max.
+
+---
+
+### Mức P2 — General Library Expansion (8 Components)
+Hoàn thiện độ phủ cho 8 components đa dụng còn lại trong hệ thống:
+
+14. `Avatar` (`4085:9910`)
+15. `Collapse` (`4085:10231`)
+16. `Drawer` (`4085:10460`)
+17. `Notification` (`4085:10767`) *(Hiện tạm dùng qua Alert)*
+18. `Rate` (`4085:10876`)
+19. `Slider` (`4085:11223`)
+20. `Tag` (`4085:11581`) *(Hiện tạm dùng qua Badge)*
 21. `Upload` (`4085:11741`)
 
 ---
@@ -280,7 +298,7 @@ Tất cả các bộ kiểm thử nội bộ tự động có sẵn trong repo �
 | **Figma Foundations Spec** | `npm run audit:figma` | **PASSED** | 112/112 tests passed. 3 collections (Primitives, Theme, Semantic), 13 foundation text styles, 4 elevations. |
 | **Figma Component Mappings** | `npm run audit:figma-components` | **PASSED** | 175/175 tests passed. 23 component mappings cốt lõi, trần variant <= 165. |
 | **DatePicker Foundation & Boundary** | `node packages/design-system/scripts/verify-datepicker.js` | **PASSED** | 5/5 test suites. Export công khai, local date purity (0 timezone shift), leap year 2024 vs 2025, range & canonical CSS. |
-| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | **112/112 tests passed** trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore, date range selection, clear functionality, disabled state, maxDate selection blocking, controlled value external sync; **+31 tests Foundation Expansion v1**: Card variants/actions/cover/meta/340px narrow container, Divider orientations/dashed/vertical, Empty default/custom/extra and inside Card, Skeleton pulse active/avatar/standalone primitives/reduced-motion and interactive loading toggle inside Card). Lưu 6 ảnh chụp màn hình độ phân giải thực tại `demo/screenshots/` gồm 2 màn hình doanh nghiệp (1440px & 1024px), DatePicker open và 2 ảnh Library Showcase (`library-showcase-1440.png`, `library-showcase-1024.png`). |
+| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | **133/133 tests passed** trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore, date range selection, clear functionality, disabled state, maxDate selection blocking, controlled value external sync; **+31 tests Foundation Expansion v1**: Card variants/actions/cover/meta/340px narrow container, Divider orientations/dashed/vertical, Empty default/custom/extra and inside Card, Skeleton pulse active/avatar/standalone primitives/reduced-motion and interactive loading toggle inside Card; **+21 tests Data Display Expansion v1**: Descriptions semantics dl/dt/dd, bordered, vertical, small, span; Statistic number formatting, prefix ₫/¥, suffix VNĐ/%, zero value 0, negative values (-15.250.000), trend indicators up/down (+14.5% / -8.2%), action button Recharge, skeleton loading; List large size, bordered split, 5 flight items with Meta (avatar, title, description) and actions, Load More button, empty state fallback with SVG; Timeline mode left with 5 items (4 events + 1 pending), mode alternate, mode right with warning/failed text badges, continuous stem line and termination; and Narrow Container (340px) bounding box overflow check confirming ZERO horizontal overflow (`scrollWidth <= clientWidth + 1`)). Lưu các ảnh chụp màn hình độ phân giải thực tại `demo/screenshots/` gồm 2 màn hình doanh nghiệp (1440px & 1024px), DatePicker open và 2 ảnh Library Showcase (`library-showcase-1440.png` 402.0 KB, `library-showcase-1024.png` 389.5 KB). |
 | **Handoff Documentation Suite** | `npm run audit:handoff` | **PASSED** | 171/171 tests passed. Tất cả liên kết markdown nội bộ đều phân giải chính xác. |
 
 ### Giới hạn Kỹ thuật & Tình trạng Bàn giao Được Ghi nhận:

@@ -1,0 +1,137 @@
+/**
+ * Airdata Design System — Statistic Component Styles
+ * BEM convention: .ds-statistic
+ */
+
+.ds-statistic {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ds-statistic *,
+.ds-statistic *::before,
+.ds-statistic *::after {
+  box-sizing: border-box;
+}
+
+/* Title */
+.ds-statistic__title {
+  margin-bottom: 4px;
+  color: var(--ds-color-text-secondary, #475569);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Content wrapper */
+.ds-statistic__content {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Prefix */
+.ds-statistic__prefix {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4px;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+}
+
+/* Value */
+.ds-statistic__value {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.ds-statistic__value-decimal {
+  font-size: 18px;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* Suffix */
+.ds-statistic__suffix {
+  display: inline-flex;
+  align-items: baseline;
+  margin-left: 4px;
+  font-size: 14px;
+  font-weight: normal;
+  color: var(--ds-color-text-secondary, #475569);
+}
+
+/* Trend section */
+.ds-statistic__trend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.ds-statistic__trend--up {
+  color: var(--ds-primitive-brand-airdata-green, #16610E);
+}
+
+.ds-statistic__trend--down {
+  color: #E11D48;
+}
+
+.ds-statistic__trend-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.ds-statistic__trend-icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+  stroke: currentColor;
+  fill: none;
+}
+
+.ds-statistic__trend-label {
+  color: var(--ds-color-text-secondary, #64748B);
+  font-weight: normal;
+}
+
+/* Extra action */
+.ds-statistic__extra {
+  margin-top: 10px;
+}
+
+/* Loading skeleton */
+.ds-statistic__skeleton {
+  display: inline-block;
+  width: 120px;
+  height: 28px;
+  background-color: var(--ds-color-bg-subtle, #f1f5f9);
+  border-radius: 4px;
+  animation: ds-stat-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ds-stat-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

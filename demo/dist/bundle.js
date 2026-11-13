@@ -2199,6 +2199,136 @@ Object.defineProperty(exports, "getDaysInMonth", { enumerable: true, get: functi
 //# sourceMappingURL=index.js.map
   });
 
+  define("packages/design-system/dist/components/Descriptions/Descriptions.js", function(exports, require, module) {
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Descriptions = exports.DescriptionsItem = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = __importDefault(require("react"));
+const DescriptionsItem = () => null;
+exports.DescriptionsItem = DescriptionsItem;
+exports.DescriptionsItem.displayName = 'DescriptionsItem';
+exports.Descriptions = react_1.default.forwardRef(({ title, extra, layout = 'horizontal', size = 'medium', bordered = false, column = 3, colon = true, items, children, className, style, ...rest }, ref) => {
+    // 1. Gather all items either from `items` prop or React children
+    const resolvedItems = [];
+    if (items && items.length > 0) {
+        items.forEach((item, index) => {
+            resolvedItems.push({
+                key: item.key ?? `item-${index}`,
+                label: item.label,
+                span: Math.max(1, Math.min(item.span ?? 1, column)),
+                children: item.children,
+                className: item.className,
+                style: item.style,
+            });
+        });
+    }
+    else if (children) {
+        react_1.default.Children.forEach(children, (child, index) => {
+            if (!react_1.default.isValidElement(child))
+                return;
+            const childProps = child.props;
+            resolvedItems.push({
+                key: child.key ?? `child-${index}`,
+                label: childProps.label,
+                span: Math.max(1, Math.min(childProps.span ?? 1, column)),
+                children: childProps.children,
+                className: childProps.className,
+                style: childProps.style,
+            });
+        });
+    }
+    // 2. Chunk items into rows respecting column limit
+    const rows = [];
+    let currentRow = [];
+    let currentSpan = 0;
+    resolvedItems.forEach((item) => {
+        if (currentSpan + item.span > column) {
+            if (currentRow.length > 0) {
+                rows.push(currentRow);
+                currentRow = [];
+                currentSpan = 0;
+            }
+        }
+        currentRow.push(item);
+        currentSpan += item.span;
+        if (currentSpan >= column) {
+            rows.push(currentRow);
+            currentRow = [];
+            currentSpan = 0;
+        }
+    });
+    if (currentRow.length > 0) {
+        // Expand last item of last row to fill remaining columns if needed
+        const lastItem = currentRow[currentRow.length - 1];
+        const remainingSpan = column - currentSpan;
+        if (remainingSpan > 0 && lastItem) {
+            lastItem.span += remainingSpan;
+        }
+        rows.push(currentRow);
+    }
+    // 3. Class names
+    const sizeClass = size === 'small' ? 'ds-descriptions--sm' : 'ds-descriptions--md';
+    const layoutClass = `ds-descriptions--${layout}`;
+    const borderedClass = bordered ? 'ds-descriptions--bordered' : '';
+    const rootClasses = ['ds-descriptions', sizeClass, layoutClass, borderedClass, className]
+        .filter(Boolean)
+        .join(' ');
+    const showColon = colon && layout === 'horizontal' && !bordered;
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: rootClasses, style: style, ...rest, children: [(title || extra) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-descriptions__header", children: [title && (0, jsx_runtime_1.jsx)("div", { className: "ds-descriptions__title", children: title }), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-descriptions__extra", children: extra })] })), (0, jsx_runtime_1.jsx)("dl", { className: "ds-descriptions__view", children: rows.map((row, rowIndex) => ((0, jsx_runtime_1.jsx)("div", { className: "ds-descriptions__row", children: row.map((item) => {
+                        const itemWidthPercent = `${(item.span / column) * 100}%`;
+                        const itemClasses = ['ds-descriptions__item', item.className]
+                            .filter(Boolean)
+                            .join(' ');
+                        const labelClasses = [
+                            'ds-descriptions__item-label',
+                            showColon ? 'ds-descriptions__item-label--colon' : '',
+                        ]
+                            .filter(Boolean)
+                            .join(' ');
+                        return ((0, jsx_runtime_1.jsxs)("div", { className: itemClasses, style: {
+                                flex: `0 0 ${itemWidthPercent}`,
+                                maxWidth: itemWidthPercent,
+                                ...item.style,
+                            }, children: [item.label !== undefined && item.label !== null && ((0, jsx_runtime_1.jsx)("dt", { className: labelClasses, children: item.label })), (0, jsx_runtime_1.jsx)("dd", { className: "ds-descriptions__item-content", children: item.children })] }, item.key));
+                    }) }, `row-${rowIndex}`))) })] }));
+});
+exports.Descriptions.displayName = 'Descriptions';
+exports.Descriptions.Item = exports.DescriptionsItem;
+//# sourceMappingURL=Descriptions.js.map
+  });
+
+  define("packages/design-system/dist/components/Descriptions/Descriptions.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Descriptions.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Descriptions/index.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __exportStar = (this && this.__exportStar) || function(m, exports) {
+    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+__exportStar(require("./Descriptions"), exports);
+__exportStar(require("./Descriptions.types"), exports);
+//# sourceMappingURL=index.js.map
+  });
+
   define("packages/design-system/dist/components/Dialog/Dialog.js", function(exports, require, module) {
 "use strict";
 'use client';
@@ -3426,7 +3556,8 @@ Object.defineProperty(exports, "IconButton", { enumerable: true, get: function (
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = exports.MenuLabel = exports.MenuSeparator = exports.MenuItem = exports.MenuContent = exports.MenuTrigger = exports.Menu = exports.PopoverContent = exports.PopoverTrigger = exports.Popover = exports.TooltipContent = exports.TooltipTrigger = exports.Tooltip = exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.getDaysInMonth = exports.addYearsClamped = exports.addMonthsClamped = exports.isDateInRange = exports.isSameDay = exports.createLocalDate = exports.parseDisplayDate = exports.formatDisplayDate = exports.DatePicker = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
-exports.Skeleton = exports.Empty = exports.Divider = exports.Card = exports.SortDescendingIcon = exports.SortAscendingIcon = exports.SortNeutralIcon = exports.ErrorIcon = exports.SuccessIcon = exports.InfoIcon = exports.WarningIcon = exports.FlightAnalyticsIcon = exports.RadarIcon = exports.MapIcon = exports.RouteIcon = exports.AirportIcon = exports.AircraftIcon = exports.MoreHorizontalIcon = exports.ChevronDownIcon = exports.CloseIcon = exports.CheckIcon = exports.DeleteIcon = exports.EditIcon = exports.UploadIcon = exports.DownloadIcon = exports.BellIcon = exports.CalendarIcon = exports.SettingsIcon = exports.UserIcon = exports.SearchIcon = exports.HomeIcon = exports.createIcon = exports.Icon = exports.DataTable = exports.useTableContext = exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = void 0;
+exports.ListItemMeta = exports.ListItem = exports.List = exports.Statistic = exports.DescriptionsItem = exports.Descriptions = exports.Skeleton = exports.Empty = exports.Divider = exports.Card = exports.SortDescendingIcon = exports.SortAscendingIcon = exports.SortNeutralIcon = exports.ErrorIcon = exports.SuccessIcon = exports.InfoIcon = exports.WarningIcon = exports.FlightAnalyticsIcon = exports.RadarIcon = exports.MapIcon = exports.RouteIcon = exports.AirportIcon = exports.AircraftIcon = exports.MoreHorizontalIcon = exports.ChevronDownIcon = exports.CloseIcon = exports.CheckIcon = exports.DeleteIcon = exports.EditIcon = exports.UploadIcon = exports.DownloadIcon = exports.BellIcon = exports.CalendarIcon = exports.SettingsIcon = exports.UserIcon = exports.SearchIcon = exports.HomeIcon = exports.createIcon = exports.Icon = exports.DataTable = exports.useTableContext = exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = void 0;
+exports.TimelineItem = exports.Timeline = void 0;
 var Button_1 = require("./Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var IconButton_1 = require("./IconButton");
@@ -3550,6 +3681,19 @@ var Empty_1 = require("./Empty");
 Object.defineProperty(exports, "Empty", { enumerable: true, get: function () { return Empty_1.Empty; } });
 var Skeleton_1 = require("./Skeleton");
 Object.defineProperty(exports, "Skeleton", { enumerable: true, get: function () { return Skeleton_1.Skeleton; } });
+// Data Display Expansion v1 Components
+var Descriptions_1 = require("./Descriptions");
+Object.defineProperty(exports, "Descriptions", { enumerable: true, get: function () { return Descriptions_1.Descriptions; } });
+Object.defineProperty(exports, "DescriptionsItem", { enumerable: true, get: function () { return Descriptions_1.DescriptionsItem; } });
+var Statistic_1 = require("./Statistic");
+Object.defineProperty(exports, "Statistic", { enumerable: true, get: function () { return Statistic_1.Statistic; } });
+var List_1 = require("./List");
+Object.defineProperty(exports, "List", { enumerable: true, get: function () { return List_1.List; } });
+Object.defineProperty(exports, "ListItem", { enumerable: true, get: function () { return List_1.ListItem; } });
+Object.defineProperty(exports, "ListItemMeta", { enumerable: true, get: function () { return List_1.ListItemMeta; } });
+var Timeline_1 = require("./Timeline");
+Object.defineProperty(exports, "Timeline", { enumerable: true, get: function () { return Timeline_1.Timeline; } });
+Object.defineProperty(exports, "TimelineItem", { enumerable: true, get: function () { return Timeline_1.TimelineItem; } });
 //# sourceMappingURL=index.js.map
   });
 
@@ -3648,6 +3792,90 @@ exports.Input.displayName = 'Input';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Input.types.js.map
+  });
+
+  define("packages/design-system/dist/components/List/index.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __exportStar = (this && this.__exportStar) || function(m, exports) {
+    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+__exportStar(require("./List"), exports);
+__exportStar(require("./List.types"), exports);
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/List/List.js", function(exports, require, module) {
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.List = exports.ListItem = exports.ListItemMeta = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = __importDefault(require("react"));
+const Empty_1 = require("../Empty");
+const ListItemMeta = ({ avatar, title, description, className, style, }) => {
+    const metaClasses = ['ds-list__item-meta', className].filter(Boolean).join(' ');
+    return ((0, jsx_runtime_1.jsxs)("div", { className: metaClasses, style: style, children: [avatar && (0, jsx_runtime_1.jsx)("div", { className: "ds-list__item-meta-avatar", children: avatar }), (0, jsx_runtime_1.jsxs)("div", { className: "ds-list__item-meta-content", children: [title && (0, jsx_runtime_1.jsx)("h4", { className: "ds-list__item-meta-title", children: title }), description && ((0, jsx_runtime_1.jsx)("div", { className: "ds-list__item-meta-description", children: description }))] })] }));
+};
+exports.ListItemMeta = ListItemMeta;
+exports.ListItemMeta.displayName = 'ListItemMeta';
+const ListItem = ({ actions, extra, children, className, ...rest }) => {
+    const itemClasses = ['ds-list__item', className].filter(Boolean).join(' ');
+    const actionsNode = actions && actions.length > 0 ? ((0, jsx_runtime_1.jsx)("ul", { className: "ds-list__item-actions", role: "list", children: actions.map((action, i) => ((0, jsx_runtime_1.jsxs)("li", { className: "ds-list__item-action", children: [action, i < actions.length - 1 && ((0, jsx_runtime_1.jsx)("span", { className: "ds-list__item-action-split", "aria-hidden": "true" }))] }, `action-${i}`))) })) : null;
+    return ((0, jsx_runtime_1.jsxs)("li", { className: itemClasses, ...rest, children: [(0, jsx_runtime_1.jsx)("div", { className: "ds-list__item-main", children: children }), actionsNode, extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-list__item-extra", children: extra })] }));
+};
+exports.ListItem = ListItem;
+exports.ListItem.displayName = 'ListItem';
+exports.ListItem.Meta = exports.ListItemMeta;
+exports.List = react_1.default.forwardRef(({ dataSource, renderItem, header, footer, loadMore, bordered = false, split = true, size = 'large', loading = false, emptyText, children, className, style, ...rest }, ref) => {
+    const sizeClass = size === 'small'
+        ? 'ds-list--sm'
+        : size === 'medium'
+            ? 'ds-list--md'
+            : 'ds-list--lg';
+    const rootClasses = [
+        'ds-list',
+        sizeClass,
+        bordered ? 'ds-list--bordered' : '',
+        split ? 'ds-list--split' : '',
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ');
+    let content = null;
+    if (dataSource && dataSource.length > 0 && renderItem) {
+        content = ((0, jsx_runtime_1.jsx)("ul", { className: "ds-list__items", role: "list", children: dataSource.map((item, index) => ((0, jsx_runtime_1.jsx)(react_1.default.Fragment, { children: renderItem(item, index) }, index))) }));
+    }
+    else if (children) {
+        content = ((0, jsx_runtime_1.jsx)("ul", { className: "ds-list__items", role: "list", children: children }));
+    }
+    else {
+        content = ((0, jsx_runtime_1.jsx)("div", { className: "ds-list__empty", children: emptyText ?? (0, jsx_runtime_1.jsx)(Empty_1.Empty, { description: "Ch\u01B0a c\u00F3 d\u1EEF li\u1EC7u" }) }));
+    }
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: rootClasses, style: style, ...rest, children: [header && (0, jsx_runtime_1.jsx)("div", { className: "ds-list__header", children: header }), content, footer && (0, jsx_runtime_1.jsx)("div", { className: "ds-list__footer", children: footer }), loadMore && (0, jsx_runtime_1.jsx)("div", { className: "ds-list__loadmore", children: loadMore })] }));
+});
+exports.List.displayName = 'List';
+exports.List.Item = exports.ListItem;
+//# sourceMappingURL=List.js.map
+  });
+
+  define("packages/design-system/dist/components/List/List.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=List.types.js.map
   });
 
   define("packages/design-system/dist/components/Menu/index.js", function(exports, require, module) {
@@ -5017,6 +5245,86 @@ Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Spinner.types.js.map
   });
 
+  define("packages/design-system/dist/components/Statistic/index.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __exportStar = (this && this.__exportStar) || function(m, exports) {
+    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+__exportStar(require("./Statistic"), exports);
+__exportStar(require("./Statistic.types"), exports);
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Statistic/Statistic.js", function(exports, require, module) {
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Statistic = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = __importDefault(require("react"));
+function formatNumber(val, precision, decimalSeparator = ',', groupSeparator = '.') {
+    const isNegative = val < 0;
+    const absVal = Math.abs(val);
+    let formattedString;
+    if (precision !== undefined && precision >= 0) {
+        formattedString = absVal.toFixed(precision);
+    }
+    else {
+        formattedString = absVal.toString();
+    }
+    const parts = formattedString.split('.');
+    const intDigits = parts[0] ?? '0';
+    const decimalDigits = parts[1];
+    // Group thousands
+    const withGrouping = intDigits.replace(/\B(?=(\d{3})+(?!\d))/g, groupSeparator);
+    return {
+        intPart: withGrouping,
+        decimalPart: decimalDigits ? `${decimalSeparator}${decimalDigits}` : '',
+        isNegative,
+    };
+}
+exports.Statistic = react_1.default.forwardRef(({ title, value, precision, decimalSeparator = ',', groupSeparator = '.', formatter, prefix, suffix, trend, trendValue, trendLabel, extra, loading = false, valueStyle, className, style, ...rest }, ref) => {
+    let renderedValue = null;
+    if (loading) {
+        renderedValue = (0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__skeleton", "aria-hidden": "true" });
+    }
+    else if (formatter && value !== undefined && value !== null) {
+        renderedValue = ((0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__value", style: valueStyle, children: formatter(value) }));
+    }
+    else if (typeof value === 'number') {
+        const { intPart, decimalPart, isNegative } = formatNumber(value, precision, decimalSeparator, groupSeparator);
+        renderedValue = ((0, jsx_runtime_1.jsxs)("span", { className: "ds-statistic__value", style: valueStyle, children: [isNegative && '-', (0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__value-int", children: intPart }), decimalPart && ((0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__value-decimal", children: decimalPart }))] }));
+    }
+    else if (typeof value === 'string' && value.length > 0) {
+        renderedValue = ((0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__value", style: valueStyle, children: value }));
+    }
+    const rootClasses = ['ds-statistic', className].filter(Boolean).join(' ');
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: rootClasses, style: style, ...rest, children: [title && (0, jsx_runtime_1.jsx)("div", { className: "ds-statistic__title", children: title }), (0, jsx_runtime_1.jsxs)("div", { className: "ds-statistic__content", children: [prefix && (0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__prefix", children: prefix }), renderedValue, suffix && (0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__suffix", children: suffix })] }), (trend || trendValue || trendLabel) && ((0, jsx_runtime_1.jsxs)("div", { className: `ds-statistic__trend ${trend ? `ds-statistic__trend--${trend}` : ''}`, children: [trend && ((0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__trend-indicator", children: trend === 'up' ? ((0, jsx_runtime_1.jsx)("svg", { className: "ds-statistic__trend-icon", viewBox: "0 0 16 16", "aria-label": "T\u0103ng", role: "img", children: (0, jsx_runtime_1.jsx)("path", { d: "M8 12V4M8 4L4 8M8 4L12 8", strokeLinecap: "round", strokeLinejoin: "round" }) })) : ((0, jsx_runtime_1.jsx)("svg", { className: "ds-statistic__trend-icon", viewBox: "0 0 16 16", "aria-label": "Gi\u1EA3m", role: "img", children: (0, jsx_runtime_1.jsx)("path", { d: "M8 4V12M8 12L4 8M8 12L12 8", strokeLinecap: "round", strokeLinejoin: "round" }) })) })), trendValue && ((0, jsx_runtime_1.jsx)("strong", { className: "ds-statistic__trend-value", children: trendValue })), trendLabel && ((0, jsx_runtime_1.jsx)("span", { className: "ds-statistic__trend-label", children: trendLabel }))] })), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-statistic__extra", children: extra })] }));
+});
+exports.Statistic.displayName = 'Statistic';
+//# sourceMappingURL=Statistic.js.map
+  });
+
+  define("packages/design-system/dist/components/Statistic/Statistic.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Statistic.types.js.map
+  });
+
   define("packages/design-system/dist/components/Switch/index.js", function(exports, require, module) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -6105,6 +6413,128 @@ exports.Textarea.displayName = 'Textarea';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Textarea.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Timeline/index.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __exportStar = (this && this.__exportStar) || function(m, exports) {
+    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+__exportStar(require("./Timeline"), exports);
+__exportStar(require("./Timeline.types"), exports);
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Timeline/Timeline.js", function(exports, require, module) {
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Timeline = exports.TimelineItem = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const react_1 = __importDefault(require("react"));
+const STATUS_TEXT_MAP = {
+    completed: 'Hoàn thành',
+    'in-progress': 'Đang xử lý',
+    pending: 'Chờ duyệt',
+    warning: 'Cần chú ý',
+    failed: 'Không thành công',
+};
+const TimelineItem = () => null;
+exports.TimelineItem = TimelineItem;
+exports.TimelineItem.displayName = 'TimelineItem';
+exports.Timeline = react_1.default.forwardRef(({ mode = 'left', pending = false, pendingDot, reverse = false, items, children, className, style, ...rest }, ref) => {
+    // 1. Gather all items
+    const rawItems = [];
+    if (items && items.length > 0) {
+        items.forEach((item, index) => {
+            rawItems.push({
+                ...item,
+                key: item.key ?? `item-${index}`,
+            });
+        });
+    }
+    else if (children) {
+        react_1.default.Children.forEach(children, (child, index) => {
+            if (!react_1.default.isValidElement(child))
+                return;
+            const childProps = child.props;
+            rawItems.push({
+                ...childProps,
+                key: child.key ?? `child-${index}`,
+            });
+        });
+    }
+    if (pending) {
+        const pendingContent = typeof pending === 'boolean' ? 'Đang cập nhật tiếp theo...' : pending;
+        rawItems.push({
+            key: 'timeline-pending-item',
+            color: 'gray',
+            dot: pendingDot,
+            status: 'pending',
+            children: pendingContent,
+        });
+    }
+    const resolvedItems = reverse ? [...rawItems].reverse() : rawItems;
+    // 2. Class names
+    const modeClass = `ds-timeline--${mode}`;
+    const rootClasses = ['ds-timeline', modeClass, className].filter(Boolean).join(' ');
+    return ((0, jsx_runtime_1.jsx)("ul", { ref: ref, className: rootClasses, style: style, role: "list", ...rest, children: resolvedItems.map((item, index) => {
+            const isLast = index === resolvedItems.length - 1;
+            const computedPosition = item.position ??
+                (mode === 'alternate'
+                    ? index % 2 === 0
+                        ? 'left'
+                        : 'right'
+                    : mode === 'right'
+                        ? 'right'
+                        : 'left');
+            const color = item.color ?? (item.status === 'failed' ? 'error' : item.status === 'completed' ? 'success' : item.status === 'warning' ? 'warning' : 'primary');
+            const isStandardColor = ['primary', 'success', 'warning', 'error', 'gray'].includes(color);
+            const headClasses = [
+                'ds-timeline__item-head',
+                item.dot ? 'ds-timeline__item-head--custom' : '',
+                isStandardColor ? `ds-timeline__item-head--${color}` : '',
+            ]
+                .filter(Boolean)
+                .join(' ');
+            const headStyle = isStandardColor
+                ? {}
+                : { borderColor: color, color };
+            const itemClasses = [
+                'ds-timeline__item',
+                isLast ? 'ds-timeline__item--last' : '',
+                `ds-timeline__item--${computedPosition}`,
+                item.className,
+            ]
+                .filter(Boolean)
+                .join(' ');
+            const statusText = item.statusText ?? (item.status ? STATUS_TEXT_MAP[item.status] : null);
+            return ((0, jsx_runtime_1.jsxs)("li", { className: itemClasses, style: item.style, children: [(0, jsx_runtime_1.jsx)("div", { className: "ds-timeline__item-tail", "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("div", { className: headClasses, style: headStyle, "aria-hidden": "true", children: item.dot }), (0, jsx_runtime_1.jsxs)("div", { className: "ds-timeline__item-content", children: [item.label && ((0, jsx_runtime_1.jsx)("div", { className: "ds-timeline__item-label", children: item.label })), (0, jsx_runtime_1.jsxs)("div", { children: [item.children, statusText && ((0, jsx_runtime_1.jsx)("span", { className: `ds-timeline__status-badge ds-timeline__status-badge--${item.status ?? 'pending'}`, "aria-label": `Trạng thái: ${statusText}`, children: statusText }))] })] })] }, item.key));
+        }) }));
+});
+exports.Timeline.displayName = 'Timeline';
+exports.Timeline.Item = exports.TimelineItem;
+//# sourceMappingURL=Timeline.js.map
+  });
+
+  define("packages/design-system/dist/components/Timeline/Timeline.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Timeline.types.js.map
   });
 
   define("packages/design-system/dist/components/Tooltip/index.js", function(exports, require, module) {
@@ -7811,7 +8241,7 @@ function LibraryShowcase() {
                     borderRadius: '8px',
                     border: '1px solid #E2E8F0',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-                }, children: (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: { fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }, children: "Th\u01B0 vi\u1EC7n Th\u00E0nh ph\u1EA7n N\u1EC1n t\u1EA3ng (Foundation Expansion v1)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", appearance: "subtle", size: "sm", children: "4 Components M\u1EDBi" })] }), (0, jsx_runtime_1.jsxs)("p", { style: { margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '800px', lineHeight: 1.5 }, children: ["Tr\u00ECnh di\u1EC5n 4 component m\u1EDF r\u1ED9ng theo \u0111\u1EB7c t\u1EA3 Figma native audit: ", (0, jsx_runtime_1.jsx)("strong", { children: "Card" }), " (4085:10005),", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "Divider" }), " (4085:10431), ", (0, jsx_runtime_1.jsx)("strong", { children: "Empty" }), " (4085:10475), v\u00E0 ", (0, jsx_runtime_1.jsx)("strong", { children: "Skeleton" }), " (4085:11101). \u0110\u1EA3m b\u1EA3o h\u1ED7 tr\u1EE3 hi\u1EC3n th\u1ECB ti\u1EBFng Vi\u1EC7t, c\u00E1c bi\u1EBFn th\u1EC3 k\u00EDch th\u01B0\u1EDBc, b\u1ED1 c\u1EE5c h\u1EB9p/r\u1ED9ng v\u00E0 l\u1ED3ng gh\u00E9p ng\u1EEF c\u1EA3nh th\u1EF1c t\u1EBF."] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-skeleton-load", variant: skeletonLoading ? 'secondary' : 'primary', size: "sm", onClick: () => setSkeletonLoading(!skeletonLoading), children: skeletonLoading ? 'Hiện Dữ liệu Thực' : 'Bật Trạng thái Loading' }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-narrow-container", variant: "subtle", size: "sm", onClick: () => setNarrowContainer(!narrowContainer), children: narrowContainer ? 'Mở rộng Chiều rộng' : 'Thu hẹp Container (340px)' })] })] }) }), (0, jsx_runtime_1.jsxs)("section", { id: "section-card-showcase", style: {
+                }, children: (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: { fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }, children: "Th\u01B0 vi\u1EC7n Th\u00E0nh ph\u1EA7n N\u1EC1n t\u1EA3ng & Tr\u00ECnh di\u1EC5n D\u1EEF li\u1EC7u (Expansion v1)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", appearance: "subtle", size: "sm", children: "8 Components \u0110\u00E3 Ho\u00E0n Thi\u1EC7n" })] }), (0, jsx_runtime_1.jsxs)("p", { style: { margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '850px', lineHeight: 1.5 }, children: ["Tr\u00ECnh di\u1EC5n 8 component m\u1EDF r\u1ED9ng theo \u0111\u1EB7c t\u1EA3 Figma native audit: ", (0, jsx_runtime_1.jsx)("strong", { children: "Card" }), " (4085:10005),", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "Divider" }), " (4085:10431), ", (0, jsx_runtime_1.jsx)("strong", { children: "Empty" }), " (4085:10475), ", (0, jsx_runtime_1.jsx)("strong", { children: "Skeleton" }), " (4085:11101),", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "Descriptions" }), " (4085:10398), ", (0, jsx_runtime_1.jsx)("strong", { children: "Statistic" }), " (4085:11309), ", (0, jsx_runtime_1.jsx)("strong", { children: "List" }), " (4085:10729),", ' ', "v\u00E0 ", (0, jsx_runtime_1.jsx)("strong", { children: "Timeline" }), " (4085:11680). H\u1ED7 tr\u1EE3 \u0111\u1EA7y \u0111\u1EE7 ti\u1EBFng Vi\u1EC7t, x\u1EED l\u00FD n\u1ED9i dung d\u00E0i, c\u00E1c bi\u1EBFn th\u1EC3 k\u00EDch th\u01B0\u1EDBc v\u00E0 container h\u1EB9p (340px)."] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-skeleton-load", variant: skeletonLoading ? 'secondary' : 'primary', size: "sm", onClick: () => setSkeletonLoading(!skeletonLoading), children: skeletonLoading ? 'Hiện Dữ liệu Thực' : 'Bật Trạng thái Loading' }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-narrow-container", variant: "subtle", size: "sm", onClick: () => setNarrowContainer(!narrowContainer), children: narrowContainer ? 'Mở rộng Chiều rộng' : 'Thu hẹp Container (340px)' })] })] }) }), (0, jsx_runtime_1.jsxs)("section", { id: "section-card-showcase", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',
@@ -7931,7 +8361,126 @@ function LibraryShowcase() {
                                                     fontWeight: 700,
                                                     fontSize: '18px',
                                                     flexShrink: 0,
-                                                }, children: "VN" }), (0, jsx_runtime_1.jsxs)("div", { style: { flex: 1, fontSize: '14px', lineHeight: 1.6, color: '#334155' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, color: '#0F172A', fontSize: '15px', marginBottom: '4px' }, children: "Boeing 787-9 Dreamliner \u00B7 S\u1ED1 hi\u1EC7u \u0111\u0103ng b\u1EA1 VN-A861" }), (0, jsx_runtime_1.jsx)("div", { children: "Chuy\u1EBFn bay kh\u1EDFi h\u00E0nh t\u1EEB C\u1EEDa 15, S\u00E2n bay N\u1ED9i B\u00E0i (HAN). H\u00E0nh kh\u00E1ch \u0111\u00E3 c\u00F3 th\u1EC3 b\u1EAFt \u0111\u1EA7u l\u00E0m th\u1EE7 t\u1EE5c k\u00FD g\u1EEDi h\u00E0nh l\u00FD v\u00E0 nh\u1EADn th\u1EBB l\u00EAn t\u00E0u tr\u1EF1c tuy\u1EBFn." }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '10px', display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "C\u1EEDa kh\u1EDFi h\u00E0nh \u0111\u00E3 m\u1EDF" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "info", appearance: "subtle", size: "sm", children: "Th\u1EDDi ti\u1EBFt thu\u1EADn l\u1EE3i" })] })] })] }) }) })] })] })] }));
+                                                }, children: "VN" }), (0, jsx_runtime_1.jsxs)("div", { style: { flex: 1, fontSize: '14px', lineHeight: 1.6, color: '#334155' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, color: '#0F172A', fontSize: '15px', marginBottom: '4px' }, children: "Boeing 787-9 Dreamliner \u00B7 S\u1ED1 hi\u1EC7u \u0111\u0103ng b\u1EA1 VN-A861" }), (0, jsx_runtime_1.jsx)("div", { children: "Chuy\u1EBFn bay kh\u1EDFi h\u00E0nh t\u1EEB C\u1EEDa 15, S\u00E2n bay N\u1ED9i B\u00E0i (HAN). H\u00E0nh kh\u00E1ch \u0111\u00E3 c\u00F3 th\u1EC3 b\u1EAFt \u0111\u1EA7u l\u00E0m th\u1EE7 t\u1EE5c k\u00FD g\u1EEDi h\u00E0nh l\u00FD v\u00E0 nh\u1EADn th\u1EBB l\u00EAn t\u00E0u tr\u1EF1c tuy\u1EBFn." }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '10px', display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "C\u1EEDa kh\u1EDFi h\u00E0nh \u0111\u00E3 m\u1EDF" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "info", appearance: "subtle", size: "sm", children: "Th\u1EDDi ti\u1EBFt thu\u1EADn l\u1EE3i" })] })] })] }) }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-descriptions-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "5. B\u1EA3ng m\u00F4 t\u1EA3 chi ti\u1EBFt \u2014 Descriptions (Figma 4085:10398, 2 variants)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "\u0110\u00E3 \u0111\u1ED1i chi\u1EBFu 2v" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 c\u1EA5u tr\u00FAc ng\u1EEF ngh\u0129a key/value v\u1EDBi th\u1EBB dl/dt/dd, b\u1ED1 c\u1EE5c ngang (horizontal) v\u00E0 d\u1ECDc (vertical), k\u00EDch th\u01B0\u1EDBc medium/small, vi\u1EC1n bao (bordered) v\u00E0 kh\u1EA3 n\u0103ng g\u1ED9p \u00F4 (span) v\u1EDBi v\u0103n b\u1EA3n ti\u1EBFng Vi\u1EC7t d\u00E0i kh\u00F4ng b\u1ECB tr\u00E0n." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }, children: "B\u1ED1 c\u1EE5c Ngang c\u00F3 vi\u1EC1n \u2014 Horizontal Bordered (Medium, 3 c\u1ED9t):" }), (0, jsx_runtime_1.jsxs)(design_system_1.Descriptions, { id: "descriptions-bordered-horizontal", title: "Chi ti\u1EBFt \u0111\u1EB7t ch\u1ED7 chuy\u1EBFn bay VN216", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-desc-edit", variant: "subtle", size: "sm", children: "Ch\u1EC9nh s\u1EEDa" }), bordered: true, size: "medium", column: 3, children: [(0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "S\u1EA3n ph\u1EA9m", children: "Chuy\u1EBFn bay VN216" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Thanh to\u00E1n", children: "Prepaid" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Xu\u1EA5t v\u00E9 t\u1EF1 \u0111\u1ED9ng", children: (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "YES" }) }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Ng\u00E0y t\u1EA1o", children: "2018-04-24 18:00:00" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Kh\u1EDFi h\u00E0nh", children: "2018-04-24 20:30:00" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Tr\u1EA1ng th\u00E1i", children: (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "\u0110\u00E3 x\u00E1c nh\u1EADn" }) }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "T\u1ED5ng ti\u1EC1n", children: "$80.00" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Gi\u1EA3m gi\u00E1", children: "$20.00" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "H\u00F3a \u0111\u01A1n", children: "$60.00" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Config Info", span: 3, children: (0, jsx_runtime_1.jsxs)("div", { style: { whiteSpace: 'pre-line', lineHeight: 1.6 }, children: ["Data disk type: MongoDB", '\n', "Database version: 3.4", '\n', "Package: dds.mongo.mid", '\n', "Storage space: 10 GB", '\n', "Replication factor: 3", '\n', "Region: East China 1"] }) })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }, children: "B\u1ED1 c\u1EE5c D\u1ECDc c\u00F3 vi\u1EC1n \u2014 Vertical Bordered (Small, 3 c\u1ED9t):" }), (0, jsx_runtime_1.jsxs)(design_system_1.Descriptions, { id: "descriptions-bordered-vertical-sm", title: "Th\u00F4ng s\u1ED1 k\u1EF9 thu\u1EADt \u0111\u1ED9i t\u00E0u bay (D\u1ECDc, Size nh\u1ECF)", bordered: true, layout: "vertical", size: "small", column: 3, children: [(0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "D\u00F2ng m\u00E1y bay", children: "Airbus A350-900 XWB" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "S\u1ED1 \u0111\u0103ng b\u1EA1", children: "VN-A898" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "C\u1EA5u h\u00ECnh gh\u1EBF", children: "305 gh\u1EBF (29 Th\u01B0\u01A1ng gia / 45 Ph\u1ED5 th\u00F4ng \u0111\u1EB7c bi\u1EC7t / 231 Ph\u1ED5 th\u00F4ng)" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "T\u1EA7m bay t\u1ED1i \u0111a", children: "15.000 km" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "T\u1ED1c \u0111\u1ED9 h\u00E0nh tr\u00ECnh", children: "Mach 0.85 (903 km/h)" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Ti\u00EAu chu\u1EA9n an to\u00E0n", children: (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", appearance: "subtle", size: "sm", children: "\u0110\u1EA1t chu\u1EA9n FAA & EASA" }) })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }, children: "B\u1ED1 c\u1EE5c Ngang kh\u00F4ng vi\u1EC1n \u2014 Non-Bordered with Colons:" }), (0, jsx_runtime_1.jsxs)(design_system_1.Descriptions, { id: "descriptions-non-bordered", title: "T\u00F3m t\u1EAFt th\u00F4ng tin h\u00E0nh kh\u00E1ch", bordered: false, layout: "horizontal", column: 2, children: [(0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "H\u1ECD v\u00E0 t\u00EAn h\u00E0nh kh\u00E1ch", children: "Nguy\u1EC5n V\u0103n An" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "S\u1ED1 gi\u1EA5y t\u1EDD t\u00F9y th\u00E2n", children: "001093004829" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "S\u1ED1 th\u1EBB H\u1ED9i vi\u00EAn B\u00F4ng Sen V\u00E0ng", children: "GL-849204910 (H\u1EA1ng V\u00E0ng)" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Y\u00EAu c\u1EA7u su\u1EA5t \u0103n", children: "Su\u1EA5t \u0103n chay ki\u1EC3u \u00C1 (AVML)" })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-statistic-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "6. Ch\u1EC9 s\u1ED1 th\u1ED1ng k\u00EA \u2014 Statistic (Figma 4085:11309, 6 variants)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "\u0110\u00E3 \u0111\u1ED1i chi\u1EBFu 6v" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 \u0111\u1EA7y \u0111\u1EE7 bi\u1EBFn th\u1EC3 ti\u1EC1n t\u1ED1, h\u1EADu t\u1ED1, hi\u1EC3n th\u1ECB s\u1ED1 0 ch\u00EDnh x\u00E1c, s\u1ED1 \u00E2m, \u0111\u1ECBnh d\u1EA1ng ti\u1EC1n t\u1EC7 Vi\u1EC7t Nam (\u20AB/VN\u0110), xu h\u01B0\u1EDBng t\u0103ng/gi\u1EA3m (trend indicator) v\u00E0 t\u00EDch h\u1EE3p n\u00FAt thao t\u00E1c." })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                            display: 'grid',
+                            gridTemplateColumns: narrowContainer ? '340px' : 'repeat(auto-fit, minmax(260px, 1fr))',
+                            gap: '20px',
+                        }, children: [(0, jsx_runtime_1.jsx)("div", { id: "stat-box-revenue", style: {
+                                    padding: '16px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-revenue", title: "T\u1ED5ng doanh thu v\u00E9 h\u00F4m nay", value: 112893000, prefix: "\u20AB", suffix: "VN\u0110", trend: "up", trendValue: "+14.5%", trendLabel: "so v\u1EDBi h\u00F4m qua" }) }), (0, jsx_runtime_1.jsx)("div", { id: "stat-box-zero", style: {
+                                    padding: '16px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-zero", title: "V\u00E9 h\u1EE7y ch\u1EDD ho\u00E0n ph\u00ED", value: 0, suffix: "v\u00E9", trend: "down", trendValue: "0.0%", trendLabel: "kh\u00F4ng c\u00F3 giao d\u1ECBch tr\u1EC5" }) }), (0, jsx_runtime_1.jsx)("div", { id: "stat-box-negative", style: {
+                                    padding: '16px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-negative", title: "Ch\u00EAnh l\u1EC7ch ho\u00E0n v\u00E9 & \u0111\u1ED1i so\u00E1t", value: -15250000, prefix: "\u20AB", suffix: "VN\u0110", trend: "down", trendValue: "-8.2%", trendLabel: "chi ho\u00E0n v\u01B0\u1EE3t m\u1EE9c" }) }), (0, jsx_runtime_1.jsx)("div", { id: "stat-box-occupancy", style: {
+                                    padding: '16px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-occupancy", title: "T\u1EF7 l\u1EC7 l\u1EA5p \u0111\u1EA7y gh\u1EBF b\u00ECnh qu\u00E2n", value: 87.4, precision: 1, suffix: "%", trend: "up", trendValue: "+3.2%", trendLabel: "so v\u1EDBi tu\u1EA7n tr\u01B0\u1EDBc" }) }), (0, jsx_runtime_1.jsx)("div", { id: "stat-box-cny", style: {
+                                    padding: '16px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-cny", title: "Account Balance (CNY)", value: "112,893.00", prefix: "\u00A5", trend: "up", trendValue: "70.5%", trendLabel: "trend title", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-stat-recharge", size: "sm", variant: "primary", children: "Recharge" }) }) }), (0, jsx_runtime_1.jsx)("div", { id: "stat-box-loading", style: {
+                                    padding: '16px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-loading", title: "\u0110ang \u0111\u1ED3ng b\u1ED9 ch\u1EC9 s\u1ED1 tr\u1EF1c tuy\u1EBFn...", loading: true }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-list-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "7. Danh s\u00E1ch th\u00F4ng tin \u2014 List (Figma 4085:10729, 6 variants)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "\u0110\u00E3 \u0111\u1ED1i chi\u1EBFu 6v" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 3 k\u00EDch th\u01B0\u1EDBc (small, medium, large), Header, Footer, n\u00FAt 'Xem th\u00EAm' (Load More), chia ng\u0103n (split), th\u1EBB th\u00F4ng tin Meta (Avatar, Title, Description), thao t\u00E1c item v\u00E0 tr\u1EA1ng th\u00E1i tr\u1ED1ng (Empty)." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }, children: "Danh s\u00E1ch chuy\u1EBFn bay c\u1EE1 l\u1EDBn c\u00F3 Header & N\u00FAt Xem th\u00EAm (Large Size):" }), (0, jsx_runtime_1.jsxs)(design_system_1.List, { id: "list-flights-large", size: "large", bordered: true, header: "Danh s\u00E1ch chuy\u1EBFn bay", loadMore: (0, jsx_runtime_1.jsx)("div", { style: { textAlign: 'center' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-list-loadmore", variant: "subtle", size: "sm", children: "Xem th\u00EAm" }) }), children: [(0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "list-item-flight-1", actions: [
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "sm", children: "Chi ti\u1EBFt" }, "a1"),
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "sm", children: "\u0110\u1EB7t v\u00E9" }, "a2"),
+                                        ], children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { avatar: (0, jsx_runtime_1.jsx)("div", { style: { width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#E8F5E5', color: '#16610E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }, children: "VN" }), title: "VN216 \u00B7 H\u00E0 N\u1ED9i \u2192 TP.HCM", description: "Kh\u1EDFi h\u00E0nh: 08:30 \u00B7 \u0110\u1EBFn: 10:45 \u00B7 Boeing 787-9 Dreamliner \u00B7 C\u1EEDa 15" }) }), (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "list-item-flight-2", actions: [
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "sm", children: "Chi ti\u1EBFt" }, "a1"),
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "sm", children: "\u0110\u1EB7t v\u00E9" }, "a2"),
+                                        ], children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { avatar: (0, jsx_runtime_1.jsx)("div", { style: { width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }, children: "VJ" }), title: "VJ503 \u00B7 H\u00E0 N\u1ED9i \u2192 \u0110\u00E0 N\u1EB5ng", description: "Kh\u1EDFi h\u00E0nh: 09:15 \u00B7 \u0110\u1EBFn: 10:35 \u00B7 Airbus A321 \u00B7 C\u1EEDa 08" }) }), (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "list-item-flight-3", actions: [
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "sm", children: "Chi ti\u1EBFt" }, "a1"),
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "sm", children: "\u0110\u1EB7t v\u00E9" }, "a2"),
+                                        ], children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { avatar: (0, jsx_runtime_1.jsx)("div", { style: { width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#FEF3C7', color: '#B45309', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }, children: "QH" }), title: "QH203 \u00B7 H\u00E0 N\u1ED9i \u2192 Ph\u00FA Qu\u1ED1c", description: "Kh\u1EDFi h\u00E0nh: 10:00 \u00B7 \u0110\u1EBFn: 12:10 \u00B7 Embraer E190 \u00B7 C\u1EEDa 03" }) }), (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "list-item-flight-4", actions: [
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "sm", children: "Chi ti\u1EBFt" }, "a1"),
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "sm", children: "\u0110\u1EB7t v\u00E9" }, "a2"),
+                                        ], children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { avatar: (0, jsx_runtime_1.jsx)("div", { style: { width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#E8F5E5', color: '#16610E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }, children: "VN" }), title: "VN725 \u00B7 TP.HCM \u2192 Cam Ranh", description: "Kh\u1EDFi h\u00E0nh: 11:20 \u00B7 \u0110\u1EBFn: 12:25 \u00B7 Airbus A320 \u00B7 C\u1EEDa 02" }) }), (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "list-item-flight-5", actions: [
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "sm", children: "Chi ti\u1EBFt" }, "a1"),
+                                            (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "sm", children: "\u0110\u1EB7t v\u00E9" }, "a2"),
+                                        ], children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { avatar: (0, jsx_runtime_1.jsx)("div", { style: { width: '36px', height: '36px', borderRadius: '4px', backgroundColor: '#E8F5E5', color: '#16610E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px' }, children: "VN" }), title: "VN155 \u00B7 H\u00E0 N\u1ED9i \u2192 \u0110\u00E0 L\u1EA1t", description: "Kh\u1EDFi h\u00E0nh: 13:45 \u00B7 \u0110\u1EBFn: 15:35 \u00B7 Airbus A321 \u00B7 C\u1EEDa 10" }) })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }, children: "Danh s\u00E1ch r\u1ED7ng kh\u00F4ng c\u00F3 d\u1EEF li\u1EC7u (Empty State):" }), (0, jsx_runtime_1.jsx)(design_system_1.List, { id: "list-empty-state", bordered: true, size: "medium", header: "Danh s\u00E1ch chuy\u1EBFn bay b\u1ECB h\u1EE7y chuy\u1EBFn", dataSource: [], renderItem: () => null })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-timeline-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "8. D\u00F2ng th\u1EDDi gian ti\u1EBFn tr\u00ECnh \u2014 Timeline (Figma 4085:11680, 3 variants)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "\u0110\u00E3 \u0111\u1ED1i chi\u1EBFu 3v" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 stem line li\u00EAn t\u1EE5c, marker node t\u00F9y bi\u1EBFn, 3 ch\u1EBF \u0111\u1ED9 (left, right, alternate), v\u00E0 truy\u1EC1n t\u1EA3i tr\u1EA1ng th\u00E1i b\u1EB1ng nh\u00E3n v\u0103n b\u1EA3n + icon thay v\u00EC ch\u1EC9 d\u1EF1a v\u00E0o m\u00E0u s\u1EAFc (WCAG Accessibility)." })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                            display: 'grid',
+                            gridTemplateColumns: narrowContainer ? '340px' : 'repeat(auto-fit, minmax(360px, 1fr))',
+                            gap: '24px',
+                        }, children: [(0, jsx_runtime_1.jsxs)("div", { style: {
+                                    padding: '20px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '16px' }, children: "Ti\u1EBFn tr\u00ECnh \u0111\u1EB7t ch\u1ED7 (Mode Left, Figma Text Events):" }), (0, jsx_runtime_1.jsxs)(design_system_1.Timeline, { id: "timeline-demo-left", mode: "left", pending: "H\u00E0nh kh\u00E1ch l\u00E0m th\u1EE7 t\u1EE5c t\u1EA1i s\u00E2n bay \u00B7 D\u1EF1 ki\u1EBFn 10:15", children: [(0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "08:30 \u00B7 14/11/2026", children: "\u0110\u00E3 t\u1EA1o \u0111\u1EB7t ch\u1ED7 \u00B7 08:30" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "08:35 \u00B7 14/11/2026", children: "\u0110\u00E3 x\u00E1c nh\u1EADn \u00B7 08:35" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "08:40 \u00B7 14/11/2026", children: "\u0110\u00E3 thanh to\u00E1n \u00B7 08:40" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "primary", status: "in-progress", label: "08:45 \u00B7 14/11/2026", children: "Ch\u1EDD xu\u1EA5t v\u00E9 \u00B7 08:45" })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                                    padding: '20px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '16px' }, children: "Chu tr\u00ECnh chu\u1EA9n b\u1ECB bay (Mode Alternate, Xen k\u1EBD hai b\u00EAn):" }), (0, jsx_runtime_1.jsxs)(design_system_1.Timeline, { id: "timeline-demo-alternate", mode: "alternate", children: [(0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "07:00", children: "Ki\u1EC3m tra k\u1EF9 thu\u1EADt t\u00E0u bay" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "07:30", children: "N\u1EA1p nhi\u00EAn li\u1EC7u & su\u1EA5t \u0103n" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "08:00", children: "T\u1ED5 bay nh\u1EADn b\u00E0n giao" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "primary", status: "in-progress", label: "08:15", children: "B\u1EAFt \u0111\u1EA7u \u0111\u00F3n kh\u00E1ch C\u1EEDa 15" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "gray", status: "pending", label: "08:40", children: "\u0110\u00F3ng c\u1EEDa m\u00E1y bay" })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                                    padding: '20px',
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '16px' }, children: "C\u1EA3nh b\u00E1o & X\u1EED l\u00FD s\u1EF1 c\u1ED1 (Mode Right, Non-color Status):" }), (0, jsx_runtime_1.jsxs)(design_system_1.Timeline, { id: "timeline-demo-right", mode: "right", children: [(0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", label: "09:00", children: "Kh\u1EDFi t\u1EA1o y\u00EAu c\u1EA7u ho\u00E0n v\u00E9" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "warning", status: "warning", label: "09:10", children: "T\u00E0i kho\u1EA3n ng\u00E2n h\u00E0ng \u0111\u1EA1i l\u00FD thi\u1EBFu s\u1ED1 d\u01B0" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "error", status: "failed", label: "09:20", children: "Giao d\u1ECBch ng\u00E2n h\u00E0ng gi\u00E1n \u0111o\u1EA1n, c\u1EA7n \u0111\u1ED1i so\u00E1t th\u1EE7 c\u00F4ng" })] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "9. Ki\u1EC3m th\u1EED B\u1ECDc ch\u1EEF & Kh\u00F4ng tr\u00E0n Container 340px (Narrow Box QA)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "\u0110\u1EA1t chu\u1EA9n Responsive" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "X\u00E1c minh \u0111\u1ED9 \u1ED5n \u0111\u1ECBnh hi\u1EC3n th\u1ECB c\u1EE7a Descriptions, Statistic, List, Timeline b\u00EAn trong khung ch\u1EE9a gi\u1EDBi h\u1EA1n 340px v\u1EDBi c\u00E2u ti\u1EBFng Vi\u1EC7t d\u00E0i v\u00E0 v\u0103n b\u1EA3n \u0111a d\u00F2ng." })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-box-340", style: {
+                            width: '340px',
+                            maxWidth: '100%',
+                            padding: '16px',
+                            border: '2px dashed #94A3B8',
+                            borderRadius: '8px',
+                            backgroundColor: '#F8FAFC',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '16px',
+                            boxSizing: 'border-box',
+                        }, children: [(0, jsx_runtime_1.jsxs)("div", { id: "narrow-desc-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Descriptions 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions, { id: "desc-in-narrow-box", bordered: true, size: "small", layout: "vertical", column: 1, children: (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Ghi ch\u00FA \u0111i\u1EC1u h\u00E0nh bay \u0111\u1EB7c bi\u1EC7t", children: "H\u00E0nh kh\u00E1ch VIP y\u00EAu c\u1EA7u h\u1ED7 tr\u1EE3 xe l\u0103n t\u1EEB s\u1EA3nh \u0111\u00F3n kh\u00E1ch \u0111\u1EBFn t\u1EADn c\u1EEDa m\u00E1y bay s\u1ED1 15 N\u1ED9i B\u00E0i k\u00E8m th\u1EE7 t\u1EE5c \u01B0u ti\u00EAn nhanh." }) })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-stat-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Statistic 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-in-narrow-box", title: "T\u1ED5ng ho\u00E0n v\u00E9 & b\u1ED3i ho\u00E0n h\u00E0nh kh\u00E1ch", value: -28490000, prefix: "\u20AB", suffix: "VN\u0110", trend: "down", trendValue: "-12.8%", trendLabel: "v\u01B0\u1EE3t \u0111\u1ECBnh m\u1EE9c 24h" })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-list-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "List 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.List, { id: "list-in-narrow-box", size: "small", bordered: true, children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "narrow-list-item-1", children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { title: "VN216 \u00B7 C\u1EADp nh\u1EADt c\u1EEDa kh\u1EDFi h\u00E0nh", description: "C\u1EEDa ra m\u00E1y bay \u0111\u00E3 chuy\u1EC3n t\u1EEB C\u1EEDa 12 sang C\u1EEDa 15 do l\u01B0u l\u01B0\u1EE3ng s\u00E2n \u0111\u1ED7 t\u0103ng cao." }) }) })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-timeline-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Timeline 340px:" }), (0, jsx_runtime_1.jsxs)(design_system_1.Timeline, { id: "timeline-in-narrow-box", mode: "left", children: [(0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", children: "08:30 \u00B7 \u0110\u00E3 ho\u00E0n t\u1EA5t \u0111\u1ED1i so\u00E1t ch\u1EE9ng t\u1EEB chuy\u1EBFn bay" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "primary", status: "in-progress", children: "08:45 \u00B7 Ch\u1EDD x\u00E1c nh\u1EADn t\u1EEB c\u01A1 quan qu\u1EA3n l\u00FD kh\u00F4ng l\u01B0u" })] })] })] })] })] }));
 }
 
   });
