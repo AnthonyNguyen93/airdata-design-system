@@ -1,0 +1,185 @@
+/**
+ * Airdata Design System — Skeleton Component Styles
+ * BEM convention: .ds-skeleton
+ */
+
+@keyframes ds-skeleton-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.ds-skeleton {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+}
+
+.ds-skeleton--with-avatar {
+  gap: 16px;
+}
+
+/* Avatar placeholder */
+.ds-skeleton__header {
+  flex-shrink: 0;
+}
+
+.ds-skeleton__avatar {
+  display: inline-block;
+  vertical-align: top;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+
+.ds-skeleton__avatar--circle {
+  border-radius: 50%;
+}
+
+.ds-skeleton__avatar--small {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+}
+
+.ds-skeleton__avatar--large {
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+}
+
+/* Content wrapper */
+.ds-skeleton__content {
+  flex: 1;
+  width: 100%;
+}
+
+/* Title placeholder */
+.ds-skeleton__title {
+  height: 16px;
+  margin-top: 4px;
+  margin-bottom: 16px;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+  width: 38%;
+}
+
+/* Paragraph lines */
+.ds-skeleton__paragraph {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-skeleton__paragraph > li {
+  height: 16px;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.ds-skeleton__paragraph > li:last-child {
+  margin-bottom: 0;
+  width: 62%;
+}
+
+/* Standalone element placeholders */
+.ds-skeleton__element {
+  display: inline-block;
+  vertical-align: middle;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+}
+
+.ds-skeleton__button {
+  width: 80px;
+  height: 36px;
+  line-height: 36px;
+}
+
+.ds-skeleton__button--small {
+  width: 64px;
+  height: 32px;
+  line-height: 32px;
+}
+
+.ds-skeleton__button--large {
+  width: 96px;
+  height: 44px;
+  line-height: 44px;
+}
+
+.ds-skeleton__button--round {
+  border-radius: 18px;
+}
+
+.ds-skeleton__button--circle {
+  width: 36px;
+  border-radius: 50%;
+}
+
+.ds-skeleton__button--block {
+  width: 100%;
+  display: block;
+}
+
+.ds-skeleton__input {
+  width: 160px;
+  height: 36px;
+  line-height: 36px;
+}
+
+.ds-skeleton__input--small {
+  height: 32px;
+}
+
+.ds-skeleton__input--large {
+  height: 44px;
+}
+
+.ds-skeleton__input--block {
+  width: 100%;
+  display: block;
+}
+
+.ds-skeleton__image {
+  width: 96px;
+  height: 96px;
+  line-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-skeleton__image svg {
+  fill: #94a3b8;
+  width: 48px;
+  height: 48px;
+}
+
+/* Pulse animation */
+.ds-skeleton--active .ds-skeleton__title,
+.ds-skeleton--active .ds-skeleton__paragraph > li,
+.ds-skeleton--active .ds-skeleton__avatar,
+.ds-skeleton--active .ds-skeleton__element {
+  animation: ds-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton--active .ds-skeleton__title,
+  .ds-skeleton--active .ds-skeleton__paragraph > li,
+  .ds-skeleton--active .ds-skeleton__avatar,
+  .ds-skeleton--active .ds-skeleton__element {
+    animation: none !important;
+  }
+}

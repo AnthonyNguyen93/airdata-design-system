@@ -398,6 +398,72 @@ Object.defineProperty(exports, "Button", { enumerable: true, get: function () { 
 //# sourceMappingURL=index.js.map
   });
 
+  define("packages/design-system/dist/components/Card/Card.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Card = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const clsx_1 = __importDefault(require("clsx"));
+const CardMeta = ({ avatar, title, description, className, ...rest }) => {
+    return ((0, jsx_runtime_1.jsxs)("div", { className: (0, clsx_1.default)('ds-card__meta', className), ...rest, children: [avatar && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__meta-avatar", children: avatar }), (title || description) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-card__meta-detail", children: [title && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__meta-title", children: title }), description && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__meta-description", children: description })] }))] }));
+};
+CardMeta.displayName = 'Card.Meta';
+exports.Card = React.forwardRef(function Card({ size = 'medium', bordered = true, hoverable = false, title, subtitle, extra, cover, actions, headStyle, bodyStyle, className, children, ...rest }, ref) {
+    const isSmall = size === 'small' || size === 'sm';
+    const sizeClass = isSmall ? 'ds-card--sm' : 'ds-card--md';
+    const hasHead = Boolean(title || subtitle || extra);
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: (0, clsx_1.default)('ds-card', sizeClass, {
+            'ds-card--bordered': bordered,
+            'ds-card--hoverable': hoverable,
+        }, className), ...rest, children: [cover && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__cover", children: cover }), hasHead && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-card__head", style: headStyle, children: [(0, jsx_runtime_1.jsxs)("div", { className: "ds-card__title-group", children: [title && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__title", children: title }), subtitle && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__subtitle", children: subtitle })] }), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-card__extra", children: extra })] })), children && ((0, jsx_runtime_1.jsx)("div", { className: "ds-card__body", style: bodyStyle, children: children })), actions && actions.length > 0 && ((0, jsx_runtime_1.jsx)("ul", { className: "ds-card__actions", role: "list", children: actions.map((action, idx) => ((0, jsx_runtime_1.jsx)("li", { className: "ds-card__action-item", children: (0, jsx_runtime_1.jsx)("span", { children: action }) }, idx))) }))] }));
+});
+exports.Card.displayName = 'Card';
+exports.Card.Meta = CardMeta;
+//# sourceMappingURL=Card.js.map
+  });
+
+  define("packages/design-system/dist/components/Card/Card.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Card.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Card/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Card = void 0;
+var Card_1 = require("./Card");
+Object.defineProperty(exports, "Card", { enumerable: true, get: function () { return Card_1.Card; } });
+//# sourceMappingURL=index.js.map
+  });
+
   define("packages/design-system/dist/components/Checkbox/Checkbox.js", function(exports, require, module) {
 "use strict";
 'use client';
@@ -2619,6 +2685,135 @@ Object.defineProperty(exports, "DialogClose", { enumerable: true, get: function 
 //# sourceMappingURL=index.js.map
   });
 
+  define("packages/design-system/dist/components/Divider/Divider.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Divider = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const clsx_1 = __importDefault(require("clsx"));
+exports.Divider = React.forwardRef(function Divider({ type = 'horizontal', dashed = false, orientation = 'center', orientationMargin, plain = false, className, style, children, role = 'separator', ...rest }, ref) {
+    const hasChildren = children !== undefined && children !== null && children !== '';
+    const isHorizontal = type === 'horizontal';
+    const showText = isHorizontal && hasChildren;
+    const orientationClass = showText ? `ds-divider--with-text-${orientation}` : undefined;
+    const customStyle = { ...style };
+    if (showText && orientationMargin !== undefined) {
+        if (orientation === 'left') {
+            customStyle['--ds-divider-margin-left'] = typeof orientationMargin === 'number' ? `${orientationMargin}px` : orientationMargin;
+        }
+        else if (orientation === 'right') {
+            customStyle['--ds-divider-margin-right'] = typeof orientationMargin === 'number' ? `${orientationMargin}px` : orientationMargin;
+        }
+    }
+    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, role: role, "aria-orientation": type, className: (0, clsx_1.default)('ds-divider', `ds-divider--${type}`, {
+            'ds-divider--dashed': dashed,
+            'ds-divider--with-text': showText,
+            'ds-divider--plain': plain,
+        }, orientationClass, className), style: customStyle, ...rest, children: showText && (0, jsx_runtime_1.jsx)("span", { className: "ds-divider__text", children: children }) }));
+});
+exports.Divider.displayName = 'Divider';
+//# sourceMappingURL=Divider.js.map
+  });
+
+  define("packages/design-system/dist/components/Divider/Divider.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Divider.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Divider/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Divider = void 0;
+var Divider_1 = require("./Divider");
+Object.defineProperty(exports, "Divider", { enumerable: true, get: function () { return Divider_1.Divider; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Empty/Empty.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Empty = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const clsx_1 = __importDefault(require("clsx"));
+const DefaultEmptyImage = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 120 100", fill: "none", xmlns: "http://www.w3.org/2000/svg", "aria-hidden": "true", className: "ds-empty__default-svg", children: [(0, jsx_runtime_1.jsx)("ellipse", { cx: "60", cy: "88", rx: "48", ry: "7", fill: "#F1F5F9" }), (0, jsx_runtime_1.jsx)("ellipse", { cx: "60", cy: "88", rx: "34", ry: "4.5", fill: "#E2E8F0" }), (0, jsx_runtime_1.jsx)("path", { d: "M26 40C26 36.6863 28.6863 34 32 34H50.5C52.1287 34 53.6859 34.6622 54.8115 35.8354L58.5 39.6806C59.6256 40.8538 61.1828 41.516 62.8115 41.516H88C91.3137 41.516 94 44.2023 94 47.516V76C94 79.3137 91.3137 82 88 82H32C28.6863 82 26 79.3137 26 76V40Z", fill: "#CBD5E1" }), (0, jsx_runtime_1.jsx)("rect", { x: "36", y: "24", width: "48", height: "46", rx: "4", fill: "#FFFFFF", stroke: "#E2E8F0", strokeWidth: "1.5" }), (0, jsx_runtime_1.jsx)("line", { x1: "44", y1: "34", x2: "64", y2: "34", stroke: "#94A3B8", strokeWidth: "2.5", strokeLinecap: "round" }), (0, jsx_runtime_1.jsx)("line", { x1: "44", y1: "42", x2: "76", y2: "42", stroke: "#CBD5E1", strokeWidth: "2", strokeLinecap: "round" }), (0, jsx_runtime_1.jsx)("line", { x1: "44", y1: "49", x2: "70", y2: "49", stroke: "#E2E8F0", strokeWidth: "2", strokeLinecap: "round" }), (0, jsx_runtime_1.jsx)("path", { d: "M24 48C24 45.7909 25.7909 44 28 44H92C94.2091 44 96 45.7909 96 48L92.5 78.5C92.2 81 90.2 83 87.7 83H32.3C29.8 83 27.8 81 27.5 78.5L24 48Z", fill: "#E2E8F0" }), (0, jsx_runtime_1.jsx)("path", { d: "M27.5 78.5L24 48C24 45.7909 25.7909 44 28 44H92C94.2091 44 96 45.7909 96 48L92.5 78.5C92.2 81 90.2 83 87.7 83H32.3C29.8 83 27.8 81 27.5 78.5Z", stroke: "#CBD5E1", strokeWidth: "1.5" }), (0, jsx_runtime_1.jsx)("circle", { cx: "60", cy: "62", r: "7", fill: "#FFFFFF", stroke: "#16610E", strokeWidth: "1.5" }), (0, jsx_runtime_1.jsx)("circle", { cx: "60", cy: "62", r: "3.5", fill: "#16610E" })] }));
+exports.Empty = React.forwardRef(function Empty({ message = 'Chưa có dữ liệu', description, image, imageStyle, extra, className, children, ...rest }, ref) {
+    const renderedImage = image !== undefined ? image : (0, jsx_runtime_1.jsx)(DefaultEmptyImage, {});
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: (0, clsx_1.default)('ds-empty', className), ...rest, children: [renderedImage && ((0, jsx_runtime_1.jsx)("div", { className: "ds-empty__image", style: imageStyle, children: renderedImage })), message && (0, jsx_runtime_1.jsx)("p", { className: "ds-empty__message", children: message }), description && (0, jsx_runtime_1.jsx)("p", { className: "ds-empty__description", children: description }), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-empty__extra", children: extra }), children && (0, jsx_runtime_1.jsx)("div", { className: "ds-empty__content", children: children })] }));
+});
+exports.Empty.displayName = 'Empty';
+//# sourceMappingURL=Empty.js.map
+  });
+
+  define("packages/design-system/dist/components/Empty/Empty.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Empty.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Empty/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Empty = void 0;
+var Empty_1 = require("./Empty");
+Object.defineProperty(exports, "Empty", { enumerable: true, get: function () { return Empty_1.Empty; } });
+//# sourceMappingURL=index.js.map
+  });
+
   define("packages/design-system/dist/components/Icon/createIcon.js", function(exports, require, module) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -3231,7 +3426,7 @@ Object.defineProperty(exports, "IconButton", { enumerable: true, get: function (
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = exports.MenuLabel = exports.MenuSeparator = exports.MenuItem = exports.MenuContent = exports.MenuTrigger = exports.Menu = exports.PopoverContent = exports.PopoverTrigger = exports.Popover = exports.TooltipContent = exports.TooltipTrigger = exports.Tooltip = exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.getDaysInMonth = exports.addYearsClamped = exports.addMonthsClamped = exports.isDateInRange = exports.isSameDay = exports.createLocalDate = exports.parseDisplayDate = exports.formatDisplayDate = exports.DatePicker = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
-exports.SortDescendingIcon = exports.SortAscendingIcon = exports.SortNeutralIcon = exports.ErrorIcon = exports.SuccessIcon = exports.InfoIcon = exports.WarningIcon = exports.FlightAnalyticsIcon = exports.RadarIcon = exports.MapIcon = exports.RouteIcon = exports.AirportIcon = exports.AircraftIcon = exports.MoreHorizontalIcon = exports.ChevronDownIcon = exports.CloseIcon = exports.CheckIcon = exports.DeleteIcon = exports.EditIcon = exports.UploadIcon = exports.DownloadIcon = exports.BellIcon = exports.CalendarIcon = exports.SettingsIcon = exports.UserIcon = exports.SearchIcon = exports.HomeIcon = exports.createIcon = exports.Icon = exports.DataTable = exports.useTableContext = exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = void 0;
+exports.Skeleton = exports.Empty = exports.Divider = exports.Card = exports.SortDescendingIcon = exports.SortAscendingIcon = exports.SortNeutralIcon = exports.ErrorIcon = exports.SuccessIcon = exports.InfoIcon = exports.WarningIcon = exports.FlightAnalyticsIcon = exports.RadarIcon = exports.MapIcon = exports.RouteIcon = exports.AirportIcon = exports.AircraftIcon = exports.MoreHorizontalIcon = exports.ChevronDownIcon = exports.CloseIcon = exports.CheckIcon = exports.DeleteIcon = exports.EditIcon = exports.UploadIcon = exports.DownloadIcon = exports.BellIcon = exports.CalendarIcon = exports.SettingsIcon = exports.UserIcon = exports.SearchIcon = exports.HomeIcon = exports.createIcon = exports.Icon = exports.DataTable = exports.useTableContext = exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = void 0;
 var Button_1 = require("./Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var IconButton_1 = require("./IconButton");
@@ -3346,6 +3541,15 @@ Object.defineProperty(exports, "ErrorIcon", { enumerable: true, get: function ()
 Object.defineProperty(exports, "SortNeutralIcon", { enumerable: true, get: function () { return Icon_1.SortNeutralIcon; } });
 Object.defineProperty(exports, "SortAscendingIcon", { enumerable: true, get: function () { return Icon_1.SortAscendingIcon; } });
 Object.defineProperty(exports, "SortDescendingIcon", { enumerable: true, get: function () { return Icon_1.SortDescendingIcon; } });
+// Foundation Expansion v1 Components
+var Card_1 = require("./Card");
+Object.defineProperty(exports, "Card", { enumerable: true, get: function () { return Card_1.Card; } });
+var Divider_1 = require("./Divider");
+Object.defineProperty(exports, "Divider", { enumerable: true, get: function () { return Divider_1.Divider; } });
+var Empty_1 = require("./Empty");
+Object.defineProperty(exports, "Empty", { enumerable: true, get: function () { return Empty_1.Empty; } });
+var Skeleton_1 = require("./Skeleton");
+Object.defineProperty(exports, "Skeleton", { enumerable: true, get: function () { return Skeleton_1.Skeleton; } });
 //# sourceMappingURL=index.js.map
   });
 
@@ -4624,6 +4828,134 @@ exports.Select.displayName = 'Select';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Select.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Skeleton/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Skeleton = void 0;
+var Skeleton_1 = require("./Skeleton");
+Object.defineProperty(exports, "Skeleton", { enumerable: true, get: function () { return Skeleton_1.Skeleton; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Skeleton/Skeleton.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Skeleton = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const clsx_1 = __importDefault(require("clsx"));
+// Skeleton.Button
+const SkeletonButton = ({ active = true, block = false, size = 'default', shape = 'default', className, style, }) => {
+    return ((0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton', { 'ds-skeleton--active': active }, className), style: style, children: (0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton__element', 'ds-skeleton__button', `ds-skeleton__button--${size}`, `ds-skeleton__button--${shape}`, { 'ds-skeleton__button--block': block }) }) }));
+};
+SkeletonButton.displayName = 'Skeleton.Button';
+// Skeleton.Avatar
+const SkeletonAvatar = ({ active = true, shape = 'circle', size = 'default', className, style, }) => {
+    const isCustomSize = typeof size === 'number';
+    const sizeStyle = isCustomSize
+        ? { width: size, height: size, lineHeight: `${size}px` }
+        : {};
+    return ((0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton', { 'ds-skeleton--active': active }, className), style: style, children: (0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton__element', 'ds-skeleton__avatar', `ds-skeleton__avatar--${shape}`, !isCustomSize && `ds-skeleton__avatar--${size}`), style: sizeStyle }) }));
+};
+SkeletonAvatar.displayName = 'Skeleton.Avatar';
+// Skeleton.Input
+const SkeletonInput = ({ active = true, block = false, size = 'default', className, style, }) => {
+    return ((0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton', { 'ds-skeleton--active': active }, className), style: style, children: (0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton__element', 'ds-skeleton__input', `ds-skeleton__input--${size}`, { 'ds-skeleton__input--block': block }) }) }));
+};
+SkeletonInput.displayName = 'Skeleton.Input';
+// Skeleton.Image
+const SkeletonImage = ({ active = true, className, style, }) => {
+    return ((0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton', { 'ds-skeleton--active': active }, className), style: style, children: (0, jsx_runtime_1.jsx)("span", { className: "ds-skeleton__element ds-skeleton__image", children: (0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 1024 1024", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M960 896H64c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h896c17.7 0 32 14.3 32 32v704c0 17.7-14.3 32-32 32zM96 200v492.2l141.2-141.2c12.5-12.5 32.8-12.5 45.3 0L576 844.5V200H96zm832 624V200H640v553.4l-117.5-117.5c-12.5-12.5-32.8-12.5-45.3 0L356.7 756.4 466.8 824H928zM304 400c44.2 0 80-35.8 80-80s-35.8-80-80-80-80 35.8-80 80 35.8 80 80 80z" }) }) }) }));
+};
+SkeletonImage.displayName = 'Skeleton.Image';
+// Skeleton.Node
+const SkeletonNode = ({ active = true, children, className, style, }) => {
+    return ((0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton', { 'ds-skeleton--active': active }, className), style: style, children: (0, jsx_runtime_1.jsx)("span", { className: "ds-skeleton__element ds-skeleton__node", children: children }) }));
+};
+SkeletonNode.displayName = 'Skeleton.Node';
+exports.Skeleton = React.forwardRef(function Skeleton({ active = true, loading = true, avatar = false, title = true, paragraph = true, children, className, ...rest }, ref) {
+    if (!loading) {
+        return (0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: children });
+    }
+    const hasAvatar = Boolean(avatar);
+    const hasTitle = Boolean(title);
+    const hasParagraph = Boolean(paragraph);
+    // Resolve avatar props
+    const avatarProps = typeof avatar === 'object' ? avatar : {};
+    const avatarShape = avatarProps.shape ?? 'circle';
+    const avatarSize = avatarProps.size ?? 'default';
+    // Resolve title props
+    const titleProps = typeof title === 'object' ? title : {};
+    const titleWidth = titleProps.width;
+    // Resolve paragraph props
+    const paragraphProps = typeof paragraph === 'object' ? paragraph : {};
+    const rowCount = paragraphProps.rows ?? 3;
+    const paragraphWidths = paragraphProps.width;
+    const rows = [];
+    for (let i = 0; i < rowCount; i++) {
+        let width;
+        if (Array.isArray(paragraphWidths)) {
+            width = paragraphWidths[i];
+        }
+        else if (i === rowCount - 1 && paragraphWidths === undefined) {
+            // default last row has 62% width
+            width = undefined;
+        }
+        else {
+            width = paragraphWidths;
+        }
+        rows.push((0, jsx_runtime_1.jsx)("li", { style: width !== undefined ? { width: typeof width === 'number' ? `${width}px` : width } : undefined }, i));
+    }
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, role: "status", "aria-busy": "true", "aria-live": "polite", className: (0, clsx_1.default)('ds-skeleton', {
+            'ds-skeleton--active': active,
+            'ds-skeleton--with-avatar': hasAvatar,
+        }, className), ...rest, children: [hasAvatar && ((0, jsx_runtime_1.jsx)("div", { className: "ds-skeleton__header", children: (0, jsx_runtime_1.jsx)("span", { className: (0, clsx_1.default)('ds-skeleton__avatar', `ds-skeleton__avatar--${avatarShape}`, typeof avatarSize === 'string' && `ds-skeleton__avatar--${avatarSize}`, avatarProps.className), style: typeof avatarSize === 'number'
+                        ? { width: avatarSize, height: avatarSize, lineHeight: `${avatarSize}px`, ...avatarProps.style }
+                        : avatarProps.style }) })), (hasTitle || hasParagraph) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-skeleton__content", children: [hasTitle && ((0, jsx_runtime_1.jsx)("h3", { className: (0, clsx_1.default)('ds-skeleton__title', titleProps.className), style: titleWidth !== undefined
+                            ? { width: typeof titleWidth === 'number' ? `${titleWidth}px` : titleWidth, ...titleProps.style }
+                            : titleProps.style })), hasParagraph && ((0, jsx_runtime_1.jsx)("ul", { className: (0, clsx_1.default)('ds-skeleton__paragraph', paragraphProps.className), style: paragraphProps.style, children: rows }))] }))] }));
+});
+exports.Skeleton.displayName = 'Skeleton';
+exports.Skeleton.Button = SkeletonButton;
+exports.Skeleton.Avatar = SkeletonAvatar;
+exports.Skeleton.Input = SkeletonInput;
+exports.Skeleton.Image = SkeletonImage;
+exports.Skeleton.Node = SkeletonNode;
+//# sourceMappingURL=Skeleton.js.map
+  });
+
+  define("packages/design-system/dist/components/Skeleton/Skeleton.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Skeleton.types.js.map
   });
 
   define("packages/design-system/dist/components/Spinner/index.js", function(exports, require, module) {
@@ -6915,6 +7247,7 @@ const React = __importStar(require("react"));
 const BookingScreen_1 = require("./BookingScreen");
 const AccountingScreen_1 = require("./AccountingScreen");
 const DatePickerShowcase_1 = require("./DatePickerShowcase");
+const LibraryShowcase_1 = require("./LibraryShowcase");
 function App() {
     const getInitialTab = () => {
         if (typeof window !== 'undefined') {
@@ -6923,6 +7256,8 @@ function App() {
                 return 'accounting';
             if (p === 'datepicker')
                 return 'datepicker';
+            if (p === 'showcase')
+                return 'showcase';
         }
         return 'booking';
     };
@@ -7017,7 +7352,17 @@ function App() {
                                         backgroundColor: activeTab === 'datepicker' ? '#16610E' : 'transparent',
                                         color: '#FFFFFF',
                                         transition: 'background-color 120ms ease',
-                                    }, children: "DatePicker Showcase" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '6px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#94A3B8' }, children: "Viewport:" }), (0, jsx_runtime_1.jsx)("button", { type: "button", id: "btn-viewport-1440", onClick: () => setViewportWidth(1440), style: {
+                                    }, children: "DatePicker Showcase" }), (0, jsx_runtime_1.jsx)("button", { type: "button", id: "tab-showcase", onClick: () => setActiveTab('showcase'), style: {
+                                        padding: '6px 14px',
+                                        borderRadius: '4px',
+                                        border: 'none',
+                                        cursor: 'pointer',
+                                        fontSize: '13px',
+                                        fontWeight: activeTab === 'showcase' ? 600 : 400,
+                                        backgroundColor: activeTab === 'showcase' ? '#16610E' : 'transparent',
+                                        color: '#FFFFFF',
+                                        transition: 'background-color 120ms ease',
+                                    }, children: "Library Showcase" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '6px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#94A3B8' }, children: "Viewport:" }), (0, jsx_runtime_1.jsx)("button", { type: "button", id: "btn-viewport-1440", onClick: () => setViewportWidth(1440), style: {
                                                 padding: '4px 8px',
                                                 borderRadius: '4px',
                                                 border: '1px solid ' + (viewportWidth === 1440 ? '#16610E' : '#334155'),
@@ -7041,7 +7386,7 @@ function App() {
                                                 color: '#FFFFFF',
                                                 cursor: 'pointer',
                                                 fontSize: '12px',
-                                            }, children: "Fluid" })] }), activeTab !== 'datepicker' && ((0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '6px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#94A3B8' }, children: "Data State:" }), (0, jsx_runtime_1.jsxs)("select", { id: "select-data-state", value: dataState, onChange: (e) => setDataState(e.target.value), style: {
+                                            }, children: "Fluid" })] }), activeTab !== 'datepicker' && activeTab !== 'showcase' && ((0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '6px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#94A3B8' }, children: "Data State:" }), (0, jsx_runtime_1.jsxs)("select", { id: "select-data-state", value: dataState, onChange: (e) => setDataState(e.target.value), style: {
                                                 backgroundColor: '#0F172A',
                                                 color: '#FFFFFF',
                                                 border: '1px solid #334155',
@@ -7053,7 +7398,7 @@ function App() {
                         width: viewportWidth === 'fluid' ? '100%' : `${viewportWidth}px`,
                         maxWidth: '100%',
                         transition: 'width 200ms ease',
-                    }, children: [activeTab === 'booking' && ((0, jsx_runtime_1.jsx)(BookingScreen_1.BookingScreen, { dataState: dataState, targetWidth: viewportWidth === 'fluid' ? 1440 : viewportWidth })), activeTab === 'accounting' && ((0, jsx_runtime_1.jsx)(AccountingScreen_1.AccountingScreen, { dataState: dataState, targetWidth: viewportWidth === 'fluid' ? 1440 : viewportWidth })), activeTab === 'datepicker' && (0, jsx_runtime_1.jsx)(DatePickerShowcase_1.DatePickerShowcase, {})] }) }), (0, jsx_runtime_1.jsx)("footer", { style: {
+                    }, children: [activeTab === 'booking' && ((0, jsx_runtime_1.jsx)(BookingScreen_1.BookingScreen, { dataState: dataState, targetWidth: viewportWidth === 'fluid' ? 1440 : viewportWidth })), activeTab === 'accounting' && ((0, jsx_runtime_1.jsx)(AccountingScreen_1.AccountingScreen, { dataState: dataState, targetWidth: viewportWidth === 'fluid' ? 1440 : viewportWidth })), activeTab === 'datepicker' && (0, jsx_runtime_1.jsx)(DatePickerShowcase_1.DatePickerShowcase, {}), activeTab === 'showcase' && (0, jsx_runtime_1.jsx)(LibraryShowcase_1.LibraryShowcase, {})] }) }), (0, jsx_runtime_1.jsx)("footer", { style: {
                     borderTop: '1px solid #CBD5E1',
                     padding: '16px',
                     textAlign: 'center',
@@ -7415,6 +7760,178 @@ const container = document.getElementById('root');
 if (container) {
     const root = (0, client_1.createRoot)(container);
     root.render(react_1.default.createElement(App_1.App, null));
+}
+
+  });
+
+  define("demo/src/LibraryShowcase.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LibraryShowcase = LibraryShowcase;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const design_system_1 = require("@airdata/design-system");
+function LibraryShowcase() {
+    const [skeletonLoading, setSkeletonLoading] = React.useState(true);
+    const [narrowContainer, setNarrowContainer] = React.useState(false);
+    return ((0, jsx_runtime_1.jsxs)("div", { id: "library-showcase-root", style: {
+            padding: '24px',
+            maxWidth: '1360px',
+            margin: '0 auto',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '32px',
+            fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif",
+        }, children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                }, children: (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: { fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }, children: "Th\u01B0 vi\u1EC7n Th\u00E0nh ph\u1EA7n N\u1EC1n t\u1EA3ng (Foundation Expansion v1)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", appearance: "subtle", size: "sm", children: "4 Components M\u1EDBi" })] }), (0, jsx_runtime_1.jsxs)("p", { style: { margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '800px', lineHeight: 1.5 }, children: ["Tr\u00ECnh di\u1EC5n 4 component m\u1EDF r\u1ED9ng theo \u0111\u1EB7c t\u1EA3 Figma native audit: ", (0, jsx_runtime_1.jsx)("strong", { children: "Card" }), " (4085:10005),", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "Divider" }), " (4085:10431), ", (0, jsx_runtime_1.jsx)("strong", { children: "Empty" }), " (4085:10475), v\u00E0 ", (0, jsx_runtime_1.jsx)("strong", { children: "Skeleton" }), " (4085:11101). \u0110\u1EA3m b\u1EA3o h\u1ED7 tr\u1EE3 hi\u1EC3n th\u1ECB ti\u1EBFng Vi\u1EC7t, c\u00E1c bi\u1EBFn th\u1EC3 k\u00EDch th\u01B0\u1EDBc, b\u1ED1 c\u1EE5c h\u1EB9p/r\u1ED9ng v\u00E0 l\u1ED3ng gh\u00E9p ng\u1EEF c\u1EA3nh th\u1EF1c t\u1EBF."] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-skeleton-load", variant: skeletonLoading ? 'secondary' : 'primary', size: "sm", onClick: () => setSkeletonLoading(!skeletonLoading), children: skeletonLoading ? 'Hiện Dữ liệu Thực' : 'Bật Trạng thái Loading' }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-narrow-container", variant: "subtle", size: "sm", onClick: () => setNarrowContainer(!narrowContainer), children: narrowContainer ? 'Mở rộng Chiều rộng' : 'Thu hẹp Container (340px)' })] })] }) }), (0, jsx_runtime_1.jsxs)("section", { id: "section-card-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "1. Card Component (Figma 4085:10005)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "6 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "H\u1ED7 tr\u1EE3 2 k\u00EDch th\u01B0\u1EDBc (small/medium), vi\u1EC1n bao quanh (bordered), ti\u00EAu \u0111\u1EC1 ch\u00EDnh/ph\u1EE5, n\u00FAt thao t\u00E1c g\u00F3c tr\u00EAn (extra), \u1EA3nh b\u00ECa (cover) v\u00E0 thanh c\u00F4ng c\u1EE5 ch\u00E2n card (actions)." })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                            display: 'grid',
+                            gridTemplateColumns: narrowContainer ? '340px' : 'repeat(auto-fit, minmax(320px, 1fr))',
+                            gap: '20px',
+                            transition: 'grid-template-columns 200ms ease',
+                        }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Card, { id: "card-sample-medium-actions", size: "medium", bordered: true, title: "Chi ti\u1EBFt \u0111\u1EB7t ch\u1ED7", subtitle: "Chuy\u1EBFn bay VN216 \u00B7 H\u1EA1ng Th\u01B0\u01A1ng gia", extra: (0, jsx_runtime_1.jsx)("a", { href: "#more", children: "Chi ti\u1EBFt >" }), actions: [
+                                    (0, jsx_runtime_1.jsx)("button", { type: "button", onClick: () => alert('Đổi vé'), children: "\u0110\u1ED5i v\u00E9" }, "1"),
+                                    (0, jsx_runtime_1.jsx)("button", { type: "button", onClick: () => alert('In thẻ lên tàu'), children: "In th\u1EBB" }, "2"),
+                                    (0, jsx_runtime_1.jsx)("button", { type: "button", onClick: () => alert('Hủy vé'), children: "H\u1EE7y ch\u1ED7" }, "3"),
+                                ], children: (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', flexDirection: 'column', gap: '10px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', justifyContent: 'space-between', fontSize: '14px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { color: '#64748B' }, children: "H\u00E0nh tr\u00ECnh:" }), (0, jsx_runtime_1.jsx)("span", { style: { fontWeight: 600, color: '#0F172A' }, children: "H\u00E0 N\u1ED9i (HAN) \u2192 TP.HCM (SGN)" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', justifyContent: 'space-between', fontSize: '14px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { color: '#64748B' }, children: "Gi\u1EDD c\u1EA5t c\u00E1nh:" }), (0, jsx_runtime_1.jsx)("span", { style: { fontWeight: 500, color: '#0F172A' }, children: "08:30 \u00B7 15/11/2026" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', justifyContent: 'space-between', fontSize: '14px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { color: '#64748B' }, children: "H\u00E0nh kh\u00E1ch:" }), (0, jsx_runtime_1.jsx)("span", { style: { fontWeight: 500, color: '#0F172A' }, children: "Nguy\u1EC5n V\u0103n An (Ng\u01B0\u1EDDi l\u1EDBn)" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', justifyContent: 'space-between', fontSize: '14px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { color: '#64748B' }, children: "Tr\u1EA1ng th\u00E1i:" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "\u0110\u00E3 xu\u1EA5t v\u00E9" })] })] }) }), (0, jsx_runtime_1.jsx)(design_system_1.Card, { id: "card-sample-small-longtext", size: "small", bordered: true, hoverable: true, title: "Quy \u0111\u1ECBnh h\u00E0nh l\u00FD mi\u1EC5n c\u01B0\u1EDBc", subtitle: "\u00C1p d\u1EE5ng to\u00E0n b\u1ED9 ch\u1EB7ng bay n\u1ED9i \u0111\u1ECBa", extra: (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "info", appearance: "subtle", size: "sm", children: "Ch\u00EDnh s\u00E1ch m\u1EDBi" }), children: (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569', lineHeight: 1.6 }, children: [(0, jsx_runtime_1.jsxs)("p", { style: { margin: '0 0 8px' }, children: ["M\u1ED7i h\u00E0nh kh\u00E1ch \u0111\u01B0\u1EE3c mang theo t\u1ED1i \u0111a ", (0, jsx_runtime_1.jsx)("strong", { children: "01 ki\u1EC7n h\u00E0nh l\u00FD x\u00E1ch tay" }), " (kh\u00F4ng qu\u00E1 10kg) v\u00E0", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "01 ki\u1EC7n h\u00E0nh l\u00FD k\u00FD g\u1EEDi" }), " (kh\u00F4ng qu\u00E1 23kg \u0111\u1ED1i v\u1EDBi h\u1EA1ng Ph\u1ED5 th\u00F4ng, 32kg \u0111\u1ED1i v\u1EDBi h\u1EA1ng Th\u01B0\u01A1ng gia)."] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: 0, color: '#64748B', fontSize: '12px' }, children: "C\u00E1c ki\u1EC7n h\u00E0nh l\u00FD qu\u00E1 c\u01B0\u1EDBc ho\u1EB7c mang theo v\u1EADt ph\u1EA9m thu\u1ED9c danh m\u1EE5c ki\u1EC3m so\u00E1t \u0111\u1EB7c bi\u1EC7t c\u1EA7n \u0111\u01B0\u1EE3c khai b\u00E1o t\u1EA1i qu\u1EA7y th\u1EE7 t\u1EE5c s\u00E2n bay \u00EDt nh\u1EA5t 90 ph\u00FAt tr\u01B0\u1EDBc gi\u1EDD kh\u1EDFi h\u00E0nh d\u1EF1 ki\u1EBFn." })] }) }), (0, jsx_runtime_1.jsx)(design_system_1.Card, { id: "card-sample-cover-meta", size: "medium", bordered: true, cover: (0, jsx_runtime_1.jsx)("div", { style: {
+                                        height: '140px',
+                                        background: 'linear-gradient(135deg, #16610E 0%, #1E293B 100%)',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        color: '#FFFFFF',
+                                        padding: '16px',
+                                        textAlign: 'center',
+                                    }, children: (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '18px', fontWeight: 700, letterSpacing: '-0.01em' }, children: "Airdata Premium Fleet" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', opacity: 0.85, marginTop: '4px' }, children: "Boeing 787-9 Dreamliner & Airbus A350" })] }) }), actions: [
+                                    (0, jsx_runtime_1.jsx)("a", { href: "#specs", style: { color: '#16610E', textDecoration: 'none' }, children: "Th\u00F4ng s\u1ED1" }, "1"),
+                                    (0, jsx_runtime_1.jsx)("a", { href: "#seats", style: { color: '#16610E', textDecoration: 'none' }, children: "S\u01A1 \u0111\u1ED3 gh\u1EBF" }, "2"),
+                                ], children: (0, jsx_runtime_1.jsx)(design_system_1.Card.Meta, { avatar: (0, jsx_runtime_1.jsx)("div", { style: {
+                                            width: '40px',
+                                            height: '40px',
+                                            borderRadius: '50%',
+                                            backgroundColor: '#16610E',
+                                            color: '#FFFFFF',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            fontWeight: 'bold',
+                                            fontSize: '16px',
+                                        }, children: "VN" }), title: "\u0110\u1ED9i bay Th\u00E2n r\u1ED9ng Hi\u1EC7n \u0111\u1EA1i", description: "Ti\u00EAu chu\u1EA9n d\u1ECBch v\u1EE5 5 sao v\u1EDBi kh\u00F4ng gian \u0111\u1EC3 ch\u00E2n r\u1ED9ng r\u00E3i, h\u1EC7 th\u1ED1ng l\u1ECDc kh\u00F4ng kh\u00ED HEPA v\u00E0 c\u1ED5ng s\u1EA1c USB-C t\u1EA1i t\u1EA5t c\u1EA3 c\u00E1c v\u1ECB tr\u00ED gh\u1EBF." }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-divider-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "2. Divider Component (Figma 4085:10431)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "6 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "H\u1ED7 tr\u1EE3 ph\u00E2n c\u00E1ch ngang (horizontal) v\u00E0 d\u1ECDc (vertical), ki\u1EC3u n\u00E9t \u0111\u1EE9t (dashed), nh\u00E3n ti\u00EAu \u0111\u1EC1 v\u1EDBi 3 h\u01B0\u1EDBng c\u0103n ch\u1EC9nh (left, center, right) v\u00E0 ki\u1EC3u ch\u1EEF th\u01B0\u1EDDng/\u0111\u1EADm." })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', flexDirection: 'column', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '8px' }, children: "A. \u0110\u01B0\u1EDDng ph\u00E2n c\u00E1ch c\u01A1 b\u1EA3n (N\u00E9t li\u1EC1n & N\u00E9t \u0111\u1EE9t)" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', color: '#64748B' }, children: "\u0110o\u1EA1n v\u0103n ph\u00EDa tr\u00EAn \u0111\u01B0\u1EDDng ph\u00E2n c\u00E1ch n\u00E9t li\u1EC1n." }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-horizontal-solid" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', color: '#64748B' }, children: "\u0110o\u1EA1n v\u0103n \u1EDF gi\u1EEFa, ph\u00E2n c\u00E1ch v\u1EDBi \u0111o\u1EA1n d\u01B0\u1EDBi b\u1EB1ng \u0111\u01B0\u1EDDng n\u00E9t \u0111\u1EE9t (dashed)." }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-horizontal-dashed", dashed: true }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', color: '#64748B' }, children: "\u0110o\u1EA1n v\u0103n ph\u00EDa d\u01B0\u1EDBi \u0111\u01B0\u1EDDng ph\u00E2n c\u00E1ch." })] }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '8px' }, children: "B. \u0110\u01B0\u1EDDng ph\u00E2n c\u00E1ch c\u00F3 nh\u00E3n ti\u00EAu \u0111\u1EC1 (Title & Orientations)" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-text-center", orientation: "center", children: "Th\u00F4ng tin chi ti\u1EBFt v\u00E9 m\u00E1y bay (Center)" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-text-left", orientation: "left", dashed: true, children: "T\u00E0i li\u1EC7u & Ch\u1EE9ng t\u1EEB \u0111\u00EDnh k\u00E8m (Left - Dashed)" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-text-right", orientation: "right", children: "Ch\u00EDnh s\u00E1ch h\u1EE7y & Ho\u00E0n ti\u1EC1n (Right)" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-text-plain", plain: true, orientation: "center", children: "Nh\u00E3n ki\u1EC3u ch\u1EEF m\u1ECFng (Plain style)" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '8px' }, children: "C. \u0110\u01B0\u1EDDng ph\u00E2n c\u00E1ch d\u1ECDc (Vertical Divider trong thanh c\u00F4ng c\u1EE5 / breadcrumb)" }), (0, jsx_runtime_1.jsxs)("div", { id: "divider-vertical-demo", style: {
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            backgroundColor: '#F8FAFC',
+                                            padding: '8px 16px',
+                                            borderRadius: '6px',
+                                            border: '1px solid #E2E8F0',
+                                            fontSize: '13px',
+                                        }, children: [(0, jsx_runtime_1.jsx)("a", { href: "#hanoi", style: { color: '#16610E', textDecoration: 'none', fontWeight: 500 }, children: "H\u00E0 N\u1ED9i" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-vertical-1", type: "vertical" }), (0, jsx_runtime_1.jsx)("a", { href: "#danang", style: { color: '#16610E', textDecoration: 'none', fontWeight: 500 }, children: "\u0110\u00E0 N\u1EB5ng" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-vertical-2", type: "vertical", dashed: true }), (0, jsx_runtime_1.jsx)("a", { href: "#nhatrang", style: { color: '#16610E', textDecoration: 'none', fontWeight: 500 }, children: "Nha Trang" }), (0, jsx_runtime_1.jsx)(design_system_1.Divider, { id: "divider-vertical-3", type: "vertical" }), (0, jsx_runtime_1.jsx)("span", { style: { color: '#64748B' }, children: "TP. H\u1ED3 Ch\u00ED Minh" })] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-empty-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "3. Empty Component (Figma 4085:10475)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "1 Variant Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Minh h\u1ECDa tr\u1EA1ng th\u00E1i tr\u1ED1ng d\u1EEF li\u1EC7u v\u1EDBi chu\u1ED7i chu\u1EA9n Figma \"Ch\u01B0a c\u00F3 d\u1EEF li\u1EC7u\", cho ph\u00E9p t\u00F9y bi\u1EBFn th\u00F4ng b\u00E1o ph\u1EE5 (description) v\u00E0 n\u00FAt h\u00E0nh \u0111\u1ED9ng (extra)." })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                            gap: '20px',
+                        }, children: [(0, jsx_runtime_1.jsxs)("div", { style: {
+                                    border: '1px dashed #CBD5E1',
+                                    borderRadius: '8px',
+                                    padding: '16px',
+                                    backgroundColor: '#FAFAFA',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#64748B', marginBottom: '8px' }, children: "Tr\u1EA1ng th\u00E1i m\u1EB7c \u0111\u1ECBnh theo Figma:" }), (0, jsx_runtime_1.jsx)(design_system_1.Empty, { id: "empty-default-sample" })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                                    border: '1px dashed #CBD5E1',
+                                    borderRadius: '8px',
+                                    padding: '16px',
+                                    backgroundColor: '#FAFAFA',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#64748B', marginBottom: '8px' }, children: "T\u00F9y bi\u1EBFn m\u00F4 t\u1EA3 v\u00E0 n\u00FAt thao t\u00E1c:" }), (0, jsx_runtime_1.jsx)(design_system_1.Empty, { id: "empty-custom-action-sample", message: "Kh\u00F4ng t\u00ECm th\u1EA5y chuy\u1EBFn bay ph\u00F9 h\u1EE3p", description: "Kh\u00F4ng c\u00F3 h\u00E0nh tr\u00ECnh bay th\u1EB3ng trong ng\u00E0y b\u1EA1n \u0111\u00E3 ch\u1ECDn. Vui l\u00F2ng ch\u1ECDn ng\u00E0y kh\u00E1c ho\u1EB7c chuy\u1EC3n sang ch\u1EB7ng bay n\u1ED1i chuy\u1EBFn.", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", size: "sm", onClick: () => alert('Đặt lại bộ lọc'), children: "\u0110\u1EB7t l\u1EA1i b\u1ED9 l\u1ECDc t\u00ECm ki\u1EBFm" }) })] }), (0, jsx_runtime_1.jsx)(design_system_1.Card, { id: "card-with-empty-inside", size: "medium", bordered: true, title: "L\u1ECBch s\u1EED \u0111\u1ED1i so\u00E1t thanh to\u00E1n", subtitle: "K\u1EF3 \u0111\u1ED1i so\u00E1t th\u00E1ng 10/2026", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "sm", children: "T\u1EA3i l\u1EA1i" }), children: (0, jsx_runtime_1.jsx)(design_system_1.Empty, { id: "empty-inside-card", message: "Ch\u01B0a c\u00F3 d\u1EEF li\u1EC7u \u0111\u1ED1i so\u00E1t", description: "H\u00F3a \u0111\u01A1n k\u1EF3 n\u00E0y \u0111ang \u0111\u01B0\u1EE3c t\u1ED5ng h\u1EE3p t\u1EF1 \u0111\u1ED9ng v\u00E0o cu\u1ED1i ng\u00E0y." }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-skeleton-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "4. Skeleton Component (Figma 4085:11101)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "1 Variant Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Khung x\u01B0\u01A1ng placeholder m\u00F4 ph\u1ECFng b\u1ED1 c\u1EE5c \u0111ang t\u1EA3i d\u1EEF li\u1EC7u v\u1EDBi hi\u1EC7u \u1EE9ng pulse nh\u1EA5p nh\u00E1y \u00EAm d\u1ECBu, h\u1ED7 tr\u1EE3 avatar, ti\u00EAu \u0111\u1EC1, \u0111o\u1EA1n v\u0103n v\u00E0 t\u1EF1 \u0111\u1ED9ng t\u1EAFt chuy\u1EC3n \u0111\u1ED9ng khi ng\u01B0\u1EDDi d\u00F9ng b\u1EADt `prefers-reduced-motion`." })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                            gap: '20px',
+                        }, children: [(0, jsx_runtime_1.jsxs)("div", { style: {
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    padding: '20px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#64748B', marginBottom: '16px' }, children: "Ti\u00EAu \u0111\u1EC1 + 3 d\u00F2ng \u0111o\u1EA1n v\u0103n:" }), (0, jsx_runtime_1.jsx)(design_system_1.Skeleton, { id: "skeleton-standard-sample", active: true })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    padding: '20px',
+                                    backgroundColor: '#FFFFFF',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#64748B', marginBottom: '16px' }, children: "K\u00E8m Avatar tr\u00F2n + \u0110o\u1EA1n v\u0103n:" }), (0, jsx_runtime_1.jsx)(design_system_1.Skeleton, { id: "skeleton-avatar-sample", avatar: { shape: 'circle', size: 'default' }, paragraph: { rows: 3 }, active: true })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                                    border: '1px solid #E2E8F0',
+                                    borderRadius: '8px',
+                                    padding: '20px',
+                                    backgroundColor: '#FFFFFF',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '14px',
+                                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#64748B', marginBottom: '4px' }, children: "C\u00E1c kh\u1ED1i ri\u00EAng l\u1EBB (Button, Input, Image):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '12px', alignItems: 'center' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Skeleton.Button, { id: "skeleton-btn-1", active: true, size: "default" }), (0, jsx_runtime_1.jsx)(design_system_1.Skeleton.Button, { id: "skeleton-btn-2", active: true, shape: "round" }), (0, jsx_runtime_1.jsx)(design_system_1.Skeleton.Avatar, { id: "skeleton-avatar-square", shape: "square", active: true })] }), (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.Skeleton.Input, { id: "skeleton-input-block", active: true, block: true }) })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '14px', fontWeight: 600, color: '#334155', marginBottom: '12px' }, children: "L\u1ED3ng gh\u00E9p Skeleton v\u00E0o Card container (B\u1EADt/t\u1EAFt tr\u1EA1ng th\u00E1i t\u1EA3i):" }), (0, jsx_runtime_1.jsx)(design_system_1.Card, { id: "card-with-skeleton-inside", size: "medium", bordered: true, title: skeletonLoading ? 'Đang đồng bộ dữ liệu chuyến bay...' : 'Chuyến bay VN216 · Khởi hành đúng giờ', subtitle: skeletonLoading ? 'Hệ thống đang tải thông tin mới nhất' : 'Cập nhật cách đây 2 phút', extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-inline-toggle-card-skeleton", variant: "subtle", size: "sm", onClick: () => setSkeletonLoading(!skeletonLoading), children: skeletonLoading ? 'Mô phỏng Xong' : 'Mô phỏng Tải lại' }), children: (0, jsx_runtime_1.jsx)(design_system_1.Skeleton, { id: "skeleton-in-card-content", loading: skeletonLoading, avatar: { shape: 'square', size: 48 }, paragraph: { rows: 3 }, active: true, children: (0, jsx_runtime_1.jsxs)("div", { id: "card-actual-content", style: { display: 'flex', gap: '16px', alignItems: 'flex-start' }, children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                                    width: '48px',
+                                                    height: '48px',
+                                                    borderRadius: '6px',
+                                                    backgroundColor: '#16610E',
+                                                    color: '#FFFFFF',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    fontWeight: 700,
+                                                    fontSize: '18px',
+                                                    flexShrink: 0,
+                                                }, children: "VN" }), (0, jsx_runtime_1.jsxs)("div", { style: { flex: 1, fontSize: '14px', lineHeight: 1.6, color: '#334155' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, color: '#0F172A', fontSize: '15px', marginBottom: '4px' }, children: "Boeing 787-9 Dreamliner \u00B7 S\u1ED1 hi\u1EC7u \u0111\u0103ng b\u1EA1 VN-A861" }), (0, jsx_runtime_1.jsx)("div", { children: "Chuy\u1EBFn bay kh\u1EDFi h\u00E0nh t\u1EEB C\u1EEDa 15, S\u00E2n bay N\u1ED9i B\u00E0i (HAN). H\u00E0nh kh\u00E1ch \u0111\u00E3 c\u00F3 th\u1EC3 b\u1EAFt \u0111\u1EA7u l\u00E0m th\u1EE7 t\u1EE5c k\u00FD g\u1EEDi h\u00E0nh l\u00FD v\u00E0 nh\u1EADn th\u1EBB l\u00EAn t\u00E0u tr\u1EF1c tuy\u1EBFn." }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '10px', display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", size: "sm", children: "C\u1EEDa kh\u1EDFi h\u00E0nh \u0111\u00E3 m\u1EDF" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "info", appearance: "subtle", size: "sm", children: "Th\u1EDDi ti\u1EBFt thu\u1EADn l\u1EE3i" })] })] })] }) }) })] })] })] }));
 }
 
   });

@@ -936,6 +936,259 @@ async function runVerification() {
     assert(!extClearedDisplay.includes('25/11/2026'), 'External null update cleared trigger display');
     assert(extClearedState.includes('(chưa chọn)'), `External null update reflected in state callback: "${extClearedState.trim()}"`);
 
+    // =========================================================================
+    // [4/6] Verifying Foundation Expansion v1 Library Showcase (Card, Divider, Empty, Skeleton)
+    // =========================================================================
+    console.log('\n[4/6] Verifying Foundation Expansion v1 Library Showcase...');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=showcase&viewport=1440` });
+    await client.setViewport(1440, 1650);
+    await sleep(1000);
+
+    const showcaseRoot = await client.evaluate('document.getElementById("library-showcase-root") !== null');
+    assert(showcaseRoot, 'Library Showcase root loaded and rendered successfully');
+
+    // 4.1 Card Component Verifications
+    console.log('Testing Card component variants and capabilities...');
+    const cardMedium = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('card-sample-medium-actions');
+        if (!el) return null;
+        return {
+          hasMdClass: el.classList.contains('ds-card--md'),
+          hasBorderedClass: el.classList.contains('ds-card--bordered'),
+          title: el.querySelector('.ds-card__title')?.innerText.trim(),
+          subtitle: el.querySelector('.ds-card__subtitle')?.innerText.trim(),
+          extra: el.querySelector('.ds-card__extra')?.innerText.trim(),
+          actionsCount: el.querySelectorAll('.ds-card__action-item').length,
+        };
+      })()
+    `);
+    assert(cardMedium && cardMedium.hasMdClass && cardMedium.hasBorderedClass, 'Card medium has .ds-card--md and .ds-card--bordered classes');
+    assert(cardMedium && cardMedium.title === 'Chi tiết đặt chỗ', `Card title verified: "${cardMedium?.title}"`);
+    assert(cardMedium && cardMedium.subtitle?.includes('VN216'), `Card subtitle verified: "${cardMedium?.subtitle}"`);
+    assert(cardMedium && cardMedium.actionsCount === 3, `Card actions bar has 3 action items (actual: ${cardMedium?.actionsCount})`);
+
+    const cardSmall = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('card-sample-small-longtext');
+        if (!el) return null;
+        return {
+          hasSmClass: el.classList.contains('ds-card--sm'),
+          hasHoverableClass: el.classList.contains('ds-card--hoverable'),
+          title: el.querySelector('.ds-card__title')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(cardSmall && cardSmall.hasSmClass && cardSmall.hasHoverableClass, 'Card small has .ds-card--sm and .ds-card--hoverable classes');
+    assert(cardSmall && cardSmall.title === 'Quy định hành lý miễn cước', `Card small title verified: "${cardSmall?.title}"`);
+
+    const cardCoverMeta = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('card-sample-cover-meta');
+        if (!el) return null;
+        return {
+          hasCover: el.querySelector('.ds-card__cover') !== null,
+          hasMeta: el.querySelector('.ds-card__meta') !== null,
+          metaTitle: el.querySelector('.ds-card__meta-title')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(cardCoverMeta && cardCoverMeta.hasCover && cardCoverMeta.hasMeta, 'Card with cover and Card.Meta rendered successfully');
+    assert(cardCoverMeta && cardCoverMeta.metaTitle === 'Đội bay Thân rộng Hiện đại', `Card.Meta title verified: "${cardCoverMeta?.metaTitle}"`);
+
+    // Test narrow container toggle
+    await client.evaluate('document.getElementById("btn-toggle-narrow-container").click()');
+    await sleep(250);
+    const narrowGridStyle = await client.evaluate(`
+      document.querySelector('#section-card-showcase > div:last-child').style.gridTemplateColumns
+    `);
+    assert(narrowGridStyle.includes('340px'), `Narrow container toggle applied 340px column width: "${narrowGridStyle}"`);
+    await client.evaluate('document.getElementById("btn-toggle-narrow-container").click()');
+    await sleep(250);
+
+    // 4.2 Divider Component Verifications
+    console.log('Testing Divider component variants and orientations...');
+    const dividerSolid = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('divider-horizontal-solid');
+        if (!el) return null;
+        return {
+          role: el.getAttribute('role'),
+          orientation: el.getAttribute('aria-orientation'),
+          hasHorizontal: el.classList.contains('ds-divider--horizontal'),
+        };
+      })()
+    `);
+    assert(dividerSolid && dividerSolid.role === 'separator' && dividerSolid.orientation === 'horizontal', 'Divider horizontal has role="separator" and aria-orientation="horizontal"');
+
+    const dividerDashed = await client.evaluate(`
+      document.getElementById('divider-horizontal-dashed')?.classList.contains('ds-divider--dashed')
+    `);
+    assert(dividerDashed === true, 'Divider horizontal dashed has class .ds-divider--dashed');
+
+    const dividerOrientations = await client.evaluate(`
+      (() => {
+        const center = document.getElementById('divider-text-center');
+        const left = document.getElementById('divider-text-left');
+        const right = document.getElementById('divider-text-right');
+        const plain = document.getElementById('divider-text-plain');
+        return {
+          centerClass: center?.classList.contains('ds-divider--with-text-center'),
+          centerText: center?.querySelector('.ds-divider__text')?.innerText.trim(),
+          leftClass: left?.classList.contains('ds-divider--with-text-left') && left?.classList.contains('ds-divider--dashed'),
+          rightClass: right?.classList.contains('ds-divider--with-text-right'),
+          plainClass: plain?.classList.contains('ds-divider--plain'),
+        };
+      })()
+    `);
+    assert(dividerOrientations.centerClass && dividerOrientations.centerText?.includes('Thông tin chi tiết'), 'Divider center orientation with text verified');
+    assert(dividerOrientations.leftClass === true, 'Divider left orientation with dashed style verified');
+    assert(dividerOrientations.rightClass === true, 'Divider right orientation verified');
+    assert(dividerOrientations.plainClass === true, 'Divider plain style verified');
+
+    const dividerVertical = await client.evaluate(`
+      (() => {
+        const v1 = document.getElementById('divider-vertical-1');
+        const v2 = document.getElementById('divider-vertical-2');
+        return {
+          v1Role: v1?.getAttribute('role'),
+          v1Orientation: v1?.getAttribute('aria-orientation'),
+          v1Class: v1?.classList.contains('ds-divider--vertical'),
+          v2Dashed: v2?.classList.contains('ds-divider--dashed'),
+        };
+      })()
+    `);
+    assert(dividerVertical.v1Role === 'separator' && dividerVertical.v1Orientation === 'vertical' && dividerVertical.v1Class, 'Divider vertical has role="separator", aria-orientation="vertical" and .ds-divider--vertical');
+    assert(dividerVertical.v2Dashed === true, 'Divider vertical dashed verified');
+
+    // 4.3 Empty Component Verifications
+    console.log('Testing Empty component variants and container placement...');
+    const emptyDefault = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('empty-default-sample');
+        if (!el) return null;
+        return {
+          message: el.querySelector('.ds-empty__message')?.innerText.trim(),
+          hasImageSvg: el.querySelector('.ds-empty__image svg') !== null,
+        };
+      })()
+    `);
+    assert(emptyDefault && emptyDefault.message === 'Chưa có dữ liệu', `Default Empty displays Figma message "Chưa có dữ liệu" (actual: "${emptyDefault?.message}")`);
+    assert(emptyDefault && emptyDefault.hasImageSvg, 'Default Empty contains SVG placeholder illustration');
+
+    const emptyCustom = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('empty-custom-action-sample');
+        if (!el) return null;
+        return {
+          message: el.querySelector('.ds-empty__message')?.innerText.trim(),
+          hasDesc: el.querySelector('.ds-empty__description') !== null,
+          hasExtraBtn: el.querySelector('.ds-empty__extra button') !== null,
+        };
+      })()
+    `);
+    assert(emptyCustom && emptyCustom.message?.includes('Không tìm thấy chuyến bay'), 'Empty custom message verified');
+    assert(emptyCustom && emptyCustom.hasDesc && emptyCustom.hasExtraBtn, 'Empty description and extra action button verified');
+
+    const emptyInCard = await client.evaluate(`
+      (() => {
+        const card = document.getElementById('card-with-empty-inside');
+        const empty = card?.querySelector('#empty-inside-card');
+        return {
+          exists: empty !== null,
+          message: empty?.querySelector('.ds-empty__message')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(emptyInCard && emptyInCard.exists && emptyInCard.message === 'Chưa có dữ liệu đối soát', 'Empty component cleanly rendered inside Card container');
+
+    // 4.4 Skeleton Component Verifications
+    console.log('Testing Skeleton component variants and interactive loading toggle...');
+    const skeletonStandard = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('skeleton-standard-sample');
+        if (!el) return null;
+        return {
+          role: el.getAttribute('role'),
+          ariaBusy: el.getAttribute('aria-busy'),
+          hasActive: el.classList.contains('ds-skeleton--active'),
+          hasTitle: el.querySelector('.ds-skeleton__title') !== null,
+          paragraphRows: el.querySelectorAll('.ds-skeleton__paragraph > li').length,
+        };
+      })()
+    `);
+    assert(skeletonStandard && skeletonStandard.role === 'status' && skeletonStandard.ariaBusy === 'true', 'Skeleton has role="status" and aria-busy="true" for accessibility');
+    assert(skeletonStandard && skeletonStandard.hasActive && skeletonStandard.hasTitle && skeletonStandard.paragraphRows === 3, 'Skeleton standard has pulse active, title bar and 3 paragraph rows');
+
+    const skeletonAvatar = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('skeleton-avatar-sample');
+        if (!el) return null;
+        return {
+          hasAvatarClass: el.classList.contains('ds-skeleton--with-avatar'),
+          hasAvatarEl: el.querySelector('.ds-skeleton__avatar') !== null,
+          isCircle: el.querySelector('.ds-skeleton__avatar--circle') !== null,
+        };
+      })()
+    `);
+    assert(skeletonAvatar && skeletonAvatar.hasAvatarClass && skeletonAvatar.hasAvatarEl && skeletonAvatar.isCircle, 'Skeleton with circle avatar verified');
+
+    const skeletonPrimitives = await client.evaluate(`
+      (() => {
+        return {
+          btn1: document.getElementById('skeleton-btn-1')?.querySelector('.ds-skeleton__button') !== null,
+          btn2Round: document.getElementById('skeleton-btn-2')?.querySelector('.ds-skeleton__button--round') !== null,
+          avatarSquare: document.getElementById('skeleton-avatar-square')?.querySelector('.ds-skeleton__avatar--square') !== null,
+          inputBlock: document.getElementById('skeleton-input-block')?.querySelector('.ds-skeleton__input--block') !== null,
+        };
+      })()
+    `);
+    assert(skeletonPrimitives.btn1 && skeletonPrimitives.btn2Round && skeletonPrimitives.avatarSquare && skeletonPrimitives.inputBlock, 'Standalone Skeleton primitives (Button, Button round, Avatar square, Input block) verified');
+
+    // Interactive Skeleton inside Card toggle
+    console.log('Testing interactive Skeleton loading toggle inside Card...');
+    const cardSkeletonInitial = await client.evaluate(`
+      document.querySelector('#card-with-skeleton-inside #skeleton-in-card-content')?.getAttribute('aria-busy')
+    `);
+    assert(cardSkeletonInitial === 'true', 'Card skeleton starts in loading state (aria-busy="true")');
+
+    // Click button to toggle loading off
+    await client.evaluate('document.getElementById("btn-inline-toggle-card-skeleton").click()');
+    await sleep(300);
+
+    const cardContentAfterToggle = await client.evaluate(`
+      (() => {
+        const content = document.getElementById('card-actual-content');
+        return {
+          rendered: content !== null,
+          text: content?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(cardContentAfterToggle && cardContentAfterToggle.rendered && cardContentAfterToggle.text?.includes('Boeing 787-9 Dreamliner'), 'Toggling loading state revealed real Card content ("Boeing 787-9 Dreamliner")');
+
+    // Toggle back to loading state
+    await client.evaluate('document.getElementById("btn-inline-toggle-card-skeleton").click()');
+    await sleep(200);
+
+    // 4.5 Capture Library Showcase Screenshots
+    console.log('Capturing Library Showcase screenshot @ 1440px...');
+    await client.setViewport(1440, 1650);
+    await sleep(600);
+    const pShowcase1440 = path.join(SCREENSHOTS_DIR, 'library-showcase-1440.png');
+    await client.captureScreenshot(pShowcase1440);
+    const statShowcase1440 = fs.statSync(pShowcase1440);
+    assert(statShowcase1440.size > 20000, `Library Showcase @ 1440px captured (${(statShowcase1440.size / 1024).toFixed(1)} KB)`);
+
+    console.log('Capturing Library Showcase screenshot @ 1024px...');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=showcase&viewport=1024` });
+    await client.setViewport(1024, 2100);
+    await sleep(800);
+    const pShowcase1024 = path.join(SCREENSHOTS_DIR, 'library-showcase-1024.png');
+    await client.captureScreenshot(pShowcase1024);
+    const statShowcase1024 = fs.statSync(pShowcase1024);
+    assert(statShowcase1024.size > 20000, `Library Showcase @ 1024px captured (${(statShowcase1024.size / 1024).toFixed(1)} KB)`);
+
     client.close();
   } catch (err) {
     console.error('Verification failed with error:', err);

@@ -35,12 +35,12 @@ Testing pagination navigation and auto-reset on multipage fixture...
   [PASS] Navigated to Page 2 (actual: page 2)
   [PASS] Search filter change reset and clamped page back to Page 1 (actual: page 1)
 Capturing Booking Screen @ 1440px (exact canvas frame 1440x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (73.9 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (73.8 KB)
 Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.2 KB)
 Generating Booking Side-by-Side Comparisons (Figma vs React)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.1 KB)
-  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.1 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
+  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024-comparison.png (165.3 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024-comparison.png (165.3 KB)
 
@@ -53,14 +53,14 @@ Testing numeric sorting on "Còn phải thu" column...
   [PASS] Balance sort asc: "0 ₫" is at top (actual: "0 ₫")
   [PASS] Balance sort desc: "1.950.000 ₫" is at top (actual: "1.950.000 ₫")
 Capturing Accounting Screen @ 1440px (exact canvas frame 1440x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440.png (73.0 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440.png (72.9 KB)
 Capturing Accounting Screen @ 1024px (exact canvas frame 1024x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024.png (70.2 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024.png (70.1 KB)
 Generating Accounting Side-by-Side Comparisons (Figma vs React)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.9 KB)
-  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.9 KB)
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.9 KB)
-  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.9 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.8 KB)
+  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.8 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.8 KB)
+  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.8 KB)
 
 [5/6] Testing DatePicker Keyboard, Focus, Navigation & ARIA Suite...
 Testing accessible name, helper/error links...
@@ -75,7 +75,7 @@ Testing keyboard open (Enter key) and DOM focus transfer to valid date...
   [PASS] DOM focus transferred to BUTTON element (actual: BUTTON)
   [PASS] DOM focus transferred to .ds-datepicker__day element
   [PASS] DOM focus transferred to initial valid date (day 6, actual: "6")
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\datepicker-open.png (92.5 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\datepicker-open.png (93.2 KB)
 Testing Arrow keys moving DOM focus...
   [PASS] ArrowRight moved DOM focus to day 7 (actual: "7")
   [PASS] ArrowDown moved DOM focus to day 14 (actual: "14")
@@ -134,8 +134,50 @@ Testing controlled DatePicker value updated from outside...
   [PASS] External null update cleared trigger display
   [PASS] External null update reflected in state callback: "(chưa chọn)"
 
+[4/6] Verifying Foundation Expansion v1 Library Showcase...
+  [PASS] Library Showcase root loaded and rendered successfully
+Testing Card component variants and capabilities...
+  [PASS] Card medium has .ds-card--md and .ds-card--bordered classes
+  [PASS] Card title verified: "Chi tiết đặt chỗ"
+  [PASS] Card subtitle verified: "Chuyến bay VN216 · Hạng Thương gia"
+  [PASS] Card actions bar has 3 action items (actual: 3)
+  [PASS] Card small has .ds-card--sm and .ds-card--hoverable classes
+  [PASS] Card small title verified: "Quy định hành lý miễn cước"
+  [PASS] Card with cover and Card.Meta rendered successfully
+  [PASS] Card.Meta title verified: "Đội bay Thân rộng Hiện đại"
+  [PASS] Narrow container toggle applied 340px column width: "340px"
+Testing Divider component variants and orientations...
+  [PASS] Divider horizontal has role="separator" and aria-orientation="horizontal"
+  [PASS] Divider horizontal dashed has class .ds-divider--dashed
+  [PASS] Divider center orientation with text verified
+  [PASS] Divider left orientation with dashed style verified
+  [PASS] Divider right orientation verified
+  [PASS] Divider plain style verified
+  [PASS] Divider vertical has role="separator", aria-orientation="vertical" and .ds-divider--vertical
+  [PASS] Divider vertical dashed verified
+Testing Empty component variants and container placement...
+  [PASS] Default Empty displays Figma message "Chưa có dữ liệu" (actual: "Chưa có dữ liệu")
+  [PASS] Default Empty contains SVG placeholder illustration
+  [PASS] Empty custom message verified
+  [PASS] Empty description and extra action button verified
+  [PASS] Empty component cleanly rendered inside Card container
+Testing Skeleton component variants and interactive loading toggle...
+  [PASS] Skeleton has role="status" and aria-busy="true" for accessibility
+  [PASS] Skeleton standard has pulse active, title bar and 3 paragraph rows
+  [PASS] Skeleton with circle avatar verified
+  [PASS] Standalone Skeleton primitives (Button, Button round, Avatar square, Input block) verified
+Testing interactive Skeleton loading toggle inside Card...
+  [PASS] Card skeleton starts in loading state (aria-busy="true")
+  [PASS] Toggling loading state revealed real Card content ("Boeing 787-9 Dreamliner")
+Capturing Library Showcase screenshot @ 1440px...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (219.6 KB)
+  [PASS] Library Showcase @ 1440px captured (219.6 KB)
+Capturing Library Showcase screenshot @ 1024px...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (214.2 KB)
+  [PASS] Library Showcase @ 1024px captured (214.2 KB)
+
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 81/81 tests successful (100%)
+ VERIFICATION PASSED: 112/112 tests successful (100%)
 ===============================================================

@@ -2,13 +2,15 @@ import * as React from 'react';
 import { BookingScreen } from './BookingScreen';
 import { AccountingScreen } from './AccountingScreen';
 import { DatePickerShowcase } from './DatePickerShowcase';
+import { LibraryShowcase } from './LibraryShowcase';
 
 export function App() {
-  const getInitialTab = (): 'booking' | 'accounting' | 'datepicker' => {
+  const getInitialTab = (): 'booking' | 'accounting' | 'datepicker' | 'showcase' => {
     if (typeof window !== 'undefined') {
       const p = new URLSearchParams(window.location.search).get('tab');
       if (p === 'accounting') return 'accounting';
       if (p === 'datepicker') return 'datepicker';
+      if (p === 'showcase') return 'showcase';
     }
     return 'booking';
   };
@@ -33,7 +35,7 @@ export function App() {
   const isCanvasMode = typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('mode') === 'canvas';
 
-  const [activeTab, setActiveTab] = React.useState<'booking' | 'accounting' | 'datepicker'>(getInitialTab);
+  const [activeTab, setActiveTab] = React.useState<'booking' | 'accounting' | 'datepicker' | 'showcase'>(getInitialTab);
   const [viewportWidth, setViewportWidth] = React.useState<number | 'fluid'>(getInitialViewport);
   const [dataState, setDataState] = React.useState<'populated' | 'loading' | 'empty' | 'all'>(getInitialDataState);
 
@@ -180,6 +182,25 @@ export function App() {
             >
               DatePicker Showcase
             </button>
+
+            <button
+              type="button"
+              id="tab-showcase"
+              onClick={() => setActiveTab('showcase')}
+              style={{
+                padding: '6px 14px',
+                borderRadius: '4px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: activeTab === 'showcase' ? 600 : 400,
+                backgroundColor: activeTab === 'showcase' ? '#16610E' : 'transparent',
+                color: '#FFFFFF',
+                transition: 'background-color 120ms ease',
+              }}
+            >
+              Library Showcase
+            </button>
           </div>
 
           {/* Controls: Viewport & State */}
@@ -240,7 +261,7 @@ export function App() {
             </div>
 
             {/* Data State Toggle */}
-            {activeTab !== 'datepicker' && (
+            {activeTab !== 'datepicker' && activeTab !== 'showcase' && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '12px', color: '#94A3B8' }}>Data State:</span>
                 <select
@@ -293,6 +314,8 @@ export function App() {
           )}
 
           {activeTab === 'datepicker' && <DatePickerShowcase />}
+
+          {activeTab === 'showcase' && <LibraryShowcase />}
         </div>
       </main>
 

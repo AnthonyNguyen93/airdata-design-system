@@ -1,0 +1,109 @@
+/**
+ * Airdata Design System — Divider Component Styles
+ * BEM convention: .ds-divider
+ */
+
+.ds-divider {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-muted, #64748b);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  border-color: var(--ds-color-border-subtle, #e2e8f0);
+}
+
+/* Horizontal line */
+.ds-divider--horizontal {
+  display: flex;
+  clear: both;
+  width: 100%;
+  min-width: 100%;
+  margin: 16px 0;
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-divider--horizontal.ds-divider--dashed {
+  border-top-style: dashed;
+}
+
+/* Vertical line */
+.ds-divider--vertical {
+  position: relative;
+  top: -0.06em;
+  display: inline-block;
+  height: 0.9em;
+  margin: 0 8px;
+  vertical-align: middle;
+  border-top: 0;
+  border-left: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-divider--vertical.ds-divider--dashed {
+  border-left-style: dashed;
+}
+
+/* Horizontal with text */
+.ds-divider--with-text {
+  display: flex;
+  align-items: center;
+  margin: 16px 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: center;
+  border-top: 0;
+}
+
+.ds-divider--with-text::before,
+.ds-divider--with-text::after {
+  content: '';
+  font-size: 0;
+  line-height: 0;
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  transform: translateY(50%);
+}
+
+.ds-divider--with-text.ds-divider--dashed::before,
+.ds-divider--with-text.ds-divider--dashed::after {
+  border-top-style: dashed;
+}
+
+.ds-divider--plain {
+  font-weight: 400;
+  color: var(--ds-color-text-muted, #64748b);
+  font-size: 13px;
+}
+
+.ds-divider__text {
+  display: inline-block;
+  padding: 0 16px;
+  user-select: none;
+}
+
+/* Orientations */
+.ds-divider--with-text-center::before,
+.ds-divider--with-text-center::after {
+  flex: 1;
+}
+
+.ds-divider--with-text-left::before {
+  width: 5%;
+  min-width: 24px;
+  flex: 0 0 auto;
+}
+
+.ds-divider--with-text-left::after {
+  flex: 1;
+}
+
+.ds-divider--with-text-right::before {
+  flex: 1;
+}
+
+.ds-divider--with-text-right::after {
+  width: 5%;
+  min-width: 24px;
+  flex: 0 0 auto;
+}

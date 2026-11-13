@@ -5449,6 +5449,591 @@
   }
 }
 
+/* --- Component: Card (Card/Card.css) --- */
+/**
+ * Airdata Design System — Card Component Styles
+ * BEM convention: .ds-card
+ */
+
+.ds-card {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--ds-color-surface-default, #ffffff);
+  border-radius: var(--ds-theme-radius-md, 8px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bordered variant */
+.ds-card--bordered {
+  border: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+/* Hoverable effect */
+.ds-card--hoverable {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ds-card--hoverable:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: var(--ds-color-border-default, #cbd5e1);
+}
+
+/* Cover section */
+.ds-card__cover {
+  overflow: hidden;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.ds-card__cover > * {
+  display: block;
+  width: 100%;
+}
+
+.ds-card__cover img {
+  border-radius: inherit;
+}
+
+/* Head section */
+.ds-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  background-color: transparent;
+  min-height: 48px;
+}
+
+.ds-card--md .ds-card__head {
+  padding: 16px 24px;
+}
+
+.ds-card--sm .ds-card__head {
+  padding: 12px 16px;
+  min-height: 40px;
+}
+
+.ds-card__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ds-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--ds-color-text-default, #0f172a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-card--sm .ds-card__title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ds-card__subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--ds-color-text-muted, #64748b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-card--sm .ds-card__subtitle {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.ds-card__extra {
+  margin-left: 16px;
+  font-size: 14px;
+  color: var(--ds-theme-brand-primary, #16610e);
+  flex-shrink: 0;
+}
+
+.ds-card__extra a,
+.ds-card__extra button {
+  color: var(--ds-theme-brand-primary, #16610e);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.ds-card__extra a:hover,
+.ds-card__extra button:hover {
+  text-decoration: underline;
+}
+
+/* Body section */
+.ds-card__body {
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.ds-card--md .ds-card__body {
+  padding: 24px;
+}
+
+.ds-card--sm .ds-card__body {
+  padding: 16px;
+}
+
+/* Actions footer */
+.ds-card__actions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ds-color-surface-subtle, #f8fafc);
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  display: flex;
+  align-items: center;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+
+.ds-card__action-item {
+  flex: 1;
+  text-align: center;
+  margin: 10px 0;
+  color: var(--ds-color-text-muted, #64748b);
+  user-select: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-card__action-item:not(:last-child) {
+  border-right: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-card__action-item a,
+.ds-card__action-item button {
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: color 0.15s ease;
+}
+
+.ds-card__action-item a:hover,
+.ds-card__action-item button:hover {
+  color: var(--ds-theme-brand-primary, #16610e);
+}
+
+/* Card.Meta */
+.ds-card__meta {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.ds-card__meta-avatar {
+  flex-shrink: 0;
+}
+
+.ds-card__meta-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-card__meta-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-color-text-default, #0f172a);
+  margin-bottom: 4px;
+}
+
+.ds-card__meta-description {
+  font-size: 14px;
+  color: var(--ds-color-text-muted, #64748b);
+  line-height: 1.5;
+}
+
+/* --- Component: Divider (Divider/Divider.css) --- */
+/**
+ * Airdata Design System — Divider Component Styles
+ * BEM convention: .ds-divider
+ */
+
+.ds-divider {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ds-color-text-muted, #64748b);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  border-color: var(--ds-color-border-subtle, #e2e8f0);
+}
+
+/* Horizontal line */
+.ds-divider--horizontal {
+  display: flex;
+  clear: both;
+  width: 100%;
+  min-width: 100%;
+  margin: 16px 0;
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-divider--horizontal.ds-divider--dashed {
+  border-top-style: dashed;
+}
+
+/* Vertical line */
+.ds-divider--vertical {
+  position: relative;
+  top: -0.06em;
+  display: inline-block;
+  height: 0.9em;
+  margin: 0 8px;
+  vertical-align: middle;
+  border-top: 0;
+  border-left: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+}
+
+.ds-divider--vertical.ds-divider--dashed {
+  border-left-style: dashed;
+}
+
+/* Horizontal with text */
+.ds-divider--with-text {
+  display: flex;
+  align-items: center;
+  margin: 16px 0;
+  color: var(--ds-color-text-default, #0f172a);
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: center;
+  border-top: 0;
+}
+
+.ds-divider--with-text::before,
+.ds-divider--with-text::after {
+  content: '';
+  font-size: 0;
+  line-height: 0;
+  border-top: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  transform: translateY(50%);
+}
+
+.ds-divider--with-text.ds-divider--dashed::before,
+.ds-divider--with-text.ds-divider--dashed::after {
+  border-top-style: dashed;
+}
+
+.ds-divider--plain {
+  font-weight: 400;
+  color: var(--ds-color-text-muted, #64748b);
+  font-size: 13px;
+}
+
+.ds-divider__text {
+  display: inline-block;
+  padding: 0 16px;
+  user-select: none;
+}
+
+/* Orientations */
+.ds-divider--with-text-center::before,
+.ds-divider--with-text-center::after {
+  flex: 1;
+}
+
+.ds-divider--with-text-left::before {
+  width: 5%;
+  min-width: 24px;
+  flex: 0 0 auto;
+}
+
+.ds-divider--with-text-left::after {
+  flex: 1;
+}
+
+.ds-divider--with-text-right::before {
+  flex: 1;
+}
+
+.ds-divider--with-text-right::after {
+  width: 5%;
+  min-width: 24px;
+  flex: 0 0 auto;
+}
+
+/* --- Component: Empty (Empty/Empty.css) --- */
+/**
+ * Airdata Design System — Empty Component Styles
+ * BEM convention: .ds-empty
+ */
+
+.ds-empty {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--ds-color-text-default, #0f172a);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-empty__image {
+  margin-bottom: 16px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-empty__image svg {
+  height: 100%;
+  width: auto;
+  max-width: 140px;
+}
+
+.ds-empty__message {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ds-color-text-secondary, #475569);
+}
+
+.ds-empty__description {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ds-color-text-muted, #64748b);
+  max-width: 360px;
+}
+
+.ds-empty__extra {
+  margin-top: 16px;
+}
+
+.ds-empty__content {
+  margin-top: 12px;
+}
+
+/* --- Component: Skeleton (Skeleton/Skeleton.css) --- */
+/**
+ * Airdata Design System — Skeleton Component Styles
+ * BEM convention: .ds-skeleton
+ */
+
+@keyframes ds-skeleton-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.ds-skeleton {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+}
+
+.ds-skeleton--with-avatar {
+  gap: 16px;
+}
+
+/* Avatar placeholder */
+.ds-skeleton__header {
+  flex-shrink: 0;
+}
+
+.ds-skeleton__avatar {
+  display: inline-block;
+  vertical-align: top;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+
+.ds-skeleton__avatar--circle {
+  border-radius: 50%;
+}
+
+.ds-skeleton__avatar--small {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+}
+
+.ds-skeleton__avatar--large {
+  width: 48px;
+  height: 48px;
+  line-height: 48px;
+}
+
+/* Content wrapper */
+.ds-skeleton__content {
+  flex: 1;
+  width: 100%;
+}
+
+/* Title placeholder */
+.ds-skeleton__title {
+  height: 16px;
+  margin-top: 4px;
+  margin-bottom: 16px;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+  width: 38%;
+}
+
+/* Paragraph lines */
+.ds-skeleton__paragraph {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-skeleton__paragraph > li {
+  height: 16px;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.ds-skeleton__paragraph > li:last-child {
+  margin-bottom: 0;
+  width: 62%;
+}
+
+/* Standalone element placeholders */
+.ds-skeleton__element {
+  display: inline-block;
+  vertical-align: middle;
+  background-color: var(--ds-color-surface-subtle, #e2e8f0);
+  border-radius: var(--ds-theme-radius-sm, 4px);
+}
+
+.ds-skeleton__button {
+  width: 80px;
+  height: 36px;
+  line-height: 36px;
+}
+
+.ds-skeleton__button--small {
+  width: 64px;
+  height: 32px;
+  line-height: 32px;
+}
+
+.ds-skeleton__button--large {
+  width: 96px;
+  height: 44px;
+  line-height: 44px;
+}
+
+.ds-skeleton__button--round {
+  border-radius: 18px;
+}
+
+.ds-skeleton__button--circle {
+  width: 36px;
+  border-radius: 50%;
+}
+
+.ds-skeleton__button--block {
+  width: 100%;
+  display: block;
+}
+
+.ds-skeleton__input {
+  width: 160px;
+  height: 36px;
+  line-height: 36px;
+}
+
+.ds-skeleton__input--small {
+  height: 32px;
+}
+
+.ds-skeleton__input--large {
+  height: 44px;
+}
+
+.ds-skeleton__input--block {
+  width: 100%;
+  display: block;
+}
+
+.ds-skeleton__image {
+  width: 96px;
+  height: 96px;
+  line-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-skeleton__image svg {
+  fill: #94a3b8;
+  width: 48px;
+  height: 48px;
+}
+
+/* Pulse animation */
+.ds-skeleton--active .ds-skeleton__title,
+.ds-skeleton--active .ds-skeleton__paragraph > li,
+.ds-skeleton--active .ds-skeleton__avatar,
+.ds-skeleton--active .ds-skeleton__element {
+  animation: ds-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton--active .ds-skeleton__title,
+  .ds-skeleton--active .ds-skeleton__paragraph > li,
+  .ds-skeleton--active .ds-skeleton__avatar,
+  .ds-skeleton--active .ds-skeleton__element {
+    animation: none !important;
+  }
+}
+
 /* --- Component: Icon (Icon/Icon.css) --- */
 /**
  * Airdata Design System — Icon Component Styles
