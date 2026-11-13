@@ -264,9 +264,6 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
         if (existing.length !== 1 || existing[0].getPluginData('airdataScreenStatus') !== 'complete') throw Error('Partial/duplicate screen; preserve and review: ' + key);
         const root = existing[0] as FrameNode;
         reused.push(root.id);
-        if (!root.clipsContent) {
-          root.clipsContent = true;
-        }
         const contentWidth = width - 64;
 
         // In-place layout repair for existing frames (e.g. from previous runs)
@@ -343,7 +340,6 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
         continue;
       }
       const root = frame(scenario.title + ' / ' + width, width); created.push(root); page.appendChild(root);
-      root.clipsContent = true;
       root.setPluginData('airdataScreenKey', key); root.setPluginData('airdataScreenStatus', 'building');
       root.fills = [paint('Surface / Subtle', root)];
       for (const field of ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'] as const) spacing(root, field, 32);

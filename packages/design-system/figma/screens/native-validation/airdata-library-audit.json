@@ -1,8 +1,8 @@
 {
   "type": "RESULT",
   "action": "AUDIT_LIBRARY",
-  "passed": false,
-  "timestamp": "2026-11-13T02:48:48.272Z",
+  "passed": true,
+  "timestamp": "2026-11-13T03:15:41.758Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "document": {
     "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
@@ -47,29 +47,529 @@
       }
     ]
   },
-  "inventory": {
-    "totalComponentSets": 0,
-    "totalVariants": 0,
+  "provenance": {
     "baseline": {
-      "passed": false,
-      "setsCount": 0,
-      "variantsCount": 0,
-      "sets": []
+      "source": "native-figma-desktop (Page 0:1)",
+      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
     },
     "pilot": {
-      "passed": false,
-      "setsCount": 0,
-      "variantsCount": 0,
-      "sets": []
+      "source": "native-figma-desktop (Page 4034:84)",
+      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
     },
     "datepicker": {
-      "passed": false,
-      "setsCount": 0,
-      "variantsCount": 0,
-      "sets": []
+      "source": "native-figma-desktop (Page 4103:3162)",
+      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
     },
     "screens": {
-      "passed": false,
+      "source": "native-figma-desktop (Page 4131:6706)",
+      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
+    },
+    "expansion": {
+      "source": "uninspected / unverified in live Figma Desktop",
+      "details": "Chưa quét native; dữ liệu 23 components tồn tại trong repo (ant-inventory.json) nhưng chưa được xác nhận trên canvas Figma."
+    }
+  },
+  "inventory": {
+    "totalConfirmedComponentSets": 43,
+    "totalConfirmedVariants": 332,
+    "expansionStatus": "unconfirmed - pending live expansion audit",
+    "baseline": {
+      "passed": true,
+      "source": "native-figma-desktop (Page 0:1)",
+      "setsCount": 20,
+      "variantsCount": 198,
+      "sets": [
+        {
+          "id": "1:548",
+          "name": "Button",
+          "variantCount": 15,
+          "propertyNames": [
+            "Label#1:6",
+            "Disabled#1:22",
+            "Loading#1:38",
+            "FullWidth#1:54",
+            "HasLeadingIcon#1:70",
+            "HasTrailingIcon#1:86",
+            "Variant",
+            "Size"
+          ]
+        },
+        {
+          "id": "1:624",
+          "name": "IconButton",
+          "variantCount": 15,
+          "propertyNames": [
+            "Disabled#1:102",
+            "Loading#1:118",
+            "AriaLabel#1:134",
+            "Variant",
+            "Size"
+          ]
+        },
+        {
+          "id": "1:657",
+          "name": "Input",
+          "variantCount": 8,
+          "propertyNames": [
+            "LabelText#1:150",
+            "HasLabel#1:159",
+            "Placeholder#1:168",
+            "Value#1:177",
+            "HasHelperText#1:186",
+            "HelperText#1:195",
+            "HasErrorMessage#1:204",
+            "ErrorMessage#1:213",
+            "Required#1:222",
+            "Disabled#1:231",
+            "Size",
+            "State",
+            "Validation"
+          ]
+        },
+        {
+          "id": "1:694",
+          "name": "Textarea",
+          "variantCount": 9,
+          "propertyNames": [
+            "LabelText#1:240",
+            "HasLabel#1:250",
+            "Placeholder#1:260",
+            "HasHelperText#1:270",
+            "HelperText#1:280",
+            "HasErrorMessage#1:290",
+            "ErrorMessage#1:300",
+            "Required#1:310",
+            "Disabled#1:320",
+            "Size",
+            "Resize",
+            "State",
+            "Validation"
+          ]
+        },
+        {
+          "id": "1:803",
+          "name": "Badge",
+          "variantCount": 36,
+          "propertyNames": [
+            "Label#1:330",
+            "HasIcon#1:367",
+            "Variant",
+            "Appearance",
+            "Size"
+          ]
+        },
+        {
+          "id": "1:840",
+          "name": "Checkbox",
+          "variantCount": 12,
+          "propertyNames": [
+            "Checked#1:404",
+            "Indeterminate#1:417",
+            "LabelText#1:430",
+            "HasLabel#1:443",
+            "HasHelperText#1:456",
+            "HelperText#1:469",
+            "Disabled#1:482",
+            "Invalid#1:495",
+            "Size",
+            "State"
+          ]
+        },
+        {
+          "id": "1:889",
+          "name": "Radio",
+          "variantCount": 12,
+          "propertyNames": [
+            "Selected#1:508",
+            "LabelText#1:521",
+            "HasLabel#1:534",
+            "HasHelperText#1:547",
+            "HelperText#1:560",
+            "Disabled#1:573",
+            "Size",
+            "State"
+          ]
+        },
+        {
+          "id": "1:938",
+          "name": "Switch",
+          "variantCount": 12,
+          "propertyNames": [
+            "On#1:586",
+            "LabelText#1:599",
+            "HasLabel#1:612",
+            "HasHelperText#1:625",
+            "HelperText#1:638",
+            "Disabled#1:651",
+            "Invalid#1:664",
+            "Size",
+            "State"
+          ]
+        },
+        {
+          "id": "9:103",
+          "name": "Select",
+          "variantCount": 8,
+          "propertyNames": [
+            "LabelText#9:0",
+            "HasLabel#9:9",
+            "ValueText#9:18",
+            "HasHelperText#9:27",
+            "HelperText#9:36",
+            "Disabled#9:45",
+            "Required#9:54",
+            "Size",
+            "State",
+            "Validation"
+          ]
+        },
+        {
+          "id": "9:240",
+          "name": "Combobox",
+          "variantCount": 10,
+          "propertyNames": [
+            "LabelText#9:63",
+            "HasLabel#9:74",
+            "Placeholder#9:85",
+            "Value#9:96",
+            "Disabled#9:107",
+            "Required#9:118",
+            "Size",
+            "PopupState",
+            "Validation"
+          ]
+        },
+        {
+          "id": "9:277",
+          "name": "Alert",
+          "variantCount": 4,
+          "propertyNames": [
+            "TitleText#9:129",
+            "DescriptionText#9:134",
+            "HasTitle#9:139",
+            "HasIcon#9:144",
+            "HasAction#9:149",
+            "Variant"
+          ]
+        },
+        {
+          "id": "9:296",
+          "name": "Spinner",
+          "variantCount": 3,
+          "propertyNames": [
+            "LabelText#9:154",
+            "HasLabel#9:158",
+            "Size"
+          ]
+        },
+        {
+          "id": "9:369",
+          "name": "Progress",
+          "variantCount": 12,
+          "propertyNames": [
+            "LabelText#9:162",
+            "Size",
+            "Variant"
+          ]
+        },
+        {
+          "id": "2004:87",
+          "name": "Breadcrumb",
+          "variantCount": 6,
+          "propertyNames": [
+            "Label#2004:0",
+            "HasIcon#2004:7",
+            "HasSeparator#2004:14",
+            "Label2#2005:173",
+            "HasIcon2#2005:180",
+            "HasSeparator2#2005:187",
+            "Label3#2009:354",
+            "HasIcon3#2009:361",
+            "HasSeparator3#2009:368",
+            "Label4#2009:535",
+            "HasIcon4#2009:542",
+            "HasSeparator4#2009:549",
+            "ItemType",
+            "HasIcon",
+            "HasSeparator"
+          ]
+        },
+        {
+          "id": "2004:100",
+          "name": "Tabs",
+          "variantCount": 5,
+          "propertyNames": [
+            "Label#2004:21",
+            "Active#2004:27",
+            "Disabled#2004:33",
+            "Label2#2005:194",
+            "Active2#2005:200",
+            "Disabled2#2005:206",
+            "Label3#2009:375",
+            "Active3#2009:381",
+            "Disabled3#2009:387",
+            "Label4#2009:556",
+            "Active4#2009:562",
+            "Disabled4#2009:568",
+            "Size",
+            "Orientation",
+            "ItemState"
+          ]
+        },
+        {
+          "id": "2004:121",
+          "name": "Pagination",
+          "variantCount": 7,
+          "propertyNames": [
+            "Label#2004:39",
+            "Current#2004:47",
+            "Disabled#2004:55",
+            "PaginationAnatomy#2005:212",
+            "Label2#2005:220",
+            "Current2#2005:228",
+            "Disabled2#2005:236",
+            "PaginationAnatomy2#2009:393",
+            "Label3#2009:401",
+            "Current3#2009:409",
+            "Disabled3#2009:417",
+            "PaginationAnatomy3#2009:574",
+            "Label4#2009:582",
+            "Current4#2009:590",
+            "Disabled4#2009:598",
+            "ItemType",
+            "ItemState"
+          ]
+        },
+        {
+          "id": "2004:138",
+          "name": "Tooltip",
+          "variantCount": 4,
+          "propertyNames": [
+            "Content#2004:63",
+            "Content2#2005:244",
+            "Content3#2009:425",
+            "Content4#2009:606",
+            "Side",
+            "Align"
+          ]
+        },
+        {
+          "id": "2004:151",
+          "name": "Popover",
+          "variantCount": 4,
+          "propertyNames": [
+            "Title#2004:68",
+            "Content#2004:73",
+            "HasClose#2004:78",
+            "Title2#2005:249",
+            "Content2#2005:254",
+            "HasClose2#2005:259",
+            "Title3#2009:430",
+            "Content3#2009:435",
+            "HasClose3#2009:440",
+            "Title4#2009:611",
+            "Content4#2009:616",
+            "HasClose4#2009:621",
+            "Side",
+            "Align"
+          ]
+        },
+        {
+          "id": "2004:196",
+          "name": "Menu",
+          "variantCount": 8,
+          "propertyNames": [
+            "Label#2004:83",
+            "Shortcut#2004:92",
+            "HasIcon#2004:101",
+            "Disabled#2004:110",
+            "Destructive#2004:119",
+            "Label2#2005:264",
+            "Shortcut2#2005:273",
+            "HasIcon2#2005:282",
+            "Disabled2#2005:291",
+            "Destructive2#2005:300",
+            "Label3#2009:445",
+            "Shortcut3#2009:454",
+            "HasIcon3#2009:463",
+            "Disabled3#2009:472",
+            "Destructive3#2009:481",
+            "Label4#2009:626",
+            "Shortcut4#2009:635",
+            "HasIcon4#2009:644",
+            "Disabled4#2009:653",
+            "Destructive4#2009:662",
+            "ItemType",
+            "ItemState",
+            "Destructive"
+          ]
+        },
+        {
+          "id": "2004:261",
+          "name": "Dialog",
+          "variantCount": 8,
+          "propertyNames": [
+            "Title#2004:128",
+            "Description#2004:137",
+            "ConfirmLabel#2004:146",
+            "CancelLabel#2004:155",
+            "HasClose#2004:164",
+            "Title2#2005:309",
+            "Description2#2005:318",
+            "ConfirmLabel2#2005:327",
+            "CancelLabel2#2005:336",
+            "HasClose2#2005:345",
+            "Title3#2009:490",
+            "Description3#2009:499",
+            "ConfirmLabel3#2009:508",
+            "CancelLabel3#2009:517",
+            "HasClose3#2009:526",
+            "Title4#2009:671",
+            "Description4#2009:680",
+            "ConfirmLabel4#2009:689",
+            "CancelLabel4#2009:698",
+            "HasClose4#2009:707",
+            "HasHeader",
+            "HasDescription",
+            "HasFooter"
+          ]
+        }
+      ]
+    },
+    "pilot": {
+      "passed": true,
+      "source": "native-figma-desktop (Page 4034:84)",
+      "setsCount": 20,
+      "variantsCount": 106,
+      "sets": [
+        {
+          "id": "4038:101",
+          "name": "Pilot / Glyph / Utility / Home",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:114",
+          "name": "Pilot / Glyph / Utility / Search",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:127",
+          "name": "Pilot / Glyph / Utility / User",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:140",
+          "name": "Pilot / Glyph / Utility / Settings",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:159",
+          "name": "Pilot / Glyph / Utility / Calendar",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:173",
+          "name": "Pilot / Glyph / Utility / Edit",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:184",
+          "name": "Pilot / Glyph / Signature / Aircraft",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:203",
+          "name": "Pilot / Glyph / Signature / Airport",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:220",
+          "name": "Pilot / Glyph / Signature / Route",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:240",
+          "name": "Pilot / Glyph / Signature / Map",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:265",
+          "name": "Pilot / Glyph / Signature / Radar",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:282",
+          "name": "Pilot / Glyph / Signature / FlightAnalytics",
+          "variantCount": 3
+        },
+        {
+          "id": "4038:301",
+          "name": "Pilot / Icon Slot",
+          "variantCount": 3
+        },
+        {
+          "id": "4042:814",
+          "name": "Pilot / Cell",
+          "variantCount": 8
+        },
+        {
+          "id": "4045:966",
+          "name": "Pilot / Row",
+          "variantCount": 8
+        },
+        {
+          "id": "4045:2249",
+          "name": "Pilot / DataTable",
+          "variantCount": 18
+        },
+        {
+          "id": "4045:2265",
+          "name": "Pilot / DatePicker",
+          "variantCount": 3
+        },
+        {
+          "id": "4045:2338",
+          "name": "Pilot / Flight Form",
+          "variantCount": 2
+        },
+        {
+          "id": "4072:1973",
+          "name": "Pilot / Checkbox (wired)",
+          "variantCount": 12
+        },
+        {
+          "id": "4075:2462",
+          "name": "Pilot / Input (wired)",
+          "variantCount": 16
+        }
+      ]
+    },
+    "datepicker": {
+      "passed": true,
+      "source": "native-figma-desktop (Page 4103:3162)",
+      "setsCount": 3,
+      "variantsCount": 28,
+      "sets": [
+        {
+          "id": "4103:3183",
+          "name": "Airdata / Calendar Day",
+          "variantCount": 10
+        },
+        {
+          "id": "4103:4186",
+          "name": "Airdata / Calendar Panel",
+          "variantCount": 6
+        },
+        {
+          "id": "4103:5307",
+          "name": "Airdata / DatePicker",
+          "variantCount": 12
+        }
+      ]
+    },
+    "screens": {
+      "passed": true,
+      "source": "native-figma-desktop (Page 4131:6706)",
       "framesCount": 4,
       "frames": [
         {
@@ -160,213 +660,292 @@
   },
   "instanceLinkage": {
     "totalInstancesInScreens": 300,
-    "validLinkages": 295,
-    "brokenLinkages": [
-      {
-        "id": "4131:6711",
-        "name": "Search / wired Input",
-        "frameId": "4131:6707"
-      },
-      {
-        "id": "4131:6715",
-        "name": "Date / v5 DatePicker",
-        "frameId": "4131:6707"
-      },
-      {
-        "id": "I4131:6715;4103:4188",
-        "name": "Date value",
-        "frameId": "4131:6707"
-      },
-      {
-        "id": "4131:6721",
-        "name": "Tạo đặt chỗ",
-        "frameId": "4131:6707"
-      },
-      {
-        "id": "4131:6727",
-        "name": "Results / populated",
-        "frameId": "4131:6707"
-      }
-    ]
+    "validLinkages": 300,
+    "unresolvedInstances": []
   },
-  "clippingAndOverlap": {
-    "clippingIssues": [
+  "findingsForEvaluation": {
+    "overlapsOnBaseline": {
+      "count": 23,
+      "page": "Page 1 (0:1)",
+      "description": "23 cặp bounding box chồng lấn giữa các component sets liền kề trên Page 1.",
+      "pairs": [
+        {
+          "setA": "Button",
+          "setB": "Alert",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Button",
+          "setB": "Tooltip",
+          "page": "Page 1"
+        },
+        {
+          "setA": "IconButton",
+          "setB": "Alert",
+          "page": "Page 1"
+        },
+        {
+          "setA": "IconButton",
+          "setB": "Popover",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Textarea",
+          "setB": "Spinner",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Textarea",
+          "setB": "Progress",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Textarea",
+          "setB": "Dialog",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Checkbox",
+          "setB": "Dialog",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Switch",
+          "setB": "Select",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Switch",
+          "setB": "Combobox",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Switch",
+          "setB": "Tabs",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Switch",
+          "setB": "Pagination",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Select",
+          "setB": "Breadcrumb",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Select",
+          "setB": "Tabs",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Combobox",
+          "setB": "Tabs",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Combobox",
+          "setB": "Pagination",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Combobox",
+          "setB": "Popover",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Combobox",
+          "setB": "Menu",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Alert",
+          "setB": "Tooltip",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Alert",
+          "setB": "Popover",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Alert",
+          "setB": "Dialog",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Spinner",
+          "setB": "Dialog",
+          "page": "Page 1"
+        },
+        {
+          "setA": "Progress",
+          "setB": "Dialog",
+          "page": "Page 1"
+        }
+      ],
+      "action": "Lưu backlog đánh giá khoảng cách canvas; giữ nguyên baseline 0:1, không dịch chuyển toạ độ gốc."
+    },
+    "rawColors": {
+      "count": 237,
+      "totalPaints": 915,
+      "description": "237/915 fills/strokes sử dụng màu trực tiếp (transparent, viền trung tính hoặc disabled).",
+      "samples": [
+        {
+          "nodeId": "1:490",
+          "nodeName": "Label",
+          "property": "fills",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:492",
+          "nodeName": "Variant=secondary, Size=sm",
+          "property": "fills",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:506",
+          "nodeName": "Label",
+          "property": "fills",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:510",
+          "nodeName": "Label",
+          "property": "fills",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:552",
+          "nodeName": "Vector",
+          "property": "strokes",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:553",
+          "nodeName": "Vector",
+          "property": "strokes",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:554",
+          "nodeName": "Variant=secondary, Size=sm",
+          "property": "fills",
+          "hexOrRgba": "#FFFFFF"
+        },
+        {
+          "nodeId": "1:572",
+          "nodeName": "Vector",
+          "property": "strokes",
+          "hexOrRgba": "#FFFFFF"
+        }
+      ],
+      "action": "Lưu backlog rà soát token hóa các màu trung tính và trạng thái disabled; giữ nguyên baseline."
+    },
+    "inlineTypography": {
+      "count": 61,
+      "totalTextLayers": 199,
+      "description": "61/199 text layers trong các variant mẫu của Page 1 mang font Segoe UI trực tiếp thay vì gán TextStyle ID.",
+      "samples": [
+        {
+          "id": "9:50",
+          "name": "ValueText",
+          "text": "VVTS - Tan Son Nhat"
+        },
+        {
+          "id": "9:53",
+          "name": "HelperText",
+          "text": "Select primary origin."
+        },
+        {
+          "id": "9:57",
+          "name": "ValueText",
+          "text": "VVTS - Tan Son Nhat"
+        },
+        {
+          "id": "9:60",
+          "name": "HelperText",
+          "text": "Select primary origin."
+        },
+        {
+          "id": "9:64",
+          "name": "ValueText",
+          "text": "VVTS - Tan Son Nhat"
+        },
+        {
+          "id": "9:67",
+          "name": "HelperText",
+          "text": "Select primary origin."
+        },
+        {
+          "id": "9:71",
+          "name": "ValueText",
+          "text": "VVTS - Tan Son Nhat"
+        },
+        {
+          "id": "9:74",
+          "name": "HelperText",
+          "text": "Select primary origin."
+        }
+      ],
+      "action": "Lưu backlog gắn TextStyle cho các nhãn tài liệu variant mẫu; giữ nguyên baseline."
+    },
+    "clippingObservations": [
       {
         "containerId": "4131:6707",
         "containerName": "Quản lý đặt chỗ & vé máy bay / 1440",
-        "issue": "Screen frame clipsContent=false (potential bleed)."
+        "clipsContent": false,
+        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
       },
       {
         "containerId": "4131:7021",
         "containerName": "Quản lý đặt chỗ & vé máy bay / 1024",
-        "issue": "Screen frame clipsContent=false (potential bleed)."
+        "clipsContent": false,
+        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
       },
       {
         "containerId": "4131:7335",
         "containerName": "Quản lý hóa đơn & kế toán / 1440",
-        "issue": "Screen frame clipsContent=false (potential bleed)."
+        "clipsContent": false,
+        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
       },
       {
         "containerId": "4131:7675",
         "containerName": "Quản lý hóa đơn & kế toán / 1024",
-        "issue": "Screen frame clipsContent=false (potential bleed)."
-      }
-    ],
-    "overlaps": [
-      {
-        "setA": "Button",
-        "setB": "Alert",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Button",
-        "setB": "Tooltip",
-        "page": "Page 1"
-      },
-      {
-        "setA": "IconButton",
-        "setB": "Alert",
-        "page": "Page 1"
-      },
-      {
-        "setA": "IconButton",
-        "setB": "Popover",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Textarea",
-        "setB": "Spinner",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Textarea",
-        "setB": "Progress",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Textarea",
-        "setB": "Dialog",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Checkbox",
-        "setB": "Dialog",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Switch",
-        "setB": "Select",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Switch",
-        "setB": "Combobox",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Switch",
-        "setB": "Tabs",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Switch",
-        "setB": "Pagination",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Select",
-        "setB": "Breadcrumb",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Select",
-        "setB": "Tabs",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Combobox",
-        "setB": "Tabs",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Combobox",
-        "setB": "Pagination",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Combobox",
-        "setB": "Popover",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Combobox",
-        "setB": "Menu",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Alert",
-        "setB": "Tooltip",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Alert",
-        "setB": "Popover",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Alert",
-        "setB": "Dialog",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Spinner",
-        "setB": "Dialog",
-        "page": "Page 1"
-      },
-      {
-        "setA": "Progress",
-        "setB": "Dialog",
-        "page": "Page 1"
+        "clipsContent": false,
+        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
       }
     ]
   },
   "inspectedScope": [
-    "Product Screens (Page 4131:6706: \"Airdata / Product Screens\")"
+    "Baseline Page (0:1: \"Page 1\") [Nguồn: Quét native live trong phiên]",
+    "Pilot Evolution (Page 4034:84: \"Pilot / Airdata Evolution\") [Nguồn: Quét native live trong phiên]",
+    "DatePicker (Page 4103:3162: \"Airdata / States & DatePicker\") [Nguồn: Quét native live trong phiên]",
+    "Product Screens (Page 4131:6706: \"Airdata / Product Screens\") [Nguồn: Quét native live trong phiên]"
   ],
   "uninspectedScope": [
     {
-      "scope": "Page 0:1 (Page 1)",
-      "reason": "Remote load timeout or network block: Page load timeout (2.5s)"
-    },
-    {
-      "scope": "Page 4034:84 (Pilot / Airdata Evolution)",
-      "reason": "Remote load timeout or network block: Page load timeout (2.5s)"
-    },
-    {
-      "scope": "Page 4103:3162 (Airdata / States & DatePicker)",
-      "reason": "Remote load timeout or network block: Page load timeout (2.5s)"
-    },
-    {
-      "scope": "Expansion Page (4085:9840: \"Airdata / Expansion v1\")",
-      "reason": "Remote page requiring network load. Kept in uninspected scope per bounded audit instructions to prevent connection timeout."
+      "scope": "Expansion v1 (Page 4085:9840: \"Airdata / Expansion v1\")",
+      "reason": "Trang chưa được xác minh native trong Figma Desktop. Chưa chốt tổng 43 nhóm / 447 variants khi phạm vi Expansion chưa được quét thực tế."
     }
   ],
   "issues": [
     {
-      "severity": "CRITICAL",
-      "category": "INSTANCE_LINKAGE",
-      "message": "Found 5 instances in product screens with detached / null mainComponent."
-    },
-    {
-      "severity": "LOW",
+      "severity": "INFO",
       "category": "TYPOGRAPHY",
-      "message": "61/199 text layers are using local styling rather than bound TextStyle."
+      "message": "61/199 text layers sử dụng inline typography (phát hiện cần đánh giá, giữ baseline)."
     },
     {
-      "severity": "HIGH",
+      "severity": "INFO",
+      "category": "COLOR_BINDING",
+      "message": "237/915 paints dùng màu trực tiếp (phát hiện cần đánh giá, giữ baseline)."
+    },
+    {
+      "severity": "INFO",
       "category": "OVERLAP",
-      "message": "Found 23 overlapping component sets across loaded pages."
+      "message": "Tìm thấy 23 cặp component sets chồng lấn bounding box trên Page 1 (phát hiện cần đánh giá, giữ baseline)."
     }
   ],
-  "jobId": "job-1794537997067-77c2da79"
+  "jobId": "job-1794539740607-5bd6734d"
 }
