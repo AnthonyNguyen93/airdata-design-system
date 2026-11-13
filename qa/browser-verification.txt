@@ -38,7 +38,7 @@ Testing pagination navigation and auto-reset on multipage fixture...
 Capturing Booking Screen @ 1440px (exact canvas frame 1440x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (73.8 KB)
 Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.1 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.2 KB)
 Generating Booking Side-by-Side Comparisons (Figma vs React)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
@@ -234,8 +234,70 @@ Testing InputNumber Component (Figma 4085:10587, 24 variants)...
   [PASS] InputNumber configuration conflict: max boundary 1.08 strictly preserved (never 1.1; actual: 1.08)
   [PASS] Disabled InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks
   [PASS] ReadOnly InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks
-Testing Narrow Container (340px) bounding box overflow and text wrapping...
-  [PASS] All 8 components found in 340px narrow container test box
+Testing Collapse Component (Figma 4085:10231, 24 variants)...
+  [PASS] Collapse controlled component rendered in showcase
+  [PASS] Collapse header uses semantic HTML <button>
+  [PASS] Open Collapse item has aria-expanded="true"
+  [PASS] Collapse header aria-controls properly links to panel ID
+  [PASS] Open Collapse panel is not hidden
+  [PASS] Closed Collapse item has aria-expanded="false"
+  [PASS] Closed Collapse panel has hidden attribute (not focusable)
+  [PASS] Disabled Collapse item header button has disabled attribute
+  [PASS] Clicking closed Collapse header toggled aria-expanded to "true" and revealed panel
+  [PASS] Collapse activeKeys state updated to include "p2"
+  [PASS] Keyboard Enter toggled panel 1 closed with aria-expanded="false" and hidden attribute
+  [PASS] Controlled Collapse synced to "p1,p2" from external button click (actual: "p1,p2")
+  [PASS] Accordion mode allows only 1 open panel (panel 1 closed when panel 2 opened)
+  [PASS] Borderless Collapse has .ds-collapse--borderless class
+Testing Drawer Component (Figma 4085:10460, 2 variants)...
+  [PASS] Drawer starts closed and destroyed/unmounted from DOM
+  [PASS] Body scroll is not locked when Drawer is closed
+  [PASS] Drawer opened and rendered into Portal
+  [PASS] Drawer mask backdrop rendered
+  [PASS] Drawer has placement class .ds-drawer--right
+  [PASS] Drawer has role="dialog"
+  [PASS] Drawer has aria-modal="true"
+  [PASS] Drawer title verified
+  [PASS] useBodyScrollLock locked body scrolling while Drawer is open
+  [PASS] Drawer close button has accessible aria-label="Đóng"
+Capturing Drawer open screenshot...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\drawer-open.png (221.8 KB)
+  [PASS] Drawer open screenshot captured (221.8 KB)
+  [PASS] Escape key closed Drawer and unmounted from DOM
+  [PASS] Drawer onClose callback fired on Escape (count = 1)
+  [PASS] DOM focus restored to trigger button id "btn-open-drawer-right" (actual: "btn-open-drawer-right")
+  [PASS] Body scroll lock cleanly restored after Drawer closed
+  [PASS] Drawer supports placement="left" with .ds-drawer--left
+  [PASS] Drawer Confirm action button fired onConfirm callback (count = 1)
+Testing Steps Component (Figma 4085:11552, 6 variants)...
+  [PASS] Steps component rendered in showcase
+  [PASS] Steps uses semantic ordered list <ol> for sequential workflow
+  [PASS] Step 0 is finished with .ds-steps__item--finish
+  [PASS] Step 0 includes non-color accessible status text "(Đã hoàn tất)"
+  [PASS] Step 1 is active with .ds-steps__item--process
+  [PASS] Active Step has aria-current="step"
+  [PASS] Step 1 includes accessible status text "(Đang xử lý)"
+  [PASS] Step 2 is pending with .ds-steps__item--wait
+  [PASS] Steps advanced to index 2 via control button
+  [PASS] Step 2 now has process status and aria-current="step"
+  [PASS] Steps error variant has .ds-steps__item--error
+  [PASS] Steps error variant includes accessible "(Lỗi)" status text
+  [PASS] Steps supports vertical direction with .ds-steps--vertical
+  [PASS] Steps supports small size with .ds-steps--sm
+Testing Result Component (Figma 4085:10956, 6 variants)...
+  [PASS] Result component rendered in showcase
+  [PASS] Result starts with status="success" (.ds-result--success)
+  [PASS] Result semantic h2 title verified
+  [PASS] Result subtitle verified
+  [PASS] Result actions extra block verified
+  [PASS] Result children content details block verified
+  [PASS] Result dynamically switches to status="error" (.ds-result--error)
+  [PASS] Result error title updated correctly
+  [PASS] Result switches to status="warning" (.ds-result--warning)
+  [PASS] Result action button clicked and counter updated to 1
+  [PASS] Result 404 code variant displays 404 numerical graphic with .ds-result--404
+Testing Narrow Container (340px) bounding box overflow and text wrapping across all 12 expansion components...
+  [PASS] All 12 components found in 340px narrow container test box
   [PASS] Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
@@ -244,15 +306,19 @@ Testing Narrow Container (340px) bounding box overflow and text wrapping...
   [PASS] Narrow Tag (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Segmented (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow InputNumber (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Collapse (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Drawer trigger (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Steps (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Result (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
 Capturing Library Showcase screenshot @ 1440px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (548.5 KB)
-  [PASS] Library Showcase @ 1440px captured (548.5 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (910.9 KB)
+  [PASS] Library Showcase @ 1440px captured (910.9 KB)
 Capturing Library Showcase screenshot @ 1024px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (565.9 KB)
-  [PASS] Library Showcase @ 1024px captured (565.9 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (1127.7 KB)
+  [PASS] Library Showcase @ 1024px captured (1127.7 KB)
 
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 177/177 tests successful (100%)
+ VERIFICATION PASSED: 237/237 tests successful (100%)
 ===============================================================

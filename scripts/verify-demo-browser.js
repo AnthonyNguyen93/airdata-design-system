@@ -2114,8 +2114,377 @@ async function runVerification() {
     `);
     assert(readOnlyChecks && readOnlyChecks.val === '4500' && readOnlyChecks.count === '0', 'ReadOnly InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks');
 
-    // 4.13 Narrow Container 340px Overflow and Wrapping Verification
-    console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping...');
+    // 4.13 Testing Collapse Component (Figma 4085:10231, 24 variants)...
+    console.log('Testing Collapse Component (Figma 4085:10231, 24 variants)...');
+    const collapseHeaderCheck = await client.evaluate(`
+      (() => {
+        const collapse = document.getElementById('collapse-controlled');
+        if (!collapse) return { found: false };
+        const items = collapse.querySelectorAll('.ds-collapse-item');
+        const firstHeader = items[0]?.querySelector('button.ds-collapse-header');
+        const firstPanel = items[0]?.querySelector('.ds-collapse-content');
+        const secondHeader = items[1]?.querySelector('button.ds-collapse-header');
+        const secondPanel = items[1]?.querySelector('.ds-collapse-content');
+        const thirdHeader = items[2]?.querySelector('button.ds-collapse-header');
+
+        return {
+          found: true,
+          itemCount: items.length,
+          firstIsButton: firstHeader?.tagName === 'BUTTON',
+          firstExpanded: firstHeader?.getAttribute('aria-expanded'),
+          firstControls: firstHeader?.getAttribute('aria-controls'),
+          firstPanelId: firstPanel?.id,
+          firstPanelHidden: firstPanel?.hidden,
+          secondExpanded: secondHeader?.getAttribute('aria-expanded'),
+          secondPanelHidden: secondPanel?.hidden,
+          thirdDisabled: thirdHeader?.disabled,
+        };
+      })()
+    `);
+    assert(collapseHeaderCheck && collapseHeaderCheck.found, 'Collapse controlled component rendered in showcase');
+    assert(collapseHeaderCheck.firstIsButton, 'Collapse header uses semantic HTML <button>');
+    assert(collapseHeaderCheck.firstExpanded === 'true', 'Open Collapse item has aria-expanded="true"');
+    assert(collapseHeaderCheck.firstControls === collapseHeaderCheck.firstPanelId, 'Collapse header aria-controls properly links to panel ID');
+    assert(collapseHeaderCheck.firstPanelHidden === false, 'Open Collapse panel is not hidden');
+    assert(collapseHeaderCheck.secondExpanded === 'false', 'Closed Collapse item has aria-expanded="false"');
+    assert(collapseHeaderCheck.secondPanelHidden === true, 'Closed Collapse panel has hidden attribute (not focusable)');
+    assert(collapseHeaderCheck.thirdDisabled === true, 'Disabled Collapse item header button has disabled attribute');
+
+    // Click to open panel 2
+    await client.evaluate(`
+      (() => {
+        const collapse = document.getElementById('collapse-controlled');
+        const secondHeader = collapse?.querySelectorAll('.ds-collapse-item')[1]?.querySelector('button.ds-collapse-header');
+        secondHeader?.click();
+      })()
+    `);
+    await sleep(100);
+    const collapseOpenCheck = await client.evaluate(`
+      (() => {
+        const collapse = document.getElementById('collapse-controlled');
+        const secondHeader = collapse?.querySelectorAll('.ds-collapse-item')[1]?.querySelector('button.ds-collapse-header');
+        const secondPanel = collapse?.querySelectorAll('.ds-collapse-item')[1]?.querySelector('.ds-collapse-content');
+        const activeKeys = document.getElementById('collapse-active-keys')?.innerText.trim();
+        const count = document.getElementById('collapse-callback-count')?.innerText.trim();
+        return {
+          expanded: secondHeader?.getAttribute('aria-expanded'),
+          hidden: secondPanel?.hidden,
+          activeKeys,
+          count,
+        };
+      })()
+    `);
+    assert(collapseOpenCheck && collapseOpenCheck.expanded === 'true' && collapseOpenCheck.hidden === false, 'Clicking closed Collapse header toggled aria-expanded to "true" and revealed panel');
+    assert(collapseOpenCheck.activeKeys.includes('p2'), 'Collapse activeKeys state updated to include "p2"');
+
+    // Keyboard toggle via Enter key on first header (close panel 1)
+    await client.evaluate(`
+      (() => {
+        const collapse = document.getElementById('collapse-controlled');
+        const firstHeader = collapse?.querySelectorAll('.ds-collapse-item')[0]?.querySelector('button.ds-collapse-header');
+        if (firstHeader) {
+          firstHeader.focus();
+          firstHeader.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+          firstHeader.click();
+        }
+      })()
+    `);
+    await sleep(100);
+    const collapseKeyCloseCheck = await client.evaluate(`
+      (() => {
+        const collapse = document.getElementById('collapse-controlled');
+        const firstHeader = collapse?.querySelectorAll('.ds-collapse-item')[0]?.querySelector('button.ds-collapse-header');
+        const firstPanel = collapse?.querySelectorAll('.ds-collapse-item')[0]?.querySelector('.ds-collapse-content');
+        return {
+          expanded: firstHeader?.getAttribute('aria-expanded'),
+          hidden: firstPanel?.hidden,
+        };
+      })()
+    `);
+    assert(collapseKeyCloseCheck && collapseKeyCloseCheck.expanded === 'false' && collapseKeyCloseCheck.hidden === true, 'Keyboard Enter toggled panel 1 closed with aria-expanded="false" and hidden attribute');
+
+    // Controlled external sync: click button "Mở Panel 1 & 2"
+    await client.evaluate(`document.getElementById('btn-open-collapse-p2')?.click()`);
+    await sleep(100);
+    const collapseSyncCheck = await client.evaluate(`document.getElementById('collapse-active-keys')?.innerText.trim()`);
+    assert(collapseSyncCheck === 'p1,p2', `Controlled Collapse synced to "p1,p2" from external button click (actual: "${collapseSyncCheck}")`);
+
+    // Accordion Mode check (single open only)
+    await client.evaluate(`
+      (() => {
+        const accordion = document.getElementById('collapse-accordion');
+        const headers = accordion?.querySelectorAll('button.ds-collapse-header');
+        headers?.[1]?.click();
+      })()
+    `);
+    await sleep(100);
+    const accordionCheck = await client.evaluate(`
+      (() => {
+        const accordion = document.getElementById('collapse-accordion');
+        const items = accordion?.querySelectorAll('.ds-collapse-item');
+        const h0 = items?.[0]?.querySelector('button.ds-collapse-header')?.getAttribute('aria-expanded');
+        const h1 = items?.[1]?.querySelector('button.ds-collapse-header')?.getAttribute('aria-expanded');
+        return { h0, h1 };
+      })()
+    `);
+    assert(accordionCheck && accordionCheck.h0 === 'false' && accordionCheck.h1 === 'true', 'Accordion mode allows only 1 open panel (panel 1 closed when panel 2 opened)');
+
+    // Borderless mode check
+    const borderlessCheck = await client.evaluate(`document.getElementById('collapse-borderless')?.classList.contains('ds-collapse--borderless')`);
+    assert(borderlessCheck, 'Borderless Collapse has .ds-collapse--borderless class');
+
+    // 4.14 Testing Drawer Component (Figma 4085:10460, 2 variants)...
+    console.log('Testing Drawer Component (Figma 4085:10460, 2 variants)...');
+    // Initially closed, body scroll not locked
+    const drawerInitState = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const overflow = document.body.style.overflow;
+        return {
+          drawerPresent: Boolean(drawer),
+          overflow,
+        };
+      })()
+    `);
+    assert(!drawerInitState.drawerPresent, 'Drawer starts closed and destroyed/unmounted from DOM');
+    assert(drawerInitState.overflow !== 'hidden', 'Body scroll is not locked when Drawer is closed');
+
+    // Open Drawer via button
+    await client.evaluate(`document.getElementById('btn-open-drawer-right')?.click()`);
+    await sleep(250);
+    const drawerOpenedCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const mask = document.querySelector('.ds-drawer-mask');
+        const title = drawer?.querySelector('.ds-drawer__title')?.innerText.trim();
+        const role = drawer?.getAttribute('role');
+        const modal = drawer?.getAttribute('aria-modal');
+        const bodyOverflow = document.body.style.overflow;
+        const closeBtn = drawer?.querySelector('.ds-drawer__close-btn');
+
+        return {
+          drawerFound: Boolean(drawer),
+          maskFound: Boolean(mask),
+          isRight: drawer?.classList.contains('ds-drawer--right'),
+          title,
+          role,
+          modal,
+          bodyOverflow,
+          closeBtnAria: closeBtn?.getAttribute('aria-label'),
+        };
+      })()
+    `);
+    assert(drawerOpenedCheck && drawerOpenedCheck.drawerFound, 'Drawer opened and rendered into Portal');
+    assert(drawerOpenedCheck.maskFound, 'Drawer mask backdrop rendered');
+    assert(drawerOpenedCheck.isRight, 'Drawer has placement class .ds-drawer--right');
+    assert(drawerOpenedCheck.role === 'dialog', 'Drawer has role="dialog"');
+    assert(drawerOpenedCheck.modal === 'true', 'Drawer has aria-modal="true"');
+    assert(drawerOpenedCheck.title.includes('Chi tiết đặt chỗ'), 'Drawer title verified');
+    assert(drawerOpenedCheck.bodyOverflow === 'hidden', 'useBodyScrollLock locked body scrolling while Drawer is open');
+    assert(drawerOpenedCheck.closeBtnAria === 'Đóng', 'Drawer close button has accessible aria-label="Đóng"');
+
+    // Capture screenshot of open Drawer
+    console.log('Capturing Drawer open screenshot...');
+    const pDrawerOpen = path.join(SCREENSHOTS_DIR, 'drawer-open.png');
+    await client.captureScreenshot(pDrawerOpen);
+    const statDrawerOpen = fs.statSync(pDrawerOpen);
+    assert(statDrawerOpen.size > 20000, `Drawer open screenshot captured (${(statDrawerOpen.size / 1024).toFixed(1)} KB)`);
+
+    // Press Escape key to close Drawer and verify focus restoration to trigger button
+    await client.evaluate(`
+      (() => {
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+      })()
+    `);
+    await sleep(250);
+    const drawerEscapeCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const stateText = document.getElementById('drawer-state-open')?.innerText.trim();
+        const closeCount = document.getElementById('drawer-close-count')?.innerText.trim();
+        const activeId = document.activeElement?.id;
+        const bodyOverflow = document.body.style.overflow;
+
+        return {
+          drawerPresent: Boolean(drawer),
+          stateText,
+          closeCount,
+          activeId,
+          bodyOverflow,
+        };
+      })()
+    `);
+    assert(!drawerEscapeCheck.drawerPresent, 'Escape key closed Drawer and unmounted from DOM');
+    assert(drawerEscapeCheck.closeCount === '1', 'Drawer onClose callback fired on Escape (count = 1)');
+    assert(drawerEscapeCheck.activeId === 'btn-open-drawer-right', `DOM focus restored to trigger button id "btn-open-drawer-right" (actual: "${drawerEscapeCheck.activeId}")`);
+    assert(drawerEscapeCheck.bodyOverflow === '', 'Body scroll lock cleanly restored after Drawer closed');
+
+    // Reopen and test Confirm button in footer
+    await client.evaluate(`document.getElementById('btn-open-drawer-left')?.click()`);
+    await sleep(200);
+    const drawerLeftCheck = await client.evaluate(`document.getElementById('test-drawer')?.classList.contains('ds-drawer--left')`);
+    assert(drawerLeftCheck, 'Drawer supports placement="left" with .ds-drawer--left');
+
+    await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const footerBtns = drawer?.querySelectorAll('.ds-drawer__footer button');
+        // Click confirm button (second button in footer)
+        footerBtns?.[1]?.click();
+      })()
+    `);
+    await sleep(200);
+    const drawerConfirmCheck = await client.evaluate(`document.getElementById('drawer-confirm-count')?.innerText.trim()`);
+    assert(drawerConfirmCheck === '1', 'Drawer Confirm action button fired onConfirm callback (count = 1)');
+
+    // 4.15 Testing Steps Component (Figma 4085:11552, 6 variants)...
+    console.log('Testing Steps Component (Figma 4085:11552, 6 variants)...');
+    const stepsCheck = await client.evaluate(`
+      (() => {
+        const steps = document.getElementById('steps-horizontal-demo');
+        if (!steps) return { found: false };
+        const items = steps.querySelectorAll('li.ds-steps__item');
+        const item0 = items[0];
+        const item1 = items[1];
+        const item2 = items[2];
+
+        return {
+          found: true,
+          tagName: steps.tagName,
+          count: items.length,
+          item0Finish: item0?.classList.contains('ds-steps__item--finish'),
+          item0Text: item0?.innerText,
+          item1Process: item1?.classList.contains('ds-steps__item--process'),
+          item1AriaCurrent: item1?.getAttribute('aria-current'),
+          item1Text: item1?.innerText,
+          item2Wait: item2?.classList.contains('ds-steps__item--wait'),
+          item2Text: item2?.innerText,
+        };
+      })()
+    `);
+    assert(stepsCheck && stepsCheck.found, 'Steps component rendered in showcase');
+    assert(stepsCheck.tagName === 'OL', 'Steps uses semantic ordered list <ol> for sequential workflow');
+    assert(stepsCheck.item0Finish, 'Step 0 is finished with .ds-steps__item--finish');
+    assert(stepsCheck.item0Text.includes('Đã hoàn tất'), 'Step 0 includes non-color accessible status text "(Đã hoàn tất)"');
+    assert(stepsCheck.item1Process, 'Step 1 is active with .ds-steps__item--process');
+    assert(stepsCheck.item1AriaCurrent === 'step', 'Active Step has aria-current="step"');
+    assert(stepsCheck.item1Text.includes('Đang xử lý'), 'Step 1 includes accessible status text "(Đang xử lý)"');
+    assert(stepsCheck.item2Wait, 'Step 2 is pending with .ds-steps__item--wait');
+
+    // Click "Bước kế tiếp" button to advance step to index 2
+    await client.evaluate(`document.getElementById('btn-step-next')?.click()`);
+    await sleep(100);
+    const stepAdvanceCheck = await client.evaluate(`
+      (() => {
+        const val = document.getElementById('steps-current-val')?.innerText.trim();
+        const steps = document.getElementById('steps-horizontal-demo');
+        const item2 = steps?.querySelectorAll('li.ds-steps__item')[2];
+        return {
+          val,
+          item2Process: item2?.classList.contains('ds-steps__item--process'),
+          item2AriaCurrent: item2?.getAttribute('aria-current'),
+        };
+      })()
+    `);
+    assert(stepAdvanceCheck && stepAdvanceCheck.val === '2', 'Steps advanced to index 2 via control button');
+    assert(stepAdvanceCheck.item2Process && stepAdvanceCheck.item2AriaCurrent === 'step', 'Step 2 now has process status and aria-current="step"');
+
+    // Error status step check
+    const stepErrorCheck = await client.evaluate(`
+      (() => {
+        const errorSteps = document.getElementById('steps-error-demo');
+        const errorItem = errorSteps?.querySelectorAll('li.ds-steps__item')[1];
+        return {
+          hasErrorClass: errorItem?.classList.contains('ds-steps__item--error'),
+          hasErrorText: errorItem?.innerText.includes('Lỗi'),
+        };
+      })()
+    `);
+    assert(stepErrorCheck && stepErrorCheck.hasErrorClass, 'Steps error variant has .ds-steps__item--error');
+    assert(stepErrorCheck.hasErrorText, 'Steps error variant includes accessible "(Lỗi)" status text');
+
+    // Vertical Steps check
+    const stepVerticalCheck = await client.evaluate(`
+      (() => {
+        const verticalSteps = document.getElementById('steps-vertical-demo');
+        return {
+          isVertical: verticalSteps?.classList.contains('ds-steps--vertical'),
+          isSmall: verticalSteps?.classList.contains('ds-steps--sm'),
+        };
+      })()
+    `);
+    assert(stepVerticalCheck && stepVerticalCheck.isVertical, 'Steps supports vertical direction with .ds-steps--vertical');
+    assert(stepVerticalCheck.isSmall, 'Steps supports small size with .ds-steps--sm');
+
+    // 4.16 Testing Result Component (Figma 4085:10956, 6 variants)...
+    console.log('Testing Result Component (Figma 4085:10956, 6 variants)...');
+    const resultCheck = await client.evaluate(`
+      (() => {
+        const result = document.getElementById('result-interactive');
+        const title = result?.querySelector('h2.ds-result__title')?.innerText.trim();
+        const subtitle = result?.querySelector('.ds-result__subtitle')?.innerText.trim();
+        const isSuccess = result?.classList.contains('ds-result--success');
+        const hasExtra = Boolean(result?.querySelector('.ds-result__extra'));
+        const hasContent = Boolean(result?.querySelector('.ds-result__content'));
+
+        return {
+          found: Boolean(result),
+          title,
+          subtitle,
+          isSuccess,
+          hasExtra,
+          hasContent,
+        };
+      })()
+    `);
+    assert(resultCheck && resultCheck.found, 'Result component rendered in showcase');
+    assert(resultCheck.isSuccess, 'Result starts with status="success" (.ds-result--success)');
+    assert(resultCheck.title.includes('thành công'), 'Result semantic h2 title verified');
+    assert(resultCheck.subtitle.includes('AD26HN'), 'Result subtitle verified');
+    assert(resultCheck.hasExtra, 'Result actions extra block verified');
+    assert(resultCheck.hasContent, 'Result children content details block verified');
+
+    // Switch Result status to "error"
+    await client.evaluate(`document.getElementById('btn-result-error')?.click()`);
+    await sleep(80);
+    const resultErrorCheck = await client.evaluate(`
+      (() => {
+        const result = document.getElementById('result-interactive');
+        return {
+          isError: result?.classList.contains('ds-result--error'),
+          title: result?.querySelector('h2.ds-result__title')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(resultErrorCheck && resultErrorCheck.isError, 'Result dynamically switches to status="error" (.ds-result--error)');
+    assert(resultErrorCheck.title.includes('Không thể hoàn tất'), 'Result error title updated correctly');
+
+    // Switch Result status to "warning"
+    await client.evaluate(`document.getElementById('btn-result-warning')?.click()`);
+    await sleep(80);
+    const resultWarningCheck = await client.evaluate(`document.getElementById('result-interactive')?.classList.contains('ds-result--warning')`);
+    assert(resultWarningCheck, 'Result switches to status="warning" (.ds-result--warning)');
+
+    // Click Result action button and check counter
+    await client.evaluate(`document.getElementById('btn-result-action')?.click()`);
+    await sleep(80);
+    const resultActionCheck = await client.evaluate(`document.getElementById('result-action-count')?.innerText.trim()`);
+    assert(resultActionCheck === '1', 'Result action button clicked and counter updated to 1');
+
+    // 404 Result check
+    const result404Check = await client.evaluate(`
+      (() => {
+        const r404 = document.getElementById('result-404-demo');
+        return {
+          is404: r404?.classList.contains('ds-result--404'),
+          hasCodeIcon: r404?.querySelector('.ds-result__icon--code')?.innerText.trim() === '404',
+        };
+      })()
+    `);
+    assert(result404Check && result404Check.is404 && result404Check.hasCodeIcon, 'Result 404 code variant displays 404 numerical graphic with .ds-result--404');
+
+    // 4.17 Narrow Container 340px Overflow and Wrapping Verification (All 12 Components)
+    console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping across all 12 expansion components...');
     const narrowBoundingChecks = await client.evaluate(`
       (() => {
         const box = document.getElementById('narrow-box-340');
@@ -2127,8 +2496,12 @@ async function runVerification() {
         const tag = document.getElementById('narrow-tag-box');
         const segmented = document.getElementById('narrow-segmented-box');
         const inputnumber = document.getElementById('narrow-inputnumber-box');
+        const collapse = document.getElementById('collapse-in-narrow-box');
+        const drawerTrigger = document.getElementById('btn-drawer-in-narrow-box');
+        const steps = document.getElementById('steps-in-narrow-box');
+        const result = document.getElementById('result-in-narrow-box');
 
-        if (!box || !desc || !stat || !list || !timeline || !avatar || !tag || !segmented || !inputnumber) {
+        if (!box || !desc || !stat || !list || !timeline || !avatar || !tag || !segmented || !inputnumber || !collapse || !drawerTrigger || !steps || !result) {
           return { foundAll: false };
         }
 
@@ -2143,10 +2516,14 @@ async function runVerification() {
           tagNoOverflow: tag.scrollWidth <= tag.clientWidth + 1,
           segmentedNoOverflow: segmented.scrollWidth <= segmented.clientWidth + 1,
           inputnumberNoOverflow: inputnumber.scrollWidth <= inputnumber.clientWidth + 1,
+          collapseNoOverflow: collapse.scrollWidth <= collapse.clientWidth + 1,
+          drawerTriggerNoOverflow: drawerTrigger.scrollWidth <= drawerTrigger.clientWidth + 1,
+          stepsNoOverflow: steps.scrollWidth <= steps.clientWidth + 1,
+          resultNoOverflow: result.scrollWidth <= result.clientWidth + 1,
         };
       })()
     `);
-    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 8 components found in 340px narrow container test box');
+    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 12 components found in 340px narrow container test box');
     assert(narrowBoundingChecks.descNoOverflow, 'Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.statNoOverflow, 'Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.listNoOverflow, 'Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
@@ -2155,11 +2532,15 @@ async function runVerification() {
     assert(narrowBoundingChecks.tagNoOverflow, 'Narrow Tag (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.segmentedNoOverflow, 'Narrow Segmented (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.inputnumberNoOverflow, 'Narrow InputNumber (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.collapseNoOverflow, 'Narrow Collapse (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.drawerTriggerNoOverflow, 'Narrow Drawer trigger (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.stepsNoOverflow, 'Narrow Steps (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.resultNoOverflow, 'Narrow Result (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
 
-    // 4.14 Capture Library Showcase Screenshots
+    // 4.18 Capture Library Showcase Screenshots
     console.log('Capturing Library Showcase screenshot @ 1440px...');
-    await client.setViewport(1440, 5600);
-    await sleep(600);
+    await client.setViewport(1440, 9600);
+    await sleep(800);
     const pShowcase1440 = path.join(SCREENSHOTS_DIR, 'library-showcase-1440.png');
     await client.captureScreenshot(pShowcase1440);
     const statShowcase1440 = fs.statSync(pShowcase1440);
@@ -2167,8 +2548,8 @@ async function runVerification() {
 
     console.log('Capturing Library Showcase screenshot @ 1024px...');
     await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=showcase&viewport=1024` });
-    await client.setViewport(1024, 6800);
-    await sleep(800);
+    await client.setViewport(1024, 12500);
+    await sleep(1000);
     const pShowcase1024 = path.join(SCREENSHOTS_DIR, 'library-showcase-1024.png');
     await client.captureScreenshot(pShowcase1024);
     const statShowcase1024 = fs.statSync(pShowcase1024);

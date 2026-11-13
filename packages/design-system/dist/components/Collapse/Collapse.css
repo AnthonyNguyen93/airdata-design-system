@@ -1,0 +1,148 @@
+/**
+ * Airdata Design System — Collapse Component Styles
+ * Baseline: Figma 4085:10231 (24 variants)
+ */
+
+.ds-collapse {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-container, #FFFFFF);
+  border: 1px solid var(--color-border-subtle, #E2E8F0);
+  border-radius: var(--radius-sm, 4px);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ds-collapse--borderless {
+  background-color: transparent;
+  border: none;
+}
+
+.ds-collapse-item {
+  border-bottom: 1px solid var(--color-border-subtle, #E2E8F0);
+  box-sizing: border-box;
+}
+
+.ds-collapse--borderless .ds-collapse-item {
+  border-bottom: 1px solid var(--color-border-subtle, #E2E8F0);
+}
+
+.ds-collapse-item:last-child {
+  border-bottom: none;
+}
+
+.ds-collapse-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-bg-subtle, #F8FAFC);
+  transition: background-color 150ms ease;
+  box-sizing: border-box;
+}
+
+.ds-collapse-header-wrap:hover {
+  background-color: #F1F5F9;
+}
+
+.ds-collapse-header {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary, #0F172A);
+  gap: 10px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ds-collapse-header:focus-visible {
+  outline: 2px solid var(--color-primary, #16610E);
+  outline-offset: -2px;
+}
+
+.ds-collapse-header--icon-end {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.ds-collapse-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--color-text-secondary, #64748B);
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.ds-collapse-arrow--expanded {
+  transform: rotate(90deg);
+}
+
+.ds-collapse-title {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.ds-collapse-extra {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 16px;
+  color: var(--color-text-secondary, #64748B);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.ds-collapse-content {
+  background-color: var(--color-bg-container, #FFFFFF);
+  color: var(--color-text-secondary, #475569);
+  font-size: 14px;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.ds-collapse-content-box {
+  padding: 16px;
+  border-top: 1px solid var(--color-border-subtle, #E2E8F0);
+  box-sizing: border-box;
+}
+
+.ds-collapse--borderless .ds-collapse-content-box {
+  border-top: none;
+  padding-left: 32px;
+}
+
+.ds-collapse-content[hidden] {
+  display: none;
+}
+
+/* Trạng thái disabled */
+.ds-collapse-item--disabled .ds-collapse-header-wrap {
+  background-color: #F8FAFC;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ds-collapse-item--disabled .ds-collapse-header {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-collapse-arrow,
+  .ds-collapse-header-wrap {
+    transition: none !important;
+  }
+}
+

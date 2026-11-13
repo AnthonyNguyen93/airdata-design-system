@@ -1,0 +1,125 @@
+/**
+ * Airdata Design System — Result Component Styles
+ * Baseline: Figma 4085:10956 (6 variants)
+ */
+
+.ds-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 32px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  width: 100%;
+}
+
+.ds-result__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.ds-result__icon svg {
+  width: 72px;
+  height: 72px;
+}
+
+.ds-result--success .ds-result__icon {
+  color: var(--color-primary, #16610E);
+}
+
+.ds-result--error .ds-result__icon {
+  color: #FF4D4F;
+}
+
+.ds-result--warning .ds-result__icon {
+  color: #FAAD14;
+}
+
+.ds-result--info .ds-result__icon {
+  color: #1890FF;
+}
+
+.ds-result__icon--code {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary, #16610E);
+  width: auto;
+  height: auto;
+  letter-spacing: -2px;
+}
+
+.ds-result__title {
+  margin: 16px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--color-text-primary, #0F172A);
+  max-width: 600px;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.ds-result__subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-text-secondary, #64748B);
+  max-width: 540px;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.ds-result__extra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  box-sizing: border-box;
+}
+
+.ds-result__content {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 24px;
+  text-align: left;
+  box-sizing: border-box;
+  background-color: #F8FAFC;
+  border: 1px solid var(--color-border-subtle, #E2E8F0);
+  border-radius: var(--radius-md, 8px);
+  padding: 20px;
+}
+
+@media (max-width: 640px) {
+  .ds-result {
+    padding: 32px 16px;
+  }
+
+  .ds-result__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .ds-result__icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ds-result__icon svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ds-result__icon--code {
+    font-size: 56px;
+  }
+}
+

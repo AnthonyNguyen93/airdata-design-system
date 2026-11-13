@@ -51,6 +51,7 @@ const COMPONENT_CSS_ORDER = [
   'Popover/Popover.css',
   'Menu/Menu.css',
   'Dialog/Dialog.css',
+  'Drawer/Drawer.css',
   // Tier 5F: Data Display & Content Layout
   'Table/Table.css',
   'DataTable/DataTable.css',
@@ -66,6 +67,9 @@ const COMPONENT_CSS_ORDER = [
   'Tag/Tag.css',
   'Segmented/Segmented.css',
   'InputNumber/InputNumber.css',
+  'Collapse/Collapse.css',
+  'Steps/Steps.css',
+  'Result/Result.css',
   // Tier 5G: Iconography
   'Icon/Icon.css',
 ];

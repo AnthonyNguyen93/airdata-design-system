@@ -70,4 +70,12 @@ export { Segmented } from './Segmented';
 export type { SegmentedProps, SegmentedSize, SegmentedValue, SegmentedOption, SegmentedOptionObject, } from './Segmented';
 export { InputNumber } from './InputNumber';
 export type { InputNumberProps, InputNumberSize, } from './InputNumber';
+export { Collapse, CollapsePanel } from './Collapse';
+export type { CollapseProps, CollapsePanelProps, CollapseActiveKey, CollapseItemType, } from './Collapse';
+export { Drawer } from './Drawer';
+export type { DrawerProps, DrawerPlacement, } from './Drawer';
+export { Steps } from './Steps';
+export type { StepsProps, StepItem, StepStatus, StepsDirection, StepsSize, } from './Steps';
+export { Result } from './Result';
+export type { ResultProps, ResultStatus, } from './Result';
 //# sourceMappingURL=index.d.ts.map

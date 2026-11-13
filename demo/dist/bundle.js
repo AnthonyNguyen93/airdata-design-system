@@ -724,6 +724,157 @@ Object.defineProperty(exports, "Checkbox", { enumerable: true, get: function () 
 //# sourceMappingURL=index.js.map
   });
 
+  define("packages/design-system/dist/components/Collapse/Collapse.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Collapse = exports.CollapsePanel = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+function ChevronRightIcon() {
+    return ((0, jsx_runtime_1.jsx)("svg", { width: "12", height: "12", viewBox: "0 0 12 12", fill: "none", stroke: "currentColor", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M4.5 2.5L8 6L4.5 9.5" }) }));
+}
+function normalizeActiveKeys(keyInput) {
+    if (keyInput === undefined || keyInput === null)
+        return [];
+    if (Array.isArray(keyInput))
+        return keyInput;
+    return [keyInput];
+}
+const CollapsePanel = ({ children }) => {
+    return (0, jsx_runtime_1.jsx)(jsx_runtime_1.Fragment, { children: children });
+};
+exports.CollapsePanel = CollapsePanel;
+exports.CollapsePanel.displayName = 'CollapsePanel';
+exports.Collapse = React.forwardRef(({ items, children, activeKey: controlledActiveKey, defaultActiveKey, onChange, accordion = false, borderless = false, expandIconPosition = 'start', expandIcon, className, style, ...restProps }, ref) => {
+    const isControlled = controlledActiveKey !== undefined;
+    const [uncontrolledKeys, setUncontrolledKeys] = React.useState(() => normalizeActiveKeys(defaultActiveKey));
+    const activeKeys = isControlled ? normalizeActiveKeys(controlledActiveKey) : uncontrolledKeys;
+    const baseId = React.useId();
+    const handleToggle = (key, disabled) => {
+        if (disabled)
+            return;
+        let nextKeys;
+        const isAlreadyActive = activeKeys.includes(key);
+        if (accordion) {
+            nextKeys = isAlreadyActive ? [] : [key];
+        }
+        else {
+            if (isAlreadyActive) {
+                nextKeys = activeKeys.filter((k) => k !== key);
+            }
+            else {
+                nextKeys = [...activeKeys, key];
+            }
+        }
+        if (!isControlled) {
+            setUncontrolledKeys(nextKeys);
+        }
+        const reportedKey = accordion ? (nextKeys[0] !== undefined ? nextKeys[0] : '') : nextKeys;
+        onChange?.(reportedKey);
+    };
+    // Chuẩn hóa danh sách các item từ props items hoặc từ children <Collapse.Panel>
+    const normalizedItems = React.useMemo(() => {
+        if (items && Array.isArray(items)) {
+            return items;
+        }
+        const extracted = [];
+        React.Children.forEach(children, (child, index) => {
+            if (React.isValidElement(child)) {
+                const itemKey = child.key !== null && child.key !== undefined ? child.key : String(index);
+                extracted.push({
+                    key: itemKey,
+                    label: child.props.header,
+                    children: child.props.children,
+                    disabled: child.props.disabled,
+                    extra: child.props.extra,
+                    showArrow: child.props.showArrow,
+                    className: child.props.className,
+                    style: child.props.style,
+                });
+            }
+        });
+        return extracted;
+    }, [items, children]);
+    const rootClasses = [
+        'ds-collapse',
+        borderless ? 'ds-collapse--borderless' : '',
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ');
+    return ((0, jsx_runtime_1.jsx)("div", { ref: ref, className: rootClasses, style: style, ...restProps, children: normalizedItems.map((item, index) => {
+            const itemKey = item.key !== undefined ? item.key : String(index);
+            const isOpen = activeKeys.includes(itemKey);
+            const headerId = `collapse-header-${baseId}-${index}`;
+            const panelId = `collapse-panel-${baseId}-${index}`;
+            const showArrow = item.showArrow !== false;
+            const itemClasses = [
+                'ds-collapse-item',
+                isOpen ? 'ds-collapse-item--active' : '',
+                item.disabled ? 'ds-collapse-item--disabled' : '',
+                item.className,
+            ]
+                .filter(Boolean)
+                .join(' ');
+            const headerButtonClasses = [
+                'ds-collapse-header',
+                expandIconPosition === 'end' ? 'ds-collapse-header--icon-end' : '',
+            ]
+                .filter(Boolean)
+                .join(' ');
+            const arrowClasses = [
+                'ds-collapse-arrow',
+                isOpen ? 'ds-collapse-arrow--expanded' : '',
+            ]
+                .filter(Boolean)
+                .join(' ');
+            return ((0, jsx_runtime_1.jsxs)("div", { className: itemClasses, style: item.style, children: [(0, jsx_runtime_1.jsxs)("div", { className: "ds-collapse-header-wrap", children: [(0, jsx_runtime_1.jsxs)("button", { type: "button", id: headerId, "aria-expanded": isOpen, "aria-controls": panelId, disabled: item.disabled, className: headerButtonClasses, onClick: () => handleToggle(itemKey, item.disabled), children: [showArrow && ((0, jsx_runtime_1.jsx)("span", { className: arrowClasses, "aria-hidden": "true", children: expandIcon ? (expandIcon({ isOpen, disabled: item.disabled })) : ((0, jsx_runtime_1.jsx)(ChevronRightIcon, {})) })), (0, jsx_runtime_1.jsx)("span", { className: "ds-collapse-title", children: item.label })] }), item.extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-collapse-extra", children: item.extra })] }), (0, jsx_runtime_1.jsx)("div", { id: panelId, role: "region", "aria-labelledby": headerId, hidden: !isOpen, className: `ds-collapse-content ${isOpen ? 'ds-collapse-content--open' : 'ds-collapse-content--closed'}`, children: (0, jsx_runtime_1.jsx)("div", { className: "ds-collapse-content-box", children: item.children }) })] }, itemKey));
+        }) }));
+});
+exports.Collapse.displayName = 'Collapse';
+exports.Collapse.Panel = exports.CollapsePanel;
+//# sourceMappingURL=Collapse.js.map
+  });
+
+  define("packages/design-system/dist/components/Collapse/Collapse.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Collapse.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Collapse/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CollapsePanel = exports.Collapse = void 0;
+var Collapse_1 = require("./Collapse");
+Object.defineProperty(exports, "Collapse", { enumerable: true, get: function () { return Collapse_1.Collapse; } });
+Object.defineProperty(exports, "CollapsePanel", { enumerable: true, get: function () { return Collapse_1.CollapsePanel; } });
+//# sourceMappingURL=index.js.map
+  });
+
   define("packages/design-system/dist/components/Combobox/Combobox.js", function(exports, require, module) {
 "use strict";
 'use client';
@@ -3020,6 +3171,131 @@ Object.defineProperty(exports, "Divider", { enumerable: true, get: function () {
 //# sourceMappingURL=index.js.map
   });
 
+  define("packages/design-system/dist/components/Drawer/Drawer.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Drawer = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const Portal_1 = require("../_internal/Portal");
+const useBodyScrollLock_1 = require("../_internal/useBodyScrollLock");
+const useFocusTrap_1 = require("../_internal/useFocusTrap");
+const useEscapeKey_1 = require("../_internal/useEscapeKey");
+const Button_1 = require("../Button");
+function CloseIcon() {
+    return ((0, jsx_runtime_1.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M11 3L3 11M3 3l8 8" }) }));
+}
+function normalizeDimension(val, fallback = 380) {
+    if (val === undefined || val === null)
+        return typeof fallback === 'number' ? `${fallback}px` : fallback;
+    return typeof val === 'number' ? `${val}px` : val;
+}
+exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, onClose, title, placement = 'right', width, height, closable = true, closeIcon, mask = true, maskClosable = true, keyboard = true, footer, extra, onConfirm, onCancel, confirmText = 'Xác nhận', cancelText = 'Hủy', confirmLoading = false, initialFocusRef, triggerRef, destroyOnClose = true, children, className, style, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, ...restProps }, ref) => {
+    const isControlled = controlledOpen !== undefined;
+    const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
+    const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
+    const drawerRef = React.useRef(null);
+    const lastActiveElementRef = React.useRef(null);
+    const titleId = React.useId();
+    // Lưu lại phần tử đang được focus trước khi mở Drawer để trả lại focus khi đóng
+    React.useEffect(() => {
+        if (isOpen) {
+            lastActiveElementRef.current = document.activeElement;
+        }
+    }, [isOpen]);
+    const handleClose = React.useCallback(() => {
+        if (!isControlled) {
+            setUncontrolledOpen(false);
+        }
+        onClose?.();
+    }, [isControlled, onClose]);
+    // Khóa cuộn trang khi Drawer mở
+    (0, useBodyScrollLock_1.useBodyScrollLock)(isOpen);
+    // Bẫy tiêu điểm (Focus Trap) trong phạm vi Drawer
+    (0, useFocusTrap_1.useFocusTrap)({
+        enabled: isOpen,
+        containerRef: drawerRef,
+        initialFocusRef,
+        returnFocusRef: triggerRef || lastActiveElementRef,
+    });
+    // Đóng khi nhấn phím Escape
+    (0, useEscapeKey_1.useEscapeKey)(isOpen && keyboard, handleClose);
+    const handleBackdropClick = (e) => {
+        if (maskClosable && e.target === e.currentTarget) {
+            handleClose();
+        }
+    };
+    if (!isOpen && destroyOnClose) {
+        return null;
+    }
+    if (!isOpen) {
+        return null;
+    }
+    const isHorizontal = placement === 'right' || placement === 'left';
+    const dimensionStyle = isHorizontal
+        ? { width: normalizeDimension(width, 380) }
+        : { height: normalizeDimension(height, 380) };
+    const drawerPlacementClass = `ds-drawer--${placement}`;
+    const resolvedTitleId = title ? titleId : undefined;
+    const resolvedAriaLabelledby = ariaLabelledby || resolvedTitleId;
+    const showDefaultFooter = footer === undefined && (onConfirm !== undefined || onCancel !== undefined);
+    return ((0, jsx_runtime_1.jsxs)(Portal_1.Portal, { children: [mask && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer-mask", onClick: handleBackdropClick, "aria-hidden": "true" })), (0, jsx_runtime_1.jsxs)("div", { ref: (node) => {
+                    drawerRef.current = node;
+                    if (typeof ref === 'function') {
+                        ref(node);
+                    }
+                    else if (ref) {
+                        ref.current = node;
+                    }
+                }, role: "dialog", "aria-modal": "true", "aria-label": ariaLabel, "aria-labelledby": resolvedAriaLabelledby, "aria-describedby": ariaDescribedby, tabIndex: -1, className: ['ds-drawer', drawerPlacementClass, className].filter(Boolean).join(' '), style: { ...dimensionStyle, ...style }, ...restProps, children: [(title || closable || extra) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__header", children: [title && ((0, jsx_runtime_1.jsx)("h2", { id: resolvedTitleId, className: "ds-drawer__title", children: title })), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__header-extra", children: extra }), closable && ((0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": "\u0110\u00F3ng", className: "ds-drawer__close-btn", onClick: handleClose, children: closeIcon || (0, jsx_runtime_1.jsx)(CloseIcon, {}) }))] })), (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__body", children: children }), footer !== undefined && footer !== null && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__footer", children: footer })), showDefaultFooter && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__footer", children: [(0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "secondary", size: "md", onClick: () => {
+                                    onCancel?.();
+                                    handleClose();
+                                }, children: cancelText }), (0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "primary", size: "md", loading: confirmLoading, onClick: () => {
+                                    onConfirm?.();
+                                }, children: confirmText })] }))] })] }));
+});
+exports.Drawer.displayName = 'Drawer';
+//# sourceMappingURL=Drawer.js.map
+  });
+
+  define("packages/design-system/dist/components/Drawer/Drawer.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Drawer.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Drawer/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Drawer = void 0;
+var Drawer_1 = require("./Drawer");
+Object.defineProperty(exports, "Drawer", { enumerable: true, get: function () { return Drawer_1.Drawer; } });
+//# sourceMappingURL=index.js.map
+  });
+
   define("packages/design-system/dist/components/Empty/Empty.js", function(exports, require, module) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -3690,7 +3966,7 @@ Object.defineProperty(exports, "IconButton", { enumerable: true, get: function (
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = exports.MenuLabel = exports.MenuSeparator = exports.MenuItem = exports.MenuContent = exports.MenuTrigger = exports.Menu = exports.PopoverContent = exports.PopoverTrigger = exports.Popover = exports.TooltipContent = exports.TooltipTrigger = exports.Tooltip = exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.getDaysInMonth = exports.addYearsClamped = exports.addMonthsClamped = exports.isDateInRange = exports.isSameDay = exports.createLocalDate = exports.parseDisplayDate = exports.formatDisplayDate = exports.DatePicker = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
 exports.ListItemMeta = exports.ListItem = exports.List = exports.Statistic = exports.DescriptionsItem = exports.Descriptions = exports.Skeleton = exports.Empty = exports.Divider = exports.Card = exports.SortDescendingIcon = exports.SortAscendingIcon = exports.SortNeutralIcon = exports.ErrorIcon = exports.SuccessIcon = exports.InfoIcon = exports.WarningIcon = exports.FlightAnalyticsIcon = exports.RadarIcon = exports.MapIcon = exports.RouteIcon = exports.AirportIcon = exports.AircraftIcon = exports.MoreHorizontalIcon = exports.ChevronDownIcon = exports.CloseIcon = exports.CheckIcon = exports.DeleteIcon = exports.EditIcon = exports.UploadIcon = exports.DownloadIcon = exports.BellIcon = exports.CalendarIcon = exports.SettingsIcon = exports.UserIcon = exports.SearchIcon = exports.HomeIcon = exports.createIcon = exports.Icon = exports.DataTable = exports.useTableContext = exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = void 0;
-exports.InputNumber = exports.Segmented = exports.Tag = exports.Avatar = exports.TimelineItem = exports.Timeline = void 0;
+exports.Result = exports.Steps = exports.Drawer = exports.CollapsePanel = exports.Collapse = exports.InputNumber = exports.Segmented = exports.Tag = exports.Avatar = exports.TimelineItem = exports.Timeline = void 0;
 var Button_1 = require("./Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var IconButton_1 = require("./IconButton");
@@ -3836,6 +4112,16 @@ var Segmented_1 = require("./Segmented");
 Object.defineProperty(exports, "Segmented", { enumerable: true, get: function () { return Segmented_1.Segmented; } });
 var InputNumber_1 = require("./InputNumber");
 Object.defineProperty(exports, "InputNumber", { enumerable: true, get: function () { return InputNumber_1.InputNumber; } });
+// Flow & Feedback Expansion v1 Components
+var Collapse_1 = require("./Collapse");
+Object.defineProperty(exports, "Collapse", { enumerable: true, get: function () { return Collapse_1.Collapse; } });
+Object.defineProperty(exports, "CollapsePanel", { enumerable: true, get: function () { return Collapse_1.CollapsePanel; } });
+var Drawer_1 = require("./Drawer");
+Object.defineProperty(exports, "Drawer", { enumerable: true, get: function () { return Drawer_1.Drawer; } });
+var Steps_1 = require("./Steps");
+Object.defineProperty(exports, "Steps", { enumerable: true, get: function () { return Steps_1.Steps; } });
+var Result_1 = require("./Result");
+Object.defineProperty(exports, "Result", { enumerable: true, get: function () { return Result_1.Result; } });
 //# sourceMappingURL=index.js.map
   });
 
@@ -5464,6 +5750,97 @@ Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Radio.types.js.map
   });
 
+  define("packages/design-system/dist/components/Result/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Result = void 0;
+var Result_1 = require("./Result");
+Object.defineProperty(exports, "Result", { enumerable: true, get: function () { return Result_1.Result; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Result/Result.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Result = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+function SuccessCircleIcon() {
+    return ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 72 72", fill: "none", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "36", cy: "36", r: "34", stroke: "currentColor", strokeWidth: "4" }), (0, jsx_runtime_1.jsx)("path", { d: "M23 36.5L32 45.5L49 28.5", stroke: "currentColor", strokeWidth: "4.5", strokeLinecap: "round", strokeLinejoin: "round" })] }));
+}
+function ErrorCircleIcon() {
+    return ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 72 72", fill: "none", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "36", cy: "36", r: "34", stroke: "currentColor", strokeWidth: "4" }), (0, jsx_runtime_1.jsx)("path", { d: "M26 26L46 46M46 26L26 46", stroke: "currentColor", strokeWidth: "4.5", strokeLinecap: "round", strokeLinejoin: "round" })] }));
+}
+function WarningCircleIcon() {
+    return ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 72 72", fill: "none", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "36", cy: "36", r: "34", stroke: "currentColor", strokeWidth: "4" }), (0, jsx_runtime_1.jsx)("path", { d: "M36 22V38", stroke: "currentColor", strokeWidth: "4.5", strokeLinecap: "round" }), (0, jsx_runtime_1.jsx)("circle", { cx: "36", cy: "49", r: "2.75", fill: "currentColor" })] }));
+}
+function InfoCircleIcon() {
+    return ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 72 72", fill: "none", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "36", cy: "36", r: "34", stroke: "currentColor", strokeWidth: "4" }), (0, jsx_runtime_1.jsx)("circle", { cx: "36", cy: "23", r: "2.75", fill: "currentColor" }), (0, jsx_runtime_1.jsx)("path", { d: "M36 32V49", stroke: "currentColor", strokeWidth: "4.5", strokeLinecap: "round" })] }));
+}
+function renderDefaultIcon(status) {
+    switch (status) {
+        case 'success':
+            return (0, jsx_runtime_1.jsx)(SuccessCircleIcon, {});
+        case 'error':
+            return (0, jsx_runtime_1.jsx)(ErrorCircleIcon, {});
+        case 'warning':
+            return (0, jsx_runtime_1.jsx)(WarningCircleIcon, {});
+        case 'info':
+            return (0, jsx_runtime_1.jsx)(InfoCircleIcon, {});
+        case '404':
+            return (0, jsx_runtime_1.jsx)("span", { className: "ds-result__icon--code", children: "404" });
+        case '403':
+            return (0, jsx_runtime_1.jsx)("span", { className: "ds-result__icon--code", children: "403" });
+        case '500':
+            return (0, jsx_runtime_1.jsx)("span", { className: "ds-result__icon--code", children: "500" });
+        default:
+            return (0, jsx_runtime_1.jsx)(InfoCircleIcon, {});
+    }
+}
+exports.Result = React.forwardRef(({ status = 'info', title, subTitle, icon, extra, children, className, style, role, ...restProps }, ref) => {
+    const resultClasses = [
+        'ds-result',
+        `ds-result--${status}`,
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ');
+    const iconNode = icon !== undefined ? icon : renderDefaultIcon(status);
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, className: resultClasses, style: style, role: role, ...restProps, children: [iconNode && (0, jsx_runtime_1.jsx)("div", { className: "ds-result__icon", "aria-hidden": "true", children: iconNode }), title && (0, jsx_runtime_1.jsx)("h2", { className: "ds-result__title", children: title }), subTitle && (0, jsx_runtime_1.jsx)("div", { className: "ds-result__subtitle", children: subTitle }), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-result__extra", children: extra }), children && (0, jsx_runtime_1.jsx)("div", { className: "ds-result__content", children: children })] }));
+});
+exports.Result.displayName = 'Result';
+//# sourceMappingURL=Result.js.map
+  });
+
+  define("packages/design-system/dist/components/Result/Result.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Result.types.js.map
+  });
+
   define("packages/design-system/dist/components/Segmented/index.js", function(exports, require, module) {
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -5995,6 +6372,131 @@ exports.Statistic.displayName = 'Statistic';
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Statistic.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Steps/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Steps = void 0;
+var Steps_1 = require("./Steps");
+Object.defineProperty(exports, "Steps", { enumerable: true, get: function () { return Steps_1.Steps; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Steps/Steps.js", function(exports, require, module) {
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Steps = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+function CheckIcon() {
+    return ((0, jsx_runtime_1.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M11.667 3.5L5.25 9.917 2.333 7" }) }));
+}
+function ErrorIcon() {
+    return ((0, jsx_runtime_1.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M10.5 3.5L3.5 10.5M3.5 3.5l7 7" }) }));
+}
+function normalizeSize(size) {
+    if (size === 'sm' || size === 'small')
+        return 'sm';
+    return 'md';
+}
+function getStatusSrText(status) {
+    switch (status) {
+        case 'finish':
+            return ' (Đã hoàn tất)';
+        case 'process':
+            return ' (Đang xử lý)';
+        case 'error':
+            return ' (Lỗi)';
+        case 'wait':
+        default:
+            return ' (Chờ xử lý)';
+    }
+}
+exports.Steps = React.forwardRef(({ current = 0, items = [], direction = 'horizontal', size = 'medium', status: currentStatus = 'process', onChange, className, style, ...restProps }, ref) => {
+    const normSize = normalizeSize(size);
+    const stepsClasses = [
+        'ds-steps',
+        `ds-steps--${direction}`,
+        `ds-steps--${normSize}`,
+        className,
+    ]
+        .filter(Boolean)
+        .join(' ');
+    const isInteractive = typeof onChange === 'function';
+    return ((0, jsx_runtime_1.jsx)("ol", { ref: ref, className: stepsClasses, style: style, ...restProps, children: items.map((item, index) => {
+            let stepStatus = 'wait';
+            if (item.status) {
+                stepStatus = item.status;
+            }
+            else if (index < current) {
+                stepStatus = 'finish';
+            }
+            else if (index === current) {
+                stepStatus = currentStatus;
+            }
+            else {
+                stepStatus = 'wait';
+            }
+            const isCurrent = index === current;
+            const isClickable = isInteractive && !item.disabled;
+            const itemClasses = [
+                'ds-steps__item',
+                `ds-steps__item--${stepStatus}`,
+                isClickable ? 'ds-steps__item--clickable' : '',
+                item.disabled ? 'ds-steps__item--disabled' : '',
+            ]
+                .filter(Boolean)
+                .join(' ');
+            const srText = getStatusSrText(stepStatus);
+            let iconContent;
+            if (item.icon) {
+                iconContent = item.icon;
+            }
+            else if (stepStatus === 'finish') {
+                iconContent = (0, jsx_runtime_1.jsx)(CheckIcon, {});
+            }
+            else if (stepStatus === 'error') {
+                iconContent = (0, jsx_runtime_1.jsx)(ErrorIcon, {});
+            }
+            else {
+                iconContent = index + 1;
+            }
+            const isLastItem = index === items.length - 1;
+            return ((0, jsx_runtime_1.jsxs)("li", { className: itemClasses, "aria-current": isCurrent ? 'step' : undefined, onClick: isClickable ? () => onChange?.(index) : undefined, children: [!isLastItem && (0, jsx_runtime_1.jsx)("div", { className: "ds-steps__tail", "aria-hidden": "true" }), (0, jsx_runtime_1.jsx)("div", { className: "ds-steps__icon", "aria-hidden": "true", children: iconContent }), (0, jsx_runtime_1.jsxs)("div", { className: "ds-steps__content", children: [(0, jsx_runtime_1.jsxs)("div", { className: "ds-steps__title", children: [item.title, item.subTitle && ((0, jsx_runtime_1.jsx)("span", { className: "ds-steps__subtitle", children: item.subTitle })), (0, jsx_runtime_1.jsx)("span", { className: "ds-steps__sr-status", children: srText })] }), item.description && ((0, jsx_runtime_1.jsx)("div", { className: "ds-steps__description", children: item.description }))] })] }, index));
+        }) }));
+});
+exports.Steps.displayName = 'Steps';
+//# sourceMappingURL=Steps.js.map
+  });
+
+  define("packages/design-system/dist/components/Steps/Steps.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Steps.types.js.map
   });
 
   define("packages/design-system/dist/components/Switch/index.js", function(exports, require, module) {
@@ -9041,6 +9543,22 @@ function LibraryShowcase() {
     // State cho kiểm thử InputNumber disabled & readOnly callbacks (phải luôn giữ 0)
     const [numDisabledChanges, setNumDisabledChanges] = React.useState(0);
     const [numReadOnlyChanges, setNumReadOnlyChanges] = React.useState(0);
+    // State cho kiểm thử tương tác Collapse (Figma 4085:10231)
+    const [collapseActiveKey, setCollapseActiveKey] = React.useState(['p1']);
+    const [collapseCallbackCount, setCollapseCallbackCount] = React.useState(0);
+    const [collapseAccordionKey, setCollapseAccordionKey] = React.useState('acc-1');
+    // State cho kiểm thử tương tác Drawer (Figma 4085:10460)
+    const [drawerOpen, setDrawerOpen] = React.useState(false);
+    const [drawerPlacement, setDrawerPlacement] = React.useState('right');
+    const [drawerCloseCount, setDrawerCloseCount] = React.useState(0);
+    const [drawerConfirmCount, setDrawerConfirmCount] = React.useState(0);
+    const lastDrawerTriggerRef = React.useRef(null);
+    // State cho kiểm thử tương tác Steps (Figma 4085:11552)
+    const [stepsCurrent, setStepsCurrent] = React.useState(1);
+    const [stepsCallbackCount, setStepsCallbackCount] = React.useState(0);
+    // State cho kiểm thử Result (Figma 4085:10956)
+    const [resultStatus, setResultStatus] = React.useState('success');
+    const [resultActionCount, setResultActionCount] = React.useState(0);
     // State cho kiểm thử Tag closable
     const [closableTagVisible, setClosableTagVisible] = React.useState(true);
     const [tagCloseCount, setTagCloseCount] = React.useState(0);
@@ -9350,7 +9868,7 @@ function LibraryShowcase() {
                                                 }, children: "\u0110\u1EB7t gi\u00E1 tr\u1ECB 42" })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { width: '220px' }, children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-controlled", value: inputNumVal, onChange: (newVal) => {
                                                 setInputNumVal(newVal);
                                                 setInputNumChanges(prev => prev + 1);
-                                            }, min: -50, max: 50, step: 1, prefix: "#" }) }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569' }, children: ["Gi\u00E1 tr\u1ECB hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-display-val", children: inputNumVal === null ? '(rỗng/null)' : inputNumVal }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback onChange: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-callback-count", children: inputNumChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA1ng th\u00E1i V\u00F4 hi\u1EC7u h\u00F3a (Disabled) & Ch\u1EC9 \u0111\u1ECDc (ReadOnly):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-disabled", defaultValue: 999, disabled: true, addonBefore: "Kh\u00F3a", suffix: "VND", onChange: () => setNumDisabledChanges(c => c + 1) }) }), (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-readonly", defaultValue: 4500, readOnly: true, prefix: "$", suffix: "USD", onChange: () => setNumReadOnlyChanges(c => c + 1) }) })] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '12px', color: '#64748B', marginTop: '6px' }, children: ["Disabled callback count: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-disabled-callback-count", children: numDisabledChanges }), " \u00B7 ReadOnly callback count: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-readonly-callback-count", children: numReadOnlyChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
+                                            }, min: -50, max: 50, step: 1, prefix: "#" }) }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569' }, children: ["Gi\u00E1 tr\u1ECB hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-display-val", children: inputNumVal === null ? '(rỗng/null)' : inputNumVal }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback onChange: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-callback-count", children: inputNumChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA1ng th\u00E1i V\u00F4 hi\u1EC7u h\u00F3a (Disabled) & Ch\u1EC9 \u0111\u1ECDc (ReadOnly):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-disabled", defaultValue: 999, disabled: true, addonBefore: "Kh\u00F3a", suffix: "VND", onChange: () => setNumDisabledChanges(c => c + 1) }) }), (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-readonly", defaultValue: 4500, readOnly: true, prefix: "$", suffix: "USD", onChange: () => setNumReadOnlyChanges(c => c + 1) }) })] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '12px', color: '#64748B', marginTop: '6px' }, children: ["Disabled callback count: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-disabled-callback-count", children: numDisabledChanges }), " \u00B7 ReadOnly callback count: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-readonly-callback-count", children: numReadOnlyChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-collapse-showcase", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',
@@ -9358,7 +9876,186 @@ function LibraryShowcase() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '20px',
-                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "13. Ki\u1EC3m th\u1EED B\u1ECDc ch\u1EEF & Kh\u00F4ng tr\u00E0n Container 340px (Narrow Box QA)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "\u0110\u1EA1t chu\u1EA9n Responsive" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "X\u00E1c minh \u0111\u1ED9 \u1ED5n \u0111\u1ECBnh hi\u1EC3n th\u1ECB c\u1EE7a Descriptions, Statistic, List, Timeline, Avatar, Tag, Segmented, InputNumber b\u00EAn trong khung ch\u1EE9a gi\u1EDBi h\u1EA1n 340px v\u1EDBi c\u00E2u ti\u1EBFng Vi\u1EC7t d\u00E0i v\u00E0 v\u0103n b\u1EA3n \u0111a d\u00F2ng." })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-box-340", style: {
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "13. Collapse Component (Figma 4085:10231)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "24 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "B\u1ED9 \u0111i\u1EC1u khi\u1EC3n m\u1EDF r\u1ED9ng / thu g\u1ECDn n\u1ED9i dung d\u1EA1ng accordion & \u0111a panel. Header s\u1EED d\u1EE5ng button ng\u1EEF ngh\u0129a, li\u00EAn k\u1EBFt aria-expanded & aria-controls, extra action n\u1EB1m ngo\u00E0i n\u00FAt toggle, h\u1ED7 tr\u1EE3 ch\u1EBF \u0111\u1ED9 kh\u00F4ng vi\u1EC1n (borderless) v\u00E0 v\u00F4 hi\u1EC7u h\u00F3a." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569' }, children: "Ch\u1EBF \u0111\u1ED9 c\u00F3 vi\u1EC1n & \u0110i\u1EC1u khi\u1EC3n (Controlled Multiple Mode):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-collapse-p2", size: "sm", variant: "secondary", onClick: () => setCollapseActiveKey(['p1', 'p2']), children: "M\u1EDF Panel 1 & 2" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-close-collapse-all", size: "sm", variant: "secondary", onClick: () => setCollapseActiveKey([]), children: "\u0110\u00F3ng t\u1EA5t c\u1EA3" })] })] }), (0, jsx_runtime_1.jsx)(design_system_1.Collapse, { id: "collapse-controlled", activeKey: collapseActiveKey, onChange: (keys) => {
+                                    setCollapseActiveKey(keys);
+                                    setCollapseCallbackCount(c => c + 1);
+                                }, items: [
+                                    {
+                                        key: 'p1',
+                                        label: '1. Thông tin chuyến bay & Lộ trình khai thác (VN216 HAN - SGN)',
+                                        extra: (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "H\u1EA1ng C" }),
+                                        children: ((0, jsx_runtime_1.jsx)("div", { children: "Chuy\u1EBFn bay kh\u1EDFi h\u00E0nh l\u00FAc 09:00 t\u1EEB S\u00E2n bay Qu\u1ED1c t\u1EBF N\u1ED9i B\u00E0i (HAN) v\u00E0 h\u1EA1 c\u00E1nh l\u00FAc 11:15 t\u1EA1i S\u00E2n bay Qu\u1ED1c t\u1EBF T\u00E2n S\u01A1n Nh\u1EA5t (SGN). T\u00E0u bay khai th\u00E1c: Boeing 787-9 Dreamliner hi\u1EC7n \u0111\u1EA1i." })),
+                                    },
+                                    {
+                                        key: 'p2',
+                                        label: '2. Quy định hành lý miễn cước & Tiện ích suất ăn',
+                                        extra: (0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#16610E' }, children: "\u0110\u00E3 x\u00E1c nh\u1EADn" }),
+                                        children: ((0, jsx_runtime_1.jsx)("div", { children: "M\u1ED7i h\u00E0nh kh\u00E1ch \u0111\u01B0\u1EE3c mang t\u1ED1i \u0111a 02 ki\u1EC7n h\u00E0nh l\u00FD x\u00E1ch tay (t\u1ED1i \u0111a 18kg t\u1ED5ng c\u1ED9ng) v\u00E0 01 ki\u1EC7n h\u00E0nh l\u00FD k\u00FD g\u1EEDi (t\u1ED1i \u0111a 32kg). Su\u1EA5t \u0103n n\u00F3ng \u0111\u1EB7c bi\u1EC7t ti\u00EAu chu\u1EA9n h\u1EA1ng Th\u01B0\u01A1ng gia k\u00E8m \u0111\u1ED3 u\u1ED1ng h\u1EA3o h\u1EA1ng." })),
+                                    },
+                                    {
+                                        key: 'p3',
+                                        label: '3. Điều kiện hoàn hủy vé đặc biệt (Mục bị vô hiệu hóa)',
+                                        disabled: true,
+                                        children: ((0, jsx_runtime_1.jsx)("div", { children: "V\u00E9 kh\u00F4ng \u0111\u01B0\u1EE3c ph\u00E9p chuy\u1EC3n nh\u01B0\u1EE3ng ho\u1EB7c ho\u00E0n ti\u1EC1n sau gi\u1EDD kh\u1EDFi h\u00E0nh theo ch\u00EDnh s\u00E1ch quy \u0111\u1ECBnh." })),
+                                    },
+                                ] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '12px', color: '#64748B', marginTop: '8px' }, children: ["Panel \u0111ang m\u1EDF: ", (0, jsx_runtime_1.jsx)("strong", { id: "collapse-active-keys", children: Array.isArray(collapseActiveKey) ? collapseActiveKey.join(',') : String(collapseActiveKey) }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback onChange: ", (0, jsx_runtime_1.jsx)("strong", { id: "collapse-callback-count", children: collapseCallbackCount })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Ch\u1EBF \u0111\u1ED9 Accordion (Ch\u1EC9 m\u1EDF 1 m\u1EE5c t\u1EA1i m\u1ED9t th\u1EDDi \u0111i\u1EC3m):" }), (0, jsx_runtime_1.jsx)(design_system_1.Collapse, { id: "collapse-accordion", accordion: true, activeKey: collapseAccordionKey, onChange: (key) => setCollapseAccordionKey(key), items: [
+                                            {
+                                                key: 'acc-1',
+                                                label: 'Thủ tục Check-in trực tuyến',
+                                                children: 'Hành khách có thể tự làm thủ tục trực tuyến qua website hoặc ứng dụng di động từ 24 tiếng trước giờ bay.',
+                                            },
+                                            {
+                                                key: 'acc-2',
+                                                label: 'Dịch vụ chọn trước chỗ ngồi',
+                                                children: 'Chọn chỗ ngồi ưng ý cạnh cửa sổ hoặc lối đi trước chuyến bay hoàn toàn miễn phí đối với hội viên Bông Sen Vàng.',
+                                            },
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Ch\u1EBF \u0111\u1ED9 Kh\u00F4ng vi\u1EC1n (Borderless Collapse):" }), (0, jsx_runtime_1.jsx)(design_system_1.Collapse, { id: "collapse-borderless", borderless: true, defaultActiveKey: ['b1'], items: [
+                                            {
+                                                key: 'b1',
+                                                label: 'Hỗ trợ khách hàng 24/7',
+                                                children: 'Tổng đài chăm sóc khách hàng Airdata hoạt động liên tục 24/7 giải đáp mọi thắc mắc hành trình.',
+                                            },
+                                            {
+                                                key: 'b2',
+                                                label: 'Chính sách hoàn tiền nhanh',
+                                                children: 'Thời gian xử lý giao dịch hoàn vé qua cổng thanh toán nội địa từ 3 đến 5 ngày làm việc.',
+                                            },
+                                        ] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-drawer-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "14. Drawer Component (Figma 4085:10460)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "2 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Ng\u0103n k\u00E9o tr\u01B0\u1EE3t ra t\u1EEB m\u00E9p m\u00E0n h\u00ECnh, t\u00E1i s\u1EED d\u1EE5ng c\u01A1 ch\u1EBF portal, b\u1EABy ti\u00EAu \u0111i\u1EC3m (focus trap), kh\u00F3a cu\u1ED9n trang (scroll lock) v\u00E0 tho\u00E1t b\u1EB1ng ph\u00EDm Escape, tr\u1EA3 focus v\u1EC1 trigger khi \u0111\u00F3ng." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "K\u00EDch ho\u1EA1t Drawer theo c\u00E1c h\u01B0\u1EDBng tr\u01B0\u1EE3t (Placements):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-right", variant: "primary", onClick: (e) => {
+                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                            setDrawerPlacement('right');
+                                            setDrawerOpen(true);
+                                        }, children: "M\u1EDF Drawer Ph\u1EA3i (Right)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-left", variant: "secondary", onClick: (e) => {
+                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                            setDrawerPlacement('left');
+                                            setDrawerOpen(true);
+                                        }, children: "M\u1EDF Drawer Tr\u00E1i (Left)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-top", variant: "secondary", onClick: (e) => {
+                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                            setDrawerPlacement('top');
+                                            setDrawerOpen(true);
+                                        }, children: "M\u1EDF Drawer Tr\u00EAn (Top)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-bottom", variant: "secondary", onClick: (e) => {
+                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                            setDrawerPlacement('bottom');
+                                            setDrawerOpen(true);
+                                        }, children: "M\u1EDF Drawer D\u01B0\u1EDBi (Bottom)" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#64748B', marginTop: '12px' }, children: ["Tr\u1EA1ng th\u00E1i hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-state-open", children: drawerOpen ? 'ĐANG MỞ' : 'ĐANG ĐÓNG' }), " \u00B7 S\u1ED1 l\u1EA7n \u0111\u00F3ng (onClose): ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-close-count", children: drawerCloseCount }), " \u00B7 S\u1ED1 l\u1EA7n x\u00E1c nh\u1EADn (onConfirm): ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-confirm-count", children: drawerConfirmCount })] })] }), (0, jsx_runtime_1.jsx)(design_system_1.Drawer, { id: "test-drawer", open: drawerOpen, triggerRef: lastDrawerTriggerRef, placement: drawerPlacement, title: "Chi ti\u1EBFt \u0111\u1EB7t ch\u1ED7 & h\u1ED3 s\u01A1 chuy\u1EBFn bay VN216", onClose: () => {
+                            setDrawerOpen(false);
+                            setDrawerCloseCount(c => c + 1);
+                        }, onConfirm: () => {
+                            setDrawerConfirmCount(c => c + 1);
+                            setDrawerOpen(false);
+                        }, onCancel: () => {
+                            setDrawerOpen(false);
+                        }, confirmText: "X\u00E1c nh\u1EADn l\u01B0u h\u1ED3 s\u01A1", cancelText: "\u0110\u00F3ng ng\u0103n k\u00E9o", children: (0, jsx_runtime_1.jsxs)("div", { id: "drawer-inner-content", style: { display: 'flex', flexDirection: 'column', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("label", { htmlFor: "drawer-first-focusable-input", style: { display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }, children: "Ghi ch\u00FA \u0111i\u1EC1u h\u00E0nh bay:" }), (0, jsx_runtime_1.jsx)("input", { id: "drawer-first-focusable-input", type: "text", defaultValue: "Ki\u1EC3m tra th\u1EE7 t\u1EE5c visa n\u1ED1i chuy\u1EBFn t\u1EA1i T\u00E2n S\u01A1n Nh\u1EA5t", style: {
+                                                width: '100%',
+                                                padding: '8px 12px',
+                                                borderRadius: '4px',
+                                                border: '1px solid #CBD5E1',
+                                                fontSize: '13px',
+                                                boxSizing: 'border-box',
+                                            } })] }), (0, jsx_runtime_1.jsxs)("div", { style: { backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, color: '#0F172A', marginBottom: '4px' }, children: "H\u00E0nh tr\u00ECnh bay: HAN \u2794 SGN" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', color: '#64748B' }, children: "Chuy\u1EBFn bay VN216 \u00B7 Kh\u1EDFi h\u00E0nh: 09:00 \u00B7 H\u1EA1 c\u00E1nh: 11:15 \u00B7 T\u00E0u bay: B787" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { height: '350px', backgroundColor: '#F1F5F9', padding: '16px', borderRadius: '6px', overflowY: 'auto' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "V\u00F9ng n\u1ED9i dung d\u00E0i cu\u1ED9n b\u00EAn trong (Scrollable):" }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '0 0 12px', fontSize: '13px', color: '#64748B', lineHeight: 1.6 }, children: "H\u00E0nh kh\u00E1ch VIP y\u00EAu c\u1EA7u h\u1ED7 tr\u1EE3 xe l\u0103n t\u1EEB s\u1EA3nh \u0111\u00F3n kh\u00E1ch \u0111\u1EBFn t\u1EADn c\u1EEDa m\u00E1y bay s\u1ED1 15 N\u1ED9i B\u00E0i. H\u00E0nh l\u00FD k\u00FD g\u1EEDi bao g\u1ED3m 02 ki\u1EC7n h\u00E0nh l\u00FD \u0111\u1EB7c bi\u1EC7t ch\u1EE9a thi\u1EBFt b\u1ECB quay phim truy\u1EC1n h\u00ECnh \u0111\u00E3 \u0111\u01B0\u1EE3c ni\u00EAm phong an ninh h\u00E0ng kh\u00F4ng." }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '0 0 12px', fontSize: '13px', color: '#64748B', lineHeight: 1.6 }, children: "B\u1EEFa tr\u01B0a \u0111\u1EB7c bi\u1EC7t ti\u00EAu chu\u1EA9n Halal meal \u0111\u00E3 \u0111\u01B0\u1EE3c x\u00E1c nh\u1EADn v\u1EDBi b\u1ED9 ph\u1EADn ph\u1EE5c v\u1EE5 su\u1EA5t \u0103n m\u1EB7t \u0111\u1EA5t N\u1ED9i B\u00E0i (NCS) t\u1EEB 24h tr\u01B0\u1EDBc gi\u1EDD c\u1EA5t c\u00E1nh." }), (0, jsx_runtime_1.jsx)("p", { style: { margin: 0, fontSize: '13px', color: '#64748B', lineHeight: 1.6 }, children: "H\u1ED3 s\u01A1 thanh to\u00E1n qua c\u1ED5ng th\u1EBB t\u00EDn d\u1EE5ng doanh nghi\u1EC7p Airdata Corporate Card \u0111\u00E3 \u0111\u1ED1i so\u00E1t ho\u00E0n t\u1EA5t kh\u00F4ng c\u00F3 tranh ch\u1EA5p." })] }), (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)("button", { id: "drawer-last-focusable-btn", type: "button", style: {
+                                            padding: '8px 16px',
+                                            backgroundColor: '#E2E8F0',
+                                            border: 'none',
+                                            borderRadius: '4px',
+                                            fontSize: '13px',
+                                            cursor: 'pointer',
+                                        }, onClick: () => alert('Nút hành động phụ trong Drawer đã được click!'), children: "H\u00E0nh \u0111\u1ED9ng ph\u1EE5 trong Drawer" }) })] }) })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-steps-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "15. Steps Component (Figma 4085:11552)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "6 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Ch\u1EC9 b\u00E1o ti\u1EBFn tr\u00ECnh \u0111a b\u01B0\u1EDBc v\u1EDBi ng\u1EEF ngh\u0129a danh s\u00E1ch c\u00F3 th\u1EE9 t\u1EF1 (ol, li), aria-current=\"step\" cho b\u01B0\u1EDBc \u0111ang x\u1EED l\u00FD, th\u00F4ng b\u00E1o tr\u1EA1ng th\u00E1i v\u0103n b\u1EA3n tr\u1EE3 n\u0103ng b\u00EAn c\u1EA1nh m\u00E0u s\u1EAFc v\u00E0 icon." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569' }, children: "Ti\u1EBFn tr\u00ECnh ngang ti\u00EAu chu\u1EA9n (Horizontal Steps - Medium):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-step-prev", size: "sm", variant: "secondary", disabled: stepsCurrent <= 0, onClick: () => setStepsCurrent(c => Math.max(0, c - 1)), children: "B\u01B0\u1EDBc tr\u01B0\u1EDBc" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-step-next", size: "sm", variant: "primary", disabled: stepsCurrent >= 3, onClick: () => setStepsCurrent(c => Math.min(3, c + 1)), children: "B\u01B0\u1EDBc k\u1EBF ti\u1EBFp" })] })] }), (0, jsx_runtime_1.jsx)(design_system_1.Steps, { id: "steps-horizontal-demo", current: stepsCurrent, onChange: (idx) => {
+                                    setStepsCurrent(idx);
+                                    setStepsCallbackCount(c => c + 1);
+                                }, items: [
+                                    {
+                                        title: 'Đặt chỗ',
+                                        description: 'Chọn hành trình & số ghế VN216',
+                                    },
+                                    {
+                                        title: 'Xác thực hành khách',
+                                        description: 'Nhập thông tin CCCD / Hộ chiếu',
+                                    },
+                                    {
+                                        title: 'Thanh toán & Xuất vé',
+                                        description: 'Cổng thanh toán thẻ hoặc QR Code',
+                                    },
+                                    {
+                                        title: 'Hoàn tất hành trình',
+                                        description: 'Gửi thẻ lên máy bay qua SMS/Email',
+                                    },
+                                ] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '12px', color: '#64748B', marginTop: '12px' }, children: ["B\u01B0\u1EDBc hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "steps-current-val", children: stepsCurrent }), " \u00B7 S\u1ED1 l\u1EA7n click chuy\u1EC3n b\u01B0\u1EDBc: ", (0, jsx_runtime_1.jsx)("strong", { id: "steps-callback-count", children: stepsCallbackCount })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "B\u01B0\u1EDBc g\u1EB7p s\u1EF1 c\u1ED1 x\u1EED l\u00FD (Status = \"error\"):" }), (0, jsx_runtime_1.jsx)(design_system_1.Steps, { id: "steps-error-demo", current: 1, status: "error", items: [
+                                    {
+                                        title: 'Khởi tạo giao dịch',
+                                        description: 'Đã sinh mã đặt chỗ AD26HN',
+                                    },
+                                    {
+                                        title: 'Thanh toán ngân hàng',
+                                        description: 'Giao dịch bị từ chối do thẻ hết hạn',
+                                    },
+                                    {
+                                        title: 'Xuất vé điện tử',
+                                        description: 'Chờ thanh toán thành công',
+                                    },
+                                ] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "Ti\u1EBFn tr\u00ECnh d\u1ECDc k\u00EDch th\u01B0\u1EDBc nh\u1ECF (Vertical Steps - Small):" }), (0, jsx_runtime_1.jsx)(design_system_1.Steps, { id: "steps-vertical-demo", direction: "vertical", size: "small", current: 2, items: [
+                                    {
+                                        title: '07:30 · Tiếp nhận hành lý tại quầy B12',
+                                        description: 'Đã cân kiện hành lý 23kg và gắn thẻ ưu tiên',
+                                    },
+                                    {
+                                        title: '08:15 · Hoàn tất kiểm tra an ninh soi chiếu',
+                                        description: 'Hành khách đã qua cửa kiểm soát số 2',
+                                    },
+                                    {
+                                        title: '08:40 · Đang tập trung tại Cửa ra máy bay số 15',
+                                        description: 'Chuẩn bị phát thanh thông báo lên tàu bay',
+                                    },
+                                    {
+                                        title: '09:00 · Cất cánh đúng giờ theo lịch bay',
+                                        description: 'Dự kiến thời tiết đường bay thuận lợi',
+                                    },
+                                ] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-result-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "16. Result Component (Figma 4085:10956)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "6 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Khung hi\u1EC3n th\u1ECB k\u1EBFt qu\u1EA3 giao d\u1ECBch & ph\u1EA3n h\u1ED3i lu\u1ED3ng nghi\u1EC7p v\u1EE5 v\u1EDBi c\u00E1c tr\u1EA1ng th\u00E1i success, error, warning, info, 404, 403, 500. Ti\u00EAu \u0111\u1EC1 ng\u1EEF ngh\u0129a h2, kh\u1ED1i h\u00E0nh \u0111\u1ED9ng extra v\u00E0 v\u00F9ng chi ti\u1EBFt b\u1ED5 sung." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569' }, children: "Chuy\u1EC3n \u0111\u1ED5i tr\u1EA1ng th\u00E1i k\u1EBFt qu\u1EA3:" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-result-success", size: "sm", variant: resultStatus === 'success' ? 'primary' : 'secondary', onClick: () => setResultStatus('success'), children: "Th\u00E0nh c\u00F4ng (Success)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-result-error", size: "sm", variant: resultStatus === 'error' ? 'primary' : 'secondary', onClick: () => setResultStatus('error'), children: "L\u1ED7i (Error)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-result-warning", size: "sm", variant: resultStatus === 'warning' ? 'primary' : 'secondary', onClick: () => setResultStatus('warning'), children: "C\u1EA3nh b\u00E1o (Warning)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-result-info", size: "sm", variant: resultStatus === 'info' ? 'primary' : 'secondary', onClick: () => setResultStatus('info'), children: "Th\u00F4ng tin (Info)" })] }), (0, jsx_runtime_1.jsx)("div", { style: { border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#FFFFFF' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-interactive", status: resultStatus, title: resultStatus === 'success'
+                                        ? 'Xuất vé điện tử chuyến bay thành công!'
+                                        : resultStatus === 'error'
+                                            ? 'Không thể hoàn tất thanh toán hóa đơn'
+                                            : resultStatus === 'warning'
+                                                ? 'Cảnh báo: Thời gian giữ chỗ sắp hết hạn'
+                                                : 'Đang tổng hợp đối soát chứng từ chuyến bay', subTitle: resultStatus === 'success'
+                                        ? 'Mã đặt chỗ AD26HN đã được cấp vé điện tử chính thức. Thông tin chi tiết vé đã được gửi đến hành khách.'
+                                        : resultStatus === 'error'
+                                            ? 'Giao dịch qua cổng thanh toán bị từ chối do thẻ thanh toán chưa kích hoạt tính năng thanh toán trực tuyến.'
+                                            : resultStatus === 'warning'
+                                                ? 'Mã đặt chỗ AD26HN chỉ được giữ chỗ trong vòng 30 phút. Vui lòng thanh toán trước 10:30.'
+                                                : 'Hệ thống tự động thực hiện đối soát dữ liệu hành khách và doanh thu vào cuối ca trực.', extra: [
+                                        (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-result-action", variant: "primary", onClick: () => setResultActionCount(c => c + 1), children: resultStatus === 'success' ? 'Xem vé điện tử' : 'Thực hiện lại thao tác' }, "primary-btn"),
+                                        (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", children: "V\u1EC1 trang t\u1ED5ng quan" }, "secondary-btn"),
+                                    ], children: (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#334155' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, marginBottom: '6px' }, children: "T\u00F3m t\u1EAFt h\u1ED3 s\u01A1 li\u00EAn quan:" }), (0, jsx_runtime_1.jsxs)("ul", { style: { margin: 0, paddingLeft: '20px', lineHeight: 1.6 }, children: [(0, jsx_runtime_1.jsxs)("li", { children: ["M\u00E3 s\u1ED1 \u0111\u1EB7t ch\u1ED7: ", (0, jsx_runtime_1.jsx)("strong", { children: "AD26HN" }), " \u00B7 H\u00E0nh tr\u00ECnh: H\u00E0 N\u1ED9i (HAN) \u2794 TP.HCM (SGN)"] }), (0, jsx_runtime_1.jsx)("li", { children: "H\u00E0nh kh\u00E1ch: Nguy\u1EC5n V\u0103n An \u00B7 Chuy\u1EBFn bay: VN216 \u00B7 Kh\u1EDFi h\u00E0nh: 09:00" }), (0, jsx_runtime_1.jsxs)("li", { children: ["S\u1ED1 l\u1EA7n click n\u00FAt thao t\u00E1c: ", (0, jsx_runtime_1.jsx)("strong", { id: "result-action-count", children: resultActionCount })] })] })] }) }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "K\u1EBFt qu\u1EA3 trang l\u1ED7i 404 (Kh\u00F4ng t\u00ECm th\u1EA5y t\u00E0i nguy\u00EAn):" }), (0, jsx_runtime_1.jsx)("div", { style: { border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#FFFFFF' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-404-demo", status: "404", title: "404 - Kh\u00F4ng t\u00ECm th\u1EA5y d\u1EEF li\u1EC7u", subTitle: "H\u1ED3 s\u01A1 chuy\u1EBFn bay ho\u1EB7c h\u00F3a \u0111\u01A1n y\u00EAu c\u1EA7u kh\u00F4ng t\u1ED3n t\u1EA1i ho\u1EB7c \u0111\u00E3 \u0111\u01B0\u1EE3c chuy\u1EC3n v\u00E0o kho l\u01B0u tr\u1EEF.", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", children: "Quay l\u1EA1i danh s\u00E1ch" }) }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "17. Ki\u1EC3m th\u1EED B\u1ECDc ch\u1EEF & Kh\u00F4ng tr\u00E0n Container 340px (Narrow Box QA)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "\u0110\u1EA1t chu\u1EA9n Responsive" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "X\u00E1c minh \u0111\u1ED9 \u1ED5n \u0111\u1ECBnh hi\u1EC3n th\u1ECB c\u1EE7a Descriptions, Statistic, List, Timeline, Avatar, Tag, Segmented, InputNumber, Collapse, Drawer trigger, Steps, Result b\u00EAn trong khung ch\u1EE9a gi\u1EDBi h\u1EA1n 340px v\u1EDBi c\u00E2u ti\u1EBFng Vi\u1EC7t d\u00E0i v\u00E0 v\u0103n b\u1EA3n \u0111a d\u00F2ng." })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-box-340", style: {
                             width: '340px',
                             maxWidth: '100%',
                             padding: '16px',
@@ -9369,7 +10066,20 @@ function LibraryShowcase() {
                             flexDirection: 'column',
                             gap: '16px',
                             boxSizing: 'border-box',
-                        }, children: [(0, jsx_runtime_1.jsxs)("div", { id: "narrow-desc-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Descriptions 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions, { id: "desc-in-narrow-box", bordered: true, size: "small", layout: "vertical", column: 1, children: (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Ghi ch\u00FA \u0111i\u1EC1u h\u00E0nh bay \u0111\u1EB7c bi\u1EC7t", children: "H\u00E0nh kh\u00E1ch VIP y\u00EAu c\u1EA7u h\u1ED7 tr\u1EE3 xe l\u0103n t\u1EEB s\u1EA3nh \u0111\u00F3n kh\u00E1ch \u0111\u1EBFn t\u1EADn c\u1EEDa m\u00E1y bay s\u1ED1 15 N\u1ED9i B\u00E0i k\u00E8m th\u1EE7 t\u1EE5c \u01B0u ti\u00EAn nhanh." }) })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-stat-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Statistic 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-in-narrow-box", title: "T\u1ED5ng ho\u00E0n v\u00E9 & b\u1ED3i ho\u00E0n h\u00E0nh kh\u00E1ch", value: -28490000, prefix: "\u20AB", suffix: "VN\u0110", trend: "down", trendValue: "-12.8%", trendLabel: "v\u01B0\u1EE3t \u0111\u1ECBnh m\u1EE9c 24h" })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-list-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "List 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.List, { id: "list-in-narrow-box", size: "small", bordered: true, children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "narrow-list-item-1", children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { title: "VN216 \u00B7 C\u1EADp nh\u1EADt c\u1EEDa kh\u1EDFi h\u00E0nh", description: "C\u1EEDa ra m\u00E1y bay \u0111\u00E3 chuy\u1EC3n t\u1EEB C\u1EEDa 12 sang C\u1EEDa 15 do l\u01B0u l\u01B0\u1EE3ng s\u00E2n \u0111\u1ED7 t\u0103ng cao." }) }) })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-timeline-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Timeline 340px:" }), (0, jsx_runtime_1.jsxs)(design_system_1.Timeline, { id: "timeline-in-narrow-box", mode: "left", children: [(0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", children: "08:30 \u00B7 \u0110\u00E3 ho\u00E0n t\u1EA5t \u0111\u1ED1i so\u00E1t ch\u1EE9ng t\u1EEB chuy\u1EBFn bay" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "primary", status: "in-progress", children: "08:45 \u00B7 Ch\u1EDD x\u00E1c nh\u1EADn t\u1EEB c\u01A1 quan qu\u1EA3n l\u00FD kh\u00F4ng l\u01B0u" })] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-avatar-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Avatar 340px:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '12px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Avatar, { id: "avatar-in-narrow-box-1", size: "medium", badge: "numeric", count: 99, alt: "\u0110\u1EB7ng V\u0103n H\u1EADu", children: "\u0110\u1EB7ng V\u0103n H\u1EADu" }), (0, jsx_runtime_1.jsx)(design_system_1.Avatar, { id: "avatar-in-narrow-box-2", size: "medium", badge: "dot", shape: "square", alt: "Nguy\u1EC5n Ho\u00E0ng Anh", children: "Nguy\u1EC5n Ho\u00E0ng Anh" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#475569', lineHeight: 1.3 }, children: "T\u1ED5 tr\u01B0\u1EDFng ti\u1EBFp vi\u00EAn chuy\u1EBFn bay VN123 \u0111ang tr\u1EF1c tuy\u1EBFn" })] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-tag-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Tag 340px:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-1", color: "volcano", closable: true, children: "Chuy\u1EBFn bay \u0111\u00EAm" }), (0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-2", color: "gold", children: "VIP Priority" }), (0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-3", color: "lime", children: "\u0110\u1ED1i so\u00E1t OK" }), (0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-4", color: "magenta", children: "Khuy\u1EBFn m\u1EA1i 50%" })] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-segmented-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Segmented 340px (Block Mode):" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-in-narrow-box", block: true, size: "small", defaultValue: "Ng\u00E0y", options: ['Ngày', 'Tuần', 'Tháng', 'Năm'] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-inputnumber-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "InputNumber 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "inputnumber-in-narrow-box", size: "small", defaultValue: 150000, step: 5000, addonBefore: "\u20AB", addonAfter: "VND" })] })] })] })] }));
+                        }, children: [(0, jsx_runtime_1.jsxs)("div", { id: "narrow-desc-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Descriptions 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Descriptions, { id: "desc-in-narrow-box", bordered: true, size: "small", layout: "vertical", column: 1, children: (0, jsx_runtime_1.jsx)(design_system_1.Descriptions.Item, { label: "Ghi ch\u00FA \u0111i\u1EC1u h\u00E0nh bay \u0111\u1EB7c bi\u1EC7t", children: "H\u00E0nh kh\u00E1ch VIP y\u00EAu c\u1EA7u h\u1ED7 tr\u1EE3 xe l\u0103n t\u1EEB s\u1EA3nh \u0111\u00F3n kh\u00E1ch \u0111\u1EBFn t\u1EADn c\u1EEDa m\u00E1y bay s\u1ED1 15 N\u1ED9i B\u00E0i k\u00E8m th\u1EE7 t\u1EE5c \u01B0u ti\u00EAn nhanh." }) })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-stat-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Statistic 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Statistic, { id: "stat-in-narrow-box", title: "T\u1ED5ng ho\u00E0n v\u00E9 & b\u1ED3i ho\u00E0n h\u00E0nh kh\u00E1ch", value: -28490000, prefix: "\u20AB", suffix: "VN\u0110", trend: "down", trendValue: "-12.8%", trendLabel: "v\u01B0\u1EE3t \u0111\u1ECBnh m\u1EE9c 24h" })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-list-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "List 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.List, { id: "list-in-narrow-box", size: "small", bordered: true, children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item, { id: "narrow-list-item-1", children: (0, jsx_runtime_1.jsx)(design_system_1.List.Item.Meta, { title: "VN216 \u00B7 C\u1EADp nh\u1EADt c\u1EEDa kh\u1EDFi h\u00E0nh", description: "C\u1EEDa ra m\u00E1y bay \u0111\u00E3 chuy\u1EC3n t\u1EEB C\u1EEDa 12 sang C\u1EEDa 15 do l\u01B0u l\u01B0\u1EE3ng s\u00E2n \u0111\u1ED7 t\u0103ng cao." }) }) })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-timeline-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Timeline 340px:" }), (0, jsx_runtime_1.jsxs)(design_system_1.Timeline, { id: "timeline-in-narrow-box", mode: "left", children: [(0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "success", status: "completed", children: "08:30 \u00B7 \u0110\u00E3 ho\u00E0n t\u1EA5t \u0111\u1ED1i so\u00E1t ch\u1EE9ng t\u1EEB chuy\u1EBFn bay" }), (0, jsx_runtime_1.jsx)(design_system_1.Timeline.Item, { color: "primary", status: "in-progress", children: "08:45 \u00B7 Ch\u1EDD x\u00E1c nh\u1EADn t\u1EEB c\u01A1 quan qu\u1EA3n l\u00FD kh\u00F4ng l\u01B0u" })] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-avatar-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Avatar 340px:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '12px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Avatar, { id: "avatar-in-narrow-box-1", size: "medium", badge: "numeric", count: 99, alt: "\u0110\u1EB7ng V\u0103n H\u1EADu", children: "\u0110\u1EB7ng V\u0103n H\u1EADu" }), (0, jsx_runtime_1.jsx)(design_system_1.Avatar, { id: "avatar-in-narrow-box-2", size: "medium", badge: "dot", shape: "square", alt: "Nguy\u1EC5n Ho\u00E0ng Anh", children: "Nguy\u1EC5n Ho\u00E0ng Anh" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#475569', lineHeight: 1.3 }, children: "T\u1ED5 tr\u01B0\u1EDFng ti\u1EBFp vi\u00EAn chuy\u1EBFn bay VN123 \u0111ang tr\u1EF1c tuy\u1EBFn" })] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-tag-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Tag 340px:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-1", color: "volcano", closable: true, children: "Chuy\u1EBFn bay \u0111\u00EAm" }), (0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-2", color: "gold", children: "VIP Priority" }), (0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-3", color: "lime", children: "\u0110\u1ED1i so\u00E1t OK" }), (0, jsx_runtime_1.jsx)(design_system_1.Tag, { id: "tag-in-narrow-box-4", color: "magenta", children: "Khuy\u1EBFn m\u1EA1i 50%" })] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-segmented-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Segmented 340px (Block Mode):" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-in-narrow-box", block: true, size: "small", defaultValue: "Ng\u00E0y", options: ['Ngày', 'Tuần', 'Tháng', 'Năm'] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-inputnumber-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "InputNumber 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "inputnumber-in-narrow-box", size: "small", defaultValue: 150000, step: 5000, addonBefore: "\u20AB", addonAfter: "VND" })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-collapse-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Collapse 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Collapse, { id: "collapse-in-narrow-box", defaultActiveKey: ['nc-1'], items: [
+                                            {
+                                                key: 'nc-1',
+                                                label: 'Quy định hàng không thu hẹp 340px',
+                                                children: 'Toàn bộ nội dung và văn bản tiếng Việt dài tự động bọc dòng mượt mà không gây tràn khung ngang.',
+                                            },
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-drawer-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Drawer Trigger 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-drawer-in-narrow-box", variant: "secondary", size: "sm", style: { width: '100%' }, onClick: () => {
+                                            setDrawerPlacement('right');
+                                            setDrawerOpen(true);
+                                        }, children: "M\u1EDF Drawer t\u1EEB khung h\u1EB9p 340px" })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-steps-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Steps 340px (Vertical):" }), (0, jsx_runtime_1.jsx)(design_system_1.Steps, { id: "steps-in-narrow-box", direction: "vertical", size: "small", current: 1, items: [
+                                            { title: 'Khởi tạo', description: 'Đã sinh mã hồ sơ đặt chỗ' },
+                                            { title: 'Thanh toán', description: 'Đang xử lý qua cổng thẻ' },
+                                            { title: 'Hoàn tất', description: 'Gửi vé điện tử' },
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-result-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Result 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-in-narrow-box", status: "info", title: "Th\u00F4ng b\u00E1o 340px", subTitle: "V\u0103n b\u1EA3n m\u00F4 t\u1EA3 ph\u1EE5 \u0111\u01B0\u1EE3c b\u1ECDc g\u1ECDn g\u00E0ng trong gi\u1EDBi h\u1EA1n chi\u1EC1u ngang 340px." })] })] })] })] }));
 }
 
   });

@@ -340,6 +340,36 @@ export type {
   InputNumberSize,
 } from './InputNumber';
 
+// Flow & Feedback Expansion v1 Components
+export { Collapse, CollapsePanel } from './Collapse';
+export type {
+  CollapseProps,
+  CollapsePanelProps,
+  CollapseActiveKey,
+  CollapseItemType,
+} from './Collapse';
+
+export { Drawer } from './Drawer';
+export type {
+  DrawerProps,
+  DrawerPlacement,
+} from './Drawer';
+
+export { Steps } from './Steps';
+export type {
+  StepsProps,
+  StepItem,
+  StepStatus,
+  StepsDirection,
+  StepsSize,
+} from './Steps';
+
+export { Result } from './Result';
+export type {
+  ResultProps,
+  ResultStatus,
+} from './Result';
+
 
 
 
