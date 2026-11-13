@@ -24,6 +24,8 @@ var __importStar = (this && this.__importStar) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InputNumber = void 0;
+exports.addStep = addStep;
+exports.formatValueWithPrecisionAndBounds = formatValueWithPrecisionAndBounds;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const UpIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 10 10", width: "8", height: "8", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M5 2L1 7h8z" }) }));
@@ -36,15 +38,56 @@ function getPrecision(val) {
 function addStep(val, stepVal, precision) {
     const prec = precision !== undefined ? precision : Math.max(getPrecision(val), getPrecision(stepVal));
     const factor = Math.pow(10, prec);
-    return Math.round((val + stepVal) * factor) / factor;
+    return Number((Math.round((val + stepVal) * factor) / factor).toFixed(prec));
 }
-function clamp(val, min, max) {
-    let res = val;
-    if (min !== undefined && res < min)
-        res = min;
-    if (max !== undefined && res > max)
-        res = max;
-    return res;
+/**
+ * Làm tròn giá trị theo precision và đảm bảo không bao giờ vượt biên [min, max].
+ *
+ * Chính sách ưu tiên (Precedence & Safety Policy):
+ * 1. Bất biến khoảng [min, max] là ưu tiên an toàn cao nhất (Safety / Range Invariant):
+ *    Kết quả cuối cùng luôn tuân thủ min <= finalValue <= max (khi min <= max).
+ * 2. Trường hợp chuẩn (kMin <= kMax):
+ *    Khoảng [min, max] có thể biểu diễn ít nhất một bội số của 10^(-precision).
+ *    - Giá trị được làm tròn tới bội số lưới precision gần nhất.
+ *    - Nếu phép làm tròn vượt quá max, kết quả được kẹp về giá trị lưới lớn nhất <= max.
+ *    - Nếu phép làm tròn nhỏ hơn min, kết quả được kẹp về giá trị lưới nhỏ nhất >= min.
+ * 3. Trường hợp xung đột cấu hình (Configuration Conflict - kMin > kMax):
+ *    Khoảng [min, max] quá hẹp, không chứa bất kỳ số nào có đúng `precision` chữ số thập phân
+ *    (ví dụ: min = 1.02, max = 1.08 với precision = 1: không có số nào dạng x.x trong khoảng này).
+ *    - Chính sách: Bất biến [min, max] được bảo toàn tuyệt đối. Giá trị được kẹp trong [min, max]
+ *      (giữ nguyên giá trị biên thực tế min hoặc max).
+ *    - Tuyệt đối không làm tròn ra 1.0 hoặc 1.1 vì sẽ vi phạm an toàn khoảng giá trị.
+ */
+function formatValueWithPrecisionAndBounds(val, precision, min, max) {
+    if (min !== undefined && max !== undefined && min > max) {
+        return val;
+    }
+    if (precision === undefined) {
+        let res = val;
+        if (min !== undefined && res < min)
+            res = min;
+        if (max !== undefined && res > max)
+            res = max;
+        return res;
+    }
+    const factor = Math.pow(10, precision);
+    const kMin = min !== undefined ? Math.ceil(Number((min * factor).toFixed(6))) : -Infinity;
+    const kMax = max !== undefined ? Math.floor(Number((max * factor).toFixed(6))) : Infinity;
+    if (kMin <= kMax) {
+        let kVal = Math.round(Number((val * factor).toFixed(6)));
+        if (kVal < kMin)
+            kVal = kMin;
+        if (kVal > kMax)
+            kVal = kMax;
+        return Number((kVal / factor).toFixed(precision));
+    }
+    // Xung đột cấu hình: ưu tiên bất biến [min, max]
+    let clamped = val;
+    if (min !== undefined && clamped < min)
+        clamped = min;
+    if (max !== undefined && clamped > max)
+        clamped = max;
+    return clamped;
 }
 function normalizeSize(size) {
     if (size === 'sm' || size === 'small')
@@ -71,26 +114,75 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
     const [isFocused, setIsFocused] = React.useState(false);
     const inputRef = React.useRef(null);
     React.useImperativeHandle(ref, () => inputRef.current);
+    const prevValueRef = React.useRef(value);
     // Đồng bộ giá trị bên ngoài vào khi ở chế độ controlled
     React.useEffect(() => {
-        if (isControlled) {
-            if (value === null || value === undefined) {
+        if (!isControlled)
+            return;
+        const isExternalChange = prevValueRef.current !== value;
+        prevValueRef.current = value;
+        if (value === null || value === undefined) {
+            if (!isFocused || isExternalChange) {
                 setInputValue('');
+                if (inputRef.current)
+                    inputRef.current.value = '';
             }
-            else {
-                const parsed = parseFloat(inputValue);
-                if (isNaN(parsed) || parsed !== value) {
-                    setInputValue(String(value));
-                }
+            return;
+        }
+        // Khi không còn focus: luôn đồng bộ và hiển thị giá trị số chuẩn hóa từ value
+        if (!isFocused) {
+            setInputValue(String(value));
+            if (inputRef.current)
+                inputRef.current.value = String(value);
+            return;
+        }
+        // Khi đang focus: chỉ đồng bộ nếu value bị thay đổi thực sự từ nguồn bên ngoài
+        if (isExternalChange) {
+            const parsed = parseFloat(inputValue.replace(',', '.'));
+            if (isNaN(parsed) || parsed !== value) {
+                setInputValue(String(value));
+                if (inputRef.current)
+                    inputRef.current.value = String(value);
             }
         }
-    }, [value, isControlled]);
+    }, [value, isControlled, isFocused]);
+    const effectiveMax = React.useMemo(() => {
+        if (max === undefined)
+            return undefined;
+        if (precision === undefined)
+            return max;
+        const factor = Math.pow(10, precision);
+        const kMax = Math.floor(Number((max * factor).toFixed(6)));
+        const kMin = min !== undefined ? Math.ceil(Number((min * factor).toFixed(6))) : -Infinity;
+        return kMin <= kMax ? Number((kMax / factor).toFixed(precision)) : max;
+    }, [max, min, precision]);
+    const effectiveMin = React.useMemo(() => {
+        if (min === undefined)
+            return undefined;
+        if (precision === undefined)
+            return min;
+        const factor = Math.pow(10, precision);
+        const kMin = Math.ceil(Number((min * factor).toFixed(6)));
+        const kMax = max !== undefined ? Math.floor(Number((max * factor).toFixed(6))) : Infinity;
+        return kMin <= kMax ? Number((kMin / factor).toFixed(precision)) : min;
+    }, [min, max, precision]);
     // Xử lý commit và clamp khi blur hoặc nhấn Enter
     const commitValue = () => {
+        if (disabled || readOnly) {
+            const resetStr = currentValue !== null && currentValue !== undefined ? String(currentValue) : '';
+            setInputValue(resetStr);
+            if (inputRef.current) {
+                inputRef.current.value = resetStr;
+            }
+            return;
+        }
         const currentStr = inputRef.current ? inputRef.current.value : inputValue;
         const trimmed = currentStr.trim();
-        if (trimmed === '' || trimmed === '-' || trimmed === '+' || trimmed === '.' || trimmed === ',') {
+        if (trimmed === '' || trimmed === '-' || trimmed === '+' || trimmed === '.' || trimmed === ',' || trimmed === '-.' || trimmed === '+.') {
             setInputValue('');
+            if (inputRef.current) {
+                inputRef.current.value = '';
+            }
             if (currentValue !== null) {
                 if (!isControlled)
                     setInternalValue(null);
@@ -100,14 +192,18 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
         }
         let parsed = Number(trimmed.replace(',', '.'));
         if (isNaN(parsed)) {
-            setInputValue(currentValue !== null && currentValue !== undefined ? String(currentValue) : '');
+            const fallbackStr = currentValue !== null && currentValue !== undefined ? String(currentValue) : '';
+            setInputValue(fallbackStr);
+            if (inputRef.current) {
+                inputRef.current.value = fallbackStr;
+            }
             return;
         }
-        parsed = clamp(parsed, min, max);
-        if (precision !== undefined) {
-            parsed = Number(parsed.toFixed(precision));
-        }
+        parsed = formatValueWithPrecisionAndBounds(parsed, precision, min, max);
         setInputValue(String(parsed));
+        if (inputRef.current) {
+            inputRef.current.value = String(parsed);
+        }
         if (parsed !== currentValue) {
             if (!isControlled)
                 setInternalValue(parsed);
@@ -115,6 +211,8 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
         }
     };
     const handleInputChange = (e) => {
+        if (disabled || readOnly)
+            return;
         const raw = e.target.value;
         // 1. Rỗng
         if (raw === '') {
@@ -152,14 +250,14 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
         const current = typeof currentValue === 'number'
             ? currentValue
             : direction > 0
-                ? min ?? 0
-                : max ?? 0;
-        let next = addStep(current, direction * step, precision);
-        next = clamp(next, min, max);
-        if (precision !== undefined) {
-            next = Number(next.toFixed(precision));
-        }
+                ? effectiveMin ?? 0
+                : effectiveMax ?? 0;
+        const rawNext = addStep(current, direction * step, precision);
+        const next = formatValueWithPrecisionAndBounds(rawNext, precision, min, max);
         setInputValue(String(next));
+        if (inputRef.current) {
+            inputRef.current.value = String(next);
+        }
         if (next !== currentValue) {
             if (!isControlled)
                 setInternalValue(next);
@@ -172,10 +270,23 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
     };
     const handleBlur = (e) => {
         setIsFocused(false);
-        commitValue();
+        if (!disabled && !readOnly) {
+            commitValue();
+        }
+        else {
+            const resetStr = currentValue !== null && currentValue !== undefined ? String(currentValue) : '';
+            setInputValue(resetStr);
+            if (inputRef.current) {
+                inputRef.current.value = resetStr;
+            }
+        }
         onBlur?.(e);
     };
     const handleKeyDown = (e) => {
+        if (disabled || readOnly) {
+            onKeyDown?.(e);
+            return;
+        }
         if (e.key === 'ArrowUp') {
             e.preventDefault();
             handleStep(1);
@@ -192,10 +303,10 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
     };
     const isUpDisabled = disabled ||
         readOnly ||
-        (max !== undefined && currentValue !== null && currentValue !== undefined && currentValue >= max);
+        (effectiveMax !== undefined && currentValue !== null && currentValue !== undefined && currentValue >= effectiveMax);
     const isDownDisabled = disabled ||
         readOnly ||
-        (min !== undefined && currentValue !== null && currentValue !== undefined && currentValue <= min);
+        (effectiveMin !== undefined && currentValue !== null && currentValue !== undefined && currentValue <= effectiveMin);
     const resolvedSize = normalizeSize(size);
     const sizeClass = `ds-input-number--${resolvedSize}`;
     const focusedClass = isFocused ? 'ds-input-number--focused' : undefined;

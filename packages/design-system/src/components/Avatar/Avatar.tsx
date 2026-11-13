@@ -163,3 +163,4 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
 );
 
 Avatar.displayName = 'Avatar';
+

@@ -99,7 +99,10 @@ exports.Segmented = React.forwardRef(({ options, value, defaultValue, size = 'me
             handleSelect(targetOpt.value, targetOpt.disabled);
             itemRefs.current[targetOptionIdx]?.focus();
         }
+        restProps.onKeyDown?.(e);
     };
+    const firstEnabledIdx = normalizedOptions.findIndex((opt) => !disabled && !opt.disabled);
+    const hasSelectedEnabled = normalizedOptions.some((opt) => opt.value === currentValue && !disabled && !opt.disabled);
     const sizeClass = `ds-segmented--${size}`;
     const blockClass = block ? 'ds-segmented--block' : undefined;
     const disabledClass = disabled ? 'ds-segmented--disabled' : undefined;
@@ -114,9 +117,10 @@ exports.Segmented = React.forwardRef(({ options, value, defaultValue, size = 'me
             .join(' '), style: style, ...restProps, children: normalizedOptions.map((opt, idx) => {
             const isSelected = opt.value === currentValue;
             const isItemDisabled = disabled || Boolean(opt.disabled);
+            const isTabCandidate = isSelected || (!hasSelectedEnabled && idx === firstEnabledIdx);
             return ((0, jsx_runtime_1.jsxs)("button", { ref: (el) => {
                     itemRefs.current[idx] = el;
-                }, type: "button", role: "radio", "aria-checked": isSelected, "aria-disabled": isItemDisabled ? 'true' : undefined, disabled: isItemDisabled, tabIndex: isSelected && !isItemDisabled ? 0 : -1, title: opt.title, onClick: () => handleSelect(opt.value, opt.disabled), className: [
+                }, type: "button", role: "radio", "aria-checked": isSelected, "aria-disabled": isItemDisabled ? 'true' : undefined, disabled: isItemDisabled, tabIndex: isTabCandidate && !isItemDisabled ? 0 : -1, title: opt.title, onClick: () => handleSelect(opt.value, opt.disabled), className: [
                     'ds-segmented__item',
                     isSelected ? 'ds-segmented__item--selected' : undefined,
                     isItemDisabled ? 'ds-segmented__item--disabled' : undefined,

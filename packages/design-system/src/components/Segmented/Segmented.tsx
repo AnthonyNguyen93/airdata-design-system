@@ -104,7 +104,14 @@ export const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
         handleSelect(targetOpt.value, targetOpt.disabled);
         itemRefs.current[targetOptionIdx]?.focus();
       }
+
+      (restProps as { onKeyDown?: (e: React.KeyboardEvent<HTMLDivElement>) => void }).onKeyDown?.(e);
     };
+
+    const firstEnabledIdx = normalizedOptions.findIndex((opt) => !disabled && !opt.disabled);
+    const hasSelectedEnabled = normalizedOptions.some(
+      (opt) => opt.value === currentValue && !disabled && !opt.disabled
+    );
 
     const sizeClass = `ds-segmented--${size}`;
     const blockClass = block ? 'ds-segmented--block' : undefined;
@@ -133,6 +140,7 @@ export const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
         {normalizedOptions.map((opt, idx) => {
           const isSelected = opt.value === currentValue;
           const isItemDisabled = disabled || Boolean(opt.disabled);
+          const isTabCandidate = isSelected || (!hasSelectedEnabled && idx === firstEnabledIdx);
 
           return (
             <button
@@ -145,7 +153,7 @@ export const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
               aria-checked={isSelected}
               aria-disabled={isItemDisabled ? 'true' : undefined}
               disabled={isItemDisabled}
-              tabIndex={isSelected && !isItemDisabled ? 0 : -1}
+              tabIndex={isTabCandidate && !isItemDisabled ? 0 : -1}
               title={opt.title}
               onClick={() => handleSelect(opt.value, opt.disabled)}
               className={[
@@ -168,3 +176,4 @@ export const Segmented = React.forwardRef<HTMLDivElement, SegmentedProps>(
 );
 
 Segmented.displayName = 'Segmented';
+

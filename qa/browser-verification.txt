@@ -38,7 +38,7 @@ Testing pagination navigation and auto-reset on multipage fixture...
 Capturing Booking Screen @ 1440px (exact canvas frame 1440x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (73.8 KB)
 Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.2 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.1 KB)
 Generating Booking Side-by-Side Comparisons (Figma vs React)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
@@ -202,6 +202,7 @@ Testing Tag Component (Figma 4085:11581, 24 variants)...
   [PASS] Closable Tag with accessible close button verified
   [PASS] Tag dismissal via mouse click verified
   [PASS] Tag dismissal via keyboard Enter and counter update verified
+  [PASS] Tag focus transfer upon dismissal verified (focus moved to sibling close button, not lost to document.body)
 Testing Segmented Component (Figma 4085:11074, 24 variants)...
   [PASS] Segmented semantic radiogroup and radio roles verified
   [PASS] Segmented sizes (small 26px, medium 32px, large 40px) verified
@@ -209,6 +210,10 @@ Testing Segmented Component (Figma 4085:11074, 24 variants)...
   [PASS] Segmented external controlled value sync to "Quý" verified
   [PASS] Segmented option click updates value and fires callback (count = 1)
   [PASS] Segmented suppresses callback when selecting already-selected option
+  [PASS] Segmented ArrowRight skipped disabled options (Quý, Năm) and wrapped to Ngày
+  [PASS] Segmented ArrowLeft skipped disabled options and moved to Tháng
+  [PASS] Segmented End key focused and selected last enabled option (Tháng), skipping disabled options
+  [PASS] Segmented Home key focused and selected first enabled option (Ngày)
 Testing InputNumber Component (Figma 4085:10587, 24 variants)...
   [PASS] InputNumber sizes (24px, 32px, 40px) and prefix/suffix/addonBefore/addonAfter verified
   [PASS] InputNumber step 0.1 precision calculation verified (1.5 + 0.1 = 1.6, zero floating point accumulation error)
@@ -217,6 +222,18 @@ Testing InputNumber Component (Figma 4085:10587, 24 variants)...
   [PASS] InputNumber supports empty/null value
   [PASS] InputNumber permits temporary "-" typing state without breaking typing or throwing NaN
   [PASS] InputNumber commits and clamps value on blur (-25)
+  [PASS] InputNumber repeated decimal steps accumulated cleanly to 2.0 without floating point drift (actual: 2)
+  [PASS] InputNumber allows typing single dot "." as temporary state
+  [PASS] InputNumber allows typing "1." without premature NaN conversion
+  [PASS] InputNumber commits "1." to 1 on blur
+  [PASS] InputNumber controlled value synced to 42 from external update
+  [PASS] InputNumber precision max clamp: stepper Up button disabled at effective max 10 for max=10.4, precision=0
+  [PASS] InputNumber precision max clamp: 10.8 rounded down and clamped to 10 (never 11 > 10.4; actual: 10)
+  [PASS] InputNumber precision min clamp: 0.2 rounded and clamped to 1 (never 0 < 0.4; actual: 1)
+  [PASS] InputNumber configuration conflict: min boundary 1.02 strictly preserved (never 1.0; actual: 1.02)
+  [PASS] InputNumber configuration conflict: max boundary 1.08 strictly preserved (never 1.1; actual: 1.08)
+  [PASS] Disabled InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks
+  [PASS] ReadOnly InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks
 Testing Narrow Container (340px) bounding box overflow and text wrapping...
   [PASS] All 8 components found in 340px narrow container test box
   [PASS] Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
@@ -228,8 +245,8 @@ Testing Narrow Container (340px) bounding box overflow and text wrapping...
   [PASS] Narrow Segmented (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow InputNumber (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
 Capturing Library Showcase screenshot @ 1440px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (549.3 KB)
-  [PASS] Library Showcase @ 1440px captured (549.3 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (548.5 KB)
+  [PASS] Library Showcase @ 1440px captured (548.5 KB)
 Capturing Library Showcase screenshot @ 1024px...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (565.9 KB)
   [PASS] Library Showcase @ 1024px captured (565.9 KB)
@@ -237,5 +254,5 @@ Capturing Library Showcase screenshot @ 1024px...
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 160/160 tests successful (100%)
+ VERIFICATION PASSED: 177/177 tests successful (100%)
 ===============================================================

@@ -1517,6 +1517,32 @@ async function runVerification() {
     `);
     assert(tagClosed2 && tagClosed2.tagIsGone && tagClosed2.count.includes('2'), 'Tag dismissal via keyboard Enter and counter update verified');
 
+    // Test Tag focus transfer: focus close button of #tag-closable-2, press Enter, verify activeElement moves to close button of #tag-closable-3 and NOT document.body
+    await client.evaluate(`
+      (() => {
+        const closeBtn2 = document.querySelector('#tag-closable-2 .ds-tag__close');
+        if (closeBtn2) {
+          closeBtn2.focus();
+          const evt = new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true });
+          closeBtn2.dispatchEvent(evt);
+        }
+      })()
+    `);
+    await sleep(200);
+    const tagFocusTransfer = await client.evaluate(`
+      (() => {
+        const active = document.activeElement;
+        const targetCloseBtn = document.querySelector('#tag-closable-3 .ds-tag__close');
+        return {
+          activeIsNotBody: active !== null && active !== document.body,
+          activeIsTargetCloseBtn: active === targetCloseBtn,
+          activeTagName: active?.tagName,
+          activeClass: active?.className,
+        };
+      })()
+    `);
+    assert(tagFocusTransfer && tagFocusTransfer.activeIsNotBody && tagFocusTransfer.activeIsTargetCloseBtn, 'Tag focus transfer upon dismissal verified (focus moved to sibling close button, not lost to document.body)');
+
     // 4.11 Segmented Verification
     console.log('Testing Segmented Component (Figma 4085:11074, 24 variants)...');
     const segmentedStructure = await client.evaluate(`
@@ -1614,6 +1640,117 @@ async function runVerification() {
       })()
     `);
     assert(segControlled3 && segControlled3.valText === 'Tháng' && segControlled3.countText === '1', 'Segmented suppresses callback when selecting already-selected option');
+
+    // Test Segmented Arrow / Home / End keyboard navigation skipping disabled options
+    await client.evaluate(`
+      (() => {
+        // Click & focus the radiogroup item 'Tháng' in #segmented-option-disabled
+        const items = document.querySelectorAll('#segmented-option-disabled .ds-segmented__item');
+        const thangBtn = Array.from(items).find(i => i.innerText.includes('Tháng'));
+        if (thangBtn) {
+          thangBtn.click();
+          thangBtn.focus();
+        }
+      })()
+    `);
+    await sleep(100);
+
+    // From 'Tháng' (idx 2), pressing ArrowRight should skip 'Quý' (idx 3, disabled) and 'Năm' (idx 4, disabled), wrapping to 'Ngày' (idx 0)
+    await client.evaluate(`
+      (() => {
+        const seg = document.getElementById('segmented-option-disabled');
+        if (seg) {
+          const evt = new KeyboardEvent('keydown', { key: 'ArrowRight', code: 'ArrowRight', bubbles: true });
+          seg.dispatchEvent(evt);
+        }
+      })()
+    `);
+    await sleep(150);
+    const segSkipArrowRight = await client.evaluate(`
+      (() => {
+        const active = document.activeElement;
+        const valText = document.getElementById('segmented-opt-disabled-val')?.innerText.trim();
+        const count = document.getElementById('segmented-opt-disabled-count')?.innerText.trim();
+        return {
+          activeText: active?.innerText.trim(),
+          valText,
+          count,
+        };
+      })()
+    `);
+    assert(segSkipArrowRight && segSkipArrowRight.valText === 'Ngày' && segSkipArrowRight.activeText === 'Ngày', 'Segmented ArrowRight skipped disabled options (Quý, Năm) and wrapped to Ngày');
+
+    // From 'Ngày' (idx 0), pressing ArrowLeft should skip 'Năm' (idx 4, disabled) and 'Quý' (idx 3, disabled), wrapping to 'Tháng' (idx 2)
+    await client.evaluate(`
+      (() => {
+        const seg = document.getElementById('segmented-option-disabled');
+        if (seg) {
+          const evt = new KeyboardEvent('keydown', { key: 'ArrowLeft', code: 'ArrowLeft', bubbles: true });
+          seg.dispatchEvent(evt);
+        }
+      })()
+    `);
+    await sleep(150);
+    const segSkipArrowLeft = await client.evaluate(`
+      (() => {
+        const active = document.activeElement;
+        const valText = document.getElementById('segmented-opt-disabled-val')?.innerText.trim();
+        return {
+          activeText: active?.innerText.trim(),
+          valText,
+        };
+      })()
+    `);
+    assert(segSkipArrowLeft && segSkipArrowLeft.valText === 'Tháng' && segSkipArrowLeft.activeText === 'Tháng', 'Segmented ArrowLeft skipped disabled options and moved to Tháng');
+
+    // Press End: should jump to the last ENABLED option ('Tháng'), never 'Quý' or 'Năm'
+    // First select 'Ngày'
+    await client.evaluate(`
+      (() => {
+        const items = document.querySelectorAll('#segmented-option-disabled .ds-segmented__item');
+        items[0]?.click();
+      })()
+    `);
+    await sleep(100);
+    // Now dispatch End
+    await client.evaluate(`
+      (() => {
+        const seg = document.getElementById('segmented-option-disabled');
+        if (seg) {
+          const evt = new KeyboardEvent('keydown', { key: 'End', code: 'End', bubbles: true });
+          seg.dispatchEvent(evt);
+        }
+      })()
+    `);
+    await sleep(150);
+    const segEndCheck = await client.evaluate(`
+      (() => {
+        const valText = document.getElementById('segmented-opt-disabled-val')?.innerText.trim();
+        const activeText = document.activeElement?.innerText.trim();
+        return { valText, activeText };
+      })()
+    `);
+    assert(segEndCheck && segEndCheck.valText === 'Tháng' && segEndCheck.activeText === 'Tháng', 'Segmented End key focused and selected last enabled option (Tháng), skipping disabled options');
+
+    // Now dispatch Home: should jump to the first ENABLED option ('Ngày')
+    await client.evaluate(`
+      (() => {
+        const seg = document.getElementById('segmented-option-disabled');
+        if (seg) {
+          const evt = new KeyboardEvent('keydown', { key: 'Home', code: 'Home', bubbles: true });
+          seg.dispatchEvent(evt);
+        }
+      })()
+    `);
+    await sleep(150);
+    const segHomeCheck = await client.evaluate(`
+      (() => {
+        const valText = document.getElementById('segmented-opt-disabled-val')?.innerText.trim();
+        const activeText = document.activeElement?.innerText.trim();
+        return { valText, activeText };
+      })()
+    `);
+    assert(segHomeCheck && segHomeCheck.valText === 'Ngày' && segHomeCheck.activeText === 'Ngày', 'Segmented Home key focused and selected first enabled option (Ngày)');
 
     // 4.12 InputNumber Verification
     console.log('Testing InputNumber Component (Figma 4085:10587, 24 variants)...');
@@ -1752,6 +1889,230 @@ async function runVerification() {
       })()
     `);
     assert(blurCommitCheck && blurCommitCheck.inputVal === '-25' && blurCommitCheck.displayVal === '-25', 'InputNumber commits and clamps value on blur (-25)');
+
+    // Repeated decimal steps: 4 clicks of step 0.1 on #input-number-decimal-step (1.6 -> 2.0)
+    for (let i = 0; i < 4; i++) {
+      await client.evaluate(`
+        (() => {
+          const stepInput = document.getElementById('input-number-decimal-step');
+          const stepEl = stepInput?.closest('.ds-input-number');
+          const upBtn = stepEl?.querySelector('.ds-input-number__handler-up');
+          upBtn?.click();
+        })()
+      `);
+      await sleep(60);
+    }
+    const repeatedStepCheck = await client.evaluate(`document.getElementById('input-number-decimal-step')?.value`);
+    assert(repeatedStepCheck === '2' || repeatedStepCheck === '2.0', `InputNumber repeated decimal steps accumulated cleanly to 2.0 without floating point drift (actual: ${repeatedStepCheck})`);
+
+    // Test temporary decimal input typing (typing ".", "1.") without premature NaN or collapse
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '.');
+          else input.value = '.';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(80);
+    const dotTyping = await client.evaluate(`document.getElementById('input-number-controlled')?.value`);
+    assert(dotTyping === '.', 'InputNumber allows typing single dot "." as temporary state');
+
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '1.');
+          else input.value = '1.';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(80);
+    const oneDotTyping = await client.evaluate(`document.getElementById('input-number-controlled')?.value`);
+    assert(oneDotTyping === '1.', 'InputNumber allows typing "1." without premature NaN conversion');
+
+    // Focus and Blur on "1." commits to 1
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        if (input) {
+          input.focus();
+          input.blur();
+          input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const oneDotCommitted = await client.evaluate(`document.getElementById('input-number-controlled')?.value`);
+    assert(oneDotCommitted === '1', 'InputNumber commits "1." to 1 on blur');
+
+    // External controlled sync via button "Đặt giá trị 42"
+    await client.evaluate(`document.getElementById('btn-set-num-42')?.click()`);
+    await sleep(150);
+    const num42Check = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        const display = document.getElementById('input-number-display-val')?.innerText.trim();
+        return { inputVal: input?.value, displayVal: display };
+      })()
+    `);
+    assert(num42Check && num42Check.inputVal === '42' && num42Check.displayVal === '42', 'InputNumber controlled value synced to 42 from external update');
+
+    // Test Precision & Bounds consistency (Max clamp, Min clamp, Range Conflict)
+    // 1. Max clamp: min=0, max=10.4, precision=0. Stepper up disabled at effectiveMax 10; typing 10.8 clamps to 10
+    const maxClampUpDisabled = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-precision-max');
+        const wrap = input?.closest('.ds-input-number');
+        const upBtn = wrap?.querySelector('.ds-input-number__handler-up');
+        return upBtn?.disabled === true;
+      })()
+    `);
+    assert(maxClampUpDisabled, 'InputNumber precision max clamp: stepper Up button disabled at effective max 10 for max=10.4, precision=0');
+
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-precision-max');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '10.8');
+          else input.value = '10.8';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.blur();
+          input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const maxClampVal = await client.evaluate(`document.getElementById('input-number-precision-max')?.value`);
+    assert(maxClampVal === '10', `InputNumber precision max clamp: 10.8 rounded down and clamped to 10 (never 11 > 10.4; actual: ${maxClampVal})`);
+
+    // 2. Min clamp: min=0.4, max=10, precision=0. Typing 0.2 clamps to 1 (>= 0.4), not 0
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-precision-min');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '0.2');
+          else input.value = '0.2';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.blur();
+          input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const minClampVal = await client.evaluate(`document.getElementById('input-number-precision-min')?.value`);
+    assert(minClampVal === '1', `InputNumber precision min clamp: 0.2 rounded and clamped to 1 (never 0 < 0.4; actual: ${minClampVal})`);
+
+    // 3. Configuration conflict: min=1.02, max=1.08, precision=1. Typing 1.00 clamps to 1.02, typing 1.10 clamps to 1.08
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-precision-conflict');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '1.00');
+          else input.value = '1.00';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.blur();
+          input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const conflictLowVal = await client.evaluate(`document.getElementById('input-number-precision-conflict')?.value`);
+    assert(conflictLowVal === '1.02', `InputNumber configuration conflict: min boundary 1.02 strictly preserved (never 1.0; actual: ${conflictLowVal})`);
+
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-precision-conflict');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '1.10');
+          else input.value = '1.10';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.blur();
+          input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const conflictHighVal = await client.evaluate(`document.getElementById('input-number-precision-conflict')?.value`);
+    assert(conflictHighVal === '1.08', `InputNumber configuration conflict: max boundary 1.08 strictly preserved (never 1.1; actual: ${conflictHighVal})`);
+
+    // Test Disabled & ReadOnly: cannot commit or emit onChange via blur, Enter, stepper, or Arrow keys
+    // A. Disabled InputNumber
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-disabled');
+        if (input) {
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '1234');
+          else input.value = '1234';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('blur', { bubbles: true }));
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', code: 'ArrowUp', bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const disabledChecks = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-disabled');
+        const count = document.getElementById('input-number-disabled-callback-count')?.innerText.trim();
+        return {
+          val: input?.value,
+          count,
+        };
+      })()
+    `);
+    assert(disabledChecks && disabledChecks.val === '999' && disabledChecks.count === '0', 'Disabled InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks');
+
+    // B. ReadOnly InputNumber
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-readonly');
+        if (input) {
+          input.focus();
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (setter) setter.call(input, '9999');
+          else input.value = '9999';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.blur();
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', code: 'ArrowUp', bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const readOnlyChecks = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-readonly');
+        const count = document.getElementById('input-number-readonly-callback-count')?.innerText.trim();
+        return {
+          val: input?.value,
+          count,
+        };
+      })()
+    `);
+    assert(readOnlyChecks && readOnlyChecks.val === '4500' && readOnlyChecks.count === '0', 'ReadOnly InputNumber rejected all mutation attempts (blur, Enter, Arrow keys) and emitted 0 callbacks');
 
     // 4.13 Narrow Container 340px Overflow and Wrapping Verification
     console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping...');

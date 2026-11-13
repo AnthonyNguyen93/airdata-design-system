@@ -3985,6 +3985,8 @@ var __importStar = (this && this.__importStar) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InputNumber = void 0;
+exports.addStep = addStep;
+exports.formatValueWithPrecisionAndBounds = formatValueWithPrecisionAndBounds;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const UpIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 10 10", width: "8", height: "8", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M5 2L1 7h8z" }) }));
@@ -3997,15 +3999,56 @@ function getPrecision(val) {
 function addStep(val, stepVal, precision) {
     const prec = precision !== undefined ? precision : Math.max(getPrecision(val), getPrecision(stepVal));
     const factor = Math.pow(10, prec);
-    return Math.round((val + stepVal) * factor) / factor;
+    return Number((Math.round((val + stepVal) * factor) / factor).toFixed(prec));
 }
-function clamp(val, min, max) {
-    let res = val;
-    if (min !== undefined && res < min)
-        res = min;
-    if (max !== undefined && res > max)
-        res = max;
-    return res;
+/**
+ * Làm tròn giá trị theo precision và đảm bảo không bao giờ vượt biên [min, max].
+ *
+ * Chính sách ưu tiên (Precedence & Safety Policy):
+ * 1. Bất biến khoảng [min, max] là ưu tiên an toàn cao nhất (Safety / Range Invariant):
+ *    Kết quả cuối cùng luôn tuân thủ min <= finalValue <= max (khi min <= max).
+ * 2. Trường hợp chuẩn (kMin <= kMax):
+ *    Khoảng [min, max] có thể biểu diễn ít nhất một bội số của 10^(-precision).
+ *    - Giá trị được làm tròn tới bội số lưới precision gần nhất.
+ *    - Nếu phép làm tròn vượt quá max, kết quả được kẹp về giá trị lưới lớn nhất <= max.
+ *    - Nếu phép làm tròn nhỏ hơn min, kết quả được kẹp về giá trị lưới nhỏ nhất >= min.
+ * 3. Trường hợp xung đột cấu hình (Configuration Conflict - kMin > kMax):
+ *    Khoảng [min, max] quá hẹp, không chứa bất kỳ số nào có đúng `precision` chữ số thập phân
+ *    (ví dụ: min = 1.02, max = 1.08 với precision = 1: không có số nào dạng x.x trong khoảng này).
+ *    - Chính sách: Bất biến [min, max] được bảo toàn tuyệt đối. Giá trị được kẹp trong [min, max]
+ *      (giữ nguyên giá trị biên thực tế min hoặc max).
+ *    - Tuyệt đối không làm tròn ra 1.0 hoặc 1.1 vì sẽ vi phạm an toàn khoảng giá trị.
+ */
+function formatValueWithPrecisionAndBounds(val, precision, min, max) {
+    if (min !== undefined && max !== undefined && min > max) {
+        return val;
+    }
+    if (precision === undefined) {
+        let res = val;
+        if (min !== undefined && res < min)
+            res = min;
+        if (max !== undefined && res > max)
+            res = max;
+        return res;
+    }
+    const factor = Math.pow(10, precision);
+    const kMin = min !== undefined ? Math.ceil(Number((min * factor).toFixed(6))) : -Infinity;
+    const kMax = max !== undefined ? Math.floor(Number((max * factor).toFixed(6))) : Infinity;
+    if (kMin <= kMax) {
+        let kVal = Math.round(Number((val * factor).toFixed(6)));
+        if (kVal < kMin)
+            kVal = kMin;
+        if (kVal > kMax)
+            kVal = kMax;
+        return Number((kVal / factor).toFixed(precision));
+    }
+    // Xung đột cấu hình: ưu tiên bất biến [min, max]
+    let clamped = val;
+    if (min !== undefined && clamped < min)
+        clamped = min;
+    if (max !== undefined && clamped > max)
+        clamped = max;
+    return clamped;
 }
 function normalizeSize(size) {
     if (size === 'sm' || size === 'small')
@@ -4032,26 +4075,75 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
     const [isFocused, setIsFocused] = React.useState(false);
     const inputRef = React.useRef(null);
     React.useImperativeHandle(ref, () => inputRef.current);
+    const prevValueRef = React.useRef(value);
     // Đồng bộ giá trị bên ngoài vào khi ở chế độ controlled
     React.useEffect(() => {
-        if (isControlled) {
-            if (value === null || value === undefined) {
+        if (!isControlled)
+            return;
+        const isExternalChange = prevValueRef.current !== value;
+        prevValueRef.current = value;
+        if (value === null || value === undefined) {
+            if (!isFocused || isExternalChange) {
                 setInputValue('');
+                if (inputRef.current)
+                    inputRef.current.value = '';
             }
-            else {
-                const parsed = parseFloat(inputValue);
-                if (isNaN(parsed) || parsed !== value) {
-                    setInputValue(String(value));
-                }
+            return;
+        }
+        // Khi không còn focus: luôn đồng bộ và hiển thị giá trị số chuẩn hóa từ value
+        if (!isFocused) {
+            setInputValue(String(value));
+            if (inputRef.current)
+                inputRef.current.value = String(value);
+            return;
+        }
+        // Khi đang focus: chỉ đồng bộ nếu value bị thay đổi thực sự từ nguồn bên ngoài
+        if (isExternalChange) {
+            const parsed = parseFloat(inputValue.replace(',', '.'));
+            if (isNaN(parsed) || parsed !== value) {
+                setInputValue(String(value));
+                if (inputRef.current)
+                    inputRef.current.value = String(value);
             }
         }
-    }, [value, isControlled]);
+    }, [value, isControlled, isFocused]);
+    const effectiveMax = React.useMemo(() => {
+        if (max === undefined)
+            return undefined;
+        if (precision === undefined)
+            return max;
+        const factor = Math.pow(10, precision);
+        const kMax = Math.floor(Number((max * factor).toFixed(6)));
+        const kMin = min !== undefined ? Math.ceil(Number((min * factor).toFixed(6))) : -Infinity;
+        return kMin <= kMax ? Number((kMax / factor).toFixed(precision)) : max;
+    }, [max, min, precision]);
+    const effectiveMin = React.useMemo(() => {
+        if (min === undefined)
+            return undefined;
+        if (precision === undefined)
+            return min;
+        const factor = Math.pow(10, precision);
+        const kMin = Math.ceil(Number((min * factor).toFixed(6)));
+        const kMax = max !== undefined ? Math.floor(Number((max * factor).toFixed(6))) : Infinity;
+        return kMin <= kMax ? Number((kMin / factor).toFixed(precision)) : min;
+    }, [min, max, precision]);
     // Xử lý commit và clamp khi blur hoặc nhấn Enter
     const commitValue = () => {
+        if (disabled || readOnly) {
+            const resetStr = currentValue !== null && currentValue !== undefined ? String(currentValue) : '';
+            setInputValue(resetStr);
+            if (inputRef.current) {
+                inputRef.current.value = resetStr;
+            }
+            return;
+        }
         const currentStr = inputRef.current ? inputRef.current.value : inputValue;
         const trimmed = currentStr.trim();
-        if (trimmed === '' || trimmed === '-' || trimmed === '+' || trimmed === '.' || trimmed === ',') {
+        if (trimmed === '' || trimmed === '-' || trimmed === '+' || trimmed === '.' || trimmed === ',' || trimmed === '-.' || trimmed === '+.') {
             setInputValue('');
+            if (inputRef.current) {
+                inputRef.current.value = '';
+            }
             if (currentValue !== null) {
                 if (!isControlled)
                     setInternalValue(null);
@@ -4061,14 +4153,18 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
         }
         let parsed = Number(trimmed.replace(',', '.'));
         if (isNaN(parsed)) {
-            setInputValue(currentValue !== null && currentValue !== undefined ? String(currentValue) : '');
+            const fallbackStr = currentValue !== null && currentValue !== undefined ? String(currentValue) : '';
+            setInputValue(fallbackStr);
+            if (inputRef.current) {
+                inputRef.current.value = fallbackStr;
+            }
             return;
         }
-        parsed = clamp(parsed, min, max);
-        if (precision !== undefined) {
-            parsed = Number(parsed.toFixed(precision));
-        }
+        parsed = formatValueWithPrecisionAndBounds(parsed, precision, min, max);
         setInputValue(String(parsed));
+        if (inputRef.current) {
+            inputRef.current.value = String(parsed);
+        }
         if (parsed !== currentValue) {
             if (!isControlled)
                 setInternalValue(parsed);
@@ -4076,6 +4172,8 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
         }
     };
     const handleInputChange = (e) => {
+        if (disabled || readOnly)
+            return;
         const raw = e.target.value;
         // 1. Rỗng
         if (raw === '') {
@@ -4113,14 +4211,14 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
         const current = typeof currentValue === 'number'
             ? currentValue
             : direction > 0
-                ? min ?? 0
-                : max ?? 0;
-        let next = addStep(current, direction * step, precision);
-        next = clamp(next, min, max);
-        if (precision !== undefined) {
-            next = Number(next.toFixed(precision));
-        }
+                ? effectiveMin ?? 0
+                : effectiveMax ?? 0;
+        const rawNext = addStep(current, direction * step, precision);
+        const next = formatValueWithPrecisionAndBounds(rawNext, precision, min, max);
         setInputValue(String(next));
+        if (inputRef.current) {
+            inputRef.current.value = String(next);
+        }
         if (next !== currentValue) {
             if (!isControlled)
                 setInternalValue(next);
@@ -4133,10 +4231,23 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
     };
     const handleBlur = (e) => {
         setIsFocused(false);
-        commitValue();
+        if (!disabled && !readOnly) {
+            commitValue();
+        }
+        else {
+            const resetStr = currentValue !== null && currentValue !== undefined ? String(currentValue) : '';
+            setInputValue(resetStr);
+            if (inputRef.current) {
+                inputRef.current.value = resetStr;
+            }
+        }
         onBlur?.(e);
     };
     const handleKeyDown = (e) => {
+        if (disabled || readOnly) {
+            onKeyDown?.(e);
+            return;
+        }
         if (e.key === 'ArrowUp') {
             e.preventDefault();
             handleStep(1);
@@ -4153,10 +4264,10 @@ exports.InputNumber = React.forwardRef(({ value, defaultValue, size = 'medium', 
     };
     const isUpDisabled = disabled ||
         readOnly ||
-        (max !== undefined && currentValue !== null && currentValue !== undefined && currentValue >= max);
+        (effectiveMax !== undefined && currentValue !== null && currentValue !== undefined && currentValue >= effectiveMax);
     const isDownDisabled = disabled ||
         readOnly ||
-        (min !== undefined && currentValue !== null && currentValue !== undefined && currentValue <= min);
+        (effectiveMin !== undefined && currentValue !== null && currentValue !== undefined && currentValue <= effectiveMin);
     const resolvedSize = normalizeSize(size);
     const sizeClass = `ds-input-number--${resolvedSize}`;
     const focusedClass = isFocused ? 'ds-input-number--focused' : undefined;
@@ -5477,7 +5588,10 @@ exports.Segmented = React.forwardRef(({ options, value, defaultValue, size = 'me
             handleSelect(targetOpt.value, targetOpt.disabled);
             itemRefs.current[targetOptionIdx]?.focus();
         }
+        restProps.onKeyDown?.(e);
     };
+    const firstEnabledIdx = normalizedOptions.findIndex((opt) => !disabled && !opt.disabled);
+    const hasSelectedEnabled = normalizedOptions.some((opt) => opt.value === currentValue && !disabled && !opt.disabled);
     const sizeClass = `ds-segmented--${size}`;
     const blockClass = block ? 'ds-segmented--block' : undefined;
     const disabledClass = disabled ? 'ds-segmented--disabled' : undefined;
@@ -5492,9 +5606,10 @@ exports.Segmented = React.forwardRef(({ options, value, defaultValue, size = 'me
             .join(' '), style: style, ...restProps, children: normalizedOptions.map((opt, idx) => {
             const isSelected = opt.value === currentValue;
             const isItemDisabled = disabled || Boolean(opt.disabled);
+            const isTabCandidate = isSelected || (!hasSelectedEnabled && idx === firstEnabledIdx);
             return ((0, jsx_runtime_1.jsxs)("button", { ref: (el) => {
                     itemRefs.current[idx] = el;
-                }, type: "button", role: "radio", "aria-checked": isSelected, "aria-disabled": isItemDisabled ? 'true' : undefined, disabled: isItemDisabled, tabIndex: isSelected && !isItemDisabled ? 0 : -1, title: opt.title, onClick: () => handleSelect(opt.value, opt.disabled), className: [
+                }, type: "button", role: "radio", "aria-checked": isSelected, "aria-disabled": isItemDisabled ? 'true' : undefined, disabled: isItemDisabled, tabIndex: isTabCandidate && !isItemDisabled ? 0 : -1, title: opt.title, onClick: () => handleSelect(opt.value, opt.disabled), className: [
                     'ds-segmented__item',
                     isSelected ? 'ds-segmented__item--selected' : undefined,
                     isItemDisabled ? 'ds-segmented__item--disabled' : undefined,
@@ -6940,17 +7055,33 @@ exports.Tag = React.forwardRef(({ color = 'volcano', icon, closable = false, clo
             const nextSibling = tagEl.nextElementSibling;
             const prevSibling = tagEl.previousElementSibling;
             const parent = tagEl.parentElement;
-            requestAnimationFrame(() => {
-                if (nextSibling && typeof nextSibling.focus === 'function' && nextSibling.tabIndex >= 0) {
-                    nextSibling.focus();
+            // Ưu tiên: nút bấm/phần tử nhận focus bên trong thẻ liền kề
+            const nextTarget = nextSibling?.querySelector('button:not([disabled]), [tabindex="0"], a[href], input:not([disabled])') || (nextSibling && nextSibling.tabIndex >= 0 ? nextSibling : null);
+            const prevTarget = prevSibling?.querySelector('button:not([disabled]), [tabindex="0"], a[href], input:not([disabled])') || (prevSibling && prevSibling.tabIndex >= 0 ? prevSibling : null);
+            const target = nextTarget || prevTarget;
+            const executeFocus = () => {
+                if (target && document.contains(target) && typeof target.focus === 'function') {
+                    target.focus();
                 }
-                else if (prevSibling && typeof prevSibling.focus === 'function' && prevSibling.tabIndex >= 0) {
-                    prevSibling.focus();
+                else if (parent && document.contains(parent)) {
+                    const fallbackInParent = parent.querySelector('button:not([disabled]), [tabindex="0"], a[href], input:not([disabled])');
+                    if (fallbackInParent && typeof fallbackInParent.focus === 'function') {
+                        fallbackInParent.focus();
+                    }
+                    else if (typeof parent.focus === 'function') {
+                        if (parent.getAttribute('tabindex') === null) {
+                            parent.setAttribute('tabindex', '-1');
+                        }
+                        parent.focus();
+                    }
                 }
-                else if (parent && typeof parent.focus === 'function') {
-                    parent.focus();
-                }
-            });
+            };
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(executeFocus);
+            }
+            else {
+                setTimeout(executeFocus, 0);
+            }
         }
         if (visible === undefined) {
             setInternalVisible(false);
@@ -8905,6 +9036,11 @@ function LibraryShowcase() {
     // State cho kiểm thử tương tác Segmented
     const [segmentedVal, setSegmentedVal] = React.useState('Ngày');
     const [segmentedChanges, setSegmentedChanges] = React.useState(0);
+    const [segmentedOptDisabledVal, setSegmentedOptDisabledVal] = React.useState('Ngày');
+    const [segmentedOptDisabledCount, setSegmentedOptDisabledCount] = React.useState(0);
+    // State cho kiểm thử InputNumber disabled & readOnly callbacks (phải luôn giữ 0)
+    const [numDisabledChanges, setNumDisabledChanges] = React.useState(0);
+    const [numReadOnlyChanges, setNumReadOnlyChanges] = React.useState(0);
     // State cho kiểm thử Tag closable
     const [closableTagVisible, setClosableTagVisible] = React.useState(true);
     const [tagCloseCount, setTagCloseCount] = React.useState(0);
@@ -9186,13 +9322,16 @@ function LibraryShowcase() {
                                                 }, children: "Ch\u1ECDn \"N\u0103m\" t\u1EEB b\u00EAn ngo\u00E0i" })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-controlled", value: segmentedVal, onChange: (newVal) => {
                                             setSegmentedVal(newVal);
                                             setSegmentedChanges(prev => prev + 1);
-                                        }, options: ['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm'] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569' }, children: ["Gi\u00E1 tr\u1ECB \u0111ang ch\u1ECDn: ", (0, jsx_runtime_1.jsx)("strong", { id: "segmented-current-value", children: String(segmentedVal) }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback: ", (0, jsx_runtime_1.jsx)("strong", { id: "segmented-callback-count", children: segmentedChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "V\u00F4 hi\u1EC7u h\u00F3a t\u1EEBng l\u1EF1a ch\u1ECDn & V\u00F4 hi\u1EC7u h\u00F3a to\u00E0n b\u1ED9 nh\u00F3m:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '20px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Kh\u00F3a m\u1EE5c \"Qu\u00FD\" v\u00E0 \"N\u0103m\":" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-option-disabled", defaultValue: "Ng\u00E0y", options: [
+                                        }, options: ['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm'] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569' }, children: ["Gi\u00E1 tr\u1ECB \u0111ang ch\u1ECDn: ", (0, jsx_runtime_1.jsx)("strong", { id: "segmented-current-value", children: String(segmentedVal) }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback: ", (0, jsx_runtime_1.jsx)("strong", { id: "segmented-callback-count", children: segmentedChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "V\u00F4 hi\u1EC7u h\u00F3a t\u1EEBng l\u1EF1a ch\u1ECDn & V\u00F4 hi\u1EC7u h\u00F3a to\u00E0n b\u1ED9 nh\u00F3m:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '20px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Kh\u00F3a m\u1EE5c \"Qu\u00FD\" v\u00E0 \"N\u0103m\":" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-option-disabled", value: segmentedOptDisabledVal, onChange: (val) => {
+                                                    setSegmentedOptDisabledVal(val);
+                                                    setSegmentedOptDisabledCount(c => c + 1);
+                                                }, options: [
                                                     { label: 'Ngày', value: 'Ngày' },
                                                     { label: 'Tuần', value: 'Tuần' },
                                                     { label: 'Tháng', value: 'Tháng' },
                                                     { label: 'Quý (Khóa)', value: 'Quý', disabled: true },
                                                     { label: 'Năm (Khóa)', value: 'Năm', disabled: true },
-                                                ] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Kh\u00F3a to\u00E0n b\u1ED9 nh\u00F3m (Group Disabled):" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-group-disabled", disabled: true, defaultValue: "Th\u00E1ng", options: ['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm'] })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA3i r\u1ED9ng 100% chi\u1EC1u ngang (Block Mode):" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-block", block: true, defaultValue: "Chuy\u1EBFn bay", options: ['Chuyến bay', 'Doanh thu vé', 'Báo cáo hoàn vé', 'Quản trị hệ thống'] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-inputnumber-showcase", style: {
+                                                ] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '11px', color: '#64748B', marginTop: '4px' }, children: ["\u0110ang ch\u1ECDn: ", (0, jsx_runtime_1.jsx)("strong", { id: "segmented-opt-disabled-val", children: String(segmentedOptDisabledVal) }), " \u00B7 Callback: ", (0, jsx_runtime_1.jsx)("strong", { id: "segmented-opt-disabled-count", children: segmentedOptDisabledCount })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Kh\u00F3a to\u00E0n b\u1ED9 nh\u00F3m (Group Disabled):" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-group-disabled", disabled: true, defaultValue: "Th\u00E1ng", options: ['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm'] })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA3i r\u1ED9ng 100% chi\u1EC1u ngang (Block Mode):" }), (0, jsx_runtime_1.jsx)(design_system_1.Segmented, { id: "segmented-block", block: true, defaultValue: "Chuy\u1EBFn bay", options: ['Chuyến bay', 'Doanh thu vé', 'Báo cáo hoàn vé', 'Quản trị hệ thống'] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-inputnumber-showcase", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',
@@ -9200,16 +9339,18 @@ function LibraryShowcase() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '20px',
-                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "12. \u00D4 nh\u1EADp gi\u00E1 tr\u1ECB s\u1ED1 \u2014 InputNumber (Figma 4085:10587, 24 variants)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "Figma 1:1" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 \u0111\u1EA7y \u0111\u1EE7 s\u1ED1 \u00E2m, s\u1ED1 0, r\u1ED7ng, b\u01B0\u1EDBc nh\u1EA3y s\u1ED1 th\u1EADp ph\u00E2n (kh\u00F4ng sai s\u1ED1 t\u00EDch l\u0169y), gi\u1EDBi h\u1EA1n min/max, n\u00FAt t\u0103ng/gi\u1EA3m (Up/Down), addon & prefix/suffix, v\u00E0 c\u01A1 ch\u1EBF g\u00F5 t\u1EA1m th\u1EDDi kh\u00F4ng ph\u00E1 thao t\u00E1c ng\u01B0\u1EDDi d\u00F9ng." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "3 k\u00EDch th\u01B0\u1EDBc (small 24px, medium 32px, large 40px) k\u00E8m ti\u1EC1n t\u1ED1/h\u1EADu t\u1ED1:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Small (24px) + Suffix:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-size-sm", size: "small", defaultValue: 5, suffix: "v\u00E9", min: 1, max: 20 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Medium (32px) + Prefix:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-size-md", size: "medium", defaultValue: 120, prefix: "\u20AB", step: 10 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Large (40px) + Addon ngo\u00E0i:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-size-lg", size: "large", defaultValue: 1500, addonBefore: "+", addonAfter: "VND", step: 100 })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "S\u1ED1 th\u1EADp ph\u00E2n & T\u0103ng gi\u1EA3m b\u01B0\u1EDBc nh\u1EA3y nh\u1ECF (Tr\u00E1nh l\u1ED7i 0.1 + 0.2 floating-point):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "B\u01B0\u1EDBc nh\u1EA3y 0.1 (Precision 1):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-decimal-step", defaultValue: 1.5, step: 0.1, precision: 1, min: 0, max: 10 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "B\u01B0\u1EDBc nh\u1EA3y 0.25 (Precision 2):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-decimal-step-2", defaultValue: 0.75, step: 0.25, precision: 2, min: -5, max: 5 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Kh\u00F3a gi\u1EDBi h\u1EA1n Min (-10) / Max (50):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-min-max", defaultValue: 0, min: -10, max: 50, step: 5 })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#0F172A' }, children: "Ki\u1EC3m th\u1EED t\u01B0\u01A1ng t\u00E1c Controlled, S\u1ED1 0, S\u1ED1 \u00E2m, R\u1ED7ng & Nh\u1EADp t\u1EA1m:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-set-num-zero", size: "sm", variant: "secondary", onClick: () => {
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "12. \u00D4 nh\u1EADp gi\u00E1 tr\u1ECB s\u1ED1 \u2014 InputNumber (Figma 4085:10587, 24 variants)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "Figma 1:1" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 \u0111\u1EA7y \u0111\u1EE7 s\u1ED1 \u00E2m, s\u1ED1 0, r\u1ED7ng, b\u01B0\u1EDBc nh\u1EA3y s\u1ED1 th\u1EADp ph\u00E2n (kh\u00F4ng sai s\u1ED1 t\u00EDch l\u0169y), gi\u1EDBi h\u1EA1n min/max, n\u00FAt t\u0103ng/gi\u1EA3m (Up/Down), addon & prefix/suffix, v\u00E0 c\u01A1 ch\u1EBF g\u00F5 t\u1EA1m th\u1EDDi kh\u00F4ng ph\u00E1 thao t\u00E1c ng\u01B0\u1EDDi d\u00F9ng." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "3 k\u00EDch th\u01B0\u1EDBc (small 24px, medium 32px, large 40px) k\u00E8m ti\u1EC1n t\u1ED1/h\u1EADu t\u1ED1:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Small (24px) + Suffix:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-size-sm", size: "small", defaultValue: 5, suffix: "v\u00E9", min: 1, max: 20 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Medium (32px) + Prefix:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-size-md", size: "medium", defaultValue: 120, prefix: "\u20AB", step: 10 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Large (40px) + Addon ngo\u00E0i:" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-size-lg", size: "large", defaultValue: 1500, addonBefore: "+", addonAfter: "VND", step: 100 })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "S\u1ED1 th\u1EADp ph\u00E2n & T\u0103ng gi\u1EA3m b\u01B0\u1EDBc nh\u1EA3y nh\u1ECF (Tr\u00E1nh l\u1ED7i 0.1 + 0.2 floating-point):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "B\u01B0\u1EDBc nh\u1EA3y 0.1 (Precision 1):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-decimal-step", defaultValue: 1.5, step: 0.1, precision: 1, min: 0, max: 10 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "B\u01B0\u1EDBc nh\u1EA3y 0.25 (Precision 2):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-decimal-step-2", defaultValue: 0.75, step: 0.25, precision: 2, min: -5, max: 5 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Kh\u00F3a gi\u1EDBi h\u1EA1n Min (-10) / Max (50):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-min-max", defaultValue: 0, min: -10, max: 50, step: 5 })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#0F172A', marginBottom: '8px' }, children: "Nh\u1EA5t qu\u00E1n Precision & Bi\u00EAn [min, max] (L\u00E0m tr\u00F2n kh\u00F4ng bao gi\u1EDD v\u01B0\u1EE3t bi\u00EAn; X\u1EED l\u00FD xung \u0111\u1ED9t c\u1EA5u h\u00ECnh):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Max clamp: min=0, max=10.4, precision=0 (L\u00E0m tr\u00F2n 10.8 k\u1EB9p v\u1EC1 10, kh\u00F4ng th\u00E0nh 11):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-precision-max", defaultValue: 10, min: 0, max: 10.4, precision: 0, step: 1 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Min clamp: min=0.4, max=10, precision=0 (L\u00E0m tr\u00F2n 0.2 k\u1EB9p v\u1EC1 1, kh\u00F4ng th\u00E0nh 0):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-precision-min", defaultValue: 1, min: 0.4, max: 10, precision: 0, step: 1 })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '4px' }, children: "Xung \u0111\u1ED9t c\u1EA5u h\u00ECnh: min=1.02, max=1.08, precision=1 (K\u1EB9p trong kho\u1EA3ng, kh\u00F4ng \u00E9p ra 1.0/1.1):" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-precision-conflict", defaultValue: 1.05, min: 1.02, max: 1.08, precision: 1, step: 0.01 })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#0F172A' }, children: "Ki\u1EC3m th\u1EED t\u01B0\u01A1ng t\u00E1c Controlled, S\u1ED1 0, S\u1ED1 \u00E2m, R\u1ED7ng & Nh\u1EADp t\u1EA1m:" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-set-num-zero", size: "sm", variant: "secondary", onClick: () => {
                                                     setInputNumVal(0);
                                                 }, children: "\u0110\u1EB7t gi\u00E1 tr\u1ECB 0" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-set-num-neg", size: "sm", variant: "secondary", onClick: () => {
                                                     setInputNumVal(-15);
                                                 }, children: "\u0110\u1EB7t gi\u00E1 tr\u1ECB \u00E2m (-15)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-set-num-null", size: "sm", variant: "secondary", onClick: () => {
                                                     setInputNumVal(null);
-                                                }, children: "X\u00F3a r\u1ED7ng (null)" })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { width: '220px' }, children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-controlled", value: inputNumVal, onChange: (newVal) => {
+                                                }, children: "X\u00F3a r\u1ED7ng (null)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-set-num-42", size: "sm", variant: "secondary", onClick: () => {
+                                                    setInputNumVal(42);
+                                                }, children: "\u0110\u1EB7t gi\u00E1 tr\u1ECB 42" })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { width: '220px' }, children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-controlled", value: inputNumVal, onChange: (newVal) => {
                                                 setInputNumVal(newVal);
                                                 setInputNumChanges(prev => prev + 1);
-                                            }, min: -50, max: 50, step: 1, prefix: "#" }) }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569' }, children: ["Gi\u00E1 tr\u1ECB hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-display-val", children: inputNumVal === null ? '(rỗng/null)' : inputNumVal }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback onChange: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-callback-count", children: inputNumChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA1ng th\u00E1i V\u00F4 hi\u1EC7u h\u00F3a (Disabled) & Ch\u1EC9 \u0111\u1ECDc (ReadOnly):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-disabled", defaultValue: 999, disabled: true, addonBefore: "Kh\u00F3a", suffix: "VND" }), (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-readonly", defaultValue: 4500, readOnly: true, prefix: "$", suffix: "USD" })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
+                                            }, min: -50, max: 50, step: 1, prefix: "#" }) }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#475569' }, children: ["Gi\u00E1 tr\u1ECB hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-display-val", children: inputNumVal === null ? '(rỗng/null)' : inputNumVal }), " \u00B7 S\u1ED1 l\u1EA7n ph\u00E1t callback onChange: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-callback-count", children: inputNumChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA1ng th\u00E1i V\u00F4 hi\u1EC7u h\u00F3a (Disabled) & Ch\u1EC9 \u0111\u1ECDc (ReadOnly):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-disabled", defaultValue: 999, disabled: true, addonBefore: "Kh\u00F3a", suffix: "VND", onChange: () => setNumDisabledChanges(c => c + 1) }) }), (0, jsx_runtime_1.jsx)("div", { children: (0, jsx_runtime_1.jsx)(design_system_1.InputNumber, { id: "input-number-readonly", defaultValue: 4500, readOnly: true, prefix: "$", suffix: "USD", onChange: () => setNumReadOnlyChanges(c => c + 1) }) })] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '12px', color: '#64748B', marginTop: '6px' }, children: ["Disabled callback count: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-disabled-callback-count", children: numDisabledChanges }), " \u00B7 ReadOnly callback count: ", (0, jsx_runtime_1.jsx)("strong", { id: "input-number-readonly-callback-count", children: numReadOnlyChanges })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',

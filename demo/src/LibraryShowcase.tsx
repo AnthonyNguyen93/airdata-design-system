@@ -27,6 +27,12 @@ export function LibraryShowcase() {
   // State cho kiểm thử tương tác Segmented
   const [segmentedVal, setSegmentedVal] = React.useState<string | number>('Ngày');
   const [segmentedChanges, setSegmentedChanges] = React.useState<number>(0);
+  const [segmentedOptDisabledVal, setSegmentedOptDisabledVal] = React.useState<string | number>('Ngày');
+  const [segmentedOptDisabledCount, setSegmentedOptDisabledCount] = React.useState<number>(0);
+
+  // State cho kiểm thử InputNumber disabled & readOnly callbacks (phải luôn giữ 0)
+  const [numDisabledChanges, setNumDisabledChanges] = React.useState<number>(0);
+  const [numReadOnlyChanges, setNumReadOnlyChanges] = React.useState<number>(0);
 
   // State cho kiểm thử Tag closable
   const [closableTagVisible, setClosableTagVisible] = React.useState<boolean>(true);
@@ -1532,7 +1538,11 @@ export function LibraryShowcase() {
               <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Khóa mục "Quý" và "Năm":</div>
               <Segmented
                 id="segmented-option-disabled"
-                defaultValue="Ngày"
+                value={segmentedOptDisabledVal}
+                onChange={(val) => {
+                  setSegmentedOptDisabledVal(val);
+                  setSegmentedOptDisabledCount(c => c + 1);
+                }}
                 options={[
                   { label: 'Ngày', value: 'Ngày' },
                   { label: 'Tuần', value: 'Tuần' },
@@ -1541,6 +1551,9 @@ export function LibraryShowcase() {
                   { label: 'Năm (Khóa)', value: 'Năm', disabled: true },
                 ]}
               />
+              <div style={{ fontSize: '11px', color: '#64748B', marginTop: '4px' }}>
+                Đang chọn: <strong id="segmented-opt-disabled-val">{String(segmentedOptDisabledVal)}</strong> · Callback: <strong id="segmented-opt-disabled-count">{segmentedOptDisabledCount}</strong>
+              </div>
             </div>
             <div>
               <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Khóa toàn bộ nhóm (Group Disabled):</div>
@@ -1677,6 +1690,54 @@ export function LibraryShowcase() {
           </div>
         </div>
 
+        {/* Row 2B: Precision & Boundary Consistency (Max clamp, Min clamp, Range Conflict) */}
+        <div style={{ backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A', marginBottom: '8px' }}>
+            Nhất quán Precision & Biên [min, max] (Làm tròn không bao giờ vượt biên; Xử lý xung đột cấu hình):
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>
+                Max clamp: min=0, max=10.4, precision=0 (Làm tròn 10.8 kẹp về 10, không thành 11):
+              </div>
+              <InputNumber
+                id="input-number-precision-max"
+                defaultValue={10}
+                min={0}
+                max={10.4}
+                precision={0}
+                step={1}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>
+                Min clamp: min=0.4, max=10, precision=0 (Làm tròn 0.2 kẹp về 1, không thành 0):
+              </div>
+              <InputNumber
+                id="input-number-precision-min"
+                defaultValue={1}
+                min={0.4}
+                max={10}
+                precision={0}
+                step={1}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>
+                Xung đột cấu hình: min=1.02, max=1.08, precision=1 (Kẹp trong khoảng, không ép ra 1.0/1.1):
+              </div>
+              <InputNumber
+                id="input-number-precision-conflict"
+                defaultValue={1.05}
+                min={1.02}
+                max={1.08}
+                precision={1}
+                step={0.01}
+              />
+            </div>
+          </div>
+        </div>
+
         {/* Row 3: Controlled Interactive Suite */}
         <div style={{ backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
@@ -1714,6 +1775,16 @@ export function LibraryShowcase() {
               >
                 Xóa rỗng (null)
               </Button>
+              <Button
+                id="btn-set-num-42"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setInputNumVal(42);
+                }}
+              >
+                Đặt giá trị 42
+              </Button>
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
@@ -1743,20 +1814,29 @@ export function LibraryShowcase() {
             Trạng thái Vô hiệu hóa (Disabled) & Chỉ đọc (ReadOnly):
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
-            <InputNumber
-              id="input-number-disabled"
-              defaultValue={999}
-              disabled={true}
-              addonBefore="Khóa"
-              suffix="VND"
-            />
-            <InputNumber
-              id="input-number-readonly"
-              defaultValue={4500}
-              readOnly={true}
-              prefix="$"
-              suffix="USD"
-            />
+            <div>
+              <InputNumber
+                id="input-number-disabled"
+                defaultValue={999}
+                disabled={true}
+                addonBefore="Khóa"
+                suffix="VND"
+                onChange={() => setNumDisabledChanges(c => c + 1)}
+              />
+            </div>
+            <div>
+              <InputNumber
+                id="input-number-readonly"
+                defaultValue={4500}
+                readOnly={true}
+                prefix="$"
+                suffix="USD"
+                onChange={() => setNumReadOnlyChanges(c => c + 1)}
+              />
+            </div>
+          </div>
+          <div style={{ fontSize: '12px', color: '#64748B', marginTop: '6px' }}>
+            Disabled callback count: <strong id="input-number-disabled-callback-count">{numDisabledChanges}</strong> · ReadOnly callback count: <strong id="input-number-readonly-callback-count">{numReadOnlyChanges}</strong>
           </div>
         </div>
       </section>

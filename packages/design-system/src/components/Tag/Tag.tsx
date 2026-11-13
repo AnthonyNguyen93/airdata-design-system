@@ -55,15 +55,41 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
         const prevSibling = tagEl.previousElementSibling as HTMLElement | null;
         const parent = tagEl.parentElement;
 
-        requestAnimationFrame(() => {
-          if (nextSibling && typeof nextSibling.focus === 'function' && nextSibling.tabIndex >= 0) {
-            nextSibling.focus();
-          } else if (prevSibling && typeof prevSibling.focus === 'function' && prevSibling.tabIndex >= 0) {
-            prevSibling.focus();
-          } else if (parent && typeof parent.focus === 'function') {
-            parent.focus();
+        // Ưu tiên: nút bấm/phần tử nhận focus bên trong thẻ liền kề
+        const nextTarget =
+          nextSibling?.querySelector<HTMLElement>(
+            'button:not([disabled]), [tabindex="0"], a[href], input:not([disabled])'
+          ) || (nextSibling && nextSibling.tabIndex >= 0 ? nextSibling : null);
+        const prevTarget =
+          prevSibling?.querySelector<HTMLElement>(
+            'button:not([disabled]), [tabindex="0"], a[href], input:not([disabled])'
+          ) || (prevSibling && prevSibling.tabIndex >= 0 ? prevSibling : null);
+
+        const target = nextTarget || prevTarget;
+
+        const executeFocus = () => {
+          if (target && document.contains(target) && typeof target.focus === 'function') {
+            target.focus();
+          } else if (parent && document.contains(parent)) {
+            const fallbackInParent = parent.querySelector<HTMLElement>(
+              'button:not([disabled]), [tabindex="0"], a[href], input:not([disabled])'
+            );
+            if (fallbackInParent && typeof fallbackInParent.focus === 'function') {
+              fallbackInParent.focus();
+            } else if (typeof parent.focus === 'function') {
+              if (parent.getAttribute('tabindex') === null) {
+                parent.setAttribute('tabindex', '-1');
+              }
+              parent.focus();
+            }
           }
-        });
+        };
+
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(executeFocus);
+        } else {
+          setTimeout(executeFocus, 0);
+        }
       }
 
       if (visible === undefined) {
@@ -116,3 +142,4 @@ export const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
 );
 
 Tag.displayName = 'Tag';
+

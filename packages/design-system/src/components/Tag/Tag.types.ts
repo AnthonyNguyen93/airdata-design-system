@@ -67,3 +67,4 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
    */
   style?: React.CSSProperties;
 }
+

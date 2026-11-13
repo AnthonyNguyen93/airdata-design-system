@@ -80,3 +80,4 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
    */
   style?: React.CSSProperties;
 }
+
