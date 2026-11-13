@@ -133,14 +133,14 @@
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
     <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
-    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1530-r4-diag-syntax-fix</span>
+    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1530-r4-lib-audit</span>
   </div>
 
   <!-- Real-time Diagnostic HUD -->
   <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Consolas,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #1e293b; padding-bottom:4px;">
       <span style="font-weight:700; color:#38bdf8;">CHẨN ĐOÁN BRIDGE & MẠNG</span>
-      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1530-r4-diag-syntax-fix</span>
+      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1530-r4-lib-audit</span>
     </div>
     <div style="margin-bottom:6px;">
       <div><span style="color:#64748b;">Bridge URL: </span><span id="diagTarget" style="color:#e2e8f0; font-weight:600;">http://localhost:3846</span></div>
@@ -157,6 +157,7 @@
     <button id="runAll" class="primary-run">▶ Chạy toàn bộ (1-Click): Master + 2 Màn hình</button>
     <div class="secondary-row">
       <button id="compose" class="secondary-btn">Dựng 2 màn hình</button>
+      <button id="auditLib" class="secondary-btn">Rà soát thư viện</button>
       <button id="renderAudit" class="secondary-btn">Kiểm tra master</button>
       <button id="renderFix" class="secondary-btn">Sửa hiển thị master</button>
     </div>
@@ -167,7 +168,7 @@
 
   <script>
     const BRIDGE_BASE = 'http://localhost:3846';
-    const PLUGIN_BUILD = '20261110.1530-r4-diag-syntax-fix';
+    const PLUGIN_BUILD = '20261110.1530-r4-lib-audit';
 
     function updateDiag(stepNum, stepTitle, detail, state) {
       const stepEl = document.getElementById('diagStep');
@@ -251,12 +252,13 @@
     const bridgeBadge = document.getElementById('bridgeBadge');
     const runAllBtn = document.getElementById('runAll');
     const composeBtn = document.getElementById('compose');
+    const auditLibBtn = document.getElementById('auditLib');
     const auditBtn = document.getElementById('renderAudit');
     const fixBtn = document.getElementById('renderFix');
     const status = document.getElementById('status');
     const artifacts = document.getElementById('artifacts');
 
-    const allButtons = [runAllBtn, composeBtn, auditBtn, fixBtn];
+    const allButtons = [runAllBtn, composeBtn, auditLibBtn, auditBtn, fixBtn];
     function setBusy(busy, msg) {
       allButtons.forEach(b => b.disabled = busy);
       if (msg) status.textContent = msg;
@@ -273,6 +275,14 @@
       artifacts.replaceChildren();
       parent.postMessage({ pluginMessage: { type: 'COMPOSE_SCREENS' } }, '*');
     };
+
+    if (auditLibBtn) {
+      auditLibBtn.onclick = () => {
+        setBusy(true, 'Đang rà soát thư viện Airdata (phạm vi giới hạn)...');
+        artifacts.replaceChildren();
+        parent.postMessage({ pluginMessage: { type: 'AUDIT_LIBRARY' } }, '*');
+      };
+    }
 
     auditBtn.onclick = () => {
       setBusy(true, 'Đang kiểm tra màu master và độ chồng lấn...');
@@ -413,6 +423,12 @@
         return;
       }
 
+      if (r.action === 'AUDIT_LIBRARY') {
+        renderLibraryAuditResult(r);
+        reportBridgeResult(r, false);
+        return;
+      }
+
       if (r.action === 'RUN_ALL') {
         let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\n';
         if (r.recovery) {
@@ -454,6 +470,27 @@
       });
 
       currentJobId = null;
+    }
+
+    function renderLibraryAuditResult(r) {
+      let txt = '=== KẾT QUẢ RÀ SOÁT THƯ VIỆN AIRDATA ===\n' +
+        '- Tổng Component Sets: ' + (r.inventory?.totalComponentSets || 0) +
+        '\n- Tổng Variants: ' + (r.inventory?.totalVariants || 0) +
+        '\n- Baseline (0:1): ' + (r.inventory?.baseline?.passed ? '✓ ĐẠT (20 sets, 198 variants)' : '⚠ Lệch') +
+        '\n- Pilot Components: ' + (r.inventory?.pilot?.passed ? '✓ ĐẠT' : '⚠ Lệch') +
+        '\n- Product Screens: ' + (r.inventory?.screens?.passed ? '✓ ĐẠT' : '⚠ Lỗi') +
+        '\n- Instance Linkages: ' + (r.instanceLinkage?.validLinkages || 0) + '/' + (r.instanceLinkage?.totalInstancesInScreens || 0) + ' hợp lệ' +
+        '\n- Color Variable Bindings: ' + (r.bindings?.boundToVariable || 0) + '/' + (r.bindings?.totalInspected || 0) +
+        '\n- Typography Styles: ' + (r.typography?.boundToStyle || 0) + '/' + (r.typography?.textLayersInspected || 0) +
+        '\n- Issues tìm thấy: ' + (r.issues ? r.issues.length : 0);
+      status.textContent = txt;
+
+      const reportLink = document.createElement('a');
+      reportLink.className = 'download-all-link';
+      reportLink.textContent = '📥 Tải file báo cáo rà soát thư viện (JSON)';
+      reportLink.download = 'airdata-library-audit.json';
+      reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
+      artifacts.appendChild(reportLink);
     }
 
     function renderScreensResult(r) {

@@ -27,6 +27,7 @@ const recoveryTs = fs.readFileSync(path.join(recoveryDir, 'repair-master-renderi
 const scenarios = JSON.parse(fs.readFileSync(path.join(screensDir, 'scenarios.json'), 'utf8'));
 const composeTs = fs.readFileSync(path.join(screensDir, 'compose-screens.ts'), 'utf8');
 const postflightTs = fs.readFileSync(path.join(screensDir, 'native-postflight.ts'), 'utf8');
+const auditLibTs = fs.readFileSync(path.join(screensDir, 'audit-library.ts'), 'utf8');
 
 // 4. Unified orchestration handler
 const unifiedHandler = `
@@ -195,11 +196,27 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: O
     return;
   }
 
+  if (message.type === 'AUDIT_LIBRARY') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      currentStep = 'Rà soát thư viện Airdata (phạm vi giới hạn)';
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'AUDIT_LIBRARY', phase: currentStep + '...', jobId });
+      const auditResult = await auditAirdataLibrary(figma);
+      figma.ui.postMessage({ type: 'RESULT', action: 'AUDIT_LIBRARY', ...auditResult, jobId });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'AUDIT_LIBRARY', message: String(error), jobId });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
   if (integratedPriorHandler) await integratedPriorHandler(message, props);
 };
 `;
 
-const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + unifiedHandler;
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + unifiedHandler;
 
 console.log('Transpiling integrated runner with TypeScript 5.6.2...');
 const compiled = ts.transpileModule(fullTs, {
@@ -223,7 +240,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r4-diag-syntax-fix';
+const BUILD_CODE = '20261110.1530-r4-lib-audit';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -383,6 +400,7 @@ const uiHtml = `<!doctype html>
     <button id="runAll" class="primary-run">▶ Chạy toàn bộ (1-Click): Master + 2 Màn hình</button>
     <div class="secondary-row">
       <button id="compose" class="secondary-btn">Dựng 2 màn hình</button>
+      <button id="auditLib" class="secondary-btn">Rà soát thư viện</button>
       <button id="renderAudit" class="secondary-btn">Kiểm tra master</button>
       <button id="renderFix" class="secondary-btn">Sửa hiển thị master</button>
     </div>
@@ -477,12 +495,13 @@ const uiHtml = `<!doctype html>
     const bridgeBadge = document.getElementById('bridgeBadge');
     const runAllBtn = document.getElementById('runAll');
     const composeBtn = document.getElementById('compose');
+    const auditLibBtn = document.getElementById('auditLib');
     const auditBtn = document.getElementById('renderAudit');
     const fixBtn = document.getElementById('renderFix');
     const status = document.getElementById('status');
     const artifacts = document.getElementById('artifacts');
 
-    const allButtons = [runAllBtn, composeBtn, auditBtn, fixBtn];
+    const allButtons = [runAllBtn, composeBtn, auditLibBtn, auditBtn, fixBtn];
     function setBusy(busy, msg) {
       allButtons.forEach(b => b.disabled = busy);
       if (msg) status.textContent = msg;
@@ -499,6 +518,14 @@ const uiHtml = `<!doctype html>
       artifacts.replaceChildren();
       parent.postMessage({ pluginMessage: { type: 'COMPOSE_SCREENS' } }, '*');
     };
+
+    if (auditLibBtn) {
+      auditLibBtn.onclick = () => {
+        setBusy(true, 'Đang rà soát thư viện Airdata (phạm vi giới hạn)...');
+        artifacts.replaceChildren();
+        parent.postMessage({ pluginMessage: { type: 'AUDIT_LIBRARY' } }, '*');
+      };
+    }
 
     auditBtn.onclick = () => {
       setBusy(true, 'Đang kiểm tra màu master và độ chồng lấn...');
@@ -639,6 +666,12 @@ const uiHtml = `<!doctype html>
         return;
       }
 
+      if (r.action === 'AUDIT_LIBRARY') {
+        renderLibraryAuditResult(r);
+        reportBridgeResult(r, false);
+        return;
+      }
+
       if (r.action === 'RUN_ALL') {
         let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\\n';
         if (r.recovery) {
@@ -680,6 +713,27 @@ const uiHtml = `<!doctype html>
       });
 
       currentJobId = null;
+    }
+
+    function renderLibraryAuditResult(r) {
+      let txt = '=== KẾT QUẢ RÀ SOÁT THƯ VIỆN AIRDATA ===\\n' +
+        '- Tổng Component Sets: ' + (r.inventory?.totalComponentSets || 0) +
+        '\\n- Tổng Variants: ' + (r.inventory?.totalVariants || 0) +
+        '\\n- Baseline (0:1): ' + (r.inventory?.baseline?.passed ? '✓ ĐẠT (20 sets, 198 variants)' : '⚠ Lệch') +
+        '\\n- Pilot Components: ' + (r.inventory?.pilot?.passed ? '✓ ĐẠT' : '⚠ Lệch') +
+        '\\n- Product Screens: ' + (r.inventory?.screens?.passed ? '✓ ĐẠT' : '⚠ Lỗi') +
+        '\\n- Instance Linkages: ' + (r.instanceLinkage?.validLinkages || 0) + '/' + (r.instanceLinkage?.totalInstancesInScreens || 0) + ' hợp lệ' +
+        '\\n- Color Variable Bindings: ' + (r.bindings?.boundToVariable || 0) + '/' + (r.bindings?.totalInspected || 0) +
+        '\\n- Typography Styles: ' + (r.typography?.boundToStyle || 0) + '/' + (r.typography?.textLayersInspected || 0) +
+        '\\n- Issues tìm thấy: ' + (r.issues ? r.issues.length : 0);
+      status.textContent = txt;
+
+      const reportLink = document.createElement('a');
+      reportLink.className = 'download-all-link';
+      reportLink.textContent = '📥 Tải file báo cáo rà soát thư viện (JSON)';
+      reportLink.download = 'airdata-library-audit.json';
+      reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
+      artifacts.appendChild(reportLink);
     }
 
     function renderScreensResult(r) {

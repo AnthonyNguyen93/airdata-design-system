@@ -9,8 +9,8 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
-const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS'];
-const BUILD_BADGE = '20261110.1530-r4-diag-syntax-fix';
+const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY'];
+const BUILD_BADGE = '20261110.1530-r4-lib-audit';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -282,6 +282,12 @@ async function handleRequest(req, res) {
         const jsonPath = path.join(ARTIFACTS_DIR, 'airdata-integrated-result.json');
         fs.writeFileSync(jsonPath, JSON.stringify(body.result, null, 2), 'utf8');
         savedArtifacts.push(jsonPath);
+
+        if (body.result.action === 'AUDIT_LIBRARY') {
+          const auditPath = path.join(ARTIFACTS_DIR, 'airdata-library-audit.json');
+          fs.writeFileSync(auditPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(auditPath);
+        }
       }
 
       // 5b. Save PNG screenshots
