@@ -36,6 +36,7 @@ const COMPONENT_CSS_ORDER = [
   'Switch/Switch.css',
   'Select/Select.css',
   'Combobox/Combobox.css',
+  'DatePicker/DatePicker.css',
   // Tier 5C: Feedback & Status
   'Badge/Badge.css',
   'Alert/Alert.css',

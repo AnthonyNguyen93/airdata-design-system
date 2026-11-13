@@ -1,0 +1,199 @@
+/**
+ * Airdata Design System — DatePicker Utilities
+ *
+ * Strict local-calendar date operations avoiding UTC conversion shifts.
+ * Monday-first ISO 8601 calendar weeks with Vietnamese locale labels.
+ */
+
+export const MONTH_NAMES_VI = [
+  'Tháng 1',
+  'Tháng 2',
+  'Tháng 3',
+  'Tháng 4',
+  'Tháng 5',
+  'Tháng 6',
+  'Tháng 7',
+  'Tháng 8',
+  'Tháng 9',
+  'Tháng 10',
+  'Tháng 11',
+  'Tháng 12',
+];
+
+export const WEEKDAY_NAMES_VI = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+/**
+ * Creates a Date instance pinned strictly at midnight in local time.
+ */
+export function createLocalDate(year: number, month: number, day: number): Date {
+  return new Date(year, month, day, 0, 0, 0, 0);
+}
+
+/**
+ * Strips time components and returns a local-time midnight Date.
+ */
+export function startOfDay(date: Date | null | undefined): Date | null {
+  if (!date || isNaN(date.getTime())) return null;
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0, 0);
+}
+
+/**
+ * Formats a Date object into 'dd/MM/yyyy' display string.
+ */
+export function formatDisplayDate(date: Date | null | undefined): string {
+  if (!date || isNaN(date.getTime())) return '';
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+/**
+ * Parses a 'dd/MM/yyyy' formatted string into a verified local Date instance.
+ * Returns null if the format or date is invalid (including non-leap February 29).
+ */
+export function parseDisplayDate(str: string): Date | null {
+  if (!str || typeof str !== 'string') return null;
+  const trimmed = str.trim();
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(trimmed);
+  if (!match) return null;
+
+  const day = parseInt(match[1], 10);
+  const month = parseInt(match[2], 10) - 1; // 0-indexed
+  const year = parseInt(match[3], 10);
+
+  if (month < 0 || month > 11 || day < 1 || day > 31 || year < 1000 || year > 9999) {
+    return null;
+  }
+
+  const date = createLocalDate(year, month, day);
+  // Verify date did not rollover (e.g. 29 Feb on common year or 31 Apr)
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) {
+    return null;
+  }
+
+  return date;
+}
+
+/**
+ * Compares two dates ignoring time components.
+ */
+export function isSameDay(d1: Date | null | undefined, d2: Date | null | undefined): boolean {
+  if (!d1 || !d2) return false;
+  return (
+    d1.getFullYear() === d2.getFullYear() &&
+    d1.getMonth() === d2.getMonth() &&
+    d1.getDate() === d2.getDate()
+  );
+}
+
+/**
+ * Checks if a target date falls strictly within the [start, end] inclusive range.
+ */
+export function isDateInRange(
+  date: Date,
+  start: Date | null | undefined,
+  end: Date | null | undefined
+): boolean {
+  if (!start || !end) return false;
+  const s = startOfDay(start)!.getTime();
+  const e = startOfDay(end)!.getTime();
+  const t = startOfDay(date)!.getTime();
+  const min = Math.min(s, e);
+  const max = Math.max(s, e);
+  return t >= min && t <= max;
+}
+
+/**
+ * Evaluates whether a date violates minDate or maxDate constraints.
+ */
+export function isDateDisabled(
+  date: Date,
+  minDate?: Date | null,
+  maxDate?: Date | null
+): boolean {
+  const t = startOfDay(date)!.getTime();
+  if (minDate) {
+    const min = startOfDay(minDate);
+    if (min && t < min.getTime()) return true;
+  }
+  if (maxDate) {
+    const max = startOfDay(maxDate);
+    if (max && t > max.getTime()) return true;
+  }
+  return false;
+}
+
+/**
+ * Returns the count of days in a given month, accounting for leap years.
+ */
+export function getDaysInMonth(year: number, month: number): number {
+  return createLocalDate(year, month + 1, 0).getDate();
+}
+
+export interface CalendarDayInfo {
+  date: Date;
+  dayNumber: number;
+  isCurrentMonth: boolean;
+  isToday: boolean;
+}
+
+/**
+ * Generates a 6-week (42 days) calendar grid for a given year and month.
+ * Monday is the first day of the week (index 0), Sunday is index 6.
+ */
+export function getCalendarGrid(year: number, month: number): CalendarDayInfo[] {
+  const today = new Date();
+  const daysInCurrentMonth = getDaysInMonth(year, month);
+  const firstDayOfMonth = createLocalDate(year, month, 1);
+
+  // Convert JS Sunday-first day (0=Sun, 1=Mon, ..., 6=Sat) to Monday-first (0=Mon, ..., 6=Sun)
+  let firstDayWeekday = firstDayOfMonth.getDay() - 1;
+  if (firstDayWeekday < 0) firstDayWeekday = 6;
+
+  const days: CalendarDayInfo[] = [];
+
+  // 1. Days from previous month
+  const prevMonth = month === 0 ? 11 : month - 1;
+  const prevYear = month === 0 ? year - 1 : year;
+  const daysInPrevMonth = getDaysInMonth(prevYear, prevMonth);
+
+  for (let i = firstDayWeekday - 1; i >= 0; i--) {
+    const dayNumber = daysInPrevMonth - i;
+    const date = createLocalDate(prevYear, prevMonth, dayNumber);
+    days.push({
+      date,
+      dayNumber,
+      isCurrentMonth: false,
+      isToday: isSameDay(date, today),
+    });
+  }
+
+  // 2. Days from current month
+  for (let dayNumber = 1; dayNumber <= daysInCurrentMonth; dayNumber++) {
+    const date = createLocalDate(year, month, dayNumber);
+    days.push({
+      date,
+      dayNumber,
+      isCurrentMonth: true,
+      isToday: isSameDay(date, today),
+    });
+  }
+
+  // 3. Days from next month to fill 42 cells (6 rows of 7 days)
+  const remainingCells = 42 - days.length;
+  const nextMonth = month === 11 ? 0 : month + 1;
+  const nextYear = month === 11 ? year + 1 : year;
+
+  for (let dayNumber = 1; dayNumber <= remainingCells; dayNumber++) {
+    const date = createLocalDate(nextYear, nextMonth, dayNumber);
+    days.push({
+      date,
+      dayNumber,
+      isCurrentMonth: false,
+      isToday: isSameDay(date, today),
+    });
+  }
+
+  return days;
+}

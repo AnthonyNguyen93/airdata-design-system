@@ -1,0 +1,414 @@
+/**
+ * Airdata Design System — DatePicker Component Styles
+ *
+ * Implements DatePicker calendar popover, day grid, range selection highlight,
+ * and trigger input adhering to Airdata tokens and Phase 02A accessibility specifications.
+ */
+
+.ds-datepicker-field {
+  width: 100%;
+}
+
+.ds-datepicker-root {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Trigger Input
+   ========================================================================== */
+
+.ds-datepicker__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border-style: solid;
+  border-width: var(--ds-component-input-border-width, 1px);
+  border-color: var(--ds-component-input-border-color-default, #CBD5E1);
+  background-color: var(--ds-component-input-background-default, #FFFFFF);
+  color: var(--ds-component-input-text-color-default, #0F172A);
+  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  transition-property: border-color, background-color, color, box-shadow;
+  transition-duration: var(--ds-component-input-duration, 150ms);
+  transition-timing-function: var(--ds-component-input-easing, cubic-bezier(0, 0, 0.2, 1));
+}
+
+.ds-datepicker__trigger--sm {
+  min-height: var(--ds-component-input-min-height-sm, 32px);
+  padding-inline: var(--ds-component-input-padding-inline-sm, 12px);
+  padding-block: var(--ds-component-input-padding-block-sm, 4px);
+  border-radius: var(--ds-component-input-radius-sm, 4px);
+  font-size: var(--ds-text-body-sm-font-size, 14px);
+  line-height: var(--ds-text-body-sm-line-height, 21px);
+}
+
+.ds-datepicker__trigger--md {
+  min-height: var(--ds-component-input-min-height-md, 40px);
+  padding-inline: var(--ds-component-input-padding-inline-md, 16px);
+  padding-block: var(--ds-component-input-padding-block-md, 8px);
+  border-radius: var(--ds-component-input-radius-md, 8px);
+  font-size: var(--ds-text-body-md-font-size, 16px);
+  line-height: var(--ds-text-body-md-line-height, 24px);
+}
+
+.ds-datepicker__trigger--lg {
+  min-height: var(--ds-component-input-min-height-lg, 48px);
+  padding-inline: var(--ds-component-input-padding-inline-lg, 20px);
+  padding-block: var(--ds-component-input-padding-block-lg, 12px);
+  border-radius: var(--ds-component-input-radius-lg, 12px);
+  font-size: var(--ds-text-body-lg-font-size, 18px);
+  line-height: var(--ds-text-body-lg-line-height, 28px);
+}
+
+.ds-datepicker__value-text {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.ds-datepicker__placeholder {
+  color: var(--ds-component-input-placeholder-text-color, #94A3B8);
+}
+
+.ds-datepicker__trigger-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: 8px;
+}
+
+.ds-datepicker__calendar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-color-text-secondary, #64748B);
+  pointer-events: none;
+}
+
+.ds-datepicker__clear-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--ds-color-text-secondary, #64748B);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ds-datepicker__clear-button:hover {
+  background-color: var(--ds-color-surface-subtle, #F1F5F9);
+  color: var(--ds-color-text-primary, #0F172A);
+}
+
+.ds-datepicker__clear-button:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 1px;
+}
+
+/* Trigger states */
+.ds-datepicker__trigger:hover:not(.ds-datepicker__trigger--disabled):not(.ds-datepicker__trigger--readonly):not(.ds-datepicker__trigger--invalid) {
+  border-color: var(--ds-component-input-border-color-hover, #64748B);
+}
+
+.ds-datepicker__trigger:focus-visible,
+.ds-datepicker__trigger--open {
+  border-color: var(--ds-theme-brand-primary, #16610E);
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 2px;
+}
+
+.ds-datepicker__trigger--invalid {
+  border-color: var(--ds-component-input-border-color-invalid, #E11D48);
+}
+
+.ds-datepicker__trigger--invalid:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  border-color: var(--ds-component-input-border-color-invalid, #E11D48);
+}
+
+.ds-datepicker__trigger--disabled {
+  background-color: var(--ds-component-input-background-disabled, #F1F5F9);
+  border-color: var(--ds-component-input-border-color-disabled, #E2E8F0);
+  color: var(--ds-component-input-text-color-disabled, #94A3B8);
+  cursor: not-allowed;
+}
+
+.ds-datepicker__trigger--readonly {
+  background-color: var(--ds-component-input-background-readonly, #F8FAFC);
+  cursor: default;
+}
+
+/* ==========================================================================
+   Calendar Popover Panel
+   ========================================================================== */
+
+.ds-datepicker__popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+  width: 320px;
+  box-sizing: border-box;
+  padding: 16px;
+  background-color: var(--ds-color-surface-default, #FFFFFF);
+  border: 1px solid var(--ds-color-border-subtle, #E2E8F0);
+  border-radius: var(--ds-radius-md, 8px);
+  box-shadow: var(--ds-elevation-2, 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1));
+  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif);
+  animation: ds-datepicker-fade-in 120ms ease-out;
+}
+
+@keyframes ds-datepicker-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Calendar Header (Month / Year Navigation)
+   ========================================================================== */
+
+.ds-datepicker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ds-datepicker__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ds-color-text-primary, #0F172A);
+}
+
+.ds-datepicker__nav-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ds-datepicker__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--ds-radius-sm, 4px);
+  color: var(--ds-color-text-secondary, #64748B);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.ds-datepicker__nav-btn:hover {
+  background-color: var(--ds-color-surface-subtle, #F1F5F9);
+  color: var(--ds-color-text-primary, #0F172A);
+}
+
+.ds-datepicker__nav-btn:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+   Weekdays Header Row
+   ========================================================================== */
+
+.ds-datepicker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.ds-datepicker__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ds-color-text-secondary, #64748B);
+}
+
+/* ==========================================================================
+   Days Grid
+   ========================================================================== */
+
+.ds-datepicker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.ds-datepicker__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  background-color: transparent;
+  border-radius: var(--ds-radius-sm, 4px);
+  color: var(--ds-color-text-primary, #0F172A);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.ds-datepicker__day:hover:not(:disabled):not(.ds-datepicker__day--selected) {
+  background-color: var(--ds-color-surface-subtle, #F1F5F9);
+}
+
+.ds-datepicker__day--outside {
+  color: var(--ds-color-text-disabled, #CBD5E1);
+}
+
+.ds-datepicker__day--today {
+  border-color: var(--ds-theme-brand-primary, #16610E);
+  font-weight: 600;
+}
+
+/* Selected Day (Solid Airdata Green #16610E) */
+.ds-datepicker__day--selected {
+  background-color: var(--ds-theme-brand-primary, #16610E) !important;
+  color: var(--ds-theme-brand-on-primary, #FFFFFF) !important;
+  font-weight: 600;
+}
+
+/* Range Selection Highlight */
+.ds-datepicker__day--in-range {
+  background-color: #E8F5E5 !important; /* Tinted Airdata green surface */
+  color: #10470A !important;
+  border-radius: 0;
+}
+
+.ds-datepicker__day--range-start {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.ds-datepicker__day--range-end {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Focused day */
+.ds-datepicker__day:focus-visible,
+.ds-datepicker__day--focused:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 1px;
+  z-index: 2;
+}
+
+/* Disabled day */
+.ds-datepicker__day:disabled,
+.ds-datepicker__day--disabled {
+  color: var(--ds-color-text-disabled, #E2E8F0);
+  background: transparent !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Calendar Footer (Today & Clear shortcuts)
+   ========================================================================== */
+
+.ds-datepicker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ds-color-border-subtle, #E2E8F0);
+}
+
+.ds-datepicker__today-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid var(--ds-color-border-subtle, #CBD5E1);
+  background: transparent;
+  border-radius: var(--ds-radius-sm, 4px);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ds-theme-brand-primary, #16610E);
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+.ds-datepicker__today-btn:hover {
+  background-color: var(--ds-color-surface-subtle, #F1F5F9);
+}
+
+.ds-datepicker__today-btn:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 1px;
+}
+
+.ds-datepicker__clear-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ds-color-text-secondary, #64748B);
+  cursor: pointer;
+}
+
+.ds-datepicker__clear-link:hover {
+  color: var(--ds-component-input-border-color-invalid, #E11D48);
+  text-decoration: underline;
+}
+
+.ds-datepicker__clear-link:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 1px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .ds-datepicker__trigger,
+  .ds-datepicker__popup,
+  .ds-datepicker__day,
+  .ds-datepicker__nav-btn {
+    transition: none;
+    animation: none;
+  }
+}

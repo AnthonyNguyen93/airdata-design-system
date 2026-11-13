@@ -64,6 +64,24 @@ export type {
   ComboboxAccessibleNameProps,
 } from './Combobox/Combobox.types';
 
+export {
+  DatePicker,
+  formatDisplayDate,
+  parseDisplayDate,
+  createLocalDate,
+  isSameDay,
+  isDateInRange,
+} from './DatePicker';
+export type {
+  DatePickerProps,
+  DatePickerSingleProps,
+  DatePickerRangeProps,
+  DatePickerMode,
+  DatePickerSize,
+  DateRangeValue,
+  DatePickerAccessibleNameProps,
+} from './DatePicker';
+
 export { Badge } from './Badge';
 export type {
   BadgeProps,

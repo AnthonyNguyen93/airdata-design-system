@@ -8,6 +8,8 @@
   ],
   "scripts": {
     "build:tokens": "npm --prefix packages/design-system run build:tokens",
-    "test:tokens": "npm --prefix packages/design-system test"
+    "test:tokens": "npm --prefix packages/design-system test",
+    "build:demo": "node scripts/build-demo.js",
+    "demo": "node scripts/build-demo.js && node demo/server.js"
   }
 }

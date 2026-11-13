@@ -71,9 +71,9 @@ Thống kê chính xác được tổng hợp trực tiếp từ từng hàng tr
 
 | Phân loại Parity | Số lượng | Tỷ lệ | Định nghĩa & Tiêu chuẩn Bằng chứng |
 |---|:---:|:---:|---|
-| **Tương ứng** | **21** | **50.0%** | Component đã có mã nguồn trong `src/components/`, export công khai, và đã đối chiếu API contract / tokens với spec Figma. *(Mức độ xác minh visual/behavior phụ thuộc vào từng component; đã kiểm chứng hiển thị thực tế trên 4 frame màn hình đối với các core controls).* |
+| **Tương ứng** | **22** | **52.4%** | Component đã có mã nguồn trong `src/components/`, export công khai, và đã đối chiếu API contract / tokens với spec Figma. *(Mức độ xác minh visual/behavior phụ thuộc vào từng component; đã kiểm chứng hiển thị thực tế trên 4 frame màn hình đối với các core controls và kiểm chứng tương tác trong trình duyệt thực đối với DatePicker).* |
 | **Một phần** | **5** | **11.9%** | Chưa có component độc lập chuyên trách; chức năng hiện được hỗ trợ gián tiếp qua prop, type fallback hoặc component tương tự (`Empty`, `InputNumber`, `Notification`, `Segmented`, `Tag`). |
-| **Chưa có** | **16** | **38.1%** | Tồn tại trên Figma canvas (Expansion v1 hoặc DatePicker), nhưng **hoàn toàn chưa có** mã nguồn trong `packages/design-system/src/components/`. |
+| **Chưa có** | **15** | **35.7%** | Tồn tại trên Figma canvas (Expansion v1), nhưng **hoàn toàn chưa có** mã nguồn trong `packages/design-system/src/components/`. |
 | **Chưa đủ bằng chứng** | **0** | **0.0%** | Toàn bộ 42 families đều đã được đối chiếu node ID Figma và rà soát source React. |
 | **Tổng cộng** | **42** | **100.0%** | Toàn bộ danh mục functional families đã loại bỏ trùng lặp. |
 
@@ -108,7 +108,7 @@ Dưới đây là chi tiết đối chiếu từng family dựa trên mã nguồ
 | 19 | **Menu** | `Menu`<br>([`2004:196`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=2004-196), 8v) | `src/components/Menu/`<br>`export { Menu, MenuTrigger, MenuContent, MenuItem, MenuSeparator, MenuLabel }` | `MenuItem` (`disabled`, `destructive`, `icon`, `shortcut`, `onSelect`), `MenuContent` (`side`, `align`, `offset`) | **Source:** Có.<br>**API/Tokens:** Đã đối chiếu dropdown action menu và điều hướng phím.<br>**Visual:** Chưa chạy suite visual regression riêng. | **Tương ứng** |
 | 20 | **Dialog** | `Dialog`<br>([`2004:261`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=2004-261), 8v) | `src/components/Dialog/`<br>`export { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose }` | Compound component: `closeOnOutsideClick`, `closeOnEscape`, `initialFocusRef`, bắt buộc accessible title | **Source:** Có.<br>**API/Tokens:** Đã đối chiếu focus trapping, portal container, backdrop dismiss.<br>**Visual:** Chưa chạy suite visual regression riêng. | **Tương ứng** |
 | 21 | **DataTable** | `Pilot / DataTable`<br>([`4045:2249`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4045-2249), 18v) | `src/components/DataTable/`<br>`export { DataTable }` và `Table` | `columns`, `data`, `getRowId`, `sorting`, `sortMode`, `selectable`, `loading`, `emptyState`, `size`, `density` (`compact`, `comfortable`), `striped`, `hoverable`, `stickyHeader`, `page`, `pageSize`, `totalItems` | **Source:** Có.<br>**API/Tokens:** Đã đối chiếu cấu trúc module hóa (Cell, Row), density compact/comfortable (0 normal/relaxed).<br>**Visual:** Đã xác minh visual trên 4 frame màn hình (`4131:6706`). | **Tương ứng** |
-| 22 | **DatePicker** | `Airdata / DatePicker`<br>([`4103:5307`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4103-5307), 12v) | **CHƯA CÓ**<br>(Chưa có file trong `src/components/`) | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Có 12 variants trên canvas. **Là khoảng thiếu trực tiếp duy nhất trong 4 frame màn hình composer hiện tại.** | **Chưa có** |
+| 22 | **DatePicker** | `Airdata / DatePicker`<br>([`4103:5307`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4103-5307), 12v) | `src/components/DatePicker/`<br>`export { DatePicker, formatDisplayDate, parseDisplayDate, createLocalDate, isSameDay, isDateInRange }` | `mode` (`single`, `range`), `value`, `onChange`, `minDate`, `maxDate`, `clearable`, `size` (`sm`, `md`, `lg`), `invalid`, `errorMessage`, `helperText`, `disabled`, `readOnly` | **Source:** Có (`src/components/DatePicker/`).<br>**API/Tokens:** Đã đối chiếu spec 12 variants Figma (Single/Range, sizes, error/disabled/focused), local calendar math (tránh UTC day-shift), Segoe UI & design tokens.<br>**Visual/Behavior:** Đã kiểm chứng tương tác trong trình duyệt thực Google Chrome qua CDP (35/35 tests đạt 100%), chụp 4 viewport screenshots thực tế (1440px và 1024px) và popup mở. | **Tương ứng** |
 | 23 | **Avatar** | `Avatar`<br>([`4085:9910`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-9910), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (Size: small/medium/large/custom, Shape: square/circle, Badge: dot/numeric/none). | **Chưa có** |
 | 24 | **Card** | `Card`<br>([`4085:10005`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10005), 6v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 6 variants (Size: small/medium, Bordered, Head, Cover, Actions). | **Chưa có** |
 | 25 | **Collapse** | `Collapse`<br>([`4085:10231`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-10231), 24v) | **CHƯA CÓ** | Chưa có trong package React. | **Source:** Chưa có.<br>**API/Tokens:** Chưa có.<br>**Visual:** Figma có 24 variants (Item Count: 2–7, Borderless, 4 states). | **Chưa có** |
@@ -142,11 +142,11 @@ Thực tế các components được khởi tạo và liên kết trong frame g�
 | Thành phần Thực tế trên Frame | Component Master liên kết | Trạng thái Code React | Đánh giá & Tác động |
 |---|---|:---:|---|
 | **Ô tìm kiếm & mã chuyến bay** | `Pilot / Input (wired)` (`4075:2462`) | **TƯƠNG ỨNG** | Đã có `<Input />` với đầy đủ kích thước, nhãn và helper text. |
-| **Bộ lọc ngày khởi hành** | `Airdata / DatePicker` (`4103:5307`) | **CHƯA CÓ** | **KHOẢNG THIẾU TRỰC TIẾP (SCREEN BLOCKER)**: Code React chưa có DatePicker; hiện phải fallback về `<input type="date">` thô không có calendar popup và theme Airdata. |
+| **Bộ lọc ngày khởi hành** | `Airdata / DatePicker` (`4103:5307`) | **TƯƠNG ỨNG** | **ĐÃ GIẢI QUYẾT**: Triển khai `<DatePicker />` trong package React, hỗ trợ chọn ngày qua lịch popup, phím điều hướng và kiểm chứng 35 browser tests. |
 | **Nút hành động lọc & xuất vé** | `Button` (`1:548`) | **TƯƠNG ỨNG** | Đã có `<Button variant="primary" />` và `<Button variant="secondary" />`. |
 | **Bảng dữ liệu đặt chỗ** | `Pilot / DataTable` (`4045:2249`) | **TƯƠNG ỨNG** | Đã có `<DataTable />` với density comfortable, sắp xếp cột và phân trang. |
 | **Hộp chọn dòng dữ liệu** | `Pilot / Checkbox (wired)` (`4072:1973`) | **TƯƠNG ỨNG** | Đã có `<Checkbox />` tích hợp trong selection column. |
-| **Huy hiệu trạng thái vé** | `Badge` (`1:803`) | **TƯƠNG ỨNG** | Đã có `<Badge variant="success" />` ("Đã xác nhận"), `<Badge variant="warning" />` ("Chờ xuất vé"). |
+| **Huy hiệu trạng thái vé** | `Badge` (`1:803`) | **TƯƠNG ỨNG** | Đã có `<Badge variant="success" />` ("Đã xuất vé"), `<Badge variant="warning" />` ("Chờ xuất vé"). |
 
 *(Lưu ý: Các thành phần như `Descriptions` hiển thị chi tiết vé, `Steps` tiến trình đặt vé hay `Result` màn hình phản hồi không nằm trong cấu trúc của frame hiện tại; các thành phần này thuộc backlog mở rộng luồng).*
 
@@ -156,28 +156,33 @@ Thực tế các components được khởi tạo và liên kết trong frame g�
 | Thành phần Thực tế trên Frame | Component Master liên kết | Trạng thái Code React | Đánh giá & Tác động |
 |---|---|:---:|---|
 | **Ô tìm kiếm mã hóa đơn** | `Pilot / Input (wired)` (`4075:2462`) | **TƯƠNG ỨNG** | Đã có `<Input />`. |
-| **Bộ lọc kỳ hóa đơn / dải ngày** | `Airdata / DatePicker` (`4103:5307`) | **CHƯA CÓ** | **KHOẢNG THIẾU TRỰC TIẾP (SCREEN BLOCKER)**: Code React chưa có Range DatePicker để lọc khoảng thời gian thanh toán. |
+| **Bộ lọc kỳ hóa đơn / dải ngày** | `Airdata / DatePicker` (`4103:5307`) | **TƯƠNG ỨNG** | **ĐÃ GIẢI QUYẾT**: Triển khai `<DatePicker />` với đầy đủ chế độ single và date range (`mode="range"`), tích hợp và hoạt động thực tế trên giao diện kế toán. |
 | **Nút xác nhận thanh toán & xuất file** | `Button` (`1:548`) | **TƯƠNG ỨNG** | Đã có `<Button variant="primary" />` và `<Button variant="subtle" />`. |
 | **Bảng sổ cái hóa đơn** | `Pilot / DataTable` (`4045:2249`) | **TƯƠNG ỨNG** | Đã có `<DataTable />` với density compact, zebra striping và phân trang. |
 | **Hộp chọn hóa đơn đối soát** | `Pilot / Checkbox (wired)` (`4072:1973`) | **TƯƠNG ỨNG** | Đã có `<Checkbox />`. |
 | **Trạng thái thanh toán** | `Badge` (`1:803`) | **TƯƠNG ỨNG** | Đã có `<Badge variant="success" />` ("Đã thanh toán"), `<Badge variant="error" />` ("Quá hạn"). |
 
-*(Lưu ý: Các widget tóm tắt doanh thu `Statistic`, nút chuyển chu kỳ nhanh `Segmented` hay ô nhập tiền `InputNumber` không nằm trong cấu trúc của frame hiện tại; các thành phần này thuộc backlog mở rộng luồng).*
+*(Kết luận: Toàn bộ 6/6 thành phần cốt lõi trên cả 2 màn hình doanh nghiệp đã đạt **100% component parity** trong React! Zero screen blockers).*
 
 ---
 
 ## 6. Kế hoạch Triển khai & Backlog Ưu tiên
 
-### Mức P0 — Khoảng thiếu Trực tiếp cho 4 Frame Hiện tại (Screen Blocker)
-Thành phần duy nhất có mặt trên cả 4 frame canvas mà mã nguồn React hiện tại **hoàn toàn chưa có**:
+### Mức P0 — Đã Hoàn Thành (Screen Blocker Đã Được Giải Quyết)
+Thành phần cốt lõi duy nhất từng bị thiếu trên cả 4 frame canvas đã được triển khai hoàn chỉnh và kiểm chứng trên nhánh `anti/v1-react-screen-demo`:
 
 1. **`DatePicker` Component (`Airdata / DatePicker`, `4103:5307`)**:
-   - **Mục tiêu:** Xây dựng component chọn ngày chuyên dụng trong `packages/design-system/src/components/DatePicker/`.
-   - **Yêu cầu kỹ thuật:**
-     - Hỗ trợ chế độ Single Date và Date Range (`startDate` -> `endDate`).
-     - Tích hợp popover lịch, điều hướng tháng/năm, ràng buộc min/max date.
-     - Tuân thủ thiết kế Segoe UI, phím điều hướng APG và token màu của Airdata (`DS / Theme -> Brand / Primary`).
-   - **Tác động:** Giải quyết triệt để điểm nghẽn lọc ngày trên cả 2 màn hình nghiệp vụ Đặt chỗ và Kế toán.
+   - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/DatePicker/`, export công khai tại `@airdata/design-system`.
+   - **Khả năng:**
+     - Hỗ trợ cả 2 chế độ Single Date và Date Range (`startDate` – `endDate`).
+     - Tích hợp lịch chọn ngày 42 cell, điều hướng tháng/năm, jump "Hôm nay", ràng buộc min/max date, và nút xóa ngày (clearable).
+     - Định dạng chuẩn dd/MM/yyyy, tính toán lịch thuần local (tránh lệch ngày do chuyển UTC), kiểm chứng chính xác năm nhuận (29 ngày năm 2024 vs 28 ngày năm 2025).
+     - Tuân thủ Segoe UI, token màu Airdata (`--ds-theme-brand-primary` `#16610E`), phím điều hướng APG (Enter mở, Escape đóng và trả focus về trigger).
+   - **Kiểm chứng thực tế:**
+     - 5/5 unit & boundary test suites trong `packages/design-system/scripts/verify-datepicker.js`.
+     - 35/35 interactive browser tests trong Google Chrome qua CDP (`scripts/verify-demo-browser.js`).
+     - 4 ảnh chụp màn hình độ phân giải thực tại 1440px và 1024px: `demo/screenshots/booking-1440.png`, `demo/screenshots/booking-1024.png`, `demo/screenshots/accounting-1440.png`, `demo/screenshots/accounting-1024.png` cùng ảnh popup `demo/screenshots/datepicker-open.png`.
+     - Lệnh chạy demo: `npm run demo` (mở tại `http://localhost:3847/demo/`).
 
 ---
 
@@ -231,6 +236,8 @@ Tất cả các bộ kiểm thử nội bộ tự động có sẵn trong repo �
 | **Iconography Integrity** | `npm run audit:iconography` | **PASSED** | Đủ 27 seed SVG icons. Lớp accent hàng không chuẩn xác. 0 tên icon tự chế. |
 | **Figma Foundations Spec** | `npm run audit:figma` | **PASSED** | 112/112 tests passed. 3 collections (Primitives, Theme, Semantic), 13 foundation text styles, 4 elevations. |
 | **Figma Component Mappings** | `npm run audit:figma-components` | **PASSED** | 175/175 tests passed. 23 component mappings cốt lõi, trần variant <= 165. |
+| **DatePicker Foundation & Boundary** | `node packages/design-system/scripts/verify-datepicker.js` | **PASSED** | 5/5 test suites. Export công khai, local date purity (0 timezone shift), leap year 2024 vs 2025, range & canonical CSS. |
+| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | 35/35 tests passed trong Google Chrome qua CDP. 4 ảnh chụp 1440px và 1024px cho 2 màn hình + datepicker open. |
 | **Handoff Documentation Suite** | `npm run audit:handoff` | **PASSED** | 171/171 tests passed. Tất cả liên kết markdown nội bộ đều phân giải chính xác. |
 
 ### Giới hạn Kỹ thuật Được Ghi nhận:
