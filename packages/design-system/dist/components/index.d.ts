@@ -78,4 +78,12 @@ export { Steps } from './Steps';
 export type { StepsProps, StepItem, StepStatus, StepsDirection, StepsSize, } from './Steps';
 export { Result } from './Result';
 export type { ResultProps, ResultStatus, } from './Result';
+export { Rate } from './Rate';
+export type { RateProps } from './Rate';
+export { Slider } from './Slider';
+export type { SliderProps, SliderValue, SliderSingleValue, SliderRangeValue, SliderMarks, SliderMarkItem, } from './Slider';
+export { Upload } from './Upload';
+export type { UploadProps, UploadFile, UploadFileStatus, UploadListType, UploadChangeParam, } from './Upload';
+export { notification, useNotification, NotificationNotice, NotificationContainer, } from './Notification';
+export type { NotificationArgsProps, NotificationInstance, NotificationType, NotificationPlacement, NotificationNoticeProps, } from './Notification';
 //# sourceMappingURL=index.d.ts.map

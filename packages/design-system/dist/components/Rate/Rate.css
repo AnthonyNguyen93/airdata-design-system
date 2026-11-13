@@ -1,0 +1,99 @@
+/* Airdata Design System — Rate Component Styles */
+
+.ds-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* matching Figma itemSpacing: 8 */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 20px;
+  line-height: 1;
+  outline: none;
+  user-select: none;
+}
+
+.ds-rate:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ds-rate--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ds-rate--readonly {
+  cursor: default;
+}
+
+.ds-rate__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 31px; /* matching Figma 20x31 */
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.ds-rate--disabled .ds-rate__item {
+  cursor: not-allowed;
+}
+
+.ds-rate--readonly .ds-rate__item {
+  cursor: default;
+}
+
+.ds-rate:not(.ds-rate--disabled):not(.ds-rate--readonly) .ds-rate__item:hover {
+  transform: scale(1.1);
+}
+
+.ds-rate__star {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #E2E8F0; /* inactive gray */
+  transition: color 0.15s ease;
+}
+
+.ds-rate__star-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.ds-rate__star--full {
+  color: #FADB14; /* gold-yellow active */
+}
+
+.ds-rate__star-half {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  color: #FADB14;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ds-rate__star-half .ds-rate__star-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ds-rate__text {
+  margin-left: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ds-color-text-secondary, #64748B);
+}
+

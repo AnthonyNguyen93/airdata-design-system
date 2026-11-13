@@ -3967,7 +3967,7 @@ Object.defineProperty(exports, "IconButton", { enumerable: true, get: function (
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DialogClose = exports.DialogFooter = exports.DialogDescription = exports.DialogTitle = exports.DialogHeader = exports.DialogContent = exports.DialogTrigger = exports.Dialog = exports.MenuLabel = exports.MenuSeparator = exports.MenuItem = exports.MenuContent = exports.MenuTrigger = exports.Menu = exports.PopoverContent = exports.PopoverTrigger = exports.Popover = exports.TooltipContent = exports.TooltipTrigger = exports.Tooltip = exports.getPaginationItems = exports.Pagination = exports.TabsPanel = exports.TabsTrigger = exports.TabsList = exports.Tabs = exports.BreadcrumbItem = exports.Breadcrumb = exports.Progress = exports.Spinner = exports.Alert = exports.Badge = exports.getDaysInMonth = exports.addYearsClamped = exports.addMonthsClamped = exports.isDateInRange = exports.isSameDay = exports.createLocalDate = exports.parseDisplayDate = exports.formatDisplayDate = exports.DatePicker = exports.Combobox = exports.Select = exports.Switch = exports.Radio = exports.Checkbox = exports.Textarea = exports.Input = exports.IconButton = exports.Button = void 0;
 exports.ListItemMeta = exports.ListItem = exports.List = exports.Statistic = exports.DescriptionsItem = exports.Descriptions = exports.Skeleton = exports.Empty = exports.Divider = exports.Card = exports.SortDescendingIcon = exports.SortAscendingIcon = exports.SortNeutralIcon = exports.ErrorIcon = exports.SuccessIcon = exports.InfoIcon = exports.WarningIcon = exports.FlightAnalyticsIcon = exports.RadarIcon = exports.MapIcon = exports.RouteIcon = exports.AirportIcon = exports.AircraftIcon = exports.MoreHorizontalIcon = exports.ChevronDownIcon = exports.CloseIcon = exports.CheckIcon = exports.DeleteIcon = exports.EditIcon = exports.UploadIcon = exports.DownloadIcon = exports.BellIcon = exports.CalendarIcon = exports.SettingsIcon = exports.UserIcon = exports.SearchIcon = exports.HomeIcon = exports.createIcon = exports.Icon = exports.DataTable = exports.useTableContext = exports.TableContainer = exports.TableCaption = exports.TableCell = exports.TableHead = exports.TableRow = exports.TableFooter = exports.TableBody = exports.TableHeader = exports.Table = void 0;
-exports.Result = exports.Steps = exports.Drawer = exports.CollapsePanel = exports.Collapse = exports.InputNumber = exports.Segmented = exports.Tag = exports.Avatar = exports.TimelineItem = exports.Timeline = void 0;
+exports.NotificationContainer = exports.NotificationNotice = exports.useNotification = exports.notification = exports.Upload = exports.Slider = exports.Rate = exports.Result = exports.Steps = exports.Drawer = exports.CollapsePanel = exports.Collapse = exports.InputNumber = exports.Segmented = exports.Tag = exports.Avatar = exports.TimelineItem = exports.Timeline = void 0;
 var Button_1 = require("./Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var IconButton_1 = require("./IconButton");
@@ -4123,6 +4123,17 @@ var Steps_1 = require("./Steps");
 Object.defineProperty(exports, "Steps", { enumerable: true, get: function () { return Steps_1.Steps; } });
 var Result_1 = require("./Result");
 Object.defineProperty(exports, "Result", { enumerable: true, get: function () { return Result_1.Result; } });
+var Rate_1 = require("./Rate");
+Object.defineProperty(exports, "Rate", { enumerable: true, get: function () { return Rate_1.Rate; } });
+var Slider_1 = require("./Slider");
+Object.defineProperty(exports, "Slider", { enumerable: true, get: function () { return Slider_1.Slider; } });
+var Upload_1 = require("./Upload");
+Object.defineProperty(exports, "Upload", { enumerable: true, get: function () { return Upload_1.Upload; } });
+var Notification_1 = require("./Notification");
+Object.defineProperty(exports, "notification", { enumerable: true, get: function () { return Notification_1.notification; } });
+Object.defineProperty(exports, "useNotification", { enumerable: true, get: function () { return Notification_1.useNotification; } });
+Object.defineProperty(exports, "NotificationNotice", { enumerable: true, get: function () { return Notification_1.NotificationNotice; } });
+Object.defineProperty(exports, "NotificationContainer", { enumerable: true, get: function () { return Notification_1.NotificationContainer; } });
 //# sourceMappingURL=index.js.map
   });
 
@@ -5157,6 +5168,338 @@ exports.MenuTrigger = React.forwardRef(function MenuTrigger({ asChild = false, c
 //# sourceMappingURL=MenuTrigger.js.map
   });
 
+  define("packages/design-system/dist/components/Notification/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NotificationContainer = exports.NotificationNotice = exports.useNotification = exports.notification = void 0;
+var Notification_1 = require("./Notification");
+Object.defineProperty(exports, "notification", { enumerable: true, get: function () { return Notification_1.notification; } });
+Object.defineProperty(exports, "useNotification", { enumerable: true, get: function () { return Notification_1.useNotification; } });
+var NotificationNotice_1 = require("./NotificationNotice");
+Object.defineProperty(exports, "NotificationNotice", { enumerable: true, get: function () { return NotificationNotice_1.NotificationNotice; } });
+var NotificationContainer_1 = require("./NotificationContainer");
+Object.defineProperty(exports, "NotificationContainer", { enumerable: true, get: function () { return NotificationContainer_1.NotificationContainer; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Notification/Notification.js", function(exports, require, module) {
+"use strict";
+'use client';
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.notification = void 0;
+exports.useNotification = useNotification;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const client_1 = require("react-dom/client");
+const NotificationContainer_1 = require("./NotificationContainer");
+let noticeKeyCounter = 0;
+let globalNotices = [];
+let globalRoot = null;
+let globalRootElement = null;
+function renderGlobalContainer() {
+    if (typeof document === 'undefined')
+        return;
+    if (!globalRootElement) {
+        globalRootElement = document.createElement('div');
+        globalRootElement.id = 'ds-notification-root';
+        document.body.appendChild(globalRootElement);
+    }
+    if (!globalRoot) {
+        globalRoot = (0, client_1.createRoot)(globalRootElement);
+    }
+    globalRoot.render((0, jsx_runtime_1.jsx)(NotificationContainer_1.NotificationContainer, { notices: [...globalNotices], onCloseNotice: exports.notification.close }));
+}
+function openNotice(args, type = 'open') {
+    noticeKeyCounter += 1;
+    const key = args.key || `notice_${Date.now()}_${noticeKeyCounter}`;
+    const noticeItem = {
+        ...args,
+        key,
+        type: args.type || type,
+    };
+    const existingIndex = globalNotices.findIndex((n) => n.key === key);
+    if (existingIndex >= 0) {
+        // In-place update preserving stable identifier and existing configuration
+        globalNotices[existingIndex] = {
+            ...globalNotices[existingIndex],
+            ...noticeItem,
+        };
+    }
+    else {
+        globalNotices.push(noticeItem);
+    }
+    renderGlobalContainer();
+}
+exports.notification = {
+    open: (args) => openNotice(args, args.type || 'open'),
+    info: (args) => openNotice(args, 'info'),
+    success: (args) => openNotice(args, 'success'),
+    warning: (args) => openNotice(args, 'warning'),
+    error: (args) => openNotice(args, 'error'),
+    close: (key) => {
+        const item = globalNotices.find((n) => n.key === key);
+        if (item) {
+            item.onClose?.();
+            globalNotices = globalNotices.filter((n) => n.key !== key);
+            renderGlobalContainer();
+        }
+    },
+    destroy: () => {
+        globalNotices.forEach((n) => n.onClose?.());
+        globalNotices = [];
+        if (globalRoot && globalRootElement) {
+            globalRoot.render(null);
+            globalRootElement.remove();
+            globalRootElement = null;
+            globalRoot = null;
+        }
+    },
+};
+/**
+ * React Hook for scoped Notifications within a React component subtree.
+ * Returns [api, contextHolder].
+ */
+function useNotification() {
+    const [localNotices, setLocalNotices] = React.useState([]);
+    const closeLocalNotice = React.useCallback((key) => {
+        setLocalNotices((prev) => {
+            const item = prev.find((n) => n.key === key);
+            item?.onClose?.();
+            return prev.filter((n) => n.key !== key);
+        });
+    }, []);
+    const openLocalNotice = React.useCallback((args, type = 'open') => {
+        noticeKeyCounter += 1;
+        const key = args.key || `notice_local_${Date.now()}_${noticeKeyCounter}`;
+        const noticeItem = {
+            ...args,
+            key,
+            type: args.type || type,
+        };
+        setLocalNotices((prev) => {
+            const index = prev.findIndex((n) => n.key === key);
+            if (index >= 0) {
+                const next = [...prev];
+                next[index] = { ...prev[index], ...noticeItem };
+                return next;
+            }
+            return [...prev, noticeItem];
+        });
+    }, []);
+    const localApi = React.useMemo(() => {
+        return {
+            open: (args) => openLocalNotice(args, args.type || 'open'),
+            info: (args) => openLocalNotice(args, 'info'),
+            success: (args) => openLocalNotice(args, 'success'),
+            warning: (args) => openLocalNotice(args, 'warning'),
+            error: (args) => openLocalNotice(args, 'error'),
+            close: (key) => closeLocalNotice(key),
+            destroy: () => {
+                setLocalNotices((prev) => {
+                    prev.forEach((n) => n.onClose?.());
+                    return [];
+                });
+            },
+        };
+    }, [openLocalNotice, closeLocalNotice]);
+    const contextHolder = ((0, jsx_runtime_1.jsx)(NotificationContainer_1.NotificationContainer, { notices: localNotices, onCloseNotice: closeLocalNotice }));
+    return [localApi, contextHolder];
+}
+//# sourceMappingURL=Notification.js.map
+  });
+
+  define("packages/design-system/dist/components/Notification/Notification.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Notification.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Notification/NotificationContainer.js", function(exports, require, module) {
+"use strict";
+'use client';
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NotificationContainer = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const NotificationNotice_1 = require("./NotificationNotice");
+const Portal_1 = require("../_internal/Portal");
+const NotificationContainer = ({ notices, onCloseNotice, }) => {
+    if (notices.length === 0) {
+        return null;
+    }
+    // Group by placement
+    const grouped = notices.reduce((acc, notice) => {
+        const placement = notice.placement || 'topRight';
+        if (!acc[placement]) {
+            acc[placement] = [];
+        }
+        acc[placement].push(notice);
+        return acc;
+    }, {});
+    return ((0, jsx_runtime_1.jsx)(Portal_1.Portal, { children: Object.entries(grouped).map(([placement, items]) => ((0, jsx_runtime_1.jsx)("div", { role: "region", "aria-label": "Th\u00F4ng b\u00E1o", className: [
+                'ds-notification-container',
+                `ds-notification-container--${placement}`,
+            ].join(' '), children: items.map(({ key, ...restItem }) => ((0, jsx_runtime_1.jsx)(NotificationNotice_1.NotificationNotice, { noticeKey: key, ...restItem, onInternalClose: onCloseNotice }, key))) }, placement))) }));
+};
+exports.NotificationContainer = NotificationContainer;
+//# sourceMappingURL=NotificationContainer.js.map
+  });
+
+  define("packages/design-system/dist/components/Notification/NotificationNotice.js", function(exports, require, module) {
+"use strict";
+'use client';
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.NotificationNotice = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const NoticeInfoIcon = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", className: "ds-notification-notice__icon-svg", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "2", fill: "none" }), (0, jsx_runtime_1.jsx)("path", { d: "M12 16v-4M12 8h.01", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" })] }));
+const NoticeSuccessIcon = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", className: "ds-notification-notice__icon-svg", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "2", fill: "none" }), (0, jsx_runtime_1.jsx)("path", { d: "M8 12l2.5 2.5L16 9", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" })] }));
+const NoticeWarningIcon = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", className: "ds-notification-notice__icon-svg", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "2", fill: "none" }), (0, jsx_runtime_1.jsx)("path", { d: "M12 8v5M12 16h.01", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" })] }));
+const NoticeErrorIcon = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", className: "ds-notification-notice__icon-svg", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "2", fill: "none" }), (0, jsx_runtime_1.jsx)("path", { d: "M15 9l-6 6M9 9l6 6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" })] }));
+const NoticeCloseIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 14 14", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M2.47 2.47a.75.75 0 011.06 0L7 5.94l3.47-3.47a.75.75 0 111.06 1.06L8.06 7l3.47 3.47a.75.75 0 11-1.06 1.06L7 8.06l-3.47 3.47a.75.75 0 01-1.06-1.06L5.94 7 2.47 3.53a.75.75 0 010-1.06z" }) }));
+const NotificationNotice = ({ noticeKey, message, description, btn, duration = 4.5, type = 'open', icon, onClose, onClick, closeIcon, role, 'aria-live': ariaLive, className, style, id, onInternalClose, }) => {
+    const isHoveredRef = React.useRef(false);
+    const isFocusedRef = React.useRef(false);
+    const timerRef = React.useRef(null);
+    const remainingTimeRef = React.useRef(typeof duration === 'number' && duration > 0 ? duration * 1000 : 0);
+    const startTimeRef = React.useRef(Date.now());
+    const handleClose = React.useCallback(() => {
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+        onClose?.();
+        onInternalClose(noticeKey);
+    }, [noticeKey, onClose, onInternalClose]);
+    const startTimer = React.useCallback(() => {
+        if (remainingTimeRef.current <= 0)
+            return;
+        startTimeRef.current = Date.now();
+        timerRef.current = setTimeout(() => {
+            handleClose();
+        }, remainingTimeRef.current);
+    }, [handleClose]);
+    const pauseTimer = React.useCallback(() => {
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+            const elapsed = Date.now() - startTimeRef.current;
+            remainingTimeRef.current = Math.max(0, remainingTimeRef.current - elapsed);
+        }
+    }, []);
+    const resumeTimer = React.useCallback(() => {
+        if (!isHoveredRef.current && !isFocusedRef.current && remainingTimeRef.current > 0) {
+            startTimer();
+        }
+    }, [startTimer]);
+    React.useEffect(() => {
+        if (duration !== null && duration !== undefined && duration > 0) {
+            startTimer();
+        }
+        return () => {
+            if (timerRef.current) {
+                clearTimeout(timerRef.current);
+            }
+        };
+    }, [duration, startTimer]);
+    const handleMouseEnter = () => {
+        isHoveredRef.current = true;
+        pauseTimer();
+    };
+    const handleMouseLeave = () => {
+        isHoveredRef.current = false;
+        resumeTimer();
+    };
+    const handleFocus = () => {
+        isFocusedRef.current = true;
+        pauseTimer();
+    };
+    const handleBlur = () => {
+        isFocusedRef.current = false;
+        resumeTimer();
+    };
+    // Resolve icon
+    let resolvedIcon = null;
+    if (icon !== false) {
+        if (icon) {
+            resolvedIcon = icon;
+        }
+        else if (type === 'info') {
+            resolvedIcon = (0, jsx_runtime_1.jsx)(NoticeInfoIcon, {});
+        }
+        else if (type === 'success') {
+            resolvedIcon = (0, jsx_runtime_1.jsx)(NoticeSuccessIcon, {});
+        }
+        else if (type === 'warning') {
+            resolvedIcon = (0, jsx_runtime_1.jsx)(NoticeWarningIcon, {});
+        }
+        else if (type === 'error') {
+            resolvedIcon = (0, jsx_runtime_1.jsx)(NoticeErrorIcon, {});
+        }
+    }
+    const resolvedRole = role || (type === 'error' ? 'alert' : 'status');
+    const resolvedAriaLive = ariaLive || (type === 'error' ? 'assertive' : 'polite');
+    return ((0, jsx_runtime_1.jsxs)("div", { id: id || `notification-${noticeKey}`, role: resolvedRole, "aria-live": resolvedAriaLive, className: [
+            'ds-notification-notice',
+            type && `ds-notification-notice--${type}`,
+            resolvedIcon && 'ds-notification-notice--with-icon',
+            className,
+        ]
+            .filter(Boolean)
+            .join(' '), style: style, onClick: onClick, onMouseEnter: handleMouseEnter, onMouseLeave: handleMouseLeave, onFocus: handleFocus, onBlur: handleBlur, "data-notice-key": noticeKey, children: [resolvedIcon && ((0, jsx_runtime_1.jsx)("div", { className: "ds-notification-notice__icon", children: resolvedIcon })), (0, jsx_runtime_1.jsxs)("div", { className: "ds-notification-notice__content", children: [(0, jsx_runtime_1.jsx)("div", { className: "ds-notification-notice__title", children: message }), description && ((0, jsx_runtime_1.jsx)("div", { className: "ds-notification-notice__description", children: description })), btn && (0, jsx_runtime_1.jsx)("div", { className: "ds-notification-notice__action", children: btn })] }), closeIcon !== false && ((0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": "\u0110\u00F3ng th\u00F4ng b\u00E1o", className: "ds-notification-notice__close-btn", onClick: (e) => {
+                    e.stopPropagation();
+                    handleClose();
+                }, children: closeIcon || (0, jsx_runtime_1.jsx)(NoticeCloseIcon, {}) }))] }));
+};
+exports.NotificationNotice = NotificationNotice;
+//# sourceMappingURL=NotificationNotice.js.map
+  });
+
   define("packages/design-system/dist/components/Pagination/index.js", function(exports, require, module) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -5751,6 +6094,178 @@ Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Radio.types.js.map
   });
 
+  define("packages/design-system/dist/components/Rate/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Rate = void 0;
+var Rate_1 = require("./Rate");
+Object.defineProperty(exports, "Rate", { enumerable: true, get: function () { return Rate_1.Rate; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Rate/Rate.js", function(exports, require, module) {
+"use strict";
+'use client';
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Rate = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const DefaultStarIcon = ({ filled }) => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 20 20", width: "20", height: "20", fill: filled ? '#FADB14' : '#E2E8F0', "aria-hidden": "true", className: "ds-rate__star-svg", children: (0, jsx_runtime_1.jsx)("path", { d: "M10 1.5l2.6 5.27 5.82.85-4.21 4.1 1 5.79L10 14.77l-5.21 2.74 1-5.79-4.21-4.1 5.82-.85L10 1.5z" }) }));
+exports.Rate = React.forwardRef(({ count = 5, value: controlledValue, defaultValue = 0, onChange, onHoverChange, allowHalf = false, allowClear = true, disabled = false, readOnly = false, character, tooltips, className, style, id, name, 'aria-label': ariaLabel = 'Đánh giá', 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, ...restProps }, ref) => {
+    const isControlled = controlledValue !== undefined;
+    const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue);
+    const resolvedValue = isControlled ? controlledValue : uncontrolledValue;
+    const [hoverValue, setHoverValue] = React.useState(null);
+    const displayValue = hoverValue !== null ? hoverValue : resolvedValue;
+    const isInteractive = !disabled && !readOnly;
+    const getItemValue = React.useCallback((index, e) => {
+        if (!allowHalf) {
+            return index + 1;
+        }
+        const rect = e.currentTarget.getBoundingClientRect();
+        const isLeftHalf = e.clientX - rect.left < rect.width / 2;
+        return isLeftHalf ? index + 0.5 : index + 1;
+    }, [allowHalf]);
+    const handleMouseMove = React.useCallback((index, e) => {
+        if (!isInteractive)
+            return;
+        const newHover = getItemValue(index, e);
+        if (newHover !== hoverValue) {
+            setHoverValue(newHover);
+            onHoverChange?.(newHover);
+        }
+    }, [isInteractive, getItemValue, hoverValue, onHoverChange]);
+    const handleMouseLeave = React.useCallback(() => {
+        if (!isInteractive)
+            return;
+        if (hoverValue !== null) {
+            setHoverValue(null);
+            onHoverChange?.(0);
+        }
+    }, [isInteractive, hoverValue, onHoverChange]);
+    const handleClick = React.useCallback((index, e) => {
+        if (!isInteractive)
+            return;
+        const targetValue = getItemValue(index, e);
+        let commitValue = targetValue;
+        if (allowClear && resolvedValue === targetValue) {
+            commitValue = 0;
+        }
+        if (!isControlled) {
+            setUncontrolledValue(commitValue);
+        }
+        setHoverValue(null);
+        onChange?.(commitValue);
+    }, [isInteractive, getItemValue, allowClear, resolvedValue, isControlled, onChange]);
+    const handleKeyDown = React.useCallback((e) => {
+        if (!isInteractive)
+            return;
+        const step = allowHalf ? 0.5 : 1;
+        let nextValue = resolvedValue;
+        switch (e.key) {
+            case 'ArrowRight':
+            case 'ArrowUp':
+                e.preventDefault();
+                nextValue = Math.min(count, Number((resolvedValue + step).toFixed(1)));
+                break;
+            case 'ArrowLeft':
+            case 'ArrowDown':
+                e.preventDefault();
+                nextValue = Math.max(0, Number((resolvedValue - step).toFixed(1)));
+                break;
+            case 'Home':
+                e.preventDefault();
+                nextValue = 0;
+                break;
+            case 'End':
+                e.preventDefault();
+                nextValue = count;
+                break;
+            case 'Enter':
+            case ' ':
+                e.preventDefault();
+                if (allowClear && resolvedValue > 0) {
+                    nextValue = 0;
+                }
+                break;
+            default:
+                return;
+        }
+        if (nextValue !== resolvedValue) {
+            if (!isControlled) {
+                setUncontrolledValue(nextValue);
+            }
+            onChange?.(nextValue);
+        }
+    }, [isInteractive, allowHalf, resolvedValue, count, allowClear, isControlled, onChange]);
+    const renderCharacter = (index, filled) => {
+        if (typeof character === 'function') {
+            return character({ index, value: displayValue });
+        }
+        if (character) {
+            return character;
+        }
+        return (0, jsx_runtime_1.jsx)(DefaultStarIcon, { filled: filled });
+    };
+    const items = Array.from({ length: count }, (_, i) => {
+        const isFull = displayValue >= i + 1;
+        const isHalf = allowHalf && displayValue >= i + 0.5 && displayValue < i + 1;
+        const tooltip = tooltips?.[i];
+        return ((0, jsx_runtime_1.jsxs)("div", { className: [
+                'ds-rate__item',
+                isFull && 'ds-rate__item--full',
+                isHalf && 'ds-rate__item--half',
+            ]
+                .filter(Boolean)
+                .join(' '), title: tooltip, onMouseMove: (e) => handleMouseMove(i, e), onClick: (e) => handleClick(i, e), "data-rate-index": i, children: [allowHalf && ((0, jsx_runtime_1.jsx)("div", { className: "ds-rate__star-half", style: { display: isHalf ? 'block' : 'none' }, "aria-hidden": "true", children: renderCharacter(i, true) })), (0, jsx_runtime_1.jsx)("div", { className: [
+                        'ds-rate__star',
+                        isFull && 'ds-rate__star--full',
+                    ]
+                        .filter(Boolean)
+                        .join(' '), children: renderCharacter(i, isFull) })] }, i));
+    });
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, id: id, role: "slider", tabIndex: disabled ? -1 : 0, "aria-valuemin": 0, "aria-valuemax": count, "aria-valuenow": resolvedValue, "aria-valuetext": `${resolvedValue} / ${count} sao`, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby, "aria-describedby": ariaDescribedby, "aria-disabled": disabled ? 'true' : undefined, "aria-readonly": readOnly ? 'true' : undefined, className: [
+            'ds-rate',
+            disabled && 'ds-rate--disabled',
+            readOnly && 'ds-rate--readonly',
+            className,
+        ]
+            .filter(Boolean)
+            .join(' '), style: style, onMouseLeave: handleMouseLeave, onKeyDown: handleKeyDown, ...restProps, children: [items, tooltips && tooltips[Math.ceil(displayValue) - 1] && ((0, jsx_runtime_1.jsx)("span", { className: "ds-rate__text", children: tooltips[Math.ceil(displayValue) - 1] }))] }));
+});
+exports.Rate.displayName = 'Rate';
+//# sourceMappingURL=Rate.js.map
+  });
+
+  define("packages/design-system/dist/components/Rate/Rate.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Rate.types.js.map
+  });
+
   define("packages/design-system/dist/components/Result/index.js", function(exports, require, module) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -6234,6 +6749,294 @@ exports.Skeleton.Node = SkeletonNode;
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 //# sourceMappingURL=Skeleton.types.js.map
+  });
+
+  define("packages/design-system/dist/components/Slider/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Slider = void 0;
+var Slider_1 = require("./Slider");
+Object.defineProperty(exports, "Slider", { enumerable: true, get: function () { return Slider_1.Slider; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Slider/Slider.js", function(exports, require, module) {
+"use strict";
+'use client';
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Slider = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+function getPrecision(step) {
+    const str = step.toString();
+    return str.includes('.') ? str.split('.')[1].length : 0;
+}
+function roundToStep(val, min, max, step) {
+    const p = getPrecision(step);
+    const clamped = Math.max(min, Math.min(max, val));
+    const steps = Math.round((clamped - min) / step);
+    const raw = steps * step + min;
+    const fixed = Number(raw.toFixed(p));
+    return Math.max(min, Math.min(max, fixed));
+}
+function valueToPercent(val, min, max) {
+    if (max <= min)
+        return 0;
+    const pct = ((val - min) / (max - min)) * 100;
+    return Math.max(0, Math.min(100, pct));
+}
+exports.Slider = React.forwardRef(({ range = false, min = 0, max = 100, step = 1, value: controlledValue, defaultValue, onChange, onAfterChange, disabled = false, marks, prefixIcon, suffixIcon, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, className, style, id, ...restProps }, ref) => {
+    const isControlled = controlledValue !== undefined;
+    const initialUncontrolled = React.useMemo(() => {
+        if (defaultValue !== undefined) {
+            return defaultValue;
+        }
+        return range ? [min, max] : min;
+    }, [defaultValue, range, min, max]);
+    const [uncontrolledValue, setUncontrolledValue] = React.useState(initialUncontrolled);
+    const resolvedValue = isControlled ? controlledValue : uncontrolledValue;
+    const railRef = React.useRef(null);
+    const [draggingIndex, setDraggingIndex] = React.useState(null);
+    // Normalize value into [v0, v1] for range, or v for single
+    const singleVal = typeof resolvedValue === 'number' ? resolvedValue : (resolvedValue?.[0] ?? min);
+    const rangeVal = Array.isArray(resolvedValue)
+        ? [resolvedValue[0], resolvedValue[1]]
+        : [singleVal, max];
+    const updateSingleValue = React.useCallback((newVal) => {
+        const rounded = roundToStep(newVal, min, max, step);
+        if (rounded !== singleVal) {
+            if (!isControlled) {
+                setUncontrolledValue(rounded);
+            }
+            onChange?.(rounded);
+        }
+        return rounded;
+    }, [min, max, step, singleVal, isControlled, onChange]);
+    const updateRangeValue = React.useCallback((index, candidateVal) => {
+        const rounded = roundToStep(candidateVal, min, max, step);
+        let [v0, v1] = rangeVal;
+        if (index === 0) {
+            // Thumb 0 cannot exceed Thumb 1
+            v0 = Math.min(v1, rounded);
+        }
+        else {
+            // Thumb 1 cannot be less than Thumb 0
+            v1 = Math.max(v0, rounded);
+        }
+        const next = [v0, v1];
+        if (v0 !== rangeVal[0] || v1 !== rangeVal[1]) {
+            if (!isControlled) {
+                setUncontrolledValue(next);
+            }
+            onChange?.(next);
+        }
+        return next;
+    }, [min, max, step, rangeVal, isControlled, onChange]);
+    // Compute pointer value from mouse/touch clientX
+    const getValueFromPointer = React.useCallback((clientX) => {
+        if (!railRef.current)
+            return min;
+        const rect = railRef.current.getBoundingClientRect();
+        if (rect.width <= 0)
+            return min;
+        const ratio = (clientX - rect.left) / rect.width;
+        const clampedRatio = Math.max(0, Math.min(1, ratio));
+        const raw = min + clampedRatio * (max - min);
+        return roundToStep(raw, min, max, step);
+    }, [min, max, step]);
+    // Rail click handler
+    const handleRailClick = React.useCallback((e) => {
+        if (disabled)
+            return;
+        const clickedVal = getValueFromPointer(e.clientX);
+        if (!range) {
+            const committed = updateSingleValue(clickedVal);
+            onAfterChange?.(committed);
+        }
+        else {
+            // Find closer thumb
+            const dist0 = Math.abs(clickedVal - rangeVal[0]);
+            const dist1 = Math.abs(clickedVal - rangeVal[1]);
+            const closerIndex = dist0 <= dist1 ? 0 : 1;
+            const committed = updateRangeValue(closerIndex, clickedVal);
+            onAfterChange?.(committed);
+        }
+    }, [disabled, getValueFromPointer, range, updateSingleValue, updateRangeValue, rangeVal, onAfterChange]);
+    // Drag handle pointerdown
+    const handleThumbPointerDown = React.useCallback((index, e) => {
+        if (disabled)
+            return;
+        e.stopPropagation();
+        e.preventDefault();
+        setDraggingIndex(index);
+        e.target.setPointerCapture(e.pointerId);
+    }, [disabled]);
+    const handleThumbPointerMove = React.useCallback((index, e) => {
+        if (draggingIndex !== index || disabled)
+            return;
+        const pointerVal = getValueFromPointer(e.clientX);
+        if (!range) {
+            updateSingleValue(pointerVal);
+        }
+        else {
+            updateRangeValue(index, pointerVal);
+        }
+    }, [draggingIndex, disabled, getValueFromPointer, range, updateSingleValue, updateRangeValue]);
+    const handleThumbPointerUp = React.useCallback((index, e) => {
+        if (draggingIndex !== index)
+            return;
+        setDraggingIndex(null);
+        try {
+            e.target.releasePointerCapture(e.pointerId);
+        }
+        catch {
+            // ignore
+        }
+        onAfterChange?.(range ? rangeVal : singleVal);
+    }, [draggingIndex, onAfterChange, range, rangeVal, singleVal]);
+    // Keyboard navigation
+    const handleKeyDown = React.useCallback((index, e) => {
+        if (disabled)
+            return;
+        const currentThumbVal = range ? rangeVal[index] : singleVal;
+        let nextVal = currentThumbVal;
+        switch (e.key) {
+            case 'ArrowRight':
+            case 'ArrowUp':
+                e.preventDefault();
+                nextVal = currentThumbVal + step;
+                break;
+            case 'ArrowLeft':
+            case 'ArrowDown':
+                e.preventDefault();
+                nextVal = currentThumbVal - step;
+                break;
+            case 'PageUp':
+                e.preventDefault();
+                nextVal = currentThumbVal + step * 10;
+                break;
+            case 'PageDown':
+                e.preventDefault();
+                nextVal = currentThumbVal - step * 10;
+                break;
+            case 'Home':
+                e.preventDefault();
+                nextVal = range ? (index === 0 ? min : rangeVal[0]) : min;
+                break;
+            case 'End':
+                e.preventDefault();
+                nextVal = range ? (index === 0 ? rangeVal[1] : max) : max;
+                break;
+            default:
+                return;
+        }
+        if (!range) {
+            const committed = updateSingleValue(nextVal);
+            onAfterChange?.(committed);
+        }
+        else {
+            const committed = updateRangeValue(index, nextVal);
+            onAfterChange?.(committed);
+        }
+    }, [disabled, range, rangeVal, singleVal, step, min, max, updateSingleValue, updateRangeValue, onAfterChange]);
+    // Track positioning
+    const trackStyle = React.useMemo(() => {
+        if (!range) {
+            const pct = valueToPercent(singleVal, min, max);
+            return { left: '0%', width: `${pct}%` };
+        }
+        const startPct = valueToPercent(rangeVal[0], min, max);
+        const endPct = valueToPercent(rangeVal[1], min, max);
+        return {
+            left: `${startPct}%`,
+            width: `${Math.max(0, endPct - startPct)}%`,
+        };
+    }, [range, singleVal, rangeVal, min, max]);
+    // Handle positions
+    const handle0Pct = valueToPercent(range ? rangeVal[0] : singleVal, min, max);
+    const handle1Pct = range ? valueToPercent(rangeVal[1], min, max) : 0;
+    // Accessible labels
+    const label0 = Array.isArray(ariaLabel)
+        ? ariaLabel[0]
+        : ariaLabel || (range ? 'Giá trị tối thiểu' : 'Giá trị');
+    const label1 = Array.isArray(ariaLabel)
+        ? ariaLabel[1]
+        : ariaLabel || 'Giá trị tối đa';
+    const hasMarks = marks && Object.keys(marks).length > 0;
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, id: id, className: [
+            'ds-slider',
+            range && 'ds-slider--range',
+            disabled && 'ds-slider--disabled',
+            hasMarks && 'ds-slider--with-marks',
+            className,
+        ]
+            .filter(Boolean)
+            .join(' '), style: style, ...restProps, children: [prefixIcon && (0, jsx_runtime_1.jsx)("span", { className: "ds-slider__prefix", children: prefixIcon }), (0, jsx_runtime_1.jsxs)("div", { ref: railRef, className: "ds-slider__rail-container", onClick: handleRailClick, children: [(0, jsx_runtime_1.jsx)("div", { className: "ds-slider__rail" }), (0, jsx_runtime_1.jsx)("div", { className: "ds-slider__track", style: trackStyle }), hasMarks && ((0, jsx_runtime_1.jsx)("div", { className: "ds-slider__marks-container", children: Object.entries(marks).map(([key, mark]) => {
+                            const numKey = Number(key);
+                            const markPct = valueToPercent(numKey, min, max);
+                            const isActive = !range
+                                ? numKey <= singleVal
+                                : numKey >= rangeVal[0] && numKey <= rangeVal[1];
+                            const markLabel = typeof mark === 'object' && mark !== null && 'label' in mark
+                                ? mark.label
+                                : mark;
+                            const markCustomStyle = typeof mark === 'object' && mark !== null && 'style' in mark
+                                ? mark.style
+                                : undefined;
+                            return ((0, jsx_runtime_1.jsxs)(React.Fragment, { children: [(0, jsx_runtime_1.jsx)("div", { className: [
+                                            'ds-slider__mark-dot',
+                                            isActive && 'ds-slider__mark-dot--active',
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' '), style: { left: `${markPct}%` } }), (0, jsx_runtime_1.jsx)("div", { className: [
+                                            'ds-slider__mark-label',
+                                            isActive && 'ds-slider__mark-label--active',
+                                        ]
+                                            .filter(Boolean)
+                                            .join(' '), style: { left: `${markPct}%`, ...markCustomStyle }, children: markLabel })] }, key));
+                        }) })), (0, jsx_runtime_1.jsx)("div", { role: "slider", tabIndex: disabled ? -1 : 0, "aria-valuemin": min, "aria-valuemax": range ? rangeVal[1] : max, "aria-valuenow": range ? rangeVal[0] : singleVal, "aria-disabled": disabled ? 'true' : undefined, "aria-label": label0, "aria-labelledby": ariaLabelledby, "aria-describedby": ariaDescribedby, className: [
+                            'ds-slider__handle',
+                            draggingIndex === 0 && 'ds-slider__handle--active',
+                        ]
+                            .filter(Boolean)
+                            .join(' '), style: { left: `${handle0Pct}%` }, onPointerDown: (e) => handleThumbPointerDown(0, e), onPointerMove: (e) => handleThumbPointerMove(0, e), onPointerUp: (e) => handleThumbPointerUp(0, e), onKeyDown: (e) => handleKeyDown(0, e) }), range && ((0, jsx_runtime_1.jsx)("div", { role: "slider", tabIndex: disabled ? -1 : 0, "aria-valuemin": rangeVal[0], "aria-valuemax": max, "aria-valuenow": rangeVal[1], "aria-disabled": disabled ? 'true' : undefined, "aria-label": label1, "aria-labelledby": ariaLabelledby, "aria-describedby": ariaDescribedby, className: [
+                            'ds-slider__handle',
+                            draggingIndex === 1 && 'ds-slider__handle--active',
+                        ]
+                            .filter(Boolean)
+                            .join(' '), style: { left: `${handle1Pct}%` }, onPointerDown: (e) => handleThumbPointerDown(1, e), onPointerMove: (e) => handleThumbPointerMove(1, e), onPointerUp: (e) => handleThumbPointerUp(1, e), onKeyDown: (e) => handleKeyDown(1, e) }))] }), suffixIcon && (0, jsx_runtime_1.jsx)("span", { className: "ds-slider__suffix", children: suffixIcon })] }));
+});
+exports.Slider.displayName = 'Slider';
+//# sourceMappingURL=Slider.js.map
+  });
+
+  define("packages/design-system/dist/components/Slider/Slider.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Slider.types.js.map
   });
 
   define("packages/design-system/dist/components/Spinner/index.js", function(exports, require, module) {
@@ -8146,6 +8949,259 @@ exports.TooltipTrigger = React.forwardRef(function TooltipTrigger({ asChild = fa
 //# sourceMappingURL=TooltipTrigger.js.map
   });
 
+  define("packages/design-system/dist/components/Upload/index.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Upload = void 0;
+var Upload_1 = require("./Upload");
+Object.defineProperty(exports, "Upload", { enumerable: true, get: function () { return Upload_1.Upload; } });
+//# sourceMappingURL=index.js.map
+  });
+
+  define("packages/design-system/dist/components/Upload/Upload.js", function(exports, require, module) {
+"use strict";
+'use client';
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Upload = void 0;
+const jsx_runtime_1 = require("react/jsx-runtime");
+const React = __importStar(require("react"));
+const Button_1 = require("../Button");
+// Internal Attachment SVG icon matching Figma 14x14
+const AttachmentIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 14 14", width: "14", height: "14", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M11.5 6.5l-5.65 5.65a3.18 3.18 0 01-4.5-4.5l6.36-6.36a2.12 2.12 0 013 3L4.35 10.65a1.06 1.06 0 01-1.5-1.5L8.5 3.5l.71.71-5.65 5.65a.06.06 0 000 .09.06.06 0 00.09 0l6.36-6.36a1.12 1.12 0 00-1.59-1.59L2.06 8.35a2.18 2.18 0 003.09 3.09L10.79 5.8l.71.7z" }) }));
+// Internal Delete/Close SVG icon matching Figma 14x14
+const DeleteIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 14 14", width: "14", height: "14", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M2.5 3.5h9v1h-9v-1zm1 2h7v7a1 1 0 01-1 1h-5a1 1 0 01-1-1v-7zm2 1.5v4.5h1V7h-1zm2 0v4.5h1V7h-1zm-2.5-5h4l-.5-1h-3l-.5 1z" }) }));
+// Internal Upload Arrow SVG icon matching Figma 14x14
+const UploadIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 14 14", width: "14", height: "14", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M7 1.5l3.5 3.5h-2.5v5h-2v-5H3.5L7 1.5zm-5 9.5h10v1.5H2V11z" }) }));
+// File validation helper
+function isAcceptedFile(file, accept) {
+    if (!accept)
+        return true;
+    const acceptedTypes = accept.split(',').map((s) => s.trim().toLowerCase());
+    const fileName = file.name.toLowerCase();
+    const mimeType = (file.type || '').toLowerCase();
+    return acceptedTypes.some((rule) => {
+        if (rule.startsWith('.')) {
+            return fileName.endsWith(rule);
+        }
+        if (rule.endsWith('/*')) {
+            const prefix = rule.slice(0, -2);
+            return mimeType.startsWith(prefix);
+        }
+        return mimeType === rule;
+    });
+}
+function formatFileSize(bytes) {
+    if (bytes === undefined || bytes === null || isNaN(bytes))
+        return '';
+    if (bytes < 1024)
+        return `${bytes} B`;
+    if (bytes < 1024 * 1024)
+        return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+let fileUidCounter = 0;
+exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false, disabled = false, listType = 'file', fileList: controlledFileList, defaultFileList = [], onChange, onRemove, beforeUpload, showUploadList = true, children, 'aria-label': ariaLabel = 'Tải lên tập tin', 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, className, style, id, name = 'file', ...restProps }, ref) => {
+    const isControlled = controlledFileList !== undefined;
+    const [uncontrolledFileList, setUncontrolledFileList] = React.useState(defaultFileList);
+    const resolvedFileList = isControlled ? controlledFileList : uncontrolledFileList;
+    const inputRef = React.useRef(null);
+    const createdUrlsRef = React.useRef(new Set());
+    // Clean up created object URLs on unmount
+    React.useEffect(() => {
+        const urls = createdUrlsRef.current;
+        return () => {
+            urls.forEach((u) => {
+                try {
+                    URL.revokeObjectURL(u);
+                }
+                catch {
+                    // ignore
+                }
+            });
+            urls.clear();
+        };
+    }, []);
+    const handleTriggerClick = React.useCallback(() => {
+        if (disabled)
+            return;
+        inputRef.current?.click();
+    }, [disabled]);
+    const handleFileChange = React.useCallback(async (e) => {
+        const rawFiles = Array.from(e.target.files || []);
+        if (rawFiles.length === 0)
+            return;
+        // CRITICAL: reset input.value so re-selecting the identical file triggers onChange!
+        e.target.value = '';
+        let currentList = [...resolvedFileList];
+        const newFiles = [];
+        for (const file of rawFiles) {
+            fileUidCounter += 1;
+            const uid = `rc-upload-${Date.now()}-${fileUidCounter}`;
+            let status = 'done';
+            let errorMessage;
+            // 1. Validation: accept logic check
+            if (!isAcceptedFile(file, accept)) {
+                status = 'error';
+                errorMessage = 'Tệp không đúng định dạng cho phép';
+            }
+            // 2. Validation: maxSize check
+            if (status !== 'error' && maxSize && file.size > maxSize) {
+                status = 'error';
+                errorMessage = `Dung lượng tệp vượt quá giới hạn (${formatFileSize(maxSize)})`;
+            }
+            // 3. Validation: maxCount check
+            if (status !== 'error' && maxCount && currentList.length + newFiles.length >= maxCount) {
+                status = 'error';
+                errorMessage = `Đã vượt quá số lượng tối đa (${maxCount} tệp)`;
+            }
+            // 4. Validation: beforeUpload hook check
+            if (status !== 'error' && beforeUpload) {
+                try {
+                    const res = await beforeUpload(file, currentList);
+                    if (res === false) {
+                        status = 'error';
+                        errorMessage = 'Tải lên bị từ chối bởi quy tắc trước tải';
+                    }
+                    else if (typeof res === 'string') {
+                        status = 'error';
+                        errorMessage = res;
+                    }
+                }
+                catch (err) {
+                    status = 'error';
+                    errorMessage = err?.message || 'Lỗi kiểm tra tệp';
+                }
+            }
+            // Object URL preview for pictures or images
+            let thumbUrl;
+            if (typeof window !== 'undefined' && window.URL && (file.type.startsWith('image/') || listType === 'picture')) {
+                try {
+                    thumbUrl = URL.createObjectURL(file);
+                    createdUrlsRef.current.add(thumbUrl);
+                }
+                catch {
+                    // ignore
+                }
+            }
+            const uploadFile = {
+                uid,
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                status,
+                percent: status === 'done' ? 100 : 0,
+                originFileObj: file,
+                thumbUrl,
+                errorMessage,
+            };
+            newFiles.push(uploadFile);
+        }
+        const nextFileList = maxCount
+            ? [...currentList, ...newFiles].slice(-maxCount)
+            : [...currentList, ...newFiles];
+        if (!isControlled) {
+            setUncontrolledFileList(nextFileList);
+        }
+        if (newFiles.length > 0) {
+            onChange?.({ file: newFiles[newFiles.length - 1], fileList: nextFileList });
+        }
+    }, [resolvedFileList, accept, maxSize, maxCount, beforeUpload, listType, isControlled, onChange]);
+    const handleRemove = React.useCallback(async (fileToRemove) => {
+        if (disabled)
+            return;
+        if (onRemove) {
+            try {
+                const canRemove = await onRemove(fileToRemove);
+                if (canRemove === false)
+                    return;
+            }
+            catch {
+                return;
+            }
+        }
+        // Revoke object URL
+        if (fileToRemove.thumbUrl && createdUrlsRef.current.has(fileToRemove.thumbUrl)) {
+            try {
+                URL.revokeObjectURL(fileToRemove.thumbUrl);
+                createdUrlsRef.current.delete(fileToRemove.thumbUrl);
+            }
+            catch {
+                // ignore
+            }
+        }
+        const nextFileList = resolvedFileList.filter((f) => f.uid !== fileToRemove.uid);
+        if (!isControlled) {
+            setUncontrolledFileList(nextFileList);
+        }
+        onChange?.({
+            file: { ...fileToRemove, status: 'removed' },
+            fileList: nextFileList,
+        });
+    }, [disabled, onRemove, resolvedFileList, isControlled, onChange]);
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: ref, id: id, className: [
+            'ds-upload',
+            disabled && 'ds-upload--disabled',
+            className,
+        ]
+            .filter(Boolean)
+            .join(' '), style: style, ...restProps, children: [(0, jsx_runtime_1.jsxs)("div", { className: "ds-upload__select", onClick: handleTriggerClick, children: [(0, jsx_runtime_1.jsx)("input", { ref: inputRef, type: "file", name: name, accept: accept, multiple: multiple, disabled: disabled, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby, "aria-describedby": ariaDescribedby, className: "ds-upload__input", onChange: handleFileChange }), children || ((0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "secondary", leadingIcon: (0, jsx_runtime_1.jsx)(UploadIcon, {}), disabled: disabled, type: "button", children: "Ch\u1ECDn t\u1EC7p t\u1EA3i l\u00EAn" }))] }), showUploadList && resolvedFileList.length > 0 && ((0, jsx_runtime_1.jsx)("ul", { className: "ds-upload-list", role: "list", children: resolvedFileList.map((file) => {
+                    const isError = file.status === 'error';
+                    const isDone = file.status === 'done';
+                    const isUploading = file.status === 'uploading';
+                    if (listType === 'picture') {
+                        return ((0, jsx_runtime_1.jsxs)("li", { className: [
+                                'ds-upload-list__item',
+                                'ds-upload-list__item--picture',
+                                isError && 'ds-upload-list__item--error',
+                                isDone && 'ds-upload-list__item--done',
+                            ]
+                                .filter(Boolean)
+                                .join(' '), children: [(0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-thumbnail", children: file.thumbUrl ? ((0, jsx_runtime_1.jsx)("img", { src: file.thumbUrl, alt: file.name })) : ((0, jsx_runtime_1.jsx)(AttachmentIcon, {})) }), (0, jsx_runtime_1.jsxs)("div", { className: "ds-upload-list__item-meta", children: [(0, jsx_runtime_1.jsx)("span", { className: "ds-upload-list__item-name", title: file.name, children: file.name }), file.size && ((0, jsx_runtime_1.jsx)("span", { className: "ds-upload-list__item-size", children: formatFileSize(file.size) })), isError && file.errorMessage && ((0, jsx_runtime_1.jsx)("span", { className: "ds-upload-list__item-error-msg", children: file.errorMessage })), isUploading && ((0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-progress", children: (0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-progress-bar", style: { width: `${file.percent || 50}%` } }) }))] }), (0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-actions", children: (0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": `Xóa tệp ${file.name}`, className: "ds-upload-list__item-remove", onClick: () => handleRemove(file), disabled: disabled, children: (0, jsx_runtime_1.jsx)(DeleteIcon, {}) }) })] }, file.uid));
+                    }
+                    // Default listType === 'file'
+                    return ((0, jsx_runtime_1.jsxs)("li", { className: [
+                            'ds-upload-list__item',
+                            isError && 'ds-upload-list__item--error',
+                            isDone && 'ds-upload-list__item--done',
+                            isUploading && 'ds-upload-list__item--uploading',
+                        ]
+                            .filter(Boolean)
+                            .join(' '), children: [(0, jsx_runtime_1.jsxs)("div", { className: "ds-upload-list__item-content", children: [(0, jsx_runtime_1.jsxs)("div", { className: "ds-upload-list__item-info", children: [(0, jsx_runtime_1.jsx)("span", { className: "ds-upload-list__item-icon", children: (0, jsx_runtime_1.jsx)(AttachmentIcon, {}) }), (0, jsx_runtime_1.jsx)("span", { className: "ds-upload-list__item-name", title: file.name, children: file.name }), isError && file.errorMessage && ((0, jsx_runtime_1.jsx)("span", { className: "ds-upload-list__item-error-msg", children: file.errorMessage }))] }), isUploading && ((0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-progress", children: (0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-progress-bar", style: { width: `${file.percent || 50}%` } }) }))] }), (0, jsx_runtime_1.jsx)("div", { className: "ds-upload-list__item-actions", children: (0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": `Xóa tệp ${file.name}`, className: "ds-upload-list__item-remove", onClick: () => handleRemove(file), disabled: disabled, children: (0, jsx_runtime_1.jsx)(DeleteIcon, {}) }) })] }, file.uid));
+                }) }))] }));
+});
+exports.Upload.displayName = 'Upload';
+//# sourceMappingURL=Upload.js.map
+  });
+
+  define("packages/design-system/dist/components/Upload/Upload.types.js", function(exports, require, module) {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+//# sourceMappingURL=Upload.types.js.map
+  });
+
   define("packages/design-system/dist/components/_internal/FieldShell.js", function(exports, require, module) {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -9530,6 +10586,9 @@ exports.LibraryShowcase = LibraryShowcase;
 const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const design_system_1 = require("@airdata/design-system");
+const SmileCustomIcon = ({ filled }) => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 20 20", width: "20", height: "20", fill: filled ? '#FADB14' : '#E2E8F0', "aria-hidden": "true", className: "ds-rate__star-svg", children: (0, jsx_runtime_1.jsx)("path", { d: "M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-3.5-9c.83 0 1.5-.67 1.5-1.5S7.33 6 6.5 6 5 6.67 5 7.5 5.67 9 6.5 9zm7 0c.83 0 1.5-.67 1.5-1.5S14.33 6 13.5 6 12 6.67 12 7.5s.67 1.5 1.5 1.5zm-3.5 5.5c2.33 0 4.31-1.46 5.11-3.5H4.89c.8 2.04 2.78 3.5 5.11 3.5z" }) }));
+const SliderFrownIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 16 16", width: "16", height: "16", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm-2.5-8a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2zm-4.7 5.7a.75.75 0 011.04-.22 3.5 3.5 0 004.32 0 .75.75 0 01.82 1.26 5 5 0 01-6.18 0 .75.75 0 010-1.04z" }) }));
+const SliderSmileIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 16 16", width: "16", height: "16", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm-2.5-8a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2zm-2.8 4.7a3.5 3.5 0 004.32 0 .75.75 0 01.96 1.16 5 5 0 01-6.18 0 .75.75 0 11.9-1.16z" }) }));
 function LibraryShowcase() {
     const [skeletonLoading, setSkeletonLoading] = React.useState(true);
     const [narrowContainer, setNarrowContainer] = React.useState(false);
@@ -9567,6 +10626,29 @@ function LibraryShowcase() {
     // State cho kiểm thử Avatar image fallback
     const [avatarImgSrc, setAvatarImgSrc] = React.useState('https://invalid-domain-error-probe.test/broken-avatar.png');
     const [avatarFallbackTriggered, setAvatarFallbackTriggered] = React.useState(false);
+    // State cho kiểm thử Rate (Figma 4085:10876, 24 variants)
+    const [rateVal, setRateVal] = React.useState(3.5);
+    const [rateHoverVal, setRateHoverVal] = React.useState(null);
+    const [rateChangeCount, setRateChangeCount] = React.useState(0);
+    const [rateDisabled, setRateDisabled] = React.useState(false);
+    const [rateReadOnly, setRateReadOnly] = React.useState(false);
+    // State cho kiểm thử Slider (Figma 4085:11223, 24 variants)
+    const [sliderSingleVal, setSliderSingleVal] = React.useState(30);
+    const [sliderSingleChanges, setSliderSingleChanges] = React.useState(0);
+    const [sliderRangeVal, setSliderRangeVal] = React.useState([20, 70]);
+    const [sliderRangeChanges, setSliderRangeChanges] = React.useState(0);
+    const [sliderDecimalVal, setSliderDecimalVal] = React.useState(1.5);
+    const [sliderDecimalChanges, setSliderDecimalChanges] = React.useState(0);
+    // State cho kiểm thử Upload (Figma 4085:11741, 16 variants)
+    const [uploadFileList, setUploadFileList] = React.useState([
+        { uid: 'mock-1', name: 've-may-bay-ha-noi-da-nang.pdf', size: 245000, status: 'done' },
+        { uid: 'mock-2', name: 'hoa-don-dien-tu-AD26HN.pdf', size: 1280000, status: 'done' },
+    ]);
+    const [uploadChanges, setUploadChanges] = React.useState(0);
+    const [uploadLastRemoved, setUploadLastRemoved] = React.useState('');
+    // State cho kiểm thử Notification (Figma 4085:10767, 2 variants)
+    const [noticeLastAction, setNoticeLastAction] = React.useState('');
+    const [noticeCloseCount, setNoticeCloseCount] = React.useState(0);
     return ((0, jsx_runtime_1.jsxs)("div", { id: "library-showcase-root", style: {
             padding: '24px',
             maxWidth: '1360px',
@@ -9581,7 +10663,7 @@ function LibraryShowcase() {
                     borderRadius: '8px',
                     border: '1px solid #E2E8F0',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
-                }, children: (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: { fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }, children: "Th\u01B0 vi\u1EC7n Th\u00E0nh ph\u1EA7n N\u1EC1n t\u1EA3ng, Tr\u00ECnh di\u1EC5n & \u0110i\u1EC1u khi\u1EC3n (Expansion v1)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", appearance: "subtle", size: "sm", children: "12 Components \u0110\u00E3 Ho\u00E0n Thi\u1EC7n" })] }), (0, jsx_runtime_1.jsxs)("p", { style: { margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '850px', lineHeight: 1.5 }, children: ["Tr\u00ECnh di\u1EC5n 12 component m\u1EDF r\u1ED9ng theo \u0111\u1EB7c t\u1EA3 Figma native audit: ", (0, jsx_runtime_1.jsx)("strong", { children: "Card" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Divider" }), ",", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "Empty" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Skeleton" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Descriptions" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Statistic" }), ",", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "List" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Timeline" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Avatar" }), " (4085:9910), ", (0, jsx_runtime_1.jsx)("strong", { children: "Tag" }), " (4085:11581),", ' ', (0, jsx_runtime_1.jsx)("strong", { children: "Segmented" }), " (4085:11074) v\u00E0 ", (0, jsx_runtime_1.jsx)("strong", { children: "InputNumber" }), " (4085:10587). H\u1ED7 tr\u1EE3 ti\u1EBFng Vi\u1EC7t, n\u1ED9i dung d\u00E0i, \u0111\u1EA7y \u0111\u1EE7 bi\u1EBFn th\u1EC3 v\u00E0 container h\u1EB9p (340px)."] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-skeleton-load", variant: skeletonLoading ? 'secondary' : 'primary', size: "sm", onClick: () => setSkeletonLoading(!skeletonLoading), children: skeletonLoading ? 'Hiện Dữ liệu Thực' : 'Bật Trạng thái Loading' }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-narrow-container", variant: "subtle", size: "sm", onClick: () => setNarrowContainer(!narrowContainer), children: narrowContainer ? 'Mở rộng Chiều rộng' : 'Thu hẹp Container (340px)' })] })] }) }), (0, jsx_runtime_1.jsxs)("section", { id: "section-card-showcase", style: {
+                }, children: (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: { fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }, children: "Th\u01B0 vi\u1EC7n Th\u00E0nh ph\u1EA7n N\u1EC1n t\u1EA3ng, Tr\u00ECnh di\u1EC5n & \u0110i\u1EC1u khi\u1EC3n (Expansion v1)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", appearance: "subtle", size: "sm", children: "42 Component Families Ho\u00E0n T\u1EA5t" })] }), (0, jsx_runtime_1.jsxs)("p", { style: { margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '850px', lineHeight: 1.5 }, children: ["Tr\u00ECnh di\u1EC5n to\u00E0n di\u1EC7n 42 component families theo \u0111\u1EB7c t\u1EA3 Figma native audit: bao g\u1ED3m 20 core controls, 16 expansion components (", (0, jsx_runtime_1.jsx)("strong", { children: "Card" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Divider" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Empty" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Skeleton" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Descriptions" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Statistic" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "List" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Timeline" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Avatar" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Tag" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Segmented" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "InputNumber" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Collapse" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Drawer" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Steps" }), ", ", (0, jsx_runtime_1.jsx)("strong", { children: "Result" }), ") c\u00F9ng 4 components ho\u00E0n thi\u1EC7n cu\u1ED1i (", (0, jsx_runtime_1.jsx)("strong", { children: "Rate" }), " 4085:10876, ", (0, jsx_runtime_1.jsx)("strong", { children: "Slider" }), " 4085:11223, ", (0, jsx_runtime_1.jsx)("strong", { children: "Upload" }), " 4085:11741, ", (0, jsx_runtime_1.jsx)("strong", { children: "Notification" }), " 4085:10767). H\u1ED7 tr\u1EE3 ti\u1EBFng Vi\u1EC7t, n\u1ED9i dung d\u00E0i, \u0111\u1EA7y \u0111\u1EE7 bi\u1EBFn th\u1EC3 v\u00E0 container h\u1EB9p (340px)."] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-skeleton-load", variant: skeletonLoading ? 'secondary' : 'primary', size: "sm", onClick: () => setSkeletonLoading(!skeletonLoading), children: skeletonLoading ? 'Hiện Dữ liệu Thực' : 'Bật Trạng thái Loading' }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-narrow-container", variant: "subtle", size: "sm", onClick: () => setNarrowContainer(!narrowContainer), children: narrowContainer ? 'Mở rộng Chiều rộng' : 'Thu hẹp Container (340px)' })] })] }) }), (0, jsx_runtime_1.jsxs)("section", { id: "section-card-showcase", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',
@@ -10055,7 +11137,126 @@ function LibraryShowcase() {
                                                 : 'Hệ thống tự động thực hiện đối soát dữ liệu hành khách và doanh thu vào cuối ca trực.', extra: [
                                         (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-result-action", variant: "primary", onClick: () => setResultActionCount(c => c + 1), children: resultStatus === 'success' ? 'Xem vé điện tử' : 'Thực hiện lại thao tác' }, "primary-btn"),
                                         (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", children: "V\u1EC1 trang t\u1ED5ng quan" }, "secondary-btn"),
-                                    ], children: (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#334155' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, marginBottom: '6px' }, children: "T\u00F3m t\u1EAFt h\u1ED3 s\u01A1 li\u00EAn quan:" }), (0, jsx_runtime_1.jsxs)("ul", { style: { margin: 0, paddingLeft: '20px', lineHeight: 1.6 }, children: [(0, jsx_runtime_1.jsxs)("li", { children: ["M\u00E3 s\u1ED1 \u0111\u1EB7t ch\u1ED7: ", (0, jsx_runtime_1.jsx)("strong", { children: "AD26HN" }), " \u00B7 H\u00E0nh tr\u00ECnh: H\u00E0 N\u1ED9i (HAN) \u2794 TP.HCM (SGN)"] }), (0, jsx_runtime_1.jsx)("li", { children: "H\u00E0nh kh\u00E1ch: Nguy\u1EC5n V\u0103n An \u00B7 Chuy\u1EBFn bay: VN216 \u00B7 Kh\u1EDFi h\u00E0nh: 09:00" }), (0, jsx_runtime_1.jsxs)("li", { children: ["S\u1ED1 l\u1EA7n click n\u00FAt thao t\u00E1c: ", (0, jsx_runtime_1.jsx)("strong", { id: "result-action-count", children: resultActionCount })] })] })] }) }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "K\u1EBFt qu\u1EA3 trang l\u1ED7i 404 (Kh\u00F4ng t\u00ECm th\u1EA5y t\u00E0i nguy\u00EAn):" }), (0, jsx_runtime_1.jsx)("div", { style: { border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#FFFFFF' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-404-demo", status: "404", title: "404 - Kh\u00F4ng t\u00ECm th\u1EA5y d\u1EEF li\u1EC7u", subTitle: "H\u1ED3 s\u01A1 chuy\u1EBFn bay ho\u1EB7c h\u00F3a \u0111\u01A1n y\u00EAu c\u1EA7u kh\u00F4ng t\u1ED3n t\u1EA1i ho\u1EB7c \u0111\u00E3 \u0111\u01B0\u1EE3c chuy\u1EC3n v\u00E0o kho l\u01B0u tr\u1EEF.", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", children: "Quay l\u1EA1i danh s\u00E1ch" }) }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
+                                    ], children: (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#334155' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 600, marginBottom: '6px' }, children: "T\u00F3m t\u1EAFt h\u1ED3 s\u01A1 li\u00EAn quan:" }), (0, jsx_runtime_1.jsxs)("ul", { style: { margin: 0, paddingLeft: '20px', lineHeight: 1.6 }, children: [(0, jsx_runtime_1.jsxs)("li", { children: ["M\u00E3 s\u1ED1 \u0111\u1EB7t ch\u1ED7: ", (0, jsx_runtime_1.jsx)("strong", { children: "AD26HN" }), " \u00B7 H\u00E0nh tr\u00ECnh: H\u00E0 N\u1ED9i (HAN) \u2794 TP.HCM (SGN)"] }), (0, jsx_runtime_1.jsx)("li", { children: "H\u00E0nh kh\u00E1ch: Nguy\u1EC5n V\u0103n An \u00B7 Chuy\u1EBFn bay: VN216 \u00B7 Kh\u1EDFi h\u00E0nh: 09:00" }), (0, jsx_runtime_1.jsxs)("li", { children: ["S\u1ED1 l\u1EA7n click n\u00FAt thao t\u00E1c: ", (0, jsx_runtime_1.jsx)("strong", { id: "result-action-count", children: resultActionCount })] })] })] }) }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "K\u1EBFt qu\u1EA3 trang l\u1ED7i 404 (Kh\u00F4ng t\u00ECm th\u1EA5y t\u00E0i nguy\u00EAn):" }), (0, jsx_runtime_1.jsx)("div", { style: { border: '1px solid #E2E8F0', borderRadius: '8px', backgroundColor: '#FFFFFF' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-404-demo", status: "404", title: "404 - Kh\u00F4ng t\u00ECm th\u1EA5y d\u1EEF li\u1EC7u", subTitle: "H\u1ED3 s\u01A1 chuy\u1EBFn bay ho\u1EB7c h\u00F3a \u0111\u01A1n y\u00EAu c\u1EA7u kh\u00F4ng t\u1ED3n t\u1EA1i ho\u1EB7c \u0111\u00E3 \u0111\u01B0\u1EE3c chuy\u1EC3n v\u00E0o kho l\u01B0u tr\u1EEF.", extra: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", children: "Quay l\u1EA1i danh s\u00E1ch" }) }) })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-rate-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "17. Rate (\u0110\u00E1nh gi\u00E1 Sao & \u0110i\u1EC3m s\u1ED1 d\u1ECBch v\u1EE5)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "Figma 4085:10876 \u00B7 24 variants" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "H\u1ED7 tr\u1EE3 \u0111\u00E1nh gi\u00E1 sao chu\u1EA9n 5 sao, n\u1EEDa sao (allowHalf: 4.5, 3.5, 2.5 theo native audit), bi\u1EC3u t\u01B0\u1EE3ng t\u00F9y bi\u1EBFn (Custom Icon Smile), b\u00E0n ph\u00EDm APG, \u0111\u1ECDc s\u1ED1 sao tr\u1EE3 n\u0103ng, hover preview kh\u00F4ng t\u1EF1 commit v\u00E0 x\u00F3a v\u1EC1 0." })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-sync-rate-external", variant: "secondary", size: "sm", onClick: () => {
+                                    setRateVal(5);
+                                    setRateChangeCount(c => c + 1);
+                                }, children: "\u0110\u1ED3ng b\u1ED9 t\u1EEB ngo\u00E0i (5 sao)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-rate-disabled", variant: rateDisabled ? 'danger' : 'subtle', size: "sm", onClick: () => setRateDisabled(!rateDisabled), children: rateDisabled ? 'Bật lại Tương tác' : 'Vô hiệu hóa (Disabled)' }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-toggle-rate-readonly", variant: rateReadOnly ? 'primary' : 'subtle', size: "sm", onClick: () => setRateReadOnly(!rateReadOnly), children: rateReadOnly ? 'Tắt Chỉ đọc' : 'Chỉ đọc (ReadOnly)' }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#334155', display: 'flex', gap: '16px', marginLeft: 'auto' }, children: [(0, jsx_runtime_1.jsxs)("span", { children: ["Gi\u00E1 tr\u1ECB hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "rate-value-display", children: rateVal })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["Hover preview: ", (0, jsx_runtime_1.jsx)("strong", { id: "rate-hover-display", children: rateHoverVal ?? 'none' })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["S\u1ED1 l\u1EA7n commit: ", (0, jsx_runtime_1.jsx)("strong", { id: "rate-change-count", children: rateChangeCount })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "\u0110\u00E1nh gi\u00E1 ti\u00EAu chu\u1EA9n 5 sao (T\u01B0\u01A1ng t\u00E1c chu\u1ED9t/ph\u00EDm, allowClear, hover preview):" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "interactive-rate", value: rateVal, disabled: rateDisabled, readOnly: rateReadOnly, onChange: (v) => {
+                                            setRateVal(v);
+                                            setRateChangeCount(c => c + 1);
+                                        }, onHoverChange: (v) => setRateHoverVal(v), tooltips: ['Rất tệ', 'Chưa hài lòng', 'Bình thường', 'Hài lòng', 'Xuất sắc'] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "\u0110\u00E1nh gi\u00E1 n\u1EEDa sao (allowHalf: 0.5 - 5.0, c\u00F3 b\u1EB1ng ch\u1EE9ng native Figma 21-28):" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "half-star-rate", allowHalf: true, defaultValue: 3.5 })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EC3u t\u01B0\u1EE3ng t\u00F9y bi\u1EBFn (Custom Icon Smile theo Figma node 0-1):" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "custom-char-rate", character: ({ index, value }) => (0, jsx_runtime_1.jsx)(SmileCustomIcon, { filled: value >= index + 1 }), defaultValue: 4 })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Quy m\u00F4 m\u1EE5c: 4 sao (quadruple) & 3 sao (triple):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', flexDirection: 'column', gap: '10px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '12px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#64748B', width: '50px' }, children: "4 sao:" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "rate-quadruple", count: 4, defaultValue: 3 })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '12px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#64748B', width: '50px' }, children: "3 sao:" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "rate-triple", count: 3, defaultValue: 2 })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Tr\u1EA1ng th\u00E1i C\u1ED1 \u0111\u1ECBnh & Kh\u00F3a (Disabled & ReadOnly):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', flexDirection: 'column', gap: '10px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '12px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#64748B', width: '70px' }, children: "Disabled:" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "disabled-rate", disabled: true, value: 4 })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '12px' }, children: [(0, jsx_runtime_1.jsx)("span", { style: { fontSize: '12px', color: '#64748B', width: '70px' }, children: "ReadOnly:" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "readonly-rate", readOnly: true, allowHalf: true, value: 4.5 })] })] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-slider-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "18. Slider (Thanh tr\u01B0\u1EE3t Gi\u00E1 tr\u1ECB & Kho\u1EA3ng ch\u1ECDn)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "Figma 4085:11223 \u00B7 24 variants" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "\u0110\u1ED9 cao 32px chu\u1EA9n control box, \u0111\u01B0\u1EDDng ray 4px, n\u00FAt k\u00E9o 14x14px vi\u1EC1n xanh th\u01B0\u01A1ng hi\u1EC7u. H\u1ED7 tr\u1EE3 Single / Range (2 thumb \u0111\u1ED9c l\u1EADp, ch\u00EDnh s\u00E1ch g\u1EB7p nhau kh\u00F4ng v\u01B0\u1EE3t bi\u00EAn), b\u01B0\u1EDBc s\u1ED1 th\u1EADp ph\u00E2n ch\u00EDnh x\u00E1c tr\u00E1nh sai s\u1ED1 nh\u1ECB ph\u00E2n, \u0111i\u1EC3m m\u1ED1c \u0111\u00E1nh d\u1EA5u (Marks) v\u00E0 icon \u0111\u1EA7u/cu\u1ED1i." })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-sync-slider-single", variant: "secondary", size: "sm", onClick: () => {
+                                    setSliderSingleVal(80);
+                                    setSliderSingleChanges(c => c + 1);
+                                }, children: "\u0110\u1ED3ng b\u1ED9 Single (80)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-sync-slider-range", variant: "secondary", size: "sm", onClick: () => {
+                                    setSliderRangeVal([10, 90]);
+                                    setSliderRangeChanges(c => c + 1);
+                                }, children: "\u0110\u1ED3ng b\u1ED9 Range ([10, 90])" }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#334155', display: 'flex', gap: '16px', marginLeft: 'auto' }, children: [(0, jsx_runtime_1.jsxs)("span", { children: ["Single: ", (0, jsx_runtime_1.jsx)("strong", { id: "single-slider-val-display", children: sliderSingleVal }), " (l\u1EA7n \u0111\u1ED5i: ", (0, jsx_runtime_1.jsx)("span", { id: "single-slider-count-display", children: sliderSingleChanges }), ")"] }), (0, jsx_runtime_1.jsxs)("span", { children: ["Range: ", (0, jsx_runtime_1.jsxs)("strong", { id: "range-slider-val-display", children: ["[", sliderRangeVal[0], ", ", sliderRangeVal[1], "]"] }), " (l\u1EA7n \u0111\u1ED5i: ", (0, jsx_runtime_1.jsx)("span", { id: "range-slider-count-display", children: sliderRangeChanges }), ")"] }), (0, jsx_runtime_1.jsxs)("span", { children: ["Th\u1EADp ph\u00E2n: ", (0, jsx_runtime_1.jsx)("strong", { id: "decimal-slider-val-display", children: sliderDecimalVal })] })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "Single Slider (K\u00E9o th\u1EA3 pointer, ph\u00EDm m\u0169i t\u00EAn/PageUp/Down/Home/End):" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "single-slider", value: sliderSingleVal, min: 0, max: 100, step: 1, onChange: (v) => {
+                                            setSliderSingleVal(v);
+                                            setSliderSingleChanges(c => c + 1);
+                                        } })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "Dual Thumb Range Slider (Kho\u1EA3ng ch\u1ECDn gi\u00E1 v\u00E9, k\u1EB9p an to\u00E0n khi 2 thumb g\u1EB7p nhau):" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "range-slider", range: true, value: sliderRangeVal, min: 0, max: 100, step: 5, onChange: (v) => {
+                                            setSliderRangeVal(v);
+                                            setSliderRangeChanges(c => c + 1);
+                                        } })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "B\u01B0\u1EDBc nh\u1EA3y th\u1EADp ph\u00E2n ch\u00EDnh x\u00E1c (step=0.1, min=0, max=5, 0 sai s\u1ED1 nh\u1ECB ph\u00E2n):" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "decimal-slider", value: sliderDecimalVal, min: 0, max: 5, step: 0.1, onChange: (v) => {
+                                            setSliderDecimalVal(v);
+                                            setSliderDecimalChanges(c => c + 1);
+                                        } })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "\u0110i\u1EC3m m\u1ED1c \u0111\u00E1nh d\u1EA5u (Marks: 0\u00B0C, 26\u00B0C, 37\u00B0C, 100\u00B0C theo Figma):" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "marks-slider", defaultValue: 37, marks: {
+                                            0: '0°C',
+                                            26: '26°C',
+                                            37: '37°C',
+                                            100: { style: { color: '#E11D48', fontWeight: 600 }, label: '100°C' },
+                                        } })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "Slider k\u00E8m bi\u1EC3u t\u01B0\u1EE3ng \u0111\u1EA7u & cu\u1ED1i (Frown 16x16 \u2794 Smile 16x16):" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "icons-slider", defaultValue: 60, prefixIcon: (0, jsx_runtime_1.jsx)(SliderFrownIcon, {}), suffixIcon: (0, jsx_runtime_1.jsx)(SliderSmileIcon, {}) })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "Thanh tr\u01B0\u1EE3t v\u00F4 hi\u1EC7u h\u00F3a (Disabled state):" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "disabled-slider", disabled: true, defaultValue: 45 })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-upload-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "19. Upload (T\u1EA3i l\u00EAn T\u1EADp tin & \u1EA2nh h\u1ED3 s\u01A1)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "Figma 4085:11741 \u00B7 16 variants" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "X\u1EED l\u00FD t\u1EC7p ho\u00E0n to\u00E0n local (kh\u00F4ng k\u1EBFt n\u1ED1i m\u1EA1ng); h\u1ED7 tr\u1EE3 \u0111\u1ECBnh d\u1EA1ng file / picture (thumbnail 48x48); ki\u1EC3m tra logic accept/k\u00EDch th\u01B0\u1EDBc/s\u1ED1 l\u01B0\u1EE3ng; cho ph\u00E9p ch\u1ECDn l\u1EA1i c\u00F9ng m\u1ED9t t\u1EC7p; t\u1EF1 \u0111\u1ED9ng qu\u1EA3n l\u00FD v\u00E0 gi\u1EA3i ph\u00F3ng Object URLs khi x\u00F3a/unmount; n\u00FAt x\u00F3a c\u00F3 aria-label v\u00E0 t\u00EAn t\u1EC7p d\u00E0i b\u1ECDc ch\u1EEF an to\u00E0n." })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsxs)("span", { children: ["S\u1ED1 t\u1EC7p hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "upload-file-count", children: uploadFileList.length })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["S\u1ED1 l\u1EA7n \u0111\u1ED5i/thao t\u00E1c: ", (0, jsx_runtime_1.jsx)("strong", { id: "upload-change-count", children: uploadChanges })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["T\u1EC7p v\u1EEBa x\u00F3a: ", (0, jsx_runtime_1.jsx)("strong", { id: "upload-last-removed", children: uploadLastRemoved || '(chưa có)' })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "T\u1EA3i l\u00EAn d\u1EA1ng t\u1EC7p th\u00F4ng th\u01B0\u1EDDng (listType=\"file\", accept=\".pdf,.png,.jpg\", max 5MB):" }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "interactive-upload", accept: ".pdf,.png,.jpg,.jpeg", maxSize: 5 * 1024 * 1024, maxCount: 5, fileList: uploadFileList, onChange: ({ fileList }) => {
+                                            setUploadFileList(fileList);
+                                            setUploadChanges(c => c + 1);
+                                        }, onRemove: (file) => {
+                                            setUploadLastRemoved(file.name);
+                                            return true;
+                                        } })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "T\u1EA3i l\u00EAn d\u1EA1ng h\u00ECnh \u1EA3nh (listType=\"picture\", thumbnail 48x48 preview theo Figma):" }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "picture-upload", listType: "picture", accept: "image/*", defaultFileList: [
+                                            {
+                                                uid: 'pic-1',
+                                                name: 'anh-the-hanh-khach.png',
+                                                size: 420000,
+                                                status: 'done',
+                                                thumbUrl: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" fill="%23E2E8F0"/><circle cx="24" cy="20" r="8" fill="%2394A3B8"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" fill="%2394A3B8"/></svg>',
+                                            },
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "[M\u00F4 ph\u1ECFng] C\u00E1c tr\u1EA1ng th\u00E1i Uploading, Ho\u00E0n t\u1EA5t & L\u1ED7i t\u1EEB ch\u1ED1i:" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '12px' }, children: "Minh h\u1ECDa tr\u1EF1c quan thanh ti\u1EBFn tr\u00ECnh t\u1EA3i l\u00EAn, tr\u1EA1ng th\u00E1i th\u00E0nh c\u00F4ng, v\u00E0 t\u1EC7p b\u1ECB t\u1EEB ch\u1ED1i k\u00E8m l\u00FD do l\u1ED7i." }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "mocked-states-upload", fileList: [
+                                            { uid: 'ms-1', name: 'ho-so-hanh-khach-dang-tai.pdf', size: 1048576, status: 'uploading', percent: 65 },
+                                            { uid: 'ms-2', name: 'chung-tu-thanh-toan-thanh-cong.pdf', size: 524288, status: 'done' },
+                                            { uid: 'ms-3', name: 'tep-thuc-thi-nguy-hiem.exe', size: 8388608, status: 'error', errorMessage: 'Tệp không đúng định dạng cho phép (.pdf,.png)' },
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "T\u1EA3i l\u00EAn b\u1ECB v\u00F4 hi\u1EC7u h\u00F3a (Disabled state):" }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "disabled-upload", disabled: true, defaultFileList: [
+                                            { uid: 'dis-1', name: 'tep-khoa-khong-cho-chinh-sua.pdf', size: 128000, status: 'done' },
+                                        ] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-notification-showcase", style: {
+                    backgroundColor: '#FFFFFF',
+                    padding: '24px',
+                    borderRadius: '8px',
+                    border: '1px solid #E2E8F0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '20px',
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "20. Notification (Th\u00F4ng b\u00E1o n\u1ED5i Toast & S\u1EF1 ki\u1EC7n h\u1EC7 th\u1ED1ng)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "brand", size: "sm", children: "Figma 4085:10767 \u00B7 2 variants (Icon=true/false)" })] }), (0, jsx_runtime_1.jsx)("p", { style: { margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }, children: "Th\u00E0nh ph\u1EA7n th\u00F4ng b\u00E1o \u0111\u1ED9c l\u1EADp (kh\u00F4ng t\u00E1i s\u1EED d\u1EE5ng Alert). K\u00EDch th\u01B0\u1EDBc chu\u1EA9n Figma 384px, \u0111\u1ED5 b\u00F3ng toast n\u1ED5i, icon tr\u1EA1ng th\u00E1i 24px, h\u1ED7 tr\u1EE3 nhi\u1EC1u th\u00F4ng b\u00E1o \u0111\u1ED3ng th\u1EDDi, c\u1EADp nh\u1EADt/\u0111\u00F3ng theo key \u1ED5n \u0111\u1ECBnh, t\u1EF1 \u0111\u1ED9ng \u0111\u00F3ng v\u1EDBi t\u00EDnh n\u0103ng t\u1EA1m d\u1EEBng khi hover/focus, kh\u00F4ng c\u01B0\u1EDBp focus v\u00E0 tu\u00E2n th\u1EE7 WAI-ARIA live region." })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-info", variant: "secondary", size: "sm", onClick: () => {
+                                    design_system_1.notification.info({
+                                        message: 'Thông tin chuyến bay VN-216',
+                                        description: 'Chuyến bay Hà Nội ➔ TP.HCM đã chuyển sang cửa khởi hành Gate 12.',
+                                        duration: 4.5,
+                                    });
+                                }, children: "Th\u00F4ng b\u00E1o Info" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-success", variant: "primary", size: "sm", onClick: () => {
+                                    design_system_1.notification.success({
+                                        message: 'Xuất vé điện tử thành công',
+                                        description: 'Mã đặt chỗ AD26HN đã được cấp vé chính thức và gửi SMS đến hành khách.',
+                                        duration: 4.5,
+                                    });
+                                }, children: "Th\u00F4ng b\u00E1o Success" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-warning", variant: "secondary", size: "sm", onClick: () => {
+                                    design_system_1.notification.warning({
+                                        message: 'Cảnh báo thời tiết tại Nội Bài',
+                                        description: 'Khu vực có giông bão nhẹ, chuyến bay có thể chậm khởi hành 15 phút.',
+                                        duration: 4.5,
+                                    });
+                                }, children: "Th\u00F4ng b\u00E1o Warning" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-error", variant: "danger", size: "sm", onClick: () => {
+                                    design_system_1.notification.error({
+                                        message: 'Lỗi giao dịch thanh toán',
+                                        description: 'Thẻ tín dụng không đủ hạn mức hoặc bị từ chối bởi ngân hàng phát hành.',
+                                        duration: 4.5,
+                                    });
+                                }, children: "Th\u00F4ng b\u00E1o Error" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-persistent", variant: "subtle", size: "sm", onClick: () => {
+                                    design_system_1.notification.open({
+                                        key: 'stable-flight-notice',
+                                        message: 'Yêu cầu xác nhận hồ sơ bay',
+                                        description: 'Vui lòng kiểm tra lại họ tên hành khách trước khi đóng sổ chuyến bay.',
+                                        duration: null,
+                                        btn: ((0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-notice-action-confirm", size: "sm", variant: "primary", onClick: () => setNoticeLastAction('Đã bấm Xác nhận'), children: "X\u00E1c nh\u1EADn h\u1ED3 s\u01A1" })),
+                                        onClose: () => setNoticeCloseCount(c => c + 1),
+                                    });
+                                }, children: "Th\u00F4ng b\u00E1o Kh\u00F3a (Persistent Key)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-update-notice-persistent", variant: "subtle", size: "sm", onClick: () => {
+                                    design_system_1.notification.open({
+                                        key: 'stable-flight-notice',
+                                        message: 'Hồ sơ bay đã được cập nhật thành công',
+                                        description: 'Dữ liệu hành khách đã đồng bộ vào hệ thống quản lý bay Airdata.',
+                                        duration: null,
+                                        onClose: () => setNoticeCloseCount((c) => c + 1),
+                                    });
+                                }, children: "C\u1EADp nh\u1EADt l\u1EA1i Key" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-close-notice-persistent", variant: "subtle", size: "sm", onClick: () => design_system_1.notification.close('stable-flight-notice'), children: "\u0110\u00F3ng Key" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-destroy-all-notices", variant: "ghost", size: "sm", onClick: () => design_system_1.notification.destroy(), children: "\u0110\u00F3ng T\u1EA5t c\u1EA3" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '16px', alignItems: 'center', fontSize: '13px', color: '#475569' }, children: [(0, jsx_runtime_1.jsxs)("span", { children: ["Thao t\u00E1c cu\u1ED1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "notice-last-action", children: noticeLastAction || '(chưa có)' })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["S\u1ED1 l\u1EA7n \u0111\u00F3ng qua callback: ", (0, jsx_runtime_1.jsx)("strong", { id: "notice-close-count", children: noticeCloseCount })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EBFn th\u1EC3 c\u00F3 Icon (Figma Icon=true, 384x168):" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { noticeKey: "static-with-icon", type: "info", message: "L\u1ECBch tr\u00ECnh bay \u0111\u00E3 \u0111\u01B0\u1EE3c ph\u00EA duy\u1EC7t", description: "To\u00E0n b\u1ED9 phi h\u00E0nh \u0111o\u00E0n v\u00E0 h\u00E0nh kh\u00E1ch \u0111\u00E3 ho\u00E0n t\u1EA5t th\u1EE7 t\u1EE5c xu\u1EA5t c\u1EA3nh t\u1EA1i c\u1EEDa kh\u1EA9u N\u1ED9i B\u00E0i.", duration: null, btn: (0, jsx_runtime_1.jsx)(design_system_1.Button, { size: "sm", variant: "primary", children: "Xem bi\u00EAn b\u1EA3n" }), onInternalClose: () => { } })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EBFn th\u1EC3 kh\u00F4ng c\u00F3 Icon (Figma Icon=false, 384x146):" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { noticeKey: "static-no-icon", icon: false, message: "Th\u00F4ng b\u00E1o b\u1EA3o tr\u00EC \u0111\u1ECBnh k\u1EF3 h\u1EA1 t\u1EA7ng", description: "H\u1EC7 th\u1ED1ng c\u01A1 s\u1EDF d\u1EEF li\u1EC7u v\u00E9 s\u1EBD ti\u1EBFn h\u00E0nh t\u1ED1i \u01B0u h\u00F3a ch\u1EC9 m\u1EE5c v\u00E0o l\u00FAc 02:00 s\u00E1ng ng\u00E0y mai.", duration: null, btn: (0, jsx_runtime_1.jsx)(design_system_1.Button, { size: "sm", variant: "secondary", children: "Chi ti\u1EBFt l\u1ECBch" }), onInternalClose: () => { } })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',
@@ -10087,7 +11288,14 @@ function LibraryShowcase() {
                                             { title: 'Khởi tạo', description: 'Đã sinh mã hồ sơ đặt chỗ' },
                                             { title: 'Thanh toán', description: 'Đang xử lý qua cổng thẻ' },
                                             { title: 'Hoàn tất', description: 'Gửi vé điện tử' },
-                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-result-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Result 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-in-narrow-box", status: "info", title: "Th\u00F4ng b\u00E1o 340px", subTitle: "V\u0103n b\u1EA3n m\u00F4 t\u1EA3 ph\u1EE5 \u0111\u01B0\u1EE3c b\u1ECDc g\u1ECDn g\u00E0ng trong gi\u1EDBi h\u1EA1n chi\u1EC1u ngang 340px." })] })] })] })] }));
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-result-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Result 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Result, { id: "result-in-narrow-box", status: "info", title: "Th\u00F4ng b\u00E1o 340px", subTitle: "V\u0103n b\u1EA3n m\u00F4 t\u1EA3 ph\u1EE5 \u0111\u01B0\u1EE3c b\u1ECDc g\u1ECDn g\u00E0ng trong gi\u1EDBi h\u1EA1n chi\u1EC1u ngang 340px." })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-rate-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Rate 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Rate, { id: "rate-in-narrow-box", defaultValue: 4, allowHalf: true })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-slider-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Slider 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.Slider, { id: "slider-in-narrow-box", defaultValue: 40 })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-upload-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Upload 340px (Long Filename Wrap):" }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "upload-in-narrow-box", defaultFileList: [
+                                            {
+                                                uid: 'narrow-f1',
+                                                name: 'tai-lieu-xac-nhan-dat-cho-chuyen-bay-ad26hn-tu-ha-noi-den-da-nang-ngay-06-11-2026.pdf',
+                                                size: 2048000,
+                                                status: 'done',
+                                            },
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { id: "narrow-notification-box", children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }, children: "Notification Card 340px:" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { id: "notification-in-narrow-box", noticeKey: "narrow-notice-preview", type: "info", message: "Th\u00F4ng b\u00E1o trong khung 340px", description: "V\u0103n b\u1EA3n m\u00F4 t\u1EA3 th\u00F4ng b\u00E1o t\u1EF1 \u0111\u1ED9ng b\u1ECDc d\u00F2ng chu\u1EA9n x\u00E1c kh\u00F4ng g\u00E2y tr\u00E0n ngang.", duration: null, onInternalClose: () => { } })] })] })] })] }));
 }
 
   });

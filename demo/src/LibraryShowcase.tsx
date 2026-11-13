@@ -18,7 +18,38 @@ import {
   Result,
   Button,
   Badge,
+  Rate,
+  Slider,
+  Upload,
+  UploadFile,
+  notification,
+  NotificationNotice,
 } from '@airdata/design-system';
+
+const SmileCustomIcon: React.FC<{ filled?: boolean }> = ({ filled }) => (
+  <svg
+    viewBox="0 0 20 20"
+    width="20"
+    height="20"
+    fill={filled ? '#FADB14' : '#E2E8F0'}
+    aria-hidden="true"
+    className="ds-rate__star-svg"
+  >
+    <path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-3.5-9c.83 0 1.5-.67 1.5-1.5S7.33 6 6.5 6 5 6.67 5 7.5 5.67 9 6.5 9zm7 0c.83 0 1.5-.67 1.5-1.5S14.33 6 13.5 6 12 6.67 12 7.5s.67 1.5 1.5 1.5zm-3.5 5.5c2.33 0 4.31-1.46 5.11-3.5H4.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+  </svg>
+);
+
+const SliderFrownIcon: React.FC = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path d="M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm-2.5-8a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2zm-4.7 5.7a.75.75 0 011.04-.22 3.5 3.5 0 004.32 0 .75.75 0 01.82 1.26 5 5 0 01-6.18 0 .75.75 0 010-1.04z" />
+  </svg>
+);
+
+const SliderSmileIcon: React.FC = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+    <path d="M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm-2.5-8a1 1 0 110-2 1 1 0 010 2zm5 0a1 1 0 110-2 1 1 0 010 2zm-2.8 4.7a3.5 3.5 0 004.32 0 .75.75 0 01.96 1.16 5 5 0 01-6.18 0 .75.75 0 11.9-1.16z" />
+  </svg>
+);
 
 export function LibraryShowcase() {
   const [skeletonLoading, setSkeletonLoading] = React.useState<boolean>(true);
@@ -69,6 +100,33 @@ export function LibraryShowcase() {
   );
   const [avatarFallbackTriggered, setAvatarFallbackTriggered] = React.useState<boolean>(false);
 
+  // State cho kiểm thử Rate (Figma 4085:10876, 24 variants)
+  const [rateVal, setRateVal] = React.useState<number>(3.5);
+  const [rateHoverVal, setRateHoverVal] = React.useState<number | null>(null);
+  const [rateChangeCount, setRateChangeCount] = React.useState<number>(0);
+  const [rateDisabled, setRateDisabled] = React.useState<boolean>(false);
+  const [rateReadOnly, setRateReadOnly] = React.useState<boolean>(false);
+
+  // State cho kiểm thử Slider (Figma 4085:11223, 24 variants)
+  const [sliderSingleVal, setSliderSingleVal] = React.useState<number>(30);
+  const [sliderSingleChanges, setSliderSingleChanges] = React.useState<number>(0);
+  const [sliderRangeVal, setSliderRangeVal] = React.useState<[number, number]>([20, 70]);
+  const [sliderRangeChanges, setSliderRangeChanges] = React.useState<number>(0);
+  const [sliderDecimalVal, setSliderDecimalVal] = React.useState<number>(1.5);
+  const [sliderDecimalChanges, setSliderDecimalChanges] = React.useState<number>(0);
+
+  // State cho kiểm thử Upload (Figma 4085:11741, 16 variants)
+  const [uploadFileList, setUploadFileList] = React.useState<UploadFile[]>([
+    { uid: 'mock-1', name: 've-may-bay-ha-noi-da-nang.pdf', size: 245000, status: 'done' },
+    { uid: 'mock-2', name: 'hoa-don-dien-tu-AD26HN.pdf', size: 1280000, status: 'done' },
+  ]);
+  const [uploadChanges, setUploadChanges] = React.useState<number>(0);
+  const [uploadLastRemoved, setUploadLastRemoved] = React.useState<string>('');
+
+  // State cho kiểm thử Notification (Figma 4085:10767, 2 variants)
+  const [noticeLastAction, setNoticeLastAction] = React.useState<string>('');
+  const [noticeCloseCount, setNoticeCloseCount] = React.useState<number>(0);
+
   return (
     <div
       id="library-showcase-root"
@@ -99,14 +157,11 @@ export function LibraryShowcase() {
                 Thư viện Thành phần Nền tảng, Trình diễn & Điều khiển (Expansion v1)
               </h1>
               <Badge variant="brand" appearance="subtle" size="sm">
-                12 Components Đã Hoàn Thiện
+                42 Component Families Hoàn Tất
               </Badge>
             </div>
             <p style={{ margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '850px', lineHeight: 1.5 }}>
-              Trình diễn 12 component mở rộng theo đặc tả Figma native audit: <strong>Card</strong>, <strong>Divider</strong>,{' '}
-              <strong>Empty</strong>, <strong>Skeleton</strong>, <strong>Descriptions</strong>, <strong>Statistic</strong>,{' '}
-              <strong>List</strong>, <strong>Timeline</strong>, <strong>Avatar</strong> (4085:9910), <strong>Tag</strong> (4085:11581),{' '}
-              <strong>Segmented</strong> (4085:11074) và <strong>InputNumber</strong> (4085:10587). Hỗ trợ tiếng Việt, nội dung dài, đầy đủ biến thể và container hẹp (340px).
+              Trình diễn toàn diện 42 component families theo đặc tả Figma native audit: bao gồm 20 core controls, 16 expansion components (<strong>Card</strong>, <strong>Divider</strong>, <strong>Empty</strong>, <strong>Skeleton</strong>, <strong>Descriptions</strong>, <strong>Statistic</strong>, <strong>List</strong>, <strong>Timeline</strong>, <strong>Avatar</strong>, <strong>Tag</strong>, <strong>Segmented</strong>, <strong>InputNumber</strong>, <strong>Collapse</strong>, <strong>Drawer</strong>, <strong>Steps</strong>, <strong>Result</strong>) cùng 4 components hoàn thiện cuối (<strong>Rate</strong> 4085:10876, <strong>Slider</strong> 4085:11223, <strong>Upload</strong> 4085:11741, <strong>Notification</strong> 4085:10767). Hỗ trợ tiếng Việt, nội dung dài, đầy đủ biến thể và container hẹp (340px).
             </p>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -2487,7 +2542,608 @@ export function LibraryShowcase() {
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION 17: NARROW CONTAINER 340px OVERFLOW & WRAPPING TEST */}
+      {/* SECTION 17: RATE (ĐÁNH GIÁ SAO) - FIGMA 4085:10876 (24 VARIANTS) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-rate-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              17. Rate (Đánh giá Sao & Điểm số dịch vụ)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 4085:10876 · 24 variants</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ đánh giá sao chuẩn 5 sao, nửa sao (allowHalf: 4.5, 3.5, 2.5 theo native audit), biểu tượng tùy biến (Custom Icon Smile), bàn phím APG, đọc số sao trợ năng, hover preview không tự commit và xóa về 0.
+          </p>
+        </div>
+
+        {/* Controls & Feedback */}
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }}>
+          <Button
+            id="btn-sync-rate-external"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setRateVal(5);
+              setRateChangeCount(c => c + 1);
+            }}
+          >
+            Đồng bộ từ ngoài (5 sao)
+          </Button>
+          <Button
+            id="btn-toggle-rate-disabled"
+            variant={rateDisabled ? 'danger' : 'subtle'}
+            size="sm"
+            onClick={() => setRateDisabled(!rateDisabled)}
+          >
+            {rateDisabled ? 'Bật lại Tương tác' : 'Vô hiệu hóa (Disabled)'}
+          </Button>
+          <Button
+            id="btn-toggle-rate-readonly"
+            variant={rateReadOnly ? 'primary' : 'subtle'}
+            size="sm"
+            onClick={() => setRateReadOnly(!rateReadOnly)}
+          >
+            {rateReadOnly ? 'Tắt Chỉ đọc' : 'Chỉ đọc (ReadOnly)'}
+          </Button>
+          <div style={{ fontSize: '13px', color: '#334155', display: 'flex', gap: '16px', marginLeft: 'auto' }}>
+            <span>Giá trị hiện tại: <strong id="rate-value-display">{rateVal}</strong></span>
+            <span>Hover preview: <strong id="rate-hover-display">{rateHoverVal ?? 'none'}</strong></span>
+            <span>Số lần commit: <strong id="rate-change-count">{rateChangeCount}</strong></span>
+          </div>
+        </div>
+
+        {/* Variants Grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+          {/* Interactive Rate */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Đánh giá tiêu chuẩn 5 sao (Tương tác chuột/phím, allowClear, hover preview):
+            </div>
+            <Rate
+              id="interactive-rate"
+              value={rateVal}
+              disabled={rateDisabled}
+              readOnly={rateReadOnly}
+              onChange={(v) => {
+                setRateVal(v);
+                setRateChangeCount(c => c + 1);
+              }}
+              onHoverChange={(v) => setRateHoverVal(v)}
+              tooltips={['Rất tệ', 'Chưa hài lòng', 'Bình thường', 'Hài lòng', 'Xuất sắc']}
+            />
+          </div>
+
+          {/* Half Star Rate */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Đánh giá nửa sao (allowHalf: 0.5 - 5.0, có bằng chứng native Figma 21-28):
+            </div>
+            <Rate
+              id="half-star-rate"
+              allowHalf
+              defaultValue={3.5}
+            />
+          </div>
+
+          {/* Custom Character / Icon (Smile) */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Biểu tượng tùy biến (Custom Icon Smile theo Figma node 0-1):
+            </div>
+            <Rate
+              id="custom-char-rate"
+              character={({ index, value }) => <SmileCustomIcon filled={value >= index + 1} />}
+              defaultValue={4}
+            />
+          </div>
+
+          {/* 4 Items and 3 Items Variants */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Quy mô mục: 4 sao (quadruple) & 3 sao (triple):
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <span style={{ fontSize: '12px', color: '#64748B', width: '50px' }}>4 sao:</span>
+                <Rate id="rate-quadruple" count={4} defaultValue={3} />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <span style={{ fontSize: '12px', color: '#64748B', width: '50px' }}>3 sao:</span>
+                <Rate id="rate-triple" count={3} defaultValue={2} />
+              </div>
+            </div>
+          </div>
+
+          {/* Disabled & ReadOnly */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Trạng thái Cố định & Khóa (Disabled & ReadOnly):
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <span style={{ fontSize: '12px', color: '#64748B', width: '70px' }}>Disabled:</span>
+                <Rate id="disabled-rate" disabled value={4} />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <span style={{ fontSize: '12px', color: '#64748B', width: '70px' }}>ReadOnly:</span>
+                <Rate id="readonly-rate" readOnly allowHalf value={4.5} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 18: SLIDER (THANH TRƯỢT GIÁ TRỊ) - FIGMA 4085:11223 (24 VARIANTS) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-slider-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              18. Slider (Thanh trượt Giá trị & Khoảng chọn)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 4085:11223 · 24 variants</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Độ cao 32px chuẩn control box, đường ray 4px, nút kéo 14x14px viền xanh thương hiệu. Hỗ trợ Single / Range (2 thumb độc lập, chính sách gặp nhau không vượt biên), bước số thập phân chính xác tránh sai số nhị phân, điểm mốc đánh dấu (Marks) và icon đầu/cuối.
+          </p>
+        </div>
+
+        {/* Controls Bar */}
+        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }}>
+          <Button
+            id="btn-sync-slider-single"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setSliderSingleVal(80);
+              setSliderSingleChanges(c => c + 1);
+            }}
+          >
+            Đồng bộ Single (80)
+          </Button>
+          <Button
+            id="btn-sync-slider-range"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              setSliderRangeVal([10, 90]);
+              setSliderRangeChanges(c => c + 1);
+            }}
+          >
+            Đồng bộ Range ([10, 90])
+          </Button>
+          <div style={{ fontSize: '13px', color: '#334155', display: 'flex', gap: '16px', marginLeft: 'auto' }}>
+            <span>Single: <strong id="single-slider-val-display">{sliderSingleVal}</strong> (lần đổi: <span id="single-slider-count-display">{sliderSingleChanges}</span>)</span>
+            <span>Range: <strong id="range-slider-val-display">[{sliderRangeVal[0]}, {sliderRangeVal[1]}]</strong> (lần đổi: <span id="range-slider-count-display">{sliderRangeChanges}</span>)</span>
+            <span>Thập phân: <strong id="decimal-slider-val-display">{sliderDecimalVal}</strong></span>
+          </div>
+        </div>
+
+        {/* Sliders Grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+          {/* Standard Single Slider */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Single Slider (Kéo thả pointer, phím mũi tên/PageUp/Down/Home/End):
+            </div>
+            <Slider
+              id="single-slider"
+              value={sliderSingleVal}
+              min={0}
+              max={100}
+              step={1}
+              onChange={(v) => {
+                setSliderSingleVal(v);
+                setSliderSingleChanges(c => c + 1);
+              }}
+            />
+          </div>
+
+          {/* Dual Thumb Range Slider */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Dual Thumb Range Slider (Khoảng chọn giá vé, kẹp an toàn khi 2 thumb gặp nhau):
+            </div>
+            <Slider
+              id="range-slider"
+              range
+              value={sliderRangeVal}
+              min={0}
+              max={100}
+              step={5}
+              onChange={(v) => {
+                setSliderRangeVal(v);
+                setSliderRangeChanges(c => c + 1);
+              }}
+            />
+          </div>
+
+          {/* Decimal Step Slider */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Bước nhảy thập phân chính xác (step=0.1, min=0, max=5, 0 sai số nhị phân):
+            </div>
+            <Slider
+              id="decimal-slider"
+              value={sliderDecimalVal}
+              min={0}
+              max={5}
+              step={0.1}
+              onChange={(v) => {
+                setSliderDecimalVal(v);
+                setSliderDecimalChanges(c => c + 1);
+              }}
+            />
+          </div>
+
+          {/* Marks Slider */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Điểm mốc đánh dấu (Marks: 0°C, 26°C, 37°C, 100°C theo Figma):
+            </div>
+            <Slider
+              id="marks-slider"
+              defaultValue={37}
+              marks={{
+                0: '0°C',
+                26: '26°C',
+                37: '37°C',
+                100: { style: { color: '#E11D48', fontWeight: 600 }, label: '100°C' },
+              }}
+            />
+          </div>
+
+          {/* Icons Slider */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Slider kèm biểu tượng đầu & cuối (Frown 16x16 ➔ Smile 16x16):
+            </div>
+            <Slider
+              id="icons-slider"
+              defaultValue={60}
+              prefixIcon={<SliderFrownIcon />}
+              suffixIcon={<SliderSmileIcon />}
+            />
+          </div>
+
+          {/* Disabled Slider */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Thanh trượt vô hiệu hóa (Disabled state):
+            </div>
+            <Slider
+              id="disabled-slider"
+              disabled
+              defaultValue={45}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 19: UPLOAD (TẢI LÊN TẬP TIN) - FIGMA 4085:11741 (16 VARIANTS) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-upload-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              19. Upload (Tải lên Tập tin & Ảnh hồ sơ)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 4085:11741 · 16 variants</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Xử lý tệp hoàn toàn local (không kết nối mạng); hỗ trợ định dạng file / picture (thumbnail 48x48); kiểm tra logic accept/kích thước/số lượng; cho phép chọn lại cùng một tệp; tự động quản lý và giải phóng Object URLs khi xóa/unmount; nút xóa có aria-label và tên tệp dài bọc chữ an toàn.
+          </p>
+        </div>
+
+        {/* Upload Status Summary */}
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }}>
+          <span>Số tệp hiện tại: <strong id="upload-file-count">{uploadFileList.length}</strong></span>
+          <span>Số lần đổi/thao tác: <strong id="upload-change-count">{uploadChanges}</strong></span>
+          <span>Tệp vừa xóa: <strong id="upload-last-removed">{uploadLastRemoved || '(chưa có)'}</strong></span>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+          {/* Interactive File Upload */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Tải lên dạng tệp thông thường (listType="file", accept=".pdf,.png,.jpg", max 5MB):
+            </div>
+            <Upload
+              id="interactive-upload"
+              accept=".pdf,.png,.jpg,.jpeg"
+              maxSize={5 * 1024 * 1024}
+              maxCount={5}
+              fileList={uploadFileList}
+              onChange={({ fileList }) => {
+                setUploadFileList(fileList);
+                setUploadChanges(c => c + 1);
+              }}
+              onRemove={(file) => {
+                setUploadLastRemoved(file.name);
+                return true;
+              }}
+            />
+          </div>
+
+          {/* Picture Upload with Thumbnail Previews */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Tải lên dạng hình ảnh (listType="picture", thumbnail 48x48 preview theo Figma):
+            </div>
+            <Upload
+              id="picture-upload"
+              listType="picture"
+              accept="image/*"
+              defaultFileList={[
+                {
+                  uid: 'pic-1',
+                  name: 'anh-the-hanh-khach.png',
+                  size: 420000,
+                  status: 'done',
+                  thumbUrl: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><rect width="48" height="48" fill="%23E2E8F0"/><circle cx="24" cy="20" r="8" fill="%2394A3B8"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" fill="%2394A3B8"/></svg>',
+                },
+              ]}
+            />
+          </div>
+
+          {/* Explicit Mocked States Showcase */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              [Mô phỏng] Các trạng thái Uploading, Hoàn tất & Lỗi từ chối:
+            </div>
+            <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '12px' }}>
+              Minh họa trực quan thanh tiến trình tải lên, trạng thái thành công, và tệp bị từ chối kèm lý do lỗi.
+            </div>
+            <Upload
+              id="mocked-states-upload"
+              fileList={[
+                { uid: 'ms-1', name: 'ho-so-hanh-khach-dang-tai.pdf', size: 1048576, status: 'uploading', percent: 65 },
+                { uid: 'ms-2', name: 'chung-tu-thanh-toan-thanh-cong.pdf', size: 524288, status: 'done' },
+                { uid: 'ms-3', name: 'tep-thuc-thi-nguy-hiem.exe', size: 8388608, status: 'error', errorMessage: 'Tệp không đúng định dạng cho phép (.pdf,.png)' },
+              ]}
+            />
+          </div>
+
+          {/* Disabled Upload */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }}>
+              Tải lên bị vô hiệu hóa (Disabled state):
+            </div>
+            <Upload
+              id="disabled-upload"
+              disabled
+              defaultFileList={[
+                { uid: 'dis-1', name: 'tep-khoa-khong-cho-chinh-sua.pdf', size: 128000, status: 'done' },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 20: NOTIFICATION (THÔNG BÁO NỔI TOAST) - FIGMA 4085:10767 (2 VARIANTS) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-notification-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              20. Notification (Thông báo nổi Toast & Sự kiện hệ thống)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 4085:10767 · 2 variants (Icon=true/false)</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Thành phần thông báo độc lập (không tái sử dụng Alert). Kích thước chuẩn Figma 384px, đổ bóng toast nổi, icon trạng thái 24px, hỗ trợ nhiều thông báo đồng thời, cập nhật/đóng theo key ổn định, tự động đóng với tính năng tạm dừng khi hover/focus, không cướp focus và tuân thủ WAI-ARIA live region.
+          </p>
+        </div>
+
+        {/* Trigger Buttons Toolbar */}
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px' }}>
+          <Button
+            id="btn-trigger-notice-info"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              notification.info({
+                message: 'Thông tin chuyến bay VN-216',
+                description: 'Chuyến bay Hà Nội ➔ TP.HCM đã chuyển sang cửa khởi hành Gate 12.',
+                duration: 4.5,
+              });
+            }}
+          >
+            Thông báo Info
+          </Button>
+          <Button
+            id="btn-trigger-notice-success"
+            variant="primary"
+            size="sm"
+            onClick={() => {
+              notification.success({
+                message: 'Xuất vé điện tử thành công',
+                description: 'Mã đặt chỗ AD26HN đã được cấp vé chính thức và gửi SMS đến hành khách.',
+                duration: 4.5,
+              });
+            }}
+          >
+            Thông báo Success
+          </Button>
+          <Button
+            id="btn-trigger-notice-warning"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              notification.warning({
+                message: 'Cảnh báo thời tiết tại Nội Bài',
+                description: 'Khu vực có giông bão nhẹ, chuyến bay có thể chậm khởi hành 15 phút.',
+                duration: 4.5,
+              });
+            }}
+          >
+            Thông báo Warning
+          </Button>
+          <Button
+            id="btn-trigger-notice-error"
+            variant="danger"
+            size="sm"
+            onClick={() => {
+              notification.error({
+                message: 'Lỗi giao dịch thanh toán',
+                description: 'Thẻ tín dụng không đủ hạn mức hoặc bị từ chối bởi ngân hàng phát hành.',
+                duration: 4.5,
+              });
+            }}
+          >
+            Thông báo Error
+          </Button>
+          <Button
+            id="btn-trigger-notice-persistent"
+            variant="subtle"
+            size="sm"
+            onClick={() => {
+              notification.open({
+                key: 'stable-flight-notice',
+                message: 'Yêu cầu xác nhận hồ sơ bay',
+                description: 'Vui lòng kiểm tra lại họ tên hành khách trước khi đóng sổ chuyến bay.',
+                duration: null,
+                btn: (
+                  <Button
+                    id="btn-notice-action-confirm"
+                    size="sm"
+                    variant="primary"
+                    onClick={() => setNoticeLastAction('Đã bấm Xác nhận')}
+                  >
+                    Xác nhận hồ sơ
+                  </Button>
+                ),
+                onClose: () => setNoticeCloseCount(c => c + 1),
+              });
+            }}
+          >
+            Thông báo Khóa (Persistent Key)
+          </Button>
+          <Button
+            id="btn-update-notice-persistent"
+            variant="subtle"
+            size="sm"
+            onClick={() => {
+              notification.open({
+                key: 'stable-flight-notice',
+                message: 'Hồ sơ bay đã được cập nhật thành công',
+                description: 'Dữ liệu hành khách đã đồng bộ vào hệ thống quản lý bay Airdata.',
+                duration: null,
+                onClose: () => setNoticeCloseCount((c) => c + 1),
+              });
+            }}
+          >
+            Cập nhật lại Key
+          </Button>
+          <Button
+            id="btn-close-notice-persistent"
+            variant="subtle"
+            size="sm"
+            onClick={() => notification.close('stable-flight-notice')}
+          >
+            Đóng Key
+          </Button>
+          <Button
+            id="btn-destroy-all-notices"
+            variant="ghost"
+            size="sm"
+            onClick={() => notification.destroy()}
+          >
+            Đóng Tất cả
+          </Button>
+        </div>
+
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', fontSize: '13px', color: '#475569' }}>
+          <span>Thao tác cuối: <strong id="notice-last-action">{noticeLastAction || '(chưa có)'}</strong></span>
+          <span>Số lần đóng qua callback: <strong id="notice-close-count">{noticeCloseCount}</strong></span>
+        </div>
+
+        {/* Static Notification Preview Cards */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
+          {/* Variant 1: Icon=true */}
+          <div>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Biến thể có Icon (Figma Icon=true, 384x168):
+            </div>
+            <NotificationNotice
+              noticeKey="static-with-icon"
+              type="info"
+              message="Lịch trình bay đã được phê duyệt"
+              description="Toàn bộ phi hành đoàn và hành khách đã hoàn tất thủ tục xuất cảnh tại cửa khẩu Nội Bài."
+              duration={null}
+              btn={<Button size="sm" variant="primary">Xem biên bản</Button>}
+              onInternalClose={() => {}}
+            />
+          </div>
+
+          {/* Variant 2: Icon=false */}
+          <div>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+              Biến thể không có Icon (Figma Icon=false, 384x146):
+            </div>
+            <NotificationNotice
+              noticeKey="static-no-icon"
+              icon={false}
+              message="Thông báo bảo trì định kỳ hạ tầng"
+              description="Hệ thống cơ sở dữ liệu vé sẽ tiến hành tối ưu hóa chỉ mục vào lúc 02:00 sáng ngày mai."
+              duration={null}
+              btn={<Button size="sm" variant="secondary">Chi tiết lịch</Button>}
+              onInternalClose={() => {}}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 21: NARROW CONTAINER 340px OVERFLOW & WRAPPING TEST */}
       {/* ========================================================================= */}
       <section
         id="section-narrow-container-test"
@@ -2697,6 +3353,48 @@ export function LibraryShowcase() {
               status="info"
               title="Thông báo 340px"
               subTitle="Văn bản mô tả phụ được bọc gọn gàng trong giới hạn chiều ngang 340px."
+            />
+          </div>
+
+          {/* Narrow Rate */}
+          <div id="narrow-rate-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Rate 340px:</div>
+            <Rate id="rate-in-narrow-box" defaultValue={4} allowHalf />
+          </div>
+
+          {/* Narrow Slider */}
+          <div id="narrow-slider-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Slider 340px:</div>
+            <Slider id="slider-in-narrow-box" defaultValue={40} />
+          </div>
+
+          {/* Narrow Upload */}
+          <div id="narrow-upload-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Upload 340px (Long Filename Wrap):</div>
+            <Upload
+              id="upload-in-narrow-box"
+              defaultFileList={[
+                {
+                  uid: 'narrow-f1',
+                  name: 'tai-lieu-xac-nhan-dat-cho-chuyen-bay-ad26hn-tu-ha-noi-den-da-nang-ngay-06-11-2026.pdf',
+                  size: 2048000,
+                  status: 'done',
+                },
+              ]}
+            />
+          </div>
+
+          {/* Narrow Notification */}
+          <div id="narrow-notification-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Notification Card 340px:</div>
+            <NotificationNotice
+              id="notification-in-narrow-box"
+              noticeKey="narrow-notice-preview"
+              type="info"
+              message="Thông báo trong khung 340px"
+              description="Văn bản mô tả thông báo tự động bọc dòng chuẩn xác không gây tràn ngang."
+              duration={null}
+              onInternalClose={() => {}}
             />
           </div>
         </div>

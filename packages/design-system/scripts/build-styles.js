@@ -37,6 +37,9 @@ const COMPONENT_CSS_ORDER = [
   'Select/Select.css',
   'Combobox/Combobox.css',
   'DatePicker/DatePicker.css',
+  'Rate/Rate.css',
+  'Slider/Slider.css',
+  'Upload/Upload.css',
   // Tier 5C: Feedback & Status
   'Badge/Badge.css',
   'Alert/Alert.css',
@@ -52,6 +55,7 @@ const COMPONENT_CSS_ORDER = [
   'Menu/Menu.css',
   'Dialog/Dialog.css',
   'Drawer/Drawer.css',
+  'Notification/Notification.css',
   // Tier 5F: Data Display & Content Layout
   'Table/Table.css',
   'DataTable/DataTable.css',

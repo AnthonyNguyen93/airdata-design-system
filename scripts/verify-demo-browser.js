@@ -2774,8 +2774,450 @@ async function runVerification() {
     `);
     assert(result404Check && result404Check.is404 && result404Check.hasCodeIcon, 'Result 404 code variant displays 404 numerical graphic with .ds-result--404');
 
-    // 4.17 Narrow Container 340px Overflow and Wrapping Verification (All 12 Components)
-    console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping across all 12 expansion components...');
+    // -------------------------------------------------------------------------
+    // 4.17 Testing Rate Component (Figma 4085:10876, 24 variants)
+    // -------------------------------------------------------------------------
+    console.log('Testing Rate Component (Figma 4085:10876, 24 variants)...');
+    const rateRenderCheck = await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        const items = rate?.querySelectorAll('.ds-rate__item');
+        const halfRate = document.getElementById('half-star-rate');
+        const customRate = document.getElementById('custom-char-rate');
+        const disabledRate = document.getElementById('disabled-rate');
+        const readonlyRate = document.getElementById('readonly-rate');
+        return {
+          exists: !!rate,
+          isSlider: rate?.getAttribute('role') === 'slider',
+          itemCount: items?.length || 0,
+          val: rate?.getAttribute('aria-valuenow'),
+          hasHalfRate: !!halfRate?.querySelector('.ds-rate__star-half'),
+          hasCustomRate: !!customRate,
+          disabledHasAria: disabledRate?.getAttribute('aria-disabled') === 'true',
+          readonlyHasAria: readonlyRate?.getAttribute('aria-readonly') === 'true',
+        };
+      })()
+    `);
+    assert(rateRenderCheck && rateRenderCheck.exists, 'Rate component rendered in showcase');
+    assert(rateRenderCheck.isSlider && rateRenderCheck.itemCount === 5, 'Rate has role="slider" with 5 star items');
+    assert(rateRenderCheck.hasHalfRate, 'Rate half-star variant renders .ds-rate__star-half (Figma 4.5/3.5/2.5 stars)');
+    assert(rateRenderCheck.disabledHasAria && rateRenderCheck.readonlyHasAria, 'Rate disabled/readonly have correct ARIA attributes');
+
+    // Test Rate Hover Preview vs Commit
+    console.log('Testing Rate hover preview non-commit and click commit...');
+    await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        const item4 = rate?.querySelector('[data-rate-index="4"]');
+        if (!item4) return false;
+        item4.scrollIntoView({ block: 'center' });
+        const rect = item4.getBoundingClientRect();
+        item4.dispatchEvent(new MouseEvent('mousemove', {
+          bubbles: true,
+          clientX: rect.left + rect.width - 2,
+          clientY: rect.top + rect.height / 2
+        }));
+        return true;
+      })()
+    `);
+    await sleep(100);
+    const rateHoverText = await client.evaluate(`document.getElementById('rate-hover-display')?.innerText.trim()`);
+    const rateValText = await client.evaluate(`document.getElementById('rate-value-display')?.innerText.trim()`);
+    assert(rateHoverText === '5', `Rate hover preview reflects 5 stars on hover (actual: "${rateHoverText}")`);
+    assert(rateValText === '3.5', `Rate hover does NOT auto-commit (value remains 3.5, actual: "${rateValText}")`);
+
+    await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        rate?.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+        rate?.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: document.body }));
+      })()
+    `);
+    await sleep(100);
+    const resetHoverText = await client.evaluate(`document.getElementById('rate-hover-display')?.innerText.trim()`);
+    assert(resetHoverText === 'none' || resetHoverText === '0', `Rate mouseleave resets hover preview (actual: "${resetHoverText}")`);
+
+    // Test Rate click commit
+    await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        const item1 = rate?.querySelector('[data-rate-index="1"]');
+        if (!item1) return false;
+        const rect = item1.getBoundingClientRect();
+        item1.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: rect.left + rect.width - 2 }));
+        return true;
+      })()
+    `);
+    await sleep(100);
+    const rateClickVal = await client.evaluate(`document.getElementById('rate-value-display')?.innerText.trim()`);
+    const rateClickCount = await client.evaluate(`document.getElementById('rate-change-count')?.innerText.trim()`);
+    assert(rateClickVal === '2', 'Rate click committed value 2 (actual: ' + rateClickVal + ')');
+    assert(rateClickCount === '1', 'Rate click fired onChange callback once');
+
+    // Test Rate Keyboard navigation
+    console.log('Testing Rate keyboard navigation (APG slider)...');
+    await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        rate?.focus();
+        rate?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }));
+      })()
+    `);
+    await sleep(80);
+    const rateAfterRight = await client.evaluate(`document.getElementById('interactive-rate')?.getAttribute('aria-valuenow')`);
+
+    await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        rate?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'End' }));
+      })()
+    `);
+    await sleep(80);
+    const rateAfterEnd = await client.evaluate(`document.getElementById('interactive-rate')?.getAttribute('aria-valuenow')`);
+
+    await client.evaluate(`
+      (() => {
+        const rate = document.getElementById('interactive-rate');
+        rate?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Home' }));
+      })()
+    `);
+    await sleep(80);
+    const rateAfterHome = await client.evaluate(`document.getElementById('interactive-rate')?.getAttribute('aria-valuenow')`);
+
+    assert(rateAfterRight === '3', 'Rate ArrowRight incremented rating to 3 (actual: ' + rateAfterRight + ')');
+    assert(rateAfterEnd === '5', 'Rate End key set rating to maximum (5, actual: ' + rateAfterEnd + ')');
+    assert(rateAfterHome === '0', 'Rate Home key set rating to 0 (actual: ' + rateAfterHome + ')');
+
+    // Test Rate external controlled sync
+    await client.evaluate(`document.getElementById('btn-sync-rate-external')?.click()`);
+    await sleep(60);
+    const rateSyncCheck = await client.evaluate(`document.getElementById('rate-value-display')?.innerText.trim()`);
+    assert(rateSyncCheck === '5', 'Rate external controlled synchronization updated value to 5');
+
+    // -------------------------------------------------------------------------
+    // 4.18 Testing Slider Component (Figma 4085:11223, 24 variants)
+    // -------------------------------------------------------------------------
+    console.log('Testing Slider Component (Figma 4085:11223, 24 variants)...');
+    const sliderRenderCheck = await client.evaluate(`
+      (() => {
+        const single = document.getElementById('single-slider');
+        const range = document.getElementById('range-slider');
+        const decimal = document.getElementById('decimal-slider');
+        const marks = document.getElementById('marks-slider');
+        const icons = document.getElementById('icons-slider');
+        const disabled = document.getElementById('disabled-slider');
+        return {
+          singleExists: !!single,
+          singleHandle: !!single?.querySelector('.ds-slider__handle'),
+          rangeExists: !!range,
+          rangeHandlesCount: range?.querySelectorAll('.ds-slider__handle').length || 0,
+          decimalExists: !!decimal,
+          hasMarks: !!marks?.querySelector('.ds-slider__mark-dot'),
+          hasIcons: !!icons?.querySelector('.ds-slider__prefix') && !!icons?.querySelector('.ds-slider__suffix'),
+          disabledHasClass: disabled?.classList.contains('ds-slider--disabled'),
+        };
+      })()
+    `);
+    assert(sliderRenderCheck && sliderRenderCheck.singleExists && sliderRenderCheck.singleHandle, 'Single Slider rendered with 1 handle');
+    assert(sliderRenderCheck.rangeExists && sliderRenderCheck.rangeHandlesCount === 2, 'Range Slider rendered with exactly 2 handles');
+    assert(sliderRenderCheck.hasMarks, 'Marks Slider rendered tick marks and labels');
+    assert(sliderRenderCheck.hasIcons, 'Icons Slider rendered prefix (Frown) and suffix (Smile) icons');
+    assert(sliderRenderCheck.disabledHasClass, 'Disabled Slider has .ds-slider--disabled class');
+
+    // Test Single Slider Keyboard navigation & clamping
+    console.log('Testing Single Slider keyboard navigation & clamping...');
+    await client.evaluate(`
+      (() => {
+        const single = document.getElementById('single-slider');
+        const handle = single?.querySelector('.ds-slider__handle');
+        handle?.focus();
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }));
+      })()
+    `);
+    await sleep(80);
+    const sliderAfterRight = await client.evaluate(`document.querySelector('#single-slider .ds-slider__handle')?.getAttribute('aria-valuenow')`);
+
+    await client.evaluate(`
+      (() => {
+        const handle = document.querySelector('#single-slider .ds-slider__handle');
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'PageUp' }));
+      })()
+    `);
+    await sleep(80);
+    const sliderAfterPageUp = await client.evaluate(`document.querySelector('#single-slider .ds-slider__handle')?.getAttribute('aria-valuenow')`);
+
+    await client.evaluate(`
+      (() => {
+        const handle = document.querySelector('#single-slider .ds-slider__handle');
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'End' }));
+      })()
+    `);
+    await sleep(80);
+    const sliderAfterEnd = await client.evaluate(`document.querySelector('#single-slider .ds-slider__handle')?.getAttribute('aria-valuenow')`);
+
+    await client.evaluate(`
+      (() => {
+        const handle = document.querySelector('#single-slider .ds-slider__handle');
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Home' }));
+      })()
+    `);
+    await sleep(80);
+    const sliderAfterHome = await client.evaluate(`document.querySelector('#single-slider .ds-slider__handle')?.getAttribute('aria-valuenow')`);
+
+    assert(Number(sliderAfterRight) > 30, 'Slider ArrowRight incremented value (actual: ' + sliderAfterRight + ')');
+    assert(Number(sliderAfterPageUp) > Number(sliderAfterRight), 'Slider PageUp incremented by 10 steps (actual: ' + sliderAfterPageUp + ')');
+    assert(sliderAfterEnd === '100', 'Slider End key clamped at max (100)');
+    assert(sliderAfterHome === '0', 'Slider Home key clamped at min (0)');
+
+    // Test Single Slider controlled sync
+    await client.evaluate(`document.getElementById('btn-sync-slider-single')?.click()`);
+    await sleep(80);
+    const sliderSyncCheck = await client.evaluate(`document.getElementById('single-slider-val-display')?.innerText.trim()`);
+    assert(sliderSyncCheck === '80', 'Single Slider external sync updated value to 80 (actual: ' + sliderSyncCheck + ')');
+
+    // Test Dual Thumb Range Slider Meeting Policy (v0 <= v1)
+    console.log('Testing Range Slider dual thumbs meeting policy (v0 <= v1)...');
+    await client.evaluate(`
+      (() => {
+        const range = document.getElementById('range-slider');
+        const handles = range?.querySelectorAll('.ds-slider__handle');
+        if (!handles || handles.length < 2) return;
+        handles[0].focus();
+        handles[0].dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'End' }));
+      })()
+    `);
+    await sleep(80);
+    const h0ClampedAtH1 = await client.evaluate(`
+      document.querySelectorAll('#range-slider .ds-slider__handle')[0]?.getAttribute('aria-valuenow')
+    `);
+
+    await client.evaluate(`
+      (() => {
+        const range = document.getElementById('range-slider');
+        const handles = range?.querySelectorAll('.ds-slider__handle');
+        if (!handles || handles.length < 2) return;
+        handles[1].focus();
+        handles[1].dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'Home' }));
+      })()
+    `);
+    await sleep(80);
+    const h1ClampedAtH0 = await client.evaluate(`
+      document.querySelectorAll('#range-slider .ds-slider__handle')[1]?.getAttribute('aria-valuenow')
+    `);
+
+    assert(h0ClampedAtH1 === '70', 'Range Slider thumb 0 clamps at thumb 1 (70) on End key (actual: ' + h0ClampedAtH1 + ')');
+    assert(h1ClampedAtH0 === '70', 'Range Slider thumb 1 clamps at thumb 0 (70) on Home key (actual: ' + h1ClampedAtH0 + ')');
+
+    // Test Range Slider controlled sync
+    await client.evaluate(`document.getElementById('btn-sync-slider-range')?.click()`);
+    await sleep(80);
+    const rangeSyncCheck = await client.evaluate(`document.getElementById('range-slider-val-display')?.innerText.trim()`);
+    assert(rangeSyncCheck === '[10, 90]', 'Range Slider external sync updated to [10, 90] (actual: ' + rangeSyncCheck + ')');
+
+    // Test Decimal Step Precision
+    console.log('Testing Decimal Step Slider precision (0 floating-point accumulation error)...');
+    await client.evaluate(`
+      (() => {
+        const slider = document.getElementById('decimal-slider');
+        const handle = slider?.querySelector('.ds-slider__handle');
+        handle?.focus();
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }));
+      })()
+    `);
+    await sleep(80);
+    await client.evaluate(`
+      (() => {
+        const handle = document.querySelector('#decimal-slider .ds-slider__handle');
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }));
+      })()
+    `);
+    await sleep(80);
+    await client.evaluate(`
+      (() => {
+        const handle = document.querySelector('#decimal-slider .ds-slider__handle');
+        handle?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowRight' }));
+      })()
+    `);
+    await sleep(80);
+    const sliderDecimalStepVal = await client.evaluate(`document.querySelector('#decimal-slider .ds-slider__handle')?.getAttribute('aria-valuenow')`);
+    assert(sliderDecimalStepVal === '1.8', 'Decimal step calculation verified: 1.5 + 3*(0.1) = 1.8 (actual: ' + sliderDecimalStepVal + ')');
+
+    // -------------------------------------------------------------------------
+    // 4.19 Testing Upload Component (Figma 4085:11741, 16 variants)
+    // -------------------------------------------------------------------------
+    console.log('Testing Upload Component (Figma 4085:11741, 16 variants)...');
+    const uploadRenderCheck = await client.evaluate(`
+      (() => {
+        const upload = document.getElementById('interactive-upload');
+        const pictureUpload = document.getElementById('picture-upload');
+        const mockedUpload = document.getElementById('mocked-states-upload');
+        const disabledUpload = document.getElementById('disabled-upload');
+        const items = upload?.querySelectorAll('.ds-upload-list__item');
+        return {
+          uploadExists: !!upload,
+          itemsCount: items?.length || 0,
+          pictureHasThumbnail: !!pictureUpload?.querySelector('.ds-upload-list__item-thumbnail'),
+          mockedHasProgress: !!mockedUpload?.querySelector('.ds-upload-list__item-progress'),
+          mockedHasError: !!mockedUpload?.querySelector('.ds-upload-list__item--error'),
+          disabledHasClass: disabledUpload?.classList.contains('ds-upload--disabled'),
+        };
+      })()
+    `);
+    assert(uploadRenderCheck && uploadRenderCheck.uploadExists, 'Upload component rendered in showcase');
+    assert(uploadRenderCheck.itemsCount === 2, 'Upload file list rendered 2 initial files');
+    assert(uploadRenderCheck.pictureHasThumbnail, 'Picture Upload variant rendered 48x48 thumbnail preview');
+    assert(uploadRenderCheck.mockedHasProgress && uploadRenderCheck.mockedHasError, 'Mocked states upload displays progress bar and error rejection message');
+    assert(uploadRenderCheck.disabledHasClass, 'Disabled Upload has .ds-upload--disabled class');
+
+    // Test Upload item remove
+    console.log('Testing Upload remove button & callback...');
+    await client.evaluate(`
+      (() => {
+        const upload = document.getElementById('interactive-upload');
+        const removeBtns = upload?.querySelectorAll('.ds-upload-list__item-remove');
+        if (!removeBtns || removeBtns.length === 0) return false;
+        removeBtns[0].click();
+        return true;
+      })()
+    `);
+    await sleep(100);
+    const uploadRemainingCount = await client.evaluate(`document.getElementById('upload-file-count')?.innerText.trim()`);
+    const uploadLastRemoved = await client.evaluate(`document.getElementById('upload-last-removed')?.innerText.trim()`);
+    assert(uploadRemainingCount === '1', 'Upload remove button removed 1 item (remaining: 1)');
+    assert(uploadLastRemoved === 've-may-bay-ha-noi-da-nang.pdf', 'Upload onRemove reported removed filename');
+
+    // Test Upload re-selecting same file (input.value is reset to '')
+    const uploadInputResetCheck = await client.evaluate(`
+      (() => {
+        const upload = document.getElementById('interactive-upload');
+        const input = upload?.querySelector('input[type="file"]');
+        return input?.value === '';
+      })()
+    `);
+    assert(uploadInputResetCheck, 'Upload file input value is cleared to empty string, allowing re-selection of identical file');
+
+    // Capture Upload screenshot
+    console.log('Capturing Upload status screenshot...');
+    const pUpload = path.join(SCREENSHOTS_DIR, 'upload-status.png');
+    await client.captureScreenshot(pUpload);
+    const statUpload = fs.statSync(pUpload);
+    assert(statUpload.size > 20000, `Upload status screenshot captured (${(statUpload.size / 1024).toFixed(1)} KB)`);
+
+    // -------------------------------------------------------------------------
+    // 4.20 Testing Notification Component (Figma 4085:10767, 2 variants)
+    // -------------------------------------------------------------------------
+    console.log('Testing Notification Component (Figma 4085:10767, 2 variants)...');
+    // Test triggering Info notification
+    await client.evaluate(`document.getElementById('btn-trigger-notice-info')?.click()`);
+    await sleep(200);
+    const noticeInfoCheck = await client.evaluate(`
+      (() => {
+        const container = document.querySelector('.ds-notification-container--topRight');
+        const notice = container?.querySelector('.ds-notification-notice');
+        const title = notice?.querySelector('.ds-notification-notice__title')?.innerText.trim();
+        const role = notice?.getAttribute('role');
+        const live = notice?.getAttribute('aria-live');
+        return {
+          containerExists: !!container,
+          noticeExists: !!notice,
+          title,
+          role,
+          live,
+        };
+      })()
+    `);
+    assert(noticeInfoCheck && noticeInfoCheck.noticeExists, 'Notification notice rendered inside .ds-notification-container--topRight');
+    assert(noticeInfoCheck.title === 'Thông tin chuyến bay VN-216', 'Notification title verified: "Thông tin chuyến bay VN-216"');
+    assert(noticeInfoCheck.role === 'status' && noticeInfoCheck.live === 'polite', 'Notification uses accessible role="status" and aria-live="polite"');
+
+    // Test stack multiple notifications (Success + Warning)
+    await client.evaluate(`document.getElementById('btn-trigger-notice-success')?.click()`);
+    await sleep(100);
+    await client.evaluate(`document.getElementById('btn-trigger-notice-warning')?.click()`);
+    await sleep(100);
+    const multiNoticeCheck = await client.evaluate(`
+      (() => {
+        const notices = document.querySelectorAll('.ds-notification-container--topRight .ds-notification-notice');
+        return notices.length;
+      })()
+    `);
+    assert(multiNoticeCheck >= 3, 'Multiple notifications successfully stacked in container (count: ' + multiNoticeCheck + ')');
+
+    // Test Persistent notification with Action Button & In-place update
+    console.log('Testing Notification action button and in-place update by key...');
+    await client.evaluate(`document.getElementById('btn-trigger-notice-persistent')?.click()`);
+    await sleep(200);
+    const persistentNoticeCheck = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="stable-flight-notice"]');
+        return !!notice;
+      })()
+    `);
+    assert(persistentNoticeCheck, 'Persistent notification rendered with stable key "stable-flight-notice"');
+
+    await client.evaluate(`
+      (() => {
+        const actionBtn = document.getElementById('btn-notice-action-confirm');
+        actionBtn?.click();
+      })()
+    `);
+    await sleep(100);
+    const actionText = await client.evaluate(`document.getElementById('notice-last-action')?.innerText.trim()`);
+    assert(actionText === 'Đã bấm Xác nhận', 'Notification custom action button clicked and callback fired');
+
+    // Test in-place update with same key
+    await client.evaluate(`document.getElementById('btn-update-notice-persistent')?.click()`);
+    await sleep(100);
+    const inPlaceUpdateCheck = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="stable-flight-notice"]');
+        const title = notice?.querySelector('.ds-notification-notice__title')?.innerText.trim();
+        const noticesWithKey = document.querySelectorAll('[data-notice-key="stable-flight-notice"]');
+        return {
+          title,
+          isSingle: noticesWithKey.length === 1,
+        };
+      })()
+    `);
+    assert(inPlaceUpdateCheck && inPlaceUpdateCheck.title === 'Hồ sơ bay đã được cập nhật thành công', 'Notification in-place update by key verified');
+    assert(inPlaceUpdateCheck.isSingle, 'Notification in-place update does not duplicate notice (retains 1 element)');
+
+    // Capture Notification open screenshot
+    console.log('Capturing Notification open screenshot...');
+    const pNotice = path.join(SCREENSHOTS_DIR, 'notification-open.png');
+    await client.captureScreenshot(pNotice);
+    const statNotice = fs.statSync(pNotice);
+    assert(statNotice.size > 20000, `Notification open screenshot captured (${(statNotice.size / 1024).toFixed(1)} KB)`);
+
+    // Test closing notification by key
+    await client.evaluate(`document.getElementById('btn-close-notice-persistent')?.click()`);
+    await sleep(100);
+    const closeByKeyCheck = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="stable-flight-notice"]');
+        const closeCount = document.getElementById('notice-close-count')?.innerText.trim();
+        return {
+          isGone: !notice,
+          closeCount,
+        };
+      })()
+    `);
+    assert(closeByKeyCheck && closeByKeyCheck.isGone, 'notification.close(key) successfully removed notice from DOM');
+    assert(closeByKeyCheck.closeCount === '1', 'notification.close fired onClose callback');
+
+    // Test destroy all notices
+    await client.evaluate(`document.getElementById('btn-destroy-all-notices')?.click()`);
+    await sleep(100);
+    const destroyAllCheck = await client.evaluate(`
+      (() => {
+        const notices = document.querySelectorAll('.ds-notification-container .ds-notification-notice');
+        return notices.length;
+      })()
+    `);
+    assert(destroyAllCheck === 0, 'notification.destroy() closed all active notices and cleared DOM');
+
+    // 4.21 Narrow Container 340px Overflow and Wrapping Verification (All 16 Components)
+    console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping across all 16 expansion components...');
     const narrowBoundingChecks = await client.evaluate(`
       (() => {
         const box = document.getElementById('narrow-box-340');
@@ -2791,8 +3233,12 @@ async function runVerification() {
         const drawerTrigger = document.getElementById('btn-drawer-in-narrow-box');
         const steps = document.getElementById('steps-in-narrow-box');
         const result = document.getElementById('result-in-narrow-box');
+        const rate = document.getElementById('narrow-rate-box');
+        const slider = document.getElementById('narrow-slider-box');
+        const upload = document.getElementById('narrow-upload-box');
+        const notificationNotice = document.getElementById('narrow-notification-box');
 
-        if (!box || !desc || !stat || !list || !timeline || !avatar || !tag || !segmented || !inputnumber || !collapse || !drawerTrigger || !steps || !result) {
+        if (!box || !desc || !stat || !list || !timeline || !avatar || !tag || !segmented || !inputnumber || !collapse || !drawerTrigger || !steps || !result || !rate || !slider || !upload || !notificationNotice) {
           return { foundAll: false };
         }
 
@@ -2811,10 +3257,14 @@ async function runVerification() {
           drawerTriggerNoOverflow: drawerTrigger.scrollWidth <= drawerTrigger.clientWidth + 1,
           stepsNoOverflow: steps.scrollWidth <= steps.clientWidth + 1,
           resultNoOverflow: result.scrollWidth <= result.clientWidth + 1,
+          rateNoOverflow: rate.scrollWidth <= rate.clientWidth + 1,
+          sliderNoOverflow: slider.scrollWidth <= slider.clientWidth + 1,
+          uploadNoOverflow: upload.scrollWidth <= upload.clientWidth + 1,
+          notificationNoOverflow: notificationNotice.scrollWidth <= notificationNotice.clientWidth + 1,
         };
       })()
     `);
-    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 12 components found in 340px narrow container test box');
+    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 16 components found in 340px narrow container test box');
     assert(narrowBoundingChecks.descNoOverflow, 'Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.statNoOverflow, 'Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.listNoOverflow, 'Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
@@ -2827,10 +3277,14 @@ async function runVerification() {
     assert(narrowBoundingChecks.drawerTriggerNoOverflow, 'Narrow Drawer trigger (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.stepsNoOverflow, 'Narrow Steps (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.resultNoOverflow, 'Narrow Result (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.rateNoOverflow, 'Narrow Rate (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.sliderNoOverflow, 'Narrow Slider (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.uploadNoOverflow, 'Narrow Upload (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.notificationNoOverflow, 'Narrow Notification (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
 
-    // 4.18 Capture Library Showcase Screenshots
+    // 4.22 Capture Library Showcase Screenshots
     console.log('Capturing Library Showcase screenshot @ 1440px...');
-    await client.setViewport(1440, 9600);
+    await client.setViewport(1440, 12500);
     await sleep(800);
     const pShowcase1440 = path.join(SCREENSHOTS_DIR, 'library-showcase-1440.png');
     await client.captureScreenshot(pShowcase1440);
@@ -2839,7 +3293,7 @@ async function runVerification() {
 
     console.log('Capturing Library Showcase screenshot @ 1024px...');
     await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=showcase&viewport=1024` });
-    await client.setViewport(1024, 12500);
+    await client.setViewport(1024, 15500);
     await sleep(1000);
     const pShowcase1024 = path.join(SCREENSHOTS_DIR, 'library-showcase-1024.png');
     await client.captureScreenshot(pShowcase1024);

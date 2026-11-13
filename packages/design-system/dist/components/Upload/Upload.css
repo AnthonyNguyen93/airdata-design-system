@@ -1,0 +1,202 @@
+/* Airdata Design System — Upload Component Styles */
+
+.ds-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  box-sizing: border-box;
+}
+
+.ds-upload__select {
+  display: inline-flex;
+}
+
+.ds-upload__input {
+  display: none;
+}
+
+.ds-upload--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Upload List */
+.ds-upload-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* File List Item */
+.ds-upload-list__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.ds-upload-list__item:hover {
+  background-color: #F8FAFC;
+}
+
+.ds-upload-list__item-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ds-upload-list__item-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ds-upload-list__item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  color: var(--ds-color-text-secondary, #64748B);
+}
+
+.ds-upload-list__item-name {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ds-color-text-primary, #0F172A);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ds-upload-list__item--done .ds-upload-list__item-name {
+  color: var(--ds-theme-brand-primary, #16610E);
+}
+
+.ds-upload-list__item--error {
+  background-color: #FEF2F2;
+}
+
+.ds-upload-list__item--error .ds-upload-list__item-name {
+  color: #E11D48; /* error red */
+}
+
+.ds-upload-list__item-error-msg {
+  font-size: 12px;
+  line-height: 16px;
+  color: #E11D48;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.ds-upload-list__item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  margin-left: 8px;
+}
+
+.ds-upload-list__item-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--ds-color-text-secondary, #64748B);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ds-upload-list__item-remove:hover {
+  color: #E11D48;
+  background-color: #FEE2E2;
+}
+
+.ds-upload-list__item-remove:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring, #16610E);
+  outline-offset: 1px;
+}
+
+/* Picture List Item */
+.ds-upload-list__item--picture {
+  min-height: 66px; /* matching Figma 405x66 */
+  padding: 8px;
+  border: 1px solid var(--ds-color-border-default, #E2E8F0);
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  align-items: center;
+}
+
+.ds-upload-list__item-thumbnail {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  background-color: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ds-upload-list__item-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-upload-list__item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ds-upload-list__item-size {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ds-color-text-secondary, #64748B);
+}
+
+/* Progress bar inside uploading items */
+.ds-upload-list__item-progress {
+  width: 100%;
+  height: 3px;
+  background-color: #E2E8F0;
+  border-radius: 1.5px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.ds-upload-list__item-progress-bar {
+  height: 100%;
+  background-color: var(--ds-theme-brand-primary, #16610E);
+  transition: width 0.2s ease;
+}
+

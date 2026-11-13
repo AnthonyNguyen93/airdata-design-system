@@ -210,7 +210,7 @@ assert(unexpectedSrc.length === 0, 'src/ contains only approved Phase 02B struct
 const componentsDir = path.join(SRC_DIR, 'components');
 assert(fs.existsSync(componentsDir), 'src/components/ exists');
 const compEntries = fs.readdirSync(componentsDir).filter(e => e !== 'index.ts');
-const allowedComponents = ['Button', 'IconButton', 'Input', 'Textarea', 'Checkbox', 'Radio', 'Switch', 'Select', 'Combobox', 'DatePicker', 'Badge', 'Alert', 'Spinner', 'Progress', 'Breadcrumb', 'Tabs', 'Pagination', 'Tooltip', 'Popover', 'Menu', 'Dialog', 'Table', 'DataTable', 'Icon', 'Card', 'Divider', 'Empty', 'Skeleton', 'Descriptions', 'Statistic', 'List', 'Timeline', 'Avatar', 'Tag', 'Segmented', 'InputNumber', 'Collapse', 'Drawer', 'Steps', 'Result', '_internal'];
+const allowedComponents = ['Button', 'IconButton', 'Input', 'Textarea', 'Checkbox', 'Radio', 'Switch', 'Select', 'Combobox', 'DatePicker', 'Badge', 'Alert', 'Spinner', 'Progress', 'Breadcrumb', 'Tabs', 'Pagination', 'Tooltip', 'Popover', 'Menu', 'Dialog', 'Table', 'DataTable', 'Icon', 'Card', 'Divider', 'Empty', 'Skeleton', 'Descriptions', 'Statistic', 'List', 'Timeline', 'Avatar', 'Tag', 'Segmented', 'InputNumber', 'Collapse', 'Drawer', 'Steps', 'Result', 'Rate', 'Slider', 'Upload', 'Notification', '_internal'];
 const invalidComponents = compEntries.filter(c => !allowedComponents.includes(c));
 assert(invalidComponents.length === 0,
   `src/components/ strictly contains ONLY approved components (found unexpected: ${invalidComponents.join(', ')})`);
