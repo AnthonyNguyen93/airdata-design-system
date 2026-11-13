@@ -55,6 +55,8 @@ export interface DatePickerBaseProps {
     controlClassName?: string;
     /** Optional class name applied to the calendar popover container */
     popupClassName?: string;
+    /** Optional DOM ID reference describing this control */
+    'aria-describedby'?: string;
 }
 export interface DatePickerSingleProps extends DatePickerBaseProps {
     /** Mode: 'single' selects a single date */

@@ -17,7 +17,11 @@ import {
   isDateInRange,
   isDateDisabled,
   getCalendarGrid,
+  getDaysInMonth,
+  addMonthsClamped,
+  addYearsClamped,
   startOfDay,
+  CalendarDayInfo,
 } from './dateUtils';
 import { FieldShell } from '../_internal/FieldShell';
 import { useOutsidePointer } from '../_internal/useOutsidePointer';
@@ -25,6 +29,16 @@ import { useEscapeKey } from '../_internal/useEscapeKey';
 import { CalendarIcon } from '../Icon/icons/CalendarIcon';
 import { CloseIcon } from '../Icon/icons/CloseIcon';
 import './DatePicker.css';
+
+const WEEKDAY_FULL_NAMES_VI = [
+  'Thứ Hai',
+  'Thứ Ba',
+  'Thứ Tư',
+  'Thứ Năm',
+  'Thứ Sáu',
+  'Thứ Bảy',
+  'Chủ Nhật',
+];
 
 /**
  * Airdata Design System — DatePicker Component
@@ -38,63 +52,63 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
     const {
       size = 'md',
       placeholder,
-      disabled = false,
-      readOnly = false,
-      required = false,
-      invalid = false,
-      errorMessage,
-      helperText,
       minDate,
       maxDate,
       clearable = true,
+      disabled = false,
+      readOnly = false,
+      invalid = false,
+      errorMessage,
+      helperText,
+      required = false,
       closeOnSelect = true,
-      id,
       className,
       controlClassName,
       popupClassName,
+      id,
     } = props;
 
-    // Development guard: Warn if label is non-rendering
-    if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
-      const labelVal = (props as { label?: unknown }).label;
-      if (
-        'label' in props &&
-        (labelVal === null ||
-          labelVal === undefined ||
-          labelVal === false ||
-          (typeof labelVal === 'string' && labelVal.trim() === ''))
-      ) {
-        console.warn(
-          '[Airdata Design System] DatePicker: Provided `label` is empty or non-rendering. An accessible name must provide meaningful text for assistive technologies.'
-        );
-      }
-    }
-
-    const reactId = React.useId();
-    const controlId = id || reactId;
     const isRangeMode = props.mode === 'range';
 
+    // Unique IDs for accessibility
+    const generatedId = React.useId();
+    const controlId = id || `ds-datepicker-${generatedId.replace(/:/g, '')}`;
+    const popupId = `${controlId}-popup`;
+    const titleId = `${popupId}-title`;
+
     // Single mode controlled / uncontrolled
-    const isControlledSingle = !isRangeMode && 'value' in props;
-    const [uncontrolledSingle, setUncontrolledSingle] = React.useState<Date | null>(
-      (!isRangeMode ? (props as DatePickerSingleProps).defaultValue : null) ?? null
-    );
-    const selectedSingleDate = isControlledSingle
-      ? (props as DatePickerSingleProps).value ?? null
-      : uncontrolledSingle;
+    const isControlledSingle = !isRangeMode && 'value' in props && props.value !== undefined;
+    const [uncontrolledSingle, setUncontrolledSingle] = React.useState<Date | null>(() => {
+      if (!isRangeMode) {
+        return (props as DatePickerSingleProps).defaultValue || null;
+      }
+      return null;
+    });
+
+    const selectedSingleDate = !isRangeMode
+      ? isControlledSingle
+        ? (props as DatePickerSingleProps).value ?? null
+        : uncontrolledSingle
+      : null;
 
     // Range mode controlled / uncontrolled
-    const isControlledRange = isRangeMode && 'value' in props;
-    const [uncontrolledRange, setUncontrolledRange] = React.useState<DateRangeValue>(
-      (isRangeMode ? (props as DatePickerRangeProps).defaultValue : null) ?? null
-    );
-    const selectedRange = isControlledRange
-      ? (props as DatePickerRangeProps).value ?? null
-      : uncontrolledRange;
+    const isControlledRange = isRangeMode && 'value' in props && props.value !== undefined;
+    const [uncontrolledRange, setUncontrolledRange] = React.useState<DateRangeValue>(() => {
+      if (isRangeMode) {
+        return (props as DatePickerRangeProps).defaultValue || null;
+      }
+      return null;
+    });
 
-    // Internal range selection in progress
-    const [rangeStart, setRangeStart] = React.useState<Date | null>(() => selectedRange?.[0] ?? null);
-    const [rangeEnd, setRangeEnd] = React.useState<Date | null>(() => selectedRange?.[1] ?? null);
+    const selectedRange = isRangeMode
+      ? isControlledRange
+        ? (props as DatePickerRangeProps).value ?? null
+        : uncontrolledRange
+      : null;
+
+    // Date Range internal state
+    const [rangeStart, setRangeStart] = React.useState<Date | null>(() => selectedRange?.[0] || null);
+    const [rangeEnd, setRangeEnd] = React.useState<Date | null>(() => selectedRange?.[1] || null);
     const [hoveredDate, setHoveredDate] = React.useState<Date | null>(null);
 
     // Sync range state when controlled range changes
@@ -140,6 +154,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
     const rootRef = React.useRef<HTMLDivElement | null>(null);
     const triggerRef = React.useRef<HTMLDivElement | null>(null);
     const popupRef = React.useRef<HTMLDivElement | null>(null);
+    const activeCellRef = React.useRef<HTMLButtonElement | null>(null);
+    const shouldFocusCellRef = React.useRef<boolean>(false);
 
     // Forward ref
     React.useImperativeHandle(forwardedRef, () => triggerRef.current as HTMLDivElement);
@@ -158,6 +174,35 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       setIsOpen(false);
       triggerRef.current?.focus();
     });
+
+    // Find initial valid non-disabled date for keyboard opening
+    const getInitialValidDate = React.useCallback((): Date => {
+      const candidate = isRangeMode ? rangeStart || selectedRange?.[0] : selectedSingleDate;
+      if (candidate && !isDateDisabled(candidate, minDate, maxDate)) {
+        return startOfDay(candidate)!;
+      }
+      const today = startOfDay(new Date())!;
+      if (!isDateDisabled(today, minDate, maxDate)) {
+        return today;
+      }
+      // Scan current view month for first non-disabled day
+      const days = getDaysInMonth(viewYear, viewMonth);
+      for (let d = 1; d <= days; d++) {
+        const date = createLocalDate(viewYear, viewMonth, d);
+        if (!isDateDisabled(date, minDate, maxDate)) {
+          return date;
+        }
+      }
+      return today;
+    }, [isRangeMode, rangeStart, selectedRange, selectedSingleDate, minDate, maxDate, viewYear, viewMonth]);
+
+    // DOM focus management when navigating or opening
+    React.useEffect(() => {
+      if (isOpen && shouldFocusCellRef.current && activeCellRef.current) {
+        activeCellRef.current.focus();
+        shouldFocusCellRef.current = false;
+      }
+    }, [isOpen, focusedDate, viewMonth, viewYear]);
 
     // Handle month / year navigation
     const goToPrevMonth = React.useCallback(() => {
@@ -271,8 +316,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
 
     // Clear handler
     const handleClear = React.useCallback(
-      (e: React.MouseEvent) => {
-        e.stopPropagation();
+      (e?: React.SyntheticEvent) => {
+        e?.stopPropagation();
         if (disabled || readOnly) return;
 
         if (!isRangeMode) {
@@ -293,9 +338,17 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       [disabled, readOnly, isRangeMode, isControlledSingle, isControlledRange, props]
     );
 
-    // Keyboard navigation within the calendar grid
+    // Keyboard navigation strictly scoped within the calendar grid
     const handleGridKeyDown = React.useCallback(
       (e: React.KeyboardEvent) => {
+        // Only handle keyboard navigation if event originated from a day cell
+        const target = e.target as HTMLElement;
+        const isDayCell = target && target.classList && target.classList.contains('ds-datepicker__day');
+        if (!isDayCell) {
+          // Do not intercept Enter/Space or arrows on navigation or action buttons
+          return;
+        }
+
         let nextDate = new Date(focusedDate);
 
         switch (e.key) {
@@ -318,18 +371,30 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
           case 'PageUp':
             e.preventDefault();
             if (e.shiftKey) {
-              nextDate.setFullYear(nextDate.getFullYear() - 1);
+              nextDate = addYearsClamped(focusedDate, -1);
             } else {
-              nextDate.setMonth(nextDate.getMonth() - 1);
+              nextDate = addMonthsClamped(focusedDate, -1);
             }
             break;
           case 'PageDown':
             e.preventDefault();
             if (e.shiftKey) {
-              nextDate.setFullYear(nextDate.getFullYear() + 1);
+              nextDate = addYearsClamped(focusedDate, 1);
             } else {
-              nextDate.setMonth(nextDate.getMonth() + 1);
+              nextDate = addMonthsClamped(focusedDate, 1);
             }
+            break;
+          case 'Home':
+            e.preventDefault();
+            nextDate = createLocalDate(focusedDate.getFullYear(), focusedDate.getMonth(), 1);
+            break;
+          case 'End':
+            e.preventDefault();
+            nextDate = createLocalDate(
+              focusedDate.getFullYear(),
+              focusedDate.getMonth(),
+              getDaysInMonth(focusedDate.getFullYear(), focusedDate.getMonth())
+            );
             break;
           case 'Enter':
           case ' ':
@@ -340,24 +405,57 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
             return;
         }
 
+        // Clamp to minDate / maxDate bounds
+        if (minDate) {
+          const min = startOfDay(minDate)!;
+          if (nextDate.getTime() < min.getTime()) {
+            nextDate = min;
+          }
+        }
+        if (maxDate) {
+          const max = startOfDay(maxDate)!;
+          if (nextDate.getTime() > max.getTime()) {
+            nextDate = max;
+          }
+        }
+
+        shouldFocusCellRef.current = true;
         setFocusedDate(nextDate);
         setViewYear(nextDate.getFullYear());
         setViewMonth(nextDate.getMonth());
       },
-      [focusedDate, handleDayClick]
+      [focusedDate, handleDayClick, minDate, maxDate]
     );
 
-    // Trigger keyboard handler
+    // Trigger keyboard handler: Enter, Space, ArrowDown opens popover and shifts focus to valid day
     const handleTriggerKeyDown = React.useCallback(
       (e: React.KeyboardEvent) => {
         if (disabled || readOnly) return;
         if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
           e.preventDefault();
+          const target = getInitialValidDate();
+          setFocusedDate(target);
+          setViewYear(target.getFullYear());
+          setViewMonth(target.getMonth());
+          shouldFocusCellRef.current = true;
           setIsOpen(true);
         }
       },
-      [disabled, readOnly]
+      [disabled, readOnly, getInitialValidDate]
     );
+
+    const handleTriggerClick = React.useCallback(() => {
+      if (disabled || readOnly) return;
+      setIsOpen((prev) => {
+        if (!prev) {
+          const target = getInitialValidDate();
+          setFocusedDate(target);
+          setViewYear(target.getFullYear());
+          setViewMonth(target.getMonth());
+        }
+        return !prev;
+      });
+    }, [disabled, readOnly, getInitialValidDate]);
 
     // Formatted display value in trigger
     const displayValue = React.useMemo(() => {
@@ -397,13 +495,36 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       [viewYear, viewMonth]
     );
 
-    // Weekday abbreviations
+    // Split 42 days into 6 weeks of 7 days for ARIA row structure
+    const calendarWeeks = React.useMemo(() => {
+      const weeks: CalendarDayInfo[][] = [];
+      for (let i = 0; i < calendarDays.length; i += 7) {
+        weeks.push(calendarDays.slice(i, i + 7));
+      }
+      return weeks;
+    }, [calendarDays]);
+
     const defaultPlaceholder = isRangeMode ? 'Chọn khoảng ngày (dd/mm/yyyy – dd/mm/yyyy)' : 'Chọn ngày (dd/mm/yyyy)';
+
+    // Accessible name and descriptions
+    const labelProp = (props as { label?: React.ReactNode }).label;
+    const hasVisibleLabel = Boolean(labelProp);
+    const accessibleName =
+      (props as { 'aria-label'?: string })['aria-label'] ||
+      (hasVisibleLabel && typeof labelProp === 'string' ? labelProp : undefined) ||
+      'Chọn ngày';
+
+    const customDescribedBy = (props as { 'aria-describedby'?: string })['aria-describedby'];
+    const describedBy = effectiveInvalid && errorMessage
+      ? `${controlId}-error`
+      : helperText
+      ? `${controlId}-helper`
+      : (customDescribedBy || undefined);
 
     return (
       <FieldShell
         size={size}
-        label={(props as { label?: React.ReactNode }).label}
+        label={labelProp}
         controlId={controlId}
         helperText={helperText}
         errorMessage={errorMessage}
@@ -421,13 +542,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
             role="combobox"
             aria-expanded={isOpen}
             aria-haspopup="dialog"
+            aria-controls={isOpen ? popupId : undefined}
+            aria-label={accessibleName}
+            aria-describedby={describedBy}
             aria-invalid={effectiveInvalid ? 'true' : undefined}
+            aria-disabled={disabled ? 'true' : undefined}
             tabIndex={disabled ? -1 : 0}
-            onClick={() => {
-              if (!disabled && !readOnly) {
-                setIsOpen((prev) => !prev);
-              }
-            }}
+            onClick={handleTriggerClick}
             onKeyDown={handleTriggerKeyDown}
             className={clsx(
               'ds-datepicker__trigger',
@@ -472,10 +593,11 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
           {isOpen && (
             <div
               ref={popupRef}
+              id={popupId}
               role="dialog"
+              aria-modal="false"
               aria-label="Lịch chọn ngày"
               className={clsx('ds-datepicker__popup', popupClassName)}
-              onKeyDown={handleGridKeyDown}
             >
               {/* Header: Month / Year Navigation */}
               <div className="ds-datepicker__header">
@@ -484,6 +606,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                     type="button"
                     aria-label="Năm trước"
                     onClick={goToPrevYear}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goToPrevYear();
+                      }
+                    }}
                     className="ds-datepicker__nav-btn"
                   >
                     «
@@ -492,13 +621,20 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                     type="button"
                     aria-label="Tháng trước"
                     onClick={goToPrevMonth}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goToPrevMonth();
+                      }
+                    }}
                     className="ds-datepicker__nav-btn"
                   >
                     ‹
                   </button>
                 </div>
 
-                <div className="ds-datepicker__title">
+                <div id={titleId} className="ds-datepicker__title">
                   <span className="ds-datepicker__month-title">
                     {MONTH_NAMES_VI[viewMonth]}
                   </span>
@@ -510,6 +646,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                     type="button"
                     aria-label="Tháng sau"
                     onClick={goToNextMonth}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goToNextMonth();
+                      }
+                    }}
                     className="ds-datepicker__nav-btn"
                   >
                     ›
@@ -518,6 +661,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                     type="button"
                     aria-label="Năm sau"
                     onClick={goToNextYear}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goToNextYear();
+                      }
+                    }}
                     className="ds-datepicker__nav-btn"
                   >
                     »
@@ -527,63 +677,79 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
 
               {/* Weekday Row */}
               <div className="ds-datepicker__weekdays" role="row">
-                {WEEKDAY_NAMES_VI.map((name) => (
-                  <span key={name} className="ds-datepicker__weekday" role="columnheader">
+                {WEEKDAY_NAMES_VI.map((name, i) => (
+                  <span
+                    key={name}
+                    className="ds-datepicker__weekday"
+                    role="columnheader"
+                    aria-label={WEEKDAY_FULL_NAMES_VI[i]}
+                  >
                     {name}
                   </span>
                 ))}
               </div>
 
-              {/* Days Grid */}
-              <div className="ds-datepicker__grid" role="grid" aria-label="Bảng ngày trong tháng">
-                {calendarDays.map((day, idx) => {
-                  const dayDisabled = isDateDisabled(day.date, minDate, maxDate);
-                  const isSelected = !isRangeMode
-                    ? isSameDay(day.date, selectedSingleDate)
-                    : isSameDay(day.date, rangeStart) || isSameDay(day.date, rangeEnd);
+              {/* Days Grid: 6 rows of 7 days */}
+              <div
+                className="ds-datepicker__grid"
+                role="grid"
+                aria-labelledby={titleId}
+                tabIndex={-1}
+                onKeyDown={handleGridKeyDown}
+              >
+                {calendarWeeks.map((week, wIdx) => (
+                  <div key={wIdx} role="row" className="ds-datepicker__row">
+                    {week.map((day, dIdx) => {
+                      const dayDisabled = isDateDisabled(day.date, minDate, maxDate);
+                      const isSelected = !isRangeMode
+                        ? isSameDay(day.date, selectedSingleDate)
+                        : isSameDay(day.date, rangeStart) || isSameDay(day.date, rangeEnd);
 
-                  const effectiveRangeEnd = rangeEnd || (hoveredDate && rangeStart ? hoveredDate : null);
-                  const inRange =
-                    isRangeMode &&
-                    rangeStart &&
-                    effectiveRangeEnd &&
-                    isDateInRange(day.date, rangeStart, effectiveRangeEnd);
+                      const effectiveRangeEnd = rangeEnd || (hoveredDate && rangeStart ? hoveredDate : null);
+                      const inRange =
+                        isRangeMode &&
+                        rangeStart &&
+                        effectiveRangeEnd &&
+                        isDateInRange(day.date, rangeStart, effectiveRangeEnd);
 
-                  const isRangeStartDay = isRangeMode && isSameDay(day.date, rangeStart);
-                  const isRangeEndDay = isRangeMode && isSameDay(day.date, rangeEnd);
-                  const isFocused = isSameDay(day.date, focusedDate);
+                      const isRangeStartDay = isRangeMode && isSameDay(day.date, rangeStart);
+                      const isRangeEndDay = isRangeMode && isSameDay(day.date, rangeEnd);
+                      const isFocused = isSameDay(day.date, focusedDate);
 
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      role="gridcell"
-                      tabIndex={isFocused ? 0 : -1}
-                      disabled={dayDisabled}
-                      aria-disabled={dayDisabled ? 'true' : undefined}
-                      aria-selected={isSelected ? 'true' : 'false'}
-                      aria-label={`${day.dayNumber} ${MONTH_NAMES_VI[day.date.getMonth()]} ${day.date.getFullYear()}`}
-                      onClick={() => handleDayClick(day.date)}
-                      onMouseEnter={() => {
-                        if (isRangeMode && rangeStart && !rangeEnd) {
-                          setHoveredDate(day.date);
-                        }
-                      }}
-                      className={clsx('ds-datepicker__day', {
-                        'ds-datepicker__day--outside': !day.isCurrentMonth,
-                        'ds-datepicker__day--today': day.isToday,
-                        'ds-datepicker__day--selected': isSelected,
-                        'ds-datepicker__day--in-range': inRange && !isSelected,
-                        'ds-datepicker__day--range-start': isRangeStartDay,
-                        'ds-datepicker__day--range-end': isRangeEndDay,
-                        'ds-datepicker__day--disabled': dayDisabled,
-                        'ds-datepicker__day--focused': isFocused,
-                      })}
-                    >
-                      {day.dayNumber}
-                    </button>
-                  );
-                })}
+                      return (
+                        <button
+                          key={dIdx}
+                          ref={isFocused ? activeCellRef : undefined}
+                          type="button"
+                          role="gridcell"
+                          tabIndex={isFocused ? 0 : -1}
+                          disabled={dayDisabled}
+                          aria-disabled={dayDisabled ? 'true' : undefined}
+                          aria-selected={isSelected ? 'true' : 'false'}
+                          aria-label={`${day.dayNumber} ${MONTH_NAMES_VI[day.date.getMonth()]} năm ${day.date.getFullYear()}`}
+                          onClick={() => handleDayClick(day.date)}
+                          onMouseEnter={() => {
+                            if (isRangeMode && rangeStart && !rangeEnd) {
+                              setHoveredDate(day.date);
+                            }
+                          }}
+                          className={clsx('ds-datepicker__day', {
+                            'ds-datepicker__day--outside': !day.isCurrentMonth,
+                            'ds-datepicker__day--today': day.isToday,
+                            'ds-datepicker__day--selected': isSelected,
+                            'ds-datepicker__day--in-range': inRange && !isSelected,
+                            'ds-datepicker__day--range-start': isRangeStartDay,
+                            'ds-datepicker__day--range-end': isRangeEndDay,
+                            'ds-datepicker__day--disabled': dayDisabled,
+                            'ds-datepicker__day--focused': isFocused,
+                          })}
+                        >
+                          {day.dayNumber}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
 
               {/* Footer: Quick Jump & Clear */}
@@ -591,6 +757,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                 <button
                   type="button"
                   onClick={goToToday}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      goToToday();
+                    }
+                  }}
                   className="ds-datepicker__today-btn"
                 >
                   Hôm nay
@@ -600,6 +773,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
                   <button
                     type="button"
                     onClick={handleClear}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        handleClear();
+                      }
+                    }}
                     className="ds-datepicker__clear-link"
                   >
                     Xóa lựa chọn

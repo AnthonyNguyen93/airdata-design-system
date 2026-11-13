@@ -77,6 +77,9 @@ export interface DatePickerBaseProps {
 
   /** Optional class name applied to the calendar popover container */
   popupClassName?: string;
+
+  /** Optional DOM ID reference describing this control */
+  'aria-describedby'?: string;
 }
 
 export interface DatePickerSingleProps extends DatePickerBaseProps {
@@ -109,3 +112,4 @@ export interface DatePickerRangeProps extends DatePickerBaseProps {
 
 export type DatePickerProps = (DatePickerSingleProps | DatePickerRangeProps) &
   DatePickerAccessibleNameProps;
+

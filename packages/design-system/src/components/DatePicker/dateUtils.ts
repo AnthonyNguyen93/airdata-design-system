@@ -131,6 +131,39 @@ export function getDaysInMonth(year: number, month: number): number {
   return createLocalDate(year, month + 1, 0).getDate();
 }
 
+/**
+ * Adds or subtracts months with end-of-month day clamping.
+ * Prevents overflow (e.g. 31 Jan + 1 month in 2024 becomes 29 Feb, in 2025 becomes 28 Feb).
+ */
+export function addMonthsClamped(date: Date, months: number): Date {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const day = date.getDate();
+
+  const targetDate = new Date(year, month + months, 1);
+  const targetYear = targetDate.getFullYear();
+  const targetMonth = targetDate.getMonth();
+  const maxDays = getDaysInMonth(targetYear, targetMonth);
+  const clampedDay = Math.min(day, maxDays);
+
+  return createLocalDate(targetYear, targetMonth, clampedDay);
+}
+
+/**
+ * Adds or subtracts years with leap-year clamping.
+ * Prevents overflow (e.g. 29 Feb 2024 + 1 year becomes 28 Feb 2025).
+ */
+export function addYearsClamped(date: Date, years: number): Date {
+  const targetYear = date.getFullYear() + years;
+  const targetMonth = date.getMonth();
+  const day = date.getDate();
+
+  const maxDays = getDaysInMonth(targetYear, targetMonth);
+  const clampedDay = Math.min(day, maxDays);
+
+  return createLocalDate(targetYear, targetMonth, clampedDay);
+}
+
 export interface CalendarDayInfo {
   date: Date;
   dayNumber: number;
@@ -197,3 +230,4 @@ export function getCalendarGrid(year: number, month: number): CalendarDayInfo[] 
 
   return days;
 }
+

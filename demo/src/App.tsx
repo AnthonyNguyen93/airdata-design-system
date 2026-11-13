@@ -23,9 +23,17 @@ export function App() {
     return 1440;
   };
 
+  const getInitialDataState = (): 'populated' | 'loading' | 'empty' => {
+    if (typeof window !== 'undefined') {
+      const s = new URLSearchParams(window.location.search).get('state');
+      if (s === 'loading' || s === 'empty') return s;
+    }
+    return 'populated';
+  };
+
   const [activeTab, setActiveTab] = React.useState<'booking' | 'accounting' | 'datepicker'>(getInitialTab);
   const [viewportWidth, setViewportWidth] = React.useState<number | 'fluid'>(getInitialViewport);
-  const [dataState, setDataState] = React.useState<'populated' | 'loading' | 'empty'>('populated');
+  const [dataState, setDataState] = React.useState<'populated' | 'loading' | 'empty'>(getInitialDataState);
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#EEF2F6', display: 'flex', flexDirection: 'column' }}>

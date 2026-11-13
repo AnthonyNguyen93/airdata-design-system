@@ -15,6 +15,8 @@ exports.isSameDay = isSameDay;
 exports.isDateInRange = isDateInRange;
 exports.isDateDisabled = isDateDisabled;
 exports.getDaysInMonth = getDaysInMonth;
+exports.addMonthsClamped = addMonthsClamped;
+exports.addYearsClamped = addYearsClamped;
 exports.getCalendarGrid = getCalendarGrid;
 exports.MONTH_NAMES_VI = [
     'Tháng 1',
@@ -125,6 +127,33 @@ function isDateDisabled(date, minDate, maxDate) {
  */
 function getDaysInMonth(year, month) {
     return createLocalDate(year, month + 1, 0).getDate();
+}
+/**
+ * Adds or subtracts months with end-of-month day clamping.
+ * Prevents overflow (e.g. 31 Jan + 1 month in 2024 becomes 29 Feb, in 2025 becomes 28 Feb).
+ */
+function addMonthsClamped(date, months) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    const targetDate = new Date(year, month + months, 1);
+    const targetYear = targetDate.getFullYear();
+    const targetMonth = targetDate.getMonth();
+    const maxDays = getDaysInMonth(targetYear, targetMonth);
+    const clampedDay = Math.min(day, maxDays);
+    return createLocalDate(targetYear, targetMonth, clampedDay);
+}
+/**
+ * Adds or subtracts years with leap-year clamping.
+ * Prevents overflow (e.g. 29 Feb 2024 + 1 year becomes 28 Feb 2025).
+ */
+function addYearsClamped(date, years) {
+    const targetYear = date.getFullYear() + years;
+    const targetMonth = date.getMonth();
+    const day = date.getDate();
+    const maxDays = getDaysInMonth(targetYear, targetMonth);
+    const clampedDay = Math.min(day, maxDays);
+    return createLocalDate(targetYear, targetMonth, clampedDay);
 }
 /**
  * Generates a 6-week (42 days) calendar grid for a given year and month.

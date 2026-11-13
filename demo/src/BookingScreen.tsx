@@ -37,7 +37,10 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
 
   // Pagination state
   const [currentPage, setCurrentPage] = React.useState(1);
-  const pageSize = 10;
+  const isMultiPageFixture =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('fixture') === 'multipage';
+  const pageSize = isMultiPageFixture ? 2 : 10;
 
   // Filtered rows
   const filteredRows = React.useMemo(() => {
@@ -65,6 +68,19 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     return list;
   }, [dataState, searchQuery, selectedDate]);
 
+  // Reset page to 1 when filters or dataState change
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedDate, dataState]);
+
+  // Clamp current page when filtered items reduce
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+  React.useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
   // Status badge color mapping
   const renderStatusBadge = (status: BookingRow['status']) => {
     switch (status) {
@@ -79,13 +95,14 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     }
   };
 
-  // Table columns definition matching approved scenario
+  // Table columns definition matching approved scenario with proper sort extractors
   const columns: DataTableColumn<BookingRow>[] = [
     {
       id: 'code',
       header: 'Mã đặt chỗ',
       accessor: 'code',
       sortable: true,
+      sortValue: (row) => row.code,
       width: '130px',
     },
     {
@@ -97,12 +114,14 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
         </span>
       ),
       sortable: true,
+      sortValue: (row) => row.passengerItinerary,
     },
     {
       id: 'departure',
       header: 'Khởi hành',
       accessor: 'departure',
       sortable: true,
+      sortValue: (row) => row.departure,
       width: '150px',
     },
     {
@@ -110,6 +129,7 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
       header: 'Trạng thái',
       accessor: (row) => renderStatusBadge(row.status),
       sortable: true,
+      sortValue: (row) => row.status,
       width: '150px',
     },
     {
@@ -121,6 +141,11 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
         </span>
       ),
       sortable: true,
+      sortValue: (row) => {
+        // Parse numerical amount for proper numerical sort (e.g. "2.450.000 ₫" -> 2450000)
+        const numeric = parseInt(row.amount.replace(/[^0-9]/g, ''), 10);
+        return isNaN(numeric) ? 0 : numeric;
+      },
       align: 'end',
       width: '140px',
     },

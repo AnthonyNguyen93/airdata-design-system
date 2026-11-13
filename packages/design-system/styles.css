@@ -3479,6 +3479,10 @@
   gap: 2px;
 }
 
+.ds-datepicker__row {
+  display: contents;
+}
+
 .ds-datepicker__day {
   display: flex;
   align-items: center;
@@ -3537,8 +3541,9 @@
 }
 
 /* Focused day */
+.ds-datepicker__day:focus,
 .ds-datepicker__day:focus-visible,
-.ds-datepicker__day--focused:focus-visible {
+.ds-datepicker__day--focused {
   outline: 2px solid var(--ds-color-focus-ring, #16610E);
   outline-offset: 1px;
   z-index: 2;

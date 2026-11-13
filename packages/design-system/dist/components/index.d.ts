@@ -16,7 +16,7 @@ export { Select } from './Select';
 export type { SelectProps, SelectBaseProps, SelectSize, SelectAccessibleNameProps, } from './Select/Select.types';
 export { Combobox } from './Combobox';
 export type { ComboboxProps, ComboboxBaseProps, ComboboxSize, ComboboxOption, ComboboxAccessibleNameProps, } from './Combobox/Combobox.types';
-export { DatePicker, formatDisplayDate, parseDisplayDate, createLocalDate, isSameDay, isDateInRange, } from './DatePicker';
+export { DatePicker, formatDisplayDate, parseDisplayDate, createLocalDate, isSameDay, isDateInRange, addMonthsClamped, addYearsClamped, getDaysInMonth, } from './DatePicker';
 export type { DatePickerProps, DatePickerSingleProps, DatePickerRangeProps, DatePickerMode, DatePickerSize, DateRangeValue, DatePickerAccessibleNameProps, } from './DatePicker';
 export { Badge } from './Badge';
 export type { BadgeProps, BadgeVariant, BadgeSize, BadgeAppearance, } from './Badge';

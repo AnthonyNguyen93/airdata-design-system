@@ -39,6 +39,16 @@ export declare function isDateDisabled(date: Date, minDate?: Date | null, maxDat
  * Returns the count of days in a given month, accounting for leap years.
  */
 export declare function getDaysInMonth(year: number, month: number): number;
+/**
+ * Adds or subtracts months with end-of-month day clamping.
+ * Prevents overflow (e.g. 31 Jan + 1 month in 2024 becomes 29 Feb, in 2025 becomes 28 Feb).
+ */
+export declare function addMonthsClamped(date: Date, months: number): Date;
+/**
+ * Adds or subtracts years with leap-year clamping.
+ * Prevents overflow (e.g. 29 Feb 2024 + 1 year becomes 28 Feb 2025).
+ */
+export declare function addYearsClamped(date: Date, years: number): Date;
 export interface CalendarDayInfo {
     date: Date;
     dayNumber: number;

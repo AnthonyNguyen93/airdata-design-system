@@ -128,3 +128,4 @@ export const ACCOUNTING_SCENARIO = {
     },
   ] as AccountingRow[],
 };
+

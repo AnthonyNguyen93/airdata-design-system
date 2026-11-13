@@ -1,8 +1,8 @@
 # Airdata Design System — Code Parity Audit & Implementation Gap Analysis v1
 
-- **Document Version:** `1.1.0`
+- **Document Version:** `1.2.0`
 - **Date:** 2026-11-13
-- **Git Branch:** `anti/v1-code-parity` (based on `integrate/figma-local-bridge` HEAD `a65b2d1`)
+- **Git Branch:** `anti/v1-react-screen-demo` (based on `anti/v1-code-parity` at `bddf54b`)
 - **Target Figma File:** `MMpjP9AnveDuv43uqRxMsQ` (`Airdata DS — 06B.2C Spike Test`)
 - **Package Audited:** `@airdata/design-system` v0.1.0 (`packages/design-system/src/components/`)
 
@@ -162,7 +162,31 @@ Thực tế các components được khởi tạo và liên kết trong frame g�
 | **Hộp chọn hóa đơn đối soát** | `Pilot / Checkbox (wired)` (`4072:1973`) | **TƯƠNG ỨNG** | Đã có `<Checkbox />`. |
 | **Trạng thái thanh toán** | `Badge` (`1:803`) | **TƯƠNG ỨNG** | Đã có `<Badge variant="success" />` ("Đã thanh toán"), `<Badge variant="error" />` ("Quá hạn"). |
 
-*(Kết luận: Toàn bộ 6/6 thành phần cốt lõi trên cả 2 màn hình doanh nghiệp đã đạt **100% component parity** trong React! Zero screen blockers).*
+*(Kết luận: 6/6 thành phần cốt lõi trên 2 màn hình doanh nghiệp (`Input`, `DatePicker`, `Button`, `DataTable`, `Checkbox`, `Badge`) đã có mã nguồn React tương ứng và hoạt động trên trình duyệt thực tế, không còn blocker chức năng trực tiếp. Mức độ tương đồng trực quan (visual & layout) đạt tương đương chức năng (functional equivalence), tuy nhiên vẫn tồn tại các khác biệt bố cục và typography tự nhiên giữa môi trường trình duyệt web và Figma canvas được phân tích chi tiết tại Mục 5.3).*
+
+### 5.3 Đối chiếu Trực quan (Visual Comparison) giữa Trình duyệt Web và Figma Canvas
+
+Quá trình kiểm tra đối chiếu trực tiếp giữa các ảnh chụp màn hình trình duyệt thực tế (`demo/screenshots/`) với bản render native Figma (`packages/design-system/figma/screens/native-validation/`) ghi nhận các điểm tương đồng và khác biệt kỹ thuật như sau:
+
+1. **Khung chứa & Thanh điều hướng (Shell & Navigation):**
+   - **Figma Canvas:** 4 frame màn hình (`4131:6707`, `4131:7021`, `4131:7335`, `4131:7675`) là các khung tĩnh không có shell điều hướng bên ngoài, nền canvas là `#EEF2F6`.
+   - **Trình duyệt Web:** Để phục vụ demo kiểm thử tương tác, giao diện web được bao bọc bởi thanh điều hướng Demo Bar trên cùng (`#1E293B`, chiều cao 48px) hỗ trợ chuyển tab màn hình và chọn kích thước viewport (1440px / 1024px / Fluid) cùng bộ chọn trạng thái dữ liệu (Populated / Loading / Empty). Khung hiển thị chính bên dưới mô phỏng chính xác kích thước và màu nền của frame Figma.
+
+2. **Typography & Font Rendering:**
+   - Cả hai môi trường đều áp dụng chuỗi phông chữ hệ thống chuẩn `Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif`.
+   - **Khác biệt Rendering:** Figma sử dụng engine kết xuất vector nội bộ (Skia/HarfBuzz) trên canvas, trong khi Google Chrome trên Windows sử dụng DirectWrite với cơ chế antialiasing subpixel ClearType. Do đó, độ đậm quang học (optical weight) của các ký tự tiếng Việt có dấu (ví dụ: "Quản lý đặt chỗ & vé máy bay", "Đã thanh toán") trên trình duyệt web có độ nét antialiasing tự nhiên của hệ điều hành, trong khi trên Figma canvas các ký tự có độ mịn vector đặc trưng. Kích thước dòng (`line-height`) và kích thước phông (`14px`, `15px`, `24px`) hoàn toàn khớp với token typography.
+
+3. **Bảng Dữ liệu & Căn chỉnh Cột (DataTable Alignment):**
+   - **Booking Screen:** Hàng bảng hiển thị độ cao `comfortable` (44px) với padding `10px 16px`. Cột checkbox được căn giữa dọc; cột "Tổng tiền" được định dạng phông monospace và căn lề phải (`align="end"`) khớp chính xác với thiết kế Figma. Badge trạng thái vé có độ bo góc `4px` và màu sắc token tương đồng (`#16610E` cho Đã xuất vé, `#D97706` cho Chờ xuất vé, `#DC2626` cho Đã hủy).
+   - **Accounting Screen:** Áp dụng mật độ `density="compact"` (36px row height) đúng đặc thù kế toán. Dữ liệu số tiền âm / còn phải thu được tô màu cảnh báo đỏ `#E11D48` khớp với Figma canvas.
+   - **Sắp xếp Số học (Numeric Sorting):** Trên web, các cột tiền tệ (`Tổng tiền`, `Còn phải thu`) được trang bị hàm trích xuất số trị (`sortValue`) giúp sắp xếp chính xác theo giá trị số (ví dụ: `1.280.000 ₫` đứng trước `2.450.000 ₫`), thay vì sắp xếp chuỗi alphabet đơn thuần.
+
+4. **Trạng thái Tương tác của DatePicker:**
+   - Trên Figma, DatePicker thể hiện ở trạng thái tĩnh (input trigger hiển thị chuỗi ngày mẫu).
+   - Trên trình duyệt web, DatePicker là một combobox tương tác đầy đủ, mở popover lịch 42 cell, hỗ trợ phím mũi tên di chuyển ô ngày, PageUp/PageDown chuyển tháng có xử lý kẹp cuối tháng/năm nhuận (31/01/2024 -> 29/02/2024; 31/01/2025 -> 28/02/2025), phím Escape đóng popup và hoàn trả focus chuẩn WAI-ARIA.
+
+5. **Đáp ứng trên Màn hình 1024px:**
+   - Tại viewport 1024px, container co giãn theo flex layout; bộ lọc ngày tự động co chiều rộng từ `260px` xuống `220px` để đảm bảo vừa vặn không tràn ngang, các nút thao tác giữ nguyên độ cao chuẩn `36px` (size `md`).
 
 ---
 
@@ -177,12 +201,12 @@ Thành phần cốt lõi duy nhất từng bị thiếu trên cả 4 frame canva
      - Hỗ trợ cả 2 chế độ Single Date và Date Range (`startDate` – `endDate`).
      - Tích hợp lịch chọn ngày 42 cell, điều hướng tháng/năm, jump "Hôm nay", ràng buộc min/max date, và nút xóa ngày (clearable).
      - Định dạng chuẩn dd/MM/yyyy, tính toán lịch thuần local (tránh lệch ngày do chuyển UTC), kiểm chứng chính xác năm nhuận (29 ngày năm 2024 vs 28 ngày năm 2025).
-     - Tuân thủ Segoe UI, token màu Airdata (`--ds-theme-brand-primary` `#16610E`), phím điều hướng APG (Enter mở, Escape đóng và trả focus về trigger).
+     - Tuân thủ Segoe UI, token màu Airdata (`--ds-theme-brand-primary` `#16610E`), phím điều hướng APG (Enter mở, Escape đóng và trả focus về trigger; Arrow/PageUp/PageDown di chuyển focus ô ngày; Enter/Space trên các nút điều hướng ngoài grid được cô lập chuẩn xác).
    - **Kiểm chứng thực tế:**
      - 5/5 unit & boundary test suites trong `packages/design-system/scripts/verify-datepicker.js`.
-     - 35/35 interactive browser tests trong Google Chrome qua CDP (`scripts/verify-demo-browser.js`).
+     - 54/54 interactive browser tests trong Google Chrome qua CDP (`scripts/verify-demo-browser.js`).
      - 4 ảnh chụp màn hình độ phân giải thực tại 1440px và 1024px: `demo/screenshots/booking-1440.png`, `demo/screenshots/booking-1024.png`, `demo/screenshots/accounting-1440.png`, `demo/screenshots/accounting-1024.png` cùng ảnh popup `demo/screenshots/datepicker-open.png`.
-     - Lệnh chạy demo: `npm run demo` (mở tại `http://localhost:3847/demo/`).
+     - Lệnh chạy demo: `npm run demo` (mở tại `http://localhost:3847/demo/`, loopback 127.0.0.1 với containment bảo mật).
 
 ---
 
@@ -237,7 +261,7 @@ Tất cả các bộ kiểm thử nội bộ tự động có sẵn trong repo �
 | **Figma Foundations Spec** | `npm run audit:figma` | **PASSED** | 112/112 tests passed. 3 collections (Primitives, Theme, Semantic), 13 foundation text styles, 4 elevations. |
 | **Figma Component Mappings** | `npm run audit:figma-components` | **PASSED** | 175/175 tests passed. 23 component mappings cốt lõi, trần variant <= 165. |
 | **DatePicker Foundation & Boundary** | `node packages/design-system/scripts/verify-datepicker.js` | **PASSED** | 5/5 test suites. Export công khai, local date purity (0 timezone shift), leap year 2024 vs 2025, range & canonical CSS. |
-| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | 35/35 tests passed trong Google Chrome qua CDP. 4 ảnh chụp 1440px và 1024px cho 2 màn hình + datepicker open. |
+| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | 54/54 tests passed trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore). 4 ảnh chụp 1440px và 1024px cho 2 màn hình + datepicker open. |
 | **Handoff Documentation Suite** | `npm run audit:handoff` | **PASSED** | 171/171 tests passed. Tất cả liên kết markdown nội bộ đều phân giải chính xác. |
 
 ### Giới hạn Kỹ thuật Được Ghi nhận:

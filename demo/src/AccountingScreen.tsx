@@ -41,7 +41,10 @@ export function AccountingScreen({
 
   // Pagination state
   const [currentPage, setCurrentPage] = React.useState(1);
-  const pageSize = 10;
+  const isMultiPageFixture =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('fixture') === 'multipage';
+  const pageSize = isMultiPageFixture ? 2 : 10;
 
   // Filtered rows
   const filteredRows = React.useMemo(() => {
@@ -69,6 +72,19 @@ export function AccountingScreen({
     return list;
   }, [dataState, searchQuery, selectedDate]);
 
+  // Reset page to 1 when filters or dataState change
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedDate, dataState]);
+
+  // Clamp current page when filtered items reduce
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+  React.useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [currentPage, totalPages]);
+
   // Status badge color mapping
   const renderStatusBadge = (status: AccountingRow['status']) => {
     switch (status) {
@@ -83,7 +99,7 @@ export function AccountingScreen({
     }
   };
 
-  // Table columns definition (compact density)
+  // Table columns definition (compact density) with proper sort extractors
   const columns: DataTableColumn<AccountingRow>[] = [
     {
       id: 'invoiceNumber',
@@ -94,6 +110,7 @@ export function AccountingScreen({
         </span>
       ),
       sortable: true,
+      sortValue: (row) => row.invoiceNumber,
       width: '130px',
     },
     {
@@ -105,12 +122,14 @@ export function AccountingScreen({
         </span>
       ),
       sortable: true,
+      sortValue: (row) => row.customerDescription,
     },
     {
       id: 'dueDate',
       header: 'Hạn thanh toán',
       accessor: 'dueDate',
       sortable: true,
+      sortValue: (row) => row.dueDate,
       width: '140px',
     },
     {
@@ -118,6 +137,7 @@ export function AccountingScreen({
       header: 'Trạng thái',
       accessor: (row) => renderStatusBadge(row.status),
       sortable: true,
+      sortValue: (row) => row.status,
       width: '150px',
     },
     {
@@ -135,6 +155,11 @@ export function AccountingScreen({
         </span>
       ),
       sortable: true,
+      sortValue: (row) => {
+        // Parse numerical amount for proper numerical sort (e.g. "1.950.000 ₫" -> 1950000)
+        const numeric = parseInt(row.balanceDue.replace(/[^0-9]/g, ''), 10);
+        return isNaN(numeric) ? 0 : numeric;
+      },
       align: 'end',
       width: '140px',
     },

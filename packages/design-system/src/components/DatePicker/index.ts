@@ -14,4 +14,8 @@ export {
   createLocalDate,
   isSameDay,
   isDateInRange,
+  addMonthsClamped,
+  addYearsClamped,
+  getDaysInMonth,
 } from './dateUtils';
+
