@@ -8,6 +8,8 @@ interface ExpansionSetAuditResult {
   actualVariants: number;
   expectedVariants: number;
   variantCountMatch: boolean;
+  deepInspectedVariants: number;
+  fullyDeepInspected: boolean;
   status: 'PASSED' | 'WARNING' | 'FAILED' | 'UNINSPECTED';
   properties: {
     name: string;
@@ -62,6 +64,9 @@ interface AirdataExpansionAuditResult {
   summary: {
     totalConfirmedSets: number;
     totalConfirmedVariants: number;
+    totalDeepInspectedVariants: number;
+    inventoryCoverage: string;
+    deepInspectionCoverage: string;
     passedSets: number;
     warningSets: number;
     failedSets: number;
@@ -82,6 +87,7 @@ interface ExpansionAuditOptions {
   batch?: number; // 1 to 4
   batchSize?: number; // default 5
   setNames?: string[];
+  maxVariantsPerSet?: number; // default undefined (audits all variants)
 }
 
 // Known expansion sets from state.json
@@ -120,7 +126,13 @@ async function auditAirdataExpansion(
     throw new Error('Trang "Airdata / Expansion v1" (4085:9840) không tồn tại trong tài liệu Figma.');
   }
 
-  // Bounded page load to avoid cloud timeout
+  // Ensure expansion page is active via setCurrentPageAsync (required for dynamic-page documentAccess)
+  if (typeof (api as any).setCurrentPageAsync === 'function') {
+    try {
+      await (api as any).setCurrentPageAsync(expPage);
+    } catch (_) {}
+  }
+
   if (typeof expPage.loadAsync === 'function') {
     try {
       const loadP = expPage.loadAsync();
@@ -178,7 +190,15 @@ async function auditAirdataExpansion(
 
   for (let idx = 0; idx < targets.length; idx++) {
     const target = targets[idx];
-    const cSet = setMapById.get(target.id) || setMapByName.get(target.family);
+    let cSet = setMapById.get(target.id) || setMapByName.get(target.family);
+    if (!cSet && typeof api.getNodeByIdAsync === 'function') {
+      try {
+        const direct = await api.getNodeByIdAsync(target.id);
+        if (direct && direct.type === 'COMPONENT_SET') {
+          cSet = direct as ComponentSetNode;
+        }
+      } catch (_) {}
+    }
 
     if (!cSet) {
       auditedSets.push({
@@ -187,6 +207,8 @@ async function auditAirdataExpansion(
         actualVariants: 0,
         expectedVariants: target.expectedVariants,
         variantCountMatch: false,
+        deepInspectedVariants: 0,
+        fullyDeepInspected: false,
         status: 'UNINSPECTED',
         properties: [],
         colorBindings: { totalPaints: 0, boundToVariable: 0, rawPaints: 0, unresolvedAliases: [], samples: [] },
@@ -239,8 +261,12 @@ async function auditAirdataExpansion(
         layoutIssues.push(`Kích thước ComponentSet không hợp lệ: width=${cSet.width}, height=${cSet.height}`);
       }
 
-      // Sample variants to inspect (first 6 or all if <= 6)
-      const sampleVariants = variants.slice(0, 6);
+      // Deep inspect variants (default to all variants, or slice if maxVariantsPerSet specified)
+      const sampleVariants = (options.maxVariantsPerSet && options.maxVariantsPerSet > 0)
+        ? variants.slice(0, options.maxVariantsPerSet)
+        : variants;
+      const deepInspectedVariants = sampleVariants.length;
+      const fullyDeepInspected = deepInspectedVariants === actualVariants;
 
       for (const v of sampleVariants) {
         if (v.width <= 0 || v.height <= 0) {
@@ -374,13 +400,14 @@ async function auditAirdataExpansion(
       }
 
       if (rawPaints > 0) {
-        observations.push(`${rawPaints}/${totalPaints} paints sử dụng màu hex trực tiếp (chủ yếu là transparent, neutral border, hoặc disabled state).`);
+        const hexSamples = colorSamples.map(s => `${s.hex} trên ${s.nodeName}`).slice(0, 3).join(', ');
+        observations.push(`${rawPaints}/${totalPaints} paints sử dụng màu hex trực tiếp (${hexSamples}). Đánh giá: Glyph icon fallback avatar (#FFFFFF) hoặc viền neutral, cần đánh giá vai trò màu trước khi chuẩn hóa token.`);
       }
       const unstyledTextCount = totalTextNodes - boundToStyle;
       if (unstyledTextCount > 0) {
         observations.push(`${unstyledTextCount}/${totalTextNodes} text layers sử dụng inline font Segoe UI thay vì gán TextStyle ID.`);
       }
-      if (variants.length > sampleVariants.length) {
+      if (!fullyDeepInspected) {
         uninspected.push(`Đã quét mẫu chi tiết ${sampleVariants.length}/${variants.length} variants để tối ưu hiệu năng phiên audit.`);
       }
 
@@ -392,6 +419,8 @@ async function auditAirdataExpansion(
         actualVariants,
         expectedVariants: target.expectedVariants,
         variantCountMatch,
+        deepInspectedVariants,
+        fullyDeepInspected,
         status,
         properties,
         colorBindings: {
@@ -449,6 +478,11 @@ async function auditAirdataExpansion(
   const uninspectedSets = auditedSets.filter(s => s.status === 'UNINSPECTED').length;
 
   const totalConfirmedVariants = auditedSets.reduce((sum, s) => sum + s.actualVariants, 0);
+  const totalDeepInspectedVariants = auditedSets.reduce((sum, s) => sum + (s.deepInspectedVariants || s.actualVariants), 0);
+  const totalExpectedVariants = EXPANSION_TARGET_SETS.reduce((sum, s) => sum + s.expectedVariants, 0);
+  const inventoryCoverage = `${totalConfirmedVariants}/${totalExpectedVariants} (${Math.round((totalConfirmedVariants / totalExpectedVariants) * 100)}%)`;
+  const deepInspectionCoverage = `${totalDeepInspectedVariants}/${totalConfirmedVariants} (${totalConfirmedVariants > 0 ? Math.round((totalDeepInspectedVariants / totalConfirmedVariants) * 100) : 0}%)`;
+
   const totalPaints = auditedSets.reduce((sum, s) => sum + s.colorBindings.totalPaints, 0);
   const totalBoundPaints = auditedSets.reduce((sum, s) => sum + s.colorBindings.boundToVariable, 0);
   const totalTextNodes = auditedSets.reduce((sum, s) => sum + s.typography.totalTextNodes, 0);
@@ -471,6 +505,9 @@ async function auditAirdataExpansion(
     summary: {
       totalConfirmedSets: auditedSets.length,
       totalConfirmedVariants,
+      totalDeepInspectedVariants,
+      inventoryCoverage,
+      deepInspectionCoverage,
       passedSets,
       warningSets,
       failedSets,

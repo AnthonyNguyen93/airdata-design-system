@@ -269,7 +269,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r5-expansion-audit';
+const BUILD_CODE = '20261110.1530-r6-deep-audit';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>

@@ -10,7 +10,7 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION'];
-const BUILD_BADGE = '20261110.1530-r5-expansion-audit';
+const BUILD_BADGE = '20261110.1530-r6-deep-audit';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -222,6 +222,15 @@ async function handleRequest(req, res) {
     return;
   }
 
+  // Cancel / Clear active job
+  if (req.method === 'DELETE' && (pathname === '/api/jobs' || pathname.startsWith('/api/jobs/'))) {
+    const cleared = activeJob ? activeJob.id : null;
+    activeJob = null;
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ message: 'Active job cleared', clearedJobId: cleared }));
+    return;
+  }
+
   // 4. Plugin Poll (called periodically by Figma plugin ui.html)
   if (req.method === 'GET' && pathname === '/api/bridge/poll') {
     lastHeartbeat = Date.now();
@@ -239,6 +248,15 @@ async function handleRequest(req, res) {
     };
 
     if (activeJob && activeJob.status === 'QUEUED') {
+      const jobAge = Date.now() - new Date(activeJob.createdAt).getTime();
+      if (jobAge > 300000) {
+        activeJob.status = 'FAILED';
+        activeJob.error = 'Expired: Job was queued for > 5 minutes without being picked up';
+        activeJob = null;
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ job: null, note: 'Previous job expired' }));
+        return;
+      }
       activeJob.status = 'RUNNING';
       activeJob.startedAt = new Date().toISOString();
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -305,7 +323,9 @@ async function handleRequest(req, res) {
           if (!progress.sets) progress.sets = {};
           const resultSets = body.result.sets || [];
           for (const s of resultSets) {
-            progress.sets[s.family] = s;
+            if (s.actualVariants > 0 || !progress.sets[s.family]) {
+              progress.sets[s.family] = s;
+            }
           }
           progress.lastUpdated = new Date().toISOString();
           progress.completedSetsCount = Object.keys(progress.sets).length;

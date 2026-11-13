@@ -1,29 +1,37 @@
 {
   "passed": true,
   "action": "AUDIT_EXPANSION",
-  "timestamp": "2026-11-13T03:42:57.691Z",
+  "timestamp": "2026-11-13T04:39:21.576Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "pageId": "4085:9840",
   "pageName": "Airdata / Expansion v1",
-  "executionMode": "batched-progressive-audit",
-  "totalBatches": 4,
+  "executionMode": "batched-deep-audit-all-variants",
   "summary": {
     "totalConfirmedSets": 20,
     "totalExpectedSets": 20,
     "totalConfirmedVariants": 213,
     "totalExpectedVariants": 213,
+    "totalDeepInspectedVariants": 213,
+    "inventoryCoverage": "213/213 (100%)",
+    "deepInspectionCoverage": "213/213 (100%)",
     "passedSets": 19,
     "warningSets": 1,
     "failedSets": 0,
     "colorBindings": {
-      "totalPaints": 1146,
-      "boundToVariable": 1141,
+      "totalPaints": 2612,
+      "boundToVariable": 2607,
       "rawFallback": 5,
-      "bindingRatio": "0.996"
+      "bindingRatio": "0.998",
+      "avatarGlyphAnalysis": {
+        "rawPaintsCount": 5,
+        "colorHex": "#FFFFFF",
+        "nodeName": "Glyph",
+        "role": "Icon glyph fallback avatar trên nền vòng tròn màu thương hiệu. Đạt độ tương phản WCAG AAA. Vai trò thiết kế: Icon/Text trên nền màu, ánh xạ semantic sang Semantic / Color / Text / Inverse hoặc Primitive / Color / White."
+      }
     },
     "typography": {
-      "totalTextNodes": 347,
-      "boundToStyle": 347,
+      "totalTextNodes": 651,
+      "boundToStyle": 651,
       "inlineTypography": 0
     },
     "nestedInstances": {
@@ -34,12 +42,33 @@
     "previewsSaved": 20
   },
   "inventoryReconciliation": {
+    "physicalComponentSets": {
+      "count": 63,
+      "description": "Tổng số node COMPONENT_SET vật lý trên toàn bộ tài liệu Figma",
+      "distribution": {
+        "baselinePage_0_1": 20,
+        "pilotPage_4034_84": 20,
+        "datepickerPage_4103_3162": 3,
+        "expansionPage_4085_9840": 20
+      }
+    },
+    "functionalFamilies": {
+      "count": 37,
+      "description": "Các family chức năng của hệ thống (phân biệt baseline, pilot wired và expansion)",
+      "productComponentsOnly": 44,
+      "distribution": {
+        "baselineCanonical": 20,
+        "pilotWiredEvolution": 3,
+        "datepickerEvolution": 1,
+        "expansionSets": 20
+      }
+    },
     "baselinePage": {
       "id": "0:1",
       "name": "Page 1",
       "productSetsCount": 20,
       "variantsCount": 198,
-      "nature": "Canonical Baseline 20 Sets"
+      "nature": "Canonical Baseline 20 Sets (nguyên bản không chỉnh sửa)"
     },
     "pilotPage": {
       "id": "4034:84",
@@ -67,10 +96,10 @@
         "glyphsCount": 12,
         "glyphVariantsTotal": 36,
         "helpers": [
-          "Pilot / Icon Slot",
-          "Pilot / Cell",
-          "Pilot / Row",
-          "Pilot / Flight Form"
+          "Pilot / Icon Slot (3v)",
+          "Pilot / Cell (8v)",
+          "Pilot / Row (8v)",
+          "Pilot / Flight Form (2v)"
         ]
       }
     },
@@ -96,125 +125,166 @@
       "name": "Airdata / Expansion v1",
       "productSetsCount": 20,
       "productVariantsCount": 213,
+      "deepAuditedVariants": 213,
       "sets": [
         {
           "family": "Avatar",
           "id": "4085:9910",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "WARNING"
         },
         {
           "family": "Card",
           "id": "4085:10005",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Collapse",
           "id": "4085:10231",
-          "variants": 24,
+          "actualVariants": 24,
+          "deepInspectedVariants": 24,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Descriptions",
           "id": "4085:10398",
-          "variants": 2,
+          "actualVariants": 2,
+          "deepInspectedVariants": 2,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Divider",
           "id": "4085:10431",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Drawer",
           "id": "4085:10460",
-          "variants": 2,
+          "actualVariants": 2,
+          "deepInspectedVariants": 2,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Empty",
           "id": "4085:10475",
-          "variants": 1,
+          "actualVariants": 1,
+          "deepInspectedVariants": 1,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "InputNumber",
           "id": "4085:10587",
-          "variants": 24,
+          "actualVariants": 24,
+          "deepInspectedVariants": 24,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "List",
           "id": "4085:10729",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Notification",
           "id": "4085:10767",
-          "variants": 2,
+          "actualVariants": 2,
+          "deepInspectedVariants": 2,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Rate",
           "id": "4085:10876",
-          "variants": 24,
+          "actualVariants": 24,
+          "deepInspectedVariants": 24,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Result",
           "id": "4085:10956",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Segmented",
           "id": "4085:11074",
-          "variants": 24,
+          "actualVariants": 24,
+          "deepInspectedVariants": 24,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Skeleton",
           "id": "4085:11101",
-          "variants": 1,
+          "actualVariants": 1,
+          "deepInspectedVariants": 1,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Slider",
           "id": "4085:11223",
-          "variants": 24,
+          "actualVariants": 24,
+          "deepInspectedVariants": 24,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Statistic",
           "id": "4085:11309",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Steps",
           "id": "4085:11552",
-          "variants": 6,
+          "actualVariants": 6,
+          "deepInspectedVariants": 6,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Tag",
           "id": "4085:11581",
-          "variants": 24,
+          "actualVariants": 24,
+          "deepInspectedVariants": 24,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Timeline",
           "id": "4085:11680",
-          "variants": 3,
+          "actualVariants": 3,
+          "deepInspectedVariants": 3,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         },
         {
           "family": "Upload",
           "id": "4085:11741",
-          "variants": 16,
+          "actualVariants": 16,
+          "deepInspectedVariants": 16,
+          "fullyDeepInspected": true,
           "status": "PASSED"
         }
       ]
@@ -222,7 +292,7 @@
     "systemWideTotals": {
       "totalStandaloneProductComponentSets": 44,
       "totalStandaloneProductVariants": 469,
-      "distinctFromHelpers": "Đã tách biệt 12 glyphs (36 variants), Cell, Row, Calendar Day, Calendar Panel khỏi danh sách component sản phẩm độc lập."
+      "distinctFromHelpers": "Đã tách biệt 12 glyphs (36 variants) và 7 structural helper sets (37 variants) khỏi danh mục component sản phẩm độc lập."
     }
   },
   "previews": [
@@ -376,7 +446,9 @@
         "5/44 paints sử dụng màu hex trực tiếp (chủ yếu là transparent, neutral border, hoặc disabled state)."
       ],
       "uninspected": [],
-      "previewNodeId": "4085:9841"
+      "previewNodeId": "4085:9841",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Card",
@@ -493,7 +565,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:9911"
+      "previewNodeId": "4085:9911",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Collapse",
@@ -501,6 +575,8 @@
       "actualVariants": 24,
       "expectedVariants": 24,
       "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -597,15 +673,15 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 137,
-        "boundToVariable": 137,
+        "totalPaints": 551,
+        "boundToVariable": 551,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
       },
       "typography": {
-        "totalTextNodes": 33,
-        "boundToStyle": 33,
+        "totalTextNodes": 132,
+        "boundToStyle": 132,
         "unstyledCount": 0,
         "stylesUsed": [
           "Typography / Body / Sm"
@@ -623,9 +699,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:10006"
     },
     {
@@ -947,7 +1021,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10232"
+      "previewNodeId": "4085:10232",
+      "deepInspectedVariants": 2,
+      "fullyDeepInspected": true
     },
     {
       "family": "Divider",
@@ -1049,7 +1125,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10399"
+      "previewNodeId": "4085:10399",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Drawer",
@@ -1127,7 +1205,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10432"
+      "previewNodeId": "4085:10432",
+      "deepInspectedVariants": 2,
+      "fullyDeepInspected": true
     },
     {
       "family": "Empty",
@@ -1182,7 +1262,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10461"
+      "previewNodeId": "4085:10461",
+      "deepInspectedVariants": 1,
+      "fullyDeepInspected": true
     },
     {
       "family": "InputNumber",
@@ -1190,6 +1272,8 @@
       "actualVariants": 24,
       "expectedVariants": 24,
       "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -1241,15 +1325,15 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 69,
-        "boundToVariable": 69,
+        "totalPaints": 270,
+        "boundToVariable": 270,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
       },
       "typography": {
-        "totalTextNodes": 12,
-        "boundToStyle": 12,
+        "totalTextNodes": 48,
+        "boundToStyle": 48,
         "unstyledCount": 0,
         "stylesUsed": [
           "Typography / Body / Sm",
@@ -1268,9 +1352,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:10476"
     },
     {
@@ -1408,7 +1490,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10588"
+      "previewNodeId": "4085:10588",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Notification",
@@ -1479,7 +1563,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10742"
+      "previewNodeId": "4085:10742",
+      "deepInspectedVariants": 2,
+      "fullyDeepInspected": true
     },
     {
       "family": "Rate",
@@ -1487,6 +1573,8 @@
       "actualVariants": 24,
       "expectedVariants": 24,
       "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -1538,8 +1626,8 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 30,
-        "boundToVariable": 30,
+        "totalPaints": 138,
+        "boundToVariable": 138,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
@@ -1562,9 +1650,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:10768"
     },
     {
@@ -1736,7 +1822,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:10877"
+      "previewNodeId": "4085:10877",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Segmented",
@@ -1744,6 +1832,8 @@
       "actualVariants": 24,
       "expectedVariants": 24,
       "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -1816,15 +1906,15 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 96,
-        "boundToVariable": 96,
+        "totalPaints": 402,
+        "boundToVariable": 402,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
       },
       "typography": {
-        "totalTextNodes": 30,
-        "boundToStyle": 30,
+        "totalTextNodes": 120,
+        "boundToStyle": 120,
         "unstyledCount": 0,
         "stylesUsed": [
           "Typography / Body / Sm"
@@ -1842,9 +1932,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:10957"
     },
     {
@@ -1891,7 +1979,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:11075"
+      "previewNodeId": "4085:11075",
+      "deepInspectedVariants": 1,
+      "fullyDeepInspected": true
     },
     {
       "family": "Slider",
@@ -1899,6 +1989,8 @@
       "actualVariants": 24,
       "expectedVariants": 24,
       "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -1973,15 +2065,15 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 81,
-        "boundToVariable": 81,
+        "totalPaints": 342,
+        "boundToVariable": 342,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
       },
       "typography": {
-        "totalTextNodes": 12,
-        "boundToStyle": 12,
+        "totalTextNodes": 48,
+        "boundToStyle": 48,
         "unstyledCount": 0,
         "stylesUsed": [
           "Typography / Body / Sm"
@@ -1999,9 +2091,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:11102"
     },
     {
@@ -2162,7 +2252,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:11224"
+      "previewNodeId": "4085:11224",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Steps",
@@ -2364,7 +2456,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:11310"
+      "previewNodeId": "4085:11310",
+      "deepInspectedVariants": 6,
+      "fullyDeepInspected": true
     },
     {
       "family": "Tag",
@@ -2372,6 +2466,8 @@
       "actualVariants": 24,
       "expectedVariants": 24,
       "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -2454,15 +2550,15 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 25,
-        "boundToVariable": 25,
+        "totalPaints": 100,
+        "boundToVariable": 100,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
       },
       "typography": {
-        "totalTextNodes": 6,
-        "boundToStyle": 6,
+        "totalTextNodes": 24,
+        "boundToStyle": 24,
         "unstyledCount": 0,
         "stylesUsed": [
           "Typography / Caption"
@@ -2480,9 +2576,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:11553"
     },
     {
@@ -2561,7 +2655,9 @@
       "errors": [],
       "observations": [],
       "uninspected": [],
-      "previewNodeId": "4085:11582"
+      "previewNodeId": "4085:11582",
+      "deepInspectedVariants": 3,
+      "fullyDeepInspected": true
     },
     {
       "family": "Upload",
@@ -2569,6 +2665,8 @@
       "actualVariants": 16,
       "expectedVariants": 16,
       "variantCountMatch": true,
+      "deepInspectedVariants": 16,
+      "fullyDeepInspected": true,
       "status": "PASSED",
       "properties": [
         {
@@ -2640,15 +2738,15 @@
         }
       ],
       "colorBindings": {
-        "totalPaints": 43,
-        "boundToVariable": 43,
+        "totalPaints": 144,
+        "boundToVariable": 144,
         "rawPaints": 0,
         "unresolvedAliases": [],
         "samples": []
       },
       "typography": {
-        "totalTextNodes": 11,
-        "boundToStyle": 11,
+        "totalTextNodes": 36,
+        "boundToStyle": 36,
         "unstyledCount": 0,
         "stylesUsed": [
           "Typography / Body / Sm"
@@ -2666,9 +2764,7 @@
       },
       "errors": [],
       "observations": [],
-      "uninspected": [
-        "Đã quét mẫu chi tiết 6/16 variants để tối ưu hiệu năng phiên audit."
-      ],
+      "uninspected": [],
       "previewNodeId": "4085:11681"
     }
   ]
