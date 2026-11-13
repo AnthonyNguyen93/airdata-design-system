@@ -98,7 +98,7 @@ async function handleRequest(req, res) {
 
   // 1. Status endpoint (public read for health check, redacts raw token)
   if (req.method === 'GET' && pathname === '/api/status') {
-    const isPluginActive = (Date.now() - lastHeartbeat) < 5000;
+    const isPluginActive = (Date.now() - lastHeartbeat) < 120000;
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'ok',
