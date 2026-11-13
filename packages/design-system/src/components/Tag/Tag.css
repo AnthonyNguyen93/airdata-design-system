@@ -1,0 +1,140 @@
+/**
+ * Airdata Design System — Tag Component Styles
+ * Conforms to Figma 4085:11581 native audit specification.
+ * Exactly 6 color ramps: magenta, volcano, red, orange, gold, lime.
+ * 24 variants (6 colors x 2 icons x 2 states).
+ */
+
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 22px;
+  margin: 0;
+  padding: 1px 8px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--air-radius-xs, 2px);
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: all 0.15s ease-in-out;
+  gap: 4px;
+}
+
+/* Icons */
+.ds-tag__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  font-size: 12px;
+}
+
+.ds-tag__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-tag__content {
+  display: inline-block;
+  line-height: 20px;
+}
+
+/* Close Button */
+.ds-tag__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0 0 0 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 2px;
+  outline: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ds-tag__close svg {
+  width: 10px;
+  height: 10px;
+}
+
+.ds-tag__close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.ds-tag__close:focus-visible {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+
+/* Disabled State */
+.ds-tag--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ds-tag--disabled .ds-tag__close {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* 6 Exact Color Ramps from Figma 4085:11581 */
+.ds-tag--magenta {
+  background-color: #FFF0F6;
+  border-color: #FFADD2;
+  color: #EB2F96;
+}
+
+.ds-tag--volcano {
+  background-color: #FFF2E8;
+  border-color: #FFBB96;
+  color: #FA541C;
+}
+
+.ds-tag--red {
+  background-color: #FFF1F0;
+  border-color: #FFA39E;
+  color: #F5222D;
+}
+
+.ds-tag--orange {
+  background-color: #FFF7E6;
+  border-color: #FFD591;
+  color: #FA8C16;
+}
+
+.ds-tag--gold {
+  background-color: #FFFBE6;
+  border-color: #FFE58F;
+  color: #FAAD14;
+}
+
+.ds-tag--lime {
+  background-color: #FCFFE6;
+  border-color: #EAFF8F;
+  color: #A0D911;
+}
+
+/* Hover and Focus States */
+.ds-tag:not(.ds-tag--disabled):hover {
+  opacity: 0.88;
+}
+
+.ds-tag:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ds-color-focus-ring, #16610E);
+}

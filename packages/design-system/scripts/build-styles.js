@@ -62,6 +62,10 @@ const COMPONENT_CSS_ORDER = [
   'Statistic/Statistic.css',
   'List/List.css',
   'Timeline/Timeline.css',
+  'Avatar/Avatar.css',
+  'Tag/Tag.css',
+  'Segmented/Segmented.css',
+  'InputNumber/InputNumber.css',
   // Tier 5G: Iconography
   'Icon/Icon.css',
 ];

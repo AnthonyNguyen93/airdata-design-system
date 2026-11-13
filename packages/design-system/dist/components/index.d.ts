@@ -62,4 +62,12 @@ export { List, ListItem, ListItemMeta } from './List';
 export type { ListProps, ListItemProps, ListItemMetaProps, ListSize, } from './List';
 export { Timeline, TimelineItem } from './Timeline';
 export type { TimelineProps, TimelineItemProps, TimelineItemType, TimelineMode, TimelineItemStatus, } from './Timeline';
+export { Avatar } from './Avatar';
+export type { AvatarProps, AvatarSize, AvatarShape, AvatarType, AvatarBadge, } from './Avatar';
+export { Tag } from './Tag';
+export type { TagProps, TagColor, } from './Tag';
+export { Segmented } from './Segmented';
+export type { SegmentedProps, SegmentedSize, SegmentedValue, SegmentedOption, SegmentedOptionObject, } from './Segmented';
+export { InputNumber } from './InputNumber';
+export type { InputNumberProps, InputNumberSize, } from './InputNumber';
 //# sourceMappingURL=index.d.ts.map

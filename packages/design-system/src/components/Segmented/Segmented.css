@@ -1,0 +1,142 @@
+/**
+ * Airdata Design System — Segmented Component Styles
+ * Conforms to Figma 4085:11074 native audit specification.
+ * 24 variants (3 sizes x 2 icon states x 4 states).
+ */
+
+.ds-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: var(--air-radius-xs, 2px);
+  background-color: rgba(0, 0, 0, 0.06);
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  user-select: none;
+  vertical-align: middle;
+  gap: 2px;
+}
+
+.ds-segmented--block {
+  display: flex;
+  width: 100%;
+}
+
+/* Sizes */
+.ds-segmented--small {
+  height: 26px;
+  font-size: 12px;
+}
+
+.ds-segmented--small .ds-segmented__item {
+  padding: 0 8px;
+}
+
+.ds-segmented--small .ds-segmented__item-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-segmented--medium {
+  height: 32px;
+  font-size: 14px;
+}
+
+.ds-segmented--medium .ds-segmented__item {
+  padding: 0 12px;
+}
+
+.ds-segmented--medium .ds-segmented__item-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ds-segmented--large {
+  height: 40px;
+  font-size: 16px;
+}
+
+.ds-segmented--large .ds-segmented__item {
+  padding: 0 16px;
+}
+
+.ds-segmented--large .ds-segmented__item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Disabled Whole Group */
+.ds-segmented--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Segmented Item Button */
+.ds-segmented__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--air-radius-xs, 2px);
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.ds-segmented--block .ds-segmented__item {
+  flex: 1;
+}
+
+.ds-segmented__item:hover:not(.ds-segmented__item--selected):not(.ds-segmented__item--disabled) {
+  color: #0F172A;
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* Selected State */
+.ds-segmented__item--selected {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Focus Visible */
+.ds-segmented__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ds-color-focus-ring, #16610E);
+  z-index: 2;
+}
+
+/* Disabled Single Item */
+.ds-segmented__item--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Child Elements */
+.ds-segmented__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  line-height: 0;
+}
+
+.ds-segmented__item-label {
+  display: inline-block;
+  line-height: 1;
+}

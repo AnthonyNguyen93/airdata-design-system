@@ -190,21 +190,52 @@ Testing Timeline component modes, stem lines, and non-color status indicators...
   [PASS] Timeline stem line termination and accessible status badges verified
   [PASS] Timeline alternate mode alternating left and right items verified
   [PASS] Timeline mode right with warning and failed accessible text badges verified
+Testing Avatar Component (Figma 4085:9910, 6 variants)...
+  [PASS] All Avatar variants found in showcase
+  [PASS] Avatar sizes (small 24px, medium 32px, large 40px, custom 64px) verified
+  [PASS] Avatar shapes (circle/square) and Vietnamese initials extraction (NA) verified
+  [PASS] Avatar badges (dot, numeric count, 99+ overflow) verified
+  [PASS] Avatar automatic fallback to initials FB on image load error verified
+Testing Tag Component (Figma 4085:11581, 24 variants)...
+  [PASS] All 6 Tag color ramps found in showcase
+  [PASS] Tag 6 exact colors (magenta, volcano, red, orange, gold, lime) verified
+  [PASS] Closable Tag with accessible close button verified
+  [PASS] Tag dismissal via mouse click verified
+  [PASS] Tag dismissal via keyboard Enter and counter update verified
+Testing Segmented Component (Figma 4085:11074, 24 variants)...
+  [PASS] Segmented semantic radiogroup and radio roles verified
+  [PASS] Segmented sizes (small 26px, medium 32px, large 40px) verified
+  [PASS] Segmented disabled individual item and disabled group verified
+  [PASS] Segmented external controlled value sync to "Quý" verified
+  [PASS] Segmented option click updates value and fires callback (count = 1)
+  [PASS] Segmented suppresses callback when selecting already-selected option
+Testing InputNumber Component (Figma 4085:10587, 24 variants)...
+  [PASS] InputNumber sizes (24px, 32px, 40px) and prefix/suffix/addonBefore/addonAfter verified
+  [PASS] InputNumber step 0.1 precision calculation verified (1.5 + 0.1 = 1.6, zero floating point accumulation error)
+  [PASS] InputNumber preserves zero value (0) without collapsing
+  [PASS] InputNumber handles negative value (-15) cleanly
+  [PASS] InputNumber supports empty/null value
+  [PASS] InputNumber permits temporary "-" typing state without breaking typing or throwing NaN
+  [PASS] InputNumber commits and clamps value on blur (-25)
 Testing Narrow Container (340px) bounding box overflow and text wrapping...
-  [PASS] All 4 components found in 340px narrow container test box
+  [PASS] All 8 components found in 340px narrow container test box
   [PASS] Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Timeline (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Avatar (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Tag (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Segmented (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow InputNumber (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
 Capturing Library Showcase screenshot @ 1440px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (402.0 KB)
-  [PASS] Library Showcase @ 1440px captured (402.0 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (549.3 KB)
+  [PASS] Library Showcase @ 1440px captured (549.3 KB)
 Capturing Library Showcase screenshot @ 1024px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (389.5 KB)
-  [PASS] Library Showcase @ 1024px captured (389.5 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (565.9 KB)
+  [PASS] Library Showcase @ 1024px captured (565.9 KB)
 
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 133/133 tests successful (100%)
+ VERIFICATION PASSED: 160/160 tests successful (100%)
 ===============================================================

@@ -309,5 +309,37 @@ export type {
   TimelineItemStatus,
 } from './Timeline';
 
+// Input & Controls Expansion v1 Components
+export { Avatar } from './Avatar';
+export type {
+  AvatarProps,
+  AvatarSize,
+  AvatarShape,
+  AvatarType,
+  AvatarBadge,
+} from './Avatar';
+
+export { Tag } from './Tag';
+export type {
+  TagProps,
+  TagColor,
+} from './Tag';
+
+export { Segmented } from './Segmented';
+export type {
+  SegmentedProps,
+  SegmentedSize,
+  SegmentedValue,
+  SegmentedOption,
+  SegmentedOptionObject,
+} from './Segmented';
+
+export { InputNumber } from './InputNumber';
+export type {
+  InputNumberProps,
+  InputNumberSize,
+} from './InputNumber';
+
+
 
 

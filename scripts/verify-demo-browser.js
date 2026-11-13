@@ -1360,7 +1360,400 @@ async function runVerification() {
     `);
     assert(timelineRight && timelineRight.hasRight && timelineRight.hasWarningBadge && timelineRight.hasFailedBadge, 'Timeline mode right with warning and failed accessible text badges verified');
 
-    // 4.9 Narrow Container 340px Overflow and Wrapping Verification
+    // 4.9 Avatar Verification
+    console.log('Testing Avatar Component (Figma 4085:9910, 6 variants)...');
+    const avatarChecks = await client.evaluate(`
+      (() => {
+        const sm = document.getElementById('avatar-size-sm');
+        const md = document.getElementById('avatar-size-md');
+        const lg = document.getElementById('avatar-size-lg');
+        const custom = document.getElementById('avatar-size-custom');
+        const square = document.getElementById('avatar-shape-square-md');
+        const vn1 = document.getElementById('avatar-vn-1');
+        const dot = document.getElementById('avatar-badge-dot');
+        const numSm = document.getElementById('avatar-badge-num-small');
+        const num99 = document.getElementById('avatar-badge-num-overflow');
+
+        if (!sm || !md || !lg || !custom || !square || !vn1 || !dot || !numSm || !num99) {
+          return { foundAll: false };
+        }
+
+        const smRect = sm.getBoundingClientRect();
+        const mdRect = md.getBoundingClientRect();
+        const lgRect = lg.getBoundingClientRect();
+        const customRect = custom.getBoundingClientRect();
+
+        return {
+          foundAll: true,
+          smWidth: Math.round(smRect.width),
+          smHeight: Math.round(smRect.height),
+          mdWidth: Math.round(mdRect.width),
+          mdHeight: Math.round(mdRect.height),
+          lgWidth: Math.round(lgRect.width),
+          lgHeight: Math.round(lgRect.height),
+          customWidth: Math.round(customRect.width),
+          customHeight: Math.round(customRect.height),
+          hasCircle: md.classList.contains('ds-avatar--circle'),
+          hasSquare: square.classList.contains('ds-avatar--square'),
+          vn1Initials: vn1.querySelector('.ds-avatar__text')?.innerText.trim(),
+          hasTextClass: vn1.classList.contains('ds-avatar--text'),
+          hasDotBadge: dot.parentElement?.querySelector('.ds-avatar__badge-dot') !== null,
+          numSmText: numSm.parentElement?.querySelector('.ds-avatar__badge-numeric')?.innerText.trim(),
+          num99Text: num99.parentElement?.querySelector('.ds-avatar__badge-numeric')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(avatarChecks && avatarChecks.foundAll, 'All Avatar variants found in showcase');
+    assert(
+      avatarChecks &&
+      avatarChecks.smWidth === 24 && avatarChecks.smHeight === 24 &&
+      avatarChecks.mdWidth === 32 && avatarChecks.mdHeight === 32 &&
+      avatarChecks.lgWidth === 40 && avatarChecks.lgHeight === 40 &&
+      avatarChecks.customWidth === 64 && avatarChecks.customHeight === 64,
+      'Avatar sizes (small 24px, medium 32px, large 40px, custom 64px) verified'
+    );
+    assert(
+      avatarChecks &&
+      avatarChecks.hasCircle && avatarChecks.hasSquare &&
+      avatarChecks.vn1Initials === 'NA' && avatarChecks.hasTextClass,
+      'Avatar shapes (circle/square) and Vietnamese initials extraction (NA) verified'
+    );
+    assert(
+      avatarChecks &&
+      avatarChecks.hasDotBadge && avatarChecks.numSmText === '5' && avatarChecks.num99Text === '99+',
+      'Avatar badges (dot, numeric count, 99+ overflow) verified'
+    );
+
+    // Test Avatar image fallback
+    await client.evaluate(`document.getElementById('btn-trigger-avatar-error')?.click()`);
+    await sleep(250);
+    const avatarFallback = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('avatar-image-fallback');
+        if (!el) return null;
+        return {
+          hasInitials: el.querySelector('.ds-avatar__text')?.innerText.trim() === 'FB',
+          hasImg: el.querySelector('img') !== null,
+        };
+      })()
+    `);
+    assert(avatarFallback && avatarFallback.hasInitials, 'Avatar automatic fallback to initials FB on image load error verified');
+
+    // 4.10 Tag Verification
+    console.log('Testing Tag Component (Figma 4085:11581, 24 variants)...');
+    const tagColorChecks = await client.evaluate(`
+      (() => {
+        const colors = ['magenta', 'volcano', 'red', 'orange', 'gold', 'lime'];
+        const results = {};
+        for (const c of colors) {
+          const el = document.getElementById('tag-' + c);
+          if (!el) return null;
+          results[c] = {
+            hasColorClass: el.classList.contains('ds-tag--' + c),
+          };
+        }
+        return results;
+      })()
+    `);
+    assert(tagColorChecks !== null, 'All 6 Tag color ramps found in showcase');
+    assert(
+      tagColorChecks &&
+      tagColorChecks.magenta.hasColorClass &&
+      tagColorChecks.volcano.hasColorClass &&
+      tagColorChecks.red.hasColorClass &&
+      tagColorChecks.orange.hasColorClass &&
+      tagColorChecks.gold.hasColorClass &&
+      tagColorChecks.lime.hasColorClass,
+      'Tag 6 exact colors (magenta, volcano, red, orange, gold, lime) verified'
+    );
+
+    // Test Tag closable & keyboard dismissal
+    const tagClosableCheck = await client.evaluate(`
+      (() => {
+        const tag = document.getElementById('tag-closable-interactive');
+        const closeBtn = tag?.querySelector('.ds-tag__close');
+        return {
+          foundTag: tag !== null,
+          hasAriaLabel: closeBtn?.getAttribute('aria-label') === 'Đóng thẻ chuyến bay đêm',
+        };
+      })()
+    `);
+    assert(tagClosableCheck && tagClosableCheck.foundTag && tagClosableCheck.hasAriaLabel, 'Closable Tag with accessible close button verified');
+
+    // Click close button
+    await client.evaluate(`document.querySelector('#tag-closable-interactive .ds-tag__close')?.click()`);
+    await sleep(150);
+    const tagClosed1 = await client.evaluate(`
+      (() => {
+        return {
+          tagIsGone: document.getElementById('tag-closable-interactive') === null,
+          count: document.getElementById('tag-close-counter')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(tagClosed1 && tagClosed1.tagIsGone && tagClosed1.count.includes('1'), 'Tag dismissal via mouse click verified');
+
+    // Restore tag and dismiss via keyboard Enter
+    await client.evaluate(`document.getElementById('btn-reset-tags')?.click()`);
+    await sleep(150);
+    await client.evaluate(`
+      (() => {
+        const closeBtn = document.querySelector('#tag-closable-interactive .ds-tag__close');
+        if (closeBtn) {
+          closeBtn.focus();
+          const evt = new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true });
+          closeBtn.dispatchEvent(evt);
+        }
+      })()
+    `);
+    await sleep(150);
+    const tagClosed2 = await client.evaluate(`
+      (() => {
+        return {
+          tagIsGone: document.getElementById('tag-closable-interactive') === null,
+          count: document.getElementById('tag-close-counter')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(tagClosed2 && tagClosed2.tagIsGone && tagClosed2.count.includes('2'), 'Tag dismissal via keyboard Enter and counter update verified');
+
+    // 4.11 Segmented Verification
+    console.log('Testing Segmented Component (Figma 4085:11074, 24 variants)...');
+    const segmentedStructure = await client.evaluate(`
+      (() => {
+        const el = document.getElementById('segmented-size-md');
+        if (!el) return null;
+        const items = el.querySelectorAll('.ds-segmented__item');
+        return {
+          hasRadiogroupRole: el.getAttribute('role') === 'radiogroup',
+          itemsCount: items.length,
+          allRadioRoles: Array.from(items).every(i => i.getAttribute('role') === 'radio'),
+          hasChecked: Array.from(items).some(i => i.getAttribute('aria-checked') === 'true'),
+        };
+      })()
+    `);
+    assert(segmentedStructure && segmentedStructure.hasRadiogroupRole && segmentedStructure.allRadioRoles && segmentedStructure.hasChecked, 'Segmented semantic radiogroup and radio roles verified');
+
+    const segmentedSizes = await client.evaluate(`
+      (() => {
+        const sm = document.getElementById('segmented-size-sm');
+        const md = document.getElementById('segmented-size-md');
+        const lg = document.getElementById('segmented-size-lg');
+        if (!sm || !md || !lg) return null;
+        return {
+          smHeight: Math.round(sm.getBoundingClientRect().height),
+          mdHeight: Math.round(md.getBoundingClientRect().height),
+          lgHeight: Math.round(lg.getBoundingClientRect().height),
+        };
+      })()
+    `);
+    assert(segmentedSizes && segmentedSizes.smHeight === 26 && segmentedSizes.mdHeight === 32 && segmentedSizes.lgHeight === 40, 'Segmented sizes (small 26px, medium 32px, large 40px) verified');
+
+    // Test Segmented disabled option & group
+    const segmentedDisabled = await client.evaluate(`
+      (() => {
+        const optDisabled = document.getElementById('segmented-option-disabled');
+        const grpDisabled = document.getElementById('segmented-group-disabled');
+        if (!optDisabled || !grpDisabled) return null;
+        const disabledItem = optDisabled.querySelector('.ds-segmented__item--disabled');
+        return {
+          hasDisabledItem: disabledItem !== null && disabledItem.disabled === true,
+          groupDisabled: grpDisabled.getAttribute('aria-disabled') === 'true',
+        };
+      })()
+    `);
+    assert(segmentedDisabled && segmentedDisabled.hasDisabledItem && segmentedDisabled.groupDisabled, 'Segmented disabled individual item and disabled group verified');
+
+    // Test Controlled Segmented & callback suppression when unchanged
+    await client.evaluate(`document.getElementById('btn-set-segmented-quy')?.click()`);
+    await sleep(150);
+    const segControlled1 = await client.evaluate(`
+      (() => {
+        return {
+          valText: document.getElementById('segmented-current-value')?.innerText.trim(),
+          countText: document.getElementById('segmented-callback-count')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(segControlled1 && segControlled1.valText === 'Quý', 'Segmented external controlled value sync to "Quý" verified');
+
+    // Click "Tháng" in segmented-controlled
+    await client.evaluate(`
+      (() => {
+        const items = document.querySelectorAll('#segmented-controlled .ds-segmented__item');
+        const thangBtn = Array.from(items).find(i => i.innerText.trim() === 'Tháng');
+        thangBtn?.click();
+      })()
+    `);
+    await sleep(150);
+    const segControlled2 = await client.evaluate(`
+      (() => {
+        return {
+          valText: document.getElementById('segmented-current-value')?.innerText.trim(),
+          countText: document.getElementById('segmented-callback-count')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(segControlled2 && segControlled2.valText === 'Tháng' && segControlled2.countText === '1', 'Segmented option click updates value and fires callback (count = 1)');
+
+    // Click "Tháng" AGAIN -> callback count must STAY 1
+    await client.evaluate(`
+      (() => {
+        const items = document.querySelectorAll('#segmented-controlled .ds-segmented__item');
+        const thangBtn = Array.from(items).find(i => i.innerText.trim() === 'Tháng');
+        thangBtn?.click();
+      })()
+    `);
+    await sleep(150);
+    const segControlled3 = await client.evaluate(`
+      (() => {
+        return {
+          valText: document.getElementById('segmented-current-value')?.innerText.trim(),
+          countText: document.getElementById('segmented-callback-count')?.innerText.trim(),
+        };
+      })()
+    `);
+    assert(segControlled3 && segControlled3.valText === 'Tháng' && segControlled3.countText === '1', 'Segmented suppresses callback when selecting already-selected option');
+
+    // 4.12 InputNumber Verification
+    console.log('Testing InputNumber Component (Figma 4085:10587, 24 variants)...');
+    const inputNumberSizes = await client.evaluate(`
+      (() => {
+        const smInput = document.getElementById('input-number-size-sm');
+        const mdInput = document.getElementById('input-number-size-md');
+        const lgInput = document.getElementById('input-number-size-lg');
+        if (!smInput || !mdInput || !lgInput) return null;
+
+        const sm = smInput.closest('.ds-input-number');
+        const md = mdInput.closest('.ds-input-number');
+        const lg = lgInput.closest('.ds-input-number');
+        const lgWrap = lgInput.closest('.ds-input-number-wrapper') || lg;
+
+        return {
+          smHeight: Math.round(sm.getBoundingClientRect().height),
+          mdHeight: Math.round(md.getBoundingClientRect().height),
+          lgHeight: Math.round(lg.getBoundingClientRect().height),
+          smSuffix: sm.querySelector('.ds-input-number__suffix')?.innerText.trim() === 'vé',
+          mdPrefix: md.querySelector('.ds-input-number__prefix')?.innerText.trim() === '₫',
+          lgAddonBefore: lgWrap.querySelector('.ds-input-number__addon--before')?.innerText.trim() === '+',
+          lgAddonAfter: lgWrap.querySelector('.ds-input-number__addon--after')?.innerText.trim() === 'VND',
+        };
+      })()
+    `);
+    assert(
+      inputNumberSizes &&
+      inputNumberSizes.smHeight === 24 && inputNumberSizes.mdHeight === 32 && inputNumberSizes.lgHeight === 40 &&
+      inputNumberSizes.smSuffix && inputNumberSizes.mdPrefix && inputNumberSizes.lgAddonBefore && inputNumberSizes.lgAddonAfter,
+      'InputNumber sizes (24px, 32px, 40px) and prefix/suffix/addonBefore/addonAfter verified'
+    );
+
+    // Test decimal step precision (no floating point drift)
+    await client.evaluate(`
+      (() => {
+        const stepInput = document.getElementById('input-number-decimal-step');
+        const stepEl = stepInput?.closest('.ds-input-number');
+        const upBtn = stepEl?.querySelector('.ds-input-number__handler-up');
+        upBtn?.click();
+      })()
+    `);
+    await sleep(150);
+    const decimalStepCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-decimal-step');
+        return input?.value;
+      })()
+    `);
+    assert(decimalStepCheck === '1.6', 'InputNumber step 0.1 precision calculation verified (1.5 + 0.1 = 1.6, zero floating point accumulation error)');
+
+    // Test controlled value setting: 0, negative (-15), null
+    await client.evaluate(`document.getElementById('btn-set-num-zero')?.click()`);
+    await sleep(150);
+    const numZeroCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        const display = document.getElementById('input-number-display-val')?.innerText.trim();
+        return { inputVal: input?.value, displayVal: display };
+      })()
+    `);
+    assert(numZeroCheck && numZeroCheck.inputVal === '0' && numZeroCheck.displayVal === '0', 'InputNumber preserves zero value (0) without collapsing');
+
+    await client.evaluate(`document.getElementById('btn-set-num-neg')?.click()`);
+    await sleep(150);
+    const numNegCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        const display = document.getElementById('input-number-display-val')?.innerText.trim();
+        return { inputVal: input?.value, displayVal: display };
+      })()
+    `);
+    assert(numNegCheck && numNegCheck.inputVal === '-15' && numNegCheck.displayVal === '-15', 'InputNumber handles negative value (-15) cleanly');
+
+    await client.evaluate(`document.getElementById('btn-set-num-null')?.click()`);
+    await sleep(150);
+    const numNullCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        const display = document.getElementById('input-number-display-val')?.innerText.trim();
+        return { inputVal: input?.value, displayVal: display };
+      })()
+    `);
+    assert(numNullCheck && numNullCheck.inputVal === '' && numNullCheck.displayVal === '(rỗng/null)', 'InputNumber supports empty/null value');
+
+    // Test temporary typing state and blur commit
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        if (input) {
+          input.focus();
+          // Simulate typing "-" temporary state
+          const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (nativeSetter) {
+            nativeSetter.call(input, '-');
+          } else {
+            input.value = '-';
+          }
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      })()
+    `);
+    await sleep(100);
+    const tempNegativeCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        return input?.value;
+      })()
+    `);
+    assert(tempNegativeCheck === '-', 'InputNumber permits temporary "-" typing state without breaking typing or throwing NaN');
+
+    // Finish typing "-25" and trigger blur
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        if (input) {
+          const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+          if (nativeSetter) {
+            nativeSetter.call(input, '-25');
+          } else {
+            input.value = '-25';
+          }
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+          input.blur();
+        }
+      })()
+    `);
+    await sleep(150);
+    const blurCommitCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('input-number-controlled');
+        const display = document.getElementById('input-number-display-val')?.innerText.trim();
+        return { inputVal: input?.value, displayVal: display };
+      })()
+    `);
+    assert(blurCommitCheck && blurCommitCheck.inputVal === '-25' && blurCommitCheck.displayVal === '-25', 'InputNumber commits and clamps value on blur (-25)');
+
+    // 4.13 Narrow Container 340px Overflow and Wrapping Verification
     console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping...');
     const narrowBoundingChecks = await client.evaluate(`
       (() => {
@@ -1369,8 +1762,12 @@ async function runVerification() {
         const stat = document.getElementById('stat-in-narrow-box');
         const list = document.getElementById('list-in-narrow-box');
         const timeline = document.getElementById('timeline-in-narrow-box');
+        const avatar = document.getElementById('narrow-avatar-box');
+        const tag = document.getElementById('narrow-tag-box');
+        const segmented = document.getElementById('narrow-segmented-box');
+        const inputnumber = document.getElementById('narrow-inputnumber-box');
 
-        if (!box || !desc || !stat || !list || !timeline) {
+        if (!box || !desc || !stat || !list || !timeline || !avatar || !tag || !segmented || !inputnumber) {
           return { foundAll: false };
         }
 
@@ -1381,18 +1778,26 @@ async function runVerification() {
           statNoOverflow: stat.scrollWidth <= stat.clientWidth + 1,
           listNoOverflow: list.scrollWidth <= list.clientWidth + 1,
           timelineNoOverflow: timeline.scrollWidth <= timeline.clientWidth + 1,
+          avatarNoOverflow: avatar.scrollWidth <= avatar.clientWidth + 1,
+          tagNoOverflow: tag.scrollWidth <= tag.clientWidth + 1,
+          segmentedNoOverflow: segmented.scrollWidth <= segmented.clientWidth + 1,
+          inputnumberNoOverflow: inputnumber.scrollWidth <= inputnumber.clientWidth + 1,
         };
       })()
     `);
-    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 4 components found in 340px narrow container test box');
+    assert(narrowBoundingChecks && narrowBoundingChecks.foundAll, 'All 8 components found in 340px narrow container test box');
     assert(narrowBoundingChecks.descNoOverflow, 'Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.statNoOverflow, 'Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.listNoOverflow, 'Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
     assert(narrowBoundingChecks.timelineNoOverflow, 'Narrow Timeline (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.avatarNoOverflow, 'Narrow Avatar (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.tagNoOverflow, 'Narrow Tag (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.segmentedNoOverflow, 'Narrow Segmented (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
+    assert(narrowBoundingChecks.inputnumberNoOverflow, 'Narrow InputNumber (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)');
 
-    // 4.10 Capture Library Showcase Screenshots
+    // 4.14 Capture Library Showcase Screenshots
     console.log('Capturing Library Showcase screenshot @ 1440px...');
-    await client.setViewport(1440, 3600);
+    await client.setViewport(1440, 5600);
     await sleep(600);
     const pShowcase1440 = path.join(SCREENSHOTS_DIR, 'library-showcase-1440.png');
     await client.captureScreenshot(pShowcase1440);
@@ -1401,7 +1806,7 @@ async function runVerification() {
 
     console.log('Capturing Library Showcase screenshot @ 1024px...');
     await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=showcase&viewport=1024` });
-    await client.setViewport(1024, 4600);
+    await client.setViewport(1024, 6800);
     await sleep(800);
     const pShowcase1024 = path.join(SCREENSHOTS_DIR, 'library-showcase-1024.png');
     await client.captureScreenshot(pShowcase1024);

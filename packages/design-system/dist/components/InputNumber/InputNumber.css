@@ -1,0 +1,234 @@
+/**
+ * Airdata Design System — InputNumber Component Styles
+ * Conforms to Figma 4085:10587 native audit specification.
+ * 24 variants (Presets: size x prefix/suffix/addon x empty/value, 4 states).
+ */
+
+.ds-input-number-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  vertical-align: middle;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Addon Blocks (Outside Box) */
+.ds-input-number__addon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 11px;
+  background-color: #FAFAFA;
+  border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
+  color: #64748B;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ds-input-number__addon--before {
+  border-right: none;
+  border-top-left-radius: var(--air-radius-xs, 2px);
+  border-bottom-left-radius: var(--air-radius-xs, 2px);
+}
+
+.ds-input-number__addon--after {
+  border-left: none;
+  border-top-right-radius: var(--air-radius-xs, 2px);
+  border-bottom-right-radius: var(--air-radius-xs, 2px);
+}
+
+/* Input Main Container */
+.ds-input-number {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
+  border-radius: var(--air-radius-xs, 2px);
+  background-color: #FFFFFF;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.ds-input-number--has-addon-before {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.ds-input-number--has-addon-after {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Size Variants */
+.ds-input-number--small {
+  height: 24px;
+  font-size: 12px;
+}
+
+.ds-input-number--small .ds-input-number__addon {
+  height: 24px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.ds-input-number--medium {
+  height: 32px;
+  font-size: 14px;
+}
+
+.ds-input-number--medium .ds-input-number__addon {
+  height: 32px;
+  font-size: 14px;
+  padding: 0 11px;
+}
+
+.ds-input-number--large {
+  height: 40px;
+  font-size: 16px;
+}
+
+.ds-input-number--large .ds-input-number__addon {
+  height: 40px;
+  font-size: 16px;
+  padding: 0 12px;
+}
+
+/* States */
+.ds-input-number:hover:not(.ds-input-number--disabled) {
+  border-color: #16610E;
+}
+
+.ds-input-number--focused {
+  border-color: #16610E;
+  box-shadow: 0 0 0 2px rgba(22, 97, 14, 0.2);
+  z-index: 1;
+}
+
+.ds-input-number--disabled {
+  background-color: #F5F5F5;
+  border-color: #D9D9D9;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+/* Prefix & Suffix */
+.ds-input-number__prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 8px;
+  color: #64748B;
+  font-size: inherit;
+  line-height: 1;
+  user-select: none;
+}
+
+.ds-input-number__suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+  color: #64748B;
+  font-size: inherit;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Native Input */
+.ds-input-number__input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: left;
+}
+
+.ds-input-number--disabled .ds-input-number__input {
+  cursor: not-allowed;
+  color: #94A3B8;
+}
+
+/* Stepper Handler (Up / Down) */
+.ds-input-number__handler-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 22px;
+  height: 100%;
+  border-left: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  user-select: none;
+}
+
+/* Hiển thị stepper khi hover hoặc khi input đang focus */
+.ds-input-number:hover .ds-input-number__handler-wrap,
+.ds-input-number--focused .ds-input-number__handler-wrap {
+  opacity: 1;
+}
+
+.ds-input-number--disabled .ds-input-number__handler-wrap {
+  display: none;
+}
+
+.ds-input-number__handler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #FFFFFF;
+  color: #64748B;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+  outline: none;
+}
+
+.ds-input-number__handler svg {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.ds-input-number__handler-up {
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ds-input-number__handler:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  color: #16610E;
+}
+
+.ds-input-number__handler:active:not(:disabled) {
+  background-color: #EDF2F7;
+}
+
+.ds-input-number__handler:disabled {
+  color: #CBD5E1;
+  cursor: not-allowed;
+  background-color: #FAFAFA;
+}

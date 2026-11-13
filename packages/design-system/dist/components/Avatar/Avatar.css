@@ -1,0 +1,143 @@
+/**
+ * Airdata Design System — Avatar Component Styles
+ * Conforms to Figma 4085:9910 native audit specification.
+ * Zero raw paints modifications on Figma.
+ */
+
+.ds-avatar-wrapper {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.ds-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  text-align: center;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-weight: 500;
+  line-height: 1;
+  background-color: #BFBFBF;
+  color: #FFFFFF;
+  user-select: none;
+}
+
+/* Shapes */
+.ds-avatar--circle {
+  border-radius: 50%;
+}
+
+.ds-avatar--square {
+  border-radius: var(--air-radius-xs, 2px);
+}
+
+/* Size Variants */
+.ds-avatar--small {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.ds-avatar--small .ds-avatar__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-avatar--medium {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.ds-avatar--medium .ds-avatar__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ds-avatar--large {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+.ds-avatar--large .ds-avatar__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Text Variant Styling (Peach/Orange tone matching Figma 4085:9910 text variant) */
+.ds-avatar--text {
+  background-color: #FED8BF;
+  color: #FA541C;
+  font-weight: 600;
+}
+
+/* Child Elements */
+.ds-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ds-avatar__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.ds-avatar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  color: inherit;
+}
+
+/* Badges */
+.ds-avatar__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(30%, -30%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ds-avatar__badge-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FF4D4F;
+  box-shadow: 0 0 0 1.5px #FFFFFF;
+}
+
+.ds-avatar__badge-numeric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background-color: #FF4D4F;
+  color: #FFFFFF;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 0 0 1.5px #FFFFFF;
+  box-sizing: border-box;
+  white-space: nowrap;
+}

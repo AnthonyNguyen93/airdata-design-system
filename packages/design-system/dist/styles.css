@@ -6812,6 +6812,673 @@
   text-align: right;
 }
 
+/* --- Component: Avatar (Avatar/Avatar.css) --- */
+/**
+ * Airdata Design System — Avatar Component Styles
+ * Conforms to Figma 4085:9910 native audit specification.
+ * Zero raw paints modifications on Figma.
+ */
+
+.ds-avatar-wrapper {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.ds-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  text-align: center;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-weight: 500;
+  line-height: 1;
+  background-color: #BFBFBF;
+  color: #FFFFFF;
+  user-select: none;
+}
+
+/* Shapes */
+.ds-avatar--circle {
+  border-radius: 50%;
+}
+
+.ds-avatar--square {
+  border-radius: var(--air-radius-xs, 2px);
+}
+
+/* Size Variants */
+.ds-avatar--small {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.ds-avatar--small .ds-avatar__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-avatar--medium {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.ds-avatar--medium .ds-avatar__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ds-avatar--large {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+}
+
+.ds-avatar--large .ds-avatar__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Text Variant Styling (Peach/Orange tone matching Figma 4085:9910 text variant) */
+.ds-avatar--text {
+  background-color: #FED8BF;
+  color: #FA541C;
+  font-weight: 600;
+}
+
+/* Child Elements */
+.ds-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ds-avatar__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.ds-avatar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  color: inherit;
+}
+
+/* Badges */
+.ds-avatar__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(30%, -30%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ds-avatar__badge-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FF4D4F;
+  box-shadow: 0 0 0 1.5px #FFFFFF;
+}
+
+.ds-avatar__badge-numeric {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background-color: #FF4D4F;
+  color: #FFFFFF;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 0 0 1.5px #FFFFFF;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+/* --- Component: Tag (Tag/Tag.css) --- */
+/**
+ * Airdata Design System — Tag Component Styles
+ * Conforms to Figma 4085:11581 native audit specification.
+ * Exactly 6 color ramps: magenta, volcano, red, orange, gold, lime.
+ * 24 variants (6 colors x 2 icons x 2 states).
+ */
+
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 22px;
+  margin: 0;
+  padding: 1px 8px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--air-radius-xs, 2px);
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: all 0.15s ease-in-out;
+  gap: 4px;
+}
+
+/* Icons */
+.ds-tag__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  font-size: 12px;
+}
+
+.ds-tag__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-tag__content {
+  display: inline-block;
+  line-height: 20px;
+}
+
+/* Close Button */
+.ds-tag__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0 0 0 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 2px;
+  outline: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ds-tag__close svg {
+  width: 10px;
+  height: 10px;
+}
+
+.ds-tag__close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.ds-tag__close:focus-visible {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px currentColor;
+}
+
+/* Disabled State */
+.ds-tag--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ds-tag--disabled .ds-tag__close {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* 6 Exact Color Ramps from Figma 4085:11581 */
+.ds-tag--magenta {
+  background-color: #FFF0F6;
+  border-color: #FFADD2;
+  color: #EB2F96;
+}
+
+.ds-tag--volcano {
+  background-color: #FFF2E8;
+  border-color: #FFBB96;
+  color: #FA541C;
+}
+
+.ds-tag--red {
+  background-color: #FFF1F0;
+  border-color: #FFA39E;
+  color: #F5222D;
+}
+
+.ds-tag--orange {
+  background-color: #FFF7E6;
+  border-color: #FFD591;
+  color: #FA8C16;
+}
+
+.ds-tag--gold {
+  background-color: #FFFBE6;
+  border-color: #FFE58F;
+  color: #FAAD14;
+}
+
+.ds-tag--lime {
+  background-color: #FCFFE6;
+  border-color: #EAFF8F;
+  color: #A0D911;
+}
+
+/* Hover and Focus States */
+.ds-tag:not(.ds-tag--disabled):hover {
+  opacity: 0.88;
+}
+
+.ds-tag:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ds-color-focus-ring, #16610E);
+}
+
+/* --- Component: Segmented (Segmented/Segmented.css) --- */
+/**
+ * Airdata Design System — Segmented Component Styles
+ * Conforms to Figma 4085:11074 native audit specification.
+ * 24 variants (3 sizes x 2 icon states x 4 states).
+ */
+
+.ds-segmented {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: var(--air-radius-xs, 2px);
+  background-color: rgba(0, 0, 0, 0.06);
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  user-select: none;
+  vertical-align: middle;
+  gap: 2px;
+}
+
+.ds-segmented--block {
+  display: flex;
+  width: 100%;
+}
+
+/* Sizes */
+.ds-segmented--small {
+  height: 26px;
+  font-size: 12px;
+}
+
+.ds-segmented--small .ds-segmented__item {
+  padding: 0 8px;
+}
+
+.ds-segmented--small .ds-segmented__item-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.ds-segmented--medium {
+  height: 32px;
+  font-size: 14px;
+}
+
+.ds-segmented--medium .ds-segmented__item {
+  padding: 0 12px;
+}
+
+.ds-segmented--medium .ds-segmented__item-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ds-segmented--large {
+  height: 40px;
+  font-size: 16px;
+}
+
+.ds-segmented--large .ds-segmented__item {
+  padding: 0 16px;
+}
+
+.ds-segmented--large .ds-segmented__item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Disabled Whole Group */
+.ds-segmented--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Segmented Item Button */
+.ds-segmented__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--air-radius-xs, 2px);
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+  outline: none;
+}
+
+.ds-segmented--block .ds-segmented__item {
+  flex: 1;
+}
+
+.ds-segmented__item:hover:not(.ds-segmented__item--selected):not(.ds-segmented__item--disabled) {
+  color: #0F172A;
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+/* Selected State */
+.ds-segmented__item--selected {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Focus Visible */
+.ds-segmented__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ds-color-focus-ring, #16610E);
+  z-index: 2;
+}
+
+/* Disabled Single Item */
+.ds-segmented__item--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Child Elements */
+.ds-segmented__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  line-height: 0;
+}
+
+.ds-segmented__item-label {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* --- Component: InputNumber (InputNumber/InputNumber.css) --- */
+/**
+ * Airdata Design System — InputNumber Component Styles
+ * Conforms to Figma 4085:10587 native audit specification.
+ * 24 variants (Presets: size x prefix/suffix/addon x empty/value, 4 states).
+ */
+
+.ds-input-number-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  vertical-align: middle;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Addon Blocks (Outside Box) */
+.ds-input-number__addon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 11px;
+  background-color: #FAFAFA;
+  border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
+  color: #64748B;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ds-input-number__addon--before {
+  border-right: none;
+  border-top-left-radius: var(--air-radius-xs, 2px);
+  border-bottom-left-radius: var(--air-radius-xs, 2px);
+}
+
+.ds-input-number__addon--after {
+  border-left: none;
+  border-top-right-radius: var(--air-radius-xs, 2px);
+  border-bottom-right-radius: var(--air-radius-xs, 2px);
+}
+
+/* Input Main Container */
+.ds-input-number {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
+  border-radius: var(--air-radius-xs, 2px);
+  background-color: #FFFFFF;
+  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.ds-input-number--has-addon-before {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.ds-input-number--has-addon-after {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Size Variants */
+.ds-input-number--small {
+  height: 24px;
+  font-size: 12px;
+}
+
+.ds-input-number--small .ds-input-number__addon {
+  height: 24px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+.ds-input-number--medium {
+  height: 32px;
+  font-size: 14px;
+}
+
+.ds-input-number--medium .ds-input-number__addon {
+  height: 32px;
+  font-size: 14px;
+  padding: 0 11px;
+}
+
+.ds-input-number--large {
+  height: 40px;
+  font-size: 16px;
+}
+
+.ds-input-number--large .ds-input-number__addon {
+  height: 40px;
+  font-size: 16px;
+  padding: 0 12px;
+}
+
+/* States */
+.ds-input-number:hover:not(.ds-input-number--disabled) {
+  border-color: #16610E;
+}
+
+.ds-input-number--focused {
+  border-color: #16610E;
+  box-shadow: 0 0 0 2px rgba(22, 97, 14, 0.2);
+  z-index: 1;
+}
+
+.ds-input-number--disabled {
+  background-color: #F5F5F5;
+  border-color: #D9D9D9;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+/* Prefix & Suffix */
+.ds-input-number__prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 8px;
+  color: #64748B;
+  font-size: inherit;
+  line-height: 1;
+  user-select: none;
+}
+
+.ds-input-number__suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 8px;
+  color: #64748B;
+  font-size: inherit;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Native Input */
+.ds-input-number__input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: left;
+}
+
+.ds-input-number--disabled .ds-input-number__input {
+  cursor: not-allowed;
+  color: #94A3B8;
+}
+
+/* Stepper Handler (Up / Down) */
+.ds-input-number__handler-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 22px;
+  height: 100%;
+  border-left: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  user-select: none;
+}
+
+/* Hiển thị stepper khi hover hoặc khi input đang focus */
+.ds-input-number:hover .ds-input-number__handler-wrap,
+.ds-input-number--focused .ds-input-number__handler-wrap {
+  opacity: 1;
+}
+
+.ds-input-number--disabled .ds-input-number__handler-wrap {
+  display: none;
+}
+
+.ds-input-number__handler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: #FFFFFF;
+  color: #64748B;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+  outline: none;
+}
+
+.ds-input-number__handler svg {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.ds-input-number__handler-up {
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.ds-input-number__handler:hover:not(:disabled) {
+  background-color: #F8FAFC;
+  color: #16610E;
+}
+
+.ds-input-number__handler:active:not(:disabled) {
+  background-color: #EDF2F7;
+}
+
+.ds-input-number__handler:disabled {
+  color: #CBD5E1;
+  cursor: not-allowed;
+  background-color: #FAFAFA;
+}
+
 /* --- Component: Icon (Icon/Icon.css) --- */
 /**
  * Airdata Design System — Icon Component Styles

@@ -8,6 +8,10 @@ import {
   Statistic,
   List,
   Timeline,
+  Avatar,
+  Tag,
+  Segmented,
+  InputNumber,
   Button,
   Badge,
 } from '@airdata/design-system';
@@ -15,6 +19,24 @@ import {
 export function LibraryShowcase() {
   const [skeletonLoading, setSkeletonLoading] = React.useState<boolean>(true);
   const [narrowContainer, setNarrowContainer] = React.useState<boolean>(false);
+
+  // State cho kiểm thử tương tác InputNumber
+  const [inputNumVal, setInputNumVal] = React.useState<number | null>(3);
+  const [inputNumChanges, setInputNumChanges] = React.useState<number>(0);
+
+  // State cho kiểm thử tương tác Segmented
+  const [segmentedVal, setSegmentedVal] = React.useState<string | number>('Ngày');
+  const [segmentedChanges, setSegmentedChanges] = React.useState<number>(0);
+
+  // State cho kiểm thử Tag closable
+  const [closableTagVisible, setClosableTagVisible] = React.useState<boolean>(true);
+  const [tagCloseCount, setTagCloseCount] = React.useState<number>(0);
+
+  // State cho kiểm thử Avatar image fallback
+  const [avatarImgSrc, setAvatarImgSrc] = React.useState<string>(
+    'https://invalid-domain-error-probe.test/broken-avatar.png'
+  );
+  const [avatarFallbackTriggered, setAvatarFallbackTriggered] = React.useState<boolean>(false);
 
   return (
     <div
@@ -43,17 +65,17 @@ export function LibraryShowcase() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
               <h1 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: '#0F172A' }}>
-                Thư viện Thành phần Nền tảng & Trình diễn Dữ liệu (Expansion v1)
+                Thư viện Thành phần Nền tảng, Trình diễn & Điều khiển (Expansion v1)
               </h1>
               <Badge variant="brand" appearance="subtle" size="sm">
-                8 Components Đã Hoàn Thiện
+                12 Components Đã Hoàn Thiện
               </Badge>
             </div>
             <p style={{ margin: 0, fontSize: '14px', color: '#64748B', maxWidth: '850px', lineHeight: 1.5 }}>
-              Trình diễn 8 component mở rộng theo đặc tả Figma native audit: <strong>Card</strong> (4085:10005),{' '}
-              <strong>Divider</strong> (4085:10431), <strong>Empty</strong> (4085:10475), <strong>Skeleton</strong> (4085:11101),{' '}
-              <strong>Descriptions</strong> (4085:10398), <strong>Statistic</strong> (4085:11309), <strong>List</strong> (4085:10729),{' '}
-              và <strong>Timeline</strong> (4085:11680). Hỗ trợ đầy đủ tiếng Việt, xử lý nội dung dài, các biến thể kích thước và container hẹp (340px).
+              Trình diễn 12 component mở rộng theo đặc tả Figma native audit: <strong>Card</strong>, <strong>Divider</strong>,{' '}
+              <strong>Empty</strong>, <strong>Skeleton</strong>, <strong>Descriptions</strong>, <strong>Statistic</strong>,{' '}
+              <strong>List</strong>, <strong>Timeline</strong>, <strong>Avatar</strong> (4085:9910), <strong>Tag</strong> (4085:11581),{' '}
+              <strong>Segmented</strong> (4085:11074) và <strong>InputNumber</strong> (4085:10587). Hỗ trợ tiếng Việt, nội dung dài, đầy đủ biến thể và container hẹp (340px).
             </p>
           </div>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -1184,7 +1206,563 @@ export function LibraryShowcase() {
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION 9: NARROW CONTAINER 340px OVERFLOW & WRAPPING TEST */}
+      {/* SECTION 9: AVATAR COMPONENT SHOWCASE (Figma 4085:9910) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-avatar-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              9. Ảnh đại diện & Huy hiệu — Avatar (Figma 4085:9910, 6 variants)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 1:1</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ đầy đủ các kích thước (small 24px, medium 32px, large 40px, custom 64px), hình dạng tròn / vuông bo góc, chữ viết tắt tiếng Việt, huy hiệu (dot / numeric), và cơ chế tự động phục hồi khi ảnh tải lỗi.
+          </p>
+        </div>
+
+        {/* Row 1: Sizes & Shapes */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Kích thước & Hình dạng (small 24px, medium 32px, large 40px, custom 64px; circle / square):
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <Avatar id="avatar-size-sm" size="small" shape="circle" alt="Cơ trưởng An" initials="AN" />
+            <Avatar id="avatar-size-md" size="medium" shape="circle" alt="Tiếp viên Bình" initials="TB" />
+            <Avatar id="avatar-size-lg" size="large" shape="circle" alt="Điều hành Cường" initials="ĐC" />
+            <Avatar id="avatar-size-custom" size={64} shape="circle" alt="Tổng giám đốc" initials="CEO" />
+            <Divider type="vertical" style={{ height: '32px' }} />
+            <Avatar id="avatar-shape-square-sm" size="small" shape="square" alt="Kỹ thuật viên" initials="KT" />
+            <Avatar id="avatar-shape-square-md" size="medium" shape="square" alt="Nhân viên mặt đất" initials="MĐ" />
+            <Avatar id="avatar-shape-square-lg" size="large" shape="square" alt="Kiểm soát viên" initials="KS" />
+            <Avatar id="avatar-shape-square-custom" size={64} shape="square" alt="Trạm trưởng" initials="TT" />
+          </div>
+        </div>
+
+        {/* Row 2: Vietnamese Initials & Text Avatar Styling */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Chữ viết tắt họ tên tiếng Việt (Tông màu đào/cam Figma 4085:9910):
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <Avatar id="avatar-vn-1" size="medium" alt="Nguyễn Văn An">Nguyễn Văn An</Avatar>
+            <Avatar id="avatar-vn-2" size="medium" alt="Trần Thị Bình">Trần Thị Bình</Avatar>
+            <Avatar id="avatar-vn-3" size="medium" alt="Đặng Quang Dũng">Đặng Quang Dũng</Avatar>
+            <Avatar id="avatar-vn-4" size="medium" alt="Vũ Đình Trọng">Vũ Đình Trọng</Avatar>
+            <Avatar id="avatar-vn-5" size="medium" alt="Lê Hoàng Yến">Lê Hoàng Yến</Avatar>
+          </div>
+        </div>
+
+        {/* Row 3: Badges (Dot & Numeric Count) */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Huy hiệu trạng thái (Badge: dot, numeric đếm thông báo, 99+ overflow):
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
+            <Avatar id="avatar-badge-none" size="medium" badge="none" initials="AD" alt="Không huy hiệu" />
+            <Avatar id="avatar-badge-dot" size="medium" badge="dot" initials="ON" alt="Trạng thái trực tuyến" />
+            <Avatar id="avatar-badge-num-small" size="medium" badge="numeric" count={5} initials="TB" alt="5 thông báo mới" />
+            <Avatar id="avatar-badge-num-99" size="medium" badge="numeric" count={99} initials="VN" alt="99 thông báo" />
+            <Avatar id="avatar-badge-num-overflow" size="medium" badge="numeric" count={128} initials="VN" alt="128 thông báo (hiển thị 99+)" />
+          </div>
+        </div>
+
+        {/* Row 4: Image Error Fallback Test */}
+        <div style={{ backgroundColor: '#F8FAFC', padding: '12px 16px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+              Kiểm thử tự động phục hồi khi ảnh tải lỗi (Image Error Recovery):
+            </div>
+            <Button
+              id="btn-trigger-avatar-error"
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setAvatarFallbackTriggered(true);
+                setAvatarImgSrc('https://probe-nonexistent-domain-404.test/error-' + Date.now() + '.png');
+              }}
+            >
+              Mô phỏng ảnh lỗi (Broken Image)
+            </Button>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <Avatar
+              id="avatar-image-fallback"
+              size="large"
+              src={avatarImgSrc}
+              alt="Avatar kiểm thử lỗi"
+              initials="FB"
+              onError={() => {
+                setAvatarFallbackTriggered(true);
+              }}
+            >
+              FB
+            </Avatar>
+            <div style={{ fontSize: '13px', color: '#475569' }}>
+              {avatarFallbackTriggered ? (
+                <span style={{ color: '#16610E', fontWeight: 600 }}>
+                  ✓ Đã kích hoạt callback onError & hiển thị fallback initials "FB" thành công.
+                </span>
+              ) : (
+                <span>Ảnh đang tải hoặc sẽ tự động chuyển sang fallback initials nếu URL không tải được.</span>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 10: TAG COMPONENT SHOWCASE (Figma 4085:11581) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-tag-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              10. Thẻ trạng thái & Phân loại — Tag (Figma 4085:11581, 24 variants)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 1:1</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Chuẩn xác 6 màu Ant theo artifact native Figma: magenta, volcano, red, orange, gold, lime. Hỗ trợ nút đóng có accessible name, bàn phím (Enter/Space), focus chuyển tiếp và vô hiệu hóa.
+          </p>
+        </div>
+
+        {/* Row 1: 6 Exact Colors */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            6 bảng màu chuẩn xác theo Figma 4085:11581:
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <Tag id="tag-magenta" color="magenta">magenta · Vé khuyến mại</Tag>
+            <Tag id="tag-volcano" color="volcano">volcano · Chuyến bay đêm</Tag>
+            <Tag id="tag-red" color="red">red · Đã hủy vé</Tag>
+            <Tag id="tag-orange" color="orange">orange · Chờ xác nhận</Tag>
+            <Tag id="tag-gold" color="gold">gold · Hạng thương gia VIP</Tag>
+            <Tag id="tag-lime" color="lime">lime · Đã hoàn tất đối soát</Tag>
+          </div>
+        </div>
+
+        {/* Row 2: Closable Tags with Keyboard & Mouse dismissal */}
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569' }}>
+              Thẻ cho phép đóng (Closable Tag — hỗ trợ chuột & phím Enter/Space, focus chuyển tiếp an toàn):
+            </div>
+            <Button
+              id="btn-reset-tags"
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setClosableTagVisible(true);
+              }}
+            >
+              Khôi phục thẻ đã đóng
+            </Button>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <Tag
+              id="tag-closable-interactive"
+              color="volcano"
+              closable={true}
+              visible={closableTagVisible}
+              closeAriaLabel="Đóng thẻ chuyến bay đêm"
+              onClose={() => {
+                setClosableTagVisible(false);
+                setTagCloseCount(prev => prev + 1);
+              }}
+            >
+              Hà Nội · Sài Gòn (Đóng được)
+            </Tag>
+            <Tag id="tag-closable-2" color="magenta" closable={true} closeAriaLabel="Đóng thẻ ưu đãi hè">
+              Ưu đãi hè 2026
+            </Tag>
+            <Tag id="tag-closable-3" color="orange" closable={true} closeAriaLabel="Đóng thẻ hành lý xách tay">
+              Hành lý thêm 15kg
+            </Tag>
+            <span id="tag-close-counter" style={{ fontSize: '12px', color: '#64748B', marginLeft: '8px' }}>
+              Số lần đóng thẻ: <strong>{tagCloseCount}</strong>
+            </span>
+          </div>
+        </div>
+
+        {/* Row 3: Disabled State */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Trạng thái vô hiệu hóa (Disabled Tag):
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <Tag id="tag-disabled-1" color="red" disabled={true}>
+              Khóa chỉnh sửa (Disabled)
+            </Tag>
+            <Tag id="tag-disabled-2" color="gold" closable={true} disabled={true}>
+              Thẻ khóa nút đóng
+            </Tag>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 11: SEGMENTED COMPONENT SHOWCASE (Figma 4085:11074) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-segmented-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              11. Thanh chọn phân đoạn — Segmented (Figma 4085:11074, 24 variants)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 1:1</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Thành phần độc lập (không dùng Tabs giả lập), chuẩn semantic radiogroup/radio, hỗ trợ phím mũi tên chuyển mục, 3 kích cỡ (small 26px, medium 32px, large 40px), chỉ kích hoạt callback khi giá trị thực sự đổi.
+          </p>
+        </div>
+
+        {/* Row 1: Sizes */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Kích thước (small 26px, medium 32px, large 40px):
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <Segmented
+              id="segmented-size-sm"
+              size="small"
+              defaultValue="Ngày"
+              options={['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm']}
+            />
+            <Segmented
+              id="segmented-size-md"
+              size="medium"
+              defaultValue="Tuần"
+              options={['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm']}
+            />
+            <Segmented
+              id="segmented-size-lg"
+              size="large"
+              defaultValue="Tháng"
+              options={['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm']}
+            />
+          </div>
+        </div>
+
+        {/* Row 2: Controlled State with Verification */}
+        <div style={{ backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+              Chế độ Controlled & Kiểm chứng Callback duy nhất khi giá trị thực sự thay đổi:
+            </div>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <Button
+                id="btn-set-segmented-quy"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setSegmentedVal('Quý');
+                }}
+              >
+                Chọn "Quý" từ bên ngoài
+              </Button>
+              <Button
+                id="btn-set-segmented-nam"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setSegmentedVal('Năm');
+                }}
+              >
+                Chọn "Năm" từ bên ngoài
+              </Button>
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <Segmented
+              id="segmented-controlled"
+              value={segmentedVal}
+              onChange={(newVal) => {
+                setSegmentedVal(newVal);
+                setSegmentedChanges(prev => prev + 1);
+              }}
+              options={['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm']}
+            />
+            <div style={{ fontSize: '13px', color: '#475569' }}>
+              Giá trị đang chọn: <strong id="segmented-current-value">{String(segmentedVal)}</strong> · Số lần phát callback: <strong id="segmented-callback-count">{segmentedChanges}</strong>
+            </div>
+          </div>
+        </div>
+
+        {/* Row 3: Disabled Options & Disabled Group */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Vô hiệu hóa từng lựa chọn & Vô hiệu hóa toàn bộ nhóm:
+          </div>
+          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Khóa mục "Quý" và "Năm":</div>
+              <Segmented
+                id="segmented-option-disabled"
+                defaultValue="Ngày"
+                options={[
+                  { label: 'Ngày', value: 'Ngày' },
+                  { label: 'Tuần', value: 'Tuần' },
+                  { label: 'Tháng', value: 'Tháng' },
+                  { label: 'Quý (Khóa)', value: 'Quý', disabled: true },
+                  { label: 'Năm (Khóa)', value: 'Năm', disabled: true },
+                ]}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Khóa toàn bộ nhóm (Group Disabled):</div>
+              <Segmented
+                id="segmented-group-disabled"
+                disabled={true}
+                defaultValue="Tháng"
+                options={['Ngày', 'Tuần', 'Tháng', 'Quý', 'Năm']}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Row 4: Block Mode */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Trải rộng 100% chiều ngang (Block Mode):
+          </div>
+          <Segmented
+            id="segmented-block"
+            block={true}
+            defaultValue="Chuyến bay"
+            options={['Chuyến bay', 'Doanh thu vé', 'Báo cáo hoàn vé', 'Quản trị hệ thống']}
+          />
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 12: INPUTNUMBER COMPONENT SHOWCASE (Figma 4085:10587) */}
+      {/* ========================================================================= */}
+      <section
+        id="section-inputnumber-showcase"
+        style={{
+          backgroundColor: '#FFFFFF',
+          padding: '24px',
+          borderRadius: '8px',
+          border: '1px solid #E2E8F0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+        }}
+      >
+        <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
+              12. Ô nhập giá trị số — InputNumber (Figma 4085:10587, 24 variants)
+            </h2>
+            <Badge variant="brand" size="sm">Figma 1:1</Badge>
+          </div>
+          <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
+            Hỗ trợ đầy đủ số âm, số 0, rỗng, bước nhảy số thập phân (không sai số tích lũy), giới hạn min/max, nút tăng/giảm (Up/Down), addon & prefix/suffix, và cơ chế gõ tạm thời không phá thao tác người dùng.
+          </p>
+        </div>
+
+        {/* Row 1: Sizes & Addons */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            3 kích thước (small 24px, medium 32px, large 40px) kèm tiền tố/hậu tố:
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Small (24px) + Suffix:</div>
+              <InputNumber
+                id="input-number-size-sm"
+                size="small"
+                defaultValue={5}
+                suffix="vé"
+                min={1}
+                max={20}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Medium (32px) + Prefix:</div>
+              <InputNumber
+                id="input-number-size-md"
+                size="medium"
+                defaultValue={120}
+                prefix="₫"
+                step={10}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Large (40px) + Addon ngoài:</div>
+              <InputNumber
+                id="input-number-size-lg"
+                size="large"
+                defaultValue={1500}
+                addonBefore="+"
+                addonAfter="VND"
+                step={100}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Row 2: Decimal & Step */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Số thập phân & Tăng giảm bước nhảy nhỏ (Tránh lỗi 0.1 + 0.2 floating-point):
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Bước nhảy 0.1 (Precision 1):</div>
+              <InputNumber
+                id="input-number-decimal-step"
+                defaultValue={1.5}
+                step={0.1}
+                precision={1}
+                min={0}
+                max={10}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Bước nhảy 0.25 (Precision 2):</div>
+              <InputNumber
+                id="input-number-decimal-step-2"
+                defaultValue={0.75}
+                step={0.25}
+                precision={2}
+                min={-5}
+                max={5}
+              />
+            </div>
+            <div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '4px' }}>Khóa giới hạn Min (-10) / Max (50):</div>
+              <InputNumber
+                id="input-number-min-max"
+                defaultValue={0}
+                min={-10}
+                max={50}
+                step={5}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Row 3: Controlled Interactive Suite */}
+        <div style={{ backgroundColor: '#F8FAFC', padding: '16px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+              Kiểm thử tương tác Controlled, Số 0, Số âm, Rỗng & Nhập tạm:
+            </div>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <Button
+                id="btn-set-num-zero"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setInputNumVal(0);
+                }}
+              >
+                Đặt giá trị 0
+              </Button>
+              <Button
+                id="btn-set-num-neg"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setInputNumVal(-15);
+                }}
+              >
+                Đặt giá trị âm (-15)
+              </Button>
+              <Button
+                id="btn-set-num-null"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  setInputNumVal(null);
+                }}
+              >
+                Xóa rỗng (null)
+              </Button>
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <div style={{ width: '220px' }}>
+              <InputNumber
+                id="input-number-controlled"
+                value={inputNumVal}
+                onChange={(newVal) => {
+                  setInputNumVal(newVal);
+                  setInputNumChanges(prev => prev + 1);
+                }}
+                min={-50}
+                max={50}
+                step={1}
+                prefix="#"
+              />
+            </div>
+            <div style={{ fontSize: '13px', color: '#475569' }}>
+              Giá trị hiện tại: <strong id="input-number-display-val">{inputNumVal === null ? '(rỗng/null)' : inputNumVal}</strong> · Số lần phát callback onChange: <strong id="input-number-callback-count">{inputNumChanges}</strong>
+            </div>
+          </div>
+        </div>
+
+        {/* Row 4: Disabled & ReadOnly */}
+        <div>
+          <div style={{ fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+            Trạng thái Vô hiệu hóa (Disabled) & Chỉ đọc (ReadOnly):
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
+            <InputNumber
+              id="input-number-disabled"
+              defaultValue={999}
+              disabled={true}
+              addonBefore="Khóa"
+              suffix="VND"
+            />
+            <InputNumber
+              id="input-number-readonly"
+              defaultValue={4500}
+              readOnly={true}
+              prefix="$"
+              suffix="USD"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 13: NARROW CONTAINER 340px OVERFLOW & WRAPPING TEST */}
       {/* ========================================================================= */}
       <section
         id="section-narrow-container-test"
@@ -1201,12 +1779,12 @@ export function LibraryShowcase() {
         <div style={{ borderBottom: '1px solid #F1F5F9', paddingBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <h2 style={{ fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }}>
-              9. Kiểm thử Bọc chữ & Không tràn Container 340px (Narrow Box QA)
+              13. Kiểm thử Bọc chữ & Không tràn Container 340px (Narrow Box QA)
             </h2>
             <Badge variant="brand" size="sm">Đạt chuẩn Responsive</Badge>
           </div>
           <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#64748B' }}>
-            Xác minh độ ổn định hiển thị của Descriptions, Statistic, List, Timeline bên trong khung chứa giới hạn 340px với câu tiếng Việt dài và văn bản đa dòng.
+            Xác minh độ ổn định hiển thị của Descriptions, Statistic, List, Timeline, Avatar, Tag, Segmented, InputNumber bên trong khung chứa giới hạn 340px với câu tiếng Việt dài và văn bản đa dòng.
           </p>
         </div>
 
@@ -1287,6 +1865,54 @@ export function LibraryShowcase() {
                 08:45 · Chờ xác nhận từ cơ quan quản lý không lưu
               </Timeline.Item>
             </Timeline>
+          </div>
+
+          {/* Narrow Avatar */}
+          <div id="narrow-avatar-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Avatar 340px:</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <Avatar id="avatar-in-narrow-box-1" size="medium" badge="numeric" count={99} alt="Đặng Văn Hậu">Đặng Văn Hậu</Avatar>
+              <Avatar id="avatar-in-narrow-box-2" size="medium" badge="dot" shape="square" alt="Nguyễn Hoàng Anh">Nguyễn Hoàng Anh</Avatar>
+              <div style={{ fontSize: '12px', color: '#475569', lineHeight: 1.3 }}>
+                Tổ trưởng tiếp viên chuyến bay VN123 đang trực tuyến
+              </div>
+            </div>
+          </div>
+
+          {/* Narrow Tag */}
+          <div id="narrow-tag-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Tag 340px:</div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <Tag id="tag-in-narrow-box-1" color="volcano" closable={true}>Chuyến bay đêm</Tag>
+              <Tag id="tag-in-narrow-box-2" color="gold">VIP Priority</Tag>
+              <Tag id="tag-in-narrow-box-3" color="lime">Đối soát OK</Tag>
+              <Tag id="tag-in-narrow-box-4" color="magenta">Khuyến mại 50%</Tag>
+            </div>
+          </div>
+
+          {/* Narrow Segmented */}
+          <div id="narrow-segmented-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>Segmented 340px (Block Mode):</div>
+            <Segmented
+              id="segmented-in-narrow-box"
+              block={true}
+              size="small"
+              defaultValue="Ngày"
+              options={['Ngày', 'Tuần', 'Tháng', 'Năm']}
+            />
+          </div>
+
+          {/* Narrow InputNumber */}
+          <div id="narrow-inputnumber-box">
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#64748B', marginBottom: '6px' }}>InputNumber 340px:</div>
+            <InputNumber
+              id="inputnumber-in-narrow-box"
+              size="small"
+              defaultValue={150000}
+              step={5000}
+              addonBefore="₫"
+              addonAfter="VND"
+            />
           </div>
         </div>
       </section>
