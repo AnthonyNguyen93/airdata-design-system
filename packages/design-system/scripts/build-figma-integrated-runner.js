@@ -212,6 +212,18 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: O
     return;
   }
 
+  if (message.type === 'CHECK_STATUS') {
+    figma.ui.postMessage({
+      type: 'RESULT',
+      action: 'CHECK_STATUS',
+      jobId,
+      status: 'OK',
+      docName: figma.root ? figma.root.name : '',
+      currentPage: figma.currentPage ? figma.currentPage.name : '',
+    });
+    return;
+  }
+
   if (integratedPriorHandler) await integratedPriorHandler(message, props);
 };
 `;

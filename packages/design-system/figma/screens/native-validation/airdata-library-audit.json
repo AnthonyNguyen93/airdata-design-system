@@ -1,0 +1,372 @@
+{
+  "type": "RESULT",
+  "action": "AUDIT_LIBRARY",
+  "passed": false,
+  "timestamp": "2026-11-13T02:48:48.272Z",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "document": {
+    "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
+    "docName": "Airdata DS — 06B.2C Spike Test",
+    "totalPages": 7,
+    "currentPage": "Airdata / Product Screens",
+    "pages": [
+      {
+        "id": "0:1",
+        "name": "Page 1",
+        "isCurrent": false
+      },
+      {
+        "id": "4016:847",
+        "name": "Archive / Scratch Spike",
+        "isCurrent": false
+      },
+      {
+        "id": "4034:84",
+        "name": "Pilot / Airdata Evolution",
+        "isCurrent": false
+      },
+      {
+        "id": "4085:9840",
+        "name": "Airdata / Expansion v1",
+        "isCurrent": false
+      },
+      {
+        "id": "4085:11742",
+        "name": "Airdata / Catalog v1",
+        "isCurrent": false
+      },
+      {
+        "id": "4103:3162",
+        "name": "Airdata / States & DatePicker",
+        "isCurrent": false
+      },
+      {
+        "id": "4131:6706",
+        "name": "Airdata / Product Screens",
+        "isCurrent": true
+      }
+    ]
+  },
+  "inventory": {
+    "totalComponentSets": 0,
+    "totalVariants": 0,
+    "baseline": {
+      "passed": false,
+      "setsCount": 0,
+      "variantsCount": 0,
+      "sets": []
+    },
+    "pilot": {
+      "passed": false,
+      "setsCount": 0,
+      "variantsCount": 0,
+      "sets": []
+    },
+    "datepicker": {
+      "passed": false,
+      "setsCount": 0,
+      "variantsCount": 0,
+      "sets": []
+    },
+    "screens": {
+      "passed": false,
+      "framesCount": 4,
+      "frames": [
+        {
+          "id": "4131:6707",
+          "name": "Quản lý đặt chỗ & vé máy bay / 1440",
+          "instancesCount": 75
+        },
+        {
+          "id": "4131:7021",
+          "name": "Quản lý đặt chỗ & vé máy bay / 1024",
+          "instancesCount": 75
+        },
+        {
+          "id": "4131:7335",
+          "name": "Quản lý hóa đơn & kế toán / 1440",
+          "instancesCount": 75
+        },
+        {
+          "id": "4131:7675",
+          "name": "Quản lý hóa đơn & kế toán / 1024",
+          "instancesCount": 75
+        }
+      ]
+    }
+  },
+  "bindings": {
+    "totalInspected": 915,
+    "boundToVariable": 678,
+    "unboundRaw": 237,
+    "unresolvedAliases": []
+  },
+  "typography": {
+    "textLayersInspected": 199,
+    "boundToStyle": 138,
+    "unstyledCount": 61,
+    "stylesUsed": [
+      "Typography / Label / Sm",
+      "Typography / Label / Md",
+      "Typography / Body / Md",
+      "Typography / Heading / Sm",
+      "Typography / Body / Sm",
+      "Typography / Caption",
+      "Typography / Heading / Lg",
+      "Typography / Heading / Md"
+    ],
+    "unstyledSamples": [
+      {
+        "id": "9:50",
+        "name": "ValueText",
+        "text": "VVTS - Tan Son Nhat"
+      },
+      {
+        "id": "9:53",
+        "name": "HelperText",
+        "text": "Select primary origin."
+      },
+      {
+        "id": "9:57",
+        "name": "ValueText",
+        "text": "VVTS - Tan Son Nhat"
+      },
+      {
+        "id": "9:60",
+        "name": "HelperText",
+        "text": "Select primary origin."
+      },
+      {
+        "id": "9:64",
+        "name": "ValueText",
+        "text": "VVTS - Tan Son Nhat"
+      },
+      {
+        "id": "9:67",
+        "name": "HelperText",
+        "text": "Select primary origin."
+      },
+      {
+        "id": "9:71",
+        "name": "ValueText",
+        "text": "VVTS - Tan Son Nhat"
+      },
+      {
+        "id": "9:74",
+        "name": "HelperText",
+        "text": "Select primary origin."
+      }
+    ]
+  },
+  "instanceLinkage": {
+    "totalInstancesInScreens": 300,
+    "validLinkages": 295,
+    "brokenLinkages": [
+      {
+        "id": "4131:6711",
+        "name": "Search / wired Input",
+        "frameId": "4131:6707"
+      },
+      {
+        "id": "4131:6715",
+        "name": "Date / v5 DatePicker",
+        "frameId": "4131:6707"
+      },
+      {
+        "id": "I4131:6715;4103:4188",
+        "name": "Date value",
+        "frameId": "4131:6707"
+      },
+      {
+        "id": "4131:6721",
+        "name": "Tạo đặt chỗ",
+        "frameId": "4131:6707"
+      },
+      {
+        "id": "4131:6727",
+        "name": "Results / populated",
+        "frameId": "4131:6707"
+      }
+    ]
+  },
+  "clippingAndOverlap": {
+    "clippingIssues": [
+      {
+        "containerId": "4131:6707",
+        "containerName": "Quản lý đặt chỗ & vé máy bay / 1440",
+        "issue": "Screen frame clipsContent=false (potential bleed)."
+      },
+      {
+        "containerId": "4131:7021",
+        "containerName": "Quản lý đặt chỗ & vé máy bay / 1024",
+        "issue": "Screen frame clipsContent=false (potential bleed)."
+      },
+      {
+        "containerId": "4131:7335",
+        "containerName": "Quản lý hóa đơn & kế toán / 1440",
+        "issue": "Screen frame clipsContent=false (potential bleed)."
+      },
+      {
+        "containerId": "4131:7675",
+        "containerName": "Quản lý hóa đơn & kế toán / 1024",
+        "issue": "Screen frame clipsContent=false (potential bleed)."
+      }
+    ],
+    "overlaps": [
+      {
+        "setA": "Button",
+        "setB": "Alert",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Button",
+        "setB": "Tooltip",
+        "page": "Page 1"
+      },
+      {
+        "setA": "IconButton",
+        "setB": "Alert",
+        "page": "Page 1"
+      },
+      {
+        "setA": "IconButton",
+        "setB": "Popover",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Textarea",
+        "setB": "Spinner",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Textarea",
+        "setB": "Progress",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Textarea",
+        "setB": "Dialog",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Checkbox",
+        "setB": "Dialog",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Switch",
+        "setB": "Select",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Switch",
+        "setB": "Combobox",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Switch",
+        "setB": "Tabs",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Switch",
+        "setB": "Pagination",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Select",
+        "setB": "Breadcrumb",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Select",
+        "setB": "Tabs",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Combobox",
+        "setB": "Tabs",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Combobox",
+        "setB": "Pagination",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Combobox",
+        "setB": "Popover",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Combobox",
+        "setB": "Menu",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Alert",
+        "setB": "Tooltip",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Alert",
+        "setB": "Popover",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Alert",
+        "setB": "Dialog",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Spinner",
+        "setB": "Dialog",
+        "page": "Page 1"
+      },
+      {
+        "setA": "Progress",
+        "setB": "Dialog",
+        "page": "Page 1"
+      }
+    ]
+  },
+  "inspectedScope": [
+    "Product Screens (Page 4131:6706: \"Airdata / Product Screens\")"
+  ],
+  "uninspectedScope": [
+    {
+      "scope": "Page 0:1 (Page 1)",
+      "reason": "Remote load timeout or network block: Page load timeout (2.5s)"
+    },
+    {
+      "scope": "Page 4034:84 (Pilot / Airdata Evolution)",
+      "reason": "Remote load timeout or network block: Page load timeout (2.5s)"
+    },
+    {
+      "scope": "Page 4103:3162 (Airdata / States & DatePicker)",
+      "reason": "Remote load timeout or network block: Page load timeout (2.5s)"
+    },
+    {
+      "scope": "Expansion Page (4085:9840: \"Airdata / Expansion v1\")",
+      "reason": "Remote page requiring network load. Kept in uninspected scope per bounded audit instructions to prevent connection timeout."
+    }
+  ],
+  "issues": [
+    {
+      "severity": "CRITICAL",
+      "category": "INSTANCE_LINKAGE",
+      "message": "Found 5 instances in product screens with detached / null mainComponent."
+    },
+    {
+      "severity": "LOW",
+      "category": "TYPOGRAPHY",
+      "message": "61/199 text layers are using local styling rather than bound TextStyle."
+    },
+    {
+      "severity": "HIGH",
+      "category": "OVERLAP",
+      "message": "Found 23 overlapping component sets across loaded pages."
+    }
+  ],
+  "jobId": "job-1794537997067-77c2da79"
+}

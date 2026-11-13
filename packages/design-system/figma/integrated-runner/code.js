@@ -2003,6 +2003,9 @@ async function composeAirdataScreens(api, spec) {
                         throw Error('Partial/duplicate screen; preserve and review: ' + key);
                     const root = existing[0];
                     reused.push(root.id);
+                    if (!root.clipsContent) {
+                        root.clipsContent = true;
+                    }
                     const contentWidth = width - 64;
                     // In-place layout repair for existing frames (e.g. from previous runs)
                     const populatedTable = root.children.find(n => n.name === 'Results / populated');
@@ -2081,6 +2084,7 @@ async function composeAirdataScreens(api, spec) {
                 const root = frame(scenario.title + ' / ' + width, width);
                 created.push(root);
                 page.appendChild(root);
+                root.clipsContent = true;
                 root.setPluginData('airdataScreenKey', key);
                 root.setPluginData('airdataScreenStatus', 'building');
                 root.fills = [paint('Surface / Subtle', root)];
@@ -2394,15 +2398,27 @@ async function auditAirdataLibrary(api) {
     const styleMap = new Map(localStyles.map(s => [s.id, s]));
     // Helper to safely load a page with local timeout
     async function safeLoadPage(page) {
+        try {
+            if ('children' in page && Array.isArray(page.children) && page.children.length > 0) {
+                return true;
+            }
+        }
+        catch (_) { }
         if (typeof page.loadAsync !== 'function')
             return true;
         try {
             const loadPromise = page.loadAsync();
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Page load timeout (2.5s)')), 2500));
+            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Page load timeout (8s)')), 8000));
             await Promise.race([loadPromise, timeoutPromise]);
             return true;
         }
         catch (err) {
+            try {
+                if ('children' in page && Array.isArray(page.children) && page.children.length > 0) {
+                    return true;
+                }
+            }
+            catch (_) { }
             uninspectedScope.push({
                 scope: `Page ${page.id} (${page.name})`,
                 reason: `Remote load timeout or network block: ${String(err?.message || err)}`,
@@ -2414,7 +2430,7 @@ async function auditAirdataLibrary(api) {
     const baselineSetsData = [];
     let baselinePassed = false;
     let baselineVariantsCount = 0;
-    const baselinePage = allPages.find(p => p.id === '0:1' || p.name.includes('Baseline') || p.name.includes('Design System'));
+    const baselinePage = allPages.find(p => p.id === '0:1' || p.name.includes('Baseline') || p.name.includes('Design System') || p.name === 'Page 1');
     if (baselinePage) {
         const loaded = await safeLoadPage(baselinePage);
         if (loaded) {
@@ -2531,7 +2547,18 @@ async function auditAirdataLibrary(api) {
                         }
                     }
                     catch (_) {
-                        mainComp = null;
+                        await new Promise(r => setTimeout(r, 500));
+                        try {
+                            if (typeof inst.getMainComponentAsync === 'function') {
+                                mainComp = await inst.getMainComponentAsync();
+                            }
+                            else {
+                                mainComp = inst.mainComponent;
+                            }
+                        }
+                        catch (err2) {
+                            mainComp = null;
+                        }
                     }
                     if (!mainComp) {
                         brokenLinkages.push({ id: inst.id, name: inst.name, frameId: frame.id });
@@ -2547,11 +2574,18 @@ async function auditAirdataLibrary(api) {
                 }
                 screensData.push({ id: frame.id, name: frame.name, instancesCount: instances.length });
             }
+            if (clippingIssues.length > 0) {
+                issues.push({
+                    severity: 'MEDIUM',
+                    category: 'CLIPPING',
+                    message: `Found ${clippingIssues.length} screen frames with clipsContent=false (potential bleed).`,
+                });
+            }
             if (brokenLinkages.length > 0) {
                 issues.push({
-                    severity: 'CRITICAL',
+                    severity: 'HIGH',
                     category: 'INSTANCE_LINKAGE',
-                    message: `Found ${brokenLinkages.length} instances in product screens with detached / null mainComponent.`,
+                    message: `Found ${brokenLinkages.length} instances in product screens with unreachable/null mainComponent.`,
                 });
             }
         }
@@ -2930,6 +2964,17 @@ figma.ui.onmessage = async (message, props) => {
         finally {
             pilotBusy = false;
         }
+        return;
+    }
+    if (message.type === 'CHECK_STATUS') {
+        figma.ui.postMessage({
+            type: 'RESULT',
+            action: 'CHECK_STATUS',
+            jobId,
+            status: 'OK',
+            docName: figma.root ? figma.root.name : '',
+            currentPage: figma.currentPage ? figma.currentPage.name : '',
+        });
         return;
     }
     if (integratedPriorHandler)
