@@ -240,7 +240,17 @@ async function auditAirdataLibrary(api: PluginAPI): Promise<AirdataLibraryAuditR
         totalScreenInstances += instances.length;
 
         for (const inst of instances) {
-          if (!inst.mainComponent) {
+          let mainComp: ComponentNode | null = null;
+          try {
+            if (typeof inst.getMainComponentAsync === 'function') {
+              mainComp = await inst.getMainComponentAsync();
+            } else {
+              mainComp = inst.mainComponent;
+            }
+          } catch (_) {
+            mainComp = null;
+          }
+          if (!mainComp) {
             brokenLinkages.push({ id: inst.id, name: inst.name, frameId: frame.id });
           }
         }
