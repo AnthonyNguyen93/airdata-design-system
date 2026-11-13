@@ -38,7 +38,7 @@ Testing pagination navigation and auto-reset on multipage fixture...
 Capturing Booking Screen @ 1440px (exact canvas frame 1440x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (73.8 KB)
 Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.2 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.1 KB)
 Generating Booking Side-by-Side Comparisons (Figma vs React)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
@@ -58,8 +58,8 @@ Capturing Accounting Screen @ 1440px (exact canvas frame 1440x1264)...
 Capturing Accounting Screen @ 1024px (exact canvas frame 1024x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024.png (70.1 KB)
 Generating Accounting Side-by-Side Comparisons (Figma vs React)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.8 KB)
-  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.8 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.9 KB)
+  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.9 KB)
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.8 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.8 KB)
 
@@ -260,13 +260,46 @@ Testing Drawer Component (Figma 4085:10460, 2 variants)...
   [PASS] Drawer title verified
   [PASS] useBodyScrollLock locked body scrolling while Drawer is open
   [PASS] Drawer close button has accessible aria-label="Đóng"
+Testing modal background interaction blocking (hit-testing, scroll lock, focus trap)...
+  [PASS] Background test button found
+  [PASS] Full-screen .ds-drawer-mask intercepts clicks over background elements (elementFromPoint is mask, not background button)
+  [PASS] Background page scrolling blocked via overflow="hidden"
+Testing Tab and Shift+Tab focus trap cycling within Drawer...
+  [PASS] Drawer focusable endpoints found for Tab cycling
+  [PASS] Forward Tab on last focusable element wrapped to first focusable element (.ds-drawer__close-btn)
+  [PASS] Reverse Shift+Tab on first focusable element wrapped to last focusable element (Footer Confirm button)
 Capturing Drawer open screenshot...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\drawer-open.png (221.8 KB)
-  [PASS] Drawer open screenshot captured (221.8 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\drawer-open.png (231.4 KB)
+  [PASS] Drawer open screenshot captured (231.4 KB)
   [PASS] Escape key closed Drawer and unmounted from DOM
   [PASS] Drawer onClose callback fired on Escape (count = 1)
-  [PASS] DOM focus restored to trigger button id "btn-open-drawer-right" (actual: "btn-open-drawer-right")
+  [PASS] DOM focus restored to trigger button id "btn-open-drawer-right" without passing triggerRef (actual: "btn-open-drawer-right")
   [PASS] Body scroll lock cleanly restored after Drawer closed
+Testing backdrop mask click to close Drawer...
+  [PASS] Drawer mask rendered on open
+  [PASS] Clicking backdrop mask closed Drawer
+  [PASS] onClose callback fired on backdrop click (count = 2)
+  [PASS] Scroll lock released after backdrop click close
+Testing unmounting Drawer while open releases scroll lock...
+  [PASS] Body scroll locked while Drawer is open
+  [PASS] Drawer unmounted from DOM while open
+  [PASS] Unmounting Drawer while open released body scroll lock (overflow cleanly restored to "")
+Testing destroyOnClose=false (preserves DOM and input state when closed, hidden from focus/interaction)...
+  [PASS] destroyOnClose toggled to false
+  [PASS] With destroyOnClose=false, Drawer DOM remains mounted after closing
+  [PASS] Input element inside Drawer remains mounted in DOM
+  [PASS] Closed Drawer has hidden attribute
+  [PASS] Closed Drawer has style display="none" (cannot receive clicks or focus)
+  [PASS] Closed Drawer has aria-hidden="true"
+  [PASS] Backdrop mask is unmounted/hidden when Drawer is closed
+  [PASS] Input value was preserved in DOM memory
+  [PASS] Reopening Drawer with destroyOnClose=false retained previous input state
+  [PASS] Reopened Drawer is fully visible again
+Testing destroyOnClose=true (unmounts from DOM and resets state on close)...
+  [PASS] destroyOnClose toggled back to true
+  [PASS] With destroyOnClose=true, Drawer is completely unmounted from DOM
+  [PASS] Input element is completely unmounted from DOM
+  [PASS] Reopening Drawer with destroyOnClose=true reset input state back to initial defaultValue
   [PASS] Drawer supports placement="left" with .ds-drawer--left
   [PASS] Drawer Confirm action button fired onConfirm callback (count = 1)
 Testing Steps Component (Figma 4085:11552, 6 variants)...
@@ -311,14 +344,14 @@ Testing Narrow Container (340px) bounding box overflow and text wrapping across 
   [PASS] Narrow Steps (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Result (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
 Capturing Library Showcase screenshot @ 1440px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (910.9 KB)
-  [PASS] Library Showcase @ 1440px captured (910.9 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (911.0 KB)
+  [PASS] Library Showcase @ 1440px captured (911.0 KB)
 Capturing Library Showcase screenshot @ 1024px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (1127.7 KB)
-  [PASS] Library Showcase @ 1024px captured (1127.7 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (1128.7 KB)
+  [PASS] Library Showcase @ 1024px captured (1128.7 KB)
 
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 237/237 tests successful (100%)
+ VERIFICATION PASSED: 264/264 tests successful (100%)
 ===============================================================

@@ -77,9 +77,6 @@ exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, 
     if (!isOpen && destroyOnClose) {
         return null;
     }
-    if (!isOpen) {
-        return null;
-    }
     const isHorizontal = placement === 'right' || placement === 'left';
     const dimensionStyle = isHorizontal
         ? { width: normalizeDimension(width, 380) }
@@ -88,7 +85,7 @@ exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, 
     const resolvedTitleId = title ? titleId : undefined;
     const resolvedAriaLabelledby = ariaLabelledby || resolvedTitleId;
     const showDefaultFooter = footer === undefined && (onConfirm !== undefined || onCancel !== undefined);
-    return ((0, jsx_runtime_1.jsxs)(Portal_1.Portal, { children: [mask && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer-mask", onClick: handleBackdropClick, "aria-hidden": "true" })), (0, jsx_runtime_1.jsxs)("div", { ref: (node) => {
+    return ((0, jsx_runtime_1.jsxs)(Portal_1.Portal, { children: [mask && isOpen && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer-mask", onClick: handleBackdropClick, "aria-hidden": "true" })), (0, jsx_runtime_1.jsxs)("div", { ref: (node) => {
                     drawerRef.current = node;
                     if (typeof ref === 'function') {
                         ref(node);
@@ -96,7 +93,11 @@ exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, 
                     else if (ref) {
                         ref.current = node;
                     }
-                }, role: "dialog", "aria-modal": "true", "aria-label": ariaLabel, "aria-labelledby": resolvedAriaLabelledby, "aria-describedby": ariaDescribedby, tabIndex: -1, className: ['ds-drawer', drawerPlacementClass, className].filter(Boolean).join(' '), style: { ...dimensionStyle, ...style }, ...restProps, children: [(title || closable || extra) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__header", children: [title && ((0, jsx_runtime_1.jsx)("h2", { id: resolvedTitleId, className: "ds-drawer__title", children: title })), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__header-extra", children: extra }), closable && ((0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": "\u0110\u00F3ng", className: "ds-drawer__close-btn", onClick: handleClose, children: closeIcon || (0, jsx_runtime_1.jsx)(CloseIcon, {}) }))] })), (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__body", children: children }), footer !== undefined && footer !== null && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__footer", children: footer })), showDefaultFooter && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__footer", children: [(0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "secondary", size: "md", onClick: () => {
+                }, role: "dialog", "aria-modal": isOpen ? 'true' : undefined, "aria-label": ariaLabel, "aria-labelledby": resolvedAriaLabelledby, "aria-describedby": ariaDescribedby, tabIndex: -1, hidden: !isOpen, "aria-hidden": !isOpen ? 'true' : undefined, className: ['ds-drawer', drawerPlacementClass, className].filter(Boolean).join(' '), style: {
+                    ...dimensionStyle,
+                    ...style,
+                    ...(!isOpen ? { display: 'none' } : {}),
+                }, ...restProps, children: [(title || closable || extra) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__header", children: [title && ((0, jsx_runtime_1.jsx)("h2", { id: resolvedTitleId, className: "ds-drawer__title", children: title })), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__header-extra", children: extra }), closable && ((0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": "\u0110\u00F3ng", className: "ds-drawer__close-btn", onClick: handleClose, children: closeIcon || (0, jsx_runtime_1.jsx)(CloseIcon, {}) }))] })), (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__body", children: children }), footer !== undefined && footer !== null && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__footer", children: footer })), showDefaultFooter && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__footer", children: [(0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "secondary", size: "md", onClick: () => {
                                     onCancel?.();
                                     handleClose();
                                 }, children: cancelText }), (0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "primary", size: "md", loading: confirmLoading, onClick: () => {

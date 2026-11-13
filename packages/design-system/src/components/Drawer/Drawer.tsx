@@ -110,10 +110,6 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
       return null;
     }
 
-    if (!isOpen) {
-      return null;
-    }
-
     const isHorizontal = placement === 'right' || placement === 'left';
     const dimensionStyle: React.CSSProperties = isHorizontal
       ? { width: normalizeDimension(width, 380) }
@@ -127,7 +123,7 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
 
     return (
       <Portal>
-        {mask && (
+        {mask && isOpen && (
           <div
             className="ds-drawer-mask"
             onClick={handleBackdropClick}
@@ -144,13 +140,19 @@ export const Drawer = React.forwardRef<HTMLDivElement, DrawerProps>(
             }
           }}
           role="dialog"
-          aria-modal="true"
+          aria-modal={isOpen ? 'true' : undefined}
           aria-label={ariaLabel}
           aria-labelledby={resolvedAriaLabelledby}
           aria-describedby={ariaDescribedby}
           tabIndex={-1}
+          hidden={!isOpen}
+          aria-hidden={!isOpen ? 'true' : undefined}
           className={['ds-drawer', drawerPlacementClass, className].filter(Boolean).join(' ')}
-          style={{ ...dimensionStyle, ...style }}
+          style={{
+            ...dimensionStyle,
+            ...style,
+            ...(!isOpen ? { display: 'none' } : {}),
+          }}
           {...restProps}
         >
           {(title || closable || extra) && (

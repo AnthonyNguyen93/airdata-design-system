@@ -3251,9 +3251,6 @@ exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, 
     if (!isOpen && destroyOnClose) {
         return null;
     }
-    if (!isOpen) {
-        return null;
-    }
     const isHorizontal = placement === 'right' || placement === 'left';
     const dimensionStyle = isHorizontal
         ? { width: normalizeDimension(width, 380) }
@@ -3262,7 +3259,7 @@ exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, 
     const resolvedTitleId = title ? titleId : undefined;
     const resolvedAriaLabelledby = ariaLabelledby || resolvedTitleId;
     const showDefaultFooter = footer === undefined && (onConfirm !== undefined || onCancel !== undefined);
-    return ((0, jsx_runtime_1.jsxs)(Portal_1.Portal, { children: [mask && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer-mask", onClick: handleBackdropClick, "aria-hidden": "true" })), (0, jsx_runtime_1.jsxs)("div", { ref: (node) => {
+    return ((0, jsx_runtime_1.jsxs)(Portal_1.Portal, { children: [mask && isOpen && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer-mask", onClick: handleBackdropClick, "aria-hidden": "true" })), (0, jsx_runtime_1.jsxs)("div", { ref: (node) => {
                     drawerRef.current = node;
                     if (typeof ref === 'function') {
                         ref(node);
@@ -3270,7 +3267,11 @@ exports.Drawer = React.forwardRef(({ open: controlledOpen, defaultOpen = false, 
                     else if (ref) {
                         ref.current = node;
                     }
-                }, role: "dialog", "aria-modal": "true", "aria-label": ariaLabel, "aria-labelledby": resolvedAriaLabelledby, "aria-describedby": ariaDescribedby, tabIndex: -1, className: ['ds-drawer', drawerPlacementClass, className].filter(Boolean).join(' '), style: { ...dimensionStyle, ...style }, ...restProps, children: [(title || closable || extra) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__header", children: [title && ((0, jsx_runtime_1.jsx)("h2", { id: resolvedTitleId, className: "ds-drawer__title", children: title })), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__header-extra", children: extra }), closable && ((0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": "\u0110\u00F3ng", className: "ds-drawer__close-btn", onClick: handleClose, children: closeIcon || (0, jsx_runtime_1.jsx)(CloseIcon, {}) }))] })), (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__body", children: children }), footer !== undefined && footer !== null && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__footer", children: footer })), showDefaultFooter && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__footer", children: [(0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "secondary", size: "md", onClick: () => {
+                }, role: "dialog", "aria-modal": isOpen ? 'true' : undefined, "aria-label": ariaLabel, "aria-labelledby": resolvedAriaLabelledby, "aria-describedby": ariaDescribedby, tabIndex: -1, hidden: !isOpen, "aria-hidden": !isOpen ? 'true' : undefined, className: ['ds-drawer', drawerPlacementClass, className].filter(Boolean).join(' '), style: {
+                    ...dimensionStyle,
+                    ...style,
+                    ...(!isOpen ? { display: 'none' } : {}),
+                }, ...restProps, children: [(title || closable || extra) && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__header", children: [title && ((0, jsx_runtime_1.jsx)("h2", { id: resolvedTitleId, className: "ds-drawer__title", children: title })), extra && (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__header-extra", children: extra }), closable && ((0, jsx_runtime_1.jsx)("button", { type: "button", "aria-label": "\u0110\u00F3ng", className: "ds-drawer__close-btn", onClick: handleClose, children: closeIcon || (0, jsx_runtime_1.jsx)(CloseIcon, {}) }))] })), (0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__body", children: children }), footer !== undefined && footer !== null && ((0, jsx_runtime_1.jsx)("div", { className: "ds-drawer__footer", children: footer })), showDefaultFooter && ((0, jsx_runtime_1.jsxs)("div", { className: "ds-drawer__footer", children: [(0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "secondary", size: "md", onClick: () => {
                                     onCancel?.();
                                     handleClose();
                                 }, children: cancelText }), (0, jsx_runtime_1.jsx)(Button_1.Button, { variant: "primary", size: "md", loading: confirmLoading, onClick: () => {
@@ -9552,7 +9553,8 @@ function LibraryShowcase() {
     const [drawerPlacement, setDrawerPlacement] = React.useState('right');
     const [drawerCloseCount, setDrawerCloseCount] = React.useState(0);
     const [drawerConfirmCount, setDrawerConfirmCount] = React.useState(0);
-    const lastDrawerTriggerRef = React.useRef(null);
+    const [drawerDestroyOnClose, setDrawerDestroyOnClose] = React.useState(true);
+    const [mountDrawerTest, setMountDrawerTest] = React.useState(true);
     // State cho kiểm thử tương tác Steps (Figma 4085:11552)
     const [stepsCurrent, setStepsCurrent] = React.useState(1);
     const [stepsCallbackCount, setStepsCallbackCount] = React.useState(0);
@@ -9928,23 +9930,29 @@ function LibraryShowcase() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '20px',
-                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "14. Drawer Component (Figma 4085:10460)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "2 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Ng\u0103n k\u00E9o tr\u01B0\u1EE3t ra t\u1EEB m\u00E9p m\u00E0n h\u00ECnh, t\u00E1i s\u1EED d\u1EE5ng c\u01A1 ch\u1EBF portal, b\u1EABy ti\u00EAu \u0111i\u1EC3m (focus trap), kh\u00F3a cu\u1ED9n trang (scroll lock) v\u00E0 tho\u00E1t b\u1EB1ng ph\u00EDm Escape, tr\u1EA3 focus v\u1EC1 trigger khi \u0111\u00F3ng." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "K\u00EDch ho\u1EA1t Drawer theo c\u00E1c h\u01B0\u1EDBng tr\u01B0\u1EE3t (Placements):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-right", variant: "primary", onClick: (e) => {
-                                            lastDrawerTriggerRef.current = e.currentTarget;
+                }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)("h2", { style: { fontSize: '18px', fontWeight: 600, margin: 0, color: '#0F172A' }, children: "14. Drawer Component (Figma 4085:10460)" }), (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "outline", size: "sm", children: "2 Variants Figma" })] }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '13px', color: '#64748B', margin: '4px 0 0' }, children: "Ng\u0103n k\u00E9o tr\u01B0\u1EE3t ra t\u1EEB m\u00E9p m\u00E0n h\u00ECnh, t\u00E1i s\u1EED d\u1EE5ng c\u01A1 ch\u1EBF portal, b\u1EABy ti\u00EAu \u0111i\u1EC3m (focus trap), kh\u00F3a cu\u1ED9n trang (scroll lock) v\u00E0 tho\u00E1t b\u1EB1ng ph\u00EDm Escape, tr\u1EA3 focus v\u1EC1 trigger khi \u0111\u00F3ng." })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "K\u00EDch ho\u1EA1t Drawer theo c\u00E1c h\u01B0\u1EDBng tr\u01B0\u1EE3t (Placements):" }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-right", variant: "primary", onClick: () => {
                                             setDrawerPlacement('right');
                                             setDrawerOpen(true);
-                                        }, children: "M\u1EDF Drawer Ph\u1EA3i (Right)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-left", variant: "secondary", onClick: (e) => {
-                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                        }, children: "M\u1EDF Drawer Ph\u1EA3i (Right)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-left", variant: "secondary", onClick: () => {
                                             setDrawerPlacement('left');
                                             setDrawerOpen(true);
-                                        }, children: "M\u1EDF Drawer Tr\u00E1i (Left)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-top", variant: "secondary", onClick: (e) => {
-                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                        }, children: "M\u1EDF Drawer Tr\u00E1i (Left)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-top", variant: "secondary", onClick: () => {
                                             setDrawerPlacement('top');
                                             setDrawerOpen(true);
-                                        }, children: "M\u1EDF Drawer Tr\u00EAn (Top)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-bottom", variant: "secondary", onClick: (e) => {
-                                            lastDrawerTriggerRef.current = e.currentTarget;
+                                        }, children: "M\u1EDF Drawer Tr\u00EAn (Top)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-open-drawer-bottom", variant: "secondary", onClick: () => {
                                             setDrawerPlacement('bottom');
                                             setDrawerOpen(true);
-                                        }, children: "M\u1EDF Drawer D\u01B0\u1EDBi (Bottom)" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#64748B', marginTop: '12px' }, children: ["Tr\u1EA1ng th\u00E1i hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-state-open", children: drawerOpen ? 'ĐANG MỞ' : 'ĐANG ĐÓNG' }), " \u00B7 S\u1ED1 l\u1EA7n \u0111\u00F3ng (onClose): ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-close-count", children: drawerCloseCount }), " \u00B7 S\u1ED1 l\u1EA7n x\u00E1c nh\u1EADn (onConfirm): ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-confirm-count", children: drawerConfirmCount })] })] }), (0, jsx_runtime_1.jsx)(design_system_1.Drawer, { id: "test-drawer", open: drawerOpen, triggerRef: lastDrawerTriggerRef, placement: drawerPlacement, title: "Chi ti\u1EBFt \u0111\u1EB7t ch\u1ED7 & h\u1ED3 s\u01A1 chuy\u1EBFn bay VN216", onClose: () => {
+                                        }, children: "M\u1EDF Drawer D\u01B0\u1EDBi (Bottom)" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { fontSize: '13px', color: '#64748B', marginTop: '12px' }, children: ["Tr\u1EA1ng th\u00E1i hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-state-open", children: drawerOpen ? 'ĐANG MỞ' : 'ĐANG ĐÓNG' }), " \u00B7 S\u1ED1 l\u1EA7n \u0111\u00F3ng (onClose): ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-close-count", children: drawerCloseCount }), " \u00B7 S\u1ED1 l\u1EA7n x\u00E1c nh\u1EADn (onConfirm): ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-confirm-count", children: drawerConfirmCount })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }, children: [(0, jsx_runtime_1.jsxs)(design_system_1.Button, { id: "btn-toggle-drawer-destroy", size: "sm", variant: "secondary", onClick: () => setDrawerDestroyOnClose(d => !d), children: ["Toggle destroyOnClose (Hi\u1EC7n t\u1EA1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-destroy-mode", children: drawerDestroyOnClose ? 'true' : 'false' }), ")"] }), (0, jsx_runtime_1.jsxs)(design_system_1.Button, { id: "btn-toggle-unmount-drawer", size: "sm", variant: "danger", onClick: () => {
+                                            setMountDrawerTest((m) => {
+                                                if (m) {
+                                                    return false;
+                                                }
+                                                else {
+                                                    setDrawerOpen(false);
+                                                    return true;
+                                                }
+                                            });
+                                        }, children: ["Unmount Drawer (", (0, jsx_runtime_1.jsx)("strong", { id: "drawer-mount-status", children: mountDrawerTest ? 'mounted' : 'unmounted' }), ")"] })] })] }), mountDrawerTest && ((0, jsx_runtime_1.jsx)(design_system_1.Drawer, { id: "test-drawer", open: drawerOpen, destroyOnClose: drawerDestroyOnClose, placement: drawerPlacement, title: "Chi ti\u1EBFt \u0111\u1EB7t ch\u1ED7 & h\u1ED3 s\u01A1 chuy\u1EBFn bay VN216", onClose: () => {
                             setDrawerOpen(false);
                             setDrawerCloseCount(c => c + 1);
                         }, onConfirm: () => {
@@ -9966,7 +9974,7 @@ function LibraryShowcase() {
                                             borderRadius: '4px',
                                             fontSize: '13px',
                                             cursor: 'pointer',
-                                        }, onClick: () => alert('Nút hành động phụ trong Drawer đã được click!'), children: "H\u00E0nh \u0111\u1ED9ng ph\u1EE5 trong Drawer" }) })] }) })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-steps-showcase", style: {
+                                        }, onClick: () => alert('Nút hành động phụ trong Drawer đã được click!'), children: "H\u00E0nh \u0111\u1ED9ng ph\u1EE5 trong Drawer" }) })] }) }))] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-steps-showcase", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',

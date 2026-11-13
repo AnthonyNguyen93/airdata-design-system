@@ -2250,7 +2250,13 @@ async function runVerification() {
     assert(drawerInitState.overflow !== 'hidden', 'Body scroll is not locked when Drawer is closed');
 
     // Open Drawer via button
-    await client.evaluate(`document.getElementById('btn-open-drawer-right')?.click()`);
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
     await sleep(250);
     const drawerOpenedCheck = await client.evaluate(`
       (() => {
@@ -2283,6 +2289,64 @@ async function runVerification() {
     assert(drawerOpenedCheck.bodyOverflow === 'hidden', 'useBodyScrollLock locked body scrolling while Drawer is open');
     assert(drawerOpenedCheck.closeBtnAria === 'Đóng', 'Drawer close button has accessible aria-label="Đóng"');
 
+    // Verify modal actually blocks background interaction (hit-testing, scroll lock, focus trap)
+    console.log('Testing modal background interaction blocking (hit-testing, scroll lock, focus trap)...');
+    const modalBlockingCheck = await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-collapse-p2');
+        if (!btn) return { btnFound: false };
+        const rect = btn.getBoundingClientRect();
+        const elAtPoint = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        const isMaskOrDrawer = Boolean(elAtPoint && (elAtPoint.classList.contains('ds-drawer-mask') || elAtPoint.closest('.ds-drawer')));
+        const bodyOverflow = document.body.style.overflow;
+
+        return {
+          btnFound: true,
+          elAtPointTag: elAtPoint?.tagName,
+          elAtPointClass: elAtPoint?.className,
+          isBlockedByMask: isMaskOrDrawer,
+          bodyOverflow,
+        };
+      })()
+    `);
+    assert(modalBlockingCheck.btnFound, 'Background test button found');
+    assert(modalBlockingCheck.isBlockedByMask, 'Full-screen .ds-drawer-mask intercepts clicks over background elements (elementFromPoint is mask, not background button)');
+    assert(modalBlockingCheck.bodyOverflow === 'hidden', 'Background page scrolling blocked via overflow="hidden"');
+
+    // Test Tab and Shift+Tab focus trap cycling within Drawer
+    console.log('Testing Tab and Shift+Tab focus trap cycling within Drawer...');
+    const tabCycleCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const closeBtn = drawer?.querySelector('.ds-drawer__close-btn');
+        const footerBtns = drawer?.querySelectorAll('.ds-drawer__footer button');
+        const lastBtn = footerBtns?.[footerBtns.length - 1]; // Confirm button
+
+        if (!closeBtn || !lastBtn) return { found: false };
+
+        // Test forward Tab wrapping: focus last button, dispatch Tab keydown
+        lastBtn.focus();
+        const tabEvt = new KeyboardEvent('keydown', { key: 'Tab', code: 'Tab', bubbles: true, cancelable: true });
+        document.dispatchEvent(tabEvt);
+        const activeAfterTab = document.activeElement;
+
+        // Test reverse Shift+Tab wrapping: focus first button (close button), dispatch Shift+Tab keydown
+        closeBtn.focus();
+        const shiftTabEvt = new KeyboardEvent('keydown', { key: 'Tab', code: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
+        document.dispatchEvent(shiftTabEvt);
+        const activeAfterShiftTab = document.activeElement;
+
+        return {
+          found: true,
+          activeAfterTabIsCloseBtn: activeAfterTab === closeBtn,
+          activeAfterShiftTabIsLastBtn: activeAfterShiftTab === lastBtn,
+        };
+      })()
+    `);
+    assert(tabCycleCheck && tabCycleCheck.found, 'Drawer focusable endpoints found for Tab cycling');
+    assert(tabCycleCheck.activeAfterTabIsCloseBtn, 'Forward Tab on last focusable element wrapped to first focusable element (.ds-drawer__close-btn)');
+    assert(tabCycleCheck.activeAfterShiftTabIsLastBtn, 'Reverse Shift+Tab on first focusable element wrapped to last focusable element (Footer Confirm button)');
+
     // Capture screenshot of open Drawer
     console.log('Capturing Drawer open screenshot...');
     const pDrawerOpen = path.join(SCREENSHOTS_DIR, 'drawer-open.png');
@@ -2290,7 +2354,7 @@ async function runVerification() {
     const statDrawerOpen = fs.statSync(pDrawerOpen);
     assert(statDrawerOpen.size > 20000, `Drawer open screenshot captured (${(statDrawerOpen.size / 1024).toFixed(1)} KB)`);
 
-    // Press Escape key to close Drawer and verify focus restoration to trigger button
+    // Press Escape key to close Drawer and verify focus restoration to trigger button without passing triggerRef
     await client.evaluate(`
       (() => {
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
@@ -2316,11 +2380,238 @@ async function runVerification() {
     `);
     assert(!drawerEscapeCheck.drawerPresent, 'Escape key closed Drawer and unmounted from DOM');
     assert(drawerEscapeCheck.closeCount === '1', 'Drawer onClose callback fired on Escape (count = 1)');
-    assert(drawerEscapeCheck.activeId === 'btn-open-drawer-right', `DOM focus restored to trigger button id "btn-open-drawer-right" (actual: "${drawerEscapeCheck.activeId}")`);
+    assert(drawerEscapeCheck.activeId === 'btn-open-drawer-right', `DOM focus restored to trigger button id "btn-open-drawer-right" without passing triggerRef (actual: "${drawerEscapeCheck.activeId}")`);
     assert(drawerEscapeCheck.bodyOverflow === '', 'Body scroll lock cleanly restored after Drawer closed');
 
+    // Test backdrop mask click to close Drawer
+    console.log('Testing backdrop mask click to close Drawer...');
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
+    await sleep(200);
+    assert(await client.evaluate(`Boolean(document.querySelector('.ds-drawer-mask'))`), 'Drawer mask rendered on open');
+
+    await client.evaluate(`
+      (() => {
+        const mask = document.querySelector('.ds-drawer-mask');
+        mask?.click();
+      })()
+    `);
+    await sleep(200);
+    const backdropCloseCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const closeCount = document.getElementById('drawer-close-count')?.innerText.trim();
+        const bodyOverflow = document.body.style.overflow;
+        return {
+          drawerPresent: Boolean(drawer),
+          closeCount,
+          bodyOverflow,
+        };
+      })()
+    `);
+    assert(!backdropCloseCheck.drawerPresent, 'Clicking backdrop mask closed Drawer');
+    assert(backdropCloseCheck.closeCount === '2', 'onClose callback fired on backdrop click (count = 2)');
+    assert(backdropCloseCheck.bodyOverflow === '', 'Scroll lock released after backdrop click close');
+
+    // Test unmounting Drawer while open releases scroll lock
+    console.log('Testing unmounting Drawer while open releases scroll lock...');
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
+    await sleep(200);
+    assert(await client.evaluate(`document.body.style.overflow === 'hidden'`), 'Body scroll locked while Drawer is open');
+
+    await client.evaluate(`document.getElementById('btn-toggle-unmount-drawer')?.click()`);
+    await sleep(150);
+    const unmountCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const bodyOverflow = document.body.style.overflow;
+        const mountStatus = document.getElementById('drawer-mount-status')?.innerText.trim();
+        return {
+          drawerPresent: Boolean(drawer),
+          bodyOverflow,
+          mountStatus,
+        };
+      })()
+    `);
+    assert(!unmountCheck.drawerPresent, 'Drawer unmounted from DOM while open');
+    assert(unmountCheck.bodyOverflow === '', 'Unmounting Drawer while open released body scroll lock (overflow cleanly restored to "")');
+
+    // Remount Drawer and ensure closed state
+    await client.evaluate(`document.getElementById('btn-toggle-unmount-drawer')?.click()`);
+    await sleep(150);
+    await client.evaluate(`
+      (() => {
+        if (document.getElementById('drawer-state-open')?.innerText.includes('MỞ')) {
+          document.querySelector('.ds-drawer__close-btn')?.click();
+        }
+      })()
+    `);
+    await sleep(150);
+
+    // Test destroyOnClose=false (preserves DOM and input state when closed, hidden from focus/interaction)
+    console.log('Testing destroyOnClose=false (preserves DOM and input state when closed, hidden from focus/interaction)...');
+    await client.evaluate(`document.getElementById('btn-toggle-drawer-destroy')?.click()`);
+    await sleep(100);
+    const destroyMode1 = await client.evaluate(`document.getElementById('drawer-destroy-mode')?.innerText.trim()`);
+    assert(destroyMode1 === 'false', 'destroyOnClose toggled to false');
+
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
+    await sleep(200);
+
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('drawer-first-focusable-input');
+        if (input) {
+          input.value = 'Hành khách VIP đặc biệt nối chuyến sang London';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      })()
+    `);
+
+    await client.evaluate(`document.querySelector('.ds-drawer__close-btn')?.click()`);
+    await sleep(200);
+
+    const persistClosedCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const input = document.getElementById('drawer-first-focusable-input');
+        const mask = document.querySelector('.ds-drawer-mask');
+
+        return {
+          drawerFound: Boolean(drawer),
+          inputFound: Boolean(input),
+          maskFound: Boolean(mask),
+          drawerHidden: drawer?.hidden,
+          drawerDisplay: drawer?.style.display,
+          ariaHidden: drawer?.getAttribute('aria-hidden'),
+          inputValue: input?.value,
+        };
+      })()
+    `);
+    assert(persistClosedCheck.drawerFound, 'With destroyOnClose=false, Drawer DOM remains mounted after closing');
+    assert(persistClosedCheck.inputFound, 'Input element inside Drawer remains mounted in DOM');
+    assert(persistClosedCheck.drawerHidden === true, 'Closed Drawer has hidden attribute');
+    assert(persistClosedCheck.drawerDisplay === 'none', 'Closed Drawer has style display="none" (cannot receive clicks or focus)');
+    assert(persistClosedCheck.ariaHidden === 'true', 'Closed Drawer has aria-hidden="true"');
+    assert(!persistClosedCheck.maskFound, 'Backdrop mask is unmounted/hidden when Drawer is closed');
+    assert(persistClosedCheck.inputValue === 'Hành khách VIP đặc biệt nối chuyến sang London', 'Input value was preserved in DOM memory');
+
+    // Reopen Drawer and verify value is STILL preserved
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
+    await sleep(200);
+    const persistReopenCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('drawer-first-focusable-input');
+        const drawer = document.getElementById('test-drawer');
+        return {
+          inputValue: input?.value,
+          display: drawer?.style.display,
+          hidden: drawer?.hidden,
+        };
+      })()
+    `);
+    assert(persistReopenCheck.inputValue === 'Hành khách VIP đặc biệt nối chuyến sang London', 'Reopening Drawer with destroyOnClose=false retained previous input state');
+    assert(persistReopenCheck.display !== 'none' && !persistReopenCheck.hidden, 'Reopened Drawer is fully visible again');
+
+    await client.evaluate(`document.querySelector('.ds-drawer__close-btn')?.click()`);
+    await sleep(200);
+
+    // Test destroyOnClose=true (default reset behavior)
+    console.log('Testing destroyOnClose=true (unmounts from DOM and resets state on close)...');
+    await client.evaluate(`document.getElementById('btn-toggle-drawer-destroy')?.click()`);
+    await sleep(100);
+    const destroyMode2 = await client.evaluate(`document.getElementById('drawer-destroy-mode')?.innerText.trim()`);
+    assert(destroyMode2 === 'true', 'destroyOnClose toggled back to true');
+
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
+    await sleep(200);
+
+    await client.evaluate(`
+      (() => {
+        const input = document.getElementById('drawer-first-focusable-input');
+        if (input) {
+          input.value = 'Nội dung tạm thời sẽ bị hủy';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      })()
+    `);
+
+    await client.evaluate(`document.querySelector('.ds-drawer__close-btn')?.click()`);
+    await sleep(200);
+
+    const destroyClosedCheck = await client.evaluate(`
+      (() => {
+        const drawer = document.getElementById('test-drawer');
+        const input = document.getElementById('drawer-first-focusable-input');
+        return {
+          drawerFound: Boolean(drawer),
+          inputFound: Boolean(input),
+        };
+      })()
+    `);
+    assert(!destroyClosedCheck.drawerFound, 'With destroyOnClose=true, Drawer is completely unmounted from DOM');
+    assert(!destroyClosedCheck.inputFound, 'Input element is completely unmounted from DOM');
+
+    // Reopen Drawer and verify defaultValue is reset
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-right');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
+    await sleep(200);
+    const destroyReopenCheck = await client.evaluate(`
+      (() => {
+        const input = document.getElementById('drawer-first-focusable-input');
+        return {
+          inputValue: input?.value,
+        };
+      })()
+    `);
+    assert(destroyReopenCheck.inputValue === 'Kiểm tra thủ tục visa nối chuyến tại Tân Sơn Nhất', 'Reopening Drawer with destroyOnClose=true reset input state back to initial defaultValue');
+
+    await client.evaluate(`document.querySelector('.ds-drawer__close-btn')?.click()`);
+    await sleep(200);
+
     // Reopen and test Confirm button in footer
-    await client.evaluate(`document.getElementById('btn-open-drawer-left')?.click()`);
+    await client.evaluate(`
+      (() => {
+        const btn = document.getElementById('btn-open-drawer-left');
+        btn?.focus();
+        btn?.click();
+      })()
+    `);
     await sleep(200);
     const drawerLeftCheck = await client.evaluate(`document.getElementById('test-drawer')?.classList.contains('ds-drawer--left')`);
     assert(drawerLeftCheck, 'Drawer supports placement="left" with .ds-drawer--left');

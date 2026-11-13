@@ -48,6 +48,8 @@ export function LibraryShowcase() {
   const [drawerPlacement, setDrawerPlacement] = React.useState<'right' | 'left' | 'top' | 'bottom'>('right');
   const [drawerCloseCount, setDrawerCloseCount] = React.useState<number>(0);
   const [drawerConfirmCount, setDrawerConfirmCount] = React.useState<number>(0);
+  const [drawerDestroyOnClose, setDrawerDestroyOnClose] = React.useState<boolean>(true);
+  const [mountDrawerTest, setMountDrawerTest] = React.useState<boolean>(true);
 
   // State cho kiểm thử tương tác Steps (Figma 4085:11552)
   const [stepsCurrent, setStepsCurrent] = React.useState<number>(1);
@@ -2093,27 +2095,57 @@ export function LibraryShowcase() {
           <div style={{ fontSize: '13px', color: '#64748B', marginTop: '12px' }}>
             Trạng thái hiện tại: <strong id="drawer-state-open">{drawerOpen ? 'ĐANG MỞ' : 'ĐANG ĐÓNG'}</strong> · Số lần đóng (onClose): <strong id="drawer-close-count">{drawerCloseCount}</strong> · Số lần xác nhận (onConfirm): <strong id="drawer-confirm-count">{drawerConfirmCount}</strong>
           </div>
+
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
+            <Button
+              id="btn-toggle-drawer-destroy"
+              size="sm"
+              variant="secondary"
+              onClick={() => setDrawerDestroyOnClose(d => !d)}
+            >
+              Toggle destroyOnClose (Hiện tại: <strong id="drawer-destroy-mode">{drawerDestroyOnClose ? 'true' : 'false'}</strong>)
+            </Button>
+            <Button
+              id="btn-toggle-unmount-drawer"
+              size="sm"
+              variant="danger"
+              onClick={() => {
+                setMountDrawerTest((m) => {
+                  if (m) {
+                    return false;
+                  } else {
+                    setDrawerOpen(false);
+                    return true;
+                  }
+                });
+              }}
+            >
+              Unmount Drawer (<strong id="drawer-mount-status">{mountDrawerTest ? 'mounted' : 'unmounted'}</strong>)
+            </Button>
+          </div>
         </div>
 
-        <Drawer
-          id="test-drawer"
-          open={drawerOpen}
-          placement={drawerPlacement}
-          title="Chi tiết đặt chỗ & hồ sơ chuyến bay VN216"
-          onClose={() => {
-            setDrawerOpen(false);
-            setDrawerCloseCount(c => c + 1);
-          }}
-          onConfirm={() => {
-            setDrawerConfirmCount(c => c + 1);
-            setDrawerOpen(false);
-          }}
-          onCancel={() => {
-            setDrawerOpen(false);
-          }}
-          confirmText="Xác nhận lưu hồ sơ"
-          cancelText="Đóng ngăn kéo"
-        >
+        {mountDrawerTest && (
+          <Drawer
+            id="test-drawer"
+            open={drawerOpen}
+            destroyOnClose={drawerDestroyOnClose}
+            placement={drawerPlacement}
+            title="Chi tiết đặt chỗ & hồ sơ chuyến bay VN216"
+            onClose={() => {
+              setDrawerOpen(false);
+              setDrawerCloseCount(c => c + 1);
+            }}
+            onConfirm={() => {
+              setDrawerConfirmCount(c => c + 1);
+              setDrawerOpen(false);
+            }}
+            onCancel={() => {
+              setDrawerOpen(false);
+            }}
+            confirmText="Xác nhận lưu hồ sơ"
+            cancelText="Đóng ngăn kéo"
+          >
           <div id="drawer-inner-content" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
               <label htmlFor="drawer-first-focusable-input" style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
@@ -2171,7 +2203,8 @@ export function LibraryShowcase() {
             </div>
           </div>
         </Drawer>
-      </section>
+      )}
+    </section>
 
       {/* ========================================================================= */}
       {/* SECTION 15: STEPS COMPONENT SHOWCASE */}
