@@ -1,7 +1,7 @@
 {
   "passed": true,
   "action": "AUDIT_EXPANSION",
-  "timestamp": "2026-11-13T04:39:21.576Z",
+  "timestamp": "2026-11-13T04:50:43.156Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "pageId": "4085:9840",
   "pageName": "Airdata / Expansion v1",
@@ -17,6 +17,13 @@
     "passedSets": 19,
     "warningSets": 1,
     "failedSets": 0,
+    "threeBatchesAuditBreakdown": {
+      "totalVariantsIn7Sets": 160,
+      "previouslyCheckedVariants": 42,
+      "newCoverageVariantsAdded": 118,
+      "priorCompleted13SetsVariants": 53,
+      "actualTotalDeepInspected": 213
+    },
     "colorBindings": {
       "totalPaints": 2612,
       "boundToVariable": 2607,
@@ -26,7 +33,7 @@
         "rawPaintsCount": 5,
         "colorHex": "#FFFFFF",
         "nodeName": "Glyph",
-        "role": "Icon glyph fallback avatar trên nền vòng tròn màu thương hiệu. Đạt độ tương phản WCAG AAA. Vai trò thiết kế: Icon/Text trên nền màu, ánh xạ semantic sang Semantic / Color / Text / Inverse hoặc Primitive / Color / White."
+        "role": "5/44 paints sử dụng màu hex trực tiếp #FFFFFF trên layer Glyph làm icon fallback avatar. Chưa khẳng định đạt chuẩn WCAG (AA/AAA) vì chưa đo tỷ số tương phản thực tế (L1/L2) với nền từng variant và chưa xác định tiêu chuẩn áp dụng (WCAG 2.1 SC 1.4.11 Non-text 3:1 cho icon đồ họa hay SC 1.4.3 4.5:1/7:1 cho text). Đề xuất giữ nguyên quan sát kỹ thuật, đo độ tương phản khi chuẩn hóa token sang Semantic / Color / Text / Inverse hoặc Primitive / Color / White."
       }
     },
     "typography": {
@@ -44,7 +51,7 @@
   "inventoryReconciliation": {
     "physicalComponentSets": {
       "count": 63,
-      "description": "Tổng số node COMPONENT_SET vật lý trên toàn bộ tài liệu Figma",
+      "description": "Tổng số node COMPONENT_SET vật lý trên toàn bộ canvas của tài liệu Figma",
       "distribution": {
         "baselinePage_0_1": 20,
         "pilotPage_4034_84": 20,
@@ -52,16 +59,20 @@
         "expansionPage_4085_9840": 20
       }
     },
-    "functionalFamilies": {
-      "count": 37,
-      "description": "Các family chức năng của hệ thống (phân biệt baseline, pilot wired và expansion)",
-      "productComponentsOnly": 44,
+    "standaloneProductComponentSets": {
+      "count": 44,
+      "description": "Số component sets sản phẩm độc lập trên canvas (lưu ý vẫn gồm cả 2 phiên bản vật lý Input và Checkbox ở cả baseline và Pilot)",
       "distribution": {
         "baselineCanonical": 20,
         "pilotWiredEvolution": 3,
         "datepickerEvolution": 1,
         "expansionSets": 20
       }
+    },
+    "deduplicatedFunctionalFamilies": {
+      "count": 42,
+      "description": "Số family chức năng sản phẩm sau khi loại trùng Input và Checkbox giữa Baseline và Pilot",
+      "calculation": "44 product sets - 2 trùng lặp (Input baseline/pilot, Checkbox baseline/pilot) = 42 functional families"
     },
     "baselinePage": {
       "id": "0:1",
@@ -290,10 +301,142 @@
       ]
     },
     "systemWideTotals": {
-      "totalStandaloneProductComponentSets": 44,
+      "totalPhysicalComponentSetsOnCanvas": 63,
+      "totalStandaloneProductComponentSetsOnCanvas": 44,
       "totalStandaloneProductVariants": 469,
+      "totalDeduplicatedFunctionalFamilies": 42,
+      "totalHelperAndGlyphSets": 19,
+      "totalHelperAndGlyphVariants": 73,
       "distinctFromHelpers": "Đã tách biệt 12 glyphs (36 variants) và 7 structural helper sets (37 variants) khỏi danh mục component sản phẩm độc lập."
     }
+  },
+  "visualInspection": {
+    "fileIntegrityValidation": {
+      "totalFiles": 20,
+      "status": "20/20 file PNG có header PNG hợp lệ và kích thước > 0 bytes"
+    },
+    "directlyInspectedImages": [
+      {
+        "family": "Avatar",
+        "file": "Avatar.png",
+        "dimensions": "28x28",
+        "visualContent": "Badge vuông bo góc, nền xanh nhạt, chữ 'U' đỏ đô ở giữa, chấm đỏ notification góc trên phải."
+      },
+      {
+        "family": "Card",
+        "file": "Card.png",
+        "dimensions": "240x87",
+        "visualContent": "Card trắng có viền xám nhạt, tiêu đề 'Chuyến bay VN216', phụ đề 'Hà Nội -> TP.HCM'."
+      },
+      {
+        "family": "Collapse",
+        "file": "Collapse.png",
+        "dimensions": "857x144",
+        "visualContent": "Accordion 2 tầng; tầng trên mở (chevron xuống) kèm nội dung đặt chỗ, tầng dưới đóng (chevron phải) 'Thông tin chuyến bay'."
+      },
+      {
+        "family": "Descriptions",
+        "file": "Descriptions.png",
+        "dimensions": "855x463",
+        "visualContent": "Bảng thông tin key-value 3 cột chi tiết chuyến bay, nút xanh 'Edit' góc trên phải."
+      },
+      {
+        "family": "Divider",
+        "file": "Divider.png",
+        "dimensions": "224x24",
+        "visualContent": "Vạch ngăn ngang kèm text nhãn 'Right Text' căn phải."
+      },
+      {
+        "family": "Drawer",
+        "file": "Drawer.png",
+        "dimensions": "378x900",
+        "visualContent": "Modal drawer bay từ cạnh phải toàn chiều cao với nút đóng 'x', nút 'Hủy' và nút xanh 'Xác nhận'."
+      },
+      {
+        "family": "Empty",
+        "file": "Empty.png",
+        "dimensions": "121x129",
+        "visualContent": "Minh họa khay giấy/thư mục rỗng kèm chữ 'Chưa có dữ liệu'."
+      },
+      {
+        "family": "InputNumber",
+        "file": "InputNumber.png",
+        "dimensions": "124x28",
+        "visualContent": "Ô nhập số viền xanh, con trỏ text, placeholder '3', nút stepper tăng/giảm và hậu tố '$'."
+      },
+      {
+        "family": "List",
+        "file": "List.png",
+        "dimensions": "510x369",
+        "visualContent": "Danh sách dọc 5 chuyến bay có tiêu đề 'Danh sách chuyến bay' và nút 'Xem thêm'."
+      },
+      {
+        "family": "Notification",
+        "file": "Notification.png",
+        "dimensions": "384x167",
+        "visualContent": "Toast thông báo có icon tích xanh trong vòng tròn, tiêu đề, mô tả và nút xanh 'Xác nhận'."
+      },
+      {
+        "family": "Rate",
+        "file": "Rate.png",
+        "dimensions": "132x31",
+        "visualContent": "Bộ đánh giá 5 điểm với 5 icon mặt cười outlined màu nâu đất."
+      },
+      {
+        "family": "Result",
+        "file": "Result.png",
+        "dimensions": "600x325",
+        "visualContent": "Panel kết quả lỗi có icon tròn đỏ chữ 'X' lớn, tiêu đề 'Không thể hoàn tất yêu cầu' và 2 link hành động sửa lỗi."
+      },
+      {
+        "family": "Segmented",
+        "file": "Segmented.png",
+        "dimensions": "273x31",
+        "visualContent": "Thanh chuyển tab dạng viên thuốc với các nhãn Ngày, Tuần, Tháng, Quý, Năm (tab 'Ngày' active)."
+      },
+      {
+        "family": "Skeleton",
+        "file": "Skeleton.png",
+        "dimensions": "897x177",
+        "visualContent": "Wireframe placeholder gồm 5 thanh ngang màu trắng/xám mô phỏng tải trang."
+      },
+      {
+        "family": "Slider",
+        "file": "Slider.png",
+        "dimensions": "240x32",
+        "visualContent": "Thanh trượt phạm vi có dải nối xanh lá, 2 núm tròn điều khiển và icon mặt buồn/vui ở hai đầu."
+      },
+      {
+        "family": "Statistic",
+        "file": "Statistic.png",
+        "dimensions": "134x41",
+        "visualContent": "Chỉ số KPI nổi bật hiển thị 'đ 112,893.00' màu xanh đen navy."
+      },
+      {
+        "family": "Steps",
+        "file": "Steps.png",
+        "dimensions": "880x24",
+        "visualContent": "Tiến trình 3 bước ngang: Bước 1 xong (tích xanh), Bước 2 đang xử lý (vòng tròn xanh số 2), Bước 3 chờ (số 3 mờ)."
+      },
+      {
+        "family": "Tag",
+        "file": "Tag.png",
+        "dimensions": "78x22",
+        "visualContent": "Chip tag trạng thái có chữ 'magenta' màu đỏ mận, viền xanh nhạt và icon dấu 'x'."
+      },
+      {
+        "family": "Timeline",
+        "file": "Timeline.png",
+        "dimensions": "412x165",
+        "visualContent": "Dòng thời gian dọc 4 bước với các mốc bullet tròn xanh ghi nhận thời gian đặt vé đến xuất vé."
+      },
+      {
+        "family": "Upload",
+        "file": "Upload.png",
+        "dimensions": "121x33",
+        "visualContent": "Nút bấm tải tệp có icon khay tải lên và nhãn 'Tải tệp lên'."
+      }
+    ]
   },
   "previews": [
     "packages/design-system/figma/screens/native-validation/expansion-previews/Avatar.png",

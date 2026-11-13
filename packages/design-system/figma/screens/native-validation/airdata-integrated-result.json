@@ -2,16 +2,246 @@
   "type": "RESULT",
   "action": "AUDIT_EXPANSION",
   "passed": true,
-  "timestamp": "2026-11-13T04:39:20.966Z",
+  "timestamp": "2026-11-13T04:50:42.359Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "pageId": "4085:9840",
   "pageName": "Airdata / Expansion v1",
   "batchInfo": {
     "totalBatches": 1,
-    "setsInBatch": 1,
+    "setsInBatch": 3,
     "totalSetsOnPage": 20
   },
   "sets": [
+    {
+      "family": "Slider",
+      "id": "4085:11223",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Mark / 0",
+          "fullName": "Mark / 0#4085:531",
+          "type": "TEXT",
+          "defaultValue": "0",
+          "variantOptions": []
+        },
+        {
+          "name": "Mark / 8",
+          "fullName": "Mark / 8#4085:538",
+          "type": "TEXT",
+          "defaultValue": "8",
+          "variantOptions": []
+        },
+        {
+          "name": "Mark / 16",
+          "fullName": "Mark / 16#4085:545",
+          "type": "TEXT",
+          "defaultValue": "16",
+          "variantOptions": []
+        },
+        {
+          "name": "Mark / 24",
+          "fullName": "Mark / 24#4085:552",
+          "type": "TEXT",
+          "defaultValue": "24",
+          "variantOptions": []
+        },
+        {
+          "name": "Range",
+          "fullName": "Range",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Marks",
+          "fullName": "Marks",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 342,
+        "boundToVariable": 342,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 48,
+        "boundToStyle": 48,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11102"
+    },
+    {
+      "family": "Tag",
+      "id": "4085:11581",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "deepInspectedVariants": 24,
+      "fullyDeepInspected": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Label / magenta",
+          "fullName": "Label / magenta#4085:727",
+          "type": "TEXT",
+          "defaultValue": "magenta",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / volcano",
+          "fullName": "Label / volcano#4085:734",
+          "type": "TEXT",
+          "defaultValue": "volcano",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / red",
+          "fullName": "Label / red#4085:741",
+          "type": "TEXT",
+          "defaultValue": "red",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / orange",
+          "fullName": "Label / orange#4085:748",
+          "type": "TEXT",
+          "defaultValue": "orange",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / gold",
+          "fullName": "Label / gold#4085:755",
+          "type": "TEXT",
+          "defaultValue": "gold",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / lime",
+          "fullName": "Label / lime#4085:762",
+          "type": "TEXT",
+          "defaultValue": "lime",
+          "variantOptions": []
+        },
+        {
+          "name": "Color",
+          "fullName": "Color",
+          "type": "VARIANT",
+          "defaultValue": "magenta",
+          "variantOptions": [
+            "magenta",
+            "volcano",
+            "red",
+            "orange",
+            "gold",
+            "lime"
+          ]
+        },
+        {
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 100,
+        "boundToVariable": 100,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 24,
+        "boundToStyle": 24,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11553"
+    },
     {
       "family": "Upload",
       "id": "4085:11741",
@@ -122,26 +352,36 @@
     }
   ],
   "summary": {
-    "totalConfirmedSets": 1,
-    "totalConfirmedVariants": 16,
-    "totalDeepInspectedVariants": 16,
-    "inventoryCoverage": "16/213 (8%)",
-    "deepInspectionCoverage": "16/16 (100%)",
-    "passedSets": 1,
+    "totalConfirmedSets": 3,
+    "totalConfirmedVariants": 64,
+    "totalDeepInspectedVariants": 64,
+    "inventoryCoverage": "64/213 (30%)",
+    "deepInspectionCoverage": "64/64 (100%)",
+    "passedSets": 3,
     "warningSets": 0,
     "failedSets": 0,
     "uninspectedSets": 0,
-    "totalPaints": 144,
-    "totalBoundPaints": 144,
-    "totalTextNodes": 36,
-    "totalBoundTextNodes": 36
+    "totalPaints": 586,
+    "totalBoundPaints": 586,
+    "totalTextNodes": 108,
+    "totalBoundTextNodes": 108
   },
   "screenshots": [
+    {
+      "family": "Slider",
+      "nodeId": "4085:11102",
+      "pngBase64": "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"
+    },
+    {
+      "family": "Tag",
+      "nodeId": "4085:11553",
+      "pngBase64": "iVBORw0KGgoAAAANSUhEUgAAAE4AAAAWCAYAAABud6qHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAA7pJREFUeAHtmX9IU1EUx8/bYkZsKiY1tYbGhJIClRLCqWAEqWRUkPqHJPRHpUL+Zz+EgiLyLyOKhKIICpWCUPDHPxml/pGRmpZkStoqnZRjv5I2mrd7znhrs629NxKK3gceu/ee++ud9z3nXpgw5/pYpRKEJgYQDwqREWBGJbBzgmVxdjpx9bpUtaAGhch4l7zw+du8TQWMKU6TgVql5qKDeBUoRIXiuChRHBcliuOi5L9z3JcFKww+H/ml/eXoONmk8s86zmN3Qn/tBZBL4toEcDhdQc7DMrahTSqyHecyz9GmA+vLQXuo9lDjo7V57C6wDAzLmkMkLzcH3k2b4c3EFCkNf3O2Z4IcBMvXT2z9muSIHR9kHQRDUR64PljAOvYWci6egJHGW6A1JFG99Mkd0MTpYKqlkz9dVMb2wruNkLA1nV6op7SG90+mF8Nx2J5Zf4RsPvUIfP45MJYXU7ulfwgGG66AdoMeTf75NLFaPlct9dVuTOJ7qeO/euitPAl6UxY5NOPoIcg4Vhb2fVBhXd29VC4pKgSdTgtSmV+cBUDHSeF2wk7mNM9S+fX1VnY/84C/3ldzntoQsQ0ZvnSDPTvV5OtTzfs0t/pt3Xuruf1mSNu9tN3M+X6WzfW9CFoH18C1aB1uR5uI2+ZgbruDygtjE0G2UNgdTtbS1k6Pg5flgD5bJdXLmjgtfV0ElYJlsY6/GDrUj6thvLkNrK8mSTF6Uza1m7ufgulag38+Y0WJP5xRIR6Hiytq0j8HKlucO3Bdc1dfmP3p/OuKewmH2+2Bh+09FLJujwc6ufL279sDMTEakIoMx+kk9esoOEyhYyjJB0tuNnfKELUvf5nlechQnM/DV09lY0UxJGwzgnV0EqQyePoyhTOGOH7kjoKqsH0fPe6HLZuNsCnNQHUnD9v+gUHYVWgCqfzRU5UUJAg+J3CVoOJE9LlZQckc86AIOgzH6rmj8UFlaWKlfSgRnNtYXuJbt284bD+8cqSk6IMOAyxjjpNzHZGsOClgwsckjYkbww0VgF+fNsdViMkbnYJqQ0UC843DEMYxPscymsd0tSHiWgjOiQrFp7eynlIDrhEOvHKEunbk7JB3qko+HOSAyVxM1KFsCB4a4oEiZdzv1hLBsYH1lULW4SAHMZkHgomfDhiDL4RRXYXHyyKOk7MWhrfcEI+WFXFcKPDONX6mjecyC0/86RSe0Tjqb0HyBVjhJ3gBVvH8bfOy76AgDe8S+WpGwD9rBEF1lp9mqaAQEYGBTVCzuh+UMKzux20aBAAAAABJRU5ErkJggg=="
+    },
     {
       "family": "Upload",
       "nodeId": "4085:11681",
       "pngBase64": "iVBORw0KGgoAAAANSUhEUgAAAHkAAAAhCAYAAAD9JwTTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABSVJREFUeAHtm19sU1Ucx3+35Ym2DFEZXaLB4YomYmT1YWCmS+g061ox4Y9ZedlGUh6EKLjEGUhWspnwwBiJvpSI+OC2iJoIFXyAhwVi5GGbyXhap5sprO3wwXW3Jcw4Dr/fKb3cru36Z70l7b2f5Gan557zO3f3e3+/3znntsJM6N92vU4YAAbrQaOiYAB/g07nEQLh+Zma50yb9XodaFQWS0sPIfiPOE/KagJXKFxXAdZr6qoATWQVoImsAjSRVYAmsgrQRFYBmsgqQBNZBSgqciBwF4KhMCjN8MWfoau7F8RoLKnePzUN+RIMzcHJvoEUW/kycuN3CIXupdjuP3sOSs0aUIhIZAECd4O8bFhrgKoqE+TLL1evgw+PdLR9uBuaGnfwsqOlGcbGb8PYHxNSnd8/Da6OI+D78QKYzRshV86dHwRr/etwBsXoOXEUCmX44iVw2m3gMNukupNfDIClrpafa9u/G0qFYiI/WFxEcdfycux+rCCR6+u3gXlTNS+TtxpNBnCioITFUiu1E6NRaHp7pyRw4vzQt19mFJjs+f0zSUKS52+1bOHiRNGTQ+F7OH7uD8hKkO22/R/gdTZwkUuJYiJXb3weIgsibp0C1Jg3QSHUoMA1j0X2Xb3Gy1YUfjk0hnX7ayn15DWZEMVY2vb0UIUwrDpabGDChyoddN5oNGY8nw657UxeTNcUxQfWbK6GYqKYyKWA8ibl4mB4Dkx406N4k06fOsFvKOW/9/d2wuhvV1L6HTrcjaH9Ni/7fr0OnuNHwYHeS+nB+80gtxUKx8Vwdx7g7Zx7O+AQlofQC01GA+/vPuiSzmeD0sDwD5fA8nItz9XHPnZzrybefKuV2xq5cYtHJYEJ4P3qVF5pZkXwVSNTismpv5gfj2LQ09vPvF9/l1S3IEbZ6PjEkzZ9/czTe4aXZ4NhZt1pz2iPbCXaJto3vbeP4cMR/xzCz+/uY5P++PU79rQz554OPqb8vHx8Oe6PPmO+K9d4+TL+lfcdHZvgfROf6Tq95weT+p4+62XFgPQt6yUUeZR1+zYeAmk2S2/JyasLgfKk9Q1MBYxxewKLh1j5DN3d6eJjEpQ63mlsiI+bBYoQjpZdGGmi3HbNYw+lcoKmxgap7LDvKmhlkImiheupP6dhw4Zn4Fk8JOP6VPM066ZQ+uordbBayA6FXpPJCFsxDEZXsewRUYBJ/B88OAOWw2Tl5bmSxo2K2cekB0+8GZNSBLF8vkApQimKJvJ8RISqdeuS6mpfejGl3YPF/yAWuw/FgJYkzlablBdpxkx5rRBIMJqdf4q5MhOUL+WQJ9JyKxvk9Xw5ZbfB06Co4ZqWTREUe6UjFlvdJoOcROgkaGY69H1+SxO5aCQwhVX5BsbY+ERS+2GZfQqnIzdv4eRpB2SDUgpN2JJsy7xaaYrmyWv0egjcmcXSbNa2BkPuS4+VIM/o+ryPb4TQTNvZ2pwiTCZIHMrDrvYjfGZLItM6lmbRJAqFWPJAr8xTLXVbeHoQ+Rp6jnt9Luto98EDvI+r/bCU5x32Zj5OKaAv8rEXqqugXKGbR3mRNkrknp1PX/lShepwRcAFldsj8T3Hj3GRVjteIX0L5c5cpPxfUNDNIpEKuWmJvsvrurr7+BapUuOVSuAEZb0ZohSXf7pQciGUpOzDdamgvE/74eUmPoVrzZNzJN2eebmgfWlABWgiqwBNZBWgiawCdPjGff7/pYegUXmQrvTzVYH/PlkQerBuM2hUFujATNB98gjsbawky4DX5AAAAABJRU5ErkJggg=="
     }
   ],
-  "jobId": "job-1794544760562-8809bce1"
+  "jobId": "job-1794545382643-5076b908"
 }
