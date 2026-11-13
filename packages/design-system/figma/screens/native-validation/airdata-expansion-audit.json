@@ -59,9 +59,20 @@
         "expansionPage_4085_9840": 20
       }
     },
+    "physicalVariants": {
+      "count": 545,
+      "description": "Tổng số COMPONENT variants vật lý trên toàn bộ canvas",
+      "distribution": {
+        "baselinePage_0_1": 198,
+        "pilotPage_4034_84": 106,
+        "datepickerPage_4103_3162": 28,
+        "expansionPage_4085_9840": 213
+      }
+    },
     "standaloneProductComponentSets": {
       "count": 44,
       "description": "Số component sets sản phẩm độc lập trên canvas (lưu ý vẫn gồm cả 2 phiên bản vật lý Input và Checkbox ở cả baseline và Pilot)",
+      "variantsCount": 469,
       "distribution": {
         "baselineCanonical": 20,
         "pilotWiredEvolution": 3,
@@ -73,6 +84,11 @@
       "count": 42,
       "description": "Số family chức năng sản phẩm sau khi loại trùng Input và Checkbox giữa Baseline và Pilot",
       "calculation": "44 product sets - 2 trùng lặp (Input baseline/pilot, Checkbox baseline/pilot) = 42 functional families"
+    },
+    "helperGlyphAndLegacySets": {
+      "count": 19,
+      "variantsCount": 76,
+      "description": "Số component sets phụ trợ cấu trúc, glyphs biểu tượng và prototype cũ (12 glyphs + 4 helpers + 1 legacy DatePicker + 2 calendar helpers = 19 sets, 76 variants)"
     },
     "baselinePage": {
       "id": "0:1",
@@ -104,13 +120,38 @@
         }
       ],
       "helpersAndGlyphs": {
+        "totalSets": 17,
+        "totalVariants": 60,
         "glyphsCount": 12,
         "glyphVariantsTotal": 36,
-        "helpers": [
-          "Pilot / Icon Slot (3v)",
-          "Pilot / Cell (8v)",
-          "Pilot / Row (8v)",
-          "Pilot / Flight Form (2v)"
+        "glyphs": [
+          { "name": "Pilot / Glyph / Utility / Home", "id": "4038:101", "variants": 3 },
+          { "name": "Pilot / Glyph / Utility / Search", "id": "4038:114", "variants": 3 },
+          { "name": "Pilot / Glyph / Utility / User", "id": "4038:127", "variants": 3 },
+          { "name": "Pilot / Glyph / Utility / Settings", "id": "4038:140", "variants": 3 },
+          { "name": "Pilot / Glyph / Utility / Calendar", "id": "4038:159", "variants": 3 },
+          { "name": "Pilot / Glyph / Utility / Edit", "id": "4038:173", "variants": 3 },
+          { "name": "Pilot / Glyph / Signature / Aircraft", "id": "4038:184", "variants": 3 },
+          { "name": "Pilot / Glyph / Signature / Airport", "id": "4038:203", "variants": 3 },
+          { "name": "Pilot / Glyph / Signature / Route", "id": "4038:220", "variants": 3 },
+          { "name": "Pilot / Glyph / Signature / Map", "id": "4038:240", "variants": 3 },
+          { "name": "Pilot / Glyph / Signature / Radar", "id": "4038:265", "variants": 3 },
+          { "name": "Pilot / Glyph / Signature / FlightAnalytics", "id": "4038:282", "variants": 3 }
+        ],
+        "structuralHelpers": [
+          { "name": "Pilot / Icon Slot", "id": "4038:301", "variants": 3 },
+          { "name": "Pilot / Cell", "id": "4042:814", "variants": 8 },
+          { "name": "Pilot / Row", "id": "4045:966", "variants": 8 },
+          { "name": "Pilot / Flight Form", "id": "4045:2338", "variants": 2 }
+        ],
+        "legacyPrototypes": [
+          {
+            "name": "Pilot / DatePicker",
+            "id": "4045:2265",
+            "variants": 3,
+            "status": "legacy-prototype",
+            "note": "Bản mẫu DatePicker đời đầu trên trang Pilot (3 variants), được thay thế bởi Airdata / DatePicker 12 variants trên trang 4103:3162. Giữ nguyên node gốc trên canvas."
+          }
         ]
       }
     },
@@ -127,9 +168,20 @@
         }
       ],
       "helpers": [
-        "Calendar Day (10 variants)",
-        "Calendar Panel (6 variants)"
+        { "name": "Calendar Day", "id": "4103:3183", "variants": 10 },
+        { "name": "Calendar Panel", "id": "4103:4186", "variants": 6 }
       ]
+    },
+    "allHelperAndGlyphSets": {
+      "count": 19,
+      "variantsCount": 76,
+      "description": "Tổng hợp 19 component sets phụ trợ, biểu tượng glyph và bản mẫu cũ trên toàn file (Pilot 17 sets 60v + DatePicker 2 sets 16v = 19 sets 76v)",
+      "breakdown": {
+        "pilotGlyphs": "12 sets, 36 variants (4038:101 .. 4038:282)",
+        "pilotStructuralHelpers": "4 sets, 21 variants (Icon Slot 3v, Cell 8v, Row 8v, Flight Form 2v)",
+        "pilotLegacyPrototype": "1 set, 3 variants (Pilot / DatePicker 4045:2265)",
+        "datepickerHelpers": "2 sets, 16 variants (Calendar Day 4103:3183 10v, Calendar Panel 4103:4186 6v)"
+      }
     },
     "expansionPage": {
       "id": "4085:9840",

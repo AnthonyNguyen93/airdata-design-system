@@ -24,10 +24,11 @@ Every document in this suite is strictly derived from the locked codebase, produ
 
 | Document | Target Audience | Primary Focus |
 |---|---|---|
+| **[Airdata v1 Delivery & Handoff](../HANDOFF_V1.md)** | All Teams | Authoritative v1 delivery document with live Figma bridge reconciliation (63 physical sets, 545 variants, 42 functional families), native verified scope, and workflow starter guide. |
 | **[Architecture Blueprint](architecture.md)** | Architects & Leads | 5-tier token hierarchy, component architecture, CommonJS distribution, and core technical decisions. |
 | **[Developer Onboarding](developer-onboarding.md)** | Software Engineers | Local tarball install workflow, canonical CSS import, Next.js 14 App Router integration, real compiled API code samples, and SSR rules. |
 | **[Designer Onboarding](designer-onboarding.md)** | Product Designers | 3 locked Figma variable collections (Primitives: 165, Theme: 12, Semantic: 160 across 2 modes), 13 text styles (Segoe UI), 4 effect styles, brand color `#16610E`, variant safety limits, and unverified library publishing checklist. |
-| **[Component Catalog](component-catalog.md)** | All Teams | Complete API reference for all 23 component families and 27 source-derived icons with authentic TypeScript prop contracts. |
+| **[Component Catalog](component-catalog.md)** | All Teams | Complete API reference for all 23 component families and 27 source-derived icons, plus Figma Component Catalog (42 functional families, 63 physical sets, 545 variants) and usage guidelines. |
 | **[Governance & Versioning](governance.md)** | Engineering & Design Leads | 8-stage change lifecycle, ownership matrix, semantic versioning policy, drift prevention, and branch strategy. |
 | **[Troubleshooting Guide](troubleshooting.md)** | Developers & Integrators | Diagnostic recipes for missing styles, Next.js client boundaries, TypeScript module resolution, density errors, and theme switching. |
 | **[Handoff Checklist](handoff-checklist.md)** | QA & Product Owners | Cross-functional verification matrix for engineering, design, accessibility, and release execution. |

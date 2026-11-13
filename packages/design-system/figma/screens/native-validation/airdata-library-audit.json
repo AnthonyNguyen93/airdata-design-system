@@ -70,6 +70,13 @@
     }
   },
   "inventory": {
+    "physicalComponentSetsTotal": 63,
+    "physicalVariantsTotal": 545,
+    "standaloneProductComponentSets": 44,
+    "standaloneProductVariants": 469,
+    "deduplicatedFunctionalFamilies": 42,
+    "helperAndGlyphSets": 19,
+    "helperAndGlyphVariants": 76,
     "totalConfirmedComponentSets": 44,
     "totalConfirmedVariants": 469,
     "expansionStatus": "confirmed native (20 sets, 213 variants)",
@@ -525,7 +532,9 @@
         {
           "id": "4045:2265",
           "name": "Pilot / DatePicker",
-          "variantCount": 3
+          "variantCount": 3,
+          "role": "legacy-prototype",
+          "note": "Bản mẫu DatePicker đời đầu trên trang Pilot (3 variants), được thay thế bởi Airdata / DatePicker 12 variants trên trang 4103:3162. Giữ nguyên node gốc trên canvas."
         },
         {
           "id": "4045:2338",
