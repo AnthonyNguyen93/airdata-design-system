@@ -17,7 +17,41 @@ const HOST = '127.0.0.1';
 const CHROME_PORT = 9222;
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const SCREENSHOTS_DIR = path.join(__dirname, '..', 'demo', 'screenshots');
+const FIGMA_SCREENS_DIR = path.join(__dirname, '..', 'packages', 'design-system', 'figma', 'screens', 'native-validation');
 fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
+
+async function generateSideBySide(client, figmaFilename, reactFilename, outputPath, title, width, height) {
+  const headerHeight = 44;
+  const html = `
+    <div style="display: flex; flex-direction: column; width: ${width * 2}px; height: ${height + headerHeight}px; margin: 0; padding: 0; background: #0F172A; font-family: 'Segoe UI', sans-serif;">
+      <div style="display: flex; flex-direction: row; height: ${headerHeight}px; align-items: center; border-bottom: 2px solid #334155; box-sizing: border-box;">
+        <div style="width: ${width}px; padding: 0 24px; font-size: 14px; font-weight: 700; color: #38BDF8; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #38BDF8;"></span>
+          ${title} — Approved Native Figma Frame (${width}px)
+        </div>
+        <div style="width: ${width}px; padding: 0 24px; font-size: 14px; font-weight: 700; color: #4ADE80; border-left: 2px solid #475569; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80;"></span>
+          ${title} — React Implementation (@airdata/design-system, ${width}px)
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: row; width: ${width * 2}px; height: ${height}px;">
+        <div style="width: ${width}px; height: ${height}px; overflow: hidden;">
+          <img src="/demo/screenshots/${figmaFilename}" style="width: ${width}px; height: ${height}px; display: block;" />
+        </div>
+        <div style="width: ${width}px; height: ${height}px; overflow: hidden; border-left: 2px solid #475569;">
+          <img src="/demo/screenshots/${reactFilename}" style="width: ${width}px; height: ${height}px; display: block;" />
+        </div>
+      </div>
+    </div>
+  `;
+  await client.evaluate(`document.body.innerHTML = ${JSON.stringify(html)};`);
+  await client.setViewport(width * 2, height + headerHeight);
+  await sleep(600);
+  await client.captureScreenshot(outputPath);
+  const stat = fs.statSync(outputPath);
+  console.log(`  -> Side-by-side comparison saved: ${outputPath} (${(stat.size / 1024).toFixed(1)} KB)`);
+  return stat.size;
+}
 
 class CDPClient {
   constructor(wsUrl) {
@@ -369,33 +403,35 @@ async function runVerification() {
     const resetToPage1 = await client.evaluate('document.querySelector(".ds-pagination__btn[aria-current=\\"page\\"]")?.innerText.trim()');
     assert(resetToPage1 === '1', `Search filter change reset and clamped page back to Page 1 (actual: page ${resetToPage1})`);
 
-    // Return to standard scenario for screenshot capture
-    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=booking&viewport=1440` });
-    await sleep(1200);
-
-    // Capture 1440px Screenshot
-    console.log('Capturing Booking Screen @ 1440px...');
-    await client.setViewport(1440, 960);
-    await sleep(400);
+    // Return to standard scenario for screenshot capture (exact Figma canvas frames)
+    console.log('Capturing Booking Screen @ 1440px (exact canvas frame 1440x1264)...');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=booking&viewport=1440&mode=canvas` });
+    await client.setViewport(1440, 1264);
+    await sleep(800);
     const pBooking1440 = path.join(SCREENSHOTS_DIR, 'booking-1440.png');
     await client.captureScreenshot(pBooking1440);
 
-    // Capture 1024px Screenshot
-    console.log('Capturing Booking Screen @ 1024px...');
-    await client.evaluate('document.getElementById("btn-viewport-1024").click()');
-    await client.setViewport(1024, 800);
-    await sleep(400);
+    console.log('Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=booking&viewport=1024&mode=canvas` });
+    await client.setViewport(1024, 1264);
+    await sleep(800);
     const pBooking1024 = path.join(SCREENSHOTS_DIR, 'booking-1024.png');
     await client.captureScreenshot(pBooking1024);
+
+    console.log('Generating Booking Side-by-Side Comparisons (Figma vs React)...');
+    const pCompBooking1440 = path.join(SCREENSHOTS_DIR, 'booking-1440-comparison.png');
+    await generateSideBySide(client, 'figma-booking-1440.png', 'booking-1440.png', pCompBooking1440, 'Booking & Ticketing', 1440, 1264);
+
+    const pCompBooking1024 = path.join(SCREENSHOTS_DIR, 'booking-1024-comparison.png');
+    await generateSideBySide(client, 'figma-booking-1024.png', 'booking-1024.png', pCompBooking1024, 'Booking & Ticketing', 1024, 1264);
 
     // -------------------------------------------------------------
     // PART 2: Screen 2 - Accounting & Invoicing
     // -------------------------------------------------------------
     console.log('\n[4/6] Testing Screen 2: Quản lý hóa đơn & kế toán...');
-    await client.evaluate('document.getElementById("tab-accounting").click()');
-    await client.evaluate('document.getElementById("btn-viewport-1440").click()');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=accounting&viewport=1440` });
     await client.setViewport(1440, 960);
-    await sleep(600);
+    await sleep(800);
 
     const acctHeading = await client.evaluate('document.querySelector("h1")?.innerText');
     assert(acctHeading === 'Quản lý hóa đơn & kế toán', 'Screen 2 heading verified');
@@ -467,27 +503,35 @@ async function runVerification() {
     `);
     assert(firstBalanceDesc === '1.950.000 ₫', `Balance sort desc: "1.950.000 ₫" is at top (actual: "${firstBalanceDesc}")`);
 
-    // Capture 1440px Screenshot
-    console.log('Capturing Accounting Screen @ 1440px...');
+    // Capture Accounting exact canvas frames
+    console.log('Capturing Accounting Screen @ 1440px (exact canvas frame 1440x1264)...');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=accounting&viewport=1440&mode=canvas` });
+    await client.setViewport(1440, 1264);
+    await sleep(800);
     const pAcct1440 = path.join(SCREENSHOTS_DIR, 'accounting-1440.png');
     await client.captureScreenshot(pAcct1440);
 
-    // Capture 1024px Screenshot
-    console.log('Capturing Accounting Screen @ 1024px...');
-    await client.evaluate('document.getElementById("btn-viewport-1024").click()');
-    await client.setViewport(1024, 800);
-    await sleep(400);
+    console.log('Capturing Accounting Screen @ 1024px (exact canvas frame 1024x1264)...');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=accounting&viewport=1024&mode=canvas` });
+    await client.setViewport(1024, 1264);
+    await sleep(800);
     const pAcct1024 = path.join(SCREENSHOTS_DIR, 'accounting-1024.png');
     await client.captureScreenshot(pAcct1024);
+
+    console.log('Generating Accounting Side-by-Side Comparisons (Figma vs React)...');
+    const pCompAcct1440 = path.join(SCREENSHOTS_DIR, 'accounting-1440-comparison.png');
+    await generateSideBySide(client, 'figma-accounting-1440.png', 'accounting-1440.png', pCompAcct1440, 'Accounting & Invoicing', 1440, 1264);
+
+    const pCompAcct1024 = path.join(SCREENSHOTS_DIR, 'accounting-1024-comparison.png');
+    await generateSideBySide(client, 'figma-accounting-1024.png', 'accounting-1024.png', pCompAcct1024, 'Accounting & Invoicing', 1024, 1264);
 
     // -------------------------------------------------------------
     // PART 3: Comprehensive DatePicker Keyboard & ARIA Suite
     // -------------------------------------------------------------
     console.log('\n[5/6] Testing DatePicker Keyboard, Focus, Navigation & ARIA Suite...');
-    await client.evaluate('document.getElementById("tab-datepicker").click()');
-    await client.evaluate('document.getElementById("btn-viewport-1440").click()');
+    await client.send('Page.navigate', { url: `http://${HOST}:${PORT}/demo/?tab=datepicker&viewport=1440` });
     await client.setViewport(1440, 960);
-    await sleep(600);
+    await sleep(800);
 
     // 3.1 Accessible Name & Descriptions
     console.log('Testing accessible name, helper/error links...');

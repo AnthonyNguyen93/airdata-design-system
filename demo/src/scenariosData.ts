@@ -35,7 +35,7 @@ export const BOOKING_SCENARIO = {
   defaultDateValue: '06/11/2026',
   primaryAction: 'Tạo đặt chỗ',
   summary: '4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy',
-  limitations: 'Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chọn ngày thực tế với DatePicker.',
+  limitations: 'Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.',
   rows: [
     {
       id: 'row-1',

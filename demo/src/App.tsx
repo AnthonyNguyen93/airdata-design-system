@@ -2,7 +2,6 @@ import * as React from 'react';
 import { BookingScreen } from './BookingScreen';
 import { AccountingScreen } from './AccountingScreen';
 import { DatePickerShowcase } from './DatePickerShowcase';
-import { Button } from '@airdata/design-system';
 
 export function App() {
   const getInitialTab = (): 'booking' | 'accounting' | 'datepicker' => {
@@ -23,17 +22,53 @@ export function App() {
     return 1440;
   };
 
-  const getInitialDataState = (): 'populated' | 'loading' | 'empty' => {
+  const getInitialDataState = (): 'populated' | 'loading' | 'empty' | 'all' => {
     if (typeof window !== 'undefined') {
       const s = new URLSearchParams(window.location.search).get('state');
-      if (s === 'loading' || s === 'empty') return s;
+      if (s === 'loading' || s === 'empty' || s === 'all') return s;
     }
     return 'populated';
   };
 
+  const isCanvasMode = typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('mode') === 'canvas';
+
   const [activeTab, setActiveTab] = React.useState<'booking' | 'accounting' | 'datepicker'>(getInitialTab);
   const [viewportWidth, setViewportWidth] = React.useState<number | 'fluid'>(getInitialViewport);
-  const [dataState, setDataState] = React.useState<'populated' | 'loading' | 'empty'>(getInitialDataState);
+  const [dataState, setDataState] = React.useState<'populated' | 'loading' | 'empty' | 'all'>(getInitialDataState);
+
+  // If in canvas capture mode, render ONLY the screen canvas with exact dimensions and no surrounding UI
+  if (isCanvasMode) {
+    const width = viewportWidth === 1024 ? 1024 : 1440;
+    return (
+      <div
+        id="canvas-capture-root"
+        style={{
+          width: `${width}px`,
+          height: '1264px',
+          overflow: 'hidden',
+          backgroundColor: '#F8FAFC',
+          margin: 0,
+          padding: 0,
+        }}
+      >
+        {activeTab === 'booking' && (
+          <BookingScreen
+            dataState="all"
+            targetWidth={width}
+            isCanvasMode={true}
+          />
+        )}
+        {activeTab === 'accounting' && (
+          <AccountingScreen
+            dataState="all"
+            targetWidth={width}
+            isCanvasMode={true}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#EEF2F6', display: 'flex', flexDirection: 'column' }}>
@@ -211,7 +246,7 @@ export function App() {
                 <select
                   id="select-data-state"
                   value={dataState}
-                  onChange={(e) => setDataState(e.target.value as 'populated' | 'loading' | 'empty')}
+                  onChange={(e) => setDataState(e.target.value as 'populated' | 'loading' | 'empty' | 'all')}
                   style={{
                     backgroundColor: '#0F172A',
                     color: '#FFFFFF',
@@ -223,6 +258,7 @@ export function App() {
                   }}
                 >
                   <option value="populated">Đầy đủ (Populated)</option>
+                  <option value="all">Figma Canvas (3 trạng thái)</option>
                   <option value="loading">Đang tải (Loading)</option>
                   <option value="empty">Trống (Empty)</option>
                 </select>

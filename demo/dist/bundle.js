@@ -6668,28 +6668,23 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const design_system_1 = require("@airdata/design-system");
 const scenariosData_1 = require("./scenariosData");
-function AccountingScreen({ dataState = 'populated', targetWidth = 1440, }) {
+function AccountingScreen({ dataState = 'populated', targetWidth = 1440, isCanvasMode = false, }) {
     // Search state
     const [searchQuery, setSearchQuery] = React.useState('');
     // Accounting date state (default: 06/11/2026 as per scenario)
     const [selectedDate, setSelectedDate] = React.useState(() => (0, design_system_1.parseDisplayDate)(scenariosData_1.ACCOUNTING_SCENARIO.defaultDateValue));
     // Row selection
     const [selectedRowIds, setSelectedRowIds] = React.useState(['row-1']);
-    // Sorting state
-    const [sorting, setSorting] = React.useState({
-        columnId: 'invoiceNumber',
-        direction: 'asc',
-    });
+    // Sorting state (neutral in canvas mode to match Figma scenario order)
+    const [sorting, setSorting] = React.useState(() => isCanvasMode ? null : { columnId: 'invoiceNumber', direction: 'asc' });
     // Pagination state
     const [currentPage, setCurrentPage] = React.useState(1);
     const isMultiPageFixture = typeof window !== 'undefined' &&
         new URLSearchParams(window.location.search).get('fixture') === 'multipage';
     const pageSize = isMultiPageFixture ? 2 : 10;
-    // Filtered rows
+    // Filtered rows for interactive mode
     const filteredRows = React.useMemo(() => {
-        if (dataState === 'empty')
-            return [];
-        if (dataState === 'loading')
+        if (dataState === 'empty' || dataState === 'loading')
             return [];
         let list = [...scenariosData_1.ACCOUNTING_SCENARIO.rows];
         // Filter by search text
@@ -6705,7 +6700,7 @@ function AccountingScreen({ dataState = 'populated', targetWidth = 1440, }) {
         }
         return list;
     }, [dataState, searchQuery, selectedDate]);
-    // Reset page to 1 when filters or dataState change
+    // Reset page to 1 when filters change
     React.useEffect(() => {
         setCurrentPage(1);
     }, [searchQuery, selectedDate, dataState]);
@@ -6716,43 +6711,57 @@ function AccountingScreen({ dataState = 'populated', targetWidth = 1440, }) {
             setCurrentPage(totalPages);
         }
     }, [currentPage, totalPages]);
-    // Status badge color mapping
+    // Status badge mapping matching Figma:
+    // - "Đã thanh toán": subtle green
+    // - "Quá hạn": subtle red/error
+    // - "Chưa thanh toán": subtle yellow/amber
     const renderStatusBadge = (status) => {
         switch (status) {
             case 'Đã thanh toán':
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", appearance: "solid", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", appearance: "subtle", size: "sm", children: status }));
             case 'Quá hạn':
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "error", appearance: "solid", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "error", appearance: "subtle", size: "sm", children: status }));
             case 'Chưa thanh toán':
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "warning", appearance: "subtle", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "warning", appearance: "subtle", size: "sm", children: status }));
             default:
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", size: "sm", children: status }));
         }
     };
-    // Table columns definition (compact density) with proper sort extractors
+    // Table columns definition matching Figma exactly (no monospace fonts)
     const columns = [
         {
             id: 'invoiceNumber',
             header: 'Số hóa đơn',
-            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: { fontFamily: 'var(--ds-theme-typography-family-mono, monospace)', fontWeight: 600 }, children: row.invoiceNumber })),
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+                    fontWeight: 400,
+                    color: 'var(--ds-color-text-primary, #0F172A)',
+                }, children: row.invoiceNumber })),
             sortable: true,
             sortValue: (row) => row.invoiceNumber,
-            width: '130px',
+            width: '120px',
         },
         {
             id: 'customerDescription',
             header: 'Khách hàng / diễn giải',
-            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: { fontWeight: 500, color: 'var(--ds-color-text-primary, #0F172A)' }, children: row.customerDescription })),
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    fontWeight: 400,
+                    color: 'var(--ds-color-text-primary, #0F172A)',
+                    lineHeight: '1.4',
+                    display: 'block',
+                }, children: row.customerDescription })),
             sortable: true,
             sortValue: (row) => row.customerDescription,
         },
         {
             id: 'dueDate',
             header: 'Hạn thanh toán',
-            accessor: 'dueDate',
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    color: 'var(--ds-color-text-primary, #0F172A)',
+                }, children: row.dueDate })),
             sortable: true,
             sortValue: (row) => row.dueDate,
-            width: '140px',
+            width: '144px',
         },
         {
             id: 'status',
@@ -6760,87 +6769,115 @@ function AccountingScreen({ dataState = 'populated', targetWidth = 1440, }) {
             accessor: (row) => renderStatusBadge(row.status),
             sortable: true,
             sortValue: (row) => row.status,
-            width: '150px',
+            width: '136px',
         },
         {
             id: 'balanceDue',
             header: 'Còn phải thu',
             accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
-                    fontFamily: 'var(--ds-theme-typography-family-mono, monospace)',
-                    fontWeight: 600,
-                    color: row.balanceDue === '0 ₫' ? 'var(--ds-color-text-secondary, #64748B)' : '#E11D48',
+                    fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+                    fontWeight: 400,
+                    color: 'var(--ds-color-text-primary, #0F172A)',
                 }, children: row.balanceDue })),
             sortable: true,
             sortValue: (row) => {
-                // Parse numerical amount for proper numerical sort (e.g. "1.950.000 ₫" -> 1950000)
                 const numeric = parseInt(row.balanceDue.replace(/[^0-9]/g, ''), 10);
                 return isNaN(numeric) ? 0 : numeric;
             },
             align: 'end',
-            width: '140px',
+            width: '120px',
         },
     ];
-    // Dynamic summary calculation
+    // Dynamic summary text for interactive demo
     const summaryText = React.useMemo(() => {
         if (dataState === 'loading')
             return 'Đang tổng hợp công nợ...';
         if (filteredRows.length === 0)
             return '0 kết quả tìm thấy.';
-        const paidCount = filteredRows.filter((r) => r.status === 'Đã thanh toán').length;
-        return `${filteredRows.length} hóa đơn · ${paidCount} đã thanh toán · ${scenariosData_1.ACCOUNTING_SCENARIO.summary.split('·')[1] || ''}`;
+        return scenariosData_1.ACCOUNTING_SCENARIO.summary;
     }, [filteredRows, dataState]);
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "airdata-screen-canvas", style: {
+    const showAllSections = dataState === 'all' || isCanvasMode;
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "airdata-screen-canvas", "data-theme": "airdata", style: {
             maxWidth: targetWidth,
             width: '100%',
             margin: '0 auto',
             padding: '32px',
             boxSizing: 'border-box',
             backgroundColor: 'var(--ds-color-surface-subtle, #F8FAFC)',
-            borderRadius: '8px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
-        }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { marginBottom: '24px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: {
+            borderRadius: isCanvasMode ? '0px' : '8px',
+            boxShadow: isCanvasMode ? 'none' : '0 1px 3px rgba(0,0,0,0.06)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif)',
+        }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("h1", { style: {
                             margin: '0 0 6px 0',
                             fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
-                            fontSize: targetWidth <= 1024 ? '24px' : '32px',
+                            fontSize: targetWidth <= 1024 ? '24px' : '28px',
                             fontWeight: 700,
+                            lineHeight: '32px',
                             color: 'var(--ds-color-text-primary, #0F172A)',
                         }, children: scenariosData_1.ACCOUNTING_SCENARIO.title }), (0, jsx_runtime_1.jsx)("p", { style: {
                             margin: 0,
                             fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
-                            fontSize: '15px',
+                            fontSize: '14px',
+                            lineHeight: '20px',
                             color: 'var(--ds-color-text-secondary, #64748B)',
                         }, children: scenariosData_1.ACCOUNTING_SCENARIO.subtitle })] }), (0, jsx_runtime_1.jsxs)("div", { className: "airdata-screen-filters", style: {
                     display: 'flex',
-                    flexWrap: 'wrap',
                     gap: '16px',
-                    alignItems: 'flex-end',
-                    marginBottom: '20px',
-                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { flex: '1 1 320px', minWidth: '240px' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Input, { label: scenariosData_1.ACCOUNTING_SCENARIO.searchLabel, value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "Nh\u1EADp s\u1ED1 h\u00F3a \u0111\u01A1n ho\u1EB7c t\u00EAn kh\u00E1ch h\u00E0ng...", size: "md" }) }), (0, jsx_runtime_1.jsx)("div", { style: { width: targetWidth <= 1024 ? '220px' : '260px', flex: '0 0 auto' }, children: (0, jsx_runtime_1.jsx)(design_system_1.DatePicker, { label: scenariosData_1.ACCOUNTING_SCENARIO.dateLabel, value: selectedDate, onChange: (d) => setSelectedDate(d), size: "md", clearable: true }) }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px', marginBottom: '1px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "md", leadingIcon: (0, jsx_runtime_1.jsx)(design_system_1.SearchIcon, { size: "sm" }), onClick: () => { }, children: "L\u1ECDc" }), (searchQuery || selectedDate) && ((0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "ghost", size: "md", onClick: () => {
-                                    setSearchQuery('');
-                                    setSelectedDate(null);
-                                }, children: "\u0110\u1EB7t l\u1EA1i" }))] })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                    alignItems: 'flex-start',
+                    width: '100%',
+                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { flex: '1 1 auto', minWidth: 0 }, children: (0, jsx_runtime_1.jsx)(design_system_1.Input, { label: scenariosData_1.ACCOUNTING_SCENARIO.searchLabel, value: isCanvasMode ? scenariosData_1.ACCOUNTING_SCENARIO.defaultSearchValue : searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "Nh\u1EADp s\u1ED1 h\u00F3a \u0111\u01A1n ho\u1EB7c t\u00EAn kh\u00E1ch h\u00E0ng...", size: "md", fullWidth: true }) }), (0, jsx_runtime_1.jsx)("div", { style: { width: '328px', flexShrink: 0 }, children: (0, jsx_runtime_1.jsx)(design_system_1.DatePicker, { label: scenariosData_1.ACCOUNTING_SCENARIO.dateLabel, value: selectedDate, onChange: (d) => setSelectedDate(d), size: "md", clearable: true }) })] }), (0, jsx_runtime_1.jsx)("div", { className: "airdata-screen-actions", style: {
                     display: 'flex',
-                    justifyContent: 'space-between',
                     alignItems: 'center',
-                    marginBottom: '16px',
-                }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", size: "md", onClick: () => alert('Thao tác mẫu: Lập hóa đơn mới.'), children: scenariosData_1.ACCOUNTING_SCENARIO.primaryAction }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "subtle", size: "md", leadingIcon: (0, jsx_runtime_1.jsx)(design_system_1.DownloadIcon, { size: "sm" }), onClick: () => alert('Thao tác mẫu: Xuất danh sách sổ cái hóa đơn ra file Excel.'), children: scenariosData_1.ACCOUNTING_SCENARIO.secondaryAction })] }), selectedRowIds.length > 0 && ((0, jsx_runtime_1.jsxs)("span", { style: { fontSize: '13px', color: 'var(--ds-color-text-secondary, #64748B)' }, children: ["\u0110\u00E3 ch\u1ECDn ", selectedRowIds.length, " h\u00F3a \u0111\u01A1n \u0111\u1ED1i so\u00E1t"] }))] }), (0, jsx_runtime_1.jsx)("div", { className: "airdata-screen-summary", style: {
+                    width: '100%',
+                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", size: "md", onClick: () => alert('Thao tác mẫu: Lập hóa đơn mới.'), children: scenariosData_1.ACCOUNTING_SCENARIO.primaryAction }) }), (0, jsx_runtime_1.jsx)("div", { className: "airdata-screen-summary", style: {
                     fontSize: '14px',
-                    fontWeight: 600,
-                    color: 'var(--ds-color-text-primary, #0F172A)',
-                    marginBottom: '12px',
-                    paddingBottom: '8px',
-                    borderBottom: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
-                }, children: summaryText }), (0, jsx_runtime_1.jsx)("div", { style: {
+                    lineHeight: '20px',
+                    fontWeight: 400,
+                    color: 'var(--ds-color-text-secondary, #64748B)',
+                }, children: isCanvasMode ? scenariosData_1.ACCOUNTING_SCENARIO.summary : summaryText }), showAllSections ? ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                    fontSize: '14px',
+                                    lineHeight: '20px',
+                                    color: 'var(--ds-color-text-secondary, #64748B)',
+                                    marginBottom: '8px',
+                                }, children: "D\u1EEF li\u1EC7u / n\u1ED9i dung d\u00E0i" }), (0, jsx_runtime_1.jsx)("div", { style: {
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                                    overflow: 'hidden',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: scenariosData_1.ACCOUNTING_SCENARIO.rows, columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, isRowSelectable: (row) => !row.disabled, selectedRowIds: [], sorting: sorting, sortMode: "client", page: 1, pageSize: 10, totalItems: scenariosData_1.ACCOUNTING_SCENARIO.rows.length }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                    fontSize: '14px',
+                                    lineHeight: '20px',
+                                    color: 'var(--ds-color-text-secondary, #64748B)',
+                                    marginBottom: '8px',
+                                }, children: "Tr\u1EA1ng th\u00E1i t\u1EA3i (thi\u1EBFt k\u1EBF)" }), (0, jsx_runtime_1.jsx)("div", { style: {
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                                    overflow: 'hidden',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: [], columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, loading: true, loadingRows: 4, page: 1, pageSize: 10, totalItems: 4 }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                    fontSize: '14px',
+                                    lineHeight: '20px',
+                                    color: 'var(--ds-color-text-secondary, #64748B)',
+                                    marginBottom: '8px',
+                                }, children: "Kh\u00F4ng c\u00F3 k\u1EBFt qu\u1EA3 (thi\u1EBFt k\u1EBF)" }), (0, jsx_runtime_1.jsx)("div", { style: {
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                                    overflow: 'hidden',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: [], columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, page: 1, pageSize: 10, totalItems: 0, emptyState: "No data available." }) })] })] })) : (
+            /* Single Interactive DataTable for Testing & Demo */
+            (0, jsx_runtime_1.jsx)("div", { style: {
                     backgroundColor: '#FFFFFF',
                     borderRadius: '8px',
                     border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
                     overflow: 'hidden',
-                    marginBottom: '20px',
-                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: filteredRows, columns: columns, getRowId: (row) => row.id, density: "compact", selectable: true, selectedRowIds: selectedRowIds, onSelectedRowIdsChange: setSelectedRowIds, sorting: sorting, onSortingChange: setSorting, sortMode: "client", loading: dataState === 'loading', loadingRows: 4, striped: true, hoverable: true, page: currentPage, pageSize: pageSize, totalItems: filteredRows.length, onPageChange: setCurrentPage, emptyState: (0, jsx_runtime_1.jsxs)("div", { style: { padding: '40px', textAlign: 'center', color: '#64748B' }, children: [(0, jsx_runtime_1.jsx)("p", { style: { fontSize: '16px', fontWeight: 600, margin: '0 0 6px 0' }, children: "Kh\u00F4ng t\u00ECm th\u1EA5y h\u00F3a \u0111\u01A1n n\u00E0o" }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '14px', margin: 0 }, children: "Th\u1EED thay \u0111\u1ED5i b\u1ED9 l\u1ECDc t\u00ECm ki\u1EBFm ho\u1EB7c ng\u00E0y h\u1EA1ch to\u00E1n." })] }) }) }), (0, jsx_runtime_1.jsx)("div", { style: {
-                    fontSize: '13px',
-                    fontStyle: 'italic',
+                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: filteredRows, columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, isRowSelectable: (row) => !row.disabled, selectedRowIds: selectedRowIds, onSelectedRowIdsChange: setSelectedRowIds, sorting: sorting, onSortingChange: setSorting, sortMode: "client", loading: dataState === 'loading', loadingRows: 4, hoverable: true, page: currentPage, pageSize: pageSize, totalItems: filteredRows.length, onPageChange: setCurrentPage, emptyState: (0, jsx_runtime_1.jsxs)("div", { style: { padding: '40px', textAlign: 'center', color: '#64748B' }, children: [(0, jsx_runtime_1.jsx)("p", { style: { fontSize: '16px', fontWeight: 600, margin: '0 0 6px 0' }, children: "Kh\u00F4ng t\u00ECm th\u1EA5y h\u00F3a \u0111\u01A1n n\u00E0o" }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '14px', margin: 0 }, children: "Th\u1EED thay \u0111\u1ED5i b\u1ED9 l\u1ECDc t\u00ECm ki\u1EBFm ho\u1EB7c ng\u00E0y h\u1EA1ch to\u00E1n." })] }) }) })), (0, jsx_runtime_1.jsx)("div", { style: {
+                    fontSize: '14px',
+                    lineHeight: '20px',
                     color: 'var(--ds-color-text-secondary, #64748B)',
-                    lineHeight: '1.5',
                 }, children: scenariosData_1.ACCOUNTING_SCENARIO.limitations })] }));
 }
 
@@ -6902,14 +6939,28 @@ function App() {
     const getInitialDataState = () => {
         if (typeof window !== 'undefined') {
             const s = new URLSearchParams(window.location.search).get('state');
-            if (s === 'loading' || s === 'empty')
+            if (s === 'loading' || s === 'empty' || s === 'all')
                 return s;
         }
         return 'populated';
     };
+    const isCanvasMode = typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('mode') === 'canvas';
     const [activeTab, setActiveTab] = React.useState(getInitialTab);
     const [viewportWidth, setViewportWidth] = React.useState(getInitialViewport);
     const [dataState, setDataState] = React.useState(getInitialDataState);
+    // If in canvas capture mode, render ONLY the screen canvas with exact dimensions and no surrounding UI
+    if (isCanvasMode) {
+        const width = viewportWidth === 1024 ? 1024 : 1440;
+        return ((0, jsx_runtime_1.jsxs)("div", { id: "canvas-capture-root", style: {
+                width: `${width}px`,
+                height: '1264px',
+                overflow: 'hidden',
+                backgroundColor: '#F8FAFC',
+                margin: 0,
+                padding: 0,
+            }, children: [activeTab === 'booking' && ((0, jsx_runtime_1.jsx)(BookingScreen_1.BookingScreen, { dataState: "all", targetWidth: width, isCanvasMode: true })), activeTab === 'accounting' && ((0, jsx_runtime_1.jsx)(AccountingScreen_1.AccountingScreen, { dataState: "all", targetWidth: width, isCanvasMode: true }))] }));
+    }
     return ((0, jsx_runtime_1.jsxs)("div", { style: { minHeight: '100vh', backgroundColor: '#EEF2F6', display: 'flex', flexDirection: 'column' }, children: [(0, jsx_runtime_1.jsx)("header", { style: {
                     backgroundColor: '#1E293B',
                     color: '#FFFFFF',
@@ -6998,7 +7049,7 @@ function App() {
                                                 padding: '4px 8px',
                                                 fontSize: '12px',
                                                 cursor: 'pointer',
-                                            }, children: [(0, jsx_runtime_1.jsx)("option", { value: "populated", children: "\u0110\u1EA7y \u0111\u1EE7 (Populated)" }), (0, jsx_runtime_1.jsx)("option", { value: "loading", children: "\u0110ang t\u1EA3i (Loading)" }), (0, jsx_runtime_1.jsx)("option", { value: "empty", children: "Tr\u1ED1ng (Empty)" })] })] }))] })] }) }), (0, jsx_runtime_1.jsx)("main", { style: { flex: 1, padding: '32px 16px', display: 'flex', justifyContent: 'center' }, children: (0, jsx_runtime_1.jsxs)("div", { id: "viewport-simulator-container", style: {
+                                            }, children: [(0, jsx_runtime_1.jsx)("option", { value: "populated", children: "\u0110\u1EA7y \u0111\u1EE7 (Populated)" }), (0, jsx_runtime_1.jsx)("option", { value: "all", children: "Figma Canvas (3 tr\u1EA1ng th\u00E1i)" }), (0, jsx_runtime_1.jsx)("option", { value: "loading", children: "\u0110ang t\u1EA3i (Loading)" }), (0, jsx_runtime_1.jsx)("option", { value: "empty", children: "Tr\u1ED1ng (Empty)" })] })] }))] })] }) }), (0, jsx_runtime_1.jsx)("main", { style: { flex: 1, padding: '32px 16px', display: 'flex', justifyContent: 'center' }, children: (0, jsx_runtime_1.jsxs)("div", { id: "viewport-simulator-container", style: {
                         width: viewportWidth === 'fluid' ? '100%' : `${viewportWidth}px`,
                         maxWidth: '100%',
                         transition: 'width 200ms ease',
@@ -7045,28 +7096,23 @@ const jsx_runtime_1 = require("react/jsx-runtime");
 const React = __importStar(require("react"));
 const design_system_1 = require("@airdata/design-system");
 const scenariosData_1 = require("./scenariosData");
-function BookingScreen({ dataState = 'populated', targetWidth = 1440 }) {
+function BookingScreen({ dataState = 'populated', targetWidth = 1440, isCanvasMode = false, }) {
     // Search query state
     const [searchQuery, setSearchQuery] = React.useState('');
     // Departure date state (initialized to 06/11/2026 as per scenario)
     const [selectedDate, setSelectedDate] = React.useState(() => (0, design_system_1.parseDisplayDate)(scenariosData_1.BOOKING_SCENARIO.defaultDateValue));
-    // Row selection
+    // Row selection (Row 1 selected by default in interactive mode)
     const [selectedRowIds, setSelectedRowIds] = React.useState(['row-1']);
-    // Sorting state
-    const [sorting, setSorting] = React.useState({
-        columnId: 'code',
-        direction: 'asc',
-    });
+    // Sorting state (neutral in canvas mode to match Figma scenario order)
+    const [sorting, setSorting] = React.useState(() => isCanvasMode ? null : { columnId: 'code', direction: 'asc' });
     // Pagination state
     const [currentPage, setCurrentPage] = React.useState(1);
     const isMultiPageFixture = typeof window !== 'undefined' &&
         new URLSearchParams(window.location.search).get('fixture') === 'multipage';
     const pageSize = isMultiPageFixture ? 2 : 10;
-    // Filtered rows
+    // Filtered rows for interactive mode
     const filteredRows = React.useMemo(() => {
-        if (dataState === 'empty')
-            return [];
-        if (dataState === 'loading')
+        if (dataState === 'empty' || dataState === 'loading')
             return [];
         let list = [...scenariosData_1.BOOKING_SCENARIO.rows];
         // Filter by search text
@@ -7082,7 +7128,7 @@ function BookingScreen({ dataState = 'populated', targetWidth = 1440 }) {
         }
         return list;
     }, [dataState, searchQuery, selectedDate]);
-    // Reset page to 1 when filters or dataState change
+    // Reset page to 1 when filters change
     React.useEffect(() => {
         setCurrentPage(1);
     }, [searchQuery, selectedDate, dataState]);
@@ -7093,67 +7139,83 @@ function BookingScreen({ dataState = 'populated', targetWidth = 1440 }) {
             setCurrentPage(totalPages);
         }
     }, [currentPage, totalPages]);
-    // Status badge color mapping
-    const renderStatusBadge = (status) => {
+    // Status badge mapping matching Figma:
+    // - "Đã xuất vé": solid green
+    // - "Chờ xuất vé": subtle yellow/amber
+    // - "Đã hủy": subtle neutral/muted grey
+    const renderStatusBadge = (status, disabled) => {
+        if (disabled || status === 'Đã hủy') {
+            return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", appearance: "subtle", size: "sm", children: status }));
+        }
         switch (status) {
             case 'Đã xuất vé':
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", appearance: "solid", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "success", appearance: "solid", size: "sm", children: status }));
             case 'Chờ xuất vé':
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "warning", appearance: "subtle", size: "sm", children: status });
-            case 'Đã hủy':
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "error", appearance: "subtle", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "warning", appearance: "subtle", size: "sm", children: status }));
             default:
-                return (0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", size: "sm", children: status });
+                return ((0, jsx_runtime_1.jsx)(design_system_1.Badge, { variant: "neutral", size: "sm", children: status }));
         }
     };
-    // Table columns definition matching approved scenario with proper sort extractors
+    // Table columns definition with Figma-exact column widths and styles
     const columns = [
         {
             id: 'code',
             header: 'Mã đặt chỗ',
-            accessor: 'code',
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+                }, children: row.code })),
             sortable: true,
             sortValue: (row) => row.code,
-            width: '130px',
+            width: '120px',
         },
         {
             id: 'passengerItinerary',
             header: 'Hành khách / hành trình',
-            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: { fontWeight: 500, color: 'var(--ds-color-text-primary, #0F172A)' }, children: row.passengerItinerary })),
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    fontWeight: 400,
+                    color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+                    lineHeight: '1.4',
+                    display: 'block',
+                }, children: row.passengerItinerary })),
             sortable: true,
             sortValue: (row) => row.passengerItinerary,
         },
         {
             id: 'departure',
             header: 'Khởi hành',
-            accessor: 'departure',
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+                }, children: row.departure })),
             sortable: true,
             sortValue: (row) => row.departure,
-            width: '150px',
+            width: '144px',
         },
         {
             id: 'status',
             header: 'Trạng thái',
-            accessor: (row) => renderStatusBadge(row.status),
+            accessor: (row) => renderStatusBadge(row.status, row.disabled),
             sortable: true,
             sortValue: (row) => row.status,
-            width: '150px',
+            width: '136px',
         },
         {
             id: 'amount',
             header: 'Tổng tiền',
-            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: { fontFamily: 'var(--ds-theme-typography-family-mono, monospace)', fontWeight: 600 }, children: row.amount })),
+            accessor: (row) => ((0, jsx_runtime_1.jsx)("span", { style: {
+                    fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+                    fontWeight: 400,
+                    color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+                }, children: row.amount })),
             sortable: true,
             sortValue: (row) => {
-                // Parse numerical amount for proper numerical sort (e.g. "2.450.000 ₫" -> 2450000)
                 const numeric = parseInt(row.amount.replace(/[^0-9]/g, ''), 10);
                 return isNaN(numeric) ? 0 : numeric;
             },
             align: 'end',
-            width: '140px',
+            width: '120px',
         },
     ];
-    // Dynamic summary calculation
+    // Dynamic summary text for interactive demo
     const summaryText = React.useMemo(() => {
         if (dataState === 'loading')
             return 'Đang đồng bộ dữ liệu đặt chỗ...';
@@ -7164,60 +7226,88 @@ function BookingScreen({ dataState = 'populated', targetWidth = 1440 }) {
         const cancelledCount = filteredRows.filter((r) => r.status === 'Đã hủy').length;
         return `${filteredRows.length} đặt chỗ · ${issuedCount} đã xuất vé · ${pendingCount} chờ xuất vé · ${cancelledCount} đã hủy`;
     }, [filteredRows, dataState]);
-    return ((0, jsx_runtime_1.jsxs)("div", { className: "airdata-screen-canvas", style: {
+    const showAllSections = dataState === 'all' || isCanvasMode;
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "airdata-screen-canvas", "data-theme": "airdata", style: {
             maxWidth: targetWidth,
             width: '100%',
             margin: '0 auto',
             padding: '32px',
             boxSizing: 'border-box',
             backgroundColor: 'var(--ds-color-surface-subtle, #F8FAFC)',
-            borderRadius: '8px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
-        }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { marginBottom: '24px' }, children: [(0, jsx_runtime_1.jsx)("h1", { style: {
+            borderRadius: isCanvasMode ? '0px' : '8px',
+            boxShadow: isCanvasMode ? 'none' : '0 1px 3px rgba(0,0,0,0.06)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif)',
+        }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("h1", { style: {
                             margin: '0 0 6px 0',
                             fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
-                            fontSize: targetWidth <= 1024 ? '24px' : '32px',
+                            fontSize: targetWidth <= 1024 ? '24px' : '28px',
                             fontWeight: 700,
+                            lineHeight: '32px',
                             color: 'var(--ds-color-text-primary, #0F172A)',
                         }, children: scenariosData_1.BOOKING_SCENARIO.title }), (0, jsx_runtime_1.jsx)("p", { style: {
                             margin: 0,
                             fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
-                            fontSize: '15px',
+                            fontSize: '14px',
+                            lineHeight: '20px',
                             color: 'var(--ds-color-text-secondary, #64748B)',
                         }, children: scenariosData_1.BOOKING_SCENARIO.subtitle })] }), (0, jsx_runtime_1.jsxs)("div", { className: "airdata-screen-filters", style: {
                     display: 'flex',
-                    flexWrap: 'wrap',
                     gap: '16px',
-                    alignItems: 'flex-end',
-                    marginBottom: '20px',
-                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { flex: '1 1 320px', minWidth: '240px' }, children: (0, jsx_runtime_1.jsx)(design_system_1.Input, { label: scenariosData_1.BOOKING_SCENARIO.searchLabel, value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "Nh\u1EADp m\u00E3 v\u00E9 ho\u1EB7c t\u00EAn h\u00E0nh kh\u00E1ch...", size: "md" }) }), (0, jsx_runtime_1.jsx)("div", { style: { width: targetWidth <= 1024 ? '220px' : '260px', flex: '0 0 auto' }, children: (0, jsx_runtime_1.jsx)(design_system_1.DatePicker, { label: scenariosData_1.BOOKING_SCENARIO.dateLabel, value: selectedDate, onChange: (d) => setSelectedDate(d), size: "md", clearable: true }) }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px', marginBottom: '1px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "secondary", size: "md", leadingIcon: (0, jsx_runtime_1.jsx)(design_system_1.SearchIcon, { size: "sm" }), onClick: () => {
-                                    // Trigger search filter
-                                }, children: "L\u1ECDc" }), (searchQuery || selectedDate) && ((0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "ghost", size: "md", onClick: () => {
-                                    setSearchQuery('');
-                                    setSelectedDate(null);
-                                }, children: "\u0110\u1EB7t l\u1EA1i" }))] })] }), (0, jsx_runtime_1.jsxs)("div", { style: {
+                    alignItems: 'flex-start',
+                    width: '100%',
+                }, children: [(0, jsx_runtime_1.jsx)("div", { style: { flex: '1 1 auto', minWidth: 0 }, children: (0, jsx_runtime_1.jsx)(design_system_1.Input, { label: scenariosData_1.BOOKING_SCENARIO.searchLabel, value: isCanvasMode ? scenariosData_1.BOOKING_SCENARIO.defaultSearchValue : searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "Nh\u1EADp m\u00E3 v\u00E9 ho\u1EB7c t\u00EAn h\u00E0nh kh\u00E1ch...", size: "md", fullWidth: true }) }), (0, jsx_runtime_1.jsx)("div", { style: { width: '328px', flexShrink: 0 }, children: (0, jsx_runtime_1.jsx)(design_system_1.DatePicker, { label: scenariosData_1.BOOKING_SCENARIO.dateLabel, value: selectedDate, onChange: (d) => setSelectedDate(d), size: "md", clearable: true }) })] }), (0, jsx_runtime_1.jsx)("div", { className: "airdata-screen-actions", style: {
                     display: 'flex',
-                    justifyContent: 'space-between',
                     alignItems: 'center',
-                    marginBottom: '16px',
-                }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", size: "md", onClick: () => alert('Thao tác mẫu: Tạo đặt chỗ vé máy bay mới.'), children: scenariosData_1.BOOKING_SCENARIO.primaryAction }), selectedRowIds.length > 0 && ((0, jsx_runtime_1.jsxs)("span", { style: { fontSize: '13px', color: 'var(--ds-color-text-secondary, #64748B)' }, children: ["\u0110\u00E3 ch\u1ECDn ", selectedRowIds.length, " d\u00F2ng"] }))] }), (0, jsx_runtime_1.jsx)("div", { className: "airdata-screen-summary", style: {
+                    width: '100%',
+                }, children: (0, jsx_runtime_1.jsx)(design_system_1.Button, { variant: "primary", size: "md", onClick: () => alert('Thao tác mẫu: Tạo đặt chỗ vé máy bay mới.'), children: scenariosData_1.BOOKING_SCENARIO.primaryAction }) }), (0, jsx_runtime_1.jsx)("div", { className: "airdata-screen-summary", style: {
                     fontSize: '14px',
-                    fontWeight: 600,
-                    color: 'var(--ds-color-text-primary, #0F172A)',
-                    marginBottom: '12px',
-                    paddingBottom: '8px',
-                    borderBottom: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
-                }, children: summaryText }), (0, jsx_runtime_1.jsx)("div", { style: {
+                    lineHeight: '20px',
+                    fontWeight: 400,
+                    color: 'var(--ds-color-text-secondary, #64748B)',
+                }, children: isCanvasMode ? scenariosData_1.BOOKING_SCENARIO.summary : summaryText }), showAllSections ? ((0, jsx_runtime_1.jsxs)(jsx_runtime_1.Fragment, { children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                    fontSize: '14px',
+                                    lineHeight: '20px',
+                                    color: 'var(--ds-color-text-secondary, #64748B)',
+                                    marginBottom: '8px',
+                                }, children: "D\u1EEF li\u1EC7u / n\u1ED9i dung d\u00E0i" }), (0, jsx_runtime_1.jsx)("div", { style: {
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                                    overflow: 'hidden',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: scenariosData_1.BOOKING_SCENARIO.rows, columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, isRowSelectable: (row) => !row.disabled, selectedRowIds: [], sorting: sorting, sortMode: "client", page: 1, pageSize: 10, totalItems: scenariosData_1.BOOKING_SCENARIO.rows.length }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                    fontSize: '14px',
+                                    lineHeight: '20px',
+                                    color: 'var(--ds-color-text-secondary, #64748B)',
+                                    marginBottom: '8px',
+                                }, children: "Tr\u1EA1ng th\u00E1i t\u1EA3i (thi\u1EBFt k\u1EBF)" }), (0, jsx_runtime_1.jsx)("div", { style: {
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                                    overflow: 'hidden',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: [], columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, loading: true, loadingRows: 4, page: 1, pageSize: 10, totalItems: 4 }) })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: {
+                                    fontSize: '14px',
+                                    lineHeight: '20px',
+                                    color: 'var(--ds-color-text-secondary, #64748B)',
+                                    marginBottom: '8px',
+                                }, children: "Kh\u00F4ng c\u00F3 k\u1EBFt qu\u1EA3 (thi\u1EBFt k\u1EBF)" }), (0, jsx_runtime_1.jsx)("div", { style: {
+                                    backgroundColor: '#FFFFFF',
+                                    borderRadius: '8px',
+                                    border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                                    overflow: 'hidden',
+                                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: [], columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, page: 1, pageSize: 10, totalItems: 0, emptyState: "No data available." }) })] })] })) : (
+            /* Single Interactive DataTable for Testing & Demo */
+            (0, jsx_runtime_1.jsx)("div", { style: {
                     backgroundColor: '#FFFFFF',
                     borderRadius: '8px',
                     border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
                     overflow: 'hidden',
-                    marginBottom: '20px',
-                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: filteredRows, columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, isRowSelectable: (row) => !row.disabled, selectedRowIds: selectedRowIds, onSelectedRowIdsChange: setSelectedRowIds, sorting: sorting, onSortingChange: setSorting, sortMode: "client", loading: dataState === 'loading', loadingRows: 4, striped: true, hoverable: true, page: currentPage, pageSize: pageSize, totalItems: filteredRows.length, onPageChange: setCurrentPage, emptyState: (0, jsx_runtime_1.jsxs)("div", { style: { padding: '40px', textAlign: 'center', color: '#64748B' }, children: [(0, jsx_runtime_1.jsx)("p", { style: { fontSize: '16px', fontWeight: 600, margin: '0 0 6px 0' }, children: "Kh\u00F4ng t\u00ECm th\u1EA5y \u0111\u1EB7t ch\u1ED7 n\u00E0o" }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '14px', margin: 0 }, children: "Th\u1EED thay \u0111\u1ED5i b\u1ED9 l\u1ECDc t\u00ECm ki\u1EBFm ho\u1EB7c ng\u00E0y kh\u1EDFi h\u00E0nh." })] }) }) }), (0, jsx_runtime_1.jsx)("div", { style: {
-                    fontSize: '13px',
-                    fontStyle: 'italic',
+                }, children: (0, jsx_runtime_1.jsx)(design_system_1.DataTable, { data: filteredRows, columns: columns, getRowId: (row) => row.id, density: "comfortable", selectable: true, isRowSelectable: (row) => !row.disabled, selectedRowIds: selectedRowIds, onSelectedRowIdsChange: setSelectedRowIds, sorting: sorting, onSortingChange: setSorting, sortMode: "client", loading: dataState === 'loading', loadingRows: 4, hoverable: true, page: currentPage, pageSize: pageSize, totalItems: filteredRows.length, onPageChange: setCurrentPage, emptyState: (0, jsx_runtime_1.jsxs)("div", { style: { padding: '40px', textAlign: 'center', color: '#64748B' }, children: [(0, jsx_runtime_1.jsx)("p", { style: { fontSize: '16px', fontWeight: 600, margin: '0 0 6px 0' }, children: "Kh\u00F4ng t\u00ECm th\u1EA5y \u0111\u1EB7t ch\u1ED7 n\u00E0o" }), (0, jsx_runtime_1.jsx)("p", { style: { fontSize: '14px', margin: 0 }, children: "Th\u1EED thay \u0111\u1ED5i b\u1ED9 l\u1ECDc t\u00ECm ki\u1EBFm ho\u1EB7c ng\u00E0y kh\u1EDFi h\u00E0nh." })] }) }) })), (0, jsx_runtime_1.jsx)("div", { style: {
+                    fontSize: '14px',
+                    lineHeight: '20px',
                     color: 'var(--ds-color-text-secondary, #64748B)',
-                    lineHeight: '1.5',
                 }, children: scenariosData_1.BOOKING_SCENARIO.limitations })] }));
 }
 
@@ -7347,7 +7437,7 @@ exports.BOOKING_SCENARIO = {
     defaultDateValue: '06/11/2026',
     primaryAction: 'Tạo đặt chỗ',
     summary: '4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy',
-    limitations: 'Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chọn ngày thực tế với DatePicker.',
+    limitations: 'Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.',
     rows: [
         {
             id: 'row-1',

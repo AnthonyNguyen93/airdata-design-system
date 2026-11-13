@@ -7,18 +7,22 @@ import {
   DataTableColumn,
   DataTableSorting,
   Badge,
-  SearchIcon,
   formatDisplayDate,
   parseDisplayDate,
 } from '@airdata/design-system';
 import { BOOKING_SCENARIO, BookingRow } from './scenariosData';
 
 export interface BookingScreenProps {
-  dataState?: 'populated' | 'loading' | 'empty';
+  dataState?: 'populated' | 'loading' | 'empty' | 'all';
   targetWidth?: number;
+  isCanvasMode?: boolean;
 }
 
-export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: BookingScreenProps) {
+export function BookingScreen({
+  dataState = 'populated',
+  targetWidth = 1440,
+  isCanvasMode = false,
+}: BookingScreenProps) {
   // Search query state
   const [searchQuery, setSearchQuery] = React.useState('');
   // Departure date state (initialized to 06/11/2026 as per scenario)
@@ -26,14 +30,13 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     parseDisplayDate(BOOKING_SCENARIO.defaultDateValue)
   );
 
-  // Row selection
+  // Row selection (Row 1 selected by default in interactive mode)
   const [selectedRowIds, setSelectedRowIds] = React.useState<string[]>(['row-1']);
 
-  // Sorting state
-  const [sorting, setSorting] = React.useState<DataTableSorting | null>({
-    columnId: 'code',
-    direction: 'asc',
-  });
+  // Sorting state (neutral in canvas mode to match Figma scenario order)
+  const [sorting, setSorting] = React.useState<DataTableSorting | null>(() =>
+    isCanvasMode ? null : { columnId: 'code', direction: 'asc' }
+  );
 
   // Pagination state
   const [currentPage, setCurrentPage] = React.useState(1);
@@ -42,10 +45,9 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     new URLSearchParams(window.location.search).get('fixture') === 'multipage';
   const pageSize = isMultiPageFixture ? 2 : 10;
 
-  // Filtered rows
+  // Filtered rows for interactive mode
   const filteredRows = React.useMemo(() => {
-    if (dataState === 'empty') return [];
-    if (dataState === 'loading') return [];
+    if (dataState === 'empty' || dataState === 'loading') return [];
 
     let list = [...BOOKING_SCENARIO.rows];
 
@@ -68,7 +70,7 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     return list;
   }, [dataState, searchQuery, selectedDate]);
 
-  // Reset page to 1 when filters or dataState change
+  // Reset page to 1 when filters change
   React.useEffect(() => {
     setCurrentPage(1);
   }, [searchQuery, selectedDate, dataState]);
@@ -81,35 +83,70 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     }
   }, [currentPage, totalPages]);
 
-  // Status badge color mapping
-  const renderStatusBadge = (status: BookingRow['status']) => {
+  // Status badge mapping matching Figma:
+  // - "Đã xuất vé": solid green
+  // - "Chờ xuất vé": subtle yellow/amber
+  // - "Đã hủy": subtle neutral/muted grey
+  const renderStatusBadge = (status: BookingRow['status'], disabled?: boolean) => {
+    if (disabled || status === 'Đã hủy') {
+      return (
+        <Badge variant="neutral" appearance="subtle" size="sm">
+          {status}
+        </Badge>
+      );
+    }
     switch (status) {
       case 'Đã xuất vé':
-        return <Badge variant="success" appearance="solid" size="sm">{status}</Badge>;
+        return (
+          <Badge variant="success" appearance="solid" size="sm">
+            {status}
+          </Badge>
+        );
       case 'Chờ xuất vé':
-        return <Badge variant="warning" appearance="subtle" size="sm">{status}</Badge>;
-      case 'Đã hủy':
-        return <Badge variant="error" appearance="subtle" size="sm">{status}</Badge>;
+        return (
+          <Badge variant="warning" appearance="subtle" size="sm">
+            {status}
+          </Badge>
+        );
       default:
-        return <Badge variant="neutral" size="sm">{status}</Badge>;
+        return (
+          <Badge variant="neutral" size="sm">
+            {status}
+          </Badge>
+        );
     }
   };
 
-  // Table columns definition matching approved scenario with proper sort extractors
+  // Table columns definition with Figma-exact column widths and styles
   const columns: DataTableColumn<BookingRow>[] = [
     {
       id: 'code',
       header: 'Mã đặt chỗ',
-      accessor: 'code',
+      accessor: (row) => (
+        <span
+          style={{
+            color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+          }}
+        >
+          {row.code}
+        </span>
+      ),
       sortable: true,
       sortValue: (row) => row.code,
-      width: '130px',
+      width: '120px',
     },
     {
       id: 'passengerItinerary',
       header: 'Hành khách / hành trình',
       accessor: (row) => (
-        <span style={{ fontWeight: 500, color: 'var(--ds-color-text-primary, #0F172A)' }}>
+        <span
+          style={{
+            fontWeight: 400,
+            color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+            lineHeight: '1.4',
+            display: 'block',
+          }}
+        >
           {row.passengerItinerary}
         </span>
       ),
@@ -119,39 +156,52 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     {
       id: 'departure',
       header: 'Khởi hành',
-      accessor: 'departure',
+      accessor: (row) => (
+        <span
+          style={{
+            color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+          }}
+        >
+          {row.departure}
+        </span>
+      ),
       sortable: true,
       sortValue: (row) => row.departure,
-      width: '150px',
+      width: '144px',
     },
     {
       id: 'status',
       header: 'Trạng thái',
-      accessor: (row) => renderStatusBadge(row.status),
+      accessor: (row) => renderStatusBadge(row.status, row.disabled),
       sortable: true,
       sortValue: (row) => row.status,
-      width: '150px',
+      width: '136px',
     },
     {
       id: 'amount',
       header: 'Tổng tiền',
       accessor: (row) => (
-        <span style={{ fontFamily: 'var(--ds-theme-typography-family-mono, monospace)', fontWeight: 600 }}>
+        <span
+          style={{
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+            fontWeight: 400,
+            color: row.disabled ? '#94A3B8' : 'var(--ds-color-text-primary, #0F172A)',
+          }}
+        >
           {row.amount}
         </span>
       ),
       sortable: true,
       sortValue: (row) => {
-        // Parse numerical amount for proper numerical sort (e.g. "2.450.000 ₫" -> 2450000)
         const numeric = parseInt(row.amount.replace(/[^0-9]/g, ''), 10);
         return isNaN(numeric) ? 0 : numeric;
       },
       align: 'end',
-      width: '140px',
+      width: '120px',
     },
   ];
 
-  // Dynamic summary calculation
+  // Dynamic summary text for interactive demo
   const summaryText = React.useMemo(() => {
     if (dataState === 'loading') return 'Đang đồng bộ dữ liệu đặt chỗ...';
     if (filteredRows.length === 0) return '0 kết quả tìm thấy.';
@@ -161,9 +211,12 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
     return `${filteredRows.length} đặt chỗ · ${issuedCount} đã xuất vé · ${pendingCount} chờ xuất vé · ${cancelledCount} đã hủy`;
   }, [filteredRows, dataState]);
 
+  const showAllSections = dataState === 'all' || isCanvasMode;
+
   return (
     <div
       className="airdata-screen-canvas"
+      data-theme="airdata"
       style={{
         maxWidth: targetWidth,
         width: '100%',
@@ -171,18 +224,23 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
         padding: '32px',
         boxSizing: 'border-box',
         backgroundColor: 'var(--ds-color-surface-subtle, #F8FAFC)',
-        borderRadius: '8px',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.06)',
+        borderRadius: isCanvasMode ? '0px' : '8px',
+        boxShadow: isCanvasMode ? 'none' : '0 1px 3px rgba(0,0,0,0.06)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '16px',
+        fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif)',
       }}
     >
       {/* 1. Header: Title & Subtitle */}
-      <div style={{ marginBottom: '24px' }}>
+      <div>
         <h1
           style={{
             margin: '0 0 6px 0',
             fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
-            fontSize: targetWidth <= 1024 ? '24px' : '32px',
+            fontSize: targetWidth <= 1024 ? '24px' : '28px',
             fontWeight: 700,
+            lineHeight: '32px',
             color: 'var(--ds-color-text-primary, #0F172A)',
           }}
         >
@@ -192,7 +250,8 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
           style={{
             margin: 0,
             fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
-            fontSize: '15px',
+            fontSize: '14px',
+            lineHeight: '20px',
             color: 'var(--ds-color-text-secondary, #64748B)',
           }}
         >
@@ -200,28 +259,28 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
         </p>
       </div>
 
-      {/* 2. Filters Row */}
+      {/* 2. Filters Row: Search Input + DatePicker only (NO extra buttons) */}
       <div
         className="airdata-screen-filters"
         style={{
           display: 'flex',
-          flexWrap: 'wrap',
           gap: '16px',
-          alignItems: 'flex-end',
-          marginBottom: '20px',
+          alignItems: 'flex-start',
+          width: '100%',
         }}
       >
-        <div style={{ flex: '1 1 320px', minWidth: '240px' }}>
+        <div style={{ flex: '1 1 auto', minWidth: 0 }}>
           <Input
             label={BOOKING_SCENARIO.searchLabel}
-            value={searchQuery}
+            value={isCanvasMode ? BOOKING_SCENARIO.defaultSearchValue : searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Nhập mã vé hoặc tên hành khách..."
             size="md"
+            fullWidth={true}
           />
         </div>
 
-        <div style={{ width: targetWidth <= 1024 ? '220px' : '260px', flex: '0 0 auto' }}>
+        <div style={{ width: '328px', flexShrink: 0 }}>
           <DatePicker
             label={BOOKING_SCENARIO.dateLabel}
             value={selectedDate}
@@ -230,41 +289,15 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
             clearable={true}
           />
         </div>
-
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '1px' }}>
-          <Button
-            variant="secondary"
-            size="md"
-            leadingIcon={<SearchIcon size="sm" />}
-            onClick={() => {
-              // Trigger search filter
-            }}
-          >
-            Lọc
-          </Button>
-
-          {(searchQuery || selectedDate) && (
-            <Button
-              variant="ghost"
-              size="md"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedDate(null);
-              }}
-            >
-              Đặt lại
-            </Button>
-          )}
-        </div>
       </div>
 
-      {/* 3. Action Row */}
+      {/* 3. Action Row: Single primary button (NO extra buttons or selection counters) */}
       <div
+        className="airdata-screen-actions"
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: '16px',
+          width: '100%',
         }}
       >
         <Button
@@ -274,79 +307,179 @@ export function BookingScreen({ dataState = 'populated', targetWidth = 1440 }: B
         >
           {BOOKING_SCENARIO.primaryAction}
         </Button>
-
-        {selectedRowIds.length > 0 && (
-          <span style={{ fontSize: '13px', color: 'var(--ds-color-text-secondary, #64748B)' }}>
-            Đã chọn {selectedRowIds.length} dòng
-          </span>
-        )}
       </div>
 
-      {/* 4. Summary Line */}
+      {/* 4. Summary Text: Regular weight, no border */}
       <div
         className="airdata-screen-summary"
         style={{
           fontSize: '14px',
-          fontWeight: 600,
-          color: 'var(--ds-color-text-primary, #0F172A)',
-          marginBottom: '12px',
-          paddingBottom: '8px',
-          borderBottom: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+          lineHeight: '20px',
+          fontWeight: 400,
+          color: 'var(--ds-color-text-secondary, #64748B)',
         }}
       >
-        {summaryText}
+        {isCanvasMode ? BOOKING_SCENARIO.summary : summaryText}
       </div>
 
-      {/* 5. Production DataTable */}
-      <div
-        style={{
-          backgroundColor: '#FFFFFF',
-          borderRadius: '8px',
-          border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
-          overflow: 'hidden',
-          marginBottom: '20px',
-        }}
-      >
-        <DataTable<BookingRow>
-          data={filteredRows}
-          columns={columns}
-          getRowId={(row) => row.id}
-          density="comfortable"
-          selectable={true}
-          isRowSelectable={(row) => !row.disabled}
-          selectedRowIds={selectedRowIds}
-          onSelectedRowIdsChange={setSelectedRowIds}
-          sorting={sorting}
-          onSortingChange={setSorting}
-          sortMode="client"
-          loading={dataState === 'loading'}
-          loadingRows={4}
-          striped={true}
-          hoverable={true}
-          page={currentPage}
-          pageSize={pageSize}
-          totalItems={filteredRows.length}
-          onPageChange={setCurrentPage}
-          emptyState={
-            <div style={{ padding: '40px', textAlign: 'center', color: '#64748B' }}>
-              <p style={{ fontSize: '16px', fontWeight: 600, margin: '0 0 6px 0' }}>
-                Không tìm thấy đặt chỗ nào
-              </p>
-              <p style={{ fontSize: '14px', margin: 0 }}>
-                Thử thay đổi bộ lọc tìm kiếm hoặc ngày khởi hành.
-              </p>
+      {/* 5. Table Sections */}
+      {showAllSections ? (
+        <>
+          {/* Section 1: Populated Data */}
+          <div>
+            <div
+              style={{
+                fontSize: '14px',
+                lineHeight: '20px',
+                color: 'var(--ds-color-text-secondary, #64748B)',
+                marginBottom: '8px',
+              }}
+            >
+              Dữ liệu / nội dung dài
             </div>
-          }
-        />
-      </div>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderRadius: '8px',
+                border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                overflow: 'hidden',
+              }}
+            >
+              <DataTable<BookingRow>
+                data={BOOKING_SCENARIO.rows}
+                columns={columns}
+                getRowId={(row) => row.id}
+                density="comfortable"
+                selectable={true}
+                isRowSelectable={(row) => !row.disabled}
+                selectedRowIds={[]}
+                sorting={sorting}
+                sortMode="client"
+                page={1}
+                pageSize={10}
+                totalItems={BOOKING_SCENARIO.rows.length}
+              />
+            </div>
+          </div>
+
+          {/* Section 2: Loading State */}
+          <div>
+            <div
+              style={{
+                fontSize: '14px',
+                lineHeight: '20px',
+                color: 'var(--ds-color-text-secondary, #64748B)',
+                marginBottom: '8px',
+              }}
+            >
+              Trạng thái tải (thiết kế)
+            </div>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderRadius: '8px',
+                border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                overflow: 'hidden',
+              }}
+            >
+              <DataTable<BookingRow>
+                data={[]}
+                columns={columns}
+                getRowId={(row) => row.id}
+                density="comfortable"
+                selectable={true}
+                loading={true}
+                loadingRows={4}
+                page={1}
+                pageSize={10}
+                totalItems={4}
+              />
+            </div>
+          </div>
+
+          {/* Section 3: Empty State */}
+          <div>
+            <div
+              style={{
+                fontSize: '14px',
+                lineHeight: '20px',
+                color: 'var(--ds-color-text-secondary, #64748B)',
+                marginBottom: '8px',
+              }}
+            >
+              Không có kết quả (thiết kế)
+            </div>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderRadius: '8px',
+                border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+                overflow: 'hidden',
+              }}
+            >
+              <DataTable<BookingRow>
+                data={[]}
+                columns={columns}
+                getRowId={(row) => row.id}
+                density="comfortable"
+                selectable={true}
+                page={1}
+                pageSize={10}
+                totalItems={0}
+                emptyState="No data available."
+              />
+            </div>
+          </div>
+        </>
+      ) : (
+        /* Single Interactive DataTable for Testing & Demo */
+        <div
+          style={{
+            backgroundColor: '#FFFFFF',
+            borderRadius: '8px',
+            border: '1px solid var(--ds-color-border-subtle, #E2E8F0)',
+            overflow: 'hidden',
+          }}
+        >
+          <DataTable<BookingRow>
+            data={filteredRows}
+            columns={columns}
+            getRowId={(row) => row.id}
+            density="comfortable"
+            selectable={true}
+            isRowSelectable={(row) => !row.disabled}
+            selectedRowIds={selectedRowIds}
+            onSelectedRowIdsChange={setSelectedRowIds}
+            sorting={sorting}
+            onSortingChange={setSorting}
+            sortMode="client"
+            loading={dataState === 'loading'}
+            loadingRows={4}
+            hoverable={true}
+            page={currentPage}
+            pageSize={pageSize}
+            totalItems={filteredRows.length}
+            onPageChange={setCurrentPage}
+            emptyState={
+              <div style={{ padding: '40px', textAlign: 'center', color: '#64748B' }}>
+                <p style={{ fontSize: '16px', fontWeight: 600, margin: '0 0 6px 0' }}>
+                  Không tìm thấy đặt chỗ nào
+                </p>
+                <p style={{ fontSize: '14px', margin: 0 }}>
+                  Thử thay đổi bộ lọc tìm kiếm hoặc ngày khởi hành.
+                </p>
+              </div>
+            }
+          />
+        </div>
+      )}
 
       {/* 6. Limitations Note */}
       <div
         style={{
-          fontSize: '13px',
-          fontStyle: 'italic',
+          fontSize: '14px',
+          lineHeight: '20px',
           color: 'var(--ds-color-text-secondary, #64748B)',
-          lineHeight: '1.5',
         }}
       >
         {BOOKING_SCENARIO.limitations}
