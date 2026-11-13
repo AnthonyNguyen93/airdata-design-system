@@ -563,9 +563,9 @@ The table below details all 42 functional component families, specifying the **r
 | 37 | **Slider** | `Slider` | [`4085:11223`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11223) | Airdata / Expansion v1 (`4085:9840`) | 24 | **States:** `default`, `hover`, `focus`, `disabled`<br>**Props:** `Range`, `Icon`, `Marks` (0, 8, 16, 24) | **Expansion v1 (Audited)** |
 | 38 | **Statistic** | `Statistic` | [`4085:11309`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11309) | Airdata / Expansion v1 (`4085:9840`) | 6 | **Props:** `Trend` (up/down), `Button`, `Prefix`, `Suffix`, Title, Value, Trend value | **Expansion v1 (Audited)** |
 | 39 | **Steps** | `Steps` | [`4085:11552`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11552) | Airdata / Expansion v1 (`4085:9840`) | 6 | **Item Count:** 3–5 steps<br>**Direction:** `horizontal`, `vertical`<br>**Sizes:** `sm`, `md`<br>**Props:** `Description`, step labels & numbers | **Expansion v1 (Audited)** |
-| 40 | **Tag** | `Tag` | [`4085:11581`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11581) | Airdata / Expansion v1 (`4085:9840`) | 24 | **Color:** `magenta`, `volcano`, `red`, `orange`, `gold`, `lime`, `neutral`<br>**States:** `default`, `hover`, `disabled`<br>**Props:** `Icon`, label | **Expansion v1 (Audited)** |
+| 40 | **Tag** | `Tag` | [`4085:11581`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11581) | Airdata / Expansion v1 (`4085:9840`) | 24 | **Color:** `magenta`, `volcano`, `red`, `orange`, `gold`, `lime` (6 colors, zero neutral)<br>**States:** `default`, `hover`, `focus`, `disabled`<br>**Props:** `Icon` (`false`, `true`), text labels | **Expansion v1 (Audited)** |
 | 41 | **Timeline** | `Timeline` | [`4085:11680`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11680) | Airdata / Expansion v1 (`4085:9840`) | 3 | **Mode:** `left`, `alternate`, `right`<br>**Props:** `Event label 1..4` | **Expansion v1 (Audited)** |
-| 42 | **Upload** | `Upload` | [`4085:11741`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11741) | Airdata / Expansion v1 (`4085:9840`) | 16 | **Type:** `drag-drop`, `button`<br>**States:** `default`, `hover`, `uploading`, `uploaded`<br>**Props:** `Uploaded`, file names | **Expansion v1 (Audited)** |
+| 42 | **Upload** | `Upload` | [`4085:11741`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11741) | Airdata / Expansion v1 (`4085:9840`) | 16 | **Type:** `file`, `picture`<br>**Uploaded:** `false`, `true`<br>**States:** `default`, `hover`, `focus`, `disabled`<br>**Props:** `Upload label`, `File name 1..3` | **Expansion v1 (Audited)** |
 
 ---
 
@@ -610,15 +610,21 @@ Authoring layers for icon slot compositions in tables and forms:
 2. **Never Detach or Hardcode Hex Values**: Do not enter raw hex colors (e.g. `#16610E`, `#FFFFFF`, `#0F172A`). Always select the corresponding token variable.
 3. **Brand Identity**: The primary corporate brand color is **Airdata Forest Green (`#16610E`)**, mapped via `DS / Theme -> Brand / Primary`.
 
-#### B. Typography System
-- **Single Typeface**: All text layers must use **Segoe UI** (with Consolas for monospace data/code).
-- **13 Locked Text Styles**: Apply exclusively from the 13 locked styles:
-  - Display: `Typography / Display / Lg` (48px, Bold 700)
-  - Headings: `Typography / Heading / Xl` (32px), `Lg` (24px), `Md` (20px), `Sm` (16px)
-  - Body: `Typography / Body / Lg` (18px), `Md` (16px), `Sm` (14px)
-  - Labels: `Typography / Label / Lg` (16px), `Md` (14px), `Sm` (12px)
-  - Captions & Code: `Typography / Caption` (12px), `Typography / Code` (14px, Consolas)
-- **Zero Inline Overrides**: Do not alter font family, weight, or size directly in inspector. Change the text style assignment instead.
+#### B. Typography System & Actual Canvas Styles
+- **Primary Typefaces**: All text layers are grounded in **Segoe UI** (sans-serif) and **Consolas** (monospace code).
+- **Foundation Typography Tokens (13 Baseline Styles)**:
+  Derived from `figma/foundations/text-styles.json`:
+  - Display: `Typography / Display / Lg` (48px / 60px, Bold 700)
+  - Headings: `Typography / Heading / Xl` (32px / 40px), `Heading / Lg` (24px / 33px), `Heading / Md` (20px / 27.5px), `Heading / Sm` (16px / 22px)
+  - Body: `Typography / Body / Lg` (18px / 29.3px), `Body / Md` (16px / 24px), `Body / Sm` (14px / 21px)
+  - Labels: `Typography / Label / Lg` (16px / 20px), `Label / Md` (14px / 17.5px), `Label / Sm` (12px / 15px)
+  - Captions & Code: `Typography / Caption` (12px / 18px), `Typography / Code` (14px / 21px, Consolas)
+- **Actual Canvas Expansion Text Styles**:
+  The live canvas file contains additional expansion text styles created and bound to component text layers:
+  - `Typography / Expansion / 24 / Regular` (bound on `Statistic` and `Result` values)
+  - Additional `Typography / Expansion / {size} / {face}` styles in the document namespace.
+  *Note: The live document is not restricted to only 13 styles; total text styles in the file include both the 13 Foundation tokens and the active Expansion styles.*
+- **Zero Inline Overrides**: All 651 audited text layers across Expansion variants are 100% bound to designated text styles. Designers must never use detached or unstyled inline fonts.
 
 #### C. Component Overrides Policy
 - **Permitted Overrides**:

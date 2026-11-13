@@ -121,9 +121,9 @@ Certain core controls evolved between the initial baseline and pilot iterations 
 | 37 | **Slider** | `Slider` | [`4085:11223`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11223) | `4085:9840` | 24 | `Range`, `Icon`, `Marks` (0, 8, 16, 24), `State` (4) | Expansion v1 Verified |
 | 38 | **Statistic** | `Statistic` | [`4085:11309`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11309) | `4085:9840` | 6 | `Trend` (up/down), `Button`, `Prefix`, `Suffix`, Title, Value | Expansion v1 Verified |
 | 39 | **Steps** | `Steps` | [`4085:11552`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11552) | `4085:9840` | 6 | `Item Count` (3–5), `Direction` (`h`, `v`), `Size` (`sm`, `md`) | Expansion v1 Verified |
-| 40 | **Tag** | `Tag` | [`4085:11581`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11581) | `4085:9840` | 24 | `Color` (7 ramps), `Icon`, `State` (3), label texts | Expansion v1 Verified |
+| 40 | **Tag** | `Tag` | [`4085:11581`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11581) | `4085:9840` | 24 | `Color` (`magenta`, `volcano`, `red`, `orange`, `gold`, `lime` — 6 colors, zero neutral), `Icon` (2), `State` (`default`, `hover`, `focus`, `disabled`) | Expansion v1 Verified |
 | 41 | **Timeline** | `Timeline` | [`4085:11680`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11680) | `4085:9840` | 3 | `Mode` (`left`, `alternate`, `right`), event labels | Expansion v1 Verified |
-| 42 | **Upload** | `Upload` | [`4085:11741`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11741) | `4085:9840` | 16 | `Type` (`drag-drop`, `button`), `State` (4), `Uploaded` | Expansion v1 Verified |
+| 42 | **Upload** | `Upload` | [`4085:11741`](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/Airdata-DS-%E2%80%94-06B.2C-Spike-Test?node-id=4085-11741) | `4085:9840` | 16 | `Type` (`file`, `picture`), `Uploaded` (`false`, `true`), `State` (`default`, `hover`, `focus`, `disabled`) | Expansion v1 Verified |
 
 ---
 
@@ -138,7 +138,7 @@ Engineering and design leads must clearly distinguish between capabilities verif
   - 100% variant deep inspection (213/213) across Expansion v1.
 - **Token & Style Binding Coverage**:
   - **Fills & Strokes**: 2,607 of 2,612 audited paint layers (99.8%) bound to official variable tokens in `DS / Semantic` or `DS / Primitives`.
-  - **Typography**: 651 of 651 text layers (100.0%) bound to the 13 locked Segoe UI text styles. Zero unlinked inline typography.
+  - **Typography**: 651 of 651 text layers (100.0%) bound to official Segoe UI text styles in the document namespace (including the 13 Foundation styles and active Expansion styles such as `Typography / Expansion / 24 / Regular`). Zero unlinked inline typography.
   - **Subcomponent Linkages**: 5 of 5 nested instances resolved cleanly via `getMainComponentAsync()`.
 - **Screen Composition & Layout Geometry**:
   - 4 production screens on Page `4131:6706` verified at 1440px and 1024px resolutions:
