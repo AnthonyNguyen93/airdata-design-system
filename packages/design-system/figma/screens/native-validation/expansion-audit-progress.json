@@ -1,0 +1,2429 @@
+{
+  "lastUpdated": "2026-11-13T03:42:57.423Z",
+  "sets": {
+    "Avatar": {
+      "family": "Avatar",
+      "id": "4085:9910",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "WARNING",
+      "properties": [
+        {
+          "name": "Initials",
+          "fullName": "Initials#4085:80",
+          "type": "TEXT",
+          "defaultValue": "U",
+          "variantOptions": []
+        },
+        {
+          "name": "Count",
+          "fullName": "Count#4085:87",
+          "type": "TEXT",
+          "defaultValue": "99",
+          "variantOptions": []
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "small",
+          "variantOptions": [
+            "small",
+            "medium",
+            "large",
+            "custom"
+          ]
+        },
+        {
+          "name": "Type",
+          "fullName": "Type",
+          "type": "VARIANT",
+          "defaultValue": "text",
+          "variantOptions": [
+            "text",
+            "icon"
+          ]
+        },
+        {
+          "name": "Shape",
+          "fullName": "Shape",
+          "type": "VARIANT",
+          "defaultValue": "square",
+          "variantOptions": [
+            "square",
+            "circle"
+          ]
+        },
+        {
+          "name": "Badge",
+          "fullName": "Badge",
+          "type": "VARIANT",
+          "defaultValue": "dot",
+          "variantOptions": [
+            "dot",
+            "numeric",
+            "none"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 44,
+        "boundToVariable": 39,
+        "rawPaints": 5,
+        "unresolvedAliases": [],
+        "samples": [
+          {
+            "nodeId": "I4091:13778;4038:116",
+            "nodeName": "Glyph",
+            "property": "fills",
+            "hex": "#FFFFFF"
+          },
+          {
+            "nodeId": "I4091:13784;4038:116",
+            "nodeName": "Glyph",
+            "property": "fills",
+            "hex": "#FFFFFF"
+          },
+          {
+            "nodeId": "I4091:13807;4038:116",
+            "nodeName": "Glyph",
+            "property": "fills",
+            "hex": "#FFFFFF"
+          },
+          {
+            "nodeId": "I4091:13789;4038:116",
+            "nodeName": "Glyph",
+            "property": "fills",
+            "hex": "#FFFFFF"
+          },
+          {
+            "nodeId": "I4091:13794;4038:116",
+            "nodeName": "Glyph",
+            "property": "fills",
+            "hex": "#FFFFFF"
+          }
+        ]
+      },
+      "typography": {
+        "totalTextNodes": 3,
+        "boundToStyle": 3,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Caption",
+          "Typography / Label / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 5,
+        "validLinkages": 5,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [
+        "5/44 paints sử dụng màu hex trực tiếp (chủ yếu là transparent, neutral border, hoặc disabled state)."
+      ],
+      "uninspected": [],
+      "previewNodeId": "4085:9841"
+    },
+    "Card": {
+      "family": "Card",
+      "id": "4085:10005",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Subtitle",
+          "fullName": "Subtitle#4085:94",
+          "type": "TEXT",
+          "defaultValue": "Chuyến bay VN216",
+          "variantOptions": []
+        },
+        {
+          "name": "Description",
+          "fullName": "Description#4085:101",
+          "type": "TEXT",
+          "defaultValue": "Hà Nội → TP.HCM",
+          "variantOptions": []
+        },
+        {
+          "name": "Title",
+          "fullName": "Title#4085:108",
+          "type": "TEXT",
+          "defaultValue": "Chi tiết đặt chỗ",
+          "variantOptions": []
+        },
+        {
+          "name": "Action label",
+          "fullName": "Action label#4085:115",
+          "type": "TEXT",
+          "defaultValue": "More",
+          "variantOptions": []
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "small",
+          "variantOptions": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "Bordered",
+          "fullName": "Bordered",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "Head",
+          "fullName": "Head",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "Cover",
+          "fullName": "Cover",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false"
+          ]
+        },
+        {
+          "name": "Actions",
+          "fullName": "Actions",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 67,
+        "boundToVariable": 67,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 18,
+        "boundToStyle": 18,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Md",
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:9911"
+    },
+    "Collapse": {
+      "family": "Collapse",
+      "id": "4085:10231",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Panel title",
+          "fullName": "Panel title#4085:122",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Content",
+          "fullName": "Content#4085:129",
+          "type": "TEXT",
+          "defaultValue": "Nội dung chi tiết đặt chỗ",
+          "variantOptions": []
+        },
+        {
+          "name": "Panel title 2",
+          "fullName": "Panel title 2#4085:136",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Panel title 3",
+          "fullName": "Panel title 3#4085:143",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Panel title 4",
+          "fullName": "Panel title 4#4085:150",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Panel title 5",
+          "fullName": "Panel title 5#4085:157",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Panel title 6",
+          "fullName": "Panel title 6#4085:164",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Panel title 7",
+          "fullName": "Panel title 7#4085:171",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Item Count",
+          "fullName": "Item Count",
+          "type": "VARIANT",
+          "defaultValue": "2",
+          "variantOptions": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        {
+          "name": "Borderless",
+          "fullName": "Borderless",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 137,
+        "boundToVariable": 137,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 33,
+        "boundToStyle": 33,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:10006"
+    },
+    "Descriptions": {
+      "family": "Descriptions",
+      "id": "4085:10398",
+      "actualVariants": 2,
+      "expectedVariants": 2,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Field / Title",
+          "fullName": "Field / Title#4085:178",
+          "type": "TEXT",
+          "defaultValue": "Title",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Edit",
+          "fullName": "Field / Edit#4085:181",
+          "type": "TEXT",
+          "defaultValue": "Edit",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Xuất vé tự động",
+          "fullName": "Field / Xuất vé tự động#4085:184",
+          "type": "TEXT",
+          "defaultValue": "Xuất vé tự động",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Thanh toán",
+          "fullName": "Field / Thanh toán#4085:187",
+          "type": "TEXT",
+          "defaultValue": "Thanh toán",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Sản phẩm",
+          "fullName": "Field / Sản phẩm#4085:190",
+          "type": "TEXT",
+          "defaultValue": "Sản phẩm",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / YES",
+          "fullName": "Field / YES#4085:193",
+          "type": "TEXT",
+          "defaultValue": "YES",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Prepaid",
+          "fullName": "Field / Prepaid#4085:196",
+          "type": "TEXT",
+          "defaultValue": "Prepaid",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Chuyến bay VN216",
+          "fullName": "Field / Chuyến bay VN216#4085:199",
+          "type": "TEXT",
+          "defaultValue": "Chuyến bay VN216",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Ngày tạo",
+          "fullName": "Field / Ngày tạo#4085:202",
+          "type": "TEXT",
+          "defaultValue": "Ngày tạo",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Khởi hành",
+          "fullName": "Field / Khởi hành#4085:205",
+          "type": "TEXT",
+          "defaultValue": "Khởi hành",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / 2018-04-24 18:00:00",
+          "fullName": "Field / 2018-04-24 18:00:00#4085:208",
+          "type": "TEXT",
+          "defaultValue": "2018-04-24 18:00:00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / 2018-04-24 18:00:00 2",
+          "fullName": "Field / 2018-04-24 18:00:00 2#4085:211",
+          "type": "TEXT",
+          "defaultValue": "2018-04-24 18:00:00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Trạng thái",
+          "fullName": "Field / Trạng thái#4085:214",
+          "type": "TEXT",
+          "defaultValue": "Trạng thái",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Đã xác nhận",
+          "fullName": "Field / Đã xác nhận#4085:217",
+          "type": "TEXT",
+          "defaultValue": "Đã xác nhận",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Tổng tiền",
+          "fullName": "Field / Tổng tiền#4085:220",
+          "type": "TEXT",
+          "defaultValue": "Tổng tiền",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Giảm giá",
+          "fullName": "Field / Giảm giá#4085:223",
+          "type": "TEXT",
+          "defaultValue": "Giảm giá",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Hóa đơn",
+          "fullName": "Field / Hóa đơn#4085:226",
+          "type": "TEXT",
+          "defaultValue": "Hóa đơn",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / $80.00",
+          "fullName": "Field / $80.00#4085:229",
+          "type": "TEXT",
+          "defaultValue": "$80.00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / $20.00",
+          "fullName": "Field / $20.00#4085:232",
+          "type": "TEXT",
+          "defaultValue": "$20.00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / $60.00",
+          "fullName": "Field / $60.00#4085:235",
+          "type": "TEXT",
+          "defaultValue": "$60.00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Config Info",
+          "fullName": "Field / Config Info#4085:238",
+          "type": "TEXT",
+          "defaultValue": "Config Info",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Data disk type: MongoDB Database versi",
+          "fullName": "Field / Data disk type: MongoDB Database versi#4085:241",
+          "type": "TEXT",
+          "defaultValue": "Data disk type: MongoDB\nDatabase version: 3.4\nPackage: dds.mongo.mid\nStorage space: 10 GB\nReplication factor: 3\nRegion: East China 1",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Thanh toán 2",
+          "fullName": "Field / Thanh toán 2#4085:244",
+          "type": "TEXT",
+          "defaultValue": "Thanh toán",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Prepaid 2",
+          "fullName": "Field / Prepaid 2#4085:247",
+          "type": "TEXT",
+          "defaultValue": "Prepaid",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Xuất vé tự động 2",
+          "fullName": "Field / Xuất vé tự động 2#4085:250",
+          "type": "TEXT",
+          "defaultValue": "Xuất vé tự động",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / YES 2",
+          "fullName": "Field / YES 2#4085:253",
+          "type": "TEXT",
+          "defaultValue": "YES",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / 2021-04-24 18:00:00",
+          "fullName": "Field / 2021-04-24 18:00:00#4085:256",
+          "type": "TEXT",
+          "defaultValue": "2021-04-24 18:00:00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Khởi hành 2",
+          "fullName": "Field / Khởi hành 2#4085:259",
+          "type": "TEXT",
+          "defaultValue": "Khởi hành",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / 2021-04-24 18:00:00 2",
+          "fullName": "Field / 2021-04-24 18:00:00 2#4085:262",
+          "type": "TEXT",
+          "defaultValue": "2021-04-24 18:00:00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Giảm giá 2",
+          "fullName": "Field / Giảm giá 2#4085:265",
+          "type": "TEXT",
+          "defaultValue": "Giảm giá",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / $20.00 2",
+          "fullName": "Field / $20.00 2#4085:268",
+          "type": "TEXT",
+          "defaultValue": "$20.00",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / Hóa đơn 2",
+          "fullName": "Field / Hóa đơn 2#4085:271",
+          "type": "TEXT",
+          "defaultValue": "Hóa đơn",
+          "variantOptions": []
+        },
+        {
+          "name": "Field / $60.00 2",
+          "fullName": "Field / $60.00 2#4085:274",
+          "type": "TEXT",
+          "defaultValue": "$60.00",
+          "variantOptions": []
+        },
+        {
+          "name": "Layout",
+          "fullName": "Layout",
+          "type": "VARIANT",
+          "defaultValue": "vertical",
+          "variantOptions": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "small",
+          "variantOptions": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "Title",
+          "fullName": "Title",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Extra",
+          "fullName": "Extra",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Bordered",
+          "fullName": "Bordered",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 147,
+        "boundToVariable": 147,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 42,
+        "boundToStyle": 42,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Heading / Sm",
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10232"
+    },
+    "Divider": {
+      "family": "Divider",
+      "id": "4085:10431",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Label / Right Text",
+          "fullName": "Label / Right Text#4085:277",
+          "type": "TEXT",
+          "defaultValue": "Right Text",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Left Text",
+          "fullName": "Label / Left Text#4085:284",
+          "type": "TEXT",
+          "defaultValue": "Left Text",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Text line",
+          "fullName": "Label / Text line#4085:291",
+          "type": "TEXT",
+          "defaultValue": "Text line",
+          "variantOptions": []
+        },
+        {
+          "name": "Type",
+          "fullName": "Type",
+          "type": "VARIANT",
+          "defaultValue": "horizontal",
+          "variantOptions": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "Dashed",
+          "fullName": "Dashed",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Title",
+          "fullName": "Title",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "⬑Orientation",
+          "fullName": "⬑Orientation",
+          "type": "VARIANT",
+          "defaultValue": "right",
+          "variantOptions": [
+            "right",
+            ".N/A",
+            "left",
+            "center"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 15,
+        "boundToVariable": 15,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 4,
+        "boundToStyle": 4,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Md"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10399"
+    },
+    "Drawer": {
+      "family": "Drawer",
+      "id": "4085:10460",
+      "actualVariants": 2,
+      "expectedVariants": 2,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Title",
+          "fullName": "Title#4085:298",
+          "type": "TEXT",
+          "defaultValue": "Chi tiết đặt chỗ",
+          "variantOptions": []
+        },
+        {
+          "name": "Cancel label",
+          "fullName": "Cancel label#4085:301",
+          "type": "TEXT",
+          "defaultValue": "Hủy",
+          "variantOptions": []
+        },
+        {
+          "name": "Confirm label",
+          "fullName": "Confirm label#4085:304",
+          "type": "TEXT",
+          "defaultValue": "Xác nhận",
+          "variantOptions": []
+        },
+        {
+          "name": "Content",
+          "fullName": "Content#4085:307",
+          "type": "TEXT",
+          "defaultValue": "Nội dung chi tiết đặt chỗ",
+          "variantOptions": []
+        },
+        {
+          "name": "Placement",
+          "fullName": "Placement",
+          "type": "VARIANT",
+          "defaultValue": "Right/Left",
+          "variantOptions": [
+            "Right/Left",
+            "Top//Bottom"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 24,
+        "boundToVariable": 24,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 8,
+        "boundToStyle": 8,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Md",
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10432"
+    },
+    "Empty": {
+      "family": "Empty",
+      "id": "4085:10475",
+      "actualVariants": 1,
+      "expectedVariants": 1,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Message",
+          "fullName": "Message#4085:310",
+          "type": "TEXT",
+          "defaultValue": "Chưa có dữ liệu",
+          "variantOptions": []
+        },
+        {
+          "name": "Variant",
+          "fullName": "Variant",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 8,
+        "boundToVariable": 8,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 1,
+        "boundToStyle": 1,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10461"
+    },
+    "InputNumber": {
+      "family": "InputNumber",
+      "id": "4085:10587",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Value",
+          "fullName": "Value#4085:312",
+          "type": "TEXT",
+          "defaultValue": "3",
+          "variantOptions": []
+        },
+        {
+          "name": "Addon label",
+          "fullName": "Addon label#4085:319",
+          "type": "TEXT",
+          "defaultValue": "$",
+          "variantOptions": []
+        },
+        {
+          "name": "Prefix label",
+          "fullName": "Prefix label#4085:326",
+          "type": "TEXT",
+          "defaultValue": "+",
+          "variantOptions": []
+        },
+        {
+          "name": "Preset",
+          "fullName": "Preset",
+          "type": "VARIANT",
+          "defaultValue": "small / suffix / empty",
+          "variantOptions": [
+            "small / suffix / empty",
+            "large / prefix / value",
+            "medium / suffix / empty",
+            "large / suffix / empty",
+            "small / prefix / empty",
+            "large / prefix / empty"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "focus",
+          "variantOptions": [
+            "focus",
+            "disabled",
+            "default",
+            "hover"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 69,
+        "boundToVariable": 69,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 12,
+        "boundToStyle": 12,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm",
+          "Typography / Body / Md"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:10476"
+    },
+    "List": {
+      "family": "List",
+      "id": "4085:10729",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Title",
+          "fullName": "Title#4085:333",
+          "type": "TEXT",
+          "defaultValue": "Danh sách chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Item label",
+          "fullName": "Item label#4085:340",
+          "type": "TEXT",
+          "defaultValue": "VN216 · Hà Nội → TP.HCM",
+          "variantOptions": []
+        },
+        {
+          "name": "Item label 2",
+          "fullName": "Item label 2#4085:347",
+          "type": "TEXT",
+          "defaultValue": "VJ503 · Hà Nội → Đà Nẵng",
+          "variantOptions": []
+        },
+        {
+          "name": "Item label 3",
+          "fullName": "Item label 3#4085:354",
+          "type": "TEXT",
+          "defaultValue": "QH203 · Hà Nội → Phú Quốc",
+          "variantOptions": []
+        },
+        {
+          "name": "Item label 4",
+          "fullName": "Item label 4#4085:361",
+          "type": "TEXT",
+          "defaultValue": "VN725 · TP.HCM → Cam Ranh",
+          "variantOptions": []
+        },
+        {
+          "name": "Item label 5",
+          "fullName": "Item label 5#4085:368",
+          "type": "TEXT",
+          "defaultValue": "VN155 · Hà Nội → Đà Lạt",
+          "variantOptions": []
+        },
+        {
+          "name": "Action label",
+          "fullName": "Action label#4085:375",
+          "type": "TEXT",
+          "defaultValue": "Xem thêm",
+          "variantOptions": []
+        },
+        {
+          "name": "Title 2",
+          "fullName": "Title 2#4085:382",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay",
+          "variantOptions": []
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "large",
+          "variantOptions": [
+            "large",
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "Header",
+          "fullName": "Header",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Footer",
+          "fullName": "Footer",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "Load More",
+          "fullName": "Load More",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 91,
+        "boundToVariable": 91,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 43,
+        "boundToStyle": 43,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm",
+          "Typography / Body / Md"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10588"
+    },
+    "Notification": {
+      "family": "Notification",
+      "id": "4085:10767",
+      "actualVariants": 2,
+      "expectedVariants": 2,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Title",
+          "fullName": "Title#4085:389",
+          "type": "TEXT",
+          "defaultValue": "Cập nhật đặt chỗ",
+          "variantOptions": []
+        },
+        {
+          "name": "Description",
+          "fullName": "Description#4085:392",
+          "type": "TEXT",
+          "defaultValue": "Thông tin chuyến bay đã được cập nhật. Bạn có thể tiếp tục xuất vé.",
+          "variantOptions": []
+        },
+        {
+          "name": "Action label",
+          "fullName": "Action label#4085:395",
+          "type": "TEXT",
+          "defaultValue": "Xác nhận",
+          "variantOptions": []
+        },
+        {
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 13,
+        "boundToVariable": 13,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 6,
+        "boundToStyle": 6,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Md",
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10742"
+    },
+    "Rate": {
+      "family": "Rate",
+      "id": "4085:10876",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Items",
+          "fullName": "Items",
+          "type": "VARIANT",
+          "defaultValue": "quintuple",
+          "variantOptions": [
+            "quintuple",
+            "quadruple",
+            "triple"
+          ]
+        },
+        {
+          "name": "Rating",
+          "fullName": "Rating",
+          "type": "VARIANT",
+          "defaultValue": "5 stars",
+          "variantOptions": [
+            "5 stars",
+            "4 stars",
+            "3 stars",
+            "4.5 stars",
+            "3.5 stars",
+            "2.5 stars"
+          ]
+        },
+        {
+          "name": "Custom Icon",
+          "fullName": "Custom Icon",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 30,
+        "boundToVariable": 30,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 0,
+        "boundToStyle": 0,
+        "unstyledCount": 0,
+        "stylesUsed": [],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:10768"
+    },
+    "Result": {
+      "family": "Result",
+      "id": "4085:10956",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Label / Không thể hoàn tất yêu cầu",
+          "fullName": "Label / Không thể hoàn tất yêu cầu#4085:398",
+          "type": "TEXT",
+          "defaultValue": "Không thể hoàn tất yêu cầu",
+          "variantOptions": []
+        },
+        {
+          "name": "Description",
+          "fullName": "Description#4085:405",
+          "type": "TEXT",
+          "defaultValue": "Please check and modify the following information before resubmitting.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Vui lòng kiểm tra lại thông tin đặt ch",
+          "fullName": "Label / Vui lòng kiểm tra lại thông tin đặt ch#4085:412",
+          "type": "TEXT",
+          "defaultValue": "Vui lòng kiểm tra lại thông tin đặt chỗ.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Thiếu thông tin hành khách.",
+          "fullName": "Label / Thiếu thông tin hành khách.#4085:419",
+          "type": "TEXT",
+          "defaultValue": "Thiếu thông tin hành khách.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Thaw immediately >",
+          "fullName": "Label / Thaw immediately >#4085:426",
+          "type": "TEXT",
+          "defaultValue": "Thaw immediately >",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Vui lòng bổ sung thông tin chuyến bay.",
+          "fullName": "Label / Vui lòng bổ sung thông tin chuyến bay.#4085:433",
+          "type": "TEXT",
+          "defaultValue": "Vui lòng bổ sung thông tin chuyến bay.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Apply Unlock >",
+          "fullName": "Label / Apply Unlock >#4085:440",
+          "type": "TEXT",
+          "defaultValue": "Apply Unlock >",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / There are some problems with your oper",
+          "fullName": "Label / There are some problems with your oper#4085:447",
+          "type": "TEXT",
+          "defaultValue": "There are some problems with your operation.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Go Console",
+          "fullName": "Label / Go Console#4085:454",
+          "type": "TEXT",
+          "defaultValue": "Go Console",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Cập nhật thành công",
+          "fullName": "Label / Cập nhật thành công#4085:461",
+          "type": "TEXT",
+          "defaultValue": "Cập nhật thành công",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 2",
+          "fullName": "Description 2#4085:468",
+          "type": "TEXT",
+          "defaultValue": "Order number: 2017182818828182881 Cloud server configuration takes 1-5 minutes, please wait.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Your operation has been executed",
+          "fullName": "Label / Your operation has been executed#4085:475",
+          "type": "TEXT",
+          "defaultValue": "Your operation has been executed",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Order number: 2017182818828182881 has ",
+          "fullName": "Label / Order number: 2017182818828182881 has #4085:482",
+          "type": "TEXT",
+          "defaultValue": "Order number: 2017182818828182881 has been placed.",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / Buy Again",
+          "fullName": "Label / Buy Again#4085:489",
+          "type": "TEXT",
+          "defaultValue": "Buy Again",
+          "variantOptions": []
+        },
+        {
+          "name": "Status",
+          "fullName": "Status",
+          "type": "VARIANT",
+          "defaultValue": "error",
+          "variantOptions": [
+            "error",
+            "warning",
+            "success",
+            "info"
+          ]
+        },
+        {
+          "name": "Subtitle",
+          "fullName": "Subtitle",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Extra",
+          "fullName": "Extra",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 49,
+        "boundToVariable": 49,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 28,
+        "boundToStyle": 28,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Expansion / 24 / Regular",
+          "Typography / Body / Sm",
+          "Typography / Heading / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:10877"
+    },
+    "Segmented": {
+      "family": "Segmented",
+      "id": "4085:11074",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Option / Ngày",
+          "fullName": "Option / Ngày#4085:496",
+          "type": "TEXT",
+          "defaultValue": "Ngày",
+          "variantOptions": []
+        },
+        {
+          "name": "Option / Tuần",
+          "fullName": "Option / Tuần#4085:503",
+          "type": "TEXT",
+          "defaultValue": "Tuần",
+          "variantOptions": []
+        },
+        {
+          "name": "Option / Tháng",
+          "fullName": "Option / Tháng#4085:510",
+          "type": "TEXT",
+          "defaultValue": "Tháng",
+          "variantOptions": []
+        },
+        {
+          "name": "Option / Quý",
+          "fullName": "Option / Quý#4085:517",
+          "type": "TEXT",
+          "defaultValue": "Quý",
+          "variantOptions": []
+        },
+        {
+          "name": "Option / Năm",
+          "fullName": "Option / Năm#4085:524",
+          "type": "TEXT",
+          "defaultValue": "Năm",
+          "variantOptions": []
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "medium",
+          "variantOptions": [
+            "medium",
+            "large",
+            "small"
+          ]
+        },
+        {
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 96,
+        "boundToVariable": 96,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 30,
+        "boundToStyle": 30,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:10957"
+    },
+    "Skeleton": {
+      "family": "Skeleton",
+      "id": "4085:11101",
+      "actualVariants": 1,
+      "expectedVariants": 1,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Variant",
+          "fullName": "Variant",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 6,
+        "boundToVariable": 6,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 0,
+        "boundToStyle": 0,
+        "unstyledCount": 0,
+        "stylesUsed": [],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11075"
+    },
+    "Slider": {
+      "family": "Slider",
+      "id": "4085:11223",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Mark / 0",
+          "fullName": "Mark / 0#4085:531",
+          "type": "TEXT",
+          "defaultValue": "0",
+          "variantOptions": []
+        },
+        {
+          "name": "Mark / 8",
+          "fullName": "Mark / 8#4085:538",
+          "type": "TEXT",
+          "defaultValue": "8",
+          "variantOptions": []
+        },
+        {
+          "name": "Mark / 16",
+          "fullName": "Mark / 16#4085:545",
+          "type": "TEXT",
+          "defaultValue": "16",
+          "variantOptions": []
+        },
+        {
+          "name": "Mark / 24",
+          "fullName": "Mark / 24#4085:552",
+          "type": "TEXT",
+          "defaultValue": "24",
+          "variantOptions": []
+        },
+        {
+          "name": "Range",
+          "fullName": "Range",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Marks",
+          "fullName": "Marks",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 81,
+        "boundToVariable": 81,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 12,
+        "boundToStyle": 12,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:11102"
+    },
+    "Statistic": {
+      "family": "Statistic",
+      "id": "4085:11309",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Currency",
+          "fullName": "Currency#4085:559",
+          "type": "TEXT",
+          "defaultValue": "₫",
+          "variantOptions": []
+        },
+        {
+          "name": "Value 2",
+          "fullName": "Value 2#4085:566",
+          "type": "TEXT",
+          "defaultValue": "112,893",
+          "variantOptions": []
+        },
+        {
+          "name": "Value 3",
+          "fullName": "Value 3#4085:573",
+          "type": "TEXT",
+          "defaultValue": ".00",
+          "variantOptions": []
+        },
+        {
+          "name": "Trend label",
+          "fullName": "Trend label#4085:580",
+          "type": "TEXT",
+          "defaultValue": "Account Balance (CNY)",
+          "variantOptions": []
+        },
+        {
+          "name": "Title 2",
+          "fullName": "Title 2#4085:587",
+          "type": "TEXT",
+          "defaultValue": "trend title",
+          "variantOptions": []
+        },
+        {
+          "name": "Trend value",
+          "fullName": "Trend value#4085:594",
+          "type": "TEXT",
+          "defaultValue": "70.5%",
+          "variantOptions": []
+        },
+        {
+          "name": "Trend label 2",
+          "fullName": "Trend label 2#4085:601",
+          "type": "TEXT",
+          "defaultValue": "Recharge",
+          "variantOptions": []
+        },
+        {
+          "name": "Title",
+          "fullName": "Title",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "⬑ Status",
+          "fullName": "⬑ Status",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Value",
+          "fullName": "Value",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true"
+          ]
+        },
+        {
+          "name": "⬑ Prefix",
+          "fullName": "⬑ Prefix",
+          "type": "VARIANT",
+          "defaultValue": "text",
+          "variantOptions": [
+            "text",
+            "icon",
+            "none"
+          ]
+        },
+        {
+          "name": "⬑ Suffix",
+          "fullName": "⬑ Suffix",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Trend",
+          "fullName": "Trend",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "Button",
+          "fullName": "Button",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 33,
+        "boundToVariable": 33,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 24,
+        "boundToStyle": 24,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Expansion / 24 / Regular",
+          "Typography / Body / Sm",
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11224"
+    },
+    "Steps": {
+      "family": "Steps",
+      "id": "4085:11552",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Completed label",
+          "fullName": "Completed label#4085:608",
+          "type": "TEXT",
+          "defaultValue": "Hoàn tất",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number",
+          "fullName": "Step number#4085:615",
+          "type": "TEXT",
+          "defaultValue": "2",
+          "variantOptions": []
+        },
+        {
+          "name": "Current label",
+          "fullName": "Current label#4085:622",
+          "type": "TEXT",
+          "defaultValue": "Đang xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 2",
+          "fullName": "Step number 2#4085:629",
+          "type": "TEXT",
+          "defaultValue": "3",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label",
+          "fullName": "Pending label#4085:636",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 2",
+          "fullName": "Description 2#4085:643",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 3",
+          "fullName": "Description 3#4085:650",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 4",
+          "fullName": "Description 4#4085:657",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 3",
+          "fullName": "Step number 3#4085:664",
+          "type": "TEXT",
+          "defaultValue": "4",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label 2",
+          "fullName": "Pending label 2#4085:671",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 5",
+          "fullName": "Description 5#4085:678",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 4",
+          "fullName": "Step number 4#4085:685",
+          "type": "TEXT",
+          "defaultValue": "5",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label 3",
+          "fullName": "Pending label 3#4085:692",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 6",
+          "fullName": "Description 6#4085:699",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 5",
+          "fullName": "Step number 5#4085:706",
+          "type": "TEXT",
+          "defaultValue": "6",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label 4",
+          "fullName": "Pending label 4#4085:713",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 7",
+          "fullName": "Description 7#4085:720",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Item Count",
+          "fullName": "Item Count",
+          "type": "VARIANT",
+          "defaultValue": "3",
+          "variantOptions": [
+            "3",
+            "6",
+            "5",
+            "4"
+          ]
+        },
+        {
+          "name": "Direction",
+          "fullName": "Direction",
+          "type": "VARIANT",
+          "defaultValue": "horizontal",
+          "variantOptions": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "small",
+          "variantOptions": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "Description",
+          "fullName": "Description",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 114,
+        "boundToVariable": 114,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 54,
+        "boundToStyle": 54,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Md",
+          "Typography / Body / Sm",
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11310"
+    },
+    "Tag": {
+      "family": "Tag",
+      "id": "4085:11581",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Label / magenta",
+          "fullName": "Label / magenta#4085:727",
+          "type": "TEXT",
+          "defaultValue": "magenta",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / volcano",
+          "fullName": "Label / volcano#4085:734",
+          "type": "TEXT",
+          "defaultValue": "volcano",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / red",
+          "fullName": "Label / red#4085:741",
+          "type": "TEXT",
+          "defaultValue": "red",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / orange",
+          "fullName": "Label / orange#4085:748",
+          "type": "TEXT",
+          "defaultValue": "orange",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / gold",
+          "fullName": "Label / gold#4085:755",
+          "type": "TEXT",
+          "defaultValue": "gold",
+          "variantOptions": []
+        },
+        {
+          "name": "Label / lime",
+          "fullName": "Label / lime#4085:762",
+          "type": "TEXT",
+          "defaultValue": "lime",
+          "variantOptions": []
+        },
+        {
+          "name": "Color",
+          "fullName": "Color",
+          "type": "VARIANT",
+          "defaultValue": "magenta",
+          "variantOptions": [
+            "magenta",
+            "volcano",
+            "red",
+            "orange",
+            "gold",
+            "lime"
+          ]
+        },
+        {
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 25,
+        "boundToVariable": 25,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 6,
+        "boundToStyle": 6,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:11553"
+    },
+    "Timeline": {
+      "family": "Timeline",
+      "id": "4085:11680",
+      "actualVariants": 3,
+      "expectedVariants": 3,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Event label",
+          "fullName": "Event label#4085:769",
+          "type": "TEXT",
+          "defaultValue": "Đã tạo đặt chỗ · 08:30",
+          "variantOptions": []
+        },
+        {
+          "name": "Event label 2",
+          "fullName": "Event label 2#4085:773",
+          "type": "TEXT",
+          "defaultValue": "Đã xác nhận · 08:35",
+          "variantOptions": []
+        },
+        {
+          "name": "Event label 3",
+          "fullName": "Event label 3#4085:777",
+          "type": "TEXT",
+          "defaultValue": "Đã thanh toán · 08:40",
+          "variantOptions": []
+        },
+        {
+          "name": "Event label 4",
+          "fullName": "Event label 4#4085:781",
+          "type": "TEXT",
+          "defaultValue": "Chờ xuất vé · 08:45",
+          "variantOptions": []
+        },
+        {
+          "name": "Mode",
+          "fullName": "Mode",
+          "type": "VARIANT",
+          "defaultValue": "left",
+          "variantOptions": [
+            "left",
+            "right",
+            "alternate"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 54,
+        "boundToVariable": 54,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 12,
+        "boundToStyle": 12,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11582"
+    },
+    "Upload": {
+      "family": "Upload",
+      "id": "4085:11741",
+      "actualVariants": 16,
+      "expectedVariants": 16,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Upload label",
+          "fullName": "Upload label#4085:785",
+          "type": "TEXT",
+          "defaultValue": "Tải tệp lên",
+          "variantOptions": []
+        },
+        {
+          "name": "File name",
+          "fullName": "File name#4085:790",
+          "type": "TEXT",
+          "defaultValue": "xxx.png",
+          "variantOptions": []
+        },
+        {
+          "name": "File name 2",
+          "fullName": "File name 2#4085:795",
+          "type": "TEXT",
+          "defaultValue": "yyy.png",
+          "variantOptions": []
+        },
+        {
+          "name": "Upload label 2",
+          "fullName": "Upload label 2#4085:800",
+          "type": "TEXT",
+          "defaultValue": "Upload",
+          "variantOptions": []
+        },
+        {
+          "name": "File name 3",
+          "fullName": "File name 3#4085:805",
+          "type": "TEXT",
+          "defaultValue": "zzz.png",
+          "variantOptions": []
+        },
+        {
+          "name": "Uploaded",
+          "fullName": "Uploaded",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "Type",
+          "fullName": "Type",
+          "type": "VARIANT",
+          "defaultValue": "file",
+          "variantOptions": [
+            "file",
+            "picture"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 43,
+        "boundToVariable": 43,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 11,
+        "boundToStyle": 11,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/16 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:11681"
+    }
+  },
+  "completedSetsCount": 20
+}

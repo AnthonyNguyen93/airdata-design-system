@@ -54,14 +54,22 @@ async function main() {
   const args = process.argv.slice(2);
   let action = 'COMPOSE_SCREENS';
   let waitTimeout = 120000;
+  const jobParams = {};
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--action' && args[i + 1]) action = args[++i];
     if (args[i] === '--timeout' && args[i + 1]) waitTimeout = Number(args[++i]);
+    if (args[i] === '--batch' && args[i + 1]) jobParams.batch = Number(args[++i]);
+    if (args[i] === '--batchSize' && args[i + 1]) jobParams.batchSize = Number(args[++i]);
+    if (args[i] === '--force') jobParams.force = true;
+    if (args[i] === '--params' && args[i + 1]) {
+      try { Object.assign(jobParams, JSON.parse(args[++i])); } catch (_) {}
+    }
   }
 
   console.log(`=== Airdata Figma Bridge Client ===`);
   console.log(`Action: ${action}`);
+  if (Object.keys(jobParams).length > 0) console.log(`Params: ${JSON.stringify(jobParams)}`);
   console.log(`Target: http://localhost:${PORT}`);
 
   // 1. Check bridge server health (auto-start if not running)
@@ -136,6 +144,8 @@ async function main() {
   try {
     jobRes = await request('POST', '/api/jobs', {
       action,
+      params: jobParams,
+      force: Boolean(jobParams.force),
       targetFileKey: status.targetFileKey
     }, token);
   } catch (err) {
@@ -181,12 +191,37 @@ async function main() {
 
   if (completedJob.result) {
     const res = completedJob.result;
-    console.log(`Created: ${res.created}, Reused: ${res.reused}`);
-    if (res.postflight) {
-      console.log(`Postflight passed: ${res.postflight.passed ? 'YES (0 issues)' : 'NO'}`);
-      console.log(`Issues count: ${res.postflight.issues ? res.postflight.issues.length : 0}`);
-      console.log(`Protected masters unchanged: ${res.postflight.protectedUnchanged}`);
-      console.log(`Reused screens unchanged: ${res.postflight.reusedUnchanged}`);
+    if (res.action === 'AUDIT_EXPANSION') {
+      const summary = res.summary || {};
+      console.log(`\n--- Expansion Audit Result ---`);
+      console.log(`Target Page: ${res.pageName} (${res.pageId})`);
+      console.log(`Batch: ${res.batchInfo?.batch || 'all'}/${res.batchInfo?.totalBatches || 1} (${res.batchInfo?.setsInBatch || 0} sets in batch, ${res.batchInfo?.totalSetsOnPage || 20} total on page)`);
+      console.log(`Confirmed Sets: ${summary.totalConfirmedSets}, Variants: ${summary.totalConfirmedVariants}`);
+      console.log(`Status: ${summary.passedSets} Passed, ${summary.warningSets} Warning, ${summary.failedSets} Failed, ${summary.uninspectedSets} Uninspected`);
+      console.log(`Variable Fills/Strokes: ${summary.totalBoundPaints}/${summary.totalPaints}`);
+      console.log(`Typography Styles: ${summary.totalBoundTextNodes}/${summary.totalTextNodes}`);
+      console.log(`Screenshots Captured: ${res.screenshots ? res.screenshots.length : 0}`);
+
+      if (res.sets && res.sets.length > 0) {
+        console.log(`\nSets Audited:`);
+        for (const s of res.sets) {
+          console.log(` [${s.status}] ${s.family}: actual=${s.actualVariants}, expected=${s.expectedVariants} (ID: ${s.id})`);
+          if (s.errors && s.errors.length > 0) {
+            s.errors.forEach(e => console.log(`    ❌ Error: ${e}`));
+          }
+          if (s.observations && s.observations.length > 0) {
+            s.observations.forEach(o => console.log(`    ℹ Obs: ${o}`));
+          }
+        }
+      }
+    } else {
+      console.log(`Created: ${res.created}, Reused: ${res.reused}`);
+      if (res.postflight) {
+        console.log(`Postflight passed: ${res.postflight.passed ? 'YES (0 issues)' : 'NO'}`);
+        console.log(`Issues count: ${res.postflight.issues ? res.postflight.issues.length : 0}`);
+        console.log(`Protected masters unchanged: ${res.postflight.protectedUnchanged}`);
+        console.log(`Reused screens unchanged: ${res.postflight.reusedUnchanged}`);
+      }
     }
   }
 

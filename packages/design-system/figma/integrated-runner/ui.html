@@ -133,14 +133,14 @@
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
     <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
-    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1530-r4-lib-audit</span>
+    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1530-r5-expansion-audit</span>
   </div>
 
   <!-- Real-time Diagnostic HUD -->
   <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Consolas,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #1e293b; padding-bottom:4px;">
       <span style="font-weight:700; color:#38bdf8;">CHẨN ĐOÁN BRIDGE & MẠNG</span>
-      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1530-r4-lib-audit</span>
+      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1530-r5-expansion-audit</span>
     </div>
     <div style="margin-bottom:6px;">
       <div><span style="color:#64748b;">Bridge URL: </span><span id="diagTarget" style="color:#e2e8f0; font-weight:600;">http://localhost:3846</span></div>
@@ -158,8 +158,9 @@
     <div class="secondary-row">
       <button id="compose" class="secondary-btn">Dựng 2 màn hình</button>
       <button id="auditLib" class="secondary-btn">Rà soát thư viện</button>
+      <button id="auditExp" class="secondary-btn">Rà soát Expansion v1</button>
       <button id="renderAudit" class="secondary-btn">Kiểm tra master</button>
-      <button id="renderFix" class="secondary-btn">Sửa hiển thị master</button>
+      <button id="renderFix" class="secondary-btn">Sửa master</button>
     </div>
   </div>
 
@@ -168,7 +169,7 @@
 
   <script>
     const BRIDGE_BASE = 'http://localhost:3846';
-    const PLUGIN_BUILD = '20261110.1530-r4-lib-audit';
+    const PLUGIN_BUILD = '20261110.1530-r5-expansion-audit';
 
     function updateDiag(stepNum, stepTitle, detail, state) {
       const stepEl = document.getElementById('diagStep');
@@ -253,12 +254,13 @@
     const runAllBtn = document.getElementById('runAll');
     const composeBtn = document.getElementById('compose');
     const auditLibBtn = document.getElementById('auditLib');
+    const auditExpBtn = document.getElementById('auditExp');
     const auditBtn = document.getElementById('renderAudit');
     const fixBtn = document.getElementById('renderFix');
     const status = document.getElementById('status');
     const artifacts = document.getElementById('artifacts');
 
-    const allButtons = [runAllBtn, composeBtn, auditLibBtn, auditBtn, fixBtn];
+    const allButtons = [runAllBtn, composeBtn, auditLibBtn, auditExpBtn, auditBtn, fixBtn];
     function setBusy(busy, msg) {
       allButtons.forEach(b => b.disabled = busy);
       if (msg) status.textContent = msg;
@@ -281,6 +283,14 @@
         setBusy(true, 'Đang rà soát thư viện Airdata (phạm vi giới hạn)...');
         artifacts.replaceChildren();
         parent.postMessage({ pluginMessage: { type: 'AUDIT_LIBRARY' } }, '*');
+      };
+    }
+
+    if (auditExpBtn) {
+      auditExpBtn.onclick = () => {
+        setBusy(true, 'Đang rà soát trang Expansion v1 (4085:9840)...');
+        artifacts.replaceChildren();
+        parent.postMessage({ pluginMessage: { type: 'AUDIT_EXPANSION' } }, '*');
       };
     }
 
@@ -369,7 +379,7 @@
           currentJobId = data.job.id;
           setBusy(true, '[Bridge Job ' + currentJobId + ']: Đang thực thi ' + data.job.action + '...');
           artifacts.replaceChildren();
-          parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true } }, '*');
+          parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true, params: data.job.params } }, '*');
         }
       } catch (err) {
         bridgeBadge.textContent = '○ Bridge: Mất kết nối (localhost:3846)';
@@ -429,6 +439,18 @@
         return;
       }
 
+      if (r.action === 'AUDIT_EXPANSION') {
+        renderExpansionAuditResult(r);
+        reportBridgeResult(r, false);
+        return;
+      }
+
+      if (r.action === 'CHECK_STATUS') {
+        status.textContent = 'Trạng thái plugin: OK\nDocument: ' + r.docName + '\nTrang hiện tại: ' + r.currentPage;
+        reportBridgeResult(r, false);
+        return;
+      }
+
       if (r.action === 'RUN_ALL') {
         let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\n';
         if (r.recovery) {
@@ -448,7 +470,7 @@
       const activeId = r.jobId || currentJobId;
       if (!activeId) return;
 
-      const screenshots = r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
+      const screenshots = r.screenshots || r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
       fetch(BRIDGE_BASE + '/api/bridge/complete', {
         method: 'POST',
         headers: {
@@ -491,6 +513,41 @@
       reportLink.download = 'airdata-library-audit.json';
       reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
       artifacts.appendChild(reportLink);
+    }
+
+    function renderExpansionAuditResult(r) {
+      const summary = r.summary || {};
+      let msg = '=== KẾT QUẢ AUDIT TRANG EXPANSION V1 ===\n' +
+        '• Trang: ' + (r.pageName || 'Expansion v1') + ' (' + (r.pageId || '4085:9840') + ')\n' +
+        '• Component Sets: ' + (summary.totalConfirmedSets || 0) + '/' + (r.batchInfo?.totalSetsOnPage || 20) + '\n' +
+        '• Variants xác nhận: ' + (summary.totalConfirmedVariants || 0) + '\n' +
+        '• Trạng thái: ' + (summary.passedSets || 0) + ' Passed, ' + (summary.warningSets || 0) + ' Warning, ' + (summary.failedSets || 0) + ' Failed\n' +
+        '• Fills/Strokes: ' + (summary.totalBoundPaints || 0) + '/' + (summary.totalPaints || 0) + ' bound to variables\n' +
+        '• Typography: ' + (summary.totalBoundTextNodes || 0) + '/' + (summary.totalTextNodes || 0) + ' bound to styles\n';
+      if (r.sets && r.sets.length > 0) {
+        msg += '\n--- Chi tiết từng Set ---\n';
+        for (const s of r.sets) {
+          msg += '  [' + s.status + '] ' + s.family + ': ' + s.actualVariants + ' variants (ID: ' + s.id + ')\n';
+        }
+      }
+      status.textContent = msg;
+
+      const reportLink = document.createElement('a');
+      reportLink.className = 'download-all-link';
+      reportLink.textContent = '📥 Tải file báo cáo Expansion Audit (JSON)';
+      reportLink.download = 'airdata-expansion-audit.json';
+      reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
+      artifacts.appendChild(reportLink);
+
+      if (r.screenshots && r.screenshots.length > 0) {
+        for (const shot of r.screenshots) {
+          const card = document.createElement('div');
+          card.className = 'artifact-card';
+          card.innerHTML = '<h4>' + shot.family + ' (Node ' + shot.nodeId + ')</h4>' +
+            '<img class="artifact-preview" src="data:image/png;base64,' + shot.pngBase64 + '" alt="' + shot.family + '">';
+          artifacts.appendChild(card);
+        }
+      }
     }
 
     function renderScreensResult(r) {

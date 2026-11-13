@@ -247,18 +247,18 @@ async function auditAirdataLibrary(api: PluginAPI): Promise<AirdataLibraryAuditR
       pilotPassed = pSets.length >= 3;
     } else {
       pilotSource = 'inherited-inventory (packages/design-system/figma/pilot/pilot-config.json, state.json)';
-      pilotDetails = 'Trang Pilot chưa nạp vào RAM; đối chiếu inventory kế thừa (Input=16, Table=18, Checkbox=48, 12 Icons).';
+      pilotDetails = 'Trang Pilot chưa nạp vào RAM; đối chiếu inventory kế thừa (Input=16, Table=18, Checkbox=12, 12 Icons).';
       uninspectedScope.push({
         scope: `Pilot Page ${pilotPage.id} (${pilotPage.name})`,
-        reason: 'Trang chưa nạp vào RAM; số liệu Input=16, Table=18, Checkbox=48 đối chiếu từ inventory kế thừa (pilot-config.json, state.json).',
+        reason: 'Trang chưa nạp vào RAM; số liệu Input=16, Table=18, Checkbox=12 đối chiếu từ inventory kế thừa (pilot-config.json, state.json).',
       });
       // In inherited mode, record the confirmed inventory from pilot/state.json
       pilotSetsData.push(
         { id: '4075:2462', name: 'Input', variantCount: 16 },
         { id: '4045:2249', name: 'Table', variantCount: 18 },
-        { id: '4072:1973', name: 'wiredCheckbox', variantCount: 48 }
+        { id: '4072:1973', name: 'wiredCheckbox', variantCount: 12 }
       );
-      pilotVariantsCount = 82;
+      pilotVariantsCount = 46;
       pilotPassed = true;
     }
   }

@@ -9,8 +9,8 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
-const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY'];
-const BUILD_BADGE = '20261110.1530-r4-lib-audit';
+const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION'];
+const BUILD_BADGE = '20261110.1530-r5-expansion-audit';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -198,6 +198,7 @@ async function handleRequest(req, res) {
       activeJob = {
         id: jobId,
         action,
+        params: body.params || {},
         status: 'QUEUED',
         createdAt: new Date().toISOString(),
         startedAt: null,
@@ -245,6 +246,7 @@ async function handleRequest(req, res) {
         job: {
           id: activeJob.id,
           action: activeJob.action,
+          params: activeJob.params || {},
           targetFileKey: TARGET_FILE_KEY
         }
       }));
@@ -288,14 +290,44 @@ async function handleRequest(req, res) {
           fs.writeFileSync(auditPath, JSON.stringify(body.result, null, 2), 'utf8');
           savedArtifacts.push(auditPath);
         }
+
+        if (body.result.action === 'AUDIT_EXPANSION') {
+          const expAuditPath = path.join(ARTIFACTS_DIR, 'airdata-expansion-audit.json');
+          fs.writeFileSync(expAuditPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(expAuditPath);
+
+          // Update progress checkpoint across batches
+          const progressPath = path.join(ARTIFACTS_DIR, 'expansion-audit-progress.json');
+          let progress = { lastUpdated: new Date().toISOString(), sets: {} };
+          if (fs.existsSync(progressPath)) {
+            try { progress = JSON.parse(fs.readFileSync(progressPath, 'utf8')); } catch (_) {}
+          }
+          if (!progress.sets) progress.sets = {};
+          const resultSets = body.result.sets || [];
+          for (const s of resultSets) {
+            progress.sets[s.family] = s;
+          }
+          progress.lastUpdated = new Date().toISOString();
+          progress.completedSetsCount = Object.keys(progress.sets).length;
+          fs.writeFileSync(progressPath, JSON.stringify(progress, null, 2), 'utf8');
+          savedArtifacts.push(progressPath);
+        }
       }
 
       // 5b. Save PNG screenshots
-      const screenshots = body.screenshots || body.result?.postflight?.screenshots || [];
+      const screenshots = body.screenshots || body.result?.postflight?.screenshots || body.result?.screenshots || [];
+      const previewDir = path.join(ARTIFACTS_DIR, 'expansion-previews');
       for (const shot of screenshots) {
         if (shot.pngBase64) {
-          const safeName = 'airdata-screen-' + shot.nodeId.replace(/[^a-zA-Z0-9_-]/g, '_') + '.png';
-          const pngPath = path.join(ARTIFACTS_DIR, safeName);
+          let pngPath;
+          if (shot.family) {
+            fs.mkdirSync(previewDir, { recursive: true });
+            const safeFamily = shot.family.replace(/[^a-zA-Z0-9_-]/g, '_');
+            pngPath = path.join(previewDir, `${safeFamily}.png`);
+          } else {
+            const safeName = 'airdata-screen-' + shot.nodeId.replace(/[^a-zA-Z0-9_-]/g, '_') + '.png';
+            pngPath = path.join(ARTIFACTS_DIR, safeName);
+          }
           const buffer = Buffer.from(shot.pngBase64, 'base64');
           fs.writeFileSync(pngPath, buffer);
           savedArtifacts.push(pngPath);

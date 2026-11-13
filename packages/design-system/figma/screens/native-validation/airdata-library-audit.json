@@ -65,14 +65,14 @@
       "details": "Đọc native trực tiếp qua Figma API trong phiên live."
     },
     "expansion": {
-      "source": "uninspected / unverified in live Figma Desktop",
-      "details": "Chưa quét native; dữ liệu 23 components tồn tại trong repo (ant-inventory.json) nhưng chưa được xác nhận trên canvas Figma."
+      "source": "native-figma-desktop (Page 4085:9840)",
+      "details": "Đã quét native 4 batches trực tiếp qua Figma Desktop Bridge (20 sets, 213 variants, 20 PNG previews)."
     }
   },
   "inventory": {
-    "totalConfirmedComponentSets": 43,
-    "totalConfirmedVariants": 332,
-    "expansionStatus": "unconfirmed - pending live expansion audit",
+    "totalConfirmedComponentSets": 44,
+    "totalConfirmedVariants": 469,
+    "expansionStatus": "confirmed native (20 sets, 213 variants)",
     "baseline": {
       "passed": true,
       "source": "native-figma-desktop (Page 0:1)",
@@ -593,6 +593,368 @@
           "instancesCount": 75
         }
       ]
+    },
+    "expansion": {
+      "passed": true,
+      "source": "native-figma-desktop (Page 4085:9840)",
+      "setsCount": 20,
+      "variantsCount": 213,
+      "sets": [
+        {
+          "id": "4085:9910",
+          "name": "Avatar",
+          "variantCount": 6,
+          "status": "WARNING",
+          "properties": [
+            "Initials",
+            "Count",
+            "Size",
+            "Type",
+            "Shape",
+            "Badge"
+          ]
+        },
+        {
+          "id": "4085:10005",
+          "name": "Card",
+          "variantCount": 6,
+          "status": "PASSED",
+          "properties": [
+            "Subtitle",
+            "Description",
+            "Title",
+            "Action label",
+            "Size",
+            "Bordered",
+            "Head",
+            "Cover",
+            "Actions"
+          ]
+        },
+        {
+          "id": "4085:10231",
+          "name": "Collapse",
+          "variantCount": 24,
+          "status": "PASSED",
+          "properties": [
+            "Panel title",
+            "Content",
+            "Panel title 2",
+            "Panel title 3",
+            "Panel title 4",
+            "Panel title 5",
+            "Panel title 6",
+            "Panel title 7",
+            "Item Count",
+            "Borderless",
+            "State"
+          ]
+        },
+        {
+          "id": "4085:10398",
+          "name": "Descriptions",
+          "variantCount": 2,
+          "status": "PASSED",
+          "properties": [
+            "Field / Title",
+            "Field / Edit",
+            "Field / Xuất vé tự động",
+            "Field / Thanh toán",
+            "Field / Sản phẩm",
+            "Field / YES",
+            "Field / Prepaid",
+            "Field / Chuyến bay VN216",
+            "Field / Ngày tạo",
+            "Field / Khởi hành",
+            "Field / 2018-04-24 18:00:00",
+            "Field / 2018-04-24 18:00:00 2",
+            "Field / Trạng thái",
+            "Field / Đã xác nhận",
+            "Field / Tổng tiền",
+            "Field / Giảm giá",
+            "Field / Hóa đơn",
+            "Field / $80.00",
+            "Field / $20.00",
+            "Field / $60.00",
+            "Field / Config Info",
+            "Field / Data disk type: MongoDB Database versi",
+            "Field / Thanh toán 2",
+            "Field / Prepaid 2",
+            "Field / Xuất vé tự động 2",
+            "Field / YES 2",
+            "Field / 2021-04-24 18:00:00",
+            "Field / Khởi hành 2",
+            "Field / 2021-04-24 18:00:00 2",
+            "Field / Giảm giá 2",
+            "Field / $20.00 2",
+            "Field / Hóa đơn 2",
+            "Field / $60.00 2",
+            "Layout",
+            "Size",
+            "Title",
+            "Extra",
+            "Bordered"
+          ]
+        },
+        {
+          "id": "4085:10431",
+          "name": "Divider",
+          "variantCount": 6,
+          "status": "PASSED",
+          "properties": [
+            "Label / Right Text",
+            "Label / Left Text",
+            "Label / Text line",
+            "Type",
+            "Dashed",
+            "Title",
+            "⬑Orientation"
+          ]
+        },
+        {
+          "id": "4085:10460",
+          "name": "Drawer",
+          "variantCount": 2,
+          "status": "PASSED",
+          "properties": [
+            "Title",
+            "Cancel label",
+            "Confirm label",
+            "Content",
+            "Placement"
+          ]
+        },
+        {
+          "id": "4085:10475",
+          "name": "Empty",
+          "variantCount": 1,
+          "status": "PASSED",
+          "properties": [
+            "Message",
+            "Variant"
+          ]
+        },
+        {
+          "id": "4085:10587",
+          "name": "InputNumber",
+          "variantCount": 24,
+          "status": "PASSED",
+          "properties": [
+            "Value",
+            "Addon label",
+            "Prefix label",
+            "Preset",
+            "State"
+          ]
+        },
+        {
+          "id": "4085:10729",
+          "name": "List",
+          "variantCount": 6,
+          "status": "PASSED",
+          "properties": [
+            "Title",
+            "Item label",
+            "Item label 2",
+            "Item label 3",
+            "Item label 4",
+            "Item label 5",
+            "Action label",
+            "Title 2",
+            "Size",
+            "Header",
+            "Footer",
+            "Load More"
+          ]
+        },
+        {
+          "id": "4085:10767",
+          "name": "Notification",
+          "variantCount": 2,
+          "status": "PASSED",
+          "properties": [
+            "Title",
+            "Description",
+            "Action label",
+            "Icon"
+          ]
+        },
+        {
+          "id": "4085:10876",
+          "name": "Rate",
+          "variantCount": 24,
+          "status": "PASSED",
+          "properties": [
+            "Items",
+            "Rating",
+            "Custom Icon",
+            "State"
+          ]
+        },
+        {
+          "id": "4085:10956",
+          "name": "Result",
+          "variantCount": 6,
+          "status": "PASSED",
+          "properties": [
+            "Label / Không thể hoàn tất yêu cầu",
+            "Description",
+            "Label / Vui lòng kiểm tra lại thông tin đặt ch",
+            "Label / Thiếu thông tin hành khách.",
+            "Label / Thaw immediately >",
+            "Label / Vui lòng bổ sung thông tin chuyến bay.",
+            "Label / Apply Unlock >",
+            "Label / There are some problems with your oper",
+            "Label / Go Console",
+            "Label / Cập nhật thành công",
+            "Description 2",
+            "Label / Your operation has been executed",
+            "Label / Order number: 2017182818828182881 has ",
+            "Label / Buy Again",
+            "Status",
+            "Subtitle",
+            "Extra"
+          ]
+        },
+        {
+          "id": "4085:11074",
+          "name": "Segmented",
+          "variantCount": 24,
+          "status": "PASSED",
+          "properties": [
+            "Option / Ngày",
+            "Option / Tuần",
+            "Option / Tháng",
+            "Option / Quý",
+            "Option / Năm",
+            "Size",
+            "Icon",
+            "State"
+          ]
+        },
+        {
+          "id": "4085:11101",
+          "name": "Skeleton",
+          "variantCount": 1,
+          "status": "PASSED",
+          "properties": [
+            "Variant"
+          ]
+        },
+        {
+          "id": "4085:11223",
+          "name": "Slider",
+          "variantCount": 24,
+          "status": "PASSED",
+          "properties": [
+            "Mark / 0",
+            "Mark / 8",
+            "Mark / 16",
+            "Mark / 24",
+            "Range",
+            "Icon",
+            "Marks",
+            "State"
+          ]
+        },
+        {
+          "id": "4085:11309",
+          "name": "Statistic",
+          "variantCount": 6,
+          "status": "PASSED",
+          "properties": [
+            "Currency",
+            "Value 2",
+            "Value 3",
+            "Trend label",
+            "Title 2",
+            "Trend value",
+            "Trend label 2",
+            "Title",
+            "⬑ Status",
+            "Value",
+            "⬑ Prefix",
+            "⬑ Suffix",
+            "Trend",
+            "Button"
+          ]
+        },
+        {
+          "id": "4085:11552",
+          "name": "Steps",
+          "variantCount": 6,
+          "status": "PASSED",
+          "properties": [
+            "Completed label",
+            "Step number",
+            "Current label",
+            "Step number 2",
+            "Pending label",
+            "Description 2",
+            "Description 3",
+            "Description 4",
+            "Step number 3",
+            "Pending label 2",
+            "Description 5",
+            "Step number 4",
+            "Pending label 3",
+            "Description 6",
+            "Step number 5",
+            "Pending label 4",
+            "Description 7",
+            "Item Count",
+            "Direction",
+            "Size",
+            "Description"
+          ]
+        },
+        {
+          "id": "4085:11581",
+          "name": "Tag",
+          "variantCount": 24,
+          "status": "PASSED",
+          "properties": [
+            "Label / magenta",
+            "Label / volcano",
+            "Label / red",
+            "Label / orange",
+            "Label / gold",
+            "Label / lime",
+            "Color",
+            "Icon",
+            "State"
+          ]
+        },
+        {
+          "id": "4085:11680",
+          "name": "Timeline",
+          "variantCount": 3,
+          "status": "PASSED",
+          "properties": [
+            "Event label",
+            "Event label 2",
+            "Event label 3",
+            "Event label 4",
+            "Mode"
+          ]
+        },
+        {
+          "id": "4085:11741",
+          "name": "Upload",
+          "variantCount": 16,
+          "status": "PASSED",
+          "properties": [
+            "Upload label",
+            "File name",
+            "File name 2",
+            "Upload label 2",
+            "File name 3",
+            "Uploaded",
+            "Type",
+            "State"
+          ]
+        }
+      ]
     }
   },
   "bindings": {
@@ -922,14 +1284,10 @@
     "Baseline Page (0:1: \"Page 1\") [Nguồn: Quét native live trong phiên]",
     "Pilot Evolution (Page 4034:84: \"Pilot / Airdata Evolution\") [Nguồn: Quét native live trong phiên]",
     "DatePicker (Page 4103:3162: \"Airdata / States & DatePicker\") [Nguồn: Quét native live trong phiên]",
-    "Product Screens (Page 4131:6706: \"Airdata / Product Screens\") [Nguồn: Quét native live trong phiên]"
+    "Product Screens (Page 4131:6706: \"Airdata / Product Screens\") [Nguồn: Quét native live trong phiên]",
+    "Expansion v1 (Page 4085:9840: \"Airdata / Expansion v1\") [Nguồn: Quét native live trong phiên (4 batches, 20 sets, 213 variants)]"
   ],
-  "uninspectedScope": [
-    {
-      "scope": "Expansion v1 (Page 4085:9840: \"Airdata / Expansion v1\")",
-      "reason": "Trang chưa được xác minh native trong Figma Desktop. Chưa chốt tổng 43 nhóm / 447 variants khi phạm vi Expansion chưa được quét thực tế."
-    }
-  ],
+  "uninspectedScope": [],
   "issues": [
     {
       "severity": "INFO",
@@ -947,5 +1305,197 @@
       "message": "Tìm thấy 23 cặp component sets chồng lấn bounding box trên Page 1 (phát hiện cần đánh giá, giữ baseline)."
     }
   ],
-  "jobId": "job-1794539740607-5bd6734d"
+  "jobId": "job-1794539740607-5bd6734d",
+  "inventoryReconciliation": {
+    "baselinePage": {
+      "id": "0:1",
+      "name": "Page 1",
+      "productSetsCount": 20,
+      "variantsCount": 198,
+      "nature": "Canonical Baseline 20 Sets"
+    },
+    "pilotPage": {
+      "id": "4034:84",
+      "name": "Airdata / Pilot Evolution",
+      "productSetsCount": 3,
+      "productVariantsCount": 46,
+      "productSets": [
+        {
+          "name": "Pilot / Input (wired)",
+          "id": "4075:2462",
+          "variants": 16
+        },
+        {
+          "name": "Pilot / DataTable",
+          "id": "4045:2249",
+          "variants": 18
+        },
+        {
+          "name": "Pilot / Checkbox (wired)",
+          "id": "4072:1973",
+          "variants": 12
+        }
+      ],
+      "helpersAndGlyphs": {
+        "glyphsCount": 12,
+        "glyphVariantsTotal": 36,
+        "helpers": [
+          "Pilot / Icon Slot",
+          "Pilot / Cell",
+          "Pilot / Row",
+          "Pilot / Flight Form"
+        ]
+      }
+    },
+    "datepickerPage": {
+      "id": "4103:3162",
+      "name": "Airdata / DatePicker Evolution",
+      "productSetsCount": 1,
+      "productVariantsCount": 12,
+      "productSets": [
+        {
+          "name": "DatePicker",
+          "id": "4103:5307",
+          "variants": 12
+        }
+      ],
+      "helpers": [
+        "Calendar Day (10 variants)",
+        "Calendar Panel (6 variants)"
+      ]
+    },
+    "expansionPage": {
+      "id": "4085:9840",
+      "name": "Airdata / Expansion v1",
+      "productSetsCount": 20,
+      "productVariantsCount": 213,
+      "sets": [
+        {
+          "family": "Avatar",
+          "id": "4085:9910",
+          "variants": 6,
+          "status": "WARNING"
+        },
+        {
+          "family": "Card",
+          "id": "4085:10005",
+          "variants": 6,
+          "status": "PASSED"
+        },
+        {
+          "family": "Collapse",
+          "id": "4085:10231",
+          "variants": 24,
+          "status": "PASSED"
+        },
+        {
+          "family": "Descriptions",
+          "id": "4085:10398",
+          "variants": 2,
+          "status": "PASSED"
+        },
+        {
+          "family": "Divider",
+          "id": "4085:10431",
+          "variants": 6,
+          "status": "PASSED"
+        },
+        {
+          "family": "Drawer",
+          "id": "4085:10460",
+          "variants": 2,
+          "status": "PASSED"
+        },
+        {
+          "family": "Empty",
+          "id": "4085:10475",
+          "variants": 1,
+          "status": "PASSED"
+        },
+        {
+          "family": "InputNumber",
+          "id": "4085:10587",
+          "variants": 24,
+          "status": "PASSED"
+        },
+        {
+          "family": "List",
+          "id": "4085:10729",
+          "variants": 6,
+          "status": "PASSED"
+        },
+        {
+          "family": "Notification",
+          "id": "4085:10767",
+          "variants": 2,
+          "status": "PASSED"
+        },
+        {
+          "family": "Rate",
+          "id": "4085:10876",
+          "variants": 24,
+          "status": "PASSED"
+        },
+        {
+          "family": "Result",
+          "id": "4085:10956",
+          "variants": 6,
+          "status": "PASSED"
+        },
+        {
+          "family": "Segmented",
+          "id": "4085:11074",
+          "variants": 24,
+          "status": "PASSED"
+        },
+        {
+          "family": "Skeleton",
+          "id": "4085:11101",
+          "variants": 1,
+          "status": "PASSED"
+        },
+        {
+          "family": "Slider",
+          "id": "4085:11223",
+          "variants": 24,
+          "status": "PASSED"
+        },
+        {
+          "family": "Statistic",
+          "id": "4085:11309",
+          "variants": 6,
+          "status": "PASSED"
+        },
+        {
+          "family": "Steps",
+          "id": "4085:11552",
+          "variants": 6,
+          "status": "PASSED"
+        },
+        {
+          "family": "Tag",
+          "id": "4085:11581",
+          "variants": 24,
+          "status": "PASSED"
+        },
+        {
+          "family": "Timeline",
+          "id": "4085:11680",
+          "variants": 3,
+          "status": "PASSED"
+        },
+        {
+          "family": "Upload",
+          "id": "4085:11741",
+          "variants": 16,
+          "status": "PASSED"
+        }
+      ]
+    },
+    "systemWideTotals": {
+      "totalStandaloneProductComponentSets": 44,
+      "totalStandaloneProductVariants": 469,
+      "distinctFromHelpers": "Đã tách biệt 12 glyphs (36 variants), Cell, Row, Calendar Day, Calendar Panel khỏi danh sách component sản phẩm độc lập."
+    }
+  }
 }

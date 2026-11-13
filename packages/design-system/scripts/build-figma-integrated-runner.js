@@ -28,6 +28,7 @@ const scenarios = JSON.parse(fs.readFileSync(path.join(screensDir, 'scenarios.js
 const composeTs = fs.readFileSync(path.join(screensDir, 'compose-screens.ts'), 'utf8');
 const postflightTs = fs.readFileSync(path.join(screensDir, 'native-postflight.ts'), 'utf8');
 const auditLibTs = fs.readFileSync(path.join(screensDir, 'audit-library.ts'), 'utf8');
+const auditExpTs = fs.readFileSync(path.join(screensDir, 'audit-expansion.ts'), 'utf8');
 
 // 4. Unified orchestration handler
 const unifiedHandler = `
@@ -212,6 +213,22 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: O
     return;
   }
 
+  if (message.type === 'AUDIT_EXPANSION') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      currentStep = 'Rà soát trang Expansion v1 (4085:9840)';
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'AUDIT_EXPANSION', phase: currentStep + '...', jobId });
+      const auditResult = await auditAirdataExpansion(figma, (message as any).params || {});
+      figma.ui.postMessage({ type: 'RESULT', action: 'AUDIT_EXPANSION', ...auditResult, jobId });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'AUDIT_EXPANSION', message: String(error), jobId });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
   if (message.type === 'CHECK_STATUS') {
     figma.ui.postMessage({
       type: 'RESULT',
@@ -228,7 +245,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: O
 };
 `;
 
-const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + unifiedHandler;
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + unifiedHandler;
 
 console.log('Transpiling integrated runner with TypeScript 5.6.2...');
 const compiled = ts.transpileModule(fullTs, {
@@ -252,7 +269,7 @@ console.log('Script syntax verified in VM.');
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r4-lib-audit';
+const BUILD_CODE = '20261110.1530-r5-expansion-audit';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -413,8 +430,9 @@ const uiHtml = `<!doctype html>
     <div class="secondary-row">
       <button id="compose" class="secondary-btn">Dựng 2 màn hình</button>
       <button id="auditLib" class="secondary-btn">Rà soát thư viện</button>
+      <button id="auditExp" class="secondary-btn">Rà soát Expansion v1</button>
       <button id="renderAudit" class="secondary-btn">Kiểm tra master</button>
-      <button id="renderFix" class="secondary-btn">Sửa hiển thị master</button>
+      <button id="renderFix" class="secondary-btn">Sửa master</button>
     </div>
   </div>
 
@@ -508,12 +526,13 @@ const uiHtml = `<!doctype html>
     const runAllBtn = document.getElementById('runAll');
     const composeBtn = document.getElementById('compose');
     const auditLibBtn = document.getElementById('auditLib');
+    const auditExpBtn = document.getElementById('auditExp');
     const auditBtn = document.getElementById('renderAudit');
     const fixBtn = document.getElementById('renderFix');
     const status = document.getElementById('status');
     const artifacts = document.getElementById('artifacts');
 
-    const allButtons = [runAllBtn, composeBtn, auditLibBtn, auditBtn, fixBtn];
+    const allButtons = [runAllBtn, composeBtn, auditLibBtn, auditExpBtn, auditBtn, fixBtn];
     function setBusy(busy, msg) {
       allButtons.forEach(b => b.disabled = busy);
       if (msg) status.textContent = msg;
@@ -536,6 +555,14 @@ const uiHtml = `<!doctype html>
         setBusy(true, 'Đang rà soát thư viện Airdata (phạm vi giới hạn)...');
         artifacts.replaceChildren();
         parent.postMessage({ pluginMessage: { type: 'AUDIT_LIBRARY' } }, '*');
+      };
+    }
+
+    if (auditExpBtn) {
+      auditExpBtn.onclick = () => {
+        setBusy(true, 'Đang rà soát trang Expansion v1 (4085:9840)...');
+        artifacts.replaceChildren();
+        parent.postMessage({ pluginMessage: { type: 'AUDIT_EXPANSION' } }, '*');
       };
     }
 
@@ -624,7 +651,7 @@ const uiHtml = `<!doctype html>
           currentJobId = data.job.id;
           setBusy(true, '[Bridge Job ' + currentJobId + ']: Đang thực thi ' + data.job.action + '...');
           artifacts.replaceChildren();
-          parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true } }, '*');
+          parent.postMessage({ pluginMessage: { type: data.job.action, jobId: currentJobId, isBridge: true, params: data.job.params } }, '*');
         }
       } catch (err) {
         bridgeBadge.textContent = '○ Bridge: Mất kết nối (localhost:3846)';
@@ -684,6 +711,18 @@ const uiHtml = `<!doctype html>
         return;
       }
 
+      if (r.action === 'AUDIT_EXPANSION') {
+        renderExpansionAuditResult(r);
+        reportBridgeResult(r, false);
+        return;
+      }
+
+      if (r.action === 'CHECK_STATUS') {
+        status.textContent = 'Trạng thái plugin: OK\\nDocument: ' + r.docName + '\\nTrang hiện tại: ' + r.currentPage;
+        reportBridgeResult(r, false);
+        return;
+      }
+
       if (r.action === 'RUN_ALL') {
         let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\\n';
         if (r.recovery) {
@@ -703,7 +742,7 @@ const uiHtml = `<!doctype html>
       const activeId = r.jobId || currentJobId;
       if (!activeId) return;
 
-      const screenshots = r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
+      const screenshots = r.screenshots || r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
       fetch(BRIDGE_BASE + '/api/bridge/complete', {
         method: 'POST',
         headers: {
@@ -746,6 +785,41 @@ const uiHtml = `<!doctype html>
       reportLink.download = 'airdata-library-audit.json';
       reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
       artifacts.appendChild(reportLink);
+    }
+
+    function renderExpansionAuditResult(r) {
+      const summary = r.summary || {};
+      let msg = '=== KẾT QUẢ AUDIT TRANG EXPANSION V1 ===\\n' +
+        '• Trang: ' + (r.pageName || 'Expansion v1') + ' (' + (r.pageId || '4085:9840') + ')\\n' +
+        '• Component Sets: ' + (summary.totalConfirmedSets || 0) + '/' + (r.batchInfo?.totalSetsOnPage || 20) + '\\n' +
+        '• Variants xác nhận: ' + (summary.totalConfirmedVariants || 0) + '\\n' +
+        '• Trạng thái: ' + (summary.passedSets || 0) + ' Passed, ' + (summary.warningSets || 0) + ' Warning, ' + (summary.failedSets || 0) + ' Failed\\n' +
+        '• Fills/Strokes: ' + (summary.totalBoundPaints || 0) + '/' + (summary.totalPaints || 0) + ' bound to variables\\n' +
+        '• Typography: ' + (summary.totalBoundTextNodes || 0) + '/' + (summary.totalTextNodes || 0) + ' bound to styles\\n';
+      if (r.sets && r.sets.length > 0) {
+        msg += '\\n--- Chi tiết từng Set ---\\n';
+        for (const s of r.sets) {
+          msg += '  [' + s.status + '] ' + s.family + ': ' + s.actualVariants + ' variants (ID: ' + s.id + ')\\n';
+        }
+      }
+      status.textContent = msg;
+
+      const reportLink = document.createElement('a');
+      reportLink.className = 'download-all-link';
+      reportLink.textContent = '📥 Tải file báo cáo Expansion Audit (JSON)';
+      reportLink.download = 'airdata-expansion-audit.json';
+      reportLink.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(r, null, 2));
+      artifacts.appendChild(reportLink);
+
+      if (r.screenshots && r.screenshots.length > 0) {
+        for (const shot of r.screenshots) {
+          const card = document.createElement('div');
+          card.className = 'artifact-card';
+          card.innerHTML = '<h4>' + shot.family + ' (Node ' + shot.nodeId + ')</h4>' +
+            '<img class=\"artifact-preview\" src=\"data:image/png;base64,' + shot.pngBase64 + '\" alt=\"' + shot.family + '\">';
+          artifacts.appendChild(card);
+        }
+      }
     }
 
     function renderScreensResult(r) {

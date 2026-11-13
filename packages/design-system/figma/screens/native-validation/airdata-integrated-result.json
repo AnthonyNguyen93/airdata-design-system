@@ -1,951 +1,724 @@
 {
   "type": "RESULT",
-  "action": "AUDIT_LIBRARY",
+  "action": "AUDIT_EXPANSION",
   "passed": true,
-  "timestamp": "2026-11-13T03:15:41.758Z",
+  "timestamp": "2026-11-13T03:42:57.407Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
-  "document": {
-    "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
-    "docName": "Airdata DS — 06B.2C Spike Test",
-    "totalPages": 7,
-    "currentPage": "Airdata / Product Screens",
-    "pages": [
-      {
-        "id": "0:1",
-        "name": "Page 1",
-        "isCurrent": false
-      },
-      {
-        "id": "4016:847",
-        "name": "Archive / Scratch Spike",
-        "isCurrent": false
-      },
-      {
-        "id": "4034:84",
-        "name": "Pilot / Airdata Evolution",
-        "isCurrent": false
-      },
-      {
-        "id": "4085:9840",
-        "name": "Airdata / Expansion v1",
-        "isCurrent": false
-      },
-      {
-        "id": "4085:11742",
-        "name": "Airdata / Catalog v1",
-        "isCurrent": false
-      },
-      {
-        "id": "4103:3162",
-        "name": "Airdata / States & DatePicker",
-        "isCurrent": false
-      },
-      {
-        "id": "4131:6706",
-        "name": "Airdata / Product Screens",
-        "isCurrent": true
-      }
-    ]
+  "pageId": "4085:9840",
+  "pageName": "Airdata / Expansion v1",
+  "batchInfo": {
+    "batch": 4,
+    "totalBatches": 4,
+    "setsInBatch": 5,
+    "totalSetsOnPage": 20
   },
-  "provenance": {
-    "baseline": {
-      "source": "native-figma-desktop (Page 0:1)",
-      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
-    },
-    "pilot": {
-      "source": "native-figma-desktop (Page 4034:84)",
-      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
-    },
-    "datepicker": {
-      "source": "native-figma-desktop (Page 4103:3162)",
-      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
-    },
-    "screens": {
-      "source": "native-figma-desktop (Page 4131:6706)",
-      "details": "Đọc native trực tiếp qua Figma API trong phiên live."
-    },
-    "expansion": {
-      "source": "uninspected / unverified in live Figma Desktop",
-      "details": "Chưa quét native; dữ liệu 23 components tồn tại trong repo (ant-inventory.json) nhưng chưa được xác nhận trên canvas Figma."
-    }
-  },
-  "inventory": {
-    "totalConfirmedComponentSets": 43,
-    "totalConfirmedVariants": 332,
-    "expansionStatus": "unconfirmed - pending live expansion audit",
-    "baseline": {
-      "passed": true,
-      "source": "native-figma-desktop (Page 0:1)",
-      "setsCount": 20,
-      "variantsCount": 198,
-      "sets": [
+  "sets": [
+    {
+      "family": "Statistic",
+      "id": "4085:11309",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
         {
-          "id": "1:548",
+          "name": "Currency",
+          "fullName": "Currency#4085:559",
+          "type": "TEXT",
+          "defaultValue": "₫",
+          "variantOptions": []
+        },
+        {
+          "name": "Value 2",
+          "fullName": "Value 2#4085:566",
+          "type": "TEXT",
+          "defaultValue": "112,893",
+          "variantOptions": []
+        },
+        {
+          "name": "Value 3",
+          "fullName": "Value 3#4085:573",
+          "type": "TEXT",
+          "defaultValue": ".00",
+          "variantOptions": []
+        },
+        {
+          "name": "Trend label",
+          "fullName": "Trend label#4085:580",
+          "type": "TEXT",
+          "defaultValue": "Account Balance (CNY)",
+          "variantOptions": []
+        },
+        {
+          "name": "Title 2",
+          "fullName": "Title 2#4085:587",
+          "type": "TEXT",
+          "defaultValue": "trend title",
+          "variantOptions": []
+        },
+        {
+          "name": "Trend value",
+          "fullName": "Trend value#4085:594",
+          "type": "TEXT",
+          "defaultValue": "70.5%",
+          "variantOptions": []
+        },
+        {
+          "name": "Trend label 2",
+          "fullName": "Trend label 2#4085:601",
+          "type": "TEXT",
+          "defaultValue": "Recharge",
+          "variantOptions": []
+        },
+        {
+          "name": "Title",
+          "fullName": "Title",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "⬑ Status",
+          "fullName": "⬑ Status",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Value",
+          "fullName": "Value",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true"
+          ]
+        },
+        {
+          "name": "⬑ Prefix",
+          "fullName": "⬑ Prefix",
+          "type": "VARIANT",
+          "defaultValue": "text",
+          "variantOptions": [
+            "text",
+            "icon",
+            "none"
+          ]
+        },
+        {
+          "name": "⬑ Suffix",
+          "fullName": "⬑ Suffix",
+          "type": "VARIANT",
+          "defaultValue": "true",
+          "variantOptions": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "Trend",
+          "fullName": "Trend",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
           "name": "Button",
-          "variantCount": 15,
-          "propertyNames": [
-            "Label#1:6",
-            "Disabled#1:22",
-            "Loading#1:38",
-            "FullWidth#1:54",
-            "HasLeadingIcon#1:70",
-            "HasTrailingIcon#1:86",
-            "Variant",
-            "Size"
+          "fullName": "Button",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
           ]
-        },
-        {
-          "id": "1:624",
-          "name": "IconButton",
-          "variantCount": 15,
-          "propertyNames": [
-            "Disabled#1:102",
-            "Loading#1:118",
-            "AriaLabel#1:134",
-            "Variant",
-            "Size"
-          ]
-        },
-        {
-          "id": "1:657",
-          "name": "Input",
-          "variantCount": 8,
-          "propertyNames": [
-            "LabelText#1:150",
-            "HasLabel#1:159",
-            "Placeholder#1:168",
-            "Value#1:177",
-            "HasHelperText#1:186",
-            "HelperText#1:195",
-            "HasErrorMessage#1:204",
-            "ErrorMessage#1:213",
-            "Required#1:222",
-            "Disabled#1:231",
-            "Size",
-            "State",
-            "Validation"
-          ]
-        },
-        {
-          "id": "1:694",
-          "name": "Textarea",
-          "variantCount": 9,
-          "propertyNames": [
-            "LabelText#1:240",
-            "HasLabel#1:250",
-            "Placeholder#1:260",
-            "HasHelperText#1:270",
-            "HelperText#1:280",
-            "HasErrorMessage#1:290",
-            "ErrorMessage#1:300",
-            "Required#1:310",
-            "Disabled#1:320",
-            "Size",
-            "Resize",
-            "State",
-            "Validation"
-          ]
-        },
-        {
-          "id": "1:803",
-          "name": "Badge",
-          "variantCount": 36,
-          "propertyNames": [
-            "Label#1:330",
-            "HasIcon#1:367",
-            "Variant",
-            "Appearance",
-            "Size"
-          ]
-        },
-        {
-          "id": "1:840",
-          "name": "Checkbox",
-          "variantCount": 12,
-          "propertyNames": [
-            "Checked#1:404",
-            "Indeterminate#1:417",
-            "LabelText#1:430",
-            "HasLabel#1:443",
-            "HasHelperText#1:456",
-            "HelperText#1:469",
-            "Disabled#1:482",
-            "Invalid#1:495",
-            "Size",
-            "State"
-          ]
-        },
-        {
-          "id": "1:889",
-          "name": "Radio",
-          "variantCount": 12,
-          "propertyNames": [
-            "Selected#1:508",
-            "LabelText#1:521",
-            "HasLabel#1:534",
-            "HasHelperText#1:547",
-            "HelperText#1:560",
-            "Disabled#1:573",
-            "Size",
-            "State"
-          ]
-        },
-        {
-          "id": "1:938",
-          "name": "Switch",
-          "variantCount": 12,
-          "propertyNames": [
-            "On#1:586",
-            "LabelText#1:599",
-            "HasLabel#1:612",
-            "HasHelperText#1:625",
-            "HelperText#1:638",
-            "Disabled#1:651",
-            "Invalid#1:664",
-            "Size",
-            "State"
-          ]
-        },
-        {
-          "id": "9:103",
-          "name": "Select",
-          "variantCount": 8,
-          "propertyNames": [
-            "LabelText#9:0",
-            "HasLabel#9:9",
-            "ValueText#9:18",
-            "HasHelperText#9:27",
-            "HelperText#9:36",
-            "Disabled#9:45",
-            "Required#9:54",
-            "Size",
-            "State",
-            "Validation"
-          ]
-        },
-        {
-          "id": "9:240",
-          "name": "Combobox",
-          "variantCount": 10,
-          "propertyNames": [
-            "LabelText#9:63",
-            "HasLabel#9:74",
-            "Placeholder#9:85",
-            "Value#9:96",
-            "Disabled#9:107",
-            "Required#9:118",
-            "Size",
-            "PopupState",
-            "Validation"
-          ]
-        },
-        {
-          "id": "9:277",
-          "name": "Alert",
-          "variantCount": 4,
-          "propertyNames": [
-            "TitleText#9:129",
-            "DescriptionText#9:134",
-            "HasTitle#9:139",
-            "HasIcon#9:144",
-            "HasAction#9:149",
-            "Variant"
-          ]
-        },
-        {
-          "id": "9:296",
-          "name": "Spinner",
-          "variantCount": 3,
-          "propertyNames": [
-            "LabelText#9:154",
-            "HasLabel#9:158",
-            "Size"
-          ]
-        },
-        {
-          "id": "9:369",
-          "name": "Progress",
-          "variantCount": 12,
-          "propertyNames": [
-            "LabelText#9:162",
-            "Size",
-            "Variant"
-          ]
-        },
-        {
-          "id": "2004:87",
-          "name": "Breadcrumb",
-          "variantCount": 6,
-          "propertyNames": [
-            "Label#2004:0",
-            "HasIcon#2004:7",
-            "HasSeparator#2004:14",
-            "Label2#2005:173",
-            "HasIcon2#2005:180",
-            "HasSeparator2#2005:187",
-            "Label3#2009:354",
-            "HasIcon3#2009:361",
-            "HasSeparator3#2009:368",
-            "Label4#2009:535",
-            "HasIcon4#2009:542",
-            "HasSeparator4#2009:549",
-            "ItemType",
-            "HasIcon",
-            "HasSeparator"
-          ]
-        },
-        {
-          "id": "2004:100",
-          "name": "Tabs",
-          "variantCount": 5,
-          "propertyNames": [
-            "Label#2004:21",
-            "Active#2004:27",
-            "Disabled#2004:33",
-            "Label2#2005:194",
-            "Active2#2005:200",
-            "Disabled2#2005:206",
-            "Label3#2009:375",
-            "Active3#2009:381",
-            "Disabled3#2009:387",
-            "Label4#2009:556",
-            "Active4#2009:562",
-            "Disabled4#2009:568",
-            "Size",
-            "Orientation",
-            "ItemState"
-          ]
-        },
-        {
-          "id": "2004:121",
-          "name": "Pagination",
-          "variantCount": 7,
-          "propertyNames": [
-            "Label#2004:39",
-            "Current#2004:47",
-            "Disabled#2004:55",
-            "PaginationAnatomy#2005:212",
-            "Label2#2005:220",
-            "Current2#2005:228",
-            "Disabled2#2005:236",
-            "PaginationAnatomy2#2009:393",
-            "Label3#2009:401",
-            "Current3#2009:409",
-            "Disabled3#2009:417",
-            "PaginationAnatomy3#2009:574",
-            "Label4#2009:582",
-            "Current4#2009:590",
-            "Disabled4#2009:598",
-            "ItemType",
-            "ItemState"
-          ]
-        },
-        {
-          "id": "2004:138",
-          "name": "Tooltip",
-          "variantCount": 4,
-          "propertyNames": [
-            "Content#2004:63",
-            "Content2#2005:244",
-            "Content3#2009:425",
-            "Content4#2009:606",
-            "Side",
-            "Align"
-          ]
-        },
-        {
-          "id": "2004:151",
-          "name": "Popover",
-          "variantCount": 4,
-          "propertyNames": [
-            "Title#2004:68",
-            "Content#2004:73",
-            "HasClose#2004:78",
-            "Title2#2005:249",
-            "Content2#2005:254",
-            "HasClose2#2005:259",
-            "Title3#2009:430",
-            "Content3#2009:435",
-            "HasClose3#2009:440",
-            "Title4#2009:611",
-            "Content4#2009:616",
-            "HasClose4#2009:621",
-            "Side",
-            "Align"
-          ]
-        },
-        {
-          "id": "2004:196",
-          "name": "Menu",
-          "variantCount": 8,
-          "propertyNames": [
-            "Label#2004:83",
-            "Shortcut#2004:92",
-            "HasIcon#2004:101",
-            "Disabled#2004:110",
-            "Destructive#2004:119",
-            "Label2#2005:264",
-            "Shortcut2#2005:273",
-            "HasIcon2#2005:282",
-            "Disabled2#2005:291",
-            "Destructive2#2005:300",
-            "Label3#2009:445",
-            "Shortcut3#2009:454",
-            "HasIcon3#2009:463",
-            "Disabled3#2009:472",
-            "Destructive3#2009:481",
-            "Label4#2009:626",
-            "Shortcut4#2009:635",
-            "HasIcon4#2009:644",
-            "Disabled4#2009:653",
-            "Destructive4#2009:662",
-            "ItemType",
-            "ItemState",
-            "Destructive"
-          ]
-        },
-        {
-          "id": "2004:261",
-          "name": "Dialog",
-          "variantCount": 8,
-          "propertyNames": [
-            "Title#2004:128",
-            "Description#2004:137",
-            "ConfirmLabel#2004:146",
-            "CancelLabel#2004:155",
-            "HasClose#2004:164",
-            "Title2#2005:309",
-            "Description2#2005:318",
-            "ConfirmLabel2#2005:327",
-            "CancelLabel2#2005:336",
-            "HasClose2#2005:345",
-            "Title3#2009:490",
-            "Description3#2009:499",
-            "ConfirmLabel3#2009:508",
-            "CancelLabel3#2009:517",
-            "HasClose3#2009:526",
-            "Title4#2009:671",
-            "Description4#2009:680",
-            "ConfirmLabel4#2009:689",
-            "CancelLabel4#2009:698",
-            "HasClose4#2009:707",
-            "HasHeader",
-            "HasDescription",
-            "HasFooter"
-          ]
-        }
-      ]
-    },
-    "pilot": {
-      "passed": true,
-      "source": "native-figma-desktop (Page 4034:84)",
-      "setsCount": 20,
-      "variantsCount": 106,
-      "sets": [
-        {
-          "id": "4038:101",
-          "name": "Pilot / Glyph / Utility / Home",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:114",
-          "name": "Pilot / Glyph / Utility / Search",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:127",
-          "name": "Pilot / Glyph / Utility / User",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:140",
-          "name": "Pilot / Glyph / Utility / Settings",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:159",
-          "name": "Pilot / Glyph / Utility / Calendar",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:173",
-          "name": "Pilot / Glyph / Utility / Edit",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:184",
-          "name": "Pilot / Glyph / Signature / Aircraft",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:203",
-          "name": "Pilot / Glyph / Signature / Airport",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:220",
-          "name": "Pilot / Glyph / Signature / Route",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:240",
-          "name": "Pilot / Glyph / Signature / Map",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:265",
-          "name": "Pilot / Glyph / Signature / Radar",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:282",
-          "name": "Pilot / Glyph / Signature / FlightAnalytics",
-          "variantCount": 3
-        },
-        {
-          "id": "4038:301",
-          "name": "Pilot / Icon Slot",
-          "variantCount": 3
-        },
-        {
-          "id": "4042:814",
-          "name": "Pilot / Cell",
-          "variantCount": 8
-        },
-        {
-          "id": "4045:966",
-          "name": "Pilot / Row",
-          "variantCount": 8
-        },
-        {
-          "id": "4045:2249",
-          "name": "Pilot / DataTable",
-          "variantCount": 18
-        },
-        {
-          "id": "4045:2265",
-          "name": "Pilot / DatePicker",
-          "variantCount": 3
-        },
-        {
-          "id": "4045:2338",
-          "name": "Pilot / Flight Form",
-          "variantCount": 2
-        },
-        {
-          "id": "4072:1973",
-          "name": "Pilot / Checkbox (wired)",
-          "variantCount": 12
-        },
-        {
-          "id": "4075:2462",
-          "name": "Pilot / Input (wired)",
-          "variantCount": 16
-        }
-      ]
-    },
-    "datepicker": {
-      "passed": true,
-      "source": "native-figma-desktop (Page 4103:3162)",
-      "setsCount": 3,
-      "variantsCount": 28,
-      "sets": [
-        {
-          "id": "4103:3183",
-          "name": "Airdata / Calendar Day",
-          "variantCount": 10
-        },
-        {
-          "id": "4103:4186",
-          "name": "Airdata / Calendar Panel",
-          "variantCount": 6
-        },
-        {
-          "id": "4103:5307",
-          "name": "Airdata / DatePicker",
-          "variantCount": 12
-        }
-      ]
-    },
-    "screens": {
-      "passed": true,
-      "source": "native-figma-desktop (Page 4131:6706)",
-      "framesCount": 4,
-      "frames": [
-        {
-          "id": "4131:6707",
-          "name": "Quản lý đặt chỗ & vé máy bay / 1440",
-          "instancesCount": 75
-        },
-        {
-          "id": "4131:7021",
-          "name": "Quản lý đặt chỗ & vé máy bay / 1024",
-          "instancesCount": 75
-        },
-        {
-          "id": "4131:7335",
-          "name": "Quản lý hóa đơn & kế toán / 1440",
-          "instancesCount": 75
-        },
-        {
-          "id": "4131:7675",
-          "name": "Quản lý hóa đơn & kế toán / 1024",
-          "instancesCount": 75
-        }
-      ]
-    }
-  },
-  "bindings": {
-    "totalInspected": 915,
-    "boundToVariable": 678,
-    "unboundRaw": 237,
-    "unresolvedAliases": []
-  },
-  "typography": {
-    "textLayersInspected": 199,
-    "boundToStyle": 138,
-    "unstyledCount": 61,
-    "stylesUsed": [
-      "Typography / Label / Sm",
-      "Typography / Label / Md",
-      "Typography / Body / Md",
-      "Typography / Heading / Sm",
-      "Typography / Body / Sm",
-      "Typography / Caption",
-      "Typography / Heading / Lg",
-      "Typography / Heading / Md"
-    ],
-    "unstyledSamples": [
-      {
-        "id": "9:50",
-        "name": "ValueText",
-        "text": "VVTS - Tan Son Nhat"
-      },
-      {
-        "id": "9:53",
-        "name": "HelperText",
-        "text": "Select primary origin."
-      },
-      {
-        "id": "9:57",
-        "name": "ValueText",
-        "text": "VVTS - Tan Son Nhat"
-      },
-      {
-        "id": "9:60",
-        "name": "HelperText",
-        "text": "Select primary origin."
-      },
-      {
-        "id": "9:64",
-        "name": "ValueText",
-        "text": "VVTS - Tan Son Nhat"
-      },
-      {
-        "id": "9:67",
-        "name": "HelperText",
-        "text": "Select primary origin."
-      },
-      {
-        "id": "9:71",
-        "name": "ValueText",
-        "text": "VVTS - Tan Son Nhat"
-      },
-      {
-        "id": "9:74",
-        "name": "HelperText",
-        "text": "Select primary origin."
-      }
-    ]
-  },
-  "instanceLinkage": {
-    "totalInstancesInScreens": 300,
-    "validLinkages": 300,
-    "unresolvedInstances": []
-  },
-  "findingsForEvaluation": {
-    "overlapsOnBaseline": {
-      "count": 23,
-      "page": "Page 1 (0:1)",
-      "description": "23 cặp bounding box chồng lấn giữa các component sets liền kề trên Page 1.",
-      "pairs": [
-        {
-          "setA": "Button",
-          "setB": "Alert",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Button",
-          "setB": "Tooltip",
-          "page": "Page 1"
-        },
-        {
-          "setA": "IconButton",
-          "setB": "Alert",
-          "page": "Page 1"
-        },
-        {
-          "setA": "IconButton",
-          "setB": "Popover",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Textarea",
-          "setB": "Spinner",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Textarea",
-          "setB": "Progress",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Textarea",
-          "setB": "Dialog",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Checkbox",
-          "setB": "Dialog",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Switch",
-          "setB": "Select",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Switch",
-          "setB": "Combobox",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Switch",
-          "setB": "Tabs",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Switch",
-          "setB": "Pagination",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Select",
-          "setB": "Breadcrumb",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Select",
-          "setB": "Tabs",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Combobox",
-          "setB": "Tabs",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Combobox",
-          "setB": "Pagination",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Combobox",
-          "setB": "Popover",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Combobox",
-          "setB": "Menu",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Alert",
-          "setB": "Tooltip",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Alert",
-          "setB": "Popover",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Alert",
-          "setB": "Dialog",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Spinner",
-          "setB": "Dialog",
-          "page": "Page 1"
-        },
-        {
-          "setA": "Progress",
-          "setB": "Dialog",
-          "page": "Page 1"
         }
       ],
-      "action": "Lưu backlog đánh giá khoảng cách canvas; giữ nguyên baseline 0:1, không dịch chuyển toạ độ gốc."
+      "colorBindings": {
+        "totalPaints": 33,
+        "boundToVariable": 33,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 24,
+        "boundToStyle": 24,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Expansion / 24 / Regular",
+          "Typography / Body / Sm",
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11224"
     },
-    "rawColors": {
-      "count": 237,
-      "totalPaints": 915,
-      "description": "237/915 fills/strokes sử dụng màu trực tiếp (transparent, viền trung tính hoặc disabled).",
-      "samples": [
+    {
+      "family": "Steps",
+      "id": "4085:11552",
+      "actualVariants": 6,
+      "expectedVariants": 6,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
         {
-          "nodeId": "1:490",
-          "nodeName": "Label",
-          "property": "fills",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Completed label",
+          "fullName": "Completed label#4085:608",
+          "type": "TEXT",
+          "defaultValue": "Hoàn tất",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:492",
-          "nodeName": "Variant=secondary, Size=sm",
-          "property": "fills",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Step number",
+          "fullName": "Step number#4085:615",
+          "type": "TEXT",
+          "defaultValue": "2",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:506",
-          "nodeName": "Label",
-          "property": "fills",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Current label",
+          "fullName": "Current label#4085:622",
+          "type": "TEXT",
+          "defaultValue": "Đang xử lý",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:510",
-          "nodeName": "Label",
-          "property": "fills",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Step number 2",
+          "fullName": "Step number 2#4085:629",
+          "type": "TEXT",
+          "defaultValue": "3",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:552",
-          "nodeName": "Vector",
-          "property": "strokes",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Pending label",
+          "fullName": "Pending label#4085:636",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:553",
-          "nodeName": "Vector",
-          "property": "strokes",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Description 2",
+          "fullName": "Description 2#4085:643",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:554",
-          "nodeName": "Variant=secondary, Size=sm",
-          "property": "fills",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Description 3",
+          "fullName": "Description 3#4085:650",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
         },
         {
-          "nodeId": "1:572",
-          "nodeName": "Vector",
-          "property": "strokes",
-          "hexOrRgba": "#FFFFFF"
+          "name": "Description 4",
+          "fullName": "Description 4#4085:657",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 3",
+          "fullName": "Step number 3#4085:664",
+          "type": "TEXT",
+          "defaultValue": "4",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label 2",
+          "fullName": "Pending label 2#4085:671",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 5",
+          "fullName": "Description 5#4085:678",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 4",
+          "fullName": "Step number 4#4085:685",
+          "type": "TEXT",
+          "defaultValue": "5",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label 3",
+          "fullName": "Pending label 3#4085:692",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 6",
+          "fullName": "Description 6#4085:699",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Step number 5",
+          "fullName": "Step number 5#4085:706",
+          "type": "TEXT",
+          "defaultValue": "6",
+          "variantOptions": []
+        },
+        {
+          "name": "Pending label 4",
+          "fullName": "Pending label 4#4085:713",
+          "type": "TEXT",
+          "defaultValue": "Chờ xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Description 7",
+          "fullName": "Description 7#4085:720",
+          "type": "TEXT",
+          "defaultValue": "Thông tin bước xử lý",
+          "variantOptions": []
+        },
+        {
+          "name": "Item Count",
+          "fullName": "Item Count",
+          "type": "VARIANT",
+          "defaultValue": "3",
+          "variantOptions": [
+            "3",
+            "6",
+            "5",
+            "4"
+          ]
+        },
+        {
+          "name": "Direction",
+          "fullName": "Direction",
+          "type": "VARIANT",
+          "defaultValue": "horizontal",
+          "variantOptions": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        {
+          "name": "Size",
+          "fullName": "Size",
+          "type": "VARIANT",
+          "defaultValue": "small",
+          "variantOptions": [
+            "small",
+            "medium"
+          ]
+        },
+        {
+          "name": "Description",
+          "fullName": "Description",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
         }
       ],
-      "action": "Lưu backlog rà soát token hóa các màu trung tính và trạng thái disabled; giữ nguyên baseline."
+      "colorBindings": {
+        "totalPaints": 114,
+        "boundToVariable": 114,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 54,
+        "boundToStyle": 54,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Md",
+          "Typography / Body / Sm",
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11310"
     },
-    "inlineTypography": {
-      "count": 61,
-      "totalTextLayers": 199,
-      "description": "61/199 text layers trong các variant mẫu của Page 1 mang font Segoe UI trực tiếp thay vì gán TextStyle ID.",
-      "samples": [
+    {
+      "family": "Tag",
+      "id": "4085:11581",
+      "actualVariants": 24,
+      "expectedVariants": 24,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
         {
-          "id": "9:50",
-          "name": "ValueText",
-          "text": "VVTS - Tan Son Nhat"
+          "name": "Label / magenta",
+          "fullName": "Label / magenta#4085:727",
+          "type": "TEXT",
+          "defaultValue": "magenta",
+          "variantOptions": []
         },
         {
-          "id": "9:53",
-          "name": "HelperText",
-          "text": "Select primary origin."
+          "name": "Label / volcano",
+          "fullName": "Label / volcano#4085:734",
+          "type": "TEXT",
+          "defaultValue": "volcano",
+          "variantOptions": []
         },
         {
-          "id": "9:57",
-          "name": "ValueText",
-          "text": "VVTS - Tan Son Nhat"
+          "name": "Label / red",
+          "fullName": "Label / red#4085:741",
+          "type": "TEXT",
+          "defaultValue": "red",
+          "variantOptions": []
         },
         {
-          "id": "9:60",
-          "name": "HelperText",
-          "text": "Select primary origin."
+          "name": "Label / orange",
+          "fullName": "Label / orange#4085:748",
+          "type": "TEXT",
+          "defaultValue": "orange",
+          "variantOptions": []
         },
         {
-          "id": "9:64",
-          "name": "ValueText",
-          "text": "VVTS - Tan Son Nhat"
+          "name": "Label / gold",
+          "fullName": "Label / gold#4085:755",
+          "type": "TEXT",
+          "defaultValue": "gold",
+          "variantOptions": []
         },
         {
-          "id": "9:67",
-          "name": "HelperText",
-          "text": "Select primary origin."
+          "name": "Label / lime",
+          "fullName": "Label / lime#4085:762",
+          "type": "TEXT",
+          "defaultValue": "lime",
+          "variantOptions": []
         },
         {
-          "id": "9:71",
-          "name": "ValueText",
-          "text": "VVTS - Tan Son Nhat"
+          "name": "Color",
+          "fullName": "Color",
+          "type": "VARIANT",
+          "defaultValue": "magenta",
+          "variantOptions": [
+            "magenta",
+            "volcano",
+            "red",
+            "orange",
+            "gold",
+            "lime"
+          ]
         },
         {
-          "id": "9:74",
-          "name": "HelperText",
-          "text": "Select primary origin."
+          "name": "Icon",
+          "fullName": "Icon",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
         }
       ],
-      "action": "Lưu backlog gắn TextStyle cho các nhãn tài liệu variant mẫu; giữ nguyên baseline."
+      "colorBindings": {
+        "totalPaints": 25,
+        "boundToVariable": 25,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 6,
+        "boundToStyle": 6,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Caption"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/24 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:11553"
     },
-    "clippingObservations": [
-      {
-        "containerId": "4131:6707",
-        "containerName": "Quản lý đặt chỗ & vé máy bay / 1440",
-        "clipsContent": false,
-        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
+    {
+      "family": "Timeline",
+      "id": "4085:11680",
+      "actualVariants": 3,
+      "expectedVariants": 3,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Event label",
+          "fullName": "Event label#4085:769",
+          "type": "TEXT",
+          "defaultValue": "Đã tạo đặt chỗ · 08:30",
+          "variantOptions": []
+        },
+        {
+          "name": "Event label 2",
+          "fullName": "Event label 2#4085:773",
+          "type": "TEXT",
+          "defaultValue": "Đã xác nhận · 08:35",
+          "variantOptions": []
+        },
+        {
+          "name": "Event label 3",
+          "fullName": "Event label 3#4085:777",
+          "type": "TEXT",
+          "defaultValue": "Đã thanh toán · 08:40",
+          "variantOptions": []
+        },
+        {
+          "name": "Event label 4",
+          "fullName": "Event label 4#4085:781",
+          "type": "TEXT",
+          "defaultValue": "Chờ xuất vé · 08:45",
+          "variantOptions": []
+        },
+        {
+          "name": "Mode",
+          "fullName": "Mode",
+          "type": "VARIANT",
+          "defaultValue": "left",
+          "variantOptions": [
+            "left",
+            "right",
+            "alternate"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 54,
+        "boundToVariable": 54,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
       },
-      {
-        "containerId": "4131:7021",
-        "containerName": "Quản lý đặt chỗ & vé máy bay / 1024",
-        "clipsContent": false,
-        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
+      "typography": {
+        "totalTextNodes": 12,
+        "boundToStyle": 12,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
       },
-      {
-        "containerId": "4131:7335",
-        "containerName": "Quản lý hóa đơn & kế toán / 1440",
-        "clipsContent": false,
-        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
       },
-      {
-        "containerId": "4131:7675",
-        "containerName": "Quản lý hóa đơn & kế toán / 1024",
-        "clipsContent": false,
-        "evaluation": "clipsContent=false: Giữ nguyên mặc định thiết kế; không phát hiện nội dung tràn khung ngoài ý muốn. Giữ ổn định cho focus rings và shadows."
-      }
-    ]
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [],
+      "previewNodeId": "4085:11582"
+    },
+    {
+      "family": "Upload",
+      "id": "4085:11741",
+      "actualVariants": 16,
+      "expectedVariants": 16,
+      "variantCountMatch": true,
+      "status": "PASSED",
+      "properties": [
+        {
+          "name": "Upload label",
+          "fullName": "Upload label#4085:785",
+          "type": "TEXT",
+          "defaultValue": "Tải tệp lên",
+          "variantOptions": []
+        },
+        {
+          "name": "File name",
+          "fullName": "File name#4085:790",
+          "type": "TEXT",
+          "defaultValue": "xxx.png",
+          "variantOptions": []
+        },
+        {
+          "name": "File name 2",
+          "fullName": "File name 2#4085:795",
+          "type": "TEXT",
+          "defaultValue": "yyy.png",
+          "variantOptions": []
+        },
+        {
+          "name": "Upload label 2",
+          "fullName": "Upload label 2#4085:800",
+          "type": "TEXT",
+          "defaultValue": "Upload",
+          "variantOptions": []
+        },
+        {
+          "name": "File name 3",
+          "fullName": "File name 3#4085:805",
+          "type": "TEXT",
+          "defaultValue": "zzz.png",
+          "variantOptions": []
+        },
+        {
+          "name": "Uploaded",
+          "fullName": "Uploaded",
+          "type": "VARIANT",
+          "defaultValue": "false",
+          "variantOptions": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "name": "Type",
+          "fullName": "Type",
+          "type": "VARIANT",
+          "defaultValue": "file",
+          "variantOptions": [
+            "file",
+            "picture"
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "type": "VARIANT",
+          "defaultValue": "default",
+          "variantOptions": [
+            "default",
+            "hover",
+            "focus",
+            "disabled"
+          ]
+        }
+      ],
+      "colorBindings": {
+        "totalPaints": 43,
+        "boundToVariable": 43,
+        "rawPaints": 0,
+        "unresolvedAliases": [],
+        "samples": []
+      },
+      "typography": {
+        "totalTextNodes": 11,
+        "boundToStyle": 11,
+        "unstyledCount": 0,
+        "stylesUsed": [
+          "Typography / Body / Sm"
+        ],
+        "samples": []
+      },
+      "instanceLinkage": {
+        "totalNestedInstances": 0,
+        "validLinkages": 0,
+        "brokenLinkages": []
+      },
+      "layout": {
+        "passed": true,
+        "issues": []
+      },
+      "errors": [],
+      "observations": [],
+      "uninspected": [
+        "Đã quét mẫu chi tiết 6/16 variants để tối ưu hiệu năng phiên audit."
+      ],
+      "previewNodeId": "4085:11681"
+    }
+  ],
+  "summary": {
+    "totalConfirmedSets": 5,
+    "totalConfirmedVariants": 55,
+    "passedSets": 5,
+    "warningSets": 0,
+    "failedSets": 0,
+    "uninspectedSets": 0,
+    "totalPaints": 269,
+    "totalBoundPaints": 269,
+    "totalTextNodes": 107,
+    "totalBoundTextNodes": 107
   },
-  "inspectedScope": [
-    "Baseline Page (0:1: \"Page 1\") [Nguồn: Quét native live trong phiên]",
-    "Pilot Evolution (Page 4034:84: \"Pilot / Airdata Evolution\") [Nguồn: Quét native live trong phiên]",
-    "DatePicker (Page 4103:3162: \"Airdata / States & DatePicker\") [Nguồn: Quét native live trong phiên]",
-    "Product Screens (Page 4131:6706: \"Airdata / Product Screens\") [Nguồn: Quét native live trong phiên]"
-  ],
-  "uninspectedScope": [
+  "screenshots": [
     {
-      "scope": "Expansion v1 (Page 4085:9840: \"Airdata / Expansion v1\")",
-      "reason": "Trang chưa được xác minh native trong Figma Desktop. Chưa chốt tổng 43 nhóm / 447 variants khi phạm vi Expansion chưa được quét thực tế."
-    }
-  ],
-  "issues": [
-    {
-      "severity": "INFO",
-      "category": "TYPOGRAPHY",
-      "message": "61/199 text layers sử dụng inline typography (phát hiện cần đánh giá, giữ baseline)."
+      "family": "Statistic",
+      "nodeId": "4085:11224",
+      "pngBase64": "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"
     },
     {
-      "severity": "INFO",
-      "category": "COLOR_BINDING",
-      "message": "237/915 paints dùng màu trực tiếp (phát hiện cần đánh giá, giữ baseline)."
+      "family": "Steps",
+      "nodeId": "4085:11310",
+      "pngBase64": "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"
     },
     {
-      "severity": "INFO",
-      "category": "OVERLAP",
-      "message": "Tìm thấy 23 cặp component sets chồng lấn bounding box trên Page 1 (phát hiện cần đánh giá, giữ baseline)."
+      "family": "Tag",
+      "nodeId": "4085:11553",
+      "pngBase64": "iVBORw0KGgoAAAANSUhEUgAAAE4AAAAWCAYAAABud6qHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAA7pJREFUeAHtmX9IU1EUx8/bYkZsKiY1tYbGhJIClRLCqWAEqWRUkPqHJPRHpUL+Zz+EgiLyLyOKhKIICpWCUPDHPxml/pGRmpZkStoqnZRjv5I2mrd7znhrs629NxKK3gceu/ee++ud9z3nXpgw5/pYpRKEJgYQDwqREWBGJbBzgmVxdjpx9bpUtaAGhch4l7zw+du8TQWMKU6TgVql5qKDeBUoRIXiuChRHBcliuOi5L9z3JcFKww+H/ml/eXoONmk8s86zmN3Qn/tBZBL4toEcDhdQc7DMrahTSqyHecyz9GmA+vLQXuo9lDjo7V57C6wDAzLmkMkLzcH3k2b4c3EFCkNf3O2Z4IcBMvXT2z9muSIHR9kHQRDUR64PljAOvYWci6egJHGW6A1JFG99Mkd0MTpYKqlkz9dVMb2wruNkLA1nV6op7SG90+mF8Nx2J5Zf4RsPvUIfP45MJYXU7ulfwgGG66AdoMeTf75NLFaPlct9dVuTOJ7qeO/euitPAl6UxY5NOPoIcg4Vhb2fVBhXd29VC4pKgSdTgtSmV+cBUDHSeF2wk7mNM9S+fX1VnY/84C/3ldzntoQsQ0ZvnSDPTvV5OtTzfs0t/pt3Xuruf1mSNu9tN3M+X6WzfW9CFoH18C1aB1uR5uI2+ZgbruDygtjE0G2UNgdTtbS1k6Pg5flgD5bJdXLmjgtfV0ElYJlsY6/GDrUj6thvLkNrK8mSTF6Uza1m7ufgulag38+Y0WJP5xRIR6Hiytq0j8HKlucO3Bdc1dfmP3p/OuKewmH2+2Bh+09FLJujwc6ufL279sDMTEakIoMx+kk9esoOEyhYyjJB0tuNnfKELUvf5nlechQnM/DV09lY0UxJGwzgnV0EqQyePoyhTOGOH7kjoKqsH0fPe6HLZuNsCnNQHUnD9v+gUHYVWgCqfzRU5UUJAg+J3CVoOJE9LlZQckc86AIOgzH6rmj8UFlaWKlfSgRnNtYXuJbt284bD+8cqSk6IMOAyxjjpNzHZGsOClgwsckjYkbww0VgF+fNsdViMkbnYJqQ0UC843DEMYxPscymsd0tSHiWgjOiQrFp7eynlIDrhEOvHKEunbk7JB3qko+HOSAyVxM1KFsCB4a4oEiZdzv1hLBsYH1lULW4SAHMZkHgomfDhiDL4RRXYXHyyKOk7MWhrfcEI+WFXFcKPDONX6mjecyC0/86RSe0Tjqb0HyBVjhJ3gBVvH8bfOy76AgDe8S+WpGwD9rBEF1lp9mqaAQEYGBTVCzuh+UMKzux20aBAAAAABJRU5ErkJggg=="
+    },
+    {
+      "family": "Timeline",
+      "nodeId": "4085:11582",
+      "pngBase64": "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"
+    },
+    {
+      "family": "Upload",
+      "nodeId": "4085:11681",
+      "pngBase64": "iVBORw0KGgoAAAANSUhEUgAAAHkAAAAhCAYAAAD9JwTTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABSVJREFUeAHtm19sU1Ucx3+35Ym2DFEZXaLB4YomYmT1YWCmS+g061ox4Y9ZedlGUh6EKLjEGUhWspnwwBiJvpSI+OC2iJoIFXyAhwVi5GGbyXhap5sprO3wwXW3Jcw4Dr/fKb3cru36Z70l7b2f5Gan557zO3f3e3+/3znntsJM6N92vU4YAAbrQaOiYAB/g07nEQLh+Zma50yb9XodaFQWS0sPIfiPOE/KagJXKFxXAdZr6qoATWQVoImsAjSRVYAmsgrQRFYBmsgqQBNZBSgqciBwF4KhMCjN8MWfoau7F8RoLKnePzUN+RIMzcHJvoEUW/kycuN3CIXupdjuP3sOSs0aUIhIZAECd4O8bFhrgKoqE+TLL1evgw+PdLR9uBuaGnfwsqOlGcbGb8PYHxNSnd8/Da6OI+D78QKYzRshV86dHwRr/etwBsXoOXEUCmX44iVw2m3gMNukupNfDIClrpafa9u/G0qFYiI/WFxEcdfycux+rCCR6+u3gXlTNS+TtxpNBnCioITFUiu1E6NRaHp7pyRw4vzQt19mFJjs+f0zSUKS52+1bOHiRNGTQ+F7OH7uD8hKkO22/R/gdTZwkUuJYiJXb3weIgsibp0C1Jg3QSHUoMA1j0X2Xb3Gy1YUfjk0hnX7ayn15DWZEMVY2vb0UIUwrDpabGDChyoddN5oNGY8nw657UxeTNcUxQfWbK6GYqKYyKWA8ibl4mB4Dkx406N4k06fOsFvKOW/9/d2wuhvV1L6HTrcjaH9Ni/7fr0OnuNHwYHeS+nB+80gtxUKx8Vwdx7g7Zx7O+AQlofQC01GA+/vPuiSzmeD0sDwD5fA8nItz9XHPnZzrybefKuV2xq5cYtHJYEJ4P3qVF5pZkXwVSNTismpv5gfj2LQ09vPvF9/l1S3IEbZ6PjEkzZ9/czTe4aXZ4NhZt1pz2iPbCXaJto3vbeP4cMR/xzCz+/uY5P++PU79rQz554OPqb8vHx8Oe6PPmO+K9d4+TL+lfcdHZvgfROf6Tq95weT+p4+62XFgPQt6yUUeZR1+zYeAmk2S2/JyasLgfKk9Q1MBYxxewKLh1j5DN3d6eJjEpQ63mlsiI+bBYoQjpZdGGmi3HbNYw+lcoKmxgap7LDvKmhlkImiheupP6dhw4Zn4Fk8JOP6VPM066ZQ+uordbBayA6FXpPJCFsxDEZXsewRUYBJ/B88OAOWw2Tl5bmSxo2K2cekB0+8GZNSBLF8vkApQimKJvJ8RISqdeuS6mpfejGl3YPF/yAWuw/FgJYkzlablBdpxkx5rRBIMJqdf4q5MhOUL+WQJ9JyKxvk9Xw5ZbfB06Co4ZqWTREUe6UjFlvdJoOcROgkaGY69H1+SxO5aCQwhVX5BsbY+ERS+2GZfQqnIzdv4eRpB2SDUgpN2JJsy7xaaYrmyWv0egjcmcXSbNa2BkPuS4+VIM/o+ryPb4TQTNvZ2pwiTCZIHMrDrvYjfGZLItM6lmbRJAqFWPJAr8xTLXVbeHoQ+Rp6jnt9Luto98EDvI+r/bCU5x32Zj5OKaAv8rEXqqugXKGbR3mRNkrknp1PX/lShepwRcAFldsj8T3Hj3GRVjteIX0L5c5cpPxfUNDNIpEKuWmJvsvrurr7+BapUuOVSuAEZb0ZohSXf7pQciGUpOzDdamgvE/74eUmPoVrzZNzJN2eebmgfWlABWgiqwBNZBWgiawCdPjGff7/pYegUXmQrvTzVYH/PlkQerBuM2hUFujATNB98gjsbawky4DX5AAAAABJRU5ErkJggg=="
     }
   ],
-  "jobId": "job-1794539740607-5bd6734d"
+  "jobId": "job-1794541376666-0f8434d2"
 }

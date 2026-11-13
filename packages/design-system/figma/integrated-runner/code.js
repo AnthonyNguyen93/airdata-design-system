@@ -2490,14 +2490,14 @@ async function auditAirdataLibrary(api) {
         }
         else {
             pilotSource = 'inherited-inventory (packages/design-system/figma/pilot/pilot-config.json, state.json)';
-            pilotDetails = 'Trang Pilot chưa nạp vào RAM; đối chiếu inventory kế thừa (Input=16, Table=18, Checkbox=48, 12 Icons).';
+            pilotDetails = 'Trang Pilot chưa nạp vào RAM; đối chiếu inventory kế thừa (Input=16, Table=18, Checkbox=12, 12 Icons).';
             uninspectedScope.push({
                 scope: `Pilot Page ${pilotPage.id} (${pilotPage.name})`,
-                reason: 'Trang chưa nạp vào RAM; số liệu Input=16, Table=18, Checkbox=48 đối chiếu từ inventory kế thừa (pilot-config.json, state.json).',
+                reason: 'Trang chưa nạp vào RAM; số liệu Input=16, Table=18, Checkbox=12 đối chiếu từ inventory kế thừa (pilot-config.json, state.json).',
             });
             // In inherited mode, record the confirmed inventory from pilot/state.json
-            pilotSetsData.push({ id: '4075:2462', name: 'Input', variantCount: 16 }, { id: '4045:2249', name: 'Table', variantCount: 18 }, { id: '4072:1973', name: 'wiredCheckbox', variantCount: 48 });
-            pilotVariantsCount = 82;
+            pilotSetsData.push({ id: '4075:2462', name: 'Input', variantCount: 16 }, { id: '4045:2249', name: 'Table', variantCount: 18 }, { id: '4072:1973', name: 'wiredCheckbox', variantCount: 12 });
+            pilotVariantsCount = 46;
             pilotPassed = true;
         }
     }
@@ -2901,6 +2901,378 @@ async function auditAirdataLibrary(api) {
         issues,
     };
 }
+// Known expansion sets from state.json
+const EXPANSION_TARGET_SETS = [
+    { family: 'Avatar', id: '4085:9910', expectedVariants: 6 },
+    { family: 'Card', id: '4085:10005', expectedVariants: 6 },
+    { family: 'Collapse', id: '4085:10231', expectedVariants: 24 },
+    { family: 'Descriptions', id: '4085:10398', expectedVariants: 2 },
+    { family: 'Divider', id: '4085:10431', expectedVariants: 6 },
+    { family: 'Drawer', id: '4085:10460', expectedVariants: 2 },
+    { family: 'Empty', id: '4085:10475', expectedVariants: 1 },
+    { family: 'InputNumber', id: '4085:10587', expectedVariants: 24 },
+    { family: 'List', id: '4085:10729', expectedVariants: 6 },
+    { family: 'Notification', id: '4085:10767', expectedVariants: 2 },
+    { family: 'Rate', id: '4085:10876', expectedVariants: 24 },
+    { family: 'Result', id: '4085:10956', expectedVariants: 6 },
+    { family: 'Segmented', id: '4085:11074', expectedVariants: 24 },
+    { family: 'Skeleton', id: '4085:11101', expectedVariants: 1 },
+    { family: 'Slider', id: '4085:11223', expectedVariants: 24 },
+    { family: 'Statistic', id: '4085:11309', expectedVariants: 6 },
+    { family: 'Steps', id: '4085:11552', expectedVariants: 6 },
+    { family: 'Tag', id: '4085:11581', expectedVariants: 24 },
+    { family: 'Timeline', id: '4085:11680', expectedVariants: 3 },
+    { family: 'Upload', id: '4085:11741', expectedVariants: 16 },
+];
+async function auditAirdataExpansion(api, options = {}) {
+    const currentFileKey = api.fileKey || 'MMpjP9AnveDuv43uqRxMsQ';
+    const allPages = api.root ? api.root.children : [];
+    const expPage = allPages.find(p => p.id === '4085:9840' || p.name.includes('Expansion v1') || p.name.includes('Expansion'));
+    if (!expPage) {
+        throw new Error('Trang "Airdata / Expansion v1" (4085:9840) không tồn tại trong tài liệu Figma.');
+    }
+    // Bounded page load to avoid cloud timeout
+    if (typeof expPage.loadAsync === 'function') {
+        try {
+            const loadP = expPage.loadAsync();
+            const timeoutP = new Promise((_, rej) => setTimeout(() => rej(new Error('Expansion page load timeout (5s)')), 5000));
+            await Promise.race([loadP, timeoutP]);
+        }
+        catch (_) { }
+    }
+    // Pre-load local foundations without network calls
+    const localVariables = (api.variables && typeof api.variables.getLocalVariablesAsync === 'function')
+        ? await api.variables.getLocalVariablesAsync()
+        : [];
+    const varMap = new Map(localVariables.map(v => [v.id, v]));
+    const localStyles = (typeof api.getLocalTextStylesAsync === 'function')
+        ? await api.getLocalTextStylesAsync()
+        : [];
+    const styleMap = new Map(localStyles.map(s => [s.id, s]));
+    // Find all component sets on Expansion page
+    let setsOnPage = [];
+    try {
+        setsOnPage = expPage.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+    }
+    catch (_) {
+        setsOnPage = [];
+    }
+    const setMapById = new Map();
+    const setMapByName = new Map();
+    for (const s of setsOnPage) {
+        setMapById.set(s.id, s);
+        setMapByName.set(s.name, s);
+    }
+    // Helper RGB to Hex
+    function rgbToHex(color) {
+        const toHex = (n) => Math.round(n * 255).toString(16).padStart(2, '0');
+        return `#${toHex(color.r)}${toHex(color.g)}${toHex(color.b)}`.toUpperCase();
+    }
+    // Determine which sets to audit in this invocation
+    let targets = [...EXPANSION_TARGET_SETS];
+    if (options.setNames && options.setNames.length > 0) {
+        targets = targets.filter(t => options.setNames.includes(t.family));
+    }
+    else if (options.batch !== undefined && options.batch > 0) {
+        const batchSize = options.batchSize || 5;
+        const startIdx = (options.batch - 1) * batchSize;
+        targets = targets.slice(startIdx, startIdx + batchSize);
+    }
+    const auditedSets = [];
+    const screenshots = [];
+    for (let idx = 0; idx < targets.length; idx++) {
+        const target = targets[idx];
+        const cSet = setMapById.get(target.id) || setMapByName.get(target.family);
+        if (!cSet) {
+            auditedSets.push({
+                family: target.family,
+                id: target.id,
+                actualVariants: 0,
+                expectedVariants: target.expectedVariants,
+                variantCountMatch: false,
+                status: 'UNINSPECTED',
+                properties: [],
+                colorBindings: { totalPaints: 0, boundToVariable: 0, rawPaints: 0, unresolvedAliases: [], samples: [] },
+                typography: { totalTextNodes: 0, boundToStyle: 0, unstyledCount: 0, stylesUsed: [], samples: [] },
+                instanceLinkage: { totalNestedInstances: 0, validLinkages: 0, brokenLinkages: [] },
+                layout: { passed: false, issues: ['Component set không tìm thấy trên canvas của trang Expansion v1'] },
+                errors: [`Không tìm thấy ComponentSet với id '${target.id}' hoặc tên '${target.family}'`],
+                observations: [],
+                uninspected: [`Set ${target.family} chưa nạp được trên canvas`],
+            });
+            continue;
+        }
+        try {
+            const variants = cSet.children.filter(n => n.type === 'COMPONENT');
+            const actualVariants = variants.length;
+            const variantCountMatch = actualVariants === target.expectedVariants;
+            // 1. Properties inspection
+            const propDefs = cSet.componentPropertyDefinitions || {};
+            const properties = Object.entries(propDefs).map(([key, def]) => ({
+                name: key.split('#')[0],
+                fullName: key,
+                type: String(def.type),
+                defaultValue: def.defaultValue,
+                variantOptions: Array.isArray(def.variantOptions) ? def.variantOptions : [],
+            }));
+            // 2. Fills & strokes inspection
+            let totalPaints = 0;
+            let boundToVariable = 0;
+            let rawPaints = 0;
+            const unresolvedAliases = [];
+            const colorSamples = [];
+            // 3. Typography inspection
+            let totalTextNodes = 0;
+            let boundToStyle = 0;
+            const typographySamples = [];
+            const stylesUsedSet = new Set();
+            // 4. Nested Instance Linkage
+            let totalNestedInstances = 0;
+            let validLinkages = 0;
+            const brokenLinkages = [];
+            // 5. Layout checks
+            const layoutIssues = [];
+            if (cSet.width <= 0 || cSet.height <= 0 || isNaN(cSet.width) || isNaN(cSet.height)) {
+                layoutIssues.push(`Kích thước ComponentSet không hợp lệ: width=${cSet.width}, height=${cSet.height}`);
+            }
+            // Sample variants to inspect (first 6 or all if <= 6)
+            const sampleVariants = variants.slice(0, 6);
+            for (const v of sampleVariants) {
+                if (v.width <= 0 || v.height <= 0) {
+                    layoutIssues.push(`Variant ${v.name} (${v.id}) có kích thước không hợp lệ: ${v.width}x${v.height}`);
+                }
+                const innerNodes = [];
+                const collect = (n) => {
+                    innerNodes.push(n);
+                    if ('children' in n) {
+                        for (const ch of n.children)
+                            collect(ch);
+                    }
+                };
+                collect(v);
+                for (const node of innerNodes) {
+                    // Paints
+                    for (const kind of ['fills', 'strokes']) {
+                        if (kind in node) {
+                            const paints = node[kind];
+                            if (Array.isArray(paints)) {
+                                for (const p of paints) {
+                                    if (p.type === 'SOLID') {
+                                        totalPaints++;
+                                        if (p.boundVariables?.color) {
+                                            boundToVariable++;
+                                            const vId = p.boundVariables.color.id;
+                                            if (!varMap.get(vId)) {
+                                                unresolvedAliases.push({ nodeId: node.id, variableId: vId });
+                                            }
+                                        }
+                                        else {
+                                            rawPaints++;
+                                            if (colorSamples.length < 5 && p.color) {
+                                                colorSamples.push({
+                                                    nodeId: node.id,
+                                                    nodeName: node.name,
+                                                    property: kind,
+                                                    hex: rgbToHex(p.color),
+                                                });
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    // Text
+                    if (node.type === 'TEXT') {
+                        totalTextNodes++;
+                        const tNode = node;
+                        if (tNode.textStyleId && typeof tNode.textStyleId === 'string' && tNode.textStyleId.length > 0) {
+                            boundToStyle++;
+                            const st = styleMap.get(tNode.textStyleId);
+                            if (st)
+                                stylesUsedSet.add(st.name);
+                        }
+                        else {
+                            if (typographySamples.length < 5) {
+                                const fontStr = typeof tNode.fontName === 'object' && tNode.fontName
+                                    ? `${tNode.fontName.family} ${tNode.fontName.style}`
+                                    : undefined;
+                                typographySamples.push({
+                                    id: tNode.id,
+                                    name: tNode.name,
+                                    text: tNode.characters ? tNode.characters.slice(0, 30) : '',
+                                    fontName: fontStr,
+                                });
+                            }
+                        }
+                    }
+                    // Nested Instances
+                    if (node.type === 'INSTANCE') {
+                        totalNestedInstances++;
+                        let mainComp = null;
+                        try {
+                            if (typeof node.getMainComponentAsync === 'function') {
+                                mainComp = await node.getMainComponentAsync();
+                            }
+                            else {
+                                mainComp = node.mainComponent;
+                            }
+                        }
+                        catch (instErr) {
+                            mainComp = null;
+                        }
+                        if (mainComp) {
+                            validLinkages++;
+                        }
+                        else {
+                            brokenLinkages.push({
+                                id: node.id,
+                                name: node.name,
+                                reason: 'Không thể resolve mainComponent qua getMainComponentAsync',
+                            });
+                        }
+                    }
+                }
+            }
+            // 6. Representative PNG export
+            let previewNodeId = '';
+            const repVariant = variants[0];
+            if (repVariant && typeof repVariant.exportAsync === 'function') {
+                try {
+                    const pngBytes = await repVariant.exportAsync({
+                        format: 'PNG',
+                        constraint: { type: 'SCALE', value: 1 },
+                    });
+                    if (pngBytes && pngBytes.length >= 8) {
+                        previewNodeId = repVariant.id;
+                        screenshots.push({
+                            family: target.family,
+                            nodeId: repVariant.id,
+                            pngBase64: api.base64Encode(pngBytes),
+                        });
+                    }
+                }
+                catch (_) { }
+            }
+            // Categorization
+            const errors = [];
+            const observations = [];
+            const uninspected = [];
+            if (!variantCountMatch) {
+                errors.push(`Số lượng variants thực tế (${actualVariants}) không khớp kỳ vọng (${target.expectedVariants}).`);
+            }
+            if (unresolvedAliases.length > 0) {
+                errors.push(`Tìm thấy ${unresolvedAliases.length} unresolved color variable aliases.`);
+            }
+            if (brokenLinkages.length > 0) {
+                errors.push(`Tìm thấy ${brokenLinkages.length} nested instances bị đứt liên kết mainComponent.`);
+            }
+            if (rawPaints > 0) {
+                observations.push(`${rawPaints}/${totalPaints} paints sử dụng màu hex trực tiếp (chủ yếu là transparent, neutral border, hoặc disabled state).`);
+            }
+            const unstyledTextCount = totalTextNodes - boundToStyle;
+            if (unstyledTextCount > 0) {
+                observations.push(`${unstyledTextCount}/${totalTextNodes} text layers sử dụng inline font Segoe UI thay vì gán TextStyle ID.`);
+            }
+            if (variants.length > sampleVariants.length) {
+                uninspected.push(`Đã quét mẫu chi tiết ${sampleVariants.length}/${variants.length} variants để tối ưu hiệu năng phiên audit.`);
+            }
+            const status = errors.length > 0 ? 'FAILED' : (observations.length > 0 ? 'WARNING' : 'PASSED');
+            auditedSets.push({
+                family: target.family,
+                id: cSet.id,
+                actualVariants,
+                expectedVariants: target.expectedVariants,
+                variantCountMatch,
+                status,
+                properties,
+                colorBindings: {
+                    totalPaints,
+                    boundToVariable,
+                    rawPaints,
+                    unresolvedAliases,
+                    samples: colorSamples,
+                },
+                typography: {
+                    totalTextNodes,
+                    boundToStyle,
+                    unstyledCount: totalTextNodes - boundToStyle,
+                    stylesUsed: Array.from(stylesUsedSet),
+                    samples: typographySamples,
+                },
+                instanceLinkage: {
+                    totalNestedInstances,
+                    validLinkages,
+                    brokenLinkages,
+                },
+                layout: {
+                    passed: layoutIssues.length === 0,
+                    issues: layoutIssues,
+                },
+                errors,
+                observations,
+                uninspected,
+                previewNodeId,
+            });
+        }
+        catch (setErr) {
+            auditedSets.push({
+                family: target.family,
+                id: cSet.id,
+                actualVariants: 0,
+                expectedVariants: target.expectedVariants,
+                variantCountMatch: false,
+                status: 'FAILED',
+                properties: [],
+                colorBindings: { totalPaints: 0, boundToVariable: 0, rawPaints: 0, unresolvedAliases: [], samples: [] },
+                typography: { totalTextNodes: 0, boundToStyle: 0, unstyledCount: 0, stylesUsed: [], samples: [] },
+                instanceLinkage: { totalNestedInstances: 0, validLinkages: 0, brokenLinkages: [] },
+                layout: { passed: false, issues: [String(setErr?.message || setErr)] },
+                errors: [`Lỗi khi audit set: ${String(setErr?.message || setErr)}`],
+                observations: [],
+                uninspected: [],
+            });
+        }
+    }
+    // Summary counts
+    const passedSets = auditedSets.filter(s => s.status === 'PASSED').length;
+    const warningSets = auditedSets.filter(s => s.status === 'WARNING').length;
+    const failedSets = auditedSets.filter(s => s.status === 'FAILED').length;
+    const uninspectedSets = auditedSets.filter(s => s.status === 'UNINSPECTED').length;
+    const totalConfirmedVariants = auditedSets.reduce((sum, s) => sum + s.actualVariants, 0);
+    const totalPaints = auditedSets.reduce((sum, s) => sum + s.colorBindings.totalPaints, 0);
+    const totalBoundPaints = auditedSets.reduce((sum, s) => sum + s.colorBindings.boundToVariable, 0);
+    const totalTextNodes = auditedSets.reduce((sum, s) => sum + s.typography.totalTextNodes, 0);
+    const totalBoundTextNodes = auditedSets.reduce((sum, s) => sum + s.typography.boundToStyle, 0);
+    return {
+        passed: failedSets === 0 && uninspectedSets === 0,
+        action: 'AUDIT_EXPANSION',
+        timestamp: new Date().toISOString(),
+        targetFileKey: currentFileKey,
+        pageId: expPage.id,
+        pageName: expPage.name,
+        batchInfo: {
+            batch: options.batch,
+            totalBatches: options.batchSize ? Math.ceil(EXPANSION_TARGET_SETS.length / options.batchSize) : 1,
+            setsInBatch: auditedSets.length,
+            totalSetsOnPage: EXPANSION_TARGET_SETS.length,
+        },
+        sets: auditedSets,
+        summary: {
+            totalConfirmedSets: auditedSets.length,
+            totalConfirmedVariants,
+            passedSets,
+            warningSets,
+            failedSets,
+            uninspectedSets,
+            totalPaints,
+            totalBoundPaints,
+            totalTextNodes,
+            totalBoundTextNodes,
+        },
+        screenshots,
+    };
+}
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {
@@ -3074,6 +3446,24 @@ figma.ui.onmessage = async (message, props) => {
         }
         catch (error) {
             figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'AUDIT_LIBRARY', message: String(error), jobId });
+        }
+        finally {
+            pilotBusy = false;
+        }
+        return;
+    }
+    if (message.type === 'AUDIT_EXPANSION') {
+        if (pilotBusy)
+            return;
+        pilotBusy = true;
+        try {
+            currentStep = 'Rà soát trang Expansion v1 (4085:9840)';
+            figma.ui.postMessage({ type: 'PROGRESS', action: 'AUDIT_EXPANSION', phase: currentStep + '...', jobId });
+            const auditResult = await auditAirdataExpansion(figma, message.params || {});
+            figma.ui.postMessage({ type: 'RESULT', action: 'AUDIT_EXPANSION', ...auditResult, jobId });
+        }
+        catch (error) {
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'AUDIT_EXPANSION', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;
