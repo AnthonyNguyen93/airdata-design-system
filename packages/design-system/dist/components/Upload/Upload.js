@@ -83,6 +83,29 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
             urls.clear();
         };
     }, []);
+    // Clean up created object URLs when files are removed or controlled fileList changes
+    React.useEffect(() => {
+        if (createdUrlsRef.current.size === 0)
+            return;
+        const activeUrls = new Set();
+        resolvedFileList.forEach((f) => {
+            if (f.thumbUrl)
+                activeUrls.add(f.thumbUrl);
+            if (f.url)
+                activeUrls.add(f.url);
+        });
+        createdUrlsRef.current.forEach((url) => {
+            if (!activeUrls.has(url)) {
+                try {
+                    URL.revokeObjectURL(url);
+                }
+                catch {
+                    // ignore
+                }
+                createdUrlsRef.current.delete(url);
+            }
+        });
+    }, [resolvedFileList]);
     const handleTriggerClick = React.useCallback(() => {
         if (disabled)
             return;
@@ -94,8 +117,10 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
             return;
         // CRITICAL: reset input.value so re-selecting the identical file triggers onChange!
         e.target.value = '';
-        let currentList = [...resolvedFileList];
+        const currentList = [...resolvedFileList];
         const newFiles = [];
+        const availableSlots = typeof maxCount === 'number' ? Math.max(0, maxCount - currentList.length) : Infinity;
+        let acceptedCount = 0;
         for (const file of rawFiles) {
             fileUidCounter += 1;
             const uid = `rc-upload-${Date.now()}-${fileUidCounter}`;
@@ -111,10 +136,12 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
                 status = 'error';
                 errorMessage = `Dung lượng tệp vượt quá giới hạn (${formatFileSize(maxSize)})`;
             }
-            // 3. Validation: maxCount check
-            if (status !== 'error' && maxCount && currentList.length + newFiles.length >= maxCount) {
-                status = 'error';
-                errorMessage = `Đã vượt quá số lượng tối đa (${maxCount} tệp)`;
+            // 3. Validation: maxCount check (reject new files if exceeding available quota, without silently dropping existing files)
+            if (status !== 'error' && typeof maxCount === 'number') {
+                if (acceptedCount >= availableSlots) {
+                    status = 'error';
+                    errorMessage = `Đã vượt quá số lượng tối đa (${maxCount} tệp)`;
+                }
             }
             // 4. Validation: beforeUpload hook check
             if (status !== 'error' && beforeUpload) {
@@ -134,9 +161,12 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
                     errorMessage = err?.message || 'Lỗi kiểm tra tệp';
                 }
             }
-            // Object URL preview for pictures or images
+            if (status === 'done') {
+                acceptedCount += 1;
+            }
+            // Object URL preview for pictures or images (ONLY for valid accepted files)
             let thumbUrl;
-            if (typeof window !== 'undefined' && window.URL && (file.type.startsWith('image/') || listType === 'picture')) {
+            if (status !== 'error' && typeof window !== 'undefined' && window.URL && (file.type.startsWith('image/') || listType === 'picture')) {
                 try {
                     thumbUrl = URL.createObjectURL(file);
                     createdUrlsRef.current.add(thumbUrl);
@@ -158,9 +188,8 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
             };
             newFiles.push(uploadFile);
         }
-        const nextFileList = maxCount
-            ? [...currentList, ...newFiles].slice(-maxCount)
-            : [...currentList, ...newFiles];
+        // Always preserve currentList without slicing off existing items
+        const nextFileList = [...currentList, ...newFiles];
         if (!isControlled) {
             setUncontrolledFileList(nextFileList);
         }

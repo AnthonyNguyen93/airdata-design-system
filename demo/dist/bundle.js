@@ -5235,10 +5235,21 @@ function renderGlobalContainer() {
 function openNotice(args, type = 'open') {
     noticeKeyCounter += 1;
     const key = args.key || `notice_${Date.now()}_${noticeKeyCounter}`;
+    let safeOnClose = args.onClose;
+    if (args.onClose) {
+        let closed = false;
+        safeOnClose = () => {
+            if (!closed) {
+                closed = true;
+                args.onClose?.();
+            }
+        };
+    }
     const noticeItem = {
         ...args,
         key,
         type: args.type || type,
+        onClose: safeOnClose,
     };
     const existingIndex = globalNotices.findIndex((n) => n.key === key);
     if (existingIndex >= 0) {
@@ -5246,6 +5257,7 @@ function openNotice(args, type = 'open') {
         globalNotices[existingIndex] = {
             ...globalNotices[existingIndex],
             ...noticeItem,
+            onClose: safeOnClose || globalNotices[existingIndex].onClose,
         };
     }
     else {
@@ -5268,8 +5280,9 @@ exports.notification = {
         }
     },
     destroy: () => {
-        globalNotices.forEach((n) => n.onClose?.());
+        const toClose = [...globalNotices];
         globalNotices = [];
+        toClose.forEach((n) => n.onClose?.());
         if (globalRoot && globalRootElement) {
             globalRoot.render(null);
             globalRootElement.remove();
@@ -5294,16 +5307,31 @@ function useNotification() {
     const openLocalNotice = React.useCallback((args, type = 'open') => {
         noticeKeyCounter += 1;
         const key = args.key || `notice_local_${Date.now()}_${noticeKeyCounter}`;
+        let safeOnClose = args.onClose;
+        if (args.onClose) {
+            let closed = false;
+            safeOnClose = () => {
+                if (!closed) {
+                    closed = true;
+                    args.onClose?.();
+                }
+            };
+        }
         const noticeItem = {
             ...args,
             key,
             type: args.type || type,
+            onClose: safeOnClose,
         };
         setLocalNotices((prev) => {
             const index = prev.findIndex((n) => n.key === key);
             if (index >= 0) {
                 const next = [...prev];
-                next[index] = { ...prev[index], ...noticeItem };
+                next[index] = {
+                    ...prev[index],
+                    ...noticeItem,
+                    onClose: safeOnClose || prev[index].onClose,
+                };
                 return next;
             }
             return [...prev, noticeItem];
@@ -5403,12 +5431,17 @@ const NoticeWarningIcon = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 
 const NoticeErrorIcon = () => ((0, jsx_runtime_1.jsxs)("svg", { viewBox: "0 0 24 24", fill: "none", className: "ds-notification-notice__icon-svg", "aria-hidden": "true", children: [(0, jsx_runtime_1.jsx)("circle", { cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "2", fill: "none" }), (0, jsx_runtime_1.jsx)("path", { d: "M15 9l-6 6M9 9l6 6", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" })] }));
 const NoticeCloseIcon = () => ((0, jsx_runtime_1.jsx)("svg", { viewBox: "0 0 14 14", fill: "currentColor", "aria-hidden": "true", children: (0, jsx_runtime_1.jsx)("path", { d: "M2.47 2.47a.75.75 0 011.06 0L7 5.94l3.47-3.47a.75.75 0 111.06 1.06L8.06 7l3.47 3.47a.75.75 0 11-1.06 1.06L7 8.06l-3.47 3.47a.75.75 0 01-1.06-1.06L5.94 7 2.47 3.53a.75.75 0 010-1.06z" }) }));
 const NotificationNotice = ({ noticeKey, message, description, btn, duration = 4.5, type = 'open', icon, onClose, onClick, closeIcon, role, 'aria-live': ariaLive, className, style, id, onInternalClose, }) => {
+    const noticeRef = React.useRef(null);
     const isHoveredRef = React.useRef(false);
     const isFocusedRef = React.useRef(false);
     const timerRef = React.useRef(null);
     const remainingTimeRef = React.useRef(typeof duration === 'number' && duration > 0 ? duration * 1000 : 0);
     const startTimeRef = React.useRef(Date.now());
+    const closedRef = React.useRef(false);
     const handleClose = React.useCallback(() => {
+        if (closedRef.current)
+            return;
+        closedRef.current = true;
         if (timerRef.current) {
             clearTimeout(timerRef.current);
             timerRef.current = null;
@@ -5416,14 +5449,6 @@ const NotificationNotice = ({ noticeKey, message, description, btn, duration = 4
         onClose?.();
         onInternalClose(noticeKey);
     }, [noticeKey, onClose, onInternalClose]);
-    const startTimer = React.useCallback(() => {
-        if (remainingTimeRef.current <= 0)
-            return;
-        startTimeRef.current = Date.now();
-        timerRef.current = setTimeout(() => {
-            handleClose();
-        }, remainingTimeRef.current);
-    }, [handleClose]);
     const pauseTimer = React.useCallback(() => {
         if (timerRef.current) {
             clearTimeout(timerRef.current);
@@ -5433,36 +5458,102 @@ const NotificationNotice = ({ noticeKey, message, description, btn, duration = 4
         }
     }, []);
     const resumeTimer = React.useCallback(() => {
+        // Only resume if NEITHER hovered NOR focused, and remaining time > 0
         if (!isHoveredRef.current && !isFocusedRef.current && remainingTimeRef.current > 0) {
-            startTimer();
+            startTimeRef.current = Date.now();
+            timerRef.current = setTimeout(() => {
+                handleClose();
+            }, remainingTimeRef.current);
         }
-    }, [startTimer]);
+    }, [handleClose]);
+    // Handle duration prop changes (e.g. updating same key notice with new duration)
     React.useEffect(() => {
-        if (duration !== null && duration !== undefined && duration > 0) {
-            startTimer();
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+        if (typeof duration === 'number' && duration > 0) {
+            remainingTimeRef.current = duration * 1000;
+            if (!isHoveredRef.current && !isFocusedRef.current) {
+                startTimeRef.current = Date.now();
+                timerRef.current = setTimeout(() => {
+                    handleClose();
+                }, remainingTimeRef.current);
+            }
+        }
+        else {
+            // duration is null, undefined, or <= 0 -> persistent, no timer
+            remainingTimeRef.current = 0;
         }
         return () => {
             if (timerRef.current) {
                 clearTimeout(timerRef.current);
+                timerRef.current = null;
             }
         };
-    }, [duration, startTimer]);
-    const handleMouseEnter = () => {
+    }, [duration, handleClose]);
+    // Unmount cleanup: always clear running timer
+    React.useEffect(() => {
+        return () => {
+            if (timerRef.current) {
+                clearTimeout(timerRef.current);
+                timerRef.current = null;
+            }
+        };
+    }, []);
+    const handleMouseEnter = React.useCallback(() => {
         isHoveredRef.current = true;
         pauseTimer();
-    };
-    const handleMouseLeave = () => {
+    }, [pauseTimer]);
+    const handleMouseLeave = React.useCallback(() => {
         isHoveredRef.current = false;
         resumeTimer();
-    };
-    const handleFocus = () => {
+    }, [resumeTimer]);
+    const handleFocus = React.useCallback(() => {
         isFocusedRef.current = true;
         pauseTimer();
-    };
-    const handleBlur = () => {
+    }, [pauseTimer]);
+    const handleBlur = React.useCallback((e) => {
+        // CRITICAL: If focus moves between elements within the SAME notice (e.g. between action button and close button),
+        // do NOT mark isFocusedRef as false and do NOT resume or restart the timer!
+        if (e.relatedTarget && noticeRef.current?.contains(e.relatedTarget)) {
+            return;
+        }
         isFocusedRef.current = false;
         resumeTimer();
-    };
+    }, [resumeTimer]);
+    // Native DOM event listeners for robust capture across both React and simulated events
+    React.useEffect(() => {
+        const el = noticeRef.current;
+        if (!el)
+            return;
+        const onMouseEnterNative = () => handleMouseEnter();
+        const onMouseLeaveNative = (e) => {
+            if (e.relatedTarget && el.contains(e.relatedTarget))
+                return;
+            handleMouseLeave();
+        };
+        const onFocusInNative = () => handleFocus();
+        const onFocusOutNative = (e) => {
+            if (e.relatedTarget && el.contains(e.relatedTarget))
+                return;
+            handleBlur(e);
+        };
+        el.addEventListener('mouseenter', onMouseEnterNative);
+        el.addEventListener('mouseleave', onMouseLeaveNative);
+        el.addEventListener('mouseover', onMouseEnterNative);
+        el.addEventListener('mouseout', onMouseLeaveNative);
+        el.addEventListener('focusin', onFocusInNative);
+        el.addEventListener('focusout', onFocusOutNative);
+        return () => {
+            el.removeEventListener('mouseenter', onMouseEnterNative);
+            el.removeEventListener('mouseleave', onMouseLeaveNative);
+            el.removeEventListener('mouseover', onMouseEnterNative);
+            el.removeEventListener('mouseout', onMouseLeaveNative);
+            el.removeEventListener('focusin', onFocusInNative);
+            el.removeEventListener('focusout', onFocusOutNative);
+        };
+    }, [handleMouseEnter, handleMouseLeave, handleFocus, handleBlur]);
     // Resolve icon
     let resolvedIcon = null;
     if (icon !== false) {
@@ -5484,7 +5575,7 @@ const NotificationNotice = ({ noticeKey, message, description, btn, duration = 4
     }
     const resolvedRole = role || (type === 'error' ? 'alert' : 'status');
     const resolvedAriaLive = ariaLive || (type === 'error' ? 'assertive' : 'polite');
-    return ((0, jsx_runtime_1.jsxs)("div", { id: id || `notification-${noticeKey}`, role: resolvedRole, "aria-live": resolvedAriaLive, className: [
+    return ((0, jsx_runtime_1.jsxs)("div", { ref: noticeRef, id: id || `notification-${noticeKey}`, role: resolvedRole, "aria-live": resolvedAriaLive, className: [
             'ds-notification-notice',
             type && `ds-notification-notice--${type}`,
             resolvedIcon && 'ds-notification-notice--with-icon',
@@ -9044,6 +9135,29 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
             urls.clear();
         };
     }, []);
+    // Clean up created object URLs when files are removed or controlled fileList changes
+    React.useEffect(() => {
+        if (createdUrlsRef.current.size === 0)
+            return;
+        const activeUrls = new Set();
+        resolvedFileList.forEach((f) => {
+            if (f.thumbUrl)
+                activeUrls.add(f.thumbUrl);
+            if (f.url)
+                activeUrls.add(f.url);
+        });
+        createdUrlsRef.current.forEach((url) => {
+            if (!activeUrls.has(url)) {
+                try {
+                    URL.revokeObjectURL(url);
+                }
+                catch {
+                    // ignore
+                }
+                createdUrlsRef.current.delete(url);
+            }
+        });
+    }, [resolvedFileList]);
     const handleTriggerClick = React.useCallback(() => {
         if (disabled)
             return;
@@ -9055,8 +9169,10 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
             return;
         // CRITICAL: reset input.value so re-selecting the identical file triggers onChange!
         e.target.value = '';
-        let currentList = [...resolvedFileList];
+        const currentList = [...resolvedFileList];
         const newFiles = [];
+        const availableSlots = typeof maxCount === 'number' ? Math.max(0, maxCount - currentList.length) : Infinity;
+        let acceptedCount = 0;
         for (const file of rawFiles) {
             fileUidCounter += 1;
             const uid = `rc-upload-${Date.now()}-${fileUidCounter}`;
@@ -9072,10 +9188,12 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
                 status = 'error';
                 errorMessage = `Dung lượng tệp vượt quá giới hạn (${formatFileSize(maxSize)})`;
             }
-            // 3. Validation: maxCount check
-            if (status !== 'error' && maxCount && currentList.length + newFiles.length >= maxCount) {
-                status = 'error';
-                errorMessage = `Đã vượt quá số lượng tối đa (${maxCount} tệp)`;
+            // 3. Validation: maxCount check (reject new files if exceeding available quota, without silently dropping existing files)
+            if (status !== 'error' && typeof maxCount === 'number') {
+                if (acceptedCount >= availableSlots) {
+                    status = 'error';
+                    errorMessage = `Đã vượt quá số lượng tối đa (${maxCount} tệp)`;
+                }
             }
             // 4. Validation: beforeUpload hook check
             if (status !== 'error' && beforeUpload) {
@@ -9095,9 +9213,12 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
                     errorMessage = err?.message || 'Lỗi kiểm tra tệp';
                 }
             }
-            // Object URL preview for pictures or images
+            if (status === 'done') {
+                acceptedCount += 1;
+            }
+            // Object URL preview for pictures or images (ONLY for valid accepted files)
             let thumbUrl;
-            if (typeof window !== 'undefined' && window.URL && (file.type.startsWith('image/') || listType === 'picture')) {
+            if (status !== 'error' && typeof window !== 'undefined' && window.URL && (file.type.startsWith('image/') || listType === 'picture')) {
                 try {
                     thumbUrl = URL.createObjectURL(file);
                     createdUrlsRef.current.add(thumbUrl);
@@ -9119,9 +9240,8 @@ exports.Upload = React.forwardRef(({ accept, maxSize, maxCount, multiple = false
             };
             newFiles.push(uploadFile);
         }
-        const nextFileList = maxCount
-            ? [...currentList, ...newFiles].slice(-maxCount)
-            : [...currentList, ...newFiles];
+        // Always preserve currentList without slicing off existing items
+        const nextFileList = [...currentList, ...newFiles];
         if (!isControlled) {
             setUncontrolledFileList(nextFileList);
         }
@@ -10646,9 +10766,26 @@ function LibraryShowcase() {
     ]);
     const [uploadChanges, setUploadChanges] = React.useState(0);
     const [uploadLastRemoved, setUploadLastRemoved] = React.useState('');
+    const [maxCountTestFileList, setMaxCountTestFileList] = React.useState([
+        { uid: 'mc-1', name: 'ho-so-goc-01.pdf', size: 102400, status: 'done' },
+        { uid: 'mc-2', name: 'ho-so-goc-02.pdf', size: 204800, status: 'done' },
+    ]);
+    const [urlTestFileList, setUrlTestFileList] = React.useState([
+        {
+            uid: 'ext-url-1',
+            name: 'anh-ngoai-khong-revoke.png',
+            size: 512000,
+            status: 'done',
+            thumbUrl: 'https://example.com/external-photo.png',
+        },
+    ]);
+    const [mountUrlTestUpload, setMountUrlTestUpload] = React.useState(true);
     // State cho kiểm thử Notification (Figma 4085:10767, 2 variants)
     const [noticeLastAction, setNoticeLastAction] = React.useState('');
     const [noticeCloseCount, setNoticeCloseCount] = React.useState(0);
+    React.useEffect(() => {
+        window.notification = design_system_1.notification;
+    }, []);
     return ((0, jsx_runtime_1.jsxs)("div", { id: "library-showcase-root", style: {
             padding: '24px',
             maxWidth: '1360px',
@@ -11207,7 +11344,7 @@ function LibraryShowcase() {
                                             { uid: 'ms-3', name: 'tep-thuc-thi-nguy-hiem.exe', size: 8388608, status: 'error', errorMessage: 'Tệp không đúng định dạng cho phép (.pdf,.png)' },
                                         ] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '12px' }, children: "T\u1EA3i l\u00EAn b\u1ECB v\u00F4 hi\u1EC7u h\u00F3a (Disabled state):" }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "disabled-upload", disabled: true, defaultFileList: [
                                             { uid: 'dis-1', name: 'tep-khoa-khong-cho-chinh-sua.pdf', size: 128000, status: 'done' },
-                                        ] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-notification-showcase", style: {
+                                        ] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px', gridColumn: '1 / -1', backgroundColor: '#F8FAFC' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '4px' }, children: "Ki\u1EC3m th\u1EED N\u00E2ng cao: B\u1EA3o to\u00E0n Danh s\u00E1ch khi V\u01B0\u1EE3t maxCount & V\u00F2ng \u0111\u1EDDi Object URL" }), (0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', color: '#64748B', marginBottom: '12px' }, children: "Gi\u1EDBi h\u1EA1n maxCount=2. Khi ch\u1ECDn th\u00EAm t\u1EC7p th\u1EE9 3, t\u1EC7p m\u1EDBi b\u1ECB t\u1EEB ch\u1ED1i k\u00E8m l\u1ED7i r\u00F5 r\u00E0ng; 2 t\u1EC7p ban \u0111\u1EA7u ho\u00E0n to\u00E0n \u0111\u01B0\u1EE3c b\u1EA3o to\u00E0n (kh\u00F4ng b\u1ECB slice)." }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }, children: [(0, jsx_runtime_1.jsxs)("div", { style: { backgroundColor: '#FFFFFF', padding: '12px', borderRadius: '6px', border: '1px solid #E2E8F0' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "1. Test Gi\u1EEF Danh S\u00E1ch C\u0169 (maxCount=2):" }), (0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "maxcount-test-upload", maxCount: 2, fileList: maxCountTestFileList, onChange: ({ fileList }) => setMaxCountTestFileList(fileList) }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '8px', fontSize: '12px', color: '#475569' }, children: ["T\u1EC7p trong danh s\u00E1ch: ", (0, jsx_runtime_1.jsx)("strong", { id: "maxcount-test-filenames", children: maxCountTestFileList.map((f) => f.name).join(', ') })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { backgroundColor: '#FFFFFF', padding: '12px', borderRadius: '6px', border: '1px solid #E2E8F0' }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "2. Test V\u00F2ng \u0110\u1EDDi Object URL:" }), mountUrlTestUpload && ((0, jsx_runtime_1.jsx)(design_system_1.Upload, { id: "url-lifecycle-upload", listType: "picture", fileList: urlTestFileList, onChange: ({ fileList }) => setUrlTestFileList(fileList) })), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: '10px', display: 'flex', gap: '8px', flexWrap: 'wrap' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-clear-url-test-list", size: "sm", variant: "secondary", onClick: () => setUrlTestFileList([]), children: "X\u00F3a Danh s\u00E1ch (Controlled)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-unmount-url-test-upload", size: "sm", variant: "subtle", onClick: () => setMountUrlTestUpload(false), children: "Unmount Component" })] })] })] })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-notification-showcase", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',
@@ -11256,7 +11393,37 @@ function LibraryShowcase() {
                                         duration: null,
                                         onClose: () => setNoticeCloseCount((c) => c + 1),
                                     });
-                                }, children: "C\u1EADp nh\u1EADt l\u1EA1i Key" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-close-notice-persistent", variant: "subtle", size: "sm", onClick: () => design_system_1.notification.close('stable-flight-notice'), children: "\u0110\u00F3ng Key" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-destroy-all-notices", variant: "ghost", size: "sm", onClick: () => design_system_1.notification.destroy(), children: "\u0110\u00F3ng T\u1EA5t c\u1EA3" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '16px', alignItems: 'center', fontSize: '13px', color: '#475569' }, children: [(0, jsx_runtime_1.jsxs)("span", { children: ["Thao t\u00E1c cu\u1ED1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "notice-last-action", children: noticeLastAction || '(chưa có)' })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["S\u1ED1 l\u1EA7n \u0111\u00F3ng qua callback: ", (0, jsx_runtime_1.jsx)("strong", { id: "notice-close-count", children: noticeCloseCount })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EBFn th\u1EC3 c\u00F3 Icon (Figma Icon=true, 384x168):" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { noticeKey: "static-with-icon", type: "info", message: "L\u1ECBch tr\u00ECnh bay \u0111\u00E3 \u0111\u01B0\u1EE3c ph\u00EA duy\u1EC7t", description: "To\u00E0n b\u1ED9 phi h\u00E0nh \u0111o\u00E0n v\u00E0 h\u00E0nh kh\u00E1ch \u0111\u00E3 ho\u00E0n t\u1EA5t th\u1EE7 t\u1EE5c xu\u1EA5t c\u1EA3nh t\u1EA1i c\u1EEDa kh\u1EA9u N\u1ED9i B\u00E0i.", duration: null, btn: (0, jsx_runtime_1.jsx)(design_system_1.Button, { size: "sm", variant: "primary", children: "Xem bi\u00EAn b\u1EA3n" }), onInternalClose: () => { } })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EBFn th\u1EC3 kh\u00F4ng c\u00F3 Icon (Figma Icon=false, 384x146):" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { noticeKey: "static-no-icon", icon: false, message: "Th\u00F4ng b\u00E1o b\u1EA3o tr\u00EC \u0111\u1ECBnh k\u1EF3 h\u1EA1 t\u1EA7ng", description: "H\u1EC7 th\u1ED1ng c\u01A1 s\u1EDF d\u1EEF li\u1EC7u v\u00E9 s\u1EBD ti\u1EBFn h\u00E0nh t\u1ED1i \u01B0u h\u00F3a ch\u1EC9 m\u1EE5c v\u00E0o l\u00FAc 02:00 s\u00E1ng ng\u00E0y mai.", duration: null, btn: (0, jsx_runtime_1.jsx)(design_system_1.Button, { size: "sm", variant: "secondary", children: "Chi ti\u1EBFt l\u1ECBch" }), onInternalClose: () => { } })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
+                                }, children: "C\u1EADp nh\u1EADt l\u1EA1i Key" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-close-notice-persistent", variant: "subtle", size: "sm", onClick: () => design_system_1.notification.close('stable-flight-notice'), children: "\u0110\u00F3ng Key" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-destroy-all-notices", variant: "ghost", size: "sm", onClick: () => design_system_1.notification.destroy(), children: "\u0110\u00F3ng T\u1EA5t c\u1EA3" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-duration-test", variant: "secondary", size: "sm", onClick: () => {
+                                    design_system_1.notification.open({
+                                        key: 'test-duration-update-key',
+                                        message: 'Thông báo ban đầu (duration 10s)',
+                                        duration: 10,
+                                    });
+                                }, children: "T\u1EA1o Notice 10s" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-update-notice-short-duration", variant: "secondary", size: "sm", onClick: () => {
+                                    design_system_1.notification.open({
+                                        key: 'test-duration-update-key',
+                                        message: 'Thông báo đã rút ngắn (duration 0.6s)',
+                                        duration: 0.6,
+                                    });
+                                }, children: "\u0110\u1ED5i Duration 0.6s" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-hover-focus", variant: "secondary", size: "sm", onClick: () => {
+                                    design_system_1.notification.open({
+                                        key: 'test-hover-focus-key',
+                                        message: 'Thông báo thử nghiệm Hover & Focus',
+                                        description: 'Chứa 2 nút tương tác bên trong để kiểm tra di chuyển focus giữa các nút.',
+                                        duration: 0.8,
+                                        btn: ((0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '8px' }, children: [(0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-notice-inner-1", size: "sm", variant: "primary", children: "N\u00FAt A" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-notice-inner-2", size: "sm", variant: "secondary", children: "N\u00FAt B" })] })),
+                                    });
+                                }, children: "T\u1EA1o Notice Hover/Focus (0.8s)" }), (0, jsx_runtime_1.jsx)(design_system_1.Button, { id: "btn-trigger-notice-idempotent-close", variant: "secondary", size: "sm", onClick: () => {
+                                    design_system_1.notification.open({
+                                        key: 'test-idempotent-cb-key',
+                                        message: 'Thông báo kiểm tra callback duy nhất',
+                                        duration: 10,
+                                        onClose: () => {
+                                            window.__noticeIdempotentCallbackCount = (window.__noticeIdempotentCallbackCount || 0) + 1;
+                                            setNoticeCloseCount((c) => c + 1);
+                                        },
+                                    });
+                                }, children: "T\u1EA1o Notice Callback Test" })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'flex', gap: '16px', alignItems: 'center', fontSize: '13px', color: '#475569' }, children: [(0, jsx_runtime_1.jsxs)("span", { children: ["Thao t\u00E1c cu\u1ED1i: ", (0, jsx_runtime_1.jsx)("strong", { id: "notice-last-action", children: noticeLastAction || '(chưa có)' })] }), (0, jsx_runtime_1.jsxs)("span", { children: ["S\u1ED1 l\u1EA7n \u0111\u00F3ng qua callback: ", (0, jsx_runtime_1.jsx)("strong", { id: "notice-close-count", children: noticeCloseCount })] })] }), (0, jsx_runtime_1.jsxs)("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }, children: [(0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EBFn th\u1EC3 c\u00F3 Icon (Figma Icon=true, 384x168):" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { noticeKey: "static-with-icon", type: "info", message: "L\u1ECBch tr\u00ECnh bay \u0111\u00E3 \u0111\u01B0\u1EE3c ph\u00EA duy\u1EC7t", description: "To\u00E0n b\u1ED9 phi h\u00E0nh \u0111o\u00E0n v\u00E0 h\u00E0nh kh\u00E1ch \u0111\u00E3 ho\u00E0n t\u1EA5t th\u1EE7 t\u1EE5c xu\u1EA5t c\u1EA3nh t\u1EA1i c\u1EEDa kh\u1EA9u N\u1ED9i B\u00E0i.", duration: null, btn: (0, jsx_runtime_1.jsx)(design_system_1.Button, { size: "sm", variant: "primary", children: "Xem bi\u00EAn b\u1EA3n" }), onInternalClose: () => { } })] }), (0, jsx_runtime_1.jsxs)("div", { children: [(0, jsx_runtime_1.jsx)("div", { style: { fontSize: '13px', fontWeight: 600, color: '#475569', marginBottom: '8px' }, children: "Bi\u1EBFn th\u1EC3 kh\u00F4ng c\u00F3 Icon (Figma Icon=false, 384x146):" }), (0, jsx_runtime_1.jsx)(design_system_1.NotificationNotice, { noticeKey: "static-no-icon", icon: false, message: "Th\u00F4ng b\u00E1o b\u1EA3o tr\u00EC \u0111\u1ECBnh k\u1EF3 h\u1EA1 t\u1EA7ng", description: "H\u1EC7 th\u1ED1ng c\u01A1 s\u1EDF d\u1EEF li\u1EC7u v\u00E9 s\u1EBD ti\u1EBFn h\u00E0nh t\u1ED1i \u01B0u h\u00F3a ch\u1EC9 m\u1EE5c v\u00E0o l\u00FAc 02:00 s\u00E1ng ng\u00E0y mai.", duration: null, btn: (0, jsx_runtime_1.jsx)(design_system_1.Button, { size: "sm", variant: "secondary", children: "Chi ti\u1EBFt l\u1ECBch" }), onInternalClose: () => { } })] })] })] }), (0, jsx_runtime_1.jsxs)("section", { id: "section-narrow-container-test", style: {
                     backgroundColor: '#FFFFFF',
                     padding: '24px',
                     borderRadius: '8px',

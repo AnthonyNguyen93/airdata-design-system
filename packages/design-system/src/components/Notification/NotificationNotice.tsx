@@ -55,6 +55,7 @@ export const NotificationNotice: React.FC<NotificationNoticeProps> = ({
   id,
   onInternalClose,
 }) => {
+  const noticeRef = React.useRef<HTMLDivElement>(null);
   const isHoveredRef = React.useRef(false);
   const isFocusedRef = React.useRef(false);
   const timerRef = React.useRef<any>(null);
@@ -62,8 +63,12 @@ export const NotificationNotice: React.FC<NotificationNoticeProps> = ({
     typeof duration === 'number' && duration > 0 ? duration * 1000 : 0
   );
   const startTimeRef = React.useRef<number>(Date.now());
+  const closedRef = React.useRef(false);
 
   const handleClose = React.useCallback(() => {
+    if (closedRef.current) return;
+    closedRef.current = true;
+
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -71,14 +76,6 @@ export const NotificationNotice: React.FC<NotificationNoticeProps> = ({
     onClose?.();
     onInternalClose(noticeKey);
   }, [noticeKey, onClose, onInternalClose]);
-
-  const startTimer = React.useCallback(() => {
-    if (remainingTimeRef.current <= 0) return;
-    startTimeRef.current = Date.now();
-    timerRef.current = setTimeout(() => {
-      handleClose();
-    }, remainingTimeRef.current);
-  }, [handleClose]);
 
   const pauseTimer = React.useCallback(() => {
     if (timerRef.current) {
@@ -90,41 +87,110 @@ export const NotificationNotice: React.FC<NotificationNoticeProps> = ({
   }, []);
 
   const resumeTimer = React.useCallback(() => {
+    // Only resume if NEITHER hovered NOR focused, and remaining time > 0
     if (!isHoveredRef.current && !isFocusedRef.current && remainingTimeRef.current > 0) {
-      startTimer();
+      startTimeRef.current = Date.now();
+      timerRef.current = setTimeout(() => {
+        handleClose();
+      }, remainingTimeRef.current);
     }
-  }, [startTimer]);
+  }, [handleClose]);
 
+  // Handle duration prop changes (e.g. updating same key notice with new duration)
   React.useEffect(() => {
-    if (duration !== null && duration !== undefined && duration > 0) {
-      startTimer();
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+
+    if (typeof duration === 'number' && duration > 0) {
+      remainingTimeRef.current = duration * 1000;
+      if (!isHoveredRef.current && !isFocusedRef.current) {
+        startTimeRef.current = Date.now();
+        timerRef.current = setTimeout(() => {
+          handleClose();
+        }, remainingTimeRef.current);
+      }
+    } else {
+      // duration is null, undefined, or <= 0 -> persistent, no timer
+      remainingTimeRef.current = 0;
+    }
+
     return () => {
       if (timerRef.current) {
         clearTimeout(timerRef.current);
+        timerRef.current = null;
       }
     };
-  }, [duration, startTimer]);
+  }, [duration, handleClose]);
 
-  const handleMouseEnter = () => {
+  // Unmount cleanup: always clear running timer
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleMouseEnter = React.useCallback(() => {
     isHoveredRef.current = true;
     pauseTimer();
-  };
+  }, [pauseTimer]);
 
-  const handleMouseLeave = () => {
+  const handleMouseLeave = React.useCallback(() => {
     isHoveredRef.current = false;
     resumeTimer();
-  };
+  }, [resumeTimer]);
 
-  const handleFocus = () => {
+  const handleFocus = React.useCallback(() => {
     isFocusedRef.current = true;
     pauseTimer();
-  };
+  }, [pauseTimer]);
 
-  const handleBlur = () => {
+  const handleBlur = React.useCallback((e: React.FocusEvent<HTMLDivElement> | FocusEvent) => {
+    // CRITICAL: If focus moves between elements within the SAME notice (e.g. between action button and close button),
+    // do NOT mark isFocusedRef as false and do NOT resume or restart the timer!
+    if (e.relatedTarget && noticeRef.current?.contains(e.relatedTarget as Node)) {
+      return;
+    }
     isFocusedRef.current = false;
     resumeTimer();
-  };
+  }, [resumeTimer]);
+
+  // Native DOM event listeners for robust capture across both React and simulated events
+  React.useEffect(() => {
+    const el = noticeRef.current;
+    if (!el) return;
+
+    const onMouseEnterNative = () => handleMouseEnter();
+    const onMouseLeaveNative = (e: MouseEvent) => {
+      if (e.relatedTarget && el.contains(e.relatedTarget as Node)) return;
+      handleMouseLeave();
+    };
+    const onFocusInNative = () => handleFocus();
+    const onFocusOutNative = (e: FocusEvent) => {
+      if (e.relatedTarget && el.contains(e.relatedTarget as Node)) return;
+      handleBlur(e);
+    };
+
+    el.addEventListener('mouseenter', onMouseEnterNative);
+    el.addEventListener('mouseleave', onMouseLeaveNative);
+    el.addEventListener('mouseover', onMouseEnterNative);
+    el.addEventListener('mouseout', onMouseLeaveNative);
+    el.addEventListener('focusin', onFocusInNative);
+    el.addEventListener('focusout', onFocusOutNative);
+
+    return () => {
+      el.removeEventListener('mouseenter', onMouseEnterNative);
+      el.removeEventListener('mouseleave', onMouseLeaveNative);
+      el.removeEventListener('mouseover', onMouseEnterNative);
+      el.removeEventListener('mouseout', onMouseLeaveNative);
+      el.removeEventListener('focusin', onFocusInNative);
+      el.removeEventListener('focusout', onFocusOutNative);
+    };
+  }, [handleMouseEnter, handleMouseLeave, handleFocus, handleBlur]);
 
   // Resolve icon
   let resolvedIcon: React.ReactNode = null;
@@ -147,6 +213,7 @@ export const NotificationNotice: React.FC<NotificationNoticeProps> = ({
 
   return (
     <div
+      ref={noticeRef}
       id={id || `notification-${noticeKey}`}
       role={resolvedRole}
       aria-live={resolvedAriaLive}

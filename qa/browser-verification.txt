@@ -38,7 +38,7 @@ Testing pagination navigation and auto-reset on multipage fixture...
 Capturing Booking Screen @ 1440px (exact canvas frame 1440x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440.png (73.8 KB)
 Capturing Booking Screen @ 1024px (exact canvas frame 1024x1264)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.1 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1024.png (71.2 KB)
 Generating Booking Side-by-Side Comparisons (Figma vs React)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\booking-1440-comparison.png (172.0 KB)
@@ -58,8 +58,8 @@ Capturing Accounting Screen @ 1440px (exact canvas frame 1440x1264)...
 Capturing Accounting Screen @ 1024px (exact canvas frame 1024x1264)...
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024.png (70.1 KB)
 Generating Accounting Side-by-Side Comparisons (Figma vs React)...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.9 KB)
-  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.9 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.8 KB)
+  -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1440-comparison.png (171.8 KB)
   -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.8 KB)
   -> Side-by-side comparison saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\accounting-1024-comparison.png (164.8 KB)
 
@@ -269,8 +269,8 @@ Testing Tab and Shift+Tab focus trap cycling within Drawer...
   [PASS] Forward Tab on last focusable element wrapped to first focusable element (.ds-drawer__close-btn)
   [PASS] Reverse Shift+Tab on first focusable element wrapped to last focusable element (Footer Confirm button)
 Capturing Drawer open screenshot...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\drawer-open.png (231.4 KB)
-  [PASS] Drawer open screenshot captured (231.4 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\drawer-open.png (231.8 KB)
+  [PASS] Drawer open screenshot captured (231.8 KB)
   [PASS] Escape key closed Drawer and unmounted from DOM
   [PASS] Drawer onClose callback fired on Escape (count = 1)
   [PASS] DOM focus restored to trigger button id "btn-open-drawer-right" without passing triggerRef (actual: "btn-open-drawer-right")
@@ -329,8 +329,93 @@ Testing Result Component (Figma 4085:10956, 6 variants)...
   [PASS] Result switches to status="warning" (.ds-result--warning)
   [PASS] Result action button clicked and counter updated to 1
   [PASS] Result 404 code variant displays 404 numerical graphic with .ds-result--404
-Testing Narrow Container (340px) bounding box overflow and text wrapping across all 12 expansion components...
-  [PASS] All 12 components found in 340px narrow container test box
+Testing Rate Component (Figma 4085:10876, 24 variants)...
+  [PASS] Rate component rendered in showcase
+  [PASS] Rate has role="slider" with 5 star items
+  [PASS] Rate half-star variant renders .ds-rate__star-half (Figma 4.5/3.5/2.5 stars)
+  [PASS] Rate disabled/readonly have correct ARIA attributes
+Testing Rate hover preview non-commit and click commit...
+  [PASS] Rate hover preview reflects 5 stars on hover (actual: "5")
+  [PASS] Rate hover does NOT auto-commit (value remains 3.5, actual: "3.5")
+  [PASS] Rate mouseleave resets hover preview (actual: "0")
+  [PASS] Rate click committed value 2 (actual: 2)
+  [PASS] Rate click fired onChange callback once
+Testing Rate keyboard navigation (APG slider)...
+  [PASS] Rate ArrowRight incremented rating to 3 (actual: 3)
+  [PASS] Rate End key set rating to maximum (5, actual: 5)
+  [PASS] Rate Home key set rating to 0 (actual: 0)
+  [PASS] Rate external controlled synchronization updated value to 5
+Testing Slider Component (Figma 4085:11223, 24 variants)...
+  [PASS] Single Slider rendered with 1 handle
+  [PASS] Range Slider rendered with exactly 2 handles
+  [PASS] Marks Slider rendered tick marks and labels
+  [PASS] Icons Slider rendered prefix (Frown) and suffix (Smile) icons
+  [PASS] Disabled Slider has .ds-slider--disabled class
+Testing Single Slider keyboard navigation & clamping...
+  [PASS] Slider ArrowRight incremented value (actual: 31)
+  [PASS] Slider PageUp incremented by 10 steps (actual: 41)
+  [PASS] Slider End key clamped at max (100)
+  [PASS] Slider Home key clamped at min (0)
+  [PASS] Single Slider external sync updated value to 80 (actual: 80)
+Testing Range Slider dual thumbs meeting policy (v0 <= v1)...
+  [PASS] Range Slider thumb 0 clamps at thumb 1 (70) on End key (actual: 70)
+  [PASS] Range Slider thumb 1 clamps at thumb 0 (70) on Home key (actual: 70)
+  [PASS] Range Slider external sync updated to [10, 90] (actual: [10, 90])
+Testing Decimal Step Slider precision (0 floating-point accumulation error)...
+  [PASS] Decimal step calculation verified: 1.5 + 3*(0.1) = 1.8 (actual: 1.8)
+Testing Upload Component (Figma 4085:11741, 16 variants)...
+  [PASS] Upload component rendered in showcase
+  [PASS] Upload file list rendered 2 initial files
+  [PASS] Picture Upload variant rendered 48x48 thumbnail preview
+  [PASS] Mocked states upload displays progress bar and error rejection message
+  [PASS] Disabled Upload has .ds-upload--disabled class
+Testing Upload remove button & callback...
+  [PASS] Upload remove button removed 1 item (remaining: 1)
+  [PASS] Upload onRemove reported removed filename
+  [PASS] Upload file input value is cleared to empty string, allowing re-selection of identical file
+Capturing Upload status screenshot...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\upload-status.png (145.9 KB)
+  [PASS] Upload status screenshot captured (145.9 KB)
+Testing Upload maxCount retention policy and rejection error...
+  [PASS] Upload maxCount fixture executed file selection
+  [PASS] Upload maxCount preserved both original files (no slice(-maxCount) dropping)
+  [PASS] Upload maxCount rejected third file with explicit error message: "Đã vượt quá số lượng tối đa (2 tệp)"
+Testing Object URL cleanup tracking (createObjectURL & revokeObjectURL)...
+  [PASS] Upload created object URL for image preview via URL.createObjectURL
+  [PASS] Object URL is not prematurely revoked on creation
+  [PASS] Object URL is cleanly revoked via URL.revokeObjectURL when controlled fileList removes file
+  [PASS] URL.revokeObjectURL is NEVER called for external URLs (safeguard verified)
+Testing Notification Component (Figma 4085:10767, 2 variants)...
+  [PASS] Notification notice rendered inside .ds-notification-container--topRight
+  [PASS] Notification title verified: "Thông tin chuyến bay VN-216"
+  [PASS] Notification uses accessible role="status" and aria-live="polite"
+  [PASS] Multiple notifications successfully stacked in container (count: 3)
+Testing Notification action button and in-place update by key...
+  [PASS] Persistent notification rendered with stable key "stable-flight-notice"
+  [PASS] Notification custom action button clicked and callback fired
+  [PASS] Notification in-place update by key verified
+  [PASS] Notification in-place update does not duplicate notice (retains 1 element)
+Capturing Notification open screenshot...
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\notification-open.png (182.9 KB)
+  [PASS] Notification open screenshot captured (182.9 KB)
+  [PASS] notification.close(key) successfully removed notice from DOM
+  [PASS] notification.close fired onClose callback
+  [PASS] notification.destroy() closed all active notices and cleared DOM
+Testing Notification duration update with same key...
+  [PASS] Notification with 10s duration rendered with key "test-duration-update-key"
+  [PASS] Notification remains mounted during duration update to 0.6s
+  [PASS] Notification successfully auto-closed after updated duration (0.6s) expired
+Testing Notification hover & focus pause isolation and inner focus navigation...
+  [PASS] Notification with 0.8s duration rendered and paused on hover
+  [PASS] Notification timer stays paused during hover (visible after 1000ms with 0.8s duration)
+  [PASS] Notification stays paused while focused even after mouse leaves
+  [PASS] Focus shift between inner buttons within notice does NOT restart or prematurely resume timer
+  [PASS] Notification resumed and cleanly auto-closed once BOTH mouse and focus have left
+Testing Notification close/destroy idempotent callback invocation...
+  [PASS] Callback test notice rendered in DOM
+  [PASS] Notification onClose callback is strictly idempotent (executed exactly 1 time, got 1)
+Testing Narrow Container (340px) bounding box overflow and text wrapping across all 16 expansion components...
+  [PASS] All 16 components found in 340px narrow container test box
   [PASS] Narrow Descriptions (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Statistic (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow List (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
@@ -343,15 +428,19 @@ Testing Narrow Container (340px) bounding box overflow and text wrapping across 
   [PASS] Narrow Drawer trigger (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Steps (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
   [PASS] Narrow Result (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Rate (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Slider (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Upload (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
+  [PASS] Narrow Notification (340px) has ZERO horizontal overflow (scrollWidth <= clientWidth + 1)
 Capturing Library Showcase screenshot @ 1440px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (911.0 KB)
-  [PASS] Library Showcase @ 1440px captured (911.0 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1440.png (1212.6 KB)
+  [PASS] Library Showcase @ 1440px captured (1212.6 KB)
 Capturing Library Showcase screenshot @ 1024px...
-  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (1128.7 KB)
-  [PASS] Library Showcase @ 1024px captured (1128.7 KB)
+  -> Screenshot saved: C:\Users\ADMIN\Desktop\Design System\demo\screenshots\library-showcase-1024.png (1428.7 KB)
+  [PASS] Library Showcase @ 1024px captured (1428.7 KB)
 
 [6/6] Tearing down Chrome and demo server...
 
 ===============================================================
- VERIFICATION PASSED: 264/264 tests successful (100%)
+ VERIFICATION PASSED: 333/333 tests successful (100%)
 ===============================================================

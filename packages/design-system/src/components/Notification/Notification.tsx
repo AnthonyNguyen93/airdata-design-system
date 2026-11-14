@@ -41,10 +41,23 @@ function renderGlobalContainer() {
 function openNotice(args: NotificationArgsProps, type: NotificationType = 'open') {
   noticeKeyCounter += 1;
   const key = args.key || `notice_${Date.now()}_${noticeKeyCounter}`;
+
+  let safeOnClose = args.onClose;
+  if (args.onClose) {
+    let closed = false;
+    safeOnClose = () => {
+      if (!closed) {
+        closed = true;
+        args.onClose?.();
+      }
+    };
+  }
+
   const noticeItem: InternalNotificationItem = {
     ...args,
     key,
     type: args.type || type,
+    onClose: safeOnClose,
   };
 
   const existingIndex = globalNotices.findIndex((n) => n.key === key);
@@ -53,6 +66,7 @@ function openNotice(args: NotificationArgsProps, type: NotificationType = 'open'
     globalNotices[existingIndex] = {
       ...globalNotices[existingIndex],
       ...noticeItem,
+      onClose: safeOnClose || globalNotices[existingIndex].onClose,
     };
   } else {
     globalNotices.push(noticeItem);
@@ -76,8 +90,9 @@ export const notification: NotificationInstance = {
     }
   },
   destroy: () => {
-    globalNotices.forEach((n) => n.onClose?.());
+    const toClose = [...globalNotices];
     globalNotices = [];
+    toClose.forEach((n) => n.onClose?.());
     if (globalRoot && globalRootElement) {
       globalRoot.render(null);
       globalRootElement.remove();
@@ -106,17 +121,34 @@ export function useNotification(): [NotificationInstance, React.ReactElement] {
     (args: NotificationArgsProps, type: NotificationType = 'open') => {
       noticeKeyCounter += 1;
       const key = args.key || `notice_local_${Date.now()}_${noticeKeyCounter}`;
+
+      let safeOnClose = args.onClose;
+      if (args.onClose) {
+        let closed = false;
+        safeOnClose = () => {
+          if (!closed) {
+            closed = true;
+            args.onClose?.();
+          }
+        };
+      }
+
       const noticeItem: InternalNotificationItem = {
         ...args,
         key,
         type: args.type || type,
+        onClose: safeOnClose,
       };
 
       setLocalNotices((prev) => {
         const index = prev.findIndex((n) => n.key === key);
         if (index >= 0) {
           const next = [...prev];
-          next[index] = { ...prev[index], ...noticeItem };
+          next[index] = {
+            ...prev[index],
+            ...noticeItem,
+            onClose: safeOnClose || prev[index].onClose,
+          };
           return next;
         }
         return [...prev, noticeItem];

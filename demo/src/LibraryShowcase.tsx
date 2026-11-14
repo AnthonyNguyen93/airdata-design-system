@@ -122,10 +122,28 @@ export function LibraryShowcase() {
   ]);
   const [uploadChanges, setUploadChanges] = React.useState<number>(0);
   const [uploadLastRemoved, setUploadLastRemoved] = React.useState<string>('');
+  const [maxCountTestFileList, setMaxCountTestFileList] = React.useState<UploadFile[]>([
+    { uid: 'mc-1', name: 'ho-so-goc-01.pdf', size: 102400, status: 'done' },
+    { uid: 'mc-2', name: 'ho-so-goc-02.pdf', size: 204800, status: 'done' },
+  ]);
+  const [urlTestFileList, setUrlTestFileList] = React.useState<UploadFile[]>([
+    {
+      uid: 'ext-url-1',
+      name: 'anh-ngoai-khong-revoke.png',
+      size: 512000,
+      status: 'done',
+      thumbUrl: 'https://example.com/external-photo.png',
+    },
+  ]);
+  const [mountUrlTestUpload, setMountUrlTestUpload] = React.useState<boolean>(true);
 
   // State cho kiểm thử Notification (Figma 4085:10767, 2 variants)
   const [noticeLastAction, setNoticeLastAction] = React.useState<string>('');
   const [noticeCloseCount, setNoticeCloseCount] = React.useState<number>(0);
+
+  React.useEffect(() => {
+    (window as any).notification = notification;
+  }, []);
 
   return (
     <div
@@ -2953,6 +2971,64 @@ export function LibraryShowcase() {
               ]}
             />
           </div>
+
+          {/* Advanced Test Fixture: maxCount retention & Object URL Lifecycle */}
+          <div style={{ padding: '16px', border: '1px solid #E2E8F0', borderRadius: '6px', gridColumn: '1 / -1', backgroundColor: '#F8FAFC' }}>
+            <div style={{ fontSize: '13px', fontWeight: 600, color: '#334155', marginBottom: '4px' }}>
+              Kiểm thử Nâng cao: Bảo toàn Danh sách khi Vượt maxCount & Vòng đời Object URL
+            </div>
+            <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '12px' }}>
+              Giới hạn maxCount=2. Khi chọn thêm tệp thứ 3, tệp mới bị từ chối kèm lỗi rõ ràng; 2 tệp ban đầu hoàn toàn được bảo toàn (không bị slice).
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
+              <div style={{ backgroundColor: '#FFFFFF', padding: '12px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+                  1. Test Giữ Danh Sách Cũ (maxCount=2):
+                </div>
+                <Upload
+                  id="maxcount-test-upload"
+                  maxCount={2}
+                  fileList={maxCountTestFileList}
+                  onChange={({ fileList }) => setMaxCountTestFileList(fileList)}
+                />
+                <div style={{ marginTop: '8px', fontSize: '12px', color: '#475569' }}>
+                  Tệp trong danh sách: <strong id="maxcount-test-filenames">{maxCountTestFileList.map((f) => f.name).join(', ')}</strong>
+                </div>
+              </div>
+
+              <div style={{ backgroundColor: '#FFFFFF', padding: '12px', borderRadius: '6px', border: '1px solid #E2E8F0' }}>
+                <div style={{ fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '8px' }}>
+                  2. Test Vòng Đời Object URL:
+                </div>
+                {mountUrlTestUpload && (
+                  <Upload
+                    id="url-lifecycle-upload"
+                    listType="picture"
+                    fileList={urlTestFileList}
+                    onChange={({ fileList }) => setUrlTestFileList(fileList)}
+                  />
+                )}
+                <div style={{ marginTop: '10px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <Button
+                    id="btn-clear-url-test-list"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => setUrlTestFileList([])}
+                  >
+                    Xóa Danh sách (Controlled)
+                  </Button>
+                  <Button
+                    id="btn-unmount-url-test-upload"
+                    size="sm"
+                    variant="subtle"
+                    onClick={() => setMountUrlTestUpload(false)}
+                  >
+                    Unmount Component
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -3098,6 +3174,75 @@ export function LibraryShowcase() {
             onClick={() => notification.destroy()}
           >
             Đóng Tất cả
+          </Button>
+
+          {/* Test Controls for Verification */}
+          <Button
+            id="btn-trigger-notice-duration-test"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              notification.open({
+                key: 'test-duration-update-key',
+                message: 'Thông báo ban đầu (duration 10s)',
+                duration: 10,
+              });
+            }}
+          >
+            Tạo Notice 10s
+          </Button>
+          <Button
+            id="btn-update-notice-short-duration"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              notification.open({
+                key: 'test-duration-update-key',
+                message: 'Thông báo đã rút ngắn (duration 0.6s)',
+                duration: 0.6,
+              });
+            }}
+          >
+            Đổi Duration 0.6s
+          </Button>
+          <Button
+            id="btn-trigger-notice-hover-focus"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              notification.open({
+                key: 'test-hover-focus-key',
+                message: 'Thông báo thử nghiệm Hover & Focus',
+                description: 'Chứa 2 nút tương tác bên trong để kiểm tra di chuyển focus giữa các nút.',
+                duration: 0.8,
+                btn: (
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <Button id="btn-notice-inner-1" size="sm" variant="primary">Nút A</Button>
+                    <Button id="btn-notice-inner-2" size="sm" variant="secondary">Nút B</Button>
+                  </div>
+                ),
+              });
+            }}
+          >
+            Tạo Notice Hover/Focus (0.8s)
+          </Button>
+          <Button
+            id="btn-trigger-notice-idempotent-close"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              notification.open({
+                key: 'test-idempotent-cb-key',
+                message: 'Thông báo kiểm tra callback duy nhất',
+                duration: 10,
+                onClose: () => {
+                  (window as any).__noticeIdempotentCallbackCount = ((window as any).__noticeIdempotentCallbackCount || 0) + 1;
+                  setNoticeCloseCount((c) => c + 1);
+                },
+              });
+            }}
+          >
+            Tạo Notice Callback Test
           </Button>
         </div>
 

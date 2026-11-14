@@ -1,10 +1,11 @@
 # Airdata Design System — Code Parity Audit & Implementation Gap Analysis v1
 
-- **Document Version:** `1.7.0`
+- **Document Version:** `1.8.0`
 - **Date:** 2026-11-14
 - **Git Branch:** `anti/v1-final-components` (based on `anti/v1-flow-feedback-expansion` at `ae75080`)
 - **Target Figma File:** `MMpjP9AnveDuv43uqRxMsQ` (`Airdata DS — 06B.2C Spike Test`)
 - **Package Audited:** `@airdata/design-system` v0.1.0 (`packages/design-system/src/components/`)
+- **Coverage Status:** **Đủ source cho 42 families** (Full component source & API implementation; không đánh đồng với 100% visual/pixel parity)
 
 ---
 
@@ -12,24 +13,26 @@
 
 Tài liệu này đối chiếu thực tế giữa **42 Functional Component Families** đã kiểm tra trên Figma canvas (gồm Baseline, Pilot và Expansion v1) với mã nguồn React hiện tại trong `@airdata/design-system` v0.1.0.
 
-Để đảm bảo tính trung thực kỹ thuật và tránh kết luận vội vàng ("Full 1:1" hay "production-ready") khi chưa có đầy đủ kiểm chứng, trạng thái đối chiếu của từng component được đánh giá minh bạch qua **3 tầng bằng chứng**:
+Để đảm bảo tính trung thực kỹ thuật và tránh kết luận vội vàng ("100% pixel parity" hay "production-ready") khi chưa có đầy đủ kiểm chứng, trạng thái đối chiếu của từng component được đánh giá minh bạch qua **3 tầng bằng chứng**:
 
 ```
 +-----------------------------------------------------------------------------------+
-| BA TẦNG BẰNG CHỨNG ĐỐI CHIẾU KỸ THUẬT                                             |
+| BA TẦNG BẰNG CHỨNG ĐỐI CHIẾU KỸ THUẬT (ĐỦ SOURCE CHO 42 FAMILIES)                  |
 +-----------------------------------------------------------------------------------+
-| [Tầng 1] Đã có Source & Public Export                                             |
-|          Component có thư mục mã nguồn riêng trong src/components/ và được export  |
-|          công khai qua packages/design-system/src/index.ts (dist/index.js).        |
+| [Tầng 1] Đã có Source & Public Export (Đủ source cho 42 families)                 |
+|          Toàn bộ 42 families đã có thư mục mã nguồn riêng trong src/components/    |
+|          và được export công khai qua packages/design-system/src/index.ts.        |
 +-----------------------------------------------------------------------------------+
 | [Tầng 2] Đã đối chiếu API Contract & Token Bindings                               |
 |          Đã đối chiếu TypeScript interfaces (.types.ts), props, variants, sizing   |
 |          tiers và token roles với spec Figma qua bộ audit tự động nội bộ.          |
 +-----------------------------------------------------------------------------------+
-| [Tầng 3] Đã xác minh Visual / Behavior                                            |
-|          Đã kiểm chứng hiển thị thực tế trên canvas 4 frame màn hình hoặc qua     |
-|          kiểm thử runtime tương tác. (Chưa khẳng định hoàn chỉnh nếu chưa có suite  |
-|          visual regression tự động cho toàn bộ variant).                          |
+| [Tầng 3] Đã xác minh Visual / Behavior (Mức độ Xác minh Thực tế)                   |
+|          Đã kiểm chứng hiển thị thực tế trên canvas 4 frame màn hình và qua        |
+|          kiểm thử runtime tương tác tự động trong Chrome qua CDP (333/333 checks). |
+|          LƯU Ý: Đây là xác nhận độ phủ mã nguồn và hành vi ("đủ source cho 42     |
+|          families"), chưa phải xác nhận 100% pixel parity hoàn chỉnh hay nghiệm thu|
+|          visual toàn diện cho toàn bộ variants trên canvas Figma.                  |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -65,17 +68,17 @@ Tránh nhầm lẫn giữa mã nguồn thư viện giao diện phục vụ ứng
 
 ---
 
-## 3. Thống kê & Phân loại Parity Tổng thể
+## 3. Thống kê & Phân loại Độ phủ Mã nguồn (Đủ source cho 42 families)
 
 Thống kê chính xác được tổng hợp trực tiếp từ từng hàng trong **42 Functional Families**:
 
-| Phân loại Parity | Số lượng | Tỷ lệ | Định nghĩa & Tiêu chuẩn Bằng chứng |
+| Phân loại | Số lượng | Tỷ lệ | Định nghĩa & Tiêu chuẩn Bằng chứng Thực tế |
 |---|:---:|:---:|---|
-| **Tương ứng** | **42** | **100.0%** | Component đã có mã nguồn trong `src/components/`, export công khai, và đã đối chiếu API contract / tokens với spec Figma. *(Đã kiểm chứng hiển thị thực tế trên 4 frame màn hình đối với các core controls, kiểm chứng tương tác trong trình duyệt thực đối với DatePicker, và kiểm chứng hiển thị đa dạng biến thể, responsive container và tương tác trong Library Showcase đối với toàn bộ 20 expansion components: Card, Divider, Empty, Skeleton, Descriptions, Statistic, List, Timeline, Avatar, Tag, Segmented, InputNumber, Collapse, Drawer, Steps, Result, Rate, Slider, Upload, Notification).* |
+| **Đủ Source & API** | **42** | **100.0%** | Component đã có đầy đủ mã nguồn trong `src/components/`, export công khai, và đã đối chiếu API contract / tokens với spec Figma. *(Đã kiểm chứng hiển thị thực tế trên 4 frame màn hình đối với các core controls, kiểm chứng tương tác trong trình duyệt thực đối với DatePicker, và kiểm chứng hiển thị đa dạng biến thể, responsive container và tương tác trong Library Showcase đối với toàn bộ 20 expansion components: Card, Divider, Empty, Skeleton, Descriptions, Statistic, List, Timeline, Avatar, Tag, Segmented, InputNumber, Collapse, Drawer, Steps, Result, Rate, Slider, Upload, Notification).* **Lưu ý: Mức độ này xác nhận đủ source cho 42 families, không đánh đồng với 100% pixel parity hoàn chỉnh.** |
 | **Một phần** | **0** | **0.0%** | Không còn component nào chỉ hỗ trợ một phần; toàn bộ 42 families đều đã có component độc lập chuyên trách. |
 | **Chưa có** | **0** | **0.0%** | Toàn bộ 42 families đã được triển khai đầy đủ mã nguồn trong `packages/design-system/src/components/`. |
 | **Chưa đủ bằng chứng** | **0** | **0.0%** | Toàn bộ 42 families đều đã được đối chiếu node ID Figma và rà soát source React. |
-| **Tổng cộng** | **42** | **100.0%** | Toàn bộ danh mục functional families đã loại bỏ trùng lặp (100% Code Parity). |
+| **Tổng cộng** | **42** | **100.0%** | Toàn bộ 42 functional families đã được triển khai mã nguồn (Đủ source cho 42 families). |
 
 *(Ghi chú: Trong package React, `Table` và `DataTable` là các export riêng biệt nhưng cùng đại diện cho family `DataTable` trong danh mục 42; `Icon` là primitive nền tảng xuất 27 icons).*
 
@@ -327,13 +330,13 @@ Hoàn tất 100% độ phủ mã nguồn cho 4 components cuối cùng trong h�
 
 20. **`Upload` Component (`Upload`, `4085:11741`, 16 variants)**:
     - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Upload/`, export công khai tại `@airdata/design-system`.
-    - **Khả năng:** Xử lý tệp client-side thuần túy (không backend giả lập); hỗ trợ `listType="file"` (danh sách tệp) và `listType="picture"` (dạng hình ảnh với thumbnail 48x48 preview theo Figma); nút xóa tệp với accessible aria-label; cho phép chọn lại cùng 1 tệp (`input.value = ''`); kiểm tra logic ràng buộc `accept`, `maxSize`, `maxCount`; quản lý và thu hồi Object URL qua `URL.revokeObjectURL` khi xóa hoặc unmount để tránh rò rỉ bộ nhớ; danh sách trạng thái mock (`uploading` với thanh tiến trình progress bar, `done`, `error` với lý do từ chối); bọc chữ/rút gọn tên tệp dài (ellipsis).
-    - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase với 7 assertions chuyên sâu, chụp ảnh thực tế `upload-status.png` (146.0 KB) và co giãn container hẹp 340px không tràn.
+    - **Khả năng:** Xử lý tệp client-side thuần túy; hỗ trợ `listType="file"` (danh sách tệp) và `listType="picture"` (dạng hình ảnh với thumbnail 48x48 preview theo Figma); nút xóa tệp với accessible aria-label; cho phép chọn lại cùng 1 tệp (`input.value = ''`); kiểm tra logic ràng buộc `accept`, `maxSize`, `maxCount`; **chính sách `maxCount` rõ ràng:** bảo toàn nguyên vẹn danh sách tệp cũ (loại bỏ hoàn toàn cơ chế `slice(-maxCount)`), chỉ từ chối các tệp mới vượt quá số lượng cho phép kèm thông báo lỗi rõ ràng (`Đã vượt quá số lượng tối đa (${maxCount} tệp)`); **quản lý vòng đời Object URL chặt chẽ:** tự động thu hồi qua `URL.revokeObjectURL` khi tệp bị loại, khi danh sách `fileList` controlled thay đổi, hoặc khi component unmount; **an toàn URL ngoài:** chỉ thu hồi các URL do chính component tạo (`URL.createObjectURL`), bảo đảm an toàn tuyệt đối không revoke URL do bên ngoài truyền vào; danh sách trạng thái mock (`uploading` với thanh tiến trình progress bar, `done`, `error` với lý do từ chối); bọc chữ/rút gọn tên tệp dài (ellipsis).
+    - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase với 14 assertions chuyên sâu (bao gồm kiểm thử bảo toàn danh sách cũ khi vượt `maxCount`, theo dõi vòng đời `createObjectURL`/`revokeObjectURL`, và bảo vệ URL ngoài), chụp ảnh thực tế `upload-status.png` (145.9 KB) và co giãn container hẹp 340px không tràn.
 
 21. **`Notification` Component (`Notification`, `4085:10767`, 2 variants)**:
     - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Notification/`, export công khai tại `@airdata/design-system`.
-    - **Khả năng:** Component độc lập chuyên trách (không phải proxy Alert); container toast nổi với ngăn xếp xếp tầng (`.ds-notification-container--topRight`); định danh key ổn định cập nhật tại chỗ không trùng lặp; đóng theo key; destroy dọn dẹp toàn bộ; tự động đóng có tạm dừng khi hover/focus và tiếp tục khi leave/blur; tiếp cận thụ động (`role="status"`, `aria-live="polite"` hoặc `alert`/`assertive` cho error, không cướp focus); singleton API (`notification.open/info/success/warning/error/close/destroy`) và hook `useNotification()`, cùng component thẻ tĩnh `NotificationNotice`.
-    - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase với 11 assertions chuyên sâu, chụp ảnh thực tế `notification-open.png` (182.9 KB) và co giãn container hẹp 340px không tràn.
+    - **Khả năng:** Component độc lập chuyên trách (không phải proxy Alert); container toast nổi với ngăn xếp xếp tầng (`.ds-notification-container--topRight`); định danh key ổn định cập nhật tại chỗ không trùng lặp; **cập nhật lại thời lượng (`duration`):** khi cập nhật thông báo cùng key với `duration` mới, component re-evaluate và thiết lập lại timer tương ứng; **cô lập tạm dừng hover & focus:** tạm dừng timer khi hover hoặc focus, chỉ resume tiếp tục đếm ngược khi **cả chuột và focus đều đã rời khỏi** thông báo; chuyển focus giữa các nút tương tác bên trong notice không khởi động lại hoặc kích hoạt timer sớm; **dọn dẹp & callback idempotent:** close, destroy và unmount dọn sạch mọi timer; callback `onClose` được bảo vệ theo cơ chế idempotent, cam kết thực thi đúng 1 lần duy nhất, không lặp lại khi gọi lặp `close()` hoặc `destroy()`; tiếp cận thụ động (`role="status"`, `aria-live="polite"` hoặc `alert`/`assertive` cho error, không cướp focus); singleton API (`notification.open/info/success/warning/error/close/destroy`) và hook `useNotification()`, cùng component thẻ tĩnh `NotificationNotice`.
+    - **Kiểm chứng:** Kiểm thử trình duyệt tại Library Showcase với 19 assertions chuyên sâu (bao gồm cập nhật duration theo key, tạm dừng timer khi hover/focus, chuyển focus giữa các nút trong notice không kích hoạt timer sớm, resume khi cả hai đã rời, và callback `onClose` thực thi duy nhất 1 lần khi close/destroy), chụp ảnh thực tế `notification-open.png` (182.9 KB) và co giãn container hẹp 340px không tràn.
 
 ---
 
@@ -350,11 +353,11 @@ Tất cả các bộ kiểm thử nội bộ tự động có sẵn trong repo �
 | **Figma Component Mappings** | `npm run audit:figma-components` | **PASSED** | 175/175 tests passed. 23 component mappings cốt lõi, trần variant <= 165. |
 | **DatePicker Foundation & Boundary** | `node packages/design-system/scripts/verify-datepicker.js` | **PASSED** | 5/5 test suites. Export công khai, local date purity (0 timezone shift), leap year 2024 vs 2025, range & canonical CSS. |
 | **Component Foundation Audits** | `npm run test` (trong `packages/design-system`) | **PASSED** | **171/171 audits passed (100%)**. Đã thẩm định toàn diện 46 components (gồm 4 components mới Rate, Slider, Upload, Notification) và canonical stylesheet 46 styles + 4 token tiers. |
-| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | **316/316 tests passed (100%)** trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore, date range selection, clear functionality, disabled state, maxDate selection blocking, controlled value external sync; **+31 tests Foundation Expansion v1**: Card, Divider, Empty, Skeleton; **+21 tests Data Display Expansion v1**: Descriptions, Statistic, List, Timeline; **+44 tests Input & Controls Expansion v1**: Avatar, Tag, Segmented, InputNumber; **+87 tests Flow & Feedback Expansion v1**: Collapse, Drawer, Steps, Result; **+52 tests Final Components**: Rate, Slider, Upload, Notification; và Narrow Container (340px) bounding box overflow check xác nhận 100% không tràn ngang (`scrollWidth <= clientWidth + 1` cho toàn bộ 16 expansion components)). Lưu các ảnh chụp màn hình độ phân giải thực tại `demo/screenshots/` gồm 2 màn hình doanh nghiệp (1440px & 1024px), DatePicker open, Drawer open (`drawer-open.png`), Upload status (`upload-status.png`, 146.0 KB), Notification open (`notification-open.png`, 182.9 KB) và 2 ảnh Library Showcase (`library-showcase-1440.png` 1216.3 KB, `library-showcase-1024.png` 1412.9 KB). |
+| **Browser Screen Demo & Interactive Suite** | `node scripts/verify-demo-browser.js` | **PASSED** | **333/333 tests passed (100%)** trong Google Chrome qua CDP (allowlist security, search, date filter, numeric sorting, selection, loading/empty states, multipage pagination reset/clamp, DatePicker keyboard focus transfer, arrow keys, leap year PageUp/Down clamping, min/max clamping, scoped nav buttons, ARIA grid, Escape focus restore, date range selection, clear functionality, disabled state, maxDate selection blocking, controlled value external sync; **+31 tests Foundation Expansion v1**: Card, Divider, Empty, Skeleton; **+21 tests Data Display Expansion v1**: Descriptions, Statistic, List, Timeline; **+44 tests Input & Controls Expansion v1**: Avatar, Tag, Segmented, InputNumber; **+87 tests Flow & Feedback Expansion v1**: Collapse, Drawer, Steps, Result; **+69 tests Final Components**: Rate, Slider, Upload (bao gồm maxCount retention, object URL tracking/cleanup, external URL safeguard), Notification (bao gồm duration update theo key, hover/focus pause isolation, inner focus shift không resume timer, idempotent onClose callback); và Narrow Container (340px) bounding box overflow check xác nhận 100% không tràn ngang (`scrollWidth <= clientWidth + 1` cho toàn bộ 16 expansion components)). Lưu các ảnh chụp màn hình độ phân giải thực tại `demo/screenshots/` gồm 2 màn hình doanh nghiệp (1440px & 1024px), DatePicker open, Drawer open (`drawer-open.png`), Upload status (`upload-status.png`, 145.9 KB), Notification open (`notification-open.png`, 182.9 KB) và 2 ảnh Library Showcase (`library-showcase-1440.png` 1212.6 KB, `library-showcase-1024.png` 1428.7 KB). |
 | **Handoff Documentation Suite** | `npm run audit:handoff` | **PASSED** | 171/171 tests passed. Tất cả liên kết markdown nội bộ đều phân giải chính xác. |
 
 ### Giới hạn Kỹ thuật & Tình trạng Bàn giao Được Ghi nhận:
 1. **Trạng thái Duyệt Giao diện Doanh nghiệp:** 4 ảnh so sánh side-by-side giữa kết xuất native Figma và màn hình React thực tế được tạo từ checkpoint `dd88956` (`booking-1440-comparison.png`, `booking-1024-comparison.png`, `accounting-1440-comparison.png`, `accounting-1024-comparison.png`) hiện vẫn đang chờ designer review và nghiệm thu cuối cùng.
 2. **Hệ thống Test Nội bộ thay cho Jest/Vitest:** Repository sử dụng các script Node.js kiểm tra tự động chuyên biệt thay vì runner Jest/Vitest. Việc bổ sung unit test runner tiêu chuẩn được ghi nhận vào kế hoạch cải tiến.
 3. **Phân phối CommonJS:** Gói phát hành xuất ra CommonJS (`dist/index.js`), chưa cấu hình riêng ES Module (`esm`).
-4. **Phân kỳ Phiên bản Figma vs. React:** Figma canvas đã hoàn thành Expansion v1 (42 families) và package React đã hoàn thành 100% độ phủ mã nguồn cho toàn bộ 42/42 functional families (100.0% Tương ứng - Hoàn thành 100% Code Parity).
+4. **Phân định Độ phủ Mã nguồn vs. Pixel Parity:** Package React đã hoàn thành **đủ source cho 42 families** (100% component families đã có mã nguồn, export công khai, hợp đồng API và kiểm thử tương tác runtime đạt 333/333 checks). Tuy nhiên, kết quả này **không đánh đồng với 100% pixel parity hoàn chỉnh** trên toàn bộ các biến thể của canvas Figma, do 4 frame màn hình nghiệp vụ vẫn đang chờ nghiệm thu pixel từ designer và chưa có suite visual regression chụp từng variant đơn lẻ.

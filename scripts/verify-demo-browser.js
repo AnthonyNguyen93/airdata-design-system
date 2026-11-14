@@ -3103,6 +3103,121 @@ async function runVerification() {
     const statUpload = fs.statSync(pUpload);
     assert(statUpload.size > 20000, `Upload status screenshot captured (${(statUpload.size / 1024).toFixed(1)} KB)`);
 
+    // Test Upload maxCount retention policy (preserves existing files, does NOT slice(-maxCount))
+    console.log('Testing Upload maxCount retention policy and rejection error...');
+    const maxCountRetentionCheck = await client.evaluate(`
+      (() => {
+        const upload = document.getElementById('maxcount-test-upload');
+        const input = upload?.querySelector('input[type="file"]');
+        if (!input) return { success: false, reason: 'input not found' };
+
+        // Select an additional file exceeding maxCount=2
+        const dt = new DataTransfer();
+        const file = new File(['dummy-content-file3'], 'hop-dong-moi-so-03.pdf', { type: 'application/pdf' });
+        dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+
+        const items = Array.from(upload.querySelectorAll('.ds-upload-list__item'));
+        const fileNames = items.map(el => el.querySelector('.ds-upload-list__item-name')?.innerText.trim());
+        const errorItem = items.find(el => el.classList.contains('ds-upload-list__item--error'));
+        const errorMsg = errorItem?.querySelector('.ds-upload-list__item-error-msg')?.innerText.trim();
+
+        return {
+          success: true,
+          itemCount: items.length,
+          fileNames,
+          hasOriginal1: fileNames.includes('ho-so-goc-01.pdf'),
+          hasOriginal2: fileNames.includes('ho-so-goc-02.pdf'),
+          hasNewFile: fileNames.includes('hop-dong-moi-so-03.pdf'),
+          hasError: !!errorItem,
+          errorMsg,
+        };
+      })()
+    `);
+    assert(maxCountRetentionCheck && maxCountRetentionCheck.success, 'Upload maxCount fixture executed file selection');
+    assert(maxCountRetentionCheck.hasOriginal1 && maxCountRetentionCheck.hasOriginal2, 'Upload maxCount preserved both original files (no slice(-maxCount) dropping)');
+    assert(maxCountRetentionCheck.hasError && maxCountRetentionCheck.errorMsg?.includes('Đã vượt quá số lượng tối đa (2 tệp)'), 'Upload maxCount rejected third file with explicit error message: "Đã vượt quá số lượng tối đa (2 tệp)"');
+
+    // Test Object URL cleanup lifecycle: remove, controlled change, unmount, and external URL safeguard
+    console.log('Testing Object URL cleanup tracking (createObjectURL & revokeObjectURL)...');
+    await client.evaluate(`
+      (() => {
+        window.__urlCreated = [];
+        window.__urlRevoked = [];
+        window.__origCreate = URL.createObjectURL;
+        window.__origRevoke = URL.revokeObjectURL;
+        URL.createObjectURL = function(blob) {
+          const u = window.__origCreate.call(URL, blob);
+          window.__urlCreated.push(u);
+          return u;
+        };
+        URL.revokeObjectURL = function(url) {
+          window.__urlRevoked.push(url);
+          return window.__origRevoke.call(URL, url);
+        };
+      })()
+    `);
+
+    // 1. Add picture file to trigger URL.createObjectURL
+    await client.evaluate(`
+      (() => {
+        const upload = document.getElementById('url-lifecycle-upload');
+        const input = upload?.querySelector('input[type="file"]');
+        if (!input) return false;
+        const dt = new DataTransfer();
+        const imgFile = new File(['fake-png-data'], 'anh-hanh-ly-so-1.png', { type: 'image/png' });
+        dt.items.add(imgFile);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
+      })()
+    `);
+    await sleep(200);
+
+    const urlCreateCheck = await client.evaluate(`
+      (() => {
+        return {
+          createdUrl: window.__urlCreated[0] || null,
+          revokedCount: window.__urlRevoked.length,
+        };
+      })()
+    `);
+    assert(urlCreateCheck && urlCreateCheck.createdUrl !== null, 'Upload created object URL for image preview via URL.createObjectURL');
+    assert(urlCreateCheck && urlCreateCheck.revokedCount === 0, 'Object URL is not prematurely revoked on creation');
+
+    // 2. Clear controlled fileList (simulate removing files via controlled prop change)
+    await client.evaluate(`document.getElementById('btn-clear-url-test-list')?.click()`);
+    await sleep(200);
+
+    const urlRevokeCheck = await client.evaluate(`
+      (() => {
+        const createdUrl = window.__urlCreated[0];
+        return {
+          revoked: window.__urlRevoked.includes(createdUrl),
+        };
+      })()
+    `);
+    assert(urlRevokeCheck && urlRevokeCheck.revoked, 'Object URL is cleanly revoked via URL.revokeObjectURL when controlled fileList removes file');
+
+    // 3. Unmount component
+    await client.evaluate(`document.getElementById('btn-unmount-url-test-upload')?.click()`);
+    await sleep(150);
+
+    // 4. Verify external URL was NEVER revoked
+    const externalUrlCheck = await client.evaluate(`
+      (() => {
+        const externalRevoked = window.__urlRevoked.includes('https://example.com/external-photo.png');
+        // Restore originals
+        URL.createObjectURL = window.__origCreate;
+        URL.revokeObjectURL = window.__origRevoke;
+        return {
+          externalRevoked,
+        };
+      })()
+    `);
+    assert(externalUrlCheck && !externalUrlCheck.externalRevoked, 'URL.revokeObjectURL is NEVER called for external URLs (safeguard verified)');
+
     // -------------------------------------------------------------------------
     // 4.20 Testing Notification Component (Figma 4085:10767, 2 variants)
     // -------------------------------------------------------------------------
@@ -3215,6 +3330,172 @@ async function runVerification() {
       })()
     `);
     assert(destroyAllCheck === 0, 'notification.destroy() closed all active notices and cleared DOM');
+
+    // Test Notification duration update with same key
+    console.log('Testing Notification duration update with same key...');
+    await client.evaluate(`document.getElementById('btn-trigger-notice-duration-test')?.click()`);
+    await sleep(150);
+    const noticeDurationInitial = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-duration-update-key"]');
+        return !!notice;
+      })()
+    `);
+    assert(noticeDurationInitial, 'Notification with 10s duration rendered with key "test-duration-update-key"');
+
+    // Update with short duration 0.6s
+    await client.evaluate(`document.getElementById('btn-update-notice-short-duration')?.click()`);
+    await sleep(200);
+    const noticeDurationMid = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-duration-update-key"]');
+        return !!notice;
+      })()
+    `);
+    assert(noticeDurationMid, 'Notification remains mounted during duration update to 0.6s');
+
+    // Wait for the new 0.6s duration to expire (+ 550ms total > 700ms)
+    await sleep(550);
+    const noticeDurationExpired = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-duration-update-key"]');
+        return !notice;
+      })()
+    `);
+    assert(noticeDurationExpired, 'Notification successfully auto-closed after updated duration (0.6s) expired');
+
+    // Test Notification hover & focus pause isolation (both must leave to resume; focus shift between inner buttons does not resume)
+    console.log('Testing Notification hover & focus pause isolation and inner focus navigation...');
+    await client.evaluate(`document.getElementById('btn-trigger-notice-hover-focus')?.click()`);
+    await sleep(150);
+    const noticeHfExists = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        if (!notice) return false;
+        // Hover notice immediately to pause timer
+        notice.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+        return true;
+      })()
+    `);
+    assert(noticeHfExists, 'Notification with 0.8s duration rendered and paused on hover');
+
+    // Wait 1000ms (> 0.8s duration) - notice must still be visible because hovered
+    await sleep(1000);
+    const noticeStillHovered = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        return !!notice;
+      })()
+    `);
+    assert(noticeStillHovered, 'Notification timer stays paused during hover (visible after 1000ms with 0.8s duration)');
+
+    // Focus inner button 1, then mouse leaves
+    await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        const btn1 = document.getElementById('btn-notice-inner-1');
+        btn1?.focus();
+        btn1?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+        notice?.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+      })()
+    `);
+    // Wait another 900ms - notice must STILL be visible because focus is retained inside notice!
+    await sleep(900);
+    const noticeStillFocused = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        return !!notice;
+      })()
+    `);
+    assert(noticeStillFocused, 'Notification stays paused while focused even after mouse leaves');
+
+    // Shift focus between inner button 1 and inner button 2 (must NOT restart/resume timer)
+    await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        const btn1 = document.getElementById('btn-notice-inner-1');
+        const btn2 = document.getElementById('btn-notice-inner-2');
+        if (notice && btn1 && btn2) {
+          btn1.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: btn2 }));
+          btn1.dispatchEvent(new FocusEvent('blur', { bubbles: true, relatedTarget: btn2 }));
+          btn2.focus();
+          btn2.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+        }
+      })()
+    `);
+    // Wait 900ms - notice must STILL be visible!
+    await sleep(900);
+    const noticeShiftUnresumed = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        return !!notice;
+      })()
+    `);
+    assert(noticeShiftUnresumed, 'Focus shift between inner buttons within notice does NOT restart or prematurely resume timer');
+
+    // Now blur focus completely out of the notice (relatedTarget = document.body)
+    await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        const btn2 = document.getElementById('btn-notice-inner-2');
+        if (notice && btn2) {
+          btn2.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+          btn2.dispatchEvent(new FocusEvent('blur', { bubbles: true, relatedTarget: document.body }));
+          notice.dispatchEvent(new FocusEvent('blur', { bubbles: true, relatedTarget: document.body }));
+          btn2.blur();
+        }
+      })()
+    `);
+    // Now both hover and focus have left. The timer resumes with remaining time!
+    await sleep(950);
+    const noticeFinallyClosed = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-hover-focus-key"]');
+        return !notice;
+      })()
+    `);
+    assert(noticeFinallyClosed, 'Notification resumed and cleanly auto-closed once BOTH mouse and focus have left');
+
+    // Test Notification close / destroy idempotent callback invocation (never executes duplicate times)
+    console.log('Testing Notification close/destroy idempotent callback invocation...');
+    await client.evaluate(`
+      (() => {
+        window.__noticeIdempotentCallbackCount = 0;
+        document.getElementById('btn-trigger-notice-idempotent-close')?.click();
+      })()
+    `);
+    await sleep(150);
+    const noticeIdempotentExists = await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-idempotent-cb-key"]');
+        return !!notice;
+      })()
+    `);
+    assert(noticeIdempotentExists, 'Callback test notice rendered in DOM');
+
+    // Click close button on the notice
+    await client.evaluate(`
+      (() => {
+        const notice = document.querySelector('[data-notice-key="test-idempotent-cb-key"]');
+        const closeBtn = notice?.querySelector('.ds-notification-notice__close-btn');
+        closeBtn?.click();
+      })()
+    `);
+    await sleep(100);
+
+    // Now call destroy and close on the same key again to verify callback is NEVER repeated
+    await client.evaluate(`
+      (() => {
+        // Repeated close and destroy calls
+        if (window.notification) {
+          window.notification.close('test-idempotent-cb-key');
+          window.notification.destroy();
+        }
+      })()
+    `);
+    await sleep(100);
+    const callbackCount = await client.evaluate(`window.__noticeIdempotentCallbackCount`);
+    assert(callbackCount === 1, 'Notification onClose callback is strictly idempotent (executed exactly 1 time, got ' + callbackCount + ')');
 
     // 4.21 Narrow Container 340px Overflow and Wrapping Verification (All 16 Components)
     console.log('Testing Narrow Container (340px) bounding box overflow and text wrapping across all 16 expansion components...');
