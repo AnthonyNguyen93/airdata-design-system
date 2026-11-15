@@ -1,0 +1,46 @@
+{
+  "type": "RESULT",
+  "action": "CHECK_STATUS",
+  "jobId": "job-1794711065406-52440602",
+  "status": "OK",
+  "docName": "Airdata DS — 06B.2C Spike Test",
+  "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
+  "fileKey": null,
+  "pages": [
+    {
+      "index": 0,
+      "id": "4085:11742",
+      "name": "01 · Bắt đầu / Hướng dẫn & Catalog"
+    },
+    {
+      "index": 1,
+      "id": "4034:84",
+      "name": "02 · Components Core (Pilot / Airdata Evolution)"
+    },
+    {
+      "index": 2,
+      "id": "4103:3162",
+      "name": "03 · Components Data & Forms (Airdata / States & DatePicker)"
+    },
+    {
+      "index": 3,
+      "id": "4085:9840",
+      "name": "04 · Components Expansion (Airdata / Expansion v1)"
+    },
+    {
+      "index": 4,
+      "id": "4131:6706",
+      "name": "05 · Product Screens (Airdata / Product Screens)"
+    },
+    {
+      "index": 5,
+      "id": "0:1",
+      "name": "06 · Original — Page 1"
+    },
+    {
+      "index": 6,
+      "id": "4016:847",
+      "name": "07 · Archive / Scratch Spike"
+    }
+  ]
+}

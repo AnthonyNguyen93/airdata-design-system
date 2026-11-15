@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "action": "ORGANIZE_PAGES",
+  "timestamp": "2026-11-15T02:51:52.260Z",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "docName": "Airdata DS — 06B.2C Spike Test",
+  "pluginBuild": "20261110.1530-r8-pages-safe",
+  "totalPages": 7,
+  "before": [
+    {
+      "index": 0,
+      "id": "0:1",
+      "name": "Page 1"
+    },
+    {
+      "index": 1,
+      "id": "4016:847",
+      "name": "Archive / Scratch Spike"
+    },
+    {
+      "index": 2,
+      "id": "4034:84",
+      "name": "Pilot / Airdata Evolution"
+    },
+    {
+      "index": 3,
+      "id": "4085:9840",
+      "name": "Airdata / Expansion v1"
+    },
+    {
+      "index": 4,
+      "id": "4085:11742",
+      "name": "Airdata / Catalog v1"
+    },
+    {
+      "index": 5,
+      "id": "4103:3162",
+      "name": "Airdata / States & DatePicker"
+    },
+    {
+      "index": 6,
+      "id": "4131:6706",
+      "name": "Airdata / Product Screens"
+    }
+  ],
+  "after": [
+    {
+      "index": 0,
+      "id": "4085:11742",
+      "name": "01 · Bắt đầu / Hướng dẫn & Catalog"
+    },
+    {
+      "index": 1,
+      "id": "4034:84",
+      "name": "02 · Components Core (Pilot / Airdata Evolution)"
+    },
+    {
+      "index": 2,
+      "id": "4103:3162",
+      "name": "03 · Components Data & Forms (Airdata / States & DatePicker)"
+    },
+    {
+      "index": 3,
+      "id": "4085:9840",
+      "name": "04 · Components Expansion (Airdata / Expansion v1)"
+    },
+    {
+      "index": 4,
+      "id": "4131:6706",
+      "name": "05 · Product Screens (Airdata / Product Screens)"
+    },
+    {
+      "index": 5,
+      "id": "0:1",
+      "name": "06 · Original — Page 1"
+    },
+    {
+      "index": 6,
+      "id": "4016:847",
+      "name": "07 · Archive / Scratch Spike"
+    }
+  ],
+  "mapping": [
+    {
+      "targetIndex": 0,
+      "id": "4085:11742",
+      "originalName": "Airdata / Catalog v1",
+      "newName": "01 · Bắt đầu / Hướng dẫn & Catalog",
+      "group": "Bắt đầu / hướng dẫn",
+      "action": "RENAME_AND_REORDER",
+      "reason": "Trang tổng quan thư viện, hướng dẫn sử dụng và catalog trực quan 40 component families."
+    },
+    {
+      "targetIndex": 1,
+      "id": "4034:84",
+      "originalName": "Pilot / Airdata Evolution",
+      "newName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "group": "Components Core",
+      "action": "RENAME_AND_REORDER",
+      "reason": "Các components tương tác nền tảng: Input (wired), Checkbox (wired), 12 pilot icons và Table & Form Review."
+    },
+    {
+      "targetIndex": 2,
+      "id": "4103:3162",
+      "originalName": "Airdata / States & DatePicker",
+      "newName": "03 · Components Data & Forms (Airdata / States & DatePicker)",
+      "group": "Components Data & Forms",
+      "action": "RENAME_AND_REORDER",
+      "reason": "DatePicker (12 variants), matrix trạng thái và bảng chọn ngày tháng nghiệp vụ."
+    },
+    {
+      "targetIndex": 3,
+      "id": "4085:9840",
+      "originalName": "Airdata / Expansion v1",
+      "newName": "04 · Components Expansion (Airdata / Expansion v1)",
+      "group": "Components Expansion",
+      "action": "RENAME_AND_REORDER",
+      "reason": "20 component sets mở rộng (213 variants): Avatar, Card, Collapse, Descriptions, Divider, Drawer, Empty, InputNumber, List, Notification, Rate, Result, Segmented, Skeleton, Slider, Statistic, Steps, Tag, Timeline, Upload."
+    },
+    {
+      "targetIndex": 4,
+      "id": "4131:6706",
+      "originalName": "Airdata / Product Screens",
+      "newName": "05 · Product Screens (Airdata / Product Screens)",
+      "group": "Product Screens",
+      "action": "RENAME_AND_REORDER",
+      "reason": "4 màn hình nghiệp vụ hoàn chỉnh (Booking 1440 & 1024, Accounting 1440 & 1024) ráp từ design system components."
+    },
+    {
+      "targetIndex": 5,
+      "id": "0:1",
+      "originalName": "Page 1",
+      "newName": "06 · Original — Page 1",
+      "group": "Original — Page 1",
+      "action": "RENAME_AND_REORDER",
+      "reason": "Trang baseline nguyên bản kế thừa ban đầu (20 component sets, 198 variants). Giữ nguyên tuyệt đối 100% node IDs và vị trí toạ độ canvas."
+    },
+    {
+      "targetIndex": 6,
+      "id": "4016:847",
+      "originalName": "Archive / Scratch Spike",
+      "newName": "07 · Archive / Scratch Spike",
+      "group": "Archive",
+      "action": "RENAME_AND_REORDER",
+      "reason": "Lưu trữ các khung phác thảo, spike thử nghiệm ban đầu."
+    }
+  ],
+  "rollbackPlan": [
+    {
+      "id": "0:1",
+      "rollbackIndex": 0,
+      "rollbackName": "Page 1"
+    },
+    {
+      "id": "4016:847",
+      "rollbackIndex": 1,
+      "rollbackName": "Archive / Scratch Spike"
+    },
+    {
+      "id": "4034:84",
+      "rollbackIndex": 2,
+      "rollbackName": "Pilot / Airdata Evolution"
+    },
+    {
+      "id": "4085:9840",
+      "rollbackIndex": 3,
+      "rollbackName": "Airdata / Expansion v1"
+    },
+    {
+      "id": "4085:11742",
+      "rollbackIndex": 4,
+      "rollbackName": "Airdata / Catalog v1"
+    },
+    {
+      "id": "4103:3162",
+      "rollbackIndex": 5,
+      "rollbackName": "Airdata / States & DatePicker"
+    },
+    {
+      "id": "4131:6706",
+      "rollbackIndex": 6,
+      "rollbackName": "Airdata / Product Screens"
+    }
+  ],
+  "pageCountIntegrity": true,
+  "pageIdsIntegrity": true,
+  "orderAndNamesIntegrity": true,
+  "deepContentVerification": "chưa kiểm tra lại nội dung/linkage",
+  "deepContentNote": "Thao tác chỉ thay đổi metadata trang (rename/reorder); không gọi loadAsync tải sâu các trang nền để tránh nghẽn mạng theo yêu cầu. Chưa kiểm tra lại nội dung/linkage."
+}

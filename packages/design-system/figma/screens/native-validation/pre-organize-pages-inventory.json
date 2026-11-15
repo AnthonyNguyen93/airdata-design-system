@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-11-15T08:42:00.000Z",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "documentName": "Airdata DS — 06B.2C Spike Test",
+  "purpose": "Inventory & dependency snapshot prior to page organization (rename & reorder)",
+  "totalPages": 7,
+  "pagesBefore": [
+    {
+      "index": 0,
+      "id": "0:1",
+      "name": "Page 1",
+      "nature": "Canonical Baseline 20 component sets / 198 variants (User original)",
+      "targetGroup": "Original — Page 1",
+      "targetIndex": 5,
+      "targetName": "06 · Original — Page 1",
+      "criticalDependencies": [
+        "20 component sets (198 variants)",
+        "Master components used as library sources",
+        "Absolute preservation of node IDs and positions"
+      ]
+    },
+    {
+      "index": 1,
+      "id": "4016:847",
+      "name": "Archive / Scratch Spike",
+      "nature": "Scratch experimental workspace from early spikes",
+      "targetGroup": "Archive",
+      "targetIndex": 6,
+      "targetName": "07 · Archive / Scratch Spike",
+      "criticalDependencies": [
+        "Preserved for audit trail, no downstream dependencies"
+      ]
+    },
+    {
+      "index": 2,
+      "id": "4034:84",
+      "name": "Pilot / Airdata Evolution",
+      "nature": "Core components & pilot interactive wired controls",
+      "targetGroup": "Components Core",
+      "targetIndex": 1,
+      "targetName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "criticalDependencies": [
+        "Input (wired) [4075:2462, 16 variants]",
+        "DataTable [4045:2249, 18 variants]",
+        "Checkbox (wired) [4072:1973, 12 variants]",
+        "12 pilot icons (36 glyph variants)",
+        "Review board [4045:2339]"
+      ]
+    },
+    {
+      "index": 3,
+      "id": "4085:9840",
+      "name": "Airdata / Expansion v1",
+      "nature": "20 expansion component sets / 213 variants",
+      "targetGroup": "Expansion",
+      "targetIndex": 3,
+      "targetName": "04 · Components Expansion (Airdata / Expansion v1)",
+      "criticalDependencies": [
+        "Avatar [4085:9910, 6 variants]",
+        "Card [4085:10005, 6 variants]",
+        "Collapse [4085:10231, 24 variants]",
+        "Descriptions [4085:10398, 2 variants]",
+        "Divider [4085:10431, 6 variants]",
+        "Drawer [4085:10460, 2 variants]",
+        "Empty [4085:10475, 1 variant]",
+        "InputNumber [4085:10587, 24 variants]",
+        "List [4085:10729, 6 variants]",
+        "Notification [4085:10767, 2 variants]",
+        "Rate [4085:10876, 24 variants]",
+        "Result [4085:10956, 6 variants]",
+        "Segmented [4085:11074, 24 variants]",
+        "Skeleton [4085:11101, 1 variant]",
+        "Slider [4085:11223, 24 variants]",
+        "Statistic [4085:11309, 6 variants]",
+        "Steps [4085:11552, 6 variants]",
+        "Tag [4085:11581, 24 variants]",
+        "Timeline [4085:11680, 3 variants]",
+        "Upload [4085:11741, 16 variants]"
+      ]
+    },
+    {
+      "index": 4,
+      "id": "4085:11742",
+      "name": "Airdata / Catalog v1",
+      "nature": "Component catalog and usage guide board",
+      "targetGroup": "Bắt đầu",
+      "targetIndex": 0,
+      "targetName": "01 · Bắt đầu / Hướng dẫn & Catalog",
+      "criticalDependencies": [
+        "Catalog board [4085:11743]",
+        "Library documentation cards and showcase instances"
+      ]
+    },
+    {
+      "index": 5,
+      "id": "4103:3162",
+      "name": "Airdata / States & DatePicker",
+      "nature": "Data & Forms controls matrix and DatePicker components",
+      "targetGroup": "Data & Forms",
+      "targetIndex": 2,
+      "targetName": "03 · Components Data & Forms (Airdata / States & DatePicker)",
+      "criticalDependencies": [
+        "DatePicker set [4103:5307, 12 variants]",
+        "Calendar Day [4103:3183, 10 variants]",
+        "Calendar Panel [4103:4186, 6 variants]",
+        "States review board [4103:3163]"
+      ]
+    },
+    {
+      "index": 6,
+      "id": "4131:6706",
+      "name": "Airdata / Product Screens",
+      "nature": "4 composite product screens assembled from DS components",
+      "targetGroup": "Product Screens",
+      "targetIndex": 4,
+      "targetName": "05 · Product Screens (Airdata / Product Screens)",
+      "criticalDependencies": [
+        "Booking 1440 [4131:6707, clipsContent=true]",
+        "Booking 1024 [4131:7021, clipsContent=true]",
+        "Accounting 1440 [4131:7335, clipsContent=true]",
+        "Accounting 1024 [4131:7675, clipsContent=true]",
+        "Nested instances linked to master components across Pages 0:1, 4034:84, 4085:9840, 4103:3162"
+      ]
+    }
+  ],
+  "structuralGuarantees": [
+    "No empty pages created: total page count remains exactly 7",
+    "No master component duplication: all 469 variants remain at original node IDs",
+    "No canvas node relocation: only page names and root child order are adjusted",
+    "Page 0:1 original baseline inventory preserved 100% (20 sets / 198 variants)",
+    "4 product screens preserved 100% (4 frames, zero detachment)"
+  ]
+}
+

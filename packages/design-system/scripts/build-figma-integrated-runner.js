@@ -260,6 +260,8 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       status: 'OK',
       docName: figma.root ? figma.root.name : '',
       currentPage: figma.currentPage ? figma.currentPage.name : '',
+      fileKey: figma.fileKey || null,
+      pages: figma.root ? figma.root.children.map((p, idx) => ({ index: idx, id: p.id, name: p.name })) : [],
     });
     return;
   }
@@ -333,7 +335,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r7-ses-safe';
+const BUILD_CODE = '20261110.1530-r8-pages-safe';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -783,6 +785,13 @@ const uiHtml = `<!doctype html>
 
       if (r.action === 'CHECK_STATUS') {
         status.textContent = 'Trạng thái plugin: OK\\nDocument: ' + r.docName + '\\nTrang hiện tại: ' + r.currentPage;
+        reportBridgeResult(r, false);
+        return;
+      }
+
+      if (r.action === 'ORGANIZE_PAGES') {
+        status.textContent = 'Đã chuẩn hóa 7 pages Airdata:\\n' +
+          (r.after ? r.after.map(p => p.index + '. ' + p.name).join('\\n') : 'Thành công');
         reportBridgeResult(r, false);
         return;
       }
