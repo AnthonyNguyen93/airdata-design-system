@@ -1,10 +1,11 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794711065406-52440602",
+  "jobId": "job-1794761437462-594e3294",
+  "sandboxFingerprint": "probe-test-1651",
   "status": "OK",
   "docName": "Airdata DS — 06B.2C Spike Test",
-  "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
+  "currentPage": "01 · Bắt đầu / Hướng dẫn & Catalog",
   "fileKey": null,
   "pages": [
     {

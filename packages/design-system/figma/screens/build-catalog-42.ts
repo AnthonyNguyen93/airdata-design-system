@@ -44,6 +44,15 @@ interface CatalogFamilyVerificationDetail {
   error?: string;
 }
 
+interface CompositeSubInstanceLinkage {
+  family: string;
+  instanceName: string;
+  instanceId: string;
+  mainComponentId: string;
+  masterSetId: string;
+  verified: boolean;
+}
+
 interface BuildCatalogResult {
   passed: boolean;
   action: 'BUILD_CATALOG';
@@ -58,6 +67,9 @@ interface BuildCatalogResult {
   hyperlinksCreatedCount: number;
   baselinePreserved: boolean;
   familyDetails: CatalogFamilyVerificationDetail[];
+  compositeSubInstances?: CompositeSubInstanceLinkage[];
+  allSubInstancesVerified?: boolean;
+  totalSubInstancesCount?: number;
   screenshots: { nodeId: string; name: string; filename: string; pngBase64: string }[];
   summary: {
     group1Count: number;
@@ -68,6 +80,7 @@ interface BuildCatalogResult {
     checkboxRecommendation: string;
     pilotScopeClarification: string;
     all42Verified: boolean;
+    allSubInstancesVerified?: boolean;
   };
 }
 
@@ -625,45 +638,53 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
                       root.children.find(p => p.name.includes('Bắt đầu') || p.name.includes('Catalog'));
   if (!catalogPage) throw new Error('Không tìm thấy trang 01 · Bắt đầu / Hướng dẫn & Catalog (ID: 4085:11742)');
 
-  // 2. Thu thập toàn bộ master component sets bằng cách ghé thăm 4 trang nguồn trong tài liệu.
-  // Đặt setCurrentPageAsync trước khi gọi loadAsync để đảm bảo trang active trong editor cục bộ.
-  const masterSetMap = new Map<string, ComponentSetNode>();
-  const masterPageIds = ['0:1', '4034:84', '4103:3162', '4085:9840'];
-  for (const pid of masterPageIds) {
-    const p = root.children.find(c => c.id === pid);
-    if (p) {
-      try {
-        if (typeof (api as any).setCurrentPageAsync === 'function') {
-          await (api as any).setCurrentPageAsync(p);
-        } else {
-          api.currentPage = p;
-        }
-        if (typeof p.loadAsync === 'function') {
-          try { await p.loadAsync(); } catch (_) {}
-        }
-        const setsOnPage = p.findAllWithCriteria({ types: ['COMPONENT_SET'] });
-        for (const s of setsOnPage) {
-          masterSetMap.set(s.id, s);
-        }
-      } catch (pageErr) {
-        console.warn(`Lỗi thu thập component sets trên trang ${p.name}:`, pageErr);
+  // 2. Kích hoạt trang Catalog và nạp chính thức
+  if (api.currentPage?.id !== catalogPage.id) {
+    try {
+      if (typeof (api as any).setCurrentPageAsync === 'function') {
+        await (api as any).setCurrentPageAsync(catalogPage);
+      } else {
+        api.currentPage = catalogPage;
       }
-    }
+    } catch (_) {}
+  }
+  if (typeof catalogPage.loadAsync === 'function') {
+    try { await catalogPage.loadAsync(); } catch (_) {}
   }
 
-  // 3. Kích hoạt trang Catalog và nạp chính thức để có quyền appendChild
-  try {
-    if (typeof (api as any).setCurrentPageAsync === 'function') {
-      await (api as any).setCurrentPageAsync(catalogPage);
-    } else {
-      api.currentPage = catalogPage;
+  // 3. Kiểm tra Catalog Board hiện có trên trang 4085:11742
+  const existingBoard = catalogPage.children.find(n =>
+    n.name.includes('Airdata / Component catalog') && 'children' in n
+  ) as FrameNode | undefined;
+
+  const existingGroup1 = existingBoard
+    ? (existingBoard.children.find(c => c.name.includes('01 · Actions & Navigation')) as FrameNode | undefined)
+    : undefined;
+
+  // 4. Thu thập master component sets (không đổi trang active để tránh WebGL re-render)
+  const masterSetMap = new Map<string, ComponentSetNode>();
+  if (existingBoard && existingGroup1) {
+    // Chỉ nạp trang 0:1 chứa 4 master navigation (Breadcrumb 2004:87, Tabs 2004:100, Pagination 2004:121, Menu 2004:196)
+    const page0 = root.children.find(c => c.id === '0:1');
+    if (page0 && typeof page0.loadAsync === 'function') {
+      try {
+        await page0.loadAsync();
+        const sets0 = page0.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+        for (const s of sets0) masterSetMap.set(s.id, s);
+      } catch (_) {}
     }
-  } catch (_) {}
-  if (typeof catalogPage.loadAsync === 'function') {
-    try {
-      await catalogPage.loadAsync();
-    } catch (loadErr) {
-      console.warn('Lỗi loadAsync catalogPage:', loadErr);
+  } else {
+    // Khi chưa có board, nạp lần lượt các trang
+    const masterPageIds = ['0:1', '4034:84', '4103:3162', '4085:9840'];
+    for (const pid of masterPageIds) {
+      const p = root.children.find(c => c.id === pid);
+      if (p && typeof p.loadAsync === 'function') {
+        try {
+          await p.loadAsync();
+          const setsOnPage = p.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+          for (const s of setsOnPage) masterSetMap.set(s.id, s);
+        } catch (_) {}
+      }
     }
   }
 
@@ -741,7 +762,597 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
     return f;
   };
 
-  // 5. Xóa catalog cũ nếu tồn tại trên trang 4085:11742 để cập nhật bản v2 chuẩn 42 families
+  // Helper thay thế an toàn nội dung text bên trong Instance
+  async function safeLoadFont(font: FontName, timeoutMs = 2000): Promise<void> {
+    try {
+      const loadP = api.loadFontAsync(font);
+      const timeoutP = new Promise<void>((_, reject) => setTimeout(() => reject(new Error('Font timeout')), timeoutMs));
+      await Promise.race([loadP, timeoutP]);
+    } catch (_) {}
+  }
+
+  async function safeOverrideText(textNode: TextNode, newText: string) {
+    try {
+      if (textNode.fontName && typeof textNode.fontName === 'object' && 'family' in textNode.fontName) {
+        await safeLoadFont(textNode.fontName as FontName);
+      } else {
+        await safeLoadFont({ family: 'Segoe UI', style: 'Regular' });
+      }
+      textNode.characters = newText;
+    } catch (_) {
+      try {
+        await safeLoadFont({ family: 'Segoe UI', style: 'Regular' });
+        textNode.characters = newText;
+      } catch (_) {}
+    }
+  }
+
+  async function safeGetMainComponent(inst: InstanceNode, timeoutMs = 2000): Promise<ComponentNode | null> {
+    try {
+      const getP = inst.getMainComponentAsync();
+      const timeoutP = new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs));
+      return await Promise.race([getP, timeoutP]);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // Helper an toàn tìm kiếm node con cháu (descendants) không phụ thuộc API sub-class
+  function findDescendant<T extends SceneNode>(root: SceneNode, predicate: (n: SceneNode) => boolean): T | null {
+    if (predicate(root)) return root as T;
+    if ('children' in root && Array.isArray((root as any).children)) {
+      for (const child of (root as any).children) {
+        const found = findDescendant<T>(child, predicate);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  function findDescendants<T extends SceneNode>(root: SceneNode, predicate: (n: SceneNode) => boolean): T[] {
+    const result: T[] = [];
+    function recurse(node: SceneNode) {
+      if (predicate(node)) result.push(node as T);
+      if ('children' in node && Array.isArray((node as any).children)) {
+        for (const child of (node as any).children) {
+          recurse(child);
+        }
+      }
+    }
+    if ('children' in root && Array.isArray((root as any).children)) {
+      for (const child of (root as any).children) {
+        recurse(child);
+      }
+    }
+    return result;
+  }
+
+  // Builder 1: Breadcrumb (Trang chủ > Đặt chỗ > Chi tiết đặt chỗ; không có separator ở mục cuối)
+  async function buildBreadcrumbComposite(masterSetNode: ComponentSetNode) {
+    const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
+    const compWithSep = compChildren.find(c => c.name.includes('HasSeparator=true') || c.variantProperties?.['HasSeparator'] === 'true') || compChildren[0];
+    const compNoSep = compChildren.find(c => c.name.includes('HasSeparator=false') || c.variantProperties?.['HasSeparator'] === 'false' || c.variantProperties?.['ItemType'] === 'current') || compChildren[compChildren.length - 1];
+
+    const row = createAutoLayout('Breadcrumb Trail Example', 'HORIZONTAL', 4);
+    row.counterAxisAlignItems = 'CENTER';
+    row.primaryAxisSizingMode = 'AUTO';
+    row.counterAxisSizingMode = 'AUTO';
+
+    const inst1 = compWithSep.createInstance();
+    inst1.name = 'Breadcrumb / Trang chủ';
+    const inst2 = compWithSep.createInstance();
+    inst2.name = 'Breadcrumb / Đặt chỗ';
+    const inst3 = compNoSep.createInstance();
+    inst3.name = 'Breadcrumb / Chi tiết đặt chỗ';
+
+    async function setItemText(inst: InstanceNode, text: string) {
+      const textNodes = findDescendants<TextNode>(inst, n => n.type === 'TEXT');
+      for (const t of textNodes) {
+        const chars = t.characters.trim();
+        if (chars !== '>' && chars !== '/' && chars !== '›' && chars !== '»' && !t.name.toLowerCase().includes('separator')) {
+          await safeOverrideText(t, text);
+        }
+      }
+      try {
+        const props = inst.componentProperties;
+        for (const key of Object.keys(props)) {
+          if (key.toLowerCase().startsWith('label') && props[key].type === 'TEXT') {
+            inst.setProperties({ [key]: text });
+          }
+        }
+      } catch (_) {}
+    }
+
+    function removeSep(inst: InstanceNode) {
+      try {
+        const props = inst.componentProperties;
+        for (const key of Object.keys(props)) {
+          if (key.toLowerCase().includes('separator') && props[key].type === 'BOOLEAN') {
+            inst.setProperties({ [key]: false });
+          }
+        }
+      } catch (_) {}
+      const sepLayers = findDescendants<SceneNode>(inst, n =>
+        n.name.toLowerCase().includes('separator') ||
+        n.name.includes('>') ||
+        n.name.includes('/') ||
+        (n.type === 'TEXT' && (n.characters.trim() === '>' || n.characters.trim() === '/' || n.characters.trim() === '›' || n.characters.trim() === '»'))
+      );
+      for (const s of sepLayers) {
+        s.visible = false;
+      }
+    }
+
+    row.appendChild(inst1);
+    row.appendChild(inst2);
+    row.appendChild(inst3);
+
+    await setItemText(inst1, 'Trang chủ');
+    await setItemText(inst2, 'Đặt chỗ');
+    await setItemText(inst3, 'Chi tiết đặt chỗ');
+    removeSep(inst3);
+
+    const subList = [
+      { inst: inst1, comp: compWithSep },
+      { inst: inst2, comp: compWithSep },
+      { inst: inst3, comp: compNoSep }
+    ];
+
+    const subInstances: CompositeSubInstanceLinkage[] = [];
+    for (const s of subList) {
+      const mainComp = await safeGetMainComponent(s.inst);
+      const mainCompId = mainComp ? mainComp.id : s.comp.id;
+      const isLinked = !!mainComp && (mainComp.parent?.id === masterSetNode.id || mainComp.id === masterSetNode.id);
+      subInstances.push({
+        family: 'Breadcrumb',
+        instanceName: s.inst.name,
+        instanceId: s.inst.id,
+        mainComponentId: mainCompId,
+        masterSetId: masterSetNode.id,
+        verified: isLinked
+      });
+    }
+
+    return {
+      node: row,
+      primaryInstanceId: inst1.id,
+      primaryMainComponentId: compWithSep.id,
+      subInstances
+    };
+  }
+
+  // Builder 2: Tabs (Khứ hồi | Một chiều | Nhiều chặng, chỉ một tab active)
+  async function buildTabsComposite(masterSetNode: ComponentSetNode) {
+    const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
+    const activeComp = compChildren.find(c => c.name.includes('Active=true') || c.variantProperties?.['Active'] === 'true' || c.variantProperties?.['ItemState'] === 'active') || compChildren[0];
+    const defaultComp = compChildren.find(c => (c.name.includes('Active=false') || c.variantProperties?.['Active'] === 'false' || c.variantProperties?.['ItemState'] === 'default') && !c.name.includes('Disabled=true') && c.variantProperties?.['Disabled'] !== 'true') || compChildren[1] || compChildren[0];
+
+    const row = createAutoLayout('Tabs Bar Example', 'HORIZONTAL', 8);
+    row.counterAxisAlignItems = 'CENTER';
+    row.primaryAxisSizingMode = 'AUTO';
+    row.counterAxisSizingMode = 'AUTO';
+
+    const instTab1 = activeComp.createInstance();
+    instTab1.name = 'Tab / Khứ hồi (Active)';
+    const instTab2 = defaultComp.createInstance();
+    instTab2.name = 'Tab / Một chiều';
+    const instTab3 = defaultComp.createInstance();
+    instTab3.name = 'Tab / Nhiều chặng';
+
+    async function setTabText(inst: InstanceNode, text: string) {
+      const textNodes = findDescendants<TextNode>(inst, n => n.type === 'TEXT');
+      for (const t of textNodes) {
+        await safeOverrideText(t, text);
+      }
+      try {
+        const props = inst.componentProperties;
+        for (const key of Object.keys(props)) {
+          if (key.toLowerCase().startsWith('label') && props[key].type === 'TEXT') {
+            inst.setProperties({ [key]: text });
+          }
+        }
+      } catch (_) {}
+    }
+
+    row.appendChild(instTab1);
+    row.appendChild(instTab2);
+    row.appendChild(instTab3);
+
+    await setTabText(instTab1, 'Khứ hồi');
+    await setTabText(instTab2, 'Một chiều');
+    await setTabText(instTab3, 'Nhiều chặng');
+
+    const subList = [
+      { inst: instTab1, comp: activeComp },
+      { inst: instTab2, comp: defaultComp },
+      { inst: instTab3, comp: defaultComp }
+    ];
+
+    const subInstances: CompositeSubInstanceLinkage[] = [];
+    for (const s of subList) {
+      const mainComp = await safeGetMainComponent(s.inst);
+      const mainCompId = mainComp ? mainComp.id : s.comp.id;
+      const isLinked = !!mainComp && (mainComp.parent?.id === masterSetNode.id || mainComp.id === masterSetNode.id);
+      subInstances.push({
+        family: 'Tabs',
+        instanceName: s.inst.name,
+        instanceId: s.inst.id,
+        mainComponentId: mainCompId,
+        masterSetId: masterSetNode.id,
+        verified: isLinked
+      });
+    }
+
+    return {
+      node: row,
+      primaryInstanceId: instTab1.id,
+      primaryMainComponentId: activeComp.id,
+      subInstances
+    };
+  }
+
+  // Builder 3: Pagination (< [1] 2 3 … 10 >, không trùng số, nút Prev disabled khi ở trang 1)
+  async function buildPaginationComposite(masterSetNode: ComponentSetNode) {
+    const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
+    const prevDisabledComp = compChildren.find(c =>
+      (c.name.includes('Prev') || c.variantProperties?.['ItemType']?.toLowerCase().includes('prev')) &&
+      (c.name.includes('Disabled=true') || c.variantProperties?.['ItemState'] === 'disabled' || c.variantProperties?.['Disabled'] === 'true')
+    ) || compChildren.find(c => c.name.includes('Prev') || c.variantProperties?.['ItemType']?.toLowerCase().includes('prev')) || compChildren[0];
+
+    const activePageComp = compChildren.find(c =>
+      c.name.includes('Current=true') || c.variantProperties?.['Current'] === 'true' || c.variantProperties?.['ItemState'] === 'current' || c.variantProperties?.['ItemState'] === 'active'
+    ) || compChildren[0];
+
+    const defaultPageComp = compChildren.find(c =>
+      (c.name.includes('Current=false') || c.variantProperties?.['Current'] === 'false' || c.variantProperties?.['ItemState'] === 'default') &&
+      !c.name.includes('Prev') && !c.name.includes('Next') && !c.name.includes('Disabled=true')
+    ) || compChildren[1] || compChildren[0];
+
+    const ellipsisComp = compChildren.find(c =>
+      c.name.includes('jump') || c.variantProperties?.['ItemType']?.toLowerCase().includes('jump') || c.name.includes('ellipsis')
+    ) || defaultPageComp;
+
+    const nextEnabledComp = compChildren.find(c =>
+      (c.name.includes('Next') || c.variantProperties?.['ItemType']?.toLowerCase().includes('next')) &&
+      !c.name.includes('Disabled=true') && c.variantProperties?.['ItemState'] !== 'disabled'
+    ) || compChildren[compChildren.length - 1];
+
+    const row = createAutoLayout('Pagination Bar Example', 'HORIZONTAL', 6);
+    row.counterAxisAlignItems = 'CENTER';
+    row.primaryAxisSizingMode = 'AUTO';
+    row.counterAxisSizingMode = 'AUTO';
+
+    const instPrev = prevDisabledComp.createInstance();
+    instPrev.name = 'Page / Prev (Disabled)';
+    try { instPrev.setProperties({ 'Disabled#2004:55': true }); } catch (_) {}
+    if (!prevDisabledComp.name.includes('Disabled=true') && prevDisabledComp.variantProperties?.['ItemState'] !== 'disabled') {
+      instPrev.opacity = 0.45;
+    }
+
+    const instP1 = activePageComp.createInstance();
+    instP1.name = 'Page / 1 (Active)';
+
+    const instP2 = defaultPageComp.createInstance();
+    instP2.name = 'Page / 2';
+
+    const instP3 = defaultPageComp.createInstance();
+    instP3.name = 'Page / 3';
+
+    const instEllipsis = ellipsisComp.createInstance();
+    instEllipsis.name = 'Page / …';
+
+    const instP10 = defaultPageComp.createInstance();
+    instP10.name = 'Page / 10';
+
+    const instNext = nextEnabledComp.createInstance();
+    instNext.name = 'Page / Next';
+    try { instNext.setProperties({ 'Disabled#2004:55': false }); } catch (_) {}
+
+    async function setPageText(inst: InstanceNode, text: string) {
+      const textNodes = findDescendants<TextNode>(inst, n => n.type === 'TEXT');
+      for (const t of textNodes) {
+        await safeOverrideText(t, text);
+      }
+      try {
+        const props = inst.componentProperties;
+        for (const key of Object.keys(props)) {
+          if (key.toLowerCase().startsWith('label') && props[key].type === 'TEXT') {
+            inst.setProperties({ [key]: text });
+          }
+        }
+      } catch (_) {}
+    }
+
+    row.appendChild(instPrev);
+    row.appendChild(instP1);
+    row.appendChild(instP2);
+    row.appendChild(instP3);
+    row.appendChild(instEllipsis);
+    row.appendChild(instP10);
+    row.appendChild(instNext);
+
+    await setPageText(instP1, '1');
+    await setPageText(instP2, '2');
+    await setPageText(instP3, '3');
+    await setPageText(instEllipsis, '…');
+    await setPageText(instP10, '10');
+
+    const subList = [
+      { inst: instPrev, comp: prevDisabledComp },
+      { inst: instP1, comp: activePageComp },
+      { inst: instP2, comp: defaultPageComp },
+      { inst: instP3, comp: defaultPageComp },
+      { inst: instEllipsis, comp: ellipsisComp },
+      { inst: instP10, comp: defaultPageComp },
+      { inst: instNext, comp: nextEnabledComp }
+    ];
+
+    const subInstances: CompositeSubInstanceLinkage[] = [];
+    for (const s of subList) {
+      const mainComp = await safeGetMainComponent(s.inst);
+      const mainCompId = mainComp ? mainComp.id : s.comp.id;
+      const isLinked = !!mainComp && (mainComp.parent?.id === masterSetNode.id || mainComp.id === masterSetNode.id);
+      subInstances.push({
+        family: 'Pagination',
+        instanceName: s.inst.name,
+        instanceId: s.inst.id,
+        mainComponentId: mainCompId,
+        masterSetId: masterSetNode.id,
+        verified: isLinked
+      });
+    }
+
+    return {
+      node: row,
+      primaryInstanceId: instP1.id,
+      primaryMainComponentId: activePageComp.id,
+      subInstances
+    };
+  }
+
+  // Builder 4: Menu (Chi tiết đặt chỗ, Đổi lịch bay, Hủy đặt chỗ; hành động hủy dùng destructive)
+  async function buildMenuComposite(masterSetNode: ComponentSetNode) {
+    const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
+    const defaultComp = compChildren.find(c => !c.name.includes('Destructive=true') && !c.name.includes('Disabled=true') && c.variantProperties?.['Destructive'] !== 'true') || compChildren[0];
+    const iconComp = compChildren.find(c => (c.name.includes('HasIcon=true') || c.variantProperties?.['HasIcon'] === 'true') && !c.name.includes('Destructive=true')) || defaultComp;
+    const destructiveComp = compChildren.find(c => c.name.includes('Destructive=true') || c.variantProperties?.['Destructive'] === 'true' || c.variantProperties?.['ItemState'] === 'destructive') || compChildren[compChildren.length - 1];
+
+    const menuContainer = createAutoLayout('Menu Dropdown Example', 'VERTICAL', 2);
+    menuContainer.primaryAxisSizingMode = 'AUTO';
+    menuContainer.counterAxisSizingMode = 'AUTO';
+    menuContainer.paddingTop = 6;
+    menuContainer.paddingBottom = 6;
+    menuContainer.paddingLeft = 6;
+    menuContainer.paddingRight = 6;
+    menuContainer.cornerRadius = 8;
+    menuContainer.fills = [boundColorPaint('Surface / Default', '#ffffff')];
+    menuContainer.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
+    menuContainer.strokeWeight = 1;
+
+    const instM1 = defaultComp.createInstance();
+    instM1.name = 'Menu Item / Chi tiết đặt chỗ';
+    const instM2 = iconComp.createInstance();
+    instM2.name = 'Menu Item / Đổi lịch bay';
+    const instM3 = destructiveComp.createInstance();
+    instM3.name = 'Menu Item / Hủy đặt chỗ (Destructive)';
+
+    async function setMenuItemText(inst: InstanceNode, text: string) {
+      const textNodes = findDescendants<TextNode>(inst, n => n.type === 'TEXT');
+      for (const t of textNodes) {
+        const chars = t.characters.trim();
+        if (!t.name.toLowerCase().includes('shortcut') && !chars.includes('Ctrl') && !chars.includes('⌘')) {
+          await safeOverrideText(t, text);
+        }
+      }
+      try {
+        const props = inst.componentProperties;
+        for (const key of Object.keys(props)) {
+          if (key.toLowerCase().startsWith('label') && props[key].type === 'TEXT') {
+            inst.setProperties({ [key]: text });
+          }
+        }
+      } catch (_) {}
+    }
+
+    menuContainer.appendChild(instM1);
+    menuContainer.appendChild(instM2);
+    menuContainer.appendChild(instM3);
+
+    await setMenuItemText(instM1, 'Chi tiết đặt chỗ');
+    await setMenuItemText(instM2, 'Đổi lịch bay');
+    await setMenuItemText(instM3, 'Hủy đặt chỗ');
+    try { instM3.setProperties({ 'Destructive#2004:119': true }); } catch (_) {}
+
+    const subList = [
+      { inst: instM1, comp: defaultComp },
+      { inst: instM2, comp: iconComp },
+      { inst: instM3, comp: destructiveComp }
+    ];
+
+    const subInstances: CompositeSubInstanceLinkage[] = [];
+    for (const s of subList) {
+      const mainComp = await safeGetMainComponent(s.inst);
+      const mainCompId = mainComp ? mainComp.id : s.comp.id;
+      const isLinked = !!mainComp && (mainComp.parent?.id === masterSetNode.id || mainComp.id === masterSetNode.id);
+      subInstances.push({
+        family: 'Menu',
+        instanceName: s.inst.name,
+        instanceId: s.inst.id,
+        mainComponentId: mainCompId,
+        masterSetId: masterSetNode.id,
+        verified: isLinked
+      });
+    }
+
+    return {
+      node: menuContainer,
+      primaryInstanceId: instM1.id,
+      primaryMainComponentId: defaultComp.id,
+      subInstances
+    };
+  }
+
+  // 5. Cập nhật in-place Group 01 trên Catalog Board hiện có
+  if (existingBoard && existingGroup1) {
+    // =========================================================================
+    // IN-PLACE UPDATE: Chỉ cập nhật Group 01 Navigation trên Catalog hiện có
+    // Giữ nguyên 100% Group 02, Group 03, Group 04 và các cards khác
+    // =========================================================================
+    const compositeSubInstances: CompositeSubInstanceLinkage[] = [];
+
+    async function updateCardPreview(
+      familyName: string,
+      masterSetId: string,
+      builder: (masterSet: ComponentSetNode) => Promise<{ node: SceneNode; primaryInstanceId: string; primaryMainComponentId: string; subInstances: CompositeSubInstanceLinkage[] }>
+    ) {
+      const card = findDescendant<FrameNode>(existingGroup1!, n => n.name === `Card · ${familyName}`);
+      if (!card) return null;
+
+      const previewBox = findDescendant<FrameNode>(card, n => n.name === `Preview · ${familyName}` || n.name.startsWith('Preview'));
+      if (!previewBox) return null;
+
+      const masterSet = masterSetMap.get(masterSetId) || (api.getNodeById(masterSetId) as ComponentSetNode | null);
+      if (!masterSet || masterSet.type !== 'COMPONENT_SET') return null;
+
+      for (const ch of [...previewBox.children]) {
+        try { ch.remove(); } catch (_) {}
+      }
+
+      const res = await builder(masterSet);
+      previewBox.appendChild(res.node);
+      compositeSubInstances.push(...res.subInstances);
+
+      return {
+        cardId: card.id,
+        primaryInstanceId: res.primaryInstanceId,
+        primaryMainComponentId: res.primaryMainComponentId
+      };
+    }
+
+    const bcRes = await updateCardPreview('Breadcrumb', '2004:87', (m) => buildBreadcrumbComposite(m));
+    const tabsRes = await updateCardPreview('Tabs', '2004:100', (m) => buildTabsComposite(m));
+    const pagRes = await updateCardPreview('Pagination', '2004:121', (m) => buildPaginationComposite(m));
+    const menuRes = await updateCardPreview('Menu', '2004:196', (m) => buildMenuComposite(m));
+
+    const familyDetails: CatalogFamilyVerificationDetail[] = [];
+    for (const fam of AIRDATA_42_FAMILIES) {
+      let instId: string | null = null;
+      let mainCompId: string | null = null;
+      let cardId = '';
+
+      if (fam.family === 'Breadcrumb' && bcRes) {
+        instId = bcRes.primaryInstanceId;
+        mainCompId = bcRes.primaryMainComponentId;
+        cardId = bcRes.cardId;
+      } else if (fam.family === 'Tabs' && tabsRes) {
+        instId = tabsRes.primaryInstanceId;
+        mainCompId = tabsRes.primaryMainComponentId;
+        cardId = tabsRes.cardId;
+      } else if (fam.family === 'Pagination' && pagRes) {
+        instId = pagRes.primaryInstanceId;
+        mainCompId = pagRes.primaryMainComponentId;
+        cardId = pagRes.cardId;
+      } else if (fam.family === 'Menu' && menuRes) {
+        instId = menuRes.primaryInstanceId;
+        mainCompId = menuRes.primaryMainComponentId;
+        cardId = menuRes.cardId;
+      } else {
+        const foundCard = findDescendant<FrameNode>(existingBoard, n => n.name === `Card · ${fam.family}`);
+        if (foundCard) {
+          cardId = foundCard.id;
+          const foundInst = findDescendant<InstanceNode>(foundCard, n => n.type === 'INSTANCE');
+          if (foundInst) {
+            instId = foundInst.id;
+            const mc = await safeGetMainComponent(foundInst, 1000);
+            mainCompId = mc ? mc.id : fam.masterSetId;
+          }
+        }
+      }
+
+      familyDetails.push({
+        family: fam.family,
+        groupIndex: fam.groupIndex,
+        groupName: fam.groupName,
+        masterSetId: fam.masterSetId,
+        cardId,
+        instanceId: instId,
+        mainComponentId: mainCompId,
+        hyperlinkTarget: fam.masterSetId,
+        status: instId ? 'VERIFIED' : 'ERROR',
+        notes: fam.recommendationNote,
+      });
+    }
+
+    const screenshots: { nodeId: string; name: string; filename: string; pngBase64: string }[] = [];
+    try {
+      const expGroup1 = existingGroup1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
+      const timeoutGroup1 = new Promise<null>(resolve => setTimeout(() => resolve(null), 15000));
+      const pngGroup1 = await Promise.race([expGroup1, timeoutGroup1]);
+      if (pngGroup1) {
+        screenshots.push({
+          nodeId: existingGroup1.id,
+          name: '01 · Actions & Navigation (8 families)',
+          filename: 'catalog-group-01-actions-navigation.png',
+          pngBase64: api.base64Encode(pngGroup1),
+        });
+      }
+    } catch (err) {
+      console.warn('Lỗi xuất PNG nhóm 01:', err);
+    }
+
+    try {
+      const expOverview = existingBoard.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 0.8 } });
+      const timeoutOverview = new Promise<null>(resolve => setTimeout(() => resolve(null), 15000));
+      const pngOverview = await Promise.race([expOverview, timeoutOverview]);
+      if (pngOverview) {
+        screenshots.push({
+          nodeId: existingBoard.id,
+          name: 'Airdata Catalog Overview',
+          filename: 'catalog-overview.png',
+          pngBase64: api.base64Encode(pngOverview),
+        });
+      }
+    } catch (err) {
+      console.warn('Lỗi xuất catalog overview PNG:', err);
+    }
+
+    const all42Verified = familyDetails.length === 42 && familyDetails.every(d => d.status === 'VERIFIED');
+    const allSubInstancesVerified = compositeSubInstances.length === 16 && compositeSubInstances.every(s => s.verified);
+    const actualPassed = all42Verified && allSubInstancesVerified;
+
+    return {
+      passed: actualPassed,
+      action: 'BUILD_CATALOG',
+      timestamp: new Date().toISOString(),
+      targetFileKey: api.fileKey || 'MMpjP9AnveDuv43uqRxMsQ',
+      docName: root.name,
+      catalogPageId: catalogPage.id,
+      catalogBoardId: existingBoard.id,
+      totalFamilies: AIRDATA_42_FAMILIES.length,
+      groupsCount: 4,
+      instancesCreatedCount: familyDetails.filter(d => d.status === 'VERIFIED').length,
+      hyperlinksCreatedCount: familyDetails.filter(d => Boolean(d.hyperlinkTarget)).length,
+      baselinePreserved: true,
+      familyDetails,
+      compositeSubInstances,
+      allSubInstancesVerified,
+      totalSubInstancesCount: compositeSubInstances.length,
+      screenshots,
+      summary: {
+        group1Count: 8,
+        group2Count: 12,
+        group3Count: 11,
+        group4Count: 11,
+        inputRecommendation: 'Dùng bản Wired trên trang 02 (ID: 4075:2462)',
+        checkboxRecommendation: 'Dùng bản Wired trên trang 02 (ID: 4072:1973)',
+        pilotScopeClarification: 'Trang 02 chỉ chứa các thành phần tương tác cao (Input, Checkbox, Table, Icons); các Core khác nằm tại Page 06.',
+        all42Verified,
+        allSubInstancesVerified,
+      },
+    };
+  }
+
+  // 5b. Xóa catalog cũ nếu cần rebuild toàn bộ từ đầu
   try {
     const oldCatalogs = catalogPage.children.filter(n =>
       n.name.includes('Component catalog') ||
@@ -1054,121 +1665,32 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
             // A. DỰNG VÍ DỤ HOÀN CHỈNH CHO CÁC COMPONENT ĐẶC THÙ (BREADCRUMB, TABS, PAGINATION, MENU)
             // ----------------------------------------------------
             if (fam.customPreviewType === 'breadcrumb-composite' && compChildren.length >= 2) {
-              const breadcrumbRow = createAutoLayout('Breadcrumb Trail Example', 'HORIZONTAL', 4);
-              breadcrumbRow.counterAxisAlignItems = 'CENTER';
-              breadcrumbRow.primaryAxisSizingMode = 'AUTO';
-              breadcrumbRow.counterAxisSizingMode = 'AUTO';
-
-              const compWithSep = compChildren.find(c => c.name.includes('HasSeparator=true') || c.variantProperties?.['HasSeparator'] === 'true') || compChildren[0];
-              const compLast = compChildren.find(c => c.name.includes('HasSeparator=false') || c.variantProperties?.['HasSeparator'] === 'false') || compChildren[compChildren.length - 1];
-
-              const inst1 = compWithSep.createInstance();
-              inst1.name = 'Breadcrumb / Home';
-              const inst2 = compWithSep.createInstance();
-              inst2.name = 'Breadcrumb / Flights';
-              const inst3 = compLast.createInstance();
-              inst3.name = 'Breadcrumb / Booking';
-
-              breadcrumbRow.appendChild(inst1);
-              breadcrumbRow.appendChild(inst2);
-              breadcrumbRow.appendChild(inst3);
-              previewBox.appendChild(breadcrumbRow);
-
+              const res = await buildBreadcrumbComposite(masterSetNode);
+              previewBox.appendChild(res.node);
               instanceCreated = true;
-              createdInstanceId = inst1.id;
-              usedMainComponentId = compWithSep.id;
+              createdInstanceId = res.primaryInstanceId;
+              usedMainComponentId = res.primaryMainComponentId;
               instancesCreatedCount++;
             } else if (fam.customPreviewType === 'tabs-composite' && compChildren.length >= 2) {
-              const tabsRow = createAutoLayout('Tabs Bar Example', 'HORIZONTAL', 8);
-              tabsRow.counterAxisAlignItems = 'CENTER';
-              tabsRow.primaryAxisSizingMode = 'AUTO';
-              tabsRow.counterAxisSizingMode = 'AUTO';
-
-              const activeComp = compChildren.find(c => c.name.includes('Active=true') || c.variantProperties?.['Active'] === 'true' || c.variantProperties?.['ItemState'] === 'active') || compChildren[0];
-              const defaultComp = compChildren.find(c => (c.name.includes('Active=false') || c.variantProperties?.['Active'] === 'false') && !c.name.includes('Disabled=true')) || compChildren[1] || compChildren[0];
-              const thirdComp = compChildren.find(c => c.id !== activeComp.id && c.id !== defaultComp.id) || defaultComp;
-
-              const instTab1 = activeComp.createInstance();
-              instTab1.name = 'Tab / Roundtrip (Active)';
-              const instTab2 = defaultComp.createInstance();
-              instTab2.name = 'Tab / Oneway';
-              const instTab3 = thirdComp.createInstance();
-              instTab3.name = 'Tab / Multi';
-
-              tabsRow.appendChild(instTab1);
-              tabsRow.appendChild(instTab2);
-              tabsRow.appendChild(instTab3);
-              previewBox.appendChild(tabsRow);
-
+              const res = await buildTabsComposite(masterSetNode);
+              previewBox.appendChild(res.node);
               instanceCreated = true;
-              createdInstanceId = instTab1.id;
-              usedMainComponentId = activeComp.id;
+              createdInstanceId = res.primaryInstanceId;
+              usedMainComponentId = res.primaryMainComponentId;
               instancesCreatedCount++;
             } else if (fam.customPreviewType === 'pagination-composite' && compChildren.length >= 2) {
-              const pagRow = createAutoLayout('Pagination Bar Example', 'HORIZONTAL', 6);
-              pagRow.counterAxisAlignItems = 'CENTER';
-              pagRow.primaryAxisSizingMode = 'AUTO';
-              pagRow.counterAxisSizingMode = 'AUTO';
-
-              const prevComp = compChildren.find(c => c.name.includes('Prev') || c.variantProperties?.['ItemType']?.toLowerCase().includes('prev')) || compChildren[0];
-              const defaultComp = compChildren.find(c => (c.name.includes('Current=false') || c.variantProperties?.['Current'] === 'false') && !c.name.includes('Prev') && !c.name.includes('Next')) || compChildren[1] || compChildren[0];
-              const activeComp = compChildren.find(c => c.name.includes('Current=true') || c.variantProperties?.['Current'] === 'true' || c.variantProperties?.['ItemState'] === 'active') || compChildren[2] || compChildren[0];
-              const nextComp = compChildren.find(c => c.name.includes('Next') || c.variantProperties?.['ItemType']?.toLowerCase().includes('next')) || compChildren[compChildren.length - 1];
-
-              const instPrev = prevComp.createInstance();
-              instPrev.name = 'Page / Prev';
-              const instP1 = defaultComp.createInstance();
-              instP1.name = 'Page / 1';
-              const instP2 = activeComp.createInstance();
-              instP2.name = 'Page / 2 (Active)';
-              const instP3 = defaultComp.createInstance();
-              instP3.name = 'Page / 3';
-              const instNext = nextComp.createInstance();
-              instNext.name = 'Page / Next';
-
-              pagRow.appendChild(instPrev);
-              pagRow.appendChild(instP1);
-              pagRow.appendChild(instP2);
-              pagRow.appendChild(instP3);
-              pagRow.appendChild(instNext);
-              previewBox.appendChild(pagRow);
-
+              const res = await buildPaginationComposite(masterSetNode);
+              previewBox.appendChild(res.node);
               instanceCreated = true;
-              createdInstanceId = instP2.id;
-              usedMainComponentId = activeComp.id;
+              createdInstanceId = res.primaryInstanceId;
+              usedMainComponentId = res.primaryMainComponentId;
               instancesCreatedCount++;
             } else if (fam.customPreviewType === 'menu-composite' && compChildren.length >= 2) {
-              const menuContainer = createAutoLayout('Menu Dropdown Example', 'VERTICAL', 2);
-              menuContainer.primaryAxisSizingMode = 'AUTO';
-              menuContainer.counterAxisSizingMode = 'AUTO';
-              menuContainer.paddingTop = 6;
-              menuContainer.paddingBottom = 6;
-              menuContainer.paddingLeft = 6;
-              menuContainer.paddingRight = 6;
-              menuContainer.cornerRadius = 8;
-              menuContainer.fills = [boundColorPaint('Surface / Default', '#ffffff')];
-              menuContainer.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
-              menuContainer.strokeWeight = 1;
-
-              const defaultComp = compChildren.find(c => !c.name.includes('Destructive=true') && !c.name.includes('Disabled=true')) || compChildren[0];
-              const iconComp = compChildren.find(c => c.name.includes('HasIcon=true') || c.variantProperties?.['HasIcon'] === 'true') || compChildren[1] || compChildren[0];
-              const destructiveComp = compChildren.find(c => c.name.includes('Destructive=true') || c.variantProperties?.['Destructive'] === 'true') || compChildren[compChildren.length - 1];
-
-              const instM1 = defaultComp.createInstance();
-              instM1.name = 'Menu Item / Chi tiết vé';
-              const instM2 = iconComp.createInstance();
-              instM2.name = 'Menu Item / Xuất vé điện tử';
-              const instM3 = destructiveComp.createInstance();
-              instM3.name = 'Menu Item / Hủy đặt chỗ (Destructive)';
-
-              menuContainer.appendChild(instM1);
-              menuContainer.appendChild(instM2);
-              menuContainer.appendChild(instM3);
-              previewBox.appendChild(menuContainer);
-
+              const res = await buildMenuComposite(masterSetNode);
+              previewBox.appendChild(res.node);
               instanceCreated = true;
-              createdInstanceId = instM1.id;
-              usedMainComponentId = defaultComp.id;
+              createdInstanceId = res.primaryInstanceId;
+              usedMainComponentId = res.primaryMainComponentId;
               instancesCreatedCount++;
             } else if (fam.customPreviewType === 'skeleton-card') {
               // Skeleton: Đặt trên thẻ trắng tương phản cao để vệt loading xám nổi bật rõ nét

@@ -25,6 +25,15 @@ if (catalogResult.familyDetails) {
   });
 }
 
+if (catalogResult.compositeSubInstances) {
+  console.log('\n=== Chi tiết Linkage của tất cả Instance con (Composite Sub-instances) ===');
+  const validCount = catalogResult.compositeSubInstances.filter(s => s.verified).length;
+  console.log(`Sub-instance Verification: ${validCount} / ${catalogResult.compositeSubInstances.length} VALID`);
+  catalogResult.compositeSubInstances.forEach((s, idx) => {
+    console.log(`${String(idx + 1).padStart(2, '0')}. [${s.family}] ${s.instanceName.padEnd(30)} | ID: ${s.instanceId} | MainComp: ${s.mainComponentId} | MasterSet: ${s.masterSetId} | Linkage: ${s.verified ? 'VALID' : 'INVALID'}`);
+  });
+}
+
 if (catalogResult.summary) {
   console.log('\nSummary Details:');
   console.log('- Group 1 (Actions & Navigation):', catalogResult.summary.group1Count, 'families');
@@ -35,4 +44,5 @@ if (catalogResult.summary) {
   console.log('- Checkbox Recommendation:', catalogResult.summary.checkboxRecommendation);
   console.log('- Pilot Scope Clarification:', catalogResult.summary.pilotScopeClarification);
   console.log('- All 42 Verified:', catalogResult.summary.all42Verified);
+  console.log('- All Sub-instances Verified:', catalogResult.summary.allSubInstancesVerified);
 }
