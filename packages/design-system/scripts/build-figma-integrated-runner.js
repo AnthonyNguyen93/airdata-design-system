@@ -352,7 +352,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r14-catalog-42-verified';
+const BUILD_CODE = '20261110.1530-r15-catalog-refined-previews';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>

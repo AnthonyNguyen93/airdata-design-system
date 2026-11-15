@@ -3475,6 +3475,7 @@ const AIRDATA_42_FAMILIES = [
         groupName: '01 · Actions & Navigation',
         description: 'Nút bấm tương tác chính với các phân cấp Primary, Secondary, Outline, Text, Danger và kích thước Sm, Md, Lg.',
         preferredVariant: { Variant: 'primary', Size: 'md' },
+        previewHeight: 160,
     },
     {
         family: 'IconButton',
@@ -3487,6 +3488,7 @@ const AIRDATA_42_FAMILIES = [
         groupName: '01 · Actions & Navigation',
         description: 'Nút bấm biểu tượng đơn sắc / hình vuông với hỗ trợ aria-label cho accessibility các hành động nhanh.',
         preferredVariant: { Variant: 'secondary', Size: 'md' },
+        previewHeight: 160,
     },
     {
         family: 'Breadcrumb',
@@ -3497,7 +3499,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Core Baseline',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
-        description: 'Đường dẫn phân cấp xác định vị trí màn hình trong hệ thống nghiệp vụ du lịch và quản lý booking.',
+        description: 'Đường dẫn phân cấp vị trí: Trang chủ > Tìm chuyến bay > Đặt chỗ, liên kết điều hướng mạch lạc.',
+        customPreviewType: 'breadcrumb-composite',
+        previewHeight: 160,
     },
     {
         family: 'Tabs',
@@ -3508,7 +3512,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Core Baseline',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
-        description: 'Chuyển đổi phân vùng nội dung theo tab (Line / Card) với hỗ trợ icon và badge đếm số lượng.',
+        description: 'Thanh tab chuyển đổi hành trình: Khứ hồi (active) / Một chiều / Nhiều chặng kèm chỉ báo trạng thái.',
+        customPreviewType: 'tabs-composite',
+        previewHeight: 160,
     },
     {
         family: 'Pagination',
@@ -3519,7 +3525,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Core Baseline',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
-        description: 'Điều hướng phân trang cho danh sách chuyến bay, bảng kê chứng từ và danh mục hành khách.',
+        description: 'Bộ phân trang danh sách chuyến bay: Nút tiến/lùi, các trang số và trang đang chọn nổi bật.',
+        customPreviewType: 'pagination-composite',
+        previewHeight: 160,
     },
     {
         family: 'Menu',
@@ -3530,7 +3538,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Core Baseline',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
-        description: 'Danh mục điều hướng thanh bên hoặc menu ngữ cảnh thao tác tác vụ vé máy bay.',
+        description: 'Menu thao tác nghiệp vụ: Chi tiết vé, Xuất vé điện tử, Đổi lịch bay và Hủy đặt chỗ (destructive).',
+        customPreviewType: 'menu-composite',
+        previewHeight: 180,
     },
     {
         family: 'Steps',
@@ -3541,7 +3551,8 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
-        description: 'Chỉ báo tiến trình nhiều bước tuần tự: Chọn vé → Nhập thông tin → Thanh toán → Hoàn tất.',
+        description: 'Chỉ báo tiến trình nhiều bước tuần tự: Hoàn tất → Đang xử lý → Chờ xử lý.',
+        previewHeight: 160,
     },
     {
         family: 'Segmented',
@@ -3552,7 +3563,8 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
-        description: 'Điều khiển chuyển đổi chế độ xem hành trình: Một chiều / Khứ hồi / Nhiều chặng bay.',
+        description: 'Điều khiển chuyển đổi chế độ xem dữ liệu đặt chỗ: Ngày / Tuần / Tháng / Quý / Năm.',
+        previewHeight: 160,
     },
     // ==========================================
     // NHÓM 02: Forms & Input (12 families)
@@ -3570,6 +3582,7 @@ const AIRDATA_42_FAMILIES = [
         isRecommendedWired: true,
         recommendationNote: 'Khuyến nghị: Dùng bản Wired tại Page 02 (#4075:2462). Bản baseline tại Page 06 (#1:657) là bản tĩnh kế thừa.',
         preferredVariant: { Size: 'md', State: 'default', Validation: 'default' },
+        previewHeight: 160,
     },
     {
         family: 'Checkbox',
@@ -3583,6 +3596,7 @@ const AIRDATA_42_FAMILIES = [
         description: 'Hộp kiểm chọn nhiều phương án. Đã đấu nối vector tick, checked, indeterminate và disabled.',
         isRecommendedWired: true,
         recommendationNote: 'Khuyến nghị: Dùng bản Wired tại Page 02 (#4072:1973). Bản baseline tại Page 06 (#1:840) là bản tĩnh kế thừa.',
+        previewHeight: 160,
     },
     {
         family: 'Textarea',
@@ -3594,6 +3608,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Hộp nhập văn bản nhiều dòng cho ghi chú yêu cầu đặc biệt, lý do đổi vé và thông tin hành lý.',
+        previewHeight: 160,
     },
     {
         family: 'Radio',
@@ -3605,6 +3620,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Nút chọn đơn lựa chọn độc quyền trong danh mục hạng vé (Phổ thông / Thương gia) hoặc phương thức trả.',
+        previewHeight: 160,
     },
     {
         family: 'Switch',
@@ -3616,6 +3632,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Nút gạt bật/tắt cài đặt thông báo SMS, email lịch bay và tự động xuất hóa đơn điện tử.',
+        previewHeight: 160,
     },
     {
         family: 'Select',
@@ -3627,6 +3644,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Menu thả xuống chọn một giá trị định sẵn từ danh sách hữu hạn (quốc tịch, hãng vận chuyển).',
+        previewHeight: 160,
     },
     {
         family: 'Combobox',
@@ -3638,6 +3656,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Hộp nhập liệu tích hợp tìm kiếm thông minh sân bay, mã IATA và điểm đến du lịch.',
+        previewHeight: 160,
     },
     {
         family: 'InputNumber',
@@ -3649,6 +3668,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Nhập số lượng hành khách (người lớn, trẻ em, em bé), kiện hành lý ký gửi với nút tăng/giảm.',
+        previewHeight: 160,
     },
     {
         family: 'DatePicker',
@@ -3661,6 +3681,7 @@ const AIRDATA_42_FAMILIES = [
         groupName: '02 · Forms & Input',
         description: 'Hộp chọn ngày bay đơn hoặc khoảng ngày bay khứ hồi tích hợp bộ lịch trực quan chuyên sâu.',
         recommendationNote: 'Vị trí master: Page 03 · Components Data & Forms (ID: 4103:5307). Đấu nối trực tiếp calendar panels.',
+        previewHeight: 160,
     },
     {
         family: 'Slider',
@@ -3672,6 +3693,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Thanh trượt điều chỉnh bộ lọc giá vé máy bay và khoảng thời gian cất cánh / hạ cánh mong muốn.',
+        previewHeight: 160,
     },
     {
         family: 'Rate',
@@ -3683,6 +3705,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Thang đánh giá chất lượng chuyến bay, độ hài lòng dịch vụ tiếp viên và phòng chờ thương gia.',
+        previewHeight: 160,
     },
     {
         family: 'Upload',
@@ -3694,6 +3717,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 2,
         groupName: '02 · Forms & Input',
         description: 'Khu vực tải lên tài liệu hành khách (hộ chiếu, visa, giấy chứng nhận tiêm chủng) dạng nút hoặc dropzone.',
+        previewHeight: 160,
     },
     // ==========================================
     // NHÓM 03: Data Display & Content (11 families)
@@ -3709,6 +3733,8 @@ const AIRDATA_42_FAMILIES = [
         groupName: '03 · Data Display & Content',
         description: 'Bảng dữ liệu chuyến bay, đối soát công nợ đại lý và danh sách khách hàng. Đấu nối trực tiếp Cell & Row.',
         recommendationNote: 'Vị trí master: Page 02 · Pilot (#4045:2249). Đây là Table duy nhất của thư viện.',
+        customPreviewType: 'panel-viewport',
+        previewHeight: 220,
     },
     {
         family: 'Avatar',
@@ -3720,6 +3746,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Hiển thị ảnh đại diện thành viên phi hành đoàn, khách hàng VIP hoặc logo hãng hàng không.',
+        previewHeight: 160,
     },
     {
         family: 'Badge',
@@ -3731,6 +3758,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Huy hiệu trạng thái và bộ đếm thông báo số lượng vé chờ xử lý trên giao diện điều hành.',
+        previewHeight: 160,
     },
     {
         family: 'Card',
@@ -3742,6 +3770,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Thẻ tóm tắt thông tin chặng bay, hành khách, chi tiết giá vé và dịch vụ tiện ích bổ trợ.',
+        previewHeight: 160,
     },
     {
         family: 'Collapse',
@@ -3753,6 +3782,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Khối nội dung đóng/mở linh hoạt cho điều kiện điều lệ giá vé, quy định hành lý và thủ tục hoàn hủy.',
+        previewHeight: 180,
     },
     {
         family: 'Descriptions',
@@ -3763,7 +3793,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
-        description: 'Danh sách chi tiết thuộc tính vé máy bay dạng cặp nhãn - giá trị có phân cách trực quan.',
+        description: 'Danh sách chi tiết thuộc tính đặt vé: Tiêu đề, sản phẩm, chuyến bay, giờ bay, trạng thái và giá tiền rõ nét.',
+        customPreviewType: 'panel-viewport',
+        previewHeight: 220,
     },
     {
         family: 'Divider',
@@ -3775,6 +3807,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Đường phân cách ngữ cảnh giao diện theo chiều ngang hoặc dọc có kèm tiêu đề trung tâm.',
+        previewHeight: 160,
     },
     {
         family: 'List',
@@ -3785,7 +3818,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
-        description: 'Hiển thị danh sách các tiện ích đi kèm chuyến bay (suất ăn, ghế ngồi, phòng chờ) theo hàng gọn gàng.',
+        description: 'Hiển thị danh sách các chuyến bay: VN216, VJ503, QH203 theo từng hàng rõ ràng, dễ đọc.',
+        customPreviewType: 'panel-viewport',
+        previewHeight: 220,
     },
     {
         family: 'Statistic',
@@ -3797,6 +3832,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Chỉ số thống kê KPI doanh số bán vé, tỷ lệ cất cánh đúng giờ (OTP) và số booking hoàn tất trong ngày.',
+        previewHeight: 160,
     },
     {
         family: 'Tag',
@@ -3808,6 +3844,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Thẻ phân loại màu cho trạng thái nghiệp vụ: Đã xuất vé, Giữ chỗ, Đã thanh toán, Chờ duyệt hoàn.',
+        previewHeight: 160,
     },
     {
         family: 'Timeline',
@@ -3819,6 +3856,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 3,
         groupName: '03 · Data Display & Content',
         description: 'Dòng thời gian hiển thị diễn biến hành trình: Check-in → Xuất phát → Quá cảnh → Điểm đến cuối.',
+        previewHeight: 180,
     },
     // ==========================================
     // NHÓM 04: Feedback & Overlays (11 families)
@@ -3833,6 +3871,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Khung thông báo trực quan cảnh báo chuyến bay bị chậm giờ, thay đổi cửa ra tàu bay hoặc lưu ý visa.',
+        previewHeight: 160,
     },
     {
         family: 'Spinner',
@@ -3844,6 +3883,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Biểu tượng xoay thể hiện trạng thái hệ thống đang truy vấn giá vé thời gian thực từ hãng hàng không.',
+        previewHeight: 160,
     },
     {
         family: 'Progress',
@@ -3855,6 +3895,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Thanh tiến trình dạng dải hoặc tròn hiển thị tỷ lệ lấp đầy ghế hoặc tiến độ xử lý xuất vé tự động.',
+        previewHeight: 160,
     },
     {
         family: 'Tooltip',
@@ -3866,6 +3907,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Chú giải văn bản xuất hiện khi rê chuột giải thích thuật ngữ viết tắt hàng không hoặc chính sách giá.',
+        previewHeight: 160,
     },
     {
         family: 'Popover',
@@ -3877,6 +3919,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Cửa sổ nổi chứa nội dung tương tác (chi tiết sơ đồ ghế ngồi hoặc bộ lọc giá nâng cao).',
+        previewHeight: 160,
     },
     {
         family: 'Dialog (Modal)',
@@ -3888,6 +3931,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Hộp thoại phương thức chặn màn hình nền để xác nhận hủy đặt chỗ hoặc thanh toán tiền vé.',
+        previewHeight: 180,
     },
     {
         family: 'Drawer',
@@ -3898,7 +3942,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
-        description: 'Bảng trượt từ cạnh phải xem thông tin chi tiết điều kiện vé và chiết khấu đại lý mà không rời trang.',
+        description: 'Bảng trượt từ cạnh phải xem chi tiết đặt chỗ: Tiêu đề, nút Hủy / Xác nhận và nội dung rõ ràng.',
+        customPreviewType: 'panel-viewport',
+        previewHeight: 230,
     },
     {
         family: 'Notification',
@@ -3910,6 +3956,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Thông báo nổi góc màn hình về cập nhật hệ thống GDS, thay đổi lịch bay hoặc biến động giá vé.',
+        previewHeight: 160,
     },
     {
         family: 'Result',
@@ -3920,7 +3967,8 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
-        description: 'Màn hình phản hồi trạng thái: Đặt vé thành công, Lỗi giao dịch thanh toán (403, 404, 500).',
+        description: 'Màn hình phản hồi trạng thái kết quả thao tác nghiệp vụ: Success, Error, Warning, Info kèm thông tin chi tiết.',
+        previewHeight: 200,
     },
     {
         family: 'Empty',
@@ -3932,6 +3980,7 @@ const AIRDATA_42_FAMILIES = [
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
         description: 'Trạng thái trống minh họa trực quan khi không tìm thấy chuyến bay phù hợp với bộ lọc tìm kiếm.',
+        previewHeight: 160,
     },
     {
         family: 'Skeleton',
@@ -3942,7 +3991,9 @@ const AIRDATA_42_FAMILIES = [
         originBadge: 'Expansion',
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
-        description: 'Khung giả lập cấu trúc giao diện trong lúc chờ phản hồi tải danh sách vé máy bay từ các hãng.',
+        description: 'Khung giả lập cấu trúc tải trang: Vệt sáng và khối placeholder nổi bật trên thẻ nền tương phản.',
+        customPreviewType: 'skeleton-card',
+        previewHeight: 180,
     },
 ];
 async function buildAirdataVisualCatalog42(api) {
@@ -4074,7 +4125,8 @@ async function buildAirdataVisualCatalog42(api) {
         const oldCatalogs = catalogPage.children.filter(n => n.name.includes('Component catalog') ||
             n.name.includes('Catalog') ||
             n.name.startsWith('Airdata / Component catalog') ||
-            n.id === '4169:7755');
+            n.id === '4169:7755' ||
+            n.id === '4171:8795');
         for (const oc of oldCatalogs) {
             try {
                 oc.remove();
@@ -4306,19 +4358,29 @@ async function buildAirdataVisualCatalog42(api) {
                 card.appendChild(descNode);
                 descNode.layoutAlign = 'STRETCH';
                 descNode.textAutoResize = 'HEIGHT';
-                // Preview Box chứa instance minh họa
+                // Khung Preview Box được tùy biến chiều cao phù hợp cho từng loại component
+                const boxHeight = fam.previewHeight || 160;
                 const previewBox = createAutoLayout(`Preview · ${fam.family}`, 'VERTICAL', 0);
                 previewBox.layoutAlign = 'STRETCH';
-                previewBox.resize(cardInnerWidth, 160);
+                previewBox.resize(cardInnerWidth, boxHeight);
                 previewBox.primaryAxisSizingMode = 'FIXED';
                 previewBox.counterAxisSizingMode = 'FIXED';
-                previewBox.primaryAxisAlignItems = 'CENTER';
-                previewBox.counterAxisAlignItems = 'CENTER';
                 previewBox.cornerRadius = 8;
                 previewBox.fills = [boundColorPaint('Surface / Subtle', '#f8fafc')];
                 previewBox.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
                 previewBox.strokeWeight = 1;
                 previewBox.clipsContent = true;
+                if (fam.customPreviewType === 'panel-viewport') {
+                    // Panel / Viewport (Drawer, Descriptions, List, Table): Căn đỉnh và lề trên 8px để người dùng đọc rõ phần đầu ở zoom 100%
+                    previewBox.primaryAxisAlignItems = 'MIN';
+                    previewBox.counterAxisAlignItems = 'CENTER';
+                    previewBox.paddingTop = 10;
+                }
+                else {
+                    // Canh giữa cho các controls chuẩn
+                    previewBox.primaryAxisAlignItems = 'CENTER';
+                    previewBox.counterAxisAlignItems = 'CENTER';
+                }
                 card.appendChild(previewBox);
                 // Tạo instance liên kết master
                 let instanceCreated = false;
@@ -4337,48 +4399,227 @@ async function buildAirdataVisualCatalog42(api) {
                         catch (_) { }
                     }
                     if (masterSetNode && masterSetNode.type === 'COMPONENT_SET' && masterSetNode.children.length > 0) {
-                        let targetComponent = null;
-                        if (fam.preferredVariant) {
-                            const matched = masterSetNode.children.find(c => c.type === 'COMPONENT' &&
-                                Object.entries(fam.preferredVariant).every(([k, v]) => c.variantProperties?.[k] === v));
-                            if (matched && matched.type === 'COMPONENT')
-                                targetComponent = matched;
+                        const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT');
+                        // ----------------------------------------------------
+                        // A. DỰNG VÍ DỤ HOÀN CHỈNH CHO CÁC COMPONENT ĐẶC THÙ (BREADCRUMB, TABS, PAGINATION, MENU)
+                        // ----------------------------------------------------
+                        if (fam.customPreviewType === 'breadcrumb-composite' && compChildren.length >= 2) {
+                            const breadcrumbRow = createAutoLayout('Breadcrumb Trail Example', 'HORIZONTAL', 4);
+                            breadcrumbRow.counterAxisAlignItems = 'CENTER';
+                            breadcrumbRow.primaryAxisSizingMode = 'AUTO';
+                            breadcrumbRow.counterAxisSizingMode = 'AUTO';
+                            const compWithSep = compChildren.find(c => c.name.includes('HasSeparator=true') || c.variantProperties?.['HasSeparator'] === 'true') || compChildren[0];
+                            const compLast = compChildren.find(c => c.name.includes('HasSeparator=false') || c.variantProperties?.['HasSeparator'] === 'false') || compChildren[compChildren.length - 1];
+                            const inst1 = compWithSep.createInstance();
+                            inst1.name = 'Breadcrumb / Home';
+                            const inst2 = compWithSep.createInstance();
+                            inst2.name = 'Breadcrumb / Flights';
+                            const inst3 = compLast.createInstance();
+                            inst3.name = 'Breadcrumb / Booking';
+                            breadcrumbRow.appendChild(inst1);
+                            breadcrumbRow.appendChild(inst2);
+                            breadcrumbRow.appendChild(inst3);
+                            previewBox.appendChild(breadcrumbRow);
+                            instanceCreated = true;
+                            createdInstanceId = inst1.id;
+                            usedMainComponentId = compWithSep.id;
+                            instancesCreatedCount++;
                         }
-                        if (!targetComponent) {
-                            const firstComp = masterSetNode.children.find(c => c.type === 'COMPONENT');
-                            if (firstComp && firstComp.type === 'COMPONENT')
-                                targetComponent = firstComp;
+                        else if (fam.customPreviewType === 'tabs-composite' && compChildren.length >= 2) {
+                            const tabsRow = createAutoLayout('Tabs Bar Example', 'HORIZONTAL', 8);
+                            tabsRow.counterAxisAlignItems = 'CENTER';
+                            tabsRow.primaryAxisSizingMode = 'AUTO';
+                            tabsRow.counterAxisSizingMode = 'AUTO';
+                            const activeComp = compChildren.find(c => c.name.includes('Active=true') || c.variantProperties?.['Active'] === 'true' || c.variantProperties?.['ItemState'] === 'active') || compChildren[0];
+                            const defaultComp = compChildren.find(c => (c.name.includes('Active=false') || c.variantProperties?.['Active'] === 'false') && !c.name.includes('Disabled=true')) || compChildren[1] || compChildren[0];
+                            const thirdComp = compChildren.find(c => c.id !== activeComp.id && c.id !== defaultComp.id) || defaultComp;
+                            const instTab1 = activeComp.createInstance();
+                            instTab1.name = 'Tab / Roundtrip (Active)';
+                            const instTab2 = defaultComp.createInstance();
+                            instTab2.name = 'Tab / Oneway';
+                            const instTab3 = thirdComp.createInstance();
+                            instTab3.name = 'Tab / Multi';
+                            tabsRow.appendChild(instTab1);
+                            tabsRow.appendChild(instTab2);
+                            tabsRow.appendChild(instTab3);
+                            previewBox.appendChild(tabsRow);
+                            instanceCreated = true;
+                            createdInstanceId = instTab1.id;
+                            usedMainComponentId = activeComp.id;
+                            instancesCreatedCount++;
                         }
-                        if (targetComponent && targetComponent.type === 'COMPONENT') {
+                        else if (fam.customPreviewType === 'pagination-composite' && compChildren.length >= 2) {
+                            const pagRow = createAutoLayout('Pagination Bar Example', 'HORIZONTAL', 6);
+                            pagRow.counterAxisAlignItems = 'CENTER';
+                            pagRow.primaryAxisSizingMode = 'AUTO';
+                            pagRow.counterAxisSizingMode = 'AUTO';
+                            const prevComp = compChildren.find(c => c.name.includes('Prev') || c.variantProperties?.['ItemType']?.toLowerCase().includes('prev')) || compChildren[0];
+                            const defaultComp = compChildren.find(c => (c.name.includes('Current=false') || c.variantProperties?.['Current'] === 'false') && !c.name.includes('Prev') && !c.name.includes('Next')) || compChildren[1] || compChildren[0];
+                            const activeComp = compChildren.find(c => c.name.includes('Current=true') || c.variantProperties?.['Current'] === 'true' || c.variantProperties?.['ItemState'] === 'active') || compChildren[2] || compChildren[0];
+                            const nextComp = compChildren.find(c => c.name.includes('Next') || c.variantProperties?.['ItemType']?.toLowerCase().includes('next')) || compChildren[compChildren.length - 1];
+                            const instPrev = prevComp.createInstance();
+                            instPrev.name = 'Page / Prev';
+                            const instP1 = defaultComp.createInstance();
+                            instP1.name = 'Page / 1';
+                            const instP2 = activeComp.createInstance();
+                            instP2.name = 'Page / 2 (Active)';
+                            const instP3 = defaultComp.createInstance();
+                            instP3.name = 'Page / 3';
+                            const instNext = nextComp.createInstance();
+                            instNext.name = 'Page / Next';
+                            pagRow.appendChild(instPrev);
+                            pagRow.appendChild(instP1);
+                            pagRow.appendChild(instP2);
+                            pagRow.appendChild(instP3);
+                            pagRow.appendChild(instNext);
+                            previewBox.appendChild(pagRow);
+                            instanceCreated = true;
+                            createdInstanceId = instP2.id;
+                            usedMainComponentId = activeComp.id;
+                            instancesCreatedCount++;
+                        }
+                        else if (fam.customPreviewType === 'menu-composite' && compChildren.length >= 2) {
+                            const menuContainer = createAutoLayout('Menu Dropdown Example', 'VERTICAL', 2);
+                            menuContainer.primaryAxisSizingMode = 'AUTO';
+                            menuContainer.counterAxisSizingMode = 'AUTO';
+                            menuContainer.paddingTop = 6;
+                            menuContainer.paddingBottom = 6;
+                            menuContainer.paddingLeft = 6;
+                            menuContainer.paddingRight = 6;
+                            menuContainer.cornerRadius = 8;
+                            menuContainer.fills = [boundColorPaint('Surface / Default', '#ffffff')];
+                            menuContainer.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
+                            menuContainer.strokeWeight = 1;
+                            const defaultComp = compChildren.find(c => !c.name.includes('Destructive=true') && !c.name.includes('Disabled=true')) || compChildren[0];
+                            const iconComp = compChildren.find(c => c.name.includes('HasIcon=true') || c.variantProperties?.['HasIcon'] === 'true') || compChildren[1] || compChildren[0];
+                            const destructiveComp = compChildren.find(c => c.name.includes('Destructive=true') || c.variantProperties?.['Destructive'] === 'true') || compChildren[compChildren.length - 1];
+                            const instM1 = defaultComp.createInstance();
+                            instM1.name = 'Menu Item / Chi tiết vé';
+                            const instM2 = iconComp.createInstance();
+                            instM2.name = 'Menu Item / Xuất vé điện tử';
+                            const instM3 = destructiveComp.createInstance();
+                            instM3.name = 'Menu Item / Hủy đặt chỗ (Destructive)';
+                            menuContainer.appendChild(instM1);
+                            menuContainer.appendChild(instM2);
+                            menuContainer.appendChild(instM3);
+                            previewBox.appendChild(menuContainer);
+                            instanceCreated = true;
+                            createdInstanceId = instM1.id;
+                            usedMainComponentId = defaultComp.id;
+                            instancesCreatedCount++;
+                        }
+                        else if (fam.customPreviewType === 'skeleton-card') {
+                            // Skeleton: Đặt trên thẻ trắng tương phản cao để vệt loading xám nổi bật rõ nét
+                            const skCard = createAutoLayout('Skeleton Card Wrapper', 'VERTICAL', 0);
+                            skCard.primaryAxisSizingMode = 'AUTO';
+                            skCard.counterAxisSizingMode = 'AUTO';
+                            skCard.paddingTop = 16;
+                            skCard.paddingBottom = 16;
+                            skCard.paddingLeft = 20;
+                            skCard.paddingRight = 20;
+                            skCard.cornerRadius = 8;
+                            skCard.fills = [boundColorPaint('Surface / Default', '#ffffff')];
+                            skCard.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
+                            skCard.strokeWeight = 1;
+                            const targetComponent = compChildren[0];
                             usedMainComponentId = targetComponent.id;
                             const inst = targetComponent.createInstance();
                             inst.name = `Preview · ${fam.family}`;
-                            previewBox.appendChild(inst);
+                            const maxW = cardInnerWidth - 72;
+                            if (inst.width > 0 && maxW < inst.width) {
+                                const scaleFactor = Math.max(0.8, maxW / inst.width);
+                                try {
+                                    inst.rescale(scaleFactor);
+                                }
+                                catch (_) { }
+                            }
+                            skCard.appendChild(inst);
+                            previewBox.appendChild(skCard);
+                            instanceCreated = true;
                             createdInstanceId = inst.id;
                             instancesCreatedCount++;
-                            instanceCreated = true;
-                            // Scale vừa khung preview box mà không làm méo hình
-                            const maxW = cardInnerWidth - 32;
-                            const maxH = 130;
-                            if (inst.width > 0 && inst.height > 0) {
-                                const scaleW = maxW / inst.width;
-                                const scaleH = maxH / inst.height;
-                                const scaleFactor = Math.min(1, scaleW, scaleH);
-                                if (scaleFactor > 0.05 && scaleFactor < 0.98) {
-                                    try {
-                                        inst.rescale(scaleFactor);
-                                    }
-                                    catch (_) {
-                                        try {
-                                            inst.resize(inst.width * scaleFactor, inst.height * scaleFactor);
+                        }
+                        else {
+                            // ----------------------------------------------------
+                            // B. TẠO INSTANCE ĐƠN LẺ VÀ SCALE PHÙ HỢP TỪNG COMPONENT
+                            // ----------------------------------------------------
+                            let targetComponent = null;
+                            if (fam.preferredVariant) {
+                                const matched = compChildren.find(c => Object.entries(fam.preferredVariant).every(([k, v]) => c.variantProperties?.[k] === v));
+                                if (matched)
+                                    targetComponent = matched;
+                            }
+                            if (!targetComponent) {
+                                targetComponent = compChildren[0];
+                            }
+                            if (targetComponent && targetComponent.type === 'COMPONENT') {
+                                usedMainComponentId = targetComponent.id;
+                                const inst = targetComponent.createInstance();
+                                inst.name = `Preview · ${fam.family}`;
+                                previewBox.appendChild(inst);
+                                createdInstanceId = inst.id;
+                                instancesCreatedCount++;
+                                instanceCreated = true;
+                                if (fam.customPreviewType === 'panel-viewport') {
+                                    // Panel Viewport (Drawer, Descriptions, List, Table):
+                                    // Thu phóng THEO CHIỀU RỘNG CHỈ KHI CẦN THIẾT; KHÔNG BỊ ÉP THEO CHIỀU CAO.
+                                    // Nhờ đó, người dùng nhìn rõ từng nhãn, tiêu đề, nút bấm ở kích thước thực (zoom 100%).
+                                    const maxW = cardInnerWidth - 32;
+                                    if (inst.width > 0) {
+                                        let scaleW = 1.0;
+                                        if (fam.family === 'Drawer') {
+                                            scaleW = Math.min(1.0, maxW / inst.width, 0.95);
                                         }
-                                        catch (_) { }
+                                        else if (fam.family === 'Descriptions') {
+                                            scaleW = Math.min(1.0, maxW / inst.width, 0.88);
+                                        }
+                                        else if (fam.family === 'List') {
+                                            scaleW = Math.min(1.0, maxW / inst.width, 0.95);
+                                        }
+                                        else if (fam.family === 'Table (DataTable)') {
+                                            scaleW = Math.min(1.0, maxW / inst.width, 0.85);
+                                        }
+                                        else {
+                                            scaleW = Math.min(1.0, maxW / inst.width);
+                                        }
+                                        if (scaleW > 0.1 && scaleW < 0.98) {
+                                            try {
+                                                inst.rescale(scaleW);
+                                            }
+                                            catch (_) {
+                                                try {
+                                                    inst.resize(inst.width * scaleW, inst.height * scaleW);
+                                                }
+                                                catch (_) { }
+                                            }
+                                        }
+                                    }
+                                }
+                                else {
+                                    // Standard Controls: Scale vừa khung preview box mà không làm méo hình
+                                    const maxW = cardInnerWidth - 32;
+                                    const maxH = boxHeight - 24;
+                                    if (inst.width > 0 && inst.height > 0) {
+                                        const scaleW = maxW / inst.width;
+                                        const scaleH = maxH / inst.height;
+                                        const scaleFactor = Math.min(1, scaleW, scaleH);
+                                        if (scaleFactor > 0.05 && scaleFactor < 0.98) {
+                                            try {
+                                                inst.rescale(scaleFactor);
+                                            }
+                                            catch (_) {
+                                                try {
+                                                    inst.resize(inst.width * scaleFactor, inst.height * scaleFactor);
+                                                }
+                                                catch (_) { }
+                                            }
+                                        }
                                     }
                                 }
                             }
-                        }
-                        else {
-                            instError = `Không tìm thấy Component hợp lệ trong ComponentSet ${fam.masterSetId}`;
+                            else {
+                                instError = `Không tìm thấy Component hợp lệ trong ComponentSet ${fam.masterSetId}`;
+                            }
                         }
                     }
                     else {
@@ -4402,7 +4643,6 @@ async function buildAirdataVisualCatalog42(api) {
                 // Node link có hyperlink trực tiếp tới master trong Figma
                 const masterLinkText = `🔗 Master: ${fam.locationPageName} (${fam.masterSetId})`;
                 const linkNode = await createTextNode(masterLinkText, 12, 'Semibold', boundColorPaint('Brand / Primary', '#0284c7'), 17);
-                card.appendChild(linkNode); // append trực tiếp để setup stretch
                 footerInfo.appendChild(linkNode);
                 linkNode.layoutAlign = 'STRETCH';
                 linkNode.textAutoResize = 'HEIGHT';
