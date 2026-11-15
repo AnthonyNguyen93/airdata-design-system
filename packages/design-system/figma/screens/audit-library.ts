@@ -325,10 +325,20 @@ async function auditAirdataLibrary(api: PluginAPI): Promise<AirdataLibraryAuditR
 
   const screensPage = allPages.find(p => p.name.includes('Product Screens') || p.id === '4131:6706');
   if (screensPage) {
+    await boundedLoadPage(screensPage, 2000);
     screensSource = 'native-figma-desktop (Page 4131:6706)';
     screensDetails = 'Đọc native trực tiếp qua Figma API trong phiên live.';
     inspectedScope.push(`Product Screens (Page ${screensPage.id}: "${screensPage.name}") [Nguồn: Quét native live trong phiên]`);
-    const targetFrames = screensPage.children.filter(n => n.type === 'FRAME');
+    let targetFrames: FrameNode[] = [];
+    try {
+      targetFrames = screensPage.findAllWithCriteria({ types: ['FRAME'] });
+    } catch (_) {
+      try {
+        targetFrames = (screensPage.children ? screensPage.children.filter(n => n.type === 'FRAME') : []) as FrameNode[];
+      } catch (_) {
+        targetFrames = [];
+      }
+    }
 
     for (const frame of targetFrames) {
       const instances = frame.findAllWithCriteria({ types: ['INSTANCE'] });

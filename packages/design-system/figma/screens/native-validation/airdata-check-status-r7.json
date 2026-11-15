@@ -1,0 +1,20 @@
+{
+  "id": "job-1794706440986-9f3300f3",
+  "action": "CHECK_STATUS",
+  "status": "COMPLETED",
+  "createdAt": "2026-11-15T01:34:00.986Z",
+  "startedAt": "2026-11-15T01:34:02.223Z",
+  "completedAt": "2026-11-15T01:34:02.236Z",
+  "artifacts": [
+    "C:\\Users\\ADMIN\\Desktop\\Design System\\packages\\design-system\\figma\\screens\\native-validation\\airdata-integrated-result.json"
+  ],
+  "result": {
+    "type": "RESULT",
+    "action": "CHECK_STATUS",
+    "jobId": "job-1794706440986-9f3300f3",
+    "status": "OK",
+    "docName": "Airdata DS — 06B.2C Spike Test",
+    "currentPage": "Pilot / Airdata Evolution"
+  },
+  "error": null
+}

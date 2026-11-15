@@ -12,16 +12,39 @@ const outDir = path.join(figmaDir, 'integrated-runner');
 
 fs.mkdirSync(outDir, { recursive: true });
 
-// 1. Base v5 runtime
-const v5Code = fs.readFileSync(path.join(expDir, 'v5-code.ts'), 'utf8');
+// 1. Base v5 runtime (hosted: strip standalone bootstrap & isolate message handlers)
+let v5Code = fs.readFileSync(path.join(expDir, 'v5-code.ts'), 'utf8');
 
-// 2. Recovery refs and logic
+// Inject safe relaunch helper for any node relaunch calls inside functions
+v5Code = `
+function safeSetNodeRelaunchData(node: any, data: Record<string, string>) {
+  try {
+    if (node && typeof node.setRelaunchData === 'function') {
+      node.setRelaunchData(data);
+    }
+  } catch (_) {}
+}
+` + v5Code;
+
+// Strip standalone bootstrap showUI and root.setRelaunchData
+v5Code = v5Code.replace(/figma\.showUI\(__html__,\s*\{\s*width:\s*460,\s*height:\s*640\s*\}\);?/, '/* [Hosted: standalone showUI removed] */');
+v5Code = v5Code.replace(/figma\.root\.setRelaunchData\(\{\s*\[PILOT_PLUGIN_ID\]:\s*'[^']*'\s*\}\);?/, '/* [Hosted: standalone root.setRelaunchData removed] */');
+v5Code = v5Code.replace(/review\.setRelaunchData\(\{\s*\[PILOT_PLUGIN_ID\]:\s*'[^']*'\s*\}\)/g, "safeSetNodeRelaunchData(review, {[PILOT_PLUGIN_ID]: 'Hoàn thiện và cập nhật pilot Airdata'})");
+
+// Isolate message handlers so they are callable functions instead of assigning to figma.ui.onmessage
+v5Code = v5Code.replace('figma.ui.onmessage=async message=>{', 'async function handleAirdataPilotMessage(message: any) {');
+v5Code = v5Code.replace('const airdataV4Handler=figma.ui.onmessage;', '/* [Hosted: chained handler removed] */');
+v5Code = v5Code.replace('figma.ui.onmessage=async(message:{type?:string},props:OnMessageProperties)=>{', 'async function handleAirdataStatesMessage(message: { type?: string }, props?: OnMessageProperties) {');
+v5Code = v5Code.replace(/if\(!\['STATES','EXPAND','POLISH'\]\.includes\(message\.type\|\|''\)\)\{if\(airdataV4Handler\)await airdataV4Handler\(message,props\);return;\}/, "if(!['STATES','EXPAND','POLISH'].includes(message.type||'')) return;");
+
+// 2. Recovery refs and logic (hosted: strip standalone onmessage listener)
 const state = JSON.parse(fs.readFileSync(path.join(expDir, 'state.json'), 'utf8'));
 const refs = state.entities.sets.map(s => ({ family: s.family, id: s.id }));
 if (state.entities.calendarSets) {
   state.entities.calendarSets.forEach(s => refs.push({ family: s.family, id: s.id }));
 }
-const recoveryTs = fs.readFileSync(path.join(recoveryDir, 'repair-master-rendering.ts'), 'utf8');
+let recoveryTs = fs.readFileSync(path.join(recoveryDir, 'repair-master-rendering.ts'), 'utf8');
+recoveryTs = recoveryTs.replace(/const recoveryPriorHandler=figma\.ui\.onmessage;[\s\S]*$/, '/* [Hosted: recovery onmessage handled by integrated router] */');
 
 // 3. Screen composer spec and logic
 const scenarios = JSON.parse(fs.readFileSync(path.join(screensDir, 'scenarios.json'), 'utf8'));
@@ -29,6 +52,7 @@ const composeTs = fs.readFileSync(path.join(screensDir, 'compose-screens.ts'), '
 const postflightTs = fs.readFileSync(path.join(screensDir, 'native-postflight.ts'), 'utf8');
 const auditLibTs = fs.readFileSync(path.join(screensDir, 'audit-library.ts'), 'utf8');
 const auditExpTs = fs.readFileSync(path.join(screensDir, 'audit-expansion.ts'), 'utf8');
+const organizePagesTs = fs.readFileSync(path.join(screensDir, 'organize-pages.ts'), 'utf8');
 
 // 4. Unified orchestration handler
 const unifiedHandler = `
@@ -118,8 +142,7 @@ try {
   figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '' });
 } catch (_) {}
 
-const integratedPriorHandler = figma.ui.onmessage;
-figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: OnMessageProperties) => {
+figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: string]: any }, props: OnMessageProperties) => {
   let currentStep = 'Khởi tạo quy trình';
   const jobId = message.jobId;
   if (message.type === 'RUN_ALL_PIPELINE') {
@@ -241,11 +264,37 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string }, props: O
     return;
   }
 
-  if (integratedPriorHandler) await integratedPriorHandler(message, props);
+  if (message.type === 'ORGANIZE_PAGES') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      currentStep = 'Tổ chức và chuẩn hóa hệ thống Pages Airdata';
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'ORGANIZE_PAGES', phase: currentStep + '...', jobId });
+      const orgResult = await organizeAirdataPages(figma);
+      figma.ui.postMessage({ type: 'RESULT', action: 'ORGANIZE_PAGES', ...orgResult, jobId });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'ORGANIZE_PAGES', message: String(error), jobId });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  // Hosted pilot actions (CHECK, APPLY, CONFIG)
+  if (['CHECK', 'APPLY', 'CONFIG'].includes(message.type || '')) {
+    await handleAirdataPilotMessage(message);
+    return;
+  }
+
+  // Hosted states actions (STATES, EXPAND, POLISH)
+  if (['STATES', 'EXPAND', 'POLISH'].includes(message.type || '')) {
+    await handleAirdataStatesMessage(message, props);
+    return;
+  }
 };
 `;
 
-const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + unifiedHandler;
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + unifiedHandler;
 
 console.log('Transpiling integrated runner with TypeScript 5.6.2...');
 const compiled = ts.transpileModule(fullTs, {
@@ -266,10 +315,25 @@ if (compiled.diagnostics && compiled.diagnostics.length > 0) {
 new vm.Script(compiled.outputText);
 console.log('Script syntax verified in VM.');
 
+// Verify Figma SES Sandbox constraints (zero dynamic import expressions or unbundled module keywords)
+const sesImportPattern = /(^|[^.]|\.\.\.)\bimport(\s*(?:\(|(?:\/\*)|(?:\/\/)))/g;
+const sesMatches = compiled.outputText.match(sesImportPattern);
+if (sesMatches && sesMatches.length > 0) {
+  throw new Error(`CRITICAL: Found ${sesMatches.length} possible import expression(s) matching SES reject pattern in compiled code.js: ${sesMatches.join(', ')}`);
+}
+
+const rawImportKeyword = /(?:^|\s|;)(import)\s/g;
+let rawMatch;
+while ((rawMatch = rawImportKeyword.exec(compiled.outputText)) !== null) {
+  const lineNum = compiled.outputText.substring(0, rawMatch.index).split('\n').length;
+  console.warn(`WARNING: Raw 'import' keyword found around line ${lineNum}: ${rawMatch[0]}`);
+}
+console.log('Figma SES sandbox safety verified (0 rejected import expressions).');
+
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r6-deep-audit';
+const BUILD_CODE = '20261110.1530-r7-ses-safe';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>

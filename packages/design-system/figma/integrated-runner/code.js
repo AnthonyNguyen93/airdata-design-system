@@ -1,3 +1,11 @@
+function safeSetNodeRelaunchData(node, data) {
+    try {
+        if (node && typeof node.setRelaunchData === 'function') {
+            node.setRelaunchData(data);
+        }
+    }
+    catch (_) { }
+}
 function pilotVariants(set) {
     const result = [];
     for (const node of set.children) {
@@ -689,8 +697,8 @@ const PILOT_DEFAULT_CONFIG = {
 };
 /* Hosted manager: same tested JS functions as the standalone runner. */
 const PILOT_PLUGIN_ID = '58a39ca2-f4b9-4fe4-a952-1625a65914cd';
-figma.showUI(__html__, { width: 460, height: 640 });
-figma.root.setRelaunchData({ [PILOT_PLUGIN_ID]: 'Hoàn thiện và cập nhật pilot Airdata' });
+/* [Hosted: standalone showUI removed] */
+/* [Hosted: standalone root.setRelaunchData removed] */
 let pilotBusy = false;
 function postPilotProgress(message) { figma.ui.postMessage({ type: 'PROGRESS', message }); }
 async function baselinePilotSnapshot() {
@@ -714,7 +722,7 @@ async function inspectAirdataPilot() {
     const wiredCheckbox = page.children.find(n => n.name === 'Pilot / Checkbox (wired)');
     return { typography: types, inputReady: Boolean(wiredInput && wiredInput.type === 'COMPONENT_SET' && wiredInput.children.length === 16 && wiredInput.getPluginData('airdataWiredInput') === 'v1'), checkboxReady: Boolean(wiredCheckbox && wiredCheckbox.type === 'COMPONENT_SET' && wiredCheckbox.children.length === 12 && (wiredCheckbox.id === '4072:1973' || wiredCheckbox.getPluginData('airdataWiredCheckbox') === 'v1')), baselinePreserved: true };
 }
-figma.ui.onmessage = async (message) => {
+async function handleAirdataPilotMessage(message) {
     if (!message || !['CHECK', 'APPLY', 'CONFIG'].includes(message.type) || pilotBusy)
         return;
     pilotBusy = true;
@@ -765,7 +773,7 @@ figma.ui.onmessage = async (message) => {
             throw new Error('Baseline inventory thay đổi ngoài dự kiến.');
         const review = await figma.getNodeByIdAsync('4045:2339');
         if (review && review.type === 'FRAME') {
-            review.setRelaunchData({ [PILOT_PLUGIN_ID]: 'Hoàn thiện và cập nhật pilot Airdata' });
+            safeSetNodeRelaunchData(review, { [PILOT_PLUGIN_ID]: 'Hoàn thiện và cập nhật pilot Airdata' });
             mutations.push(review.id);
         }
         const audit = await inspectAirdataPilot();
@@ -777,7 +785,8 @@ figma.ui.onmessage = async (message) => {
     finally {
         pilotBusy = false;
     }
-};
+}
+;
 const AIRDATA_V5_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }];
 const AIRDATA_STATE_FAMILIES = ['InputNumber', 'Slider', 'Rate', 'Upload', 'Segmented', 'Tag', 'Collapse'];
 const AIRDATA_STATES = ['default', 'hover', 'focus', 'disabled'];
@@ -1457,13 +1466,10 @@ async function finishAirdataV5(refs) {
         figma.viewport.scrollAndZoomIntoView([review]);
     return { counts: { families: 43, variants: total, calendarDay: 10, calendarPanel: 6, datePicker: 12 }, stateCoverage, aliases, qa, pageId: workPage.id, reviewId: review?.id, sets: [...refs.map(r => ({ family: r.family, id: r.id, variants: sets[r.family].children.length })), { family: 'Calendar Day', id: daySet.id, variants: 10 }, { family: 'Calendar Panel', id: panelSet.id, variants: 6 }, { family: 'DatePicker', id: pickerSet.id, variants: 12 }], createdNodeIds, mutatedNodeIds, baselinePreserved: true, sourceReread: false, acceptancePending: true };
 }
-const airdataV4Handler = figma.ui.onmessage;
-figma.ui.onmessage = async (message, props) => {
-    if (!['STATES', 'EXPAND', 'POLISH'].includes(message.type || '')) {
-        if (airdataV4Handler)
-            await airdataV4Handler(message, props);
+/* [Hosted: chained handler removed] */
+async function handleAirdataStatesMessage(message, props) {
+    if (!['STATES', 'EXPAND', 'POLISH'].includes(message.type || ''))
         return;
-    }
     if (pilotBusy)
         return;
     pilotBusy = true;
@@ -1479,7 +1485,8 @@ figma.ui.onmessage = async (message, props) => {
     finally {
         pilotBusy = false;
     }
-};
+}
+;
 async function recoverAirdataMasterRendering(apply, refs) {
     const baselineBefore = await baselinePilotSnapshot();
     const changes = [], unresolved = [], moves = [];
@@ -1633,30 +1640,6 @@ async function recoverAirdataMasterRendering(apply, refs) {
         throw Error('Repair incomplete: colors=' + remaining + ', overlap=' + overlapAfter + ', unresolved=' + unresolved.length);
     return { apply, scannedNodes: nodes.length, masterSets: roots.length, variants: roots.reduce((n, r) => n + r.children.length, 0), mismatchesBefore: mismatches, mismatchesAfter: remaining, overlapsBefore: overlapBefore, overlapsAfter: overlapAfter, unresolved, bindingsPreserved: bindingChanges === 0, textPreserved: textChanges === 0, baselinePreserved: true, mutatedNodeIds: [...new Set([...changes.filter(() => apply).map(c => c.id), ...moves])], movedSetIds: moves };
 }
-const recoveryPriorHandler = figma.ui.onmessage;
-figma.ui.onmessage = async (message, props) => {
-    if (!['AUDIT_RENDERING', 'REPAIR_RENDERING'].includes(message.type || '')) {
-        if (recoveryPriorHandler)
-            await recoveryPriorHandler(message, props);
-        return;
-    }
-    if (pilotBusy)
-        return;
-    pilotBusy = true;
-    try {
-        if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ')
-            throw Error('Wrong target file');
-        postPilotProgress('Đang kiểm tra màu master và vị trí component sets...');
-        const recovery = await recoverAirdataMasterRendering(message.type === 'REPAIR_RENDERING', AIRDATA_RECOVERY_REFS);
-        figma.ui.postMessage({ type: 'RESULT', action: 'RECOVERY', ...recovery });
-    }
-    catch (e) {
-        figma.ui.postMessage({ type: 'ERROR', message: String(e) });
-    }
-    finally {
-        pilotBusy = false;
-    }
-};
 // Existing public Value is authoritative, including intentional A/H and empty strings.
 // Rendered glyphs cannot establish that a designer's property value is corrupt.
 function airdataExistingSearchValue(search) {
@@ -2548,10 +2531,22 @@ async function auditAirdataLibrary(api) {
     let screensDetails = '';
     const screensPage = allPages.find(p => p.name.includes('Product Screens') || p.id === '4131:6706');
     if (screensPage) {
+        await boundedLoadPage(screensPage, 2000);
         screensSource = 'native-figma-desktop (Page 4131:6706)';
         screensDetails = 'Đọc native trực tiếp qua Figma API trong phiên live.';
         inspectedScope.push(`Product Screens (Page ${screensPage.id}: "${screensPage.name}") [Nguồn: Quét native live trong phiên]`);
-        const targetFrames = screensPage.children.filter(n => n.type === 'FRAME');
+        let targetFrames = [];
+        try {
+            targetFrames = screensPage.findAllWithCriteria({ types: ['FRAME'] });
+        }
+        catch (_) {
+            try {
+                targetFrames = (screensPage.children ? screensPage.children.filter(n => n.type === 'FRAME') : []);
+            }
+            catch (_) {
+                targetFrames = [];
+            }
+        }
         for (const frame of targetFrames) {
             const instances = frame.findAllWithCriteria({ types: ['INSTANCE'] });
             totalScreenInstances += instances.length;
@@ -3304,6 +3299,151 @@ async function auditAirdataExpansion(api, options = {}) {
         screenshots,
     };
 }
+async function organizeAirdataPages(api) {
+    // 1. Preflight check
+    await assertAirdataDocumentPreflight(api, 'MMpjP9AnveDuv43uqRxMsQ');
+    const root = api.root;
+    if (!root)
+        throw new Error('Document root not accessible');
+    const beforePages = root.children.map((p, idx) => ({
+        index: idx,
+        id: p.id,
+        name: p.name,
+    }));
+    // 2. Define target specifications matching existing pages
+    const targetSpecs = [
+        {
+            group: 'Bắt đầu / hướng dẫn',
+            targetIndex: 0,
+            id: '4085:11742',
+            nameMatch: (name) => name.includes('Catalog') || name.includes('Bắt đầu'),
+            newName: '01 · Bắt đầu / Hướng dẫn & Catalog',
+            reason: 'Trang tổng quan thư viện, hướng dẫn sử dụng và catalog trực quan 40 component families.',
+        },
+        {
+            group: 'Components Core',
+            targetIndex: 1,
+            id: '4034:84',
+            nameMatch: (name) => name.includes('Pilot') || name.includes('Components Core'),
+            newName: '02 · Components Core (Pilot / Airdata Evolution)',
+            reason: 'Các components tương tác nền tảng: Input (wired), Checkbox (wired), 12 pilot icons và Table & Form Review.',
+        },
+        {
+            group: 'Components Data & Forms',
+            targetIndex: 2,
+            id: '4103:3162',
+            nameMatch: (name) => name.includes('DatePicker') || name.includes('States') || name.includes('Data & Forms'),
+            newName: '03 · Components Data & Forms (Airdata / States & DatePicker)',
+            reason: 'DatePicker (12 variants), matrix trạng thái và bảng chọn ngày tháng nghiệp vụ.',
+        },
+        {
+            group: 'Components Expansion',
+            targetIndex: 3,
+            id: '4085:9840',
+            nameMatch: (name) => name.includes('Expansion') || name.includes('Components Expansion'),
+            newName: '04 · Components Expansion (Airdata / Expansion v1)',
+            reason: '20 component sets mở rộng (213 variants): Avatar, Card, Collapse, Descriptions, Divider, Drawer, Empty, InputNumber, List, Notification, Rate, Result, Segmented, Skeleton, Slider, Statistic, Steps, Tag, Timeline, Upload.',
+        },
+        {
+            group: 'Product Screens',
+            targetIndex: 4,
+            id: '4131:6706',
+            nameMatch: (name) => name.includes('Product Screens') || name.includes('Screens'),
+            newName: '05 · Product Screens (Airdata / Product Screens)',
+            reason: '4 màn hình nghiệp vụ hoàn chỉnh (Booking 1440 & 1024, Accounting 1440 & 1024) ráp từ design system components.',
+        },
+        {
+            group: 'Original — Page 1',
+            targetIndex: 5,
+            id: '0:1',
+            nameMatch: (name) => name.includes('Page 1') || name.includes('Baseline') || name.includes('Original'),
+            newName: '06 · Original — Page 1',
+            reason: 'Trang baseline nguyên bản kế thừa ban đầu (20 component sets, 198 variants). Giữ nguyên tuyệt đối 100% node IDs và vị trí toạ độ canvas.',
+        },
+        {
+            group: 'Archive',
+            targetIndex: 6,
+            id: '4016:847',
+            nameMatch: (name) => name.includes('Archive') || name.includes('Spike'),
+            newName: '07 · Archive / Scratch Spike',
+            reason: 'Lưu trữ các khung phác thảo, spike thử nghiệm ban đầu.',
+        },
+    ];
+    const mapping = [];
+    // 3. Rename and prepare mapping
+    for (const spec of targetSpecs) {
+        const page = root.children.find(p => p.id === spec.id) || root.children.find(p => spec.nameMatch(p.name));
+        if (!page) {
+            throw new Error(`Không tìm thấy trang ID ${spec.id} (${spec.group})`);
+        }
+        const origName = page.name;
+        page.name = spec.newName;
+        mapping.push({
+            targetIndex: spec.targetIndex,
+            id: page.id,
+            originalName: origName,
+            newName: spec.newName,
+            group: spec.group,
+            action: 'RENAME_AND_REORDER',
+            reason: spec.reason,
+        });
+    }
+    // 4. Reorder pages in root
+    for (let i = 0; i < targetSpecs.length; i++) {
+        const spec = targetSpecs[i];
+        const page = root.children.find(p => p.id === spec.id);
+        if (page) {
+            root.insertChild(i, page);
+        }
+    }
+    const afterPages = root.children.map((p, idx) => ({
+        index: idx,
+        id: p.id,
+        name: p.name,
+    }));
+    // 5. Verify baseline integrity
+    const baseline = await api.getNodeByIdAsync('0:1');
+    if (!baseline)
+        throw new Error('Mất trang baseline 0:1');
+    if (typeof baseline.loadAsync === 'function')
+        await baseline.loadAsync();
+    const bSets = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+    const bVariants = bSets.reduce((sum, s) => sum + s.children.length, 0);
+    // 6. Verify product screens integrity
+    const screensPage = (await api.getNodeByIdAsync('4131:6706') || root.children.find(p => p.name.includes('Product Screens')));
+    if (typeof screensPage?.loadAsync === 'function')
+        await screensPage.loadAsync();
+    let screenFrames = [];
+    try {
+        screenFrames = screensPage ? screensPage.findAllWithCriteria({ types: ['FRAME'] }).filter(f => f.parent?.id === screensPage.id) : [];
+    }
+    catch (_) {
+        screenFrames = [];
+    }
+    return {
+        passed: true,
+        action: 'ORGANIZE_PAGES',
+        timestamp: new Date().toISOString(),
+        targetFileKey: api.fileKey || 'MMpjP9AnveDuv43uqRxMsQ',
+        totalPages: root.children.length,
+        before: beforePages,
+        after: afterPages,
+        mapping,
+        baselineVerification: {
+            passed: bSets.length === 20 && bVariants === 198,
+            pageId: baseline.id,
+            pageName: baseline.name,
+            componentSetsCount: bSets.length,
+            variantsCount: bVariants,
+        },
+        productScreensVerification: {
+            passed: screenFrames.length === 4,
+            pageId: screensPage ? screensPage.id : '',
+            framesCount: screenFrames.length,
+            frameNames: screenFrames.map(f => f.name),
+        },
+    };
+}
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {
@@ -3380,7 +3520,6 @@ try {
     figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '' });
 }
 catch (_) { }
-const integratedPriorHandler = figma.ui.onmessage;
 figma.ui.onmessage = async (message, props) => {
     let currentStep = 'Khởi tạo quy trình';
     const jobId = message.jobId;
@@ -3512,6 +3651,32 @@ figma.ui.onmessage = async (message, props) => {
         });
         return;
     }
-    if (integratedPriorHandler)
-        await integratedPriorHandler(message, props);
+    if (message.type === 'ORGANIZE_PAGES') {
+        if (pilotBusy)
+            return;
+        pilotBusy = true;
+        try {
+            currentStep = 'Tổ chức và chuẩn hóa hệ thống Pages Airdata';
+            figma.ui.postMessage({ type: 'PROGRESS', action: 'ORGANIZE_PAGES', phase: currentStep + '...', jobId });
+            const orgResult = await organizeAirdataPages(figma);
+            figma.ui.postMessage({ type: 'RESULT', action: 'ORGANIZE_PAGES', ...orgResult, jobId });
+        }
+        catch (error) {
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'ORGANIZE_PAGES', message: String(error), jobId });
+        }
+        finally {
+            pilotBusy = false;
+        }
+        return;
+    }
+    // Hosted pilot actions (CHECK, APPLY, CONFIG)
+    if (['CHECK', 'APPLY', 'CONFIG'].includes(message.type || '')) {
+        await handleAirdataPilotMessage(message);
+        return;
+    }
+    // Hosted states actions (STATES, EXPAND, POLISH)
+    if (['STATES', 'EXPAND', 'POLISH'].includes(message.type || '')) {
+        await handleAirdataStatesMessage(message, props);
+        return;
+    }
 };
