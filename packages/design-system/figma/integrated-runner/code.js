@@ -6258,6 +6258,345 @@ async function buildAirdataStatesDocs(api, params = {}) {
         screenshots
     };
 }
+async function diagnoseAirdataStatesDocs(api) {
+    const tStart = Date.now();
+    const milestones = [];
+    const exportProbes = [];
+    let failingStep = undefined;
+    async function recordMilestone(step, fn) {
+        const mStart = Date.now();
+        const milestone = {
+            step,
+            startedAt: new Date(mStart).toISOString(),
+            durationMs: 0,
+            status: 'OK'
+        };
+        try {
+            const res = await fn();
+            milestone.durationMs = Date.now() - mStart;
+            milestone.status = 'OK';
+            milestone.detail = res;
+            milestones.push(milestone);
+            return res;
+        }
+        catch (err) {
+            milestone.durationMs = Date.now() - mStart;
+            milestone.status = 'ERROR';
+            milestone.error = String(err?.message || err);
+            milestone.stack = err?.stack ? String(err.stack) : undefined;
+            milestones.push(milestone);
+            if (!failingStep)
+                failingStep = `${step}: ${milestone.error}`;
+            return null;
+        }
+    }
+    const root = api.root;
+    const currentPage = api.currentPage ? { id: api.currentPage.id, name: api.currentPage.name } : { id: 'unknown', name: 'unknown' };
+    const pagesOverview = root ? root.children.map(p => ({ id: p.id, name: p.name, isLoaded: Boolean(p.isLoaded) })) : [];
+    // --- MILESTONE 1: PAGE LOADING ---
+    const page0 = root?.children.find(p => p.id === '0:1');
+    const pageCatalog = root?.children.find(p => p.id === '4085:11742');
+    const page02 = root?.children.find(p => p.id === '4034:84');
+    const page03 = root?.children.find(p => p.id === '4103:3162');
+    await recordMilestone('LOAD_PAGE_CATALOG (4085:11742)', async () => {
+        if (!pageCatalog)
+            throw new Error('Page Catalog not found in root.children');
+        const wasLoaded = Boolean(pageCatalog.isLoaded);
+        if (typeof pageCatalog.loadAsync === 'function')
+            await pageCatalog.loadAsync();
+        return { id: pageCatalog.id, name: pageCatalog.name, wasLoaded, isLoadedNow: Boolean(pageCatalog.isLoaded) };
+    });
+    await recordMilestone('LOAD_PAGE_02_COMPONENTS_CORE (4034:84)', async () => {
+        if (!page02)
+            throw new Error('Page 02 not found in root.children');
+        const wasLoaded = Boolean(page02.isLoaded);
+        if (typeof page02.loadAsync === 'function')
+            await page02.loadAsync();
+        return { id: page02.id, name: page02.name, wasLoaded, isLoadedNow: Boolean(page02.isLoaded) };
+    });
+    await recordMilestone('LOAD_PAGE_03_DATA_FORMS (4103:3162)', async () => {
+        if (!page03)
+            throw new Error('Page 03 not found in root.children');
+        const wasLoaded = Boolean(page03.isLoaded);
+        if (typeof page03.loadAsync === 'function')
+            await page03.loadAsync();
+        return { id: page03.id, name: page03.name, wasLoaded, isLoadedNow: Boolean(page03.isLoaded) };
+    });
+    await recordMilestone('LOAD_PAGE_0_BASELINE (0:1)', async () => {
+        if (!page0)
+            throw new Error('Page 0:1 not found in root.children');
+        const wasLoaded = Boolean(page0.isLoaded);
+        if (typeof page0.loadAsync === 'function')
+            await page0.loadAsync();
+        return { id: page0.id, name: page0.name, wasLoaded, isLoadedNow: Boolean(page0.isLoaded) };
+    });
+    // --- MILESTONE 2: FONT LOADING TEST ---
+    const fontsToTest = [
+        { family: 'Segoe UI', style: 'Regular' },
+        { family: 'Segoe UI', style: 'Semibold' },
+        { family: 'Segoe UI', style: 'Bold' }
+    ];
+    for (const f of fontsToTest) {
+        await recordMilestone(`LOAD_FONT (${f.family} ${f.style})`, async () => {
+            const p = api.loadFontAsync(f);
+            p.catch(() => { });
+            const to = new Promise((_, reject) => setTimeout(() => reject(new Error(`Timeout 3000ms loading font ${f.family} ${f.style}`)), 3000));
+            await Promise.race([p, to]);
+            return { font: f, loaded: true };
+        });
+    }
+    // --- MILESTONE 3: MASTER COMPONENTSET RESOLUTION ---
+    const masterSetId = '1:548';
+    let masterSetNode = null;
+    let masterVariantNodes = [];
+    await recordMilestone(`RESOLVE_MASTER_SET (${masterSetId})`, async () => {
+        const node = await api.getNodeByIdAsync(masterSetId);
+        if (!node)
+            throw new Error(`Node ${masterSetId} not found`);
+        if (node.type !== 'COMPONENT_SET')
+            throw new Error(`Node ${masterSetId} is not COMPONENT_SET (actual: ${node.type})`);
+        masterSetNode = node;
+        masterVariantNodes = masterSetNode.children.filter(c => c.type === 'COMPONENT');
+        return {
+            id: masterSetNode.id,
+            name: masterSetNode.name,
+            variantCount: masterVariantNodes.length,
+            variants: masterVariantNodes.map(v => ({ id: v.id, name: v.name }))
+        };
+    });
+    // --- MILESTONE 4: SECTION INSPECTION ---
+    const targetSectionId = '4176:11126';
+    let sectionFrame = null;
+    const sectionInspection = {
+        found: false,
+        nodeId: targetSectionId
+    };
+    await recordMilestone(`INSPECT_SECTION (${targetSectionId})`, async () => {
+        let node = (await api.getNodeByIdAsync(targetSectionId));
+        if (!node && page02) {
+            // Fallback: lookup inside page02 children
+            node = page02.children.find(c => c.name.startsWith('DocSection · Button') || c.id === targetSectionId) || null;
+        }
+        if (!node) {
+            sectionInspection.found = false;
+            return { found: false, detail: 'Node 4176:11126 not found on canvas or page 02' };
+        }
+        sectionFrame = node;
+        sectionInspection.found = true;
+        sectionInspection.nodeName = node.name;
+        sectionInspection.nodeType = node.type;
+        sectionInspection.pageId = node.parent ? node.parent.id : undefined;
+        sectionInspection.pageName = node.parent ? node.parent.name : undefined;
+        sectionInspection.x = node.x;
+        sectionInspection.y = node.y;
+        sectionInspection.width = node.width;
+        sectionInspection.height = node.height;
+        sectionInspection.layoutMode = node.layoutMode;
+        sectionInspection.pluginData = {
+            airdataManagedDocSection: node.getPluginData('airdataManagedDocSection'),
+            airdataDocSectionFamily: node.getPluginData('airdataDocSectionFamily')
+        };
+        // Direct children
+        const directChildren = ('children' in node && Array.isArray(node.children)) ? node.children.map(c => ({
+            id: c.id,
+            name: c.name,
+            type: c.type,
+            width: c.width,
+            height: c.height,
+            childrenCount: ('children' in c && Array.isArray(c.children)) ? c.children.length : 0
+        })) : [];
+        sectionInspection.directChildren = directChildren;
+        // Total subtree nodes
+        let totalNodes = 1;
+        if ('findAll' in node && typeof node.findAll === 'function') {
+            try {
+                totalNodes = node.findAll().length + 1;
+            }
+            catch (_) { }
+        }
+        sectionInspection.totalSubtreeNodes = totalNodes;
+        // Subtree instances inspection
+        const instanceList = [];
+        if ('findAll' in node && typeof node.findAll === 'function') {
+            try {
+                const instNodes = node.findAll((n) => n.type === 'INSTANCE');
+                for (const inst of instNodes) {
+                    let mainComp = null;
+                    try {
+                        if (typeof inst.getMainComponentAsync === 'function') {
+                            mainComp = await inst.getMainComponentAsync();
+                        }
+                        else {
+                            mainComp = inst.mainComponent;
+                        }
+                    }
+                    catch (_) { }
+                    let containerName = 'Root Subtree';
+                    let curr = inst.parent;
+                    while (curr && curr.id !== node.id) {
+                        if (curr.name === 'Default Specimen Container' || curr.name === 'Variant Matrix Container' || curr.name === 'Header Block' || curr.name.includes('Specimen') || curr.name.includes('Matrix')) {
+                            containerName = curr.name;
+                            break;
+                        }
+                        curr = curr.parent;
+                    }
+                    instanceList.push({
+                        id: inst.id,
+                        name: inst.name,
+                        containerName,
+                        mainComponentId: mainComp ? mainComp.id : null,
+                        mainComponentName: mainComp ? mainComp.name : null,
+                        mainComponentParentId: mainComp && mainComp.parent ? mainComp.parent.id : null,
+                        isLinkedToMasterSet: Boolean(mainComp && mainComp.parent && mainComp.parent.id === masterSetId)
+                    });
+                }
+            }
+            catch (_) { }
+        }
+        sectionInspection.instances = instanceList;
+        // Matrix coverage comparison (Requirement 5)
+        if (masterVariantNodes.length > 0) {
+            const masterVariantIds = masterVariantNodes.map(v => v.id);
+            const uniqueInstanceMainCompIds = Array.from(new Set(instanceList.map(i => i.mainComponentId).filter(Boolean)));
+            const matchedVariantIds = masterVariantIds.filter(id => uniqueInstanceMainCompIds.includes(id));
+            const missingVariantIds = masterVariantIds.filter(id => !uniqueInstanceMainCompIds.includes(id));
+            sectionInspection.matrixCoverage = {
+                masterSetId,
+                masterVariantsCount: masterVariantIds.length,
+                masterVariantIds,
+                uniqueInstanceMainCompIds,
+                matchedVariantIds,
+                missingVariantIds,
+                coverageRatio: `${matchedVariantIds.length}/${masterVariantIds.length} (${Math.round((matchedVariantIds.length / masterVariantIds.length) * 100)}%)`,
+                isFullCoverage: matchedVariantIds.length === masterVariantIds.length
+            };
+        }
+        return {
+            sectionId: node.id,
+            dimensions: `${node.width}x${node.height}`,
+            directChildrenCount: directChildren.length,
+            directChildrenNames: directChildren.map(c => c.name),
+            instancesCount: instanceList.length,
+            coverage: sectionInspection.matrixCoverage?.coverageRatio
+        };
+    });
+    // --- MILESTONE 5: READ-ONLY EXPORT PROBES ---
+    if (sectionFrame) {
+        // Probe A: Direct Child 0 (e.g. Header Block) at scale 1.0
+        const headerBlock = (sectionFrame.children && sectionFrame.children[0]);
+        if (headerBlock) {
+            await recordMilestone(`EXPORT_PROBE_A (Small block: ${headerBlock.name})`, async () => {
+                const t0 = Date.now();
+                const expP = headerBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                expP.catch(() => { });
+                const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 10000));
+                const bytes = await Promise.race([expP, timeoutP]);
+                const dur = Date.now() - t0;
+                const success = Boolean(bytes && bytes.length > 0);
+                exportProbes.push({
+                    target: headerBlock.name,
+                    nodeId: headerBlock.id,
+                    width: headerBlock.width,
+                    height: headerBlock.height,
+                    scale: 1.0,
+                    durationMs: dur,
+                    success,
+                    bytesLength: bytes ? bytes.length : 0,
+                    error: success ? undefined : `exportAsync timed out after ${dur}ms`
+                });
+                if (!success)
+                    throw new Error(`Small block exportAsync timed out after ${dur}ms`);
+                return { target: headerBlock.name, durationMs: dur, bytesLength: bytes ? bytes.length : 0 };
+            });
+        }
+        // Probe B: Default Specimen Container (if present)
+        const specimenBlock = sectionFrame.children?.find(c => c.name.includes('Specimen') || c.name === 'Default Specimen Container');
+        if (specimenBlock) {
+            await recordMilestone(`EXPORT_PROBE_B (Specimen: ${specimenBlock.name})`, async () => {
+                const t0 = Date.now();
+                const expP = specimenBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                expP.catch(() => { });
+                const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 10000));
+                const bytes = await Promise.race([expP, timeoutP]);
+                const dur = Date.now() - t0;
+                const success = Boolean(bytes && bytes.length > 0);
+                exportProbes.push({
+                    target: specimenBlock.name,
+                    nodeId: specimenBlock.id,
+                    width: specimenBlock.width,
+                    height: specimenBlock.height,
+                    scale: 1.0,
+                    durationMs: dur,
+                    success,
+                    bytesLength: bytes ? bytes.length : 0,
+                    error: success ? undefined : `exportAsync timed out after ${dur}ms`
+                });
+                if (!success)
+                    throw new Error(`Specimen exportAsync timed out after ${dur}ms`);
+                return { target: specimenBlock.name, durationMs: dur, bytesLength: bytes ? bytes.length : 0 };
+            });
+        }
+        // Probe C: Entire section at scale 1.0
+        await recordMilestone(`EXPORT_PROBE_C (Full section: ${sectionFrame.name} at scale 1.0)`, async () => {
+            const t0 = Date.now();
+            const expP = sectionFrame.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+            expP.catch(() => { });
+            const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 10000));
+            const bytes = await Promise.race([expP, timeoutP]);
+            const dur = Date.now() - t0;
+            const success = Boolean(bytes && bytes.length > 0);
+            exportProbes.push({
+                target: sectionFrame.name,
+                nodeId: sectionFrame.id,
+                width: sectionFrame.width,
+                height: sectionFrame.height,
+                scale: 1.0,
+                durationMs: dur,
+                success,
+                bytesLength: bytes ? bytes.length : 0,
+                error: success ? undefined : `exportAsync timed out after ${dur}ms`
+            });
+            if (!success)
+                throw new Error(`Full section exportAsync timed out after ${dur}ms`);
+            return { target: sectionFrame.name, durationMs: dur, bytesLength: bytes ? bytes.length : 0 };
+        });
+    }
+    // --- SUMMARY SYNTHESIS ---
+    const isSectionComplete = Boolean(sectionInspection.found &&
+        sectionInspection.matrixCoverage &&
+        sectionInspection.matrixCoverage.isFullCoverage &&
+        (sectionInspection.instances?.length || 0) >= (masterVariantNodes.length || 15));
+    let missingDesc = '';
+    if (!sectionInspection.found) {
+        missingDesc = 'Section 4176:11126 không tồn tại trên canvas';
+    }
+    else if (!isSectionComplete) {
+        const directNames = sectionInspection.directChildren?.map(c => c.name).join(', ') || 'không có';
+        const cov = sectionInspection.matrixCoverage?.coverageRatio || '0/15';
+        missingDesc = `Section hiện chỉ có ${sectionInspection.directChildren?.length || 0} node con trực tiếp [${directNames}], kích thước ${sectionInspection.width}x${sectionInspection.height}. Coverage variants: ${cov}.`;
+    }
+    return {
+        action: 'DIAGNOSE_STATES_DOCS',
+        codeBuild: '20261110.1745-r24-diagnostics-v1',
+        timestamp: new Date().toISOString(),
+        docName: root ? root.name : '',
+        targetFileKey: 'MMpjP9AnveDuv43uqRxMsQ',
+        currentPage,
+        pagesOverview,
+        milestones,
+        sectionInspection,
+        exportProbes,
+        failingStep,
+        summary: {
+            sectionExists: sectionInspection.found,
+            hasManagementMetadata: Boolean(sectionInspection.pluginData?.airdataManagedDocSection === 'v1'),
+            isContentComplete: isSectionComplete,
+            missingContentDescription: missingDesc || undefined,
+            variantsCoverage: sectionInspection.matrixCoverage?.coverageRatio || '0/15',
+            failingApiCall: failingStep
+        }
+    };
+}
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {
@@ -6331,7 +6670,7 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
 }
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1730-r23-states-docs-v7' });
+    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1745-r24-diagnostics-v1' });
 }
 catch (_) { }
 figma.ui.onmessage = async (message, props) => {
@@ -6507,7 +6846,7 @@ figma.ui.onmessage = async (message, props) => {
                 action: 'CHECK_STATUS',
                 jobId,
                 status: 'OK',
-                codeBuild: '20261110.1730-r23-states-docs-v7',
+                codeBuild: '20261110.1745-r24-diagnostics-v1',
                 docName: figma.root ? figma.root.name : '',
                 currentPage: figma.currentPage ? figma.currentPage.name : '',
                 fileKey: figma.fileKey || null,
@@ -6571,10 +6910,28 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Xây dựng tài liệu trực quan States & Variants';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
             const statesDocResult = await buildAirdataStatesDocs(figma, message.params || {});
-            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1730-r23-states-docs-v7', ...statesDocResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', ...statesDocResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1730-r23-states-docs-v7', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', message: String(error), jobId });
+        }
+        finally {
+            pilotBusy = false;
+        }
+        return;
+    }
+    if (message.type === 'DIAGNOSE_STATES_DOCS') {
+        if (pilotBusy)
+            return;
+        pilotBusy = true;
+        try {
+            currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
+            figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
+            const diagResult = await diagnoseAirdataStatesDocs(figma);
+            figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', ...diagResult, jobId });
+        }
+        catch (error) {
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;

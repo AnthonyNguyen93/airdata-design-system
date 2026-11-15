@@ -1,10 +1,11 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794768558245-88e39a93",
+  "jobId": "job-1794771371135-5ad05df6",
   "status": "OK",
+  "codeBuild": "20261110.1730-r23-states-docs-v7",
   "docName": "Airdata DS — 06B.2C Spike Test",
-  "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
+  "currentPage": "01 · Bắt đầu / Hướng dẫn & Catalog",
   "fileKey": null,
   "verificationScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
   "pages": [
@@ -44,23 +45,5 @@
       "name": "07 · Archive / Scratch Spike"
     }
   ],
-  "existingDocSections": [
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4176:11126",
-      "nodeName": "DocSection · Button",
-      "x": 5200,
-      "y": 120,
-      "width": 1280,
-      "height": 154,
-      "childrenCount": 1,
-      "directChildren": [
-        "Header Block"
-      ],
-      "instancesCount": 0,
-      "isManaged": false,
-      "managedFamily": ""
-    }
-  ]
+  "existingDocSections": []
 }

@@ -55,6 +55,7 @@ const auditExpTs = fs.readFileSync(path.join(screensDir, 'audit-expansion.ts'), 
 const organizePagesTs = fs.readFileSync(path.join(screensDir, 'organize-pages.ts'), 'utf8');
 const catalog42Ts = fs.readFileSync(path.join(screensDir, 'build-catalog-42.ts'), 'utf8');
 const statesDocsTs = fs.readFileSync(path.join(screensDir, 'build-states-docs.ts'), 'utf8');
+const diagnoseDocsTs = fs.readFileSync(path.join(screensDir, 'diagnose-states-docs.ts'), 'utf8');
 
 // 4. Unified orchestration handler
 const unifiedHandler = `
@@ -141,7 +142,7 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
 
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1730-r23-states-docs-v7' });
+  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1745-r24-diagnostics-v1' });
 } catch (_) {}
 
 figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: string]: any }, props: OnMessageProperties) => {
@@ -305,7 +306,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
         action: 'CHECK_STATUS',
         jobId,
         status: 'OK',
-        codeBuild: '20261110.1730-r23-states-docs-v7',
+        codeBuild: '20261110.1745-r24-diagnostics-v1',
         docName: figma.root ? figma.root.name : '',
         currentPage: figma.currentPage ? figma.currentPage.name : '',
         fileKey: figma.fileKey || null,
@@ -364,9 +365,25 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       currentStep = 'Xây dựng tài liệu trực quan States & Variants';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
       const statesDocResult = await buildAirdataStatesDocs(figma, (message as any).params || {});
-      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1730-r23-states-docs-v7', ...statesDocResult, jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', ...statesDocResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1730-r23-states-docs-v7', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', message: String(error), jobId });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  if (message.type === 'DIAGNOSE_STATES_DOCS') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
+      const diagResult = await diagnoseAirdataStatesDocs(figma);
+      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', ...diagResult, jobId });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -387,7 +404,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
 };
 `;
 
-const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + catalog42Ts + '\n' + statesDocsTs + '\n' + unifiedHandler;
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + catalog42Ts + '\n' + statesDocsTs + '\n' + diagnoseDocsTs + '\n' + unifiedHandler;
 
 console.log('Transpiling integrated runner with TypeScript 5.6.2...');
 const compiled = ts.transpileModule(fullTs, {
@@ -426,7 +443,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1730-r23-states-docs-v7';
+const BUILD_CODE = '20261110.1745-r24-diagnostics-v1';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -910,6 +927,17 @@ const uiHtml = `<!doctype html>
           '- Pagination highlight: ' + (r.catalogPaginationHighlighted ? 'Đã kích hoạt' : 'Không') + '\\n' +
           '- Screenshots: ' + (r.screenshots ? r.screenshots.length : 0);
         reportBridgeResult(r, false, isPartial ? 'PARTIAL' : 'COMPLETED');
+        return;
+      }
+
+      if (r.action === 'DIAGNOSE_STATES_DOCS') {
+        status.textContent = 'BÁO CÁO CHẨN ĐOÁN STATES & VARIANTS DOCS:\\n' +
+          '- Section tồn tại: ' + (r.summary?.sectionExists ? 'CÓ' : 'KHÔNG') + '\\n' +
+          '- Quản lý metadata: ' + (r.summary?.hasManagementMetadata ? 'HỢP LỆ' : 'KHÔNG') + '\\n' +
+          '- Nội dung đầy đủ: ' + (r.summary?.isContentComplete ? 'ĐẦY ĐỦ' : 'CHƯA ĐẦY ĐỦ') + '\\n' +
+          '- Variants coverage: ' + (r.summary?.variantsCoverage || 'N/A') + '\\n' +
+          '- Bước lỗi / timeout: ' + (r.summary?.failingApiCall || 'Không có');
+        reportBridgeResult(r, false, 'COMPLETED');
         return;
       }
 

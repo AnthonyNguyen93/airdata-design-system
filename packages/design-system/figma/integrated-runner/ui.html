@@ -133,14 +133,14 @@
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
     <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
-    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1730-r23-states-docs-v7</span>
+    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1745-r24-diagnostics-v1</span>
   </div>
 
   <!-- Real-time Diagnostic HUD -->
   <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Consolas,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #1e293b; padding-bottom:4px;">
       <span style="font-weight:700; color:#38bdf8;">CHẨN ĐOÁN BRIDGE & MẠNG</span>
-      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1730-r23-states-docs-v7</span>
+      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1745-r24-diagnostics-v1</span>
     </div>
     <div style="margin-bottom:6px;">
       <div><span style="color:#64748b;">Bridge URL: </span><span id="diagTarget" style="color:#e2e8f0; font-weight:600;">http://localhost:3846</span></div>
@@ -169,7 +169,7 @@
 
   <script>
     const BRIDGE_BASE = 'http://localhost:3846';
-    const PLUGIN_BUILD = '20261110.1730-r23-states-docs-v7';
+    const PLUGIN_BUILD = '20261110.1745-r24-diagnostics-v1';
 
     function updateDiag(stepNum, stepTitle, detail, state) {
       const stepEl = document.getElementById('diagStep');
@@ -481,6 +481,17 @@
           '- Pagination highlight: ' + (r.catalogPaginationHighlighted ? 'Đã kích hoạt' : 'Không') + '\n' +
           '- Screenshots: ' + (r.screenshots ? r.screenshots.length : 0);
         reportBridgeResult(r, false, isPartial ? 'PARTIAL' : 'COMPLETED');
+        return;
+      }
+
+      if (r.action === 'DIAGNOSE_STATES_DOCS') {
+        status.textContent = 'BÁO CÁO CHẨN ĐOÁN STATES & VARIANTS DOCS:\n' +
+          '- Section tồn tại: ' + (r.summary?.sectionExists ? 'CÓ' : 'KHÔNG') + '\n' +
+          '- Quản lý metadata: ' + (r.summary?.hasManagementMetadata ? 'HỢP LỆ' : 'KHÔNG') + '\n' +
+          '- Nội dung đầy đủ: ' + (r.summary?.isContentComplete ? 'ĐẦY ĐỦ' : 'CHƯA ĐẦY ĐỦ') + '\n' +
+          '- Variants coverage: ' + (r.summary?.variantsCoverage || 'N/A') + '\n' +
+          '- Bước lỗi / timeout: ' + (r.summary?.failingApiCall || 'Không có');
+        reportBridgeResult(r, false, 'COMPLETED');
         return;
       }
 
