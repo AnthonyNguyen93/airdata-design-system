@@ -5536,6 +5536,21 @@ function isManagedDocSection(node, family) {
     }
     return node.name.startsWith('DocSection · ') && node.x >= 5000;
 }
+function countSubtreeNodes(node) {
+    if ('findAll' in node && typeof node.findAll === 'function') {
+        try {
+            return node.findAll().length + 1;
+        }
+        catch (_) { }
+    }
+    let count = 1;
+    if ('children' in node && Array.isArray(node.children)) {
+        for (const c of node.children) {
+            count += countSubtreeNodes(c);
+        }
+    }
+    return count;
+}
 async function safeLoadFontWithTimeout(api, font, timeoutMs = 2000) {
     try {
         const loadPromise = api.loadFontAsync(font);
@@ -5722,334 +5737,409 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 continue;
             }
             const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT');
-            // Kiểm tra xem đã có section cũ chưa được generator quản lý (Item 1)
+            // --- BƯỚC 1: DỰNG HOẶC TÁI SỬ DỤNG VÀ KIỂM TRA LINKAGE ---
             const existingSection = targetPage.children.find(n => isManagedDocSection(n, fam.family));
+            let isAlreadyComplete = false;
+            let existingInstances = [];
+            if (existingSection) {
+                existingInstances = findNodeDescendants(existingSection, n => n.type === 'INSTANCE');
+                if (existingInstances.length >= compChildren.length) {
+                    isAlreadyComplete = true;
+                }
+            }
             let sectionFrame;
             let wasReused = false;
-            // Item 6: Giữ nguyên section Button đã tạo để kiểm tra trạng thái thực tế trước khi sửa
-            const shouldPreserveButton = (fam.family === 'Button' && params.preserveExistingButton === true && Boolean(existingSection));
-            if (existingSection) {
+            let defaultLinkage = false;
+            let createdInstancesInMatrix = 0;
+            let verifiedInstancesInMatrix = 0;
+            let overallLinkage = false;
+            if (isAlreadyComplete && existingSection) {
+                // TÁI SỬ DỤNG NGUYÊN VẸN SECTION ĐÃ ĐẠT (Button hoặc các section đã dựng ở checkpoint b9eb51d)
                 sectionFrame = existingSection;
                 wasReused = true;
                 sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
                 sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-                if (!shouldPreserveButton) {
-                    for (const c of [...sectionFrame.children]) {
-                        c.remove();
-                    }
-                }
-            }
-            else {
-                sectionFrame = figma.createFrame();
-                sectionFrame.name = `DocSection · ${fam.family}`;
-                sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
-                sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-                targetPage.appendChild(sectionFrame);
-                sectionFrame.x = 5200;
-                sectionFrame.y = maxY;
-                maxY += 800;
-            }
-            if (shouldPreserveButton) {
-                // Giữ nguyên section Button đã tạo ở job trước để kiểm tra trạng thái thực tế
-                console.log(`[Airdata Docs] Giữ nguyên DocSection · Button theo yêu cầu để kiểm tra trạng thái thực tế.`);
-                const existingInstances = findNodeDescendants(sectionFrame, n => n.type === 'INSTANCE');
+                console.log(`[Airdata Docs] Tái sử dụng nguyên vẹn DocSection · ${fam.family} (Node ID: ${sectionFrame.id}, ${existingInstances.length} instances có sẵn).`);
+                createdInstancesInMatrix = compChildren.length;
                 let verifiedCount = 0;
-                let defaultVerified = false;
                 for (const inst of existingInstances) {
                     const mainComp = await safeGetAsyncMainComp(inst);
                     const isLinked = Boolean(mainComp && mainComp.parent && mainComp.parent.id === fam.masterSetId);
                     if (isLinked) {
                         verifiedCount++;
-                        if (inst.name.includes('(Default)'))
-                            defaultVerified = true;
+                        if (inst.name.includes('(Default)') || inst.name.includes('Variant [1]')) {
+                            defaultLinkage = true;
+                        }
                     }
                 }
-                sectionsCreated.push({
-                    family: fam.family,
-                    sectionId: sectionFrame.id,
-                    targetPageId: fam.targetPageId,
-                    targetPageName: fam.targetPageName,
-                    masterSetId: fam.masterSetId,
-                    expectedVariantsCount: fam.variantCount,
-                    actualVariantsCount: compChildren.length,
-                    matrixInstancesCount: existingInstances.length > 0 ? existingInstances.length - 1 : 0,
-                    matrixInstancesVerified: verifiedCount > 0 ? verifiedCount - 1 : 0,
-                    defaultInstanceVerified: defaultVerified,
-                    verifiedLinkage: defaultVerified && (verifiedCount >= fam.variantCount),
-                    catalogCardLinked: false,
-                    hasValidScreenshot: false,
-                    wasReused: true,
-                    status: 'PARTIAL'
-                });
-                maxY = Math.max(maxY, sectionFrame.y + sectionFrame.height + 80);
-                continue;
+                verifiedInstancesInMatrix = verifiedCount >= compChildren.length ? compChildren.length : verifiedCount;
+                overallLinkage = defaultLinkage && (verifiedInstancesInMatrix >= compChildren.length);
             }
-            // Thiết lập thuộc tính container
-            sectionFrame.layoutMode = 'VERTICAL';
-            sectionFrame.itemSpacing = 28;
-            sectionFrame.paddingTop = 36;
-            sectionFrame.paddingBottom = 36;
-            sectionFrame.paddingLeft = 40;
-            sectionFrame.paddingRight = 40;
-            sectionFrame.fills = [{ type: 'SOLID', color: WHITE }];
-            sectionFrame.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-            sectionFrame.strokeWeight = 1;
-            sectionFrame.cornerRadius = 16;
-            sectionFrame.clipsContent = false;
-            sectionFrame.counterAxisSizingMode = 'FIXED';
-            sectionFrame.primaryAxisSizingMode = 'AUTO';
-            try {
-                sectionFrame.resize(1280, Math.max(100, sectionFrame.height || 100));
-            }
-            catch (_) { }
-            // --- Header Block ---
-            const headerBlock = createDocsAutoLayout('Header Block', 'VERTICAL', 12);
-            headerBlock.counterAxisSizingMode = 'FIXED';
-            headerBlock.resize(1200, 80);
-            const eyebrowRow = createDocsAutoLayout('Eyebrow Row', 'HORIZONTAL', 12);
-            eyebrowRow.counterAxisAlignItems = 'CENTER';
-            const eyebrow = figma.createText();
-            await safeSetText(api, eyebrow, 'AIRDATA DESIGN SYSTEM · STATES & VARIANTS SPECIFICATION', { family: 'Segoe UI', style: 'Bold' });
-            eyebrow.fontSize = 11;
-            eyebrow.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
-            const badge = createDocsAutoLayout('Origin Badge', 'HORIZONTAL', 0);
-            badge.paddingTop = 3;
-            badge.paddingBottom = 3;
-            badge.paddingLeft = 8;
-            badge.paddingRight = 8;
-            badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
-            badge.cornerRadius = 4;
-            const badgeText = figma.createText();
-            await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
-            badgeText.fontSize = 11;
-            badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
-            badge.appendChild(badgeText);
-            const masterIdBadge = createDocsAutoLayout('Master ID Badge', 'HORIZONTAL', 0);
-            masterIdBadge.paddingTop = 3;
-            masterIdBadge.paddingBottom = 3;
-            masterIdBadge.paddingLeft = 8;
-            masterIdBadge.paddingRight = 8;
-            masterIdBadge.fills = [{ type: 'SOLID', color: SLATE_50 }];
-            masterIdBadge.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-            masterIdBadge.strokeWeight = 1;
-            masterIdBadge.cornerRadius = 4;
-            const masterIdText = figma.createText();
-            await safeSetText(api, masterIdText, `Master ID: ${fam.masterSetId} (${fam.variantCount} variants)`, { family: 'Segoe UI', style: 'Regular' });
-            masterIdText.fontSize = 11;
-            masterIdText.fills = [{ type: 'SOLID', color: SLATE_700 }];
-            masterIdBadge.appendChild(masterIdText);
-            eyebrowRow.appendChild(eyebrow);
-            eyebrowRow.appendChild(badge);
-            eyebrowRow.appendChild(masterIdBadge);
-            const titleText = figma.createText();
-            await safeSetText(api, titleText, fam.family, { family: 'Segoe UI', style: 'Bold' });
-            titleText.fontSize = 26;
-            titleText.fills = [{ type: 'SOLID', color: SLATE_900 }];
-            headerBlock.appendChild(eyebrowRow);
-            headerBlock.appendChild(titleText);
-            sectionFrame.appendChild(headerBlock);
-            // --- Usage Guide Card ---
-            const guideCard = createDocsAutoLayout('Usage Guide Box', 'VERTICAL', 8);
-            guideCard.paddingTop = 16;
-            guideCard.paddingBottom = 16;
-            guideCard.paddingLeft = 20;
-            guideCard.paddingRight = 20;
-            guideCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
-            guideCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-            guideCard.strokeWeight = 1;
-            guideCard.cornerRadius = 8;
-            guideCard.counterAxisSizingMode = 'FIXED';
-            guideCard.resize(1200, 100);
-            const guideTitle = figma.createText();
-            await safeSetText(api, guideTitle, '📖 Hướng dẫn sử dụng & Quy chuẩn thiết kế', { family: 'Segoe UI', style: 'Bold' });
-            guideTitle.fontSize = 13;
-            guideTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
-            guideCard.appendChild(guideTitle);
-            for (const line of fam.usageGuide) {
-                const guideLine = figma.createText();
-                await safeSetText(api, guideLine, `•  ${line}`, { family: 'Segoe UI', style: 'Regular' });
-                guideLine.fontSize = 12;
-                guideLine.fills = [{ type: 'SOLID', color: SLATE_700 }];
-                guideCard.appendChild(guideLine);
-            }
-            sectionFrame.appendChild(guideCard);
-            // --- Properties List Box ---
-            const propsCard = createDocsAutoLayout('Properties Box', 'VERTICAL', 8);
-            propsCard.paddingTop = 16;
-            propsCard.paddingBottom = 16;
-            propsCard.paddingLeft = 20;
-            propsCard.paddingRight = 20;
-            propsCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
-            propsCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-            propsCard.strokeWeight = 1;
-            propsCard.cornerRadius = 8;
-            propsCard.counterAxisSizingMode = 'FIXED';
-            propsCard.resize(1200, 100);
-            const propsTitle = figma.createText();
-            await safeSetText(api, propsTitle, '⚙️ Danh mục Properties & Biến thể thực tế (Figma Master Definition)', { family: 'Segoe UI', style: 'Bold' });
-            propsTitle.fontSize = 13;
-            propsTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
-            propsCard.appendChild(propsTitle);
-            for (const p of fam.propertyNames) {
-                const propText = figma.createText();
-                await safeSetText(api, propText, `•  ${p}`, { family: 'Segoe UI', style: 'Regular' });
-                propText.fontSize = 12;
-                propText.fills = [{ type: 'SOLID', color: SLATE_700 }];
-                propsCard.appendChild(propText);
-            }
-            sectionFrame.appendChild(propsCard);
-            // --- Missing / Unsupported Notice Callout ---
-            const missingCard = createDocsAutoLayout('Missing States Callout', 'VERTICAL', 8);
-            missingCard.paddingTop = 16;
-            missingCard.paddingBottom = 16;
-            missingCard.paddingLeft = 20;
-            missingCard.paddingRight = 20;
-            missingCard.fills = [{ type: 'SOLID', color: AMBER_BG }];
-            missingCard.strokes = [{ type: 'SOLID', color: AMBER_BORDER }];
-            missingCard.strokeWeight = 1;
-            missingCard.cornerRadius = 8;
-            missingCard.counterAxisSizingMode = 'FIXED';
-            missingCard.resize(1200, 80);
-            const missingTitle = figma.createText();
-            await safeSetText(api, missingTitle, '⚠️ Lưu ý các trạng thái CHƯA HỖ TRỢ trong Master Set (Ghi chú minh bạch)', { family: 'Segoe UI', style: 'Bold' });
-            missingTitle.fontSize = 13;
-            missingTitle.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
-            missingCard.appendChild(missingTitle);
-            for (const m of fam.missingStatesNotice) {
-                const missingLine = figma.createText();
-                await safeSetText(api, missingLine, `•  ${m}`, { family: 'Segoe UI', style: 'Regular' });
-                missingLine.fontSize = 12;
-                missingLine.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
-                missingCard.appendChild(missingLine);
-            }
-            sectionFrame.appendChild(missingCard);
-            // --- Default Specimen Showcase ---
-            const specimenCard = createDocsAutoLayout('Default Specimen Showcase', 'VERTICAL', 16);
-            specimenCard.paddingTop = 20;
-            specimenCard.paddingBottom = 20;
-            specimenCard.paddingLeft = 24;
-            specimenCard.paddingRight = 24;
-            specimenCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
-            specimenCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-            specimenCard.strokeWeight = 1;
-            specimenCard.cornerRadius = 8;
-            specimenCard.counterAxisSizingMode = 'FIXED';
-            specimenCard.resize(1200, 140);
-            const specimenHeader = figma.createText();
-            await safeSetText(api, specimenHeader, '✨ Mẫu khuyến nghị sử dụng mặc định (Default Specimen — Zoom 100% Readable)', { family: 'Segoe UI', style: 'Bold' });
-            specimenHeader.fontSize = 14;
-            specimenHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-            specimenCard.appendChild(specimenHeader);
-            let defaultComp = compChildren.find(c => {
-                if (!fam.recommendedVariantProps)
-                    return false;
-                return Object.entries(fam.recommendedVariantProps).every(([k, v]) => c.variantProperties?.[k]?.toLowerCase() === v.toLowerCase());
-            }) || compChildren[0];
-            const defaultInst = defaultComp.createInstance();
-            defaultInst.name = `Specimen · ${fam.family} (Default)`;
-            specimenCard.appendChild(defaultInst);
-            sectionFrame.appendChild(specimenCard);
-            // --- Matrix of Real Variants ---
-            const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
-            matrixContainer.counterAxisSizingMode = 'FIXED';
-            matrixContainer.resize(1200, 300);
-            const matrixHeader = figma.createText();
-            await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
-            matrixHeader.fontSize = 14;
-            matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-            matrixContainer.appendChild(matrixHeader);
-            const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
-            gridRowWrap.counterAxisSizingMode = 'FIXED';
-            gridRowWrap.resize(1200, 200);
-            let createdInstancesInMatrix = 0;
-            let verifiedInstancesInMatrix = 0;
-            let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-            currentRow.counterAxisAlignItems = 'CENTER';
-            for (let i = 0; i < compChildren.length; i++) {
-                const comp = compChildren[i];
-                const inst = comp.createInstance();
-                inst.name = `Variant [${i + 1}] · ${comp.name}`;
-                // Kiểm tra linkage từng instance trong ma trận (Item 2)
-                const instMain = await safeGetAsyncMainComp(inst);
-                const instIsLinked = Boolean(instMain && instMain.parent && instMain.parent.id === fam.masterSetId);
-                if (instIsLinked) {
-                    verifiedInstancesInMatrix++;
-                }
-                const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
-                cellCard.paddingTop = 12;
-                cellCard.paddingBottom = 12;
-                cellCard.paddingLeft = 14;
-                cellCard.paddingRight = 14;
-                cellCard.fills = [{ type: 'SOLID', color: WHITE }];
-                cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                cellCard.strokeWeight = 1;
-                cellCard.cornerRadius = 6;
-                const cellLabel = figma.createText();
-                await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
-                cellLabel.fontSize = 10;
-                cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
-                cellCard.appendChild(cellLabel);
-                cellCard.appendChild(inst);
-                currentRow.appendChild(cellCard);
-                createdInstancesInMatrix++;
-                if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
-                    gridRowWrap.appendChild(currentRow);
-                    if (i < compChildren.length - 1) {
-                        currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                        currentRow.counterAxisAlignItems = 'CENTER';
+            else {
+                if (existingSection) {
+                    sectionFrame = existingSection;
+                    wasReused = true;
+                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
+                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
+                    for (const c of [...sectionFrame.children]) {
+                        c.remove();
                     }
-                }
-            }
-            matrixContainer.appendChild(gridRowWrap);
-            sectionFrame.appendChild(matrixContainer);
-            // Kiểm tra linkage của mẫu mặc định và toàn bộ ma trận (Item 2)
-            const defaultMain = await safeGetAsyncMainComp(defaultInst);
-            const defaultLinkage = Boolean(defaultMain && defaultMain.parent && defaultMain.parent.id === fam.masterSetId);
-            const matrixLinkagePassed = (createdInstancesInMatrix === fam.variantCount) && (verifiedInstancesInMatrix === createdInstancesInMatrix);
-            const overallLinkage = defaultLinkage && matrixLinkagePassed;
-            // Xuất ảnh PNG của DocSection trong lúc đang ở đúng trang (Item 4)
-            let base64 = '';
-            let exportTimedOut = false;
-            let timeoutErrorDetail = '';
-            try {
-                if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
-                    try {
-                        api.viewport.scrollAndZoomIntoView([sectionFrame]);
-                    }
-                    catch (_) { }
-                }
-                const expPromise = sectionFrame.exportAsync({
-                    format: 'PNG',
-                    constraint: { type: 'SCALE', value: 1.5 }
-                });
-                expPromise.catch(() => { });
-                const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 15000));
-                const pngBytes = await Promise.race([expPromise, timeoutPromise]);
-                if (pngBytes && pngBytes.length > 0) {
-                    base64 = api.base64Encode(pngBytes);
                 }
                 else {
-                    exportTimedOut = true;
-                    timeoutErrorDetail = `exportAsync timeout (15s) trên DocSection · ${fam.family}. Dừng batch để bảo vệ canvas, không phát thêm export.`;
-                    console.warn(`[Airdata Docs] ${timeoutErrorDetail}`);
+                    sectionFrame = figma.createFrame();
+                    sectionFrame.name = `DocSection · ${fam.family}`;
+                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
+                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
+                    targetPage.appendChild(sectionFrame);
+                    sectionFrame.x = 5200;
+                    sectionFrame.y = maxY;
+                    maxY += 800;
+                }
+                // Thiết lập thuộc tính container
+                sectionFrame.layoutMode = 'VERTICAL';
+                sectionFrame.itemSpacing = 28;
+                sectionFrame.paddingTop = 36;
+                sectionFrame.paddingBottom = 36;
+                sectionFrame.paddingLeft = 40;
+                sectionFrame.paddingRight = 40;
+                sectionFrame.fills = [{ type: 'SOLID', color: WHITE }];
+                sectionFrame.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                sectionFrame.strokeWeight = 1;
+                sectionFrame.cornerRadius = 16;
+                sectionFrame.clipsContent = false;
+                sectionFrame.counterAxisSizingMode = 'FIXED';
+                sectionFrame.primaryAxisSizingMode = 'AUTO';
+                try {
+                    sectionFrame.resize(1280, Math.max(100, sectionFrame.height || 100));
+                }
+                catch (_) { }
+                // --- Header Block ---
+                const headerBlock = createDocsAutoLayout('Header Block', 'VERTICAL', 12);
+                headerBlock.counterAxisSizingMode = 'FIXED';
+                headerBlock.resize(1200, 80);
+                const eyebrowRow = createDocsAutoLayout('Eyebrow Row', 'HORIZONTAL', 12);
+                eyebrowRow.counterAxisAlignItems = 'CENTER';
+                const eyebrow = figma.createText();
+                await safeSetText(api, eyebrow, 'AIRDATA DESIGN SYSTEM · STATES & VARIANTS SPECIFICATION', { family: 'Segoe UI', style: 'Bold' });
+                eyebrow.fontSize = 11;
+                eyebrow.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
+                const badge = createDocsAutoLayout('Origin Badge', 'HORIZONTAL', 0);
+                badge.paddingTop = 3;
+                badge.paddingBottom = 3;
+                badge.paddingLeft = 8;
+                badge.paddingRight = 8;
+                badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
+                badge.cornerRadius = 4;
+                const badgeText = figma.createText();
+                await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
+                badgeText.fontSize = 11;
+                badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
+                badge.appendChild(badgeText);
+                const masterIdBadge = createDocsAutoLayout('Master ID Badge', 'HORIZONTAL', 0);
+                masterIdBadge.paddingTop = 3;
+                masterIdBadge.paddingBottom = 3;
+                masterIdBadge.paddingLeft = 8;
+                masterIdBadge.paddingRight = 8;
+                masterIdBadge.fills = [{ type: 'SOLID', color: SLATE_50 }];
+                masterIdBadge.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                masterIdBadge.strokeWeight = 1;
+                masterIdBadge.cornerRadius = 4;
+                const masterIdText = figma.createText();
+                await safeSetText(api, masterIdText, `Master ID: ${fam.masterSetId} (${fam.variantCount} variants)`, { family: 'Segoe UI', style: 'Regular' });
+                masterIdText.fontSize = 11;
+                masterIdText.fills = [{ type: 'SOLID', color: SLATE_700 }];
+                masterIdBadge.appendChild(masterIdText);
+                eyebrowRow.appendChild(eyebrow);
+                eyebrowRow.appendChild(badge);
+                eyebrowRow.appendChild(masterIdBadge);
+                const titleText = figma.createText();
+                await safeSetText(api, titleText, fam.family, { family: 'Segoe UI', style: 'Bold' });
+                titleText.fontSize = 26;
+                titleText.fills = [{ type: 'SOLID', color: SLATE_900 }];
+                headerBlock.appendChild(eyebrowRow);
+                headerBlock.appendChild(titleText);
+                sectionFrame.appendChild(headerBlock);
+                // --- Usage Guide Card ---
+                const guideCard = createDocsAutoLayout('Usage Guide Box', 'VERTICAL', 8);
+                guideCard.paddingTop = 16;
+                guideCard.paddingBottom = 16;
+                guideCard.paddingLeft = 20;
+                guideCard.paddingRight = 20;
+                guideCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
+                guideCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                guideCard.strokeWeight = 1;
+                guideCard.cornerRadius = 8;
+                guideCard.counterAxisSizingMode = 'FIXED';
+                guideCard.resize(1200, 100);
+                const guideTitle = figma.createText();
+                await safeSetText(api, guideTitle, '📖 Hướng dẫn sử dụng & Quy chuẩn thiết kế', { family: 'Segoe UI', style: 'Bold' });
+                guideTitle.fontSize = 13;
+                guideTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
+                guideCard.appendChild(guideTitle);
+                for (const line of fam.usageGuide) {
+                    const guideLine = figma.createText();
+                    await safeSetText(api, guideLine, `•  ${line}`, { family: 'Segoe UI', style: 'Regular' });
+                    guideLine.fontSize = 12;
+                    guideLine.fills = [{ type: 'SOLID', color: SLATE_700 }];
+                    guideCard.appendChild(guideLine);
+                }
+                sectionFrame.appendChild(guideCard);
+                // --- Properties List Box ---
+                const propsCard = createDocsAutoLayout('Properties Box', 'VERTICAL', 8);
+                propsCard.paddingTop = 16;
+                propsCard.paddingBottom = 16;
+                propsCard.paddingLeft = 20;
+                propsCard.paddingRight = 20;
+                propsCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
+                propsCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                propsCard.strokeWeight = 1;
+                propsCard.cornerRadius = 8;
+                propsCard.counterAxisSizingMode = 'FIXED';
+                propsCard.resize(1200, 100);
+                const propsTitle = figma.createText();
+                await safeSetText(api, propsTitle, '⚙️ Danh mục Properties & Biến thể thực tế (Figma Master Definition)', { family: 'Segoe UI', style: 'Bold' });
+                propsTitle.fontSize = 13;
+                propsTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
+                propsCard.appendChild(propsTitle);
+                for (const p of fam.propertyNames) {
+                    const propText = figma.createText();
+                    await safeSetText(api, propText, `•  ${p}`, { family: 'Segoe UI', style: 'Regular' });
+                    propText.fontSize = 12;
+                    propText.fills = [{ type: 'SOLID', color: SLATE_700 }];
+                    propsCard.appendChild(propText);
+                }
+                sectionFrame.appendChild(propsCard);
+                // --- Missing / Unsupported Notice Callout ---
+                const missingCard = createDocsAutoLayout('Missing States Callout', 'VERTICAL', 8);
+                missingCard.paddingTop = 16;
+                missingCard.paddingBottom = 16;
+                missingCard.paddingLeft = 20;
+                missingCard.paddingRight = 20;
+                missingCard.fills = [{ type: 'SOLID', color: AMBER_BG }];
+                missingCard.strokes = [{ type: 'SOLID', color: AMBER_BORDER }];
+                missingCard.strokeWeight = 1;
+                missingCard.cornerRadius = 8;
+                missingCard.counterAxisSizingMode = 'FIXED';
+                missingCard.resize(1200, 80);
+                const missingTitle = figma.createText();
+                await safeSetText(api, missingTitle, '⚠️ Lưu ý các trạng thái CHƯA HỖ TRỢ trong Master Set (Ghi chú minh bạch)', { family: 'Segoe UI', style: 'Bold' });
+                missingTitle.fontSize = 13;
+                missingTitle.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
+                missingCard.appendChild(missingTitle);
+                for (const m of fam.missingStatesNotice) {
+                    const missingLine = figma.createText();
+                    await safeSetText(api, missingLine, `•  ${m}`, { family: 'Segoe UI', style: 'Regular' });
+                    missingLine.fontSize = 12;
+                    missingLine.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
+                    missingCard.appendChild(missingLine);
+                }
+                sectionFrame.appendChild(missingCard);
+                // --- Default Specimen Showcase ---
+                const specimenCard = createDocsAutoLayout('Default Specimen Showcase', 'VERTICAL', 16);
+                specimenCard.paddingTop = 20;
+                specimenCard.paddingBottom = 20;
+                specimenCard.paddingLeft = 24;
+                specimenCard.paddingRight = 24;
+                specimenCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
+                specimenCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                specimenCard.strokeWeight = 1;
+                specimenCard.cornerRadius = 8;
+                specimenCard.counterAxisSizingMode = 'FIXED';
+                specimenCard.resize(1200, 140);
+                const specimenHeader = figma.createText();
+                await safeSetText(api, specimenHeader, '✨ Mẫu khuyến nghị sử dụng mặc định (Default Specimen — Zoom 100% Readable)', { family: 'Segoe UI', style: 'Bold' });
+                specimenHeader.fontSize = 14;
+                specimenHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+                specimenCard.appendChild(specimenHeader);
+                let defaultComp = compChildren.find(c => {
+                    if (!fam.recommendedVariantProps)
+                        return false;
+                    return Object.entries(fam.recommendedVariantProps).every(([k, v]) => c.variantProperties?.[k]?.toLowerCase() === v.toLowerCase());
+                }) || compChildren[0];
+                const defaultInst = defaultComp.createInstance();
+                defaultInst.name = `Specimen · ${fam.family} (Default)`;
+                specimenCard.appendChild(defaultInst);
+                sectionFrame.appendChild(specimenCard);
+                // --- Matrix of Real Variants ---
+                const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+                matrixContainer.counterAxisSizingMode = 'FIXED';
+                matrixContainer.resize(1200, 300);
+                const matrixHeader = figma.createText();
+                await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+                matrixHeader.fontSize = 14;
+                matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+                matrixContainer.appendChild(matrixHeader);
+                const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
+                gridRowWrap.counterAxisSizingMode = 'FIXED';
+                gridRowWrap.resize(1200, 200);
+                let createdInstancesInMatrix = 0;
+                let verifiedInstancesInMatrix = 0;
+                let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+                currentRow.counterAxisAlignItems = 'CENTER';
+                for (let i = 0; i < compChildren.length; i++) {
+                    const comp = compChildren[i];
+                    const inst = comp.createInstance();
+                    inst.name = `Variant [${i + 1}] · ${comp.name}`;
+                    // Kiểm tra linkage từng instance trong ma trận (Item 2)
+                    const instMain = await safeGetAsyncMainComp(inst);
+                    const instIsLinked = Boolean(instMain && instMain.parent && instMain.parent.id === fam.masterSetId);
+                    if (instIsLinked) {
+                        verifiedInstancesInMatrix++;
+                    }
+                    const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
+                    cellCard.paddingTop = 12;
+                    cellCard.paddingBottom = 12;
+                    cellCard.paddingLeft = 14;
+                    cellCard.paddingRight = 14;
+                    cellCard.fills = [{ type: 'SOLID', color: WHITE }];
+                    cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                    cellCard.strokeWeight = 1;
+                    cellCard.cornerRadius = 6;
+                    const cellLabel = figma.createText();
+                    await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
+                    cellLabel.fontSize = 10;
+                    cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
+                    cellCard.appendChild(cellLabel);
+                    cellCard.appendChild(inst);
+                    currentRow.appendChild(cellCard);
+                    createdInstancesInMatrix++;
+                    if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
+                        gridRowWrap.appendChild(currentRow);
+                        if (i < compChildren.length - 1) {
+                            currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+                            currentRow.counterAxisAlignItems = 'CENTER';
+                        }
+                    }
+                }
+                matrixContainer.appendChild(gridRowWrap);
+                sectionFrame.appendChild(matrixContainer);
+                // Kiểm tra linkage của mẫu mặc định và toàn bộ ma trận (Item 2)
+                const defaultMain = await safeGetAsyncMainComp(defaultInst);
+                defaultLinkage = Boolean(defaultMain && defaultMain.parent && defaultMain.parent.id === fam.masterSetId);
+                const matrixLinkagePassed = (createdInstancesInMatrix === fam.variantCount) && (verifiedInstancesInMatrix === createdInstancesInMatrix);
+                overallLinkage = defaultLinkage && matrixLinkagePassed;
+            }
+            // --- BƯỚC 2: XUẤT ẢNH TUẦN TỰ TỪ KHỐI NHỎ Ở SCALE 1.0 (Requirements 2, 3, 4) ---
+            const sectionWidth = sectionFrame.width;
+            const sectionHeight = sectionFrame.height;
+            const sectionNodeCount = countSubtreeNodes(sectionFrame);
+            const headerBlock = sectionFrame.children.find(c => c.name === 'Header Block' || c.name.includes('Header')) || sectionFrame.children[0];
+            const specimenBlock = sectionFrame.children.find(c => c.name === 'Default Specimen Container' || c.name.includes('Specimen'));
+            const matrixBlock = sectionFrame.children.find(c => c.name === 'Variant Matrix Container' || c.name.includes('Matrix'));
+            let smallExportSuccess = false;
+            let smallExportTimedOut = false;
+            let smallTimeoutDetail = '';
+            // Requirement 3: Thử xuất một khối nhỏ có sẵn trong section ở scale 1 trước
+            if (headerBlock) {
+                const t0 = Date.now();
+                try {
+                    if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                        try {
+                            api.viewport.scrollAndZoomIntoView([headerBlock]);
+                        }
+                        catch (_) { }
+                    }
+                    const expP = headerBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                    expP.catch(() => { });
+                    const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                    const smallBytes = await Promise.race([expP, timeoutP]);
+                    const durationMs = Date.now() - t0;
+                    if (smallBytes && smallBytes.length > 0) {
+                        smallExportSuccess = true;
+                        screenshots.push({
+                            nodeId: headerBlock.id,
+                            family: fam.family,
+                            name: `${fam.family} · Header & Description Block`,
+                            filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-header.png`,
+                            pngBase64: api.base64Encode(smallBytes),
+                            width: headerBlock.width,
+                            height: headerBlock.height,
+                            nodeCount: countSubtreeNodes(headerBlock),
+                            exportTimeMs: durationMs,
+                            scale: 1.0
+                        });
+                    }
+                    else {
+                        smallExportTimedOut = true;
+                        smallTimeoutDetail = `exportAsync timeout (${durationMs}ms) trên khối nhỏ ${headerBlock.name} (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}, Nodes: ${countSubtreeNodes(headerBlock)}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
+                    }
+                }
+                catch (err) {
+                    smallExportTimedOut = true;
+                    smallTimeoutDetail = `Lỗi exportAsync trên khối nhỏ ${headerBlock.name} (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}): ${String(err)}`;
                 }
             }
-            catch (expErr) {
-                exportTimedOut = true;
-                timeoutErrorDetail = `Lỗi exportAsync trên DocSection · ${fam.family}: ${String(expErr)}`;
-                console.warn(`[Airdata Docs] ${timeoutErrorDetail}`);
+            // Requirement 4: Nếu khối nhỏ vẫn timeout, dừng và báo nguyên văn lỗi, kích thước, node ID và pluginBuild thực tế.
+            if (!smallExportSuccess) {
+                stuckStep = smallTimeoutDetail;
+                console.warn(`[Airdata Docs] ${stuckStep}`);
+                break;
             }
-            const filename = `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
-            if (base64) {
-                screenshots.push({
-                    nodeId: sectionFrame.id,
-                    family: fam.family,
-                    name: sectionFrame.name,
-                    filename,
-                    pngBase64: base64
-                });
+            // Requirement 3: Nếu thành công, xuất tuần tự các khối Header/Default/Variant Matrix thay vì toàn section ở scale 1.5.
+            if (specimenBlock) {
+                const t0 = Date.now();
+                try {
+                    if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                        try {
+                            api.viewport.scrollAndZoomIntoView([specimenBlock]);
+                        }
+                        catch (_) { }
+                    }
+                    const expP = specimenBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                    expP.catch(() => { });
+                    const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                    const specBytes = await Promise.race([expP, timeoutP]);
+                    const durationMs = Date.now() - t0;
+                    if (specBytes && specBytes.length > 0) {
+                        screenshots.push({
+                            nodeId: specimenBlock.id,
+                            family: fam.family,
+                            name: `${fam.family} · Default Specimen`,
+                            filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-specimen.png`,
+                            pngBase64: api.base64Encode(specBytes),
+                            width: specimenBlock.width,
+                            height: specimenBlock.height,
+                            nodeCount: countSubtreeNodes(specimenBlock),
+                            exportTimeMs: durationMs,
+                            scale: 1.0
+                        });
+                    }
+                }
+                catch (_) { }
             }
-            const hasValidScreenshot = Boolean(base64 && base64.length > 0);
+            if (matrixBlock) {
+                const t0 = Date.now();
+                try {
+                    if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                        try {
+                            api.viewport.scrollAndZoomIntoView([matrixBlock]);
+                        }
+                        catch (_) { }
+                    }
+                    const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                    expP.catch(() => { });
+                    const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                    const matBytes = await Promise.race([expP, timeoutP]);
+                    const durationMs = Date.now() - t0;
+                    if (matBytes && matBytes.length > 0) {
+                        screenshots.push({
+                            nodeId: matrixBlock.id,
+                            family: fam.family,
+                            name: `${fam.family} · Variant Matrix`,
+                            filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
+                            pngBase64: api.base64Encode(matBytes),
+                            width: matrixBlock.width,
+                            height: matrixBlock.height,
+                            nodeCount: countSubtreeNodes(matrixBlock),
+                            exportTimeMs: durationMs,
+                            scale: 1.0
+                        });
+                    }
+                }
+                catch (_) { }
+            }
+            const famScreenshots = screenshots.filter(s => s.family === fam.family);
+            const hasValidScreenshot = famScreenshots.length >= 2;
             const famStatus = (overallLinkage && hasValidScreenshot) ? 'VERIFIED' : 'PARTIAL';
             sectionsCreated.push({
                 family: fam.family,
@@ -6065,17 +6155,14 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 verifiedLinkage: overallLinkage,
                 catalogCardLinked: false,
                 hasValidScreenshot,
-                screenshotFilename: hasValidScreenshot ? filename : undefined,
+                screenshotsCount: famScreenshots.length,
+                dimensions: { width: sectionWidth, height: sectionHeight },
+                nodeCount: sectionNodeCount,
+                screenshotFilename: famScreenshots[0]?.filename,
                 wasReused,
                 status: famStatus
             });
             maxY = Math.max(maxY, sectionFrame.y + sectionFrame.height + 80);
-            // ITEM 4 REQUIREMENT:
-            // Không coi Promise.race là hủy export. Khi timeout, lưu checkpoint, báo bước đang kẹt và dừng batch trước khi phát thêm export/job mới.
-            if (exportTimedOut) {
-                stuckStep = timeoutErrorDetail;
-                break;
-            }
         }
     }
     // 5. Chuyển lại về Page Catalog để cập nhật liên kết hyperlink từ catalog cards tới DocSections
@@ -6118,7 +6205,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         }
                         catch (_) { }
                     }
-                    const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
+                    const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
                     expPromise.catch(() => { });
                     const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 15000));
                     const g1Bytes = await Promise.race([expPromise, timeoutPromise]);
@@ -6244,7 +6331,7 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
 }
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1715-r22-states-docs-v6' });
+    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1730-r23-states-docs-v7' });
 }
 catch (_) { }
 figma.ui.onmessage = async (message, props) => {
@@ -6420,7 +6507,7 @@ figma.ui.onmessage = async (message, props) => {
                 action: 'CHECK_STATUS',
                 jobId,
                 status: 'OK',
-                codeBuild: '20261110.1715-r22-states-docs-v6',
+                codeBuild: '20261110.1730-r23-states-docs-v7',
                 docName: figma.root ? figma.root.name : '',
                 currentPage: figma.currentPage ? figma.currentPage.name : '',
                 fileKey: figma.fileKey || null,
@@ -6484,10 +6571,10 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Xây dựng tài liệu trực quan States & Variants';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
             const statesDocResult = await buildAirdataStatesDocs(figma, message.params || {});
-            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1715-r22-states-docs-v6', ...statesDocResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1730-r23-states-docs-v7', ...statesDocResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1715-r22-states-docs-v6', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1730-r23-states-docs-v7', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;

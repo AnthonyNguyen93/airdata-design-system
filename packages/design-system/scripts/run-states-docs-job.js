@@ -7,10 +7,9 @@ const SESSION_FILE = path.join(ROOT_DIR, 'figma/.bridge-session.json');
 
 const session = JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8'));
 const token = session.token;
-const batch = process.argv[2] || '1';
+const batchArg = process.argv[2] || '1';
+const autoNext = process.argv.includes('--auto-next') || batchArg === 'all';
 const preserveExistingButton = process.argv.includes('--preserve-button');
-
-console.log(`=== Starting BUILD_STATES_DOCS Job (Batch: ${batch}, preserveButton: ${preserveExistingButton}) ===`);
 
 function request(method, path, body = null) {
   return new Promise((resolve, reject) => {
@@ -42,15 +41,17 @@ function request(method, path, body = null) {
   });
 }
 
-async function run() {
+async function executeSingleBatch(batchNum) {
+  console.log(`\n=== Starting BUILD_STATES_DOCS Job (Batch: ${batchNum}, preserveButton: ${preserveExistingButton}) ===`);
+
   // 1. Post job
   const postRes = await request('POST', '/api/jobs', {
     action: 'BUILD_STATES_DOCS',
-    params: { batch, preserveExistingButton }
+    params: { batch: batchNum, preserveExistingButton }
   });
   if (postRes.status !== 201 && postRes.status !== 200) {
     console.error('Failed to post job:', postRes);
-    process.exit(1);
+    return { success: false, status: 'FAILED', error: postRes };
   }
 
   const jobId = postRes.data.jobId || postRes.data.job?.id;
@@ -87,28 +88,59 @@ async function run() {
       // Save result JSON
       const outDir = path.join(ROOT_DIR, 'figma/screens/native-validation');
       fs.mkdirSync(outDir, { recursive: true });
-      const outJsonPath = path.join(outDir, `airdata-states-docs-batch-${batch}-result.json`);
+      const outJsonPath = path.join(outDir, `airdata-states-docs-batch-${batchNum}-result.json`);
       fs.writeFileSync(outJsonPath, JSON.stringify(job.result, null, 2), 'utf8');
       console.log(`Saved result JSON to: ${outJsonPath}`);
 
       if (job.result?.sectionsCreated) {
         console.log('\n--- Sections Created Details ---');
         job.result.sectionsCreated.forEach((s, idx) => {
-          console.log(`${idx + 1}. [${s.family}] ID: ${s.sectionId} | Page: ${s.targetPageId} | Variants: ${s.matrixInstancesCount}/${s.expectedVariantsCount} | Linked: ${s.verifiedLinkage} | Screenshot: ${s.hasValidScreenshot} | Status: ${s.status}`);
+          const dims = s.dimensions ? ` | Dims: ${s.dimensions.width}x${s.dimensions.height} (${s.nodeCount} nodes)` : '';
+          console.log(`${idx + 1}. [${s.family}] ID: ${s.sectionId} | Page: ${s.targetPageId} | Variants: ${s.matrixInstancesCount}/${s.expectedVariantsCount} | Linked: ${s.verifiedLinkage} | Screenshot: ${s.hasValidScreenshot}${dims} | Status: ${s.status}`);
         });
       }
-      break;
+
+      return {
+        success: job.status === 'COMPLETED',
+        status: job.status,
+        result: job.result,
+        jobId
+      };
     } else if (job.status === 'FAILED') {
       console.error('\n=== JOB FAILED! ===');
       console.error('Error message:', job.result?.message || job.error);
-      process.exit(1);
+      return {
+        success: false,
+        status: 'FAILED',
+        error: job.result?.message || job.error,
+        jobId
+      };
     }
 
     if (elapsed > 180) {
       console.error('Timeout after 180s waiting for job completion');
-      process.exit(1);
+      return {
+        success: false,
+        status: 'FAILED',
+        error: 'Timeout after 180s waiting for job completion',
+        jobId
+      };
     }
   }
+}
+
+async function run() {
+  const batchesToRun = batchArg === 'all' ? [1, 2, 3] : (autoNext ? [Number(batchArg) || 1, 2, 3].filter(n => n >= (Number(batchArg) || 1)) : [Number(batchArg) || 1]);
+
+  for (const b of batchesToRun) {
+    const outcome = await executeSingleBatch(b);
+    if (!outcome.success) {
+      console.warn(`\n[Orchestrator] Batch ${b} returned ${outcome.status}. Dừng pipeline theo chỉ đạo để kiểm tra.`);
+      process.exit(outcome.status === 'PARTIAL' ? 0 : 1);
+    }
+    console.log(`\n[Orchestrator] Batch ${b} COMPLETED successfully!`);
+  }
+  console.log('\n=== ALL REQUESTED BATCHES COMPLETED SUCCESSFULLY ===');
 }
 
 run().catch(err => {
