@@ -10,7 +10,7 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG', 'BUILD_STATES_DOCS'];
-const BUILD_BADGE = '20261110.1600-r18-states-docs-v2';
+const BUILD_BADGE = '20261110.1630-r19-states-docs-v3';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -288,7 +288,7 @@ async function handleRequest(req, res) {
         return;
       }
 
-      activeJob.status = body.status === 'FAILED' ? 'FAILED' : 'COMPLETED';
+      activeJob.status = body.status === 'FAILED' ? 'FAILED' : (body.status === 'PARTIAL' ? 'PARTIAL' : 'COMPLETED');
       activeJob.completedAt = new Date().toISOString();
       activeJob.result = body.result || null;
       activeJob.error = body.error || null;

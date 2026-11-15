@@ -133,14 +133,14 @@
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
     <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
-    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1600-r18-states-docs-v2</span>
+    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: 20261110.1630-r19-states-docs-v3</span>
   </div>
 
   <!-- Real-time Diagnostic HUD -->
   <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Consolas,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #1e293b; padding-bottom:4px;">
       <span style="font-weight:700; color:#38bdf8;">CHẨN ĐOÁN BRIDGE & MẠNG</span>
-      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1600-r18-states-docs-v2</span>
+      <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">20261110.1630-r19-states-docs-v3</span>
     </div>
     <div style="margin-bottom:6px;">
       <div><span style="color:#64748b;">Bridge URL: </span><span id="diagTarget" style="color:#e2e8f0; font-weight:600;">http://localhost:3846</span></div>
@@ -169,7 +169,7 @@
 
   <script>
     const BRIDGE_BASE = 'http://localhost:3846';
-    const PLUGIN_BUILD = '20261110.1600-r18-states-docs-v2';
+    const PLUGIN_BUILD = '20261110.1630-r19-states-docs-v3';
 
     function updateDiag(stepNum, stepTitle, detail, state) {
       const stepEl = document.getElementById('diagStep');
@@ -470,12 +470,17 @@
       }
 
       if (r.action === 'BUILD_STATES_DOCS') {
-        status.textContent = 'Đã xây dựng tài liệu States & Variants:\n' +
-          '- Hoàn thành: ' + r.completedFamiliesCount + ' / ' + r.totalTargetFamilies + ' families\n' +
-          '- Danh sách: ' + (r.completedFamilies ? r.completedFamilies.join(', ') : '') + '\n' +
+        const isPartial = r.status === 'PARTIAL' || !r.passed;
+        const statusHeader = isPartial ? '⚠️ KẾT QUẢ PARTIAL (CẦN KIỂM TRA):' : '✅ ĐÃ HOÀN TẤT TÀI LIỆU STATES & VARIANTS:';
+        status.textContent = statusHeader + '\n' +
+          '- Trạng thái: ' + (r.status || (isPartial ? 'PARTIAL' : 'COMPLETED')) + '\n' +
+          (r.stuckStep ? ('- Bước bị kẹt/dừng: ' + r.stuckStep + '\n') : '') +
+          '- Hoàn thành verified: ' + (r.completedFamilies ? r.completedFamilies.length : 0) + ' / ' + (r.batchFamiliesCount || 0) + ' families\n' +
+          '- Danh sách verified: ' + (r.completedFamilies ? r.completedFamilies.join(', ') : 'none') + '\n' +
+          '- Danh sách partial: ' + (r.partialFamilies ? r.partialFamilies.join(', ') : 'none') + '\n' +
           '- Pagination highlight: ' + (r.catalogPaginationHighlighted ? 'Đã kích hoạt' : 'Không') + '\n' +
           '- Screenshots: ' + (r.screenshots ? r.screenshots.length : 0);
-        reportBridgeResult(r, false);
+        reportBridgeResult(r, false, isPartial ? 'PARTIAL' : 'COMPLETED');
         return;
       }
 
@@ -494,11 +499,12 @@
       }
     };
 
-    function reportBridgeResult(r, isError) {
+    function reportBridgeResult(r, isError, statusOverride) {
       const activeId = r.jobId || currentJobId;
       if (!activeId) return;
 
       const screenshots = r.screenshots || r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
+      const finalStatus = isError ? 'FAILED' : (statusOverride || (r.status === 'PARTIAL' ? 'PARTIAL' : 'COMPLETED'));
       fetch(BRIDGE_BASE + '/api/bridge/complete', {
         method: 'POST',
         headers: {
@@ -507,14 +513,14 @@
         },
         body: JSON.stringify({
           jobId: activeId,
-          status: isError ? 'FAILED' : 'COMPLETED',
+          status: finalStatus,
           result: isError ? null : r,
-          error: isError ? r.message : null,
+          error: isError ? r.message : (r.stuckStep || null),
           screenshots,
           pluginBuild: PLUGIN_BUILD
         })
       }).then(resp => resp.json()).then(respData => {
-        status.textContent += '\n\n[Bridge] Đã gửi kết quả và ' + (respData.artifactsSaved || 0) + ' artifacts về repo!';
+        status.textContent += '\n\n[Bridge] Đã gửi kết quả (' + finalStatus + ') và ' + (respData.artifactsSaved || 0) + ' artifacts về repo!';
       }).catch(sendErr => {
         console.error('Failed to report completion to bridge:', sendErr);
       });

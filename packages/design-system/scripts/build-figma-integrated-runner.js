@@ -261,16 +261,40 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
         if (p.children) {
           for (const c of p.children) {
             if (c.name && (c.name.startsWith('DocSection ·') || c.name.includes('DocSection'))) {
+              const childSummary = [];
+              if ('children' in c && Array.isArray(c.children)) {
+                for (const sub of c.children) {
+                  childSummary.push(sub.name);
+                }
+              }
+              let instCount = 0;
+              let instLinkedCount = 0;
+              if ('findAll' in c && typeof c.findAll === 'function') {
+                try {
+                  const insts = c.findAll(n => n.type === 'INSTANCE');
+                  instCount = insts.length;
+                  for (const inst of insts) {
+                    try {
+                      if (inst.mainComponent) instLinkedCount++;
+                    } catch (_) {}
+                  }
+                } catch (_) {}
+              }
               existingDocSections.push({
                 pageId: p.id,
                 pageName: p.name,
                 nodeId: c.id,
                 nodeName: c.name,
-                childrenCount: 'children' in c ? c.children.length : 0,
                 x: c.x,
                 y: c.y,
                 width: c.width,
-                height: c.height
+                height: c.height,
+                childrenCount: childSummary.length,
+                directChildren: childSummary,
+                instancesCount: instCount,
+                instancesLinked: instLinkedCount,
+                isManaged: c.getPluginData ? (c.getPluginData('airdataManagedDocSection') === 'v1') : false,
+                managedFamily: c.getPluginData ? c.getPluginData('airdataDocSectionFamily') : ''
               });
             }
           }
@@ -285,6 +309,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       docName: figma.root ? figma.root.name : '',
       currentPage: figma.currentPage ? figma.currentPage.name : '',
       fileKey: figma.fileKey || null,
+      verificationScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
       pages: figma.root ? figma.root.children.map((p, idx) => ({ index: idx, id: p.id, name: p.name })) : [],
       existingDocSections
     });
@@ -392,7 +417,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1600-r18-states-docs-v2';
+const BUILD_CODE = '20261110.1630-r19-states-docs-v3';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -865,12 +890,17 @@ const uiHtml = `<!doctype html>
       }
 
       if (r.action === 'BUILD_STATES_DOCS') {
-        status.textContent = 'Đã xây dựng tài liệu States & Variants:\\n' +
-          '- Hoàn thành: ' + r.completedFamiliesCount + ' / ' + r.totalTargetFamilies + ' families\\n' +
-          '- Danh sách: ' + (r.completedFamilies ? r.completedFamilies.join(', ') : '') + '\\n' +
+        const isPartial = r.status === 'PARTIAL' || !r.passed;
+        const statusHeader = isPartial ? '⚠️ KẾT QUẢ PARTIAL (CẦN KIỂM TRA):' : '✅ ĐÃ HOÀN TẤT TÀI LIỆU STATES & VARIANTS:';
+        status.textContent = statusHeader + '\\n' +
+          '- Trạng thái: ' + (r.status || (isPartial ? 'PARTIAL' : 'COMPLETED')) + '\\n' +
+          (r.stuckStep ? ('- Bước bị kẹt/dừng: ' + r.stuckStep + '\\n') : '') +
+          '- Hoàn thành verified: ' + (r.completedFamilies ? r.completedFamilies.length : 0) + ' / ' + (r.batchFamiliesCount || 0) + ' families\\n' +
+          '- Danh sách verified: ' + (r.completedFamilies ? r.completedFamilies.join(', ') : 'none') + '\\n' +
+          '- Danh sách partial: ' + (r.partialFamilies ? r.partialFamilies.join(', ') : 'none') + '\\n' +
           '- Pagination highlight: ' + (r.catalogPaginationHighlighted ? 'Đã kích hoạt' : 'Không') + '\\n' +
           '- Screenshots: ' + (r.screenshots ? r.screenshots.length : 0);
-        reportBridgeResult(r, false);
+        reportBridgeResult(r, false, isPartial ? 'PARTIAL' : 'COMPLETED');
         return;
       }
 
@@ -889,11 +919,12 @@ const uiHtml = `<!doctype html>
       }
     };
 
-    function reportBridgeResult(r, isError) {
+    function reportBridgeResult(r, isError, statusOverride) {
       const activeId = r.jobId || currentJobId;
       if (!activeId) return;
 
       const screenshots = r.screenshots || r.postflight?.screenshots || r.screens?.postflight?.screenshots || [];
+      const finalStatus = isError ? 'FAILED' : (statusOverride || (r.status === 'PARTIAL' ? 'PARTIAL' : 'COMPLETED'));
       fetch(BRIDGE_BASE + '/api/bridge/complete', {
         method: 'POST',
         headers: {
@@ -902,14 +933,14 @@ const uiHtml = `<!doctype html>
         },
         body: JSON.stringify({
           jobId: activeId,
-          status: isError ? 'FAILED' : 'COMPLETED',
+          status: finalStatus,
           result: isError ? null : r,
-          error: isError ? r.message : null,
+          error: isError ? r.message : (r.stuckStep || null),
           screenshots,
           pluginBuild: PLUGIN_BUILD
         })
       }).then(resp => resp.json()).then(respData => {
-        status.textContent += '\\n\\n[Bridge] Đã gửi kết quả và ' + (respData.artifactsSaved || 0) + ' artifacts về repo!';
+        status.textContent += '\\n\\n[Bridge] Đã gửi kết quả (' + finalStatus + ') và ' + (respData.artifactsSaved || 0) + ' artifacts về repo!';
       }).catch(sendErr => {
         console.error('Failed to report completion to bridge:', sendErr);
       });

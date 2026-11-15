@@ -28,29 +28,43 @@ interface StateDocFamilySpec {
   catalogCardFamilyName?: string;
 }
 
+interface StateDocFamilyResult {
+  family: string;
+  sectionId: string;
+  targetPageId: string;
+  targetPageName: string;
+  masterSetId: string;
+  expectedVariantsCount: number;
+  actualVariantsCount: number;
+  matrixInstancesCount: number;
+  matrixInstancesVerified: number;
+  defaultInstanceVerified: boolean;
+  verifiedLinkage: boolean;
+  catalogCardLinked: boolean;
+  hasValidScreenshot: boolean;
+  screenshotFilename?: string;
+  wasReused: boolean;
+  status: 'VERIFIED' | 'PARTIAL' | 'ERROR';
+}
+
 interface StateDocResult {
   passed: boolean;
+  status: 'COMPLETED' | 'PARTIAL' | 'FAILED';
   action: 'BUILD_STATES_DOCS';
   timestamp: string;
   targetFileKey: string;
   docName: string;
   requestedBatch: string | number;
+  stuckStep?: string;
   completedFamiliesCount: number;
   totalTargetFamilies: number;
+  batchFamiliesCount: number;
   completedFamilies: string[];
   pendingFamilies: string[];
-  baselinePreserved: boolean;
+  partialFamilies: string[];
+  baselinePreservedScope: string;
   catalogPaginationHighlighted: boolean;
-  sectionsCreated: {
-    family: string;
-    sectionId: string;
-    targetPageId: string;
-    masterSetId: string;
-    instancesCount: number;
-    verifiedLinkage: boolean;
-    catalogCardLinked: boolean;
-    wasReused: boolean;
-  }[];
+  sectionsCreated: StateDocFamilyResult[];
   screenshots: {
     nodeId: string;
     family: string;
@@ -107,7 +121,7 @@ const TARGET_8_FAMILIES: StateDocFamilySpec[] = [
     usageGuide: [
       'Thanh chuyển đổi các khung nhìn/luồng nghiệp vụ song song trên cùng một màn hình.',
       'Ứng dụng tiêu biểu trong Airdata: Phân loại chặng bay "Khứ hồi", "Một chiều", "Nhiều chặng".',
-      'Chỉ duy nhất một tab ở trạng thái Active tại một thời điểm, hiển thị thanh chỉ báo gạch chân màu xanh thương hiệu (#0C8F5C).'
+      'Chỉ duy nhất một tab ở trạng thái Active tại một thời điểm, hiển thị thanh chỉ báo gạch chân màu xanh thương hiệu Airdata (#16610E).'
     ],
     propertyNames: [
       'ItemState (default | active | disabled)',
@@ -304,9 +318,10 @@ const TARGET_8_FAMILIES: StateDocFamilySpec[] = [
   }
 ];
 
-// Helper styles and colors
-const BRAND_GREEN = { r: 12 / 255, g: 143 / 255, b: 92 / 255 };
-const BRAND_GREEN_LIGHT = { r: 232 / 255, g: 245 / 255, b: 238 / 255 };
+// Helper styles and colors (Airdata Brand Green #16610E - 7.64:1 AAA contrast on white)
+const BRAND_GREEN = { r: 22 / 255, g: 97 / 255, b: 14 / 255 }; // #16610E
+const BRAND_GREEN_LIGHT = { r: 232 / 255, g: 245 / 255, b: 229 / 255 }; // #E8F5E5 (brand.airdata.green-50)
+const BRAND_GREEN_BORDER = { r: 199 / 255, g: 231 / 255, b: 191 / 255 }; // #C7E7BF (brand.airdata.green-100)
 const SLATE_900 = { r: 15 / 255, g: 23 / 255, b: 42 / 255 };
 const SLATE_700 = { r: 51 / 255, g: 65 / 255, b: 85 / 255 };
 const SLATE_500 = { r: 100 / 255, g: 116 / 255, b: 139 / 255 };
@@ -316,6 +331,25 @@ const WHITE = { r: 1, g: 1, b: 1 };
 const AMBER_BG = { r: 255 / 255, g: 251 / 255, b: 235 / 255 };
 const AMBER_BORDER = { r: 217 / 255, g: 119 / 255, b: 6 / 255 };
 const AMBER_TEXT = { r: 146 / 255, g: 64 / 255, b: 14 / 255 };
+
+const PLUGIN_DATA_KEY_MANAGED = 'airdataManagedDocSection';
+const PLUGIN_DATA_KEY_FAMILY = 'airdataDocSectionFamily';
+const PLUGIN_DATA_VERSION = 'v1';
+
+function isManagedDocSection(node: SceneNode, family?: string): boolean {
+  if (node.type !== 'FRAME') return false;
+  const isManaged = node.getPluginData(PLUGIN_DATA_KEY_MANAGED) === PLUGIN_DATA_VERSION;
+  const nodeFamily = node.getPluginData(PLUGIN_DATA_KEY_FAMILY);
+  if (isManaged) {
+    return family ? nodeFamily === family : true;
+  }
+  // Fallback nhận diện section r17 đã tạo trước khi có pluginData:
+  // Khung có tên bắt đầu bằng "DocSection · " và nằm ở toạ độ x >= 5000
+  if (family) {
+    return node.name === `DocSection · ${family}` && node.x >= 5000;
+  }
+  return node.name.startsWith('DocSection · ') && node.x >= 5000;
+}
 
 async function safeLoadFontWithTimeout(api: PluginAPI, font: FontName, timeoutMs = 2000): Promise<boolean> {
   try {
@@ -390,7 +424,7 @@ async function safeGetAsyncMainComp(instance: InstanceNode, timeoutMs = 2000): P
   }
 }
 
-async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number | string } = {}): Promise<StateDocResult> {
+async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number | string; preserveExistingButton?: boolean } = {}): Promise<StateDocResult> {
   const root = api.root;
   if (!root) throw new Error('Root document không tồn tại.');
 
@@ -406,7 +440,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
     targetFamilies = TARGET_8_FAMILIES.filter(f => f.batch === 3);
   }
 
-  // 2. Bảo toàn baseline 0:1 và nạp các trang cần thiết
+  // 2. Nạp các trang cơ sở bắt buộc (dynamic-page)
   const page0 = root.children.find(p => p.id === '0:1');
   const pageCatalog = root.children.find(p => p.id === '4085:11742');
   const page02 = root.children.find(p => p.id === '4034:84');
@@ -446,7 +480,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       if (pagCard) {
         const instP1 = findNodeDescendant<InstanceNode>(pagCard, n => n.name === 'Page / 1 (Active)');
         if (instP1) {
-          // Làm nổi bật trang 1: Tô màu xanh thương hiệu Airdata, chữ trắng in đậm
+          // Làm nổi bật trang 1: Tô màu xanh thương hiệu Airdata #16610E, chữ trắng in đậm
           instP1.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
           instP1.strokes = [{ type: 'SOLID', color: BRAND_GREEN }];
           instP1.strokeWeight = 1;
@@ -465,8 +499,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
   }
 
   // 4. Nhóm các families theo Target Page để tối ưu hóa việc chuyển trang
-  const sectionsCreated: StateDocResult['sectionsCreated'] = [];
+  const sectionsCreated: StateDocFamilyResult[] = [];
   const screenshots: StateDocResult['screenshots'] = [];
+  let stuckStep: string | undefined = undefined;
 
   // Nhóm theo trang
   const targetPageMap = new Map<PageNode, StateDocFamilySpec[]>();
@@ -477,20 +512,25 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
   }
 
   for (const [targetPage, pageFams] of targetPageMap.entries()) {
+    if (stuckStep) break;
+
     // Chuyển currentPage sang targetPage trước khi tạo và xuất PNG
     if (api.currentPage?.id !== targetPage.id && typeof api.setCurrentPageAsync === 'function') {
       await api.setCurrentPageAsync(targetPage);
     }
 
-    let currentY = 120;
-    // Tìm vị trí Y an toàn (dưới tất cả các frames cũ có x >= 5000 nếu có)
+    // 1. Tính toán toạ độ Y an toàn: xét TOÀN BỘ các frame trên targetPage có x >= 5000 (Item 1)
+    // (Bao gồm cả các DocSection đã tồn tại từ các batch trước hoặc frames cũ)
+    let maxY = 120;
     for (const child of targetPage.children) {
-      if (child.x >= 5000 && !child.name.startsWith('DocSection')) {
-        currentY = Math.max(currentY, child.y + child.height + 80);
+      if (child.x >= 5000) {
+        maxY = Math.max(maxY, child.y + child.height + 80);
       }
     }
 
     for (const fam of pageFams) {
+      if (stuckStep) break;
+
       // Tìm master set
       const masterSetNode = (await api.getNodeByIdAsync(fam.masterSetId)) as ComponentSetNode;
       if (!masterSetNode || masterSetNode.type !== 'COMPONENT_SET') {
@@ -498,22 +538,71 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
         continue;
       }
 
-      // Kiểm tra xem đã có section cũ chưa, nếu có thì cập nhật in-place hoặc thay thế
-      const existingSection = targetPage.children.find(n => n.name === `DocSection · ${fam.family}`) as FrameNode;
+      const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
+
+      // Kiểm tra xem đã có section cũ chưa được generator quản lý (Item 1)
+      const existingSection = targetPage.children.find(n => isManagedDocSection(n, fam.family)) as FrameNode | undefined;
       let sectionFrame: FrameNode;
       let wasReused = false;
+
+      // Item 6: Giữ nguyên section Button đã tạo để kiểm tra trạng thái thực tế trước khi sửa
+      const shouldPreserveButton = (fam.family === 'Button' && params.preserveExistingButton === true && Boolean(existingSection));
+
       if (existingSection) {
         sectionFrame = existingSection;
         wasReused = true;
-        for (const c of [...sectionFrame.children]) {
-          c.remove();
+        sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
+        sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
+
+        if (!shouldPreserveButton) {
+          for (const c of [...sectionFrame.children]) {
+            c.remove();
+          }
         }
       } else {
         sectionFrame = figma.createFrame();
         sectionFrame.name = `DocSection · ${fam.family}`;
+        sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
+        sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
         targetPage.appendChild(sectionFrame);
         sectionFrame.x = 5200;
-        sectionFrame.y = currentY;
+        sectionFrame.y = maxY;
+        maxY += 800;
+      }
+
+      if (shouldPreserveButton) {
+        // Giữ nguyên section Button đã tạo ở job trước để kiểm tra trạng thái thực tế
+        console.log(`[Airdata Docs] Giữ nguyên DocSection · Button theo yêu cầu để kiểm tra trạng thái thực tế.`);
+        const existingInstances = findNodeDescendants<InstanceNode>(sectionFrame, n => n.type === 'INSTANCE');
+        let verifiedCount = 0;
+        let defaultVerified = false;
+        for (const inst of existingInstances) {
+          const mainComp = await safeGetAsyncMainComp(inst);
+          const isLinked = Boolean(mainComp && mainComp.parent && mainComp.parent.id === fam.masterSetId);
+          if (isLinked) {
+            verifiedCount++;
+            if (inst.name.includes('(Default)')) defaultVerified = true;
+          }
+        }
+        sectionsCreated.push({
+          family: fam.family,
+          sectionId: sectionFrame.id,
+          targetPageId: fam.targetPageId,
+          targetPageName: fam.targetPageName,
+          masterSetId: fam.masterSetId,
+          expectedVariantsCount: fam.variantCount,
+          actualVariantsCount: compChildren.length,
+          matrixInstancesCount: existingInstances.length > 0 ? existingInstances.length - 1 : 0,
+          matrixInstancesVerified: verifiedCount > 0 ? verifiedCount - 1 : 0,
+          defaultInstanceVerified: defaultVerified,
+          verifiedLinkage: defaultVerified && (verifiedCount >= fam.variantCount),
+          catalogCardLinked: false,
+          hasValidScreenshot: false,
+          wasReused: true,
+          status: 'PARTIAL'
+        });
+        maxY = Math.max(maxY, sectionFrame.y + sectionFrame.height + 80);
+        continue;
       }
 
       // Thiết lập thuộc tính container
@@ -691,7 +780,6 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       specimenHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
       specimenCard.appendChild(specimenHeader);
 
-      const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
       let defaultComp = compChildren.find(c => {
         if (!fam.recommendedVariantProps) return false;
         return Object.entries(fam.recommendedVariantProps).every(([k, v]) => c.variantProperties?.[k]?.toLowerCase() === v.toLowerCase());
@@ -718,6 +806,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       gridRowWrap.resize(1200, 200);
 
       let createdInstancesInMatrix = 0;
+      let verifiedInstancesInMatrix = 0;
       let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
       currentRow.counterAxisAlignItems = 'CENTER';
 
@@ -725,6 +814,13 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
         const comp = compChildren[i];
         const inst = comp.createInstance();
         inst.name = `Variant [${i + 1}] · ${comp.name}`;
+
+        // Kiểm tra linkage từng instance trong ma trận (Item 2)
+        const instMain = await safeGetAsyncMainComp(inst);
+        const instIsLinked = Boolean(instMain && instMain.parent && instMain.parent.id === fam.masterSetId);
+        if (instIsLinked) {
+          verifiedInstancesInMatrix++;
+        }
 
         const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
         cellCard.paddingTop = 12;
@@ -758,12 +854,16 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       matrixContainer.appendChild(gridRowWrap);
       sectionFrame.appendChild(matrixContainer);
 
-      // Linkage check
-      const verifiedMain = await safeGetAsyncMainComp(defaultInst);
-      const verifiedLinkage = Boolean(verifiedMain && verifiedMain.parent && verifiedMain.parent.id === fam.masterSetId);
+      // Kiểm tra linkage của mẫu mặc định và toàn bộ ma trận (Item 2)
+      const defaultMain = await safeGetAsyncMainComp(defaultInst);
+      const defaultLinkage = Boolean(defaultMain && defaultMain.parent && defaultMain.parent.id === fam.masterSetId);
+      const matrixLinkagePassed = (createdInstancesInMatrix === fam.variantCount) && (verifiedInstancesInMatrix === createdInstancesInMatrix);
+      const overallLinkage = defaultLinkage && matrixLinkagePassed;
 
-      // Xuất ảnh PNG của DocSection trong lúc đang ở đúng trang
+      // Xuất ảnh PNG của DocSection trong lúc đang ở đúng trang (Item 4)
       let base64 = '';
+      let exportTimedOut = false;
+      let timeoutErrorDetail = '';
       try {
         if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
           try { (api as any).viewport.scrollAndZoomIntoView([sectionFrame]); } catch (_) {}
@@ -777,33 +877,57 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
         if (pngBytes && pngBytes.length > 0) {
           base64 = api.base64Encode(pngBytes);
         } else {
-          console.warn(`Export PNG timed out hoặc rỗng cho DocSection · ${fam.family}`);
+          exportTimedOut = true;
+          timeoutErrorDetail = `exportAsync timeout (15s) trên DocSection · ${fam.family}. Dừng batch để bảo vệ canvas, không phát thêm export.`;
+          console.warn(`[Airdata Docs] ${timeoutErrorDetail}`);
         }
       } catch (expErr) {
-        console.warn(`Lỗi export PNG cho DocSection · ${fam.family}:`, expErr);
+        exportTimedOut = true;
+        timeoutErrorDetail = `Lỗi exportAsync trên DocSection · ${fam.family}: ${String(expErr)}`;
+        console.warn(`[Airdata Docs] ${timeoutErrorDetail}`);
       }
 
       const filename = `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
-      screenshots.push({
-        nodeId: sectionFrame.id,
-        family: fam.family,
-        name: sectionFrame.name,
-        filename,
-        pngBase64: base64
-      });
+      if (base64) {
+        screenshots.push({
+          nodeId: sectionFrame.id,
+          family: fam.family,
+          name: sectionFrame.name,
+          filename,
+          pngBase64: base64
+        });
+      }
+
+      const hasValidScreenshot = Boolean(base64 && base64.length > 0);
+      const famStatus = (overallLinkage && hasValidScreenshot) ? 'VERIFIED' : 'PARTIAL';
 
       sectionsCreated.push({
         family: fam.family,
         sectionId: sectionFrame.id,
         targetPageId: fam.targetPageId,
+        targetPageName: fam.targetPageName,
         masterSetId: fam.masterSetId,
-        instancesCount: 1 + createdInstancesInMatrix,
-        verifiedLinkage,
+        expectedVariantsCount: fam.variantCount,
+        actualVariantsCount: compChildren.length,
+        matrixInstancesCount: createdInstancesInMatrix,
+        matrixInstancesVerified: verifiedInstancesInMatrix,
+        defaultInstanceVerified: defaultLinkage,
+        verifiedLinkage: overallLinkage,
         catalogCardLinked: false,
-        wasReused
+        hasValidScreenshot,
+        screenshotFilename: hasValidScreenshot ? filename : undefined,
+        wasReused,
+        status: famStatus
       });
 
-      currentY += sectionFrame.height + 80;
+      maxY = Math.max(maxY, sectionFrame.y + sectionFrame.height + 80);
+
+      // ITEM 4 REQUIREMENT:
+      // Không coi Promise.race là hủy export. Khi timeout, lưu checkpoint, báo bước đang kẹt và dừng batch trước khi phát thêm export/job mới.
+      if (exportTimedOut) {
+        stuckStep = timeoutErrorDetail;
+        break;
+      }
     }
   }
 
@@ -837,44 +961,64 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       }
     }
 
-    // Xuất lại Group 01 ảnh để kiểm tra highlight Pagination và catalog card links
-    try {
-      const g1 = findNodeDescendant<FrameNode>(catalogBoard, n => n.name.includes('Group 1') || n.name.includes('Actions & Navigation'));
-      if (g1) {
-        if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
-          try { (api as any).viewport.scrollAndZoomIntoView([g1]); } catch (_) {}
+    // Chỉ xuất lại Group 01 nếu không bị stuckStep
+    if (!stuckStep) {
+      try {
+        const g1 = findNodeDescendant<FrameNode>(catalogBoard, n => n.name.includes('Group 1') || n.name.includes('Actions & Navigation'));
+        if (g1) {
+          if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
+            try { (api as any).viewport.scrollAndZoomIntoView([g1]); } catch (_) {}
+          }
+          const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
+          const timeoutPromise = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 15000));
+          const g1Bytes = await Promise.race([expPromise, timeoutPromise]);
+          if (g1Bytes && g1Bytes.length > 0) {
+            screenshots.push({
+              nodeId: g1.id,
+              family: 'Group 01 (Updated Catalog)',
+              name: 'Group 01 Actions & Navigation (Highlighted Pagination)',
+              filename: 'catalog-group-01-actions-navigation.png',
+              pngBase64: api.base64Encode(g1Bytes)
+            });
+          }
         }
-        const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
-        const timeoutPromise = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 15000));
-        const g1Bytes = await Promise.race([expPromise, timeoutPromise]);
-        if (g1Bytes && g1Bytes.length > 0) {
-          screenshots.push({
-            nodeId: g1.id,
-            family: 'Group 01 (Updated Catalog)',
-            name: 'Group 01 Actions & Navigation (Highlighted Pagination)',
-            filename: 'catalog-group-01-actions-navigation.png',
-            pngBase64: api.base64Encode(g1Bytes)
-          });
-        }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
   }
 
-  const completedFamilies = sectionsCreated.map(s => s.family);
-  const pendingFamilies = TARGET_8_FAMILIES.map(f => f.family).filter(f => !completedFamilies.includes(f));
+  const completedFamilies = sectionsCreated.filter(s => s.status === 'VERIFIED').map(s => s.family);
+  const partialFamilies = sectionsCreated.filter(s => s.status === 'PARTIAL').map(s => s.family);
+  const pendingFamilies = TARGET_8_FAMILIES.map(f => f.family).filter(f => !completedFamilies.includes(f) && !partialFamilies.includes(f));
+
+  // ITEM 3: Tính kết quả theo đủ families của batch, đủ variants, link catalog và ảnh xuất hợp lệ.
+  // Thiếu ảnh phải ghi PARTIAL, không báo hoàn tất.
+  const batchFamiliesCount = targetFamilies.length;
+  const allFamiliesInBatchProcessed = sectionsCreated.length === batchFamiliesCount;
+  const allLinkagesVerified = sectionsCreated.length > 0 && sectionsCreated.every(s => s.verifiedLinkage);
+  const allCatalogCardsLinked = sectionsCreated.length > 0 && sectionsCreated.every(s => s.catalogCardLinked);
+  const allScreenshotsValid = sectionsCreated.length > 0 && sectionsCreated.every(s => s.hasValidScreenshot);
+  const allVariantsMatched = sectionsCreated.length > 0 && sectionsCreated.every(s => s.matrixInstancesCount === s.expectedVariantsCount);
+  const noStuckStep = !stuckStep;
+
+  const isCompleted = allFamiliesInBatchProcessed && allLinkagesVerified && allCatalogCardsLinked && allScreenshotsValid && allVariantsMatched && noStuckStep;
+  const status: 'COMPLETED' | 'PARTIAL' | 'FAILED' = isCompleted ? 'COMPLETED' : (sectionsCreated.length > 0 ? 'PARTIAL' : 'FAILED');
 
   return {
-    passed: sectionsCreated.length > 0 && sectionsCreated.every(s => s.verifiedLinkage),
+    passed: isCompleted,
+    status,
     action: 'BUILD_STATES_DOCS',
     timestamp: new Date().toISOString(),
     targetFileKey: 'MMpjP9AnveDuv43uqRxMsQ',
     docName: root.name,
     requestedBatch,
+    stuckStep: stuckStep || undefined,
     completedFamiliesCount: completedFamilies.length,
     totalTargetFamilies: TARGET_8_FAMILIES.length,
+    batchFamiliesCount,
     completedFamilies,
     pendingFamilies,
-    baselinePreserved: true,
+    partialFamilies,
+    baselinePreservedScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
     catalogPaginationHighlighted,
     sectionsCreated,
     screenshots
