@@ -9,8 +9,8 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
-const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG'];
-const BUILD_BADGE = '20261110.1530-r16-catalog-nav-final';
+const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG', 'BUILD_STATES_DOCS'];
+const BUILD_BADGE = '20261110.1600-r18-states-docs-v2';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -315,6 +315,14 @@ async function handleRequest(req, res) {
           const catalogPath = path.join(ARTIFACTS_DIR, 'airdata-catalog-result.json');
           fs.writeFileSync(catalogPath, JSON.stringify(body.result, null, 2), 'utf8');
           savedArtifacts.push(catalogPath);
+        } else if (body.result.action === 'BUILD_STATES_DOCS') {
+          const batchTag = body.result.requestedBatch !== undefined ? `batch-${body.result.requestedBatch}` : 'all';
+          const docsBatchPath = path.join(ARTIFACTS_DIR, `airdata-states-docs-${batchTag}.json`);
+          fs.writeFileSync(docsBatchPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(docsBatchPath);
+          const docsPath = path.join(ARTIFACTS_DIR, 'airdata-states-docs-result.json');
+          fs.writeFileSync(docsPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(docsPath);
         } else {
           const jsonPath = path.join(ARTIFACTS_DIR, 'airdata-integrated-result.json');
           fs.writeFileSync(jsonPath, JSON.stringify(body.result, null, 2), 'utf8');
