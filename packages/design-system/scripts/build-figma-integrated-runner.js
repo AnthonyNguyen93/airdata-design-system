@@ -53,6 +53,7 @@ const postflightTs = fs.readFileSync(path.join(screensDir, 'native-postflight.ts
 const auditLibTs = fs.readFileSync(path.join(screensDir, 'audit-library.ts'), 'utf8');
 const auditExpTs = fs.readFileSync(path.join(screensDir, 'audit-expansion.ts'), 'utf8');
 const organizePagesTs = fs.readFileSync(path.join(screensDir, 'organize-pages.ts'), 'utf8');
+const catalog42Ts = fs.readFileSync(path.join(screensDir, 'build-catalog-42.ts'), 'utf8');
 
 // 4. Unified orchestration handler
 const unifiedHandler = `
@@ -282,6 +283,22 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
     return;
   }
 
+  if (message.type === 'BUILD_CATALOG') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      currentStep = 'Xây dựng Catalog trực quan 42 Functional Families';
+      figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_CATALOG', phase: currentStep + '...', jobId });
+      const catalogResult = await buildAirdataVisualCatalog42(figma);
+      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_CATALOG', ...catalogResult, jobId });
+    } catch (error) {
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_CATALOG', message: String(error), jobId });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
   // Hosted pilot actions (CHECK, APPLY, CONFIG)
   if (['CHECK', 'APPLY', 'CONFIG'].includes(message.type || '')) {
     await handleAirdataPilotMessage(message);
@@ -296,7 +313,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
 };
 `;
 
-const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + unifiedHandler;
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + catalog42Ts + '\n' + unifiedHandler;
 
 console.log('Transpiling integrated runner with TypeScript 5.6.2...');
 const compiled = ts.transpileModule(fullTs, {
@@ -335,7 +352,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1530-r8-pages-safe';
+const BUILD_CODE = '20261110.1530-r13-catalog-synced';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -792,6 +809,17 @@ const uiHtml = `<!doctype html>
       if (r.action === 'ORGANIZE_PAGES') {
         status.textContent = 'Đã chuẩn hóa 7 pages Airdata:\\n' +
           (r.after ? r.after.map(p => p.index + '. ' + p.name).join('\\n') : 'Thành công');
+        reportBridgeResult(r, false);
+        return;
+      }
+
+      if (r.action === 'BUILD_CATALOG') {
+        status.textContent = 'Đã xây dựng Catalog 42 Functional Families:\\n' +
+          '- Tổng families: ' + r.totalFamilies + '\\n' +
+          '- Nhóm chức năng: ' + r.groupsCount + '\\n' +
+          '- Instances liên kết: ' + r.instancesCreatedCount + '\\n' +
+          '- Hyperlinks master: ' + r.hyperlinksCreatedCount + '\\n' +
+          '- Screenshots: ' + (r.screenshots ? r.screenshots.length : 0);
         reportBridgeResult(r, false);
         return;
       }

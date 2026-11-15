@@ -9,8 +9,8 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
-const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES'];
-const BUILD_BADGE = '20261110.1530-r8-pages-safe';
+const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG'];
+const BUILD_BADGE = '20261110.1530-r13-catalog-synced';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -311,6 +311,10 @@ async function handleRequest(req, res) {
           const statusPath = path.join(ARTIFACTS_DIR, 'airdata-check-status-r8.json');
           fs.writeFileSync(statusPath, JSON.stringify(body.result, null, 2), 'utf8');
           savedArtifacts.push(statusPath);
+        } else if (body.result.action === 'BUILD_CATALOG') {
+          const catalogPath = path.join(ARTIFACTS_DIR, 'airdata-catalog-result.json');
+          fs.writeFileSync(catalogPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(catalogPath);
         } else {
           const jsonPath = path.join(ARTIFACTS_DIR, 'airdata-integrated-result.json');
           fs.writeFileSync(jsonPath, JSON.stringify(body.result, null, 2), 'utf8');
@@ -354,7 +358,9 @@ async function handleRequest(req, res) {
       for (const shot of screenshots) {
         if (shot.pngBase64) {
           let pngPath;
-          if (shot.family) {
+          if (shot.filename) {
+            pngPath = path.join(ARTIFACTS_DIR, shot.filename);
+          } else if (shot.family) {
             fs.mkdirSync(previewDir, { recursive: true });
             const safeFamily = shot.family.replace(/[^a-zA-Z0-9_-]/g, '_');
             pngPath = path.join(previewDir, `${safeFamily}.png`);
