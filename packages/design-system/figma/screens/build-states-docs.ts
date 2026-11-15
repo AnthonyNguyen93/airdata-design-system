@@ -477,15 +477,39 @@ async function safeGetAsyncMainComp(instance: InstanceNode, timeoutMs = 2000): P
   }
 }
 
-async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number | string; preserveExistingButton?: boolean } = {}): Promise<StateDocResult> {
+function sendStepArtifact(api: PluginAPI, jobId: string | undefined, payload: {
+  filename: string;
+  pngBase64?: string;
+  jsonData?: any;
+  stepName?: string;
+}) {
+  try {
+    if (api.ui && typeof api.ui.postMessage === 'function') {
+      api.ui.postMessage({
+        type: 'STEP_ARTIFACT',
+        jobId,
+        ...payload
+      });
+    }
+  } catch (_) {}
+}
+
+async function buildAirdataStatesDocs(api: PluginAPI, params: {
+  batch?: number | string;
+  targetFamily?: string;
+  jobId?: string;
+  preserveExistingButton?: boolean;
+} = {}): Promise<StateDocResult> {
   const root = api.root;
   if (!root) throw new Error('Root document không tồn tại.');
 
   const requestedBatch = params.batch !== undefined ? params.batch : 'all';
 
-  // 1. Phân loại các families cần làm dựa trên requestedBatch
+  // 1. Phân loại các families cần làm dựa trên targetFamily hoặc requestedBatch
   let targetFamilies = TARGET_8_FAMILIES;
-  if (requestedBatch === 1 || requestedBatch === '1') {
+  if (params.targetFamily) {
+    targetFamilies = TARGET_8_FAMILIES.filter(f => f.family.toLowerCase() === params.targetFamily!.toLowerCase());
+  } else if (requestedBatch === 1 || requestedBatch === '1') {
     targetFamilies = TARGET_8_FAMILIES.filter(f => f.batch === 1);
   } else if (requestedBatch === 2 || requestedBatch === '2') {
     targetFamilies = TARGET_8_FAMILIES.filter(f => f.batch === 2);
@@ -550,29 +574,78 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       const specimenBlock = sectionFrame.children.find(c => c.name === 'Default Specimen Showcase' || c.name.includes('Specimen')) as FrameNode;
       const matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix')) as FrameNode;
 
+      const directChildrenNames = sectionFrame.children.map(c => c.name);
       const structurePassed = Boolean(headerBlock && usageGuide && propertiesBox && missingStates && specimenBlock && matrixBlock);
 
-      // 2. Đọc riêng Default Specimen (Instance ID, Main Component ID)
+      const phase1Structure = {
+        family: 'Button',
+        sectionId: sectionFrame.id,
+        dimensions: { width: sectionFrame.width, height: sectionFrame.height },
+        nodeCount: countSubtreeNodes(sectionFrame),
+        directChildrenCount: directChildrenNames.length,
+        directChildrenNames,
+        structurePassed,
+        containers: {
+          headerBlock: Boolean(headerBlock),
+          usageGuide: Boolean(usageGuide),
+          propertiesBox: Boolean(propertiesBox),
+          missingStates: Boolean(missingStates),
+          specimenBlock: Boolean(specimenBlock),
+          matrixBlock: Boolean(matrixBlock)
+        }
+      };
+      sendStepArtifact(api, params.jobId, {
+        filename: 'airdata-button-phase1-structure.json',
+        jsonData: phase1Structure,
+        stepName: 'Phase 1: Button Structure Inspection'
+      });
+
+      // 2. Đọc riêng Default Specimen & Variants Matrix với Fail-Fast & Master Hydration Check
+      let linkageFailedFast = false;
       let defaultInstanceVerified: boolean | 'UNKNOWN' = 'UNKNOWN';
       let defaultSpecimenDetail: StateDocFamilyResult['defaultSpecimenDetail'] = undefined;
+
+      // Master ComponentSet inspection (nếu đã nạp vào bộ nhớ qua UI)
+      let masterSetNode: ComponentSetNode | null = null;
+      let masterVariants: { id: string; name: string }[] = [];
+      try {
+        const p = api.getNodeByIdAsync(fam.masterSetId);
+        const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 1500));
+        const resNode = await Promise.race([p, timeoutP]);
+        if (resNode && (resNode as BaseNode).type === 'COMPONENT_SET') {
+          masterSetNode = resNode as ComponentSetNode;
+          masterVariants = (masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[]).map(c => ({ id: c.id, name: c.name }));
+        }
+      } catch (_) {}
+
       if (specimenBlock) {
         const defaultInst = findNodeDescendant<InstanceNode>(specimenBlock, n => n.type === 'INSTANCE');
         if (defaultInst) {
-          const mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
-          const mainCompId = mainComp ? mainComp.id : null;
-          const mainCompName = mainComp ? mainComp.name : null;
-          let isLinked: boolean | 'UNKNOWN' = 'UNKNOWN';
-          if (mainComp) {
-            isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
+          let mainComp: ComponentNode | null = defaultInst.mainComponent;
+          if (!mainComp) {
+            mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
           }
-          defaultInstanceVerified = isLinked;
-          defaultSpecimenDetail = {
-            instanceId: defaultInst.id,
-            instanceName: defaultInst.name,
-            mainComponentId: mainCompId,
-            mainComponentName: mainCompName,
-            isLinked
-          };
+          if (mainComp) {
+            const isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
+            defaultInstanceVerified = isLinked;
+            defaultSpecimenDetail = {
+              instanceId: defaultInst.id,
+              instanceName: defaultInst.name,
+              mainComponentId: mainComp.id,
+              mainComponentName: mainComp.name,
+              isLinked
+            };
+          } else {
+            defaultInstanceVerified = 'UNKNOWN';
+            defaultSpecimenDetail = {
+              instanceId: defaultInst.id,
+              instanceName: defaultInst.name,
+              mainComponentId: null,
+              mainComponentName: null,
+              isLinked: 'UNKNOWN'
+            };
+            linkageFailedFast = true;
+          }
         }
       }
 
@@ -582,46 +655,70 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       let matrixUnknownCount = 0;
       if (matrixBlock) {
         const matrixInstances = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
-        for (const inst of matrixInstances) {
-          const mainComp = await safeGetAsyncMainComp(inst, 2000);
-          const mainCompId = mainComp ? mainComp.id : null;
-          const mainCompName = mainComp ? mainComp.name : null;
-          let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
+        for (let i = 0; i < matrixInstances.length; i++) {
+          const inst = matrixInstances[i];
+          if (linkageFailedFast) {
+            // Short-circuit: fail fast immediately to avoid 15x cross-page wait loops
+            matrixUnknownCount++;
+            matrixInstancesDetail.push({
+              instanceId: inst.id,
+              instanceName: inst.name,
+              mainComponentId: null,
+              mainComponentName: null,
+              linkageStatus: 'UNKNOWN'
+            });
+            continue;
+          }
+
+          let mainComp: ComponentNode | null = inst.mainComponent;
+          if (!mainComp) {
+            mainComp = await safeGetAsyncMainComp(inst, 2000);
+          }
+
           if (mainComp) {
+            let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
             if (mainComp.parent && mainComp.parent.id === fam.masterSetId) {
               linkageStatus = 'VERIFIED';
               matrixVerifiedCount++;
             } else {
               linkageStatus = 'MISMATCH';
             }
+            matrixInstancesDetail.push({
+              instanceId: inst.id,
+              instanceName: inst.name,
+              mainComponentId: mainComp.id,
+              mainComponentName: mainComp.name,
+              linkageStatus
+            });
           } else {
-            linkageStatus = 'UNKNOWN';
+            // First dependency failure in matrix -> trip fail-fast
+            linkageFailedFast = true;
             matrixUnknownCount++;
+            matrixInstancesDetail.push({
+              instanceId: inst.id,
+              instanceName: inst.name,
+              mainComponentId: null,
+              mainComponentName: null,
+              linkageStatus: 'UNKNOWN'
+            });
           }
-          matrixInstancesDetail.push({
-            instanceId: inst.id,
-            instanceName: inst.name,
-            mainComponentId: mainCompId,
-            mainComponentName: mainCompName,
-            linkageStatus
-          });
         }
       }
 
       const uniqueMainCompIds = Array.from(new Set(matrixInstancesDetail.map(d => d.mainComponentId).filter(Boolean))) as string[];
       const matrixInstancesCount = matrixInstancesDetail.length;
 
-      // Variants coverage passed
+      // Variants coverage passed: strictly check actual mainComponent IDs against master
       let variantsCoveragePassed = false;
       if (matrixInstancesCount === fam.variantCount) {
         if (uniqueMainCompIds.length === fam.variantCount) {
           variantsCoveragePassed = true;
-        } else if (matrixUnknownCount > 0 && uniqueMainCompIds.length + matrixUnknownCount >= fam.variantCount) {
-          variantsCoveragePassed = true;
+        } else if (matrixUnknownCount > 0) {
+          variantsCoveragePassed = false;
         }
       }
 
-      // Linkage passed
+      // Linkage passed: strictly check
       let linkagePassed: boolean | 'UNKNOWN' = 'UNKNOWN';
       if (matrixInstancesDetail.some(d => d.linkageStatus === 'MISMATCH')) {
         linkagePassed = false;
@@ -632,6 +729,30 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       } else {
         linkagePassed = false;
       }
+
+      const phase2Linkage = {
+        family: 'Button',
+        sectionId: sectionFrame.id,
+        masterSetId: fam.masterSetId,
+        masterHydrated: Boolean(masterSetNode),
+        masterVariantsCount: masterVariants.length,
+        masterVariants,
+        defaultSpecimenDetail,
+        matrixInstancesCount,
+        uniqueMainCompIdsCount: uniqueMainCompIds.length,
+        uniqueMainCompIds,
+        matrixVerifiedCount,
+        matrixUnknownCount,
+        linkageFailedFast,
+        variantsCoveragePassed,
+        linkagePassed,
+        matrixInstancesDetail
+      };
+      sendStepArtifact(api, params.jobId, {
+        filename: 'airdata-button-phase2-linkage.json',
+        jsonData: phase2Linkage,
+        stepName: 'Phase 2: Button Linkage & Variants'
+      });
 
       // 4. Xuất Header ở scale 1 trước, rồi Default và Matrix tuần tự
       const famScreenshots: StateDocScreenshot[] = [];
@@ -663,6 +784,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
             };
             famScreenshots.push(shot);
             screenshots.push(shot);
+            sendStepArtifact(api, params.jobId, {
+              filename: shot.filename,
+              pngBase64: shot.pngBase64,
+              stepName: 'Phase 3: Button Header Export'
+            });
           } else {
             stuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
           }
@@ -700,6 +826,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
             };
             famScreenshots.push(shot);
             screenshots.push(shot);
+            sendStepArtifact(api, params.jobId, {
+              filename: shot.filename,
+              pngBase64: shot.pngBase64,
+              stepName: 'Phase 3: Button Specimen Export'
+            });
           } else {
             stuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen Showcase (Node ID: ${specimenBlock.id}, Kích thước: ${specimenBlock.width}x${specimenBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
           }
@@ -735,6 +866,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
             };
             famScreenshots.push(shot);
             screenshots.push(shot);
+            sendStepArtifact(api, params.jobId, {
+              filename: shot.filename,
+              pngBase64: shot.pngBase64,
+              stepName: 'Phase 3: Button Matrix Export'
+            });
           } else {
             stuckStep = `exportAsync timeout (${durationMs}ms) trên Variants Matrix Container (Node ID: ${matrixBlock.id}, Kích thước: ${matrixBlock.width}x${matrixBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
           }
@@ -814,6 +950,58 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
     if (existingSection) {
       sectionFrame = existingSection;
       wasReused = true;
+      // If Variants Matrix Container is missing (e.g. Tabs 4183:11283), and master is accessible, append it
+      const hasMatrix = sectionFrame.children.some(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
+      if (!hasMatrix && masterSetNode && compChildren.length > 0) {
+        const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+        matrixContainer.counterAxisSizingMode = 'FIXED';
+        matrixContainer.resize(1200, 300);
+
+        const matrixHeader = figma.createText();
+        await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+        matrixHeader.fontSize = 14;
+        matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+        matrixContainer.appendChild(matrixHeader);
+
+        const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
+        gridRowWrap.counterAxisSizingMode = 'FIXED';
+        gridRowWrap.resize(1200, 200);
+
+        let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+        currentRow.counterAxisAlignItems = 'CENTER';
+
+        for (let i = 0; i < compChildren.length; i++) {
+          const comp = compChildren[i];
+          const inst = comp.createInstance();
+          inst.name = `Variant [${i + 1}] · ${comp.name}`;
+
+          const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
+          cellCard.paddingTop = 12; cellCard.paddingBottom = 12; cellCard.paddingLeft = 14; cellCard.paddingRight = 14;
+          cellCard.fills = [{ type: 'SOLID', color: WHITE }];
+          cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+          cellCard.strokeWeight = 1; cellCard.cornerRadius = 6;
+
+          const cellLabel = figma.createText();
+          await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
+          cellLabel.fontSize = 10;
+          cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
+
+          cellCard.appendChild(cellLabel);
+          cellCard.appendChild(inst);
+          currentRow.appendChild(cellCard);
+
+          if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
+            gridRowWrap.appendChild(currentRow);
+            if (i < compChildren.length - 1) {
+              currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+              currentRow.counterAxisAlignItems = 'CENTER';
+            }
+          }
+        }
+
+        matrixContainer.appendChild(gridRowWrap);
+        sectionFrame.appendChild(matrixContainer);
+      }
     } else {
       // Dựng section mới cho Tabs hoặc Pagination
       sectionFrame = figma.createFrame();
@@ -1044,61 +1232,117 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
     const specimenBlock = sectionFrame.children.find(c => c.name === 'Default Specimen Showcase' || c.name.includes('Specimen')) as FrameNode;
     const matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix')) as FrameNode;
 
+    const directChildrenNames = sectionFrame.children.map(c => c.name);
     const structurePassed = Boolean(headerBlock && usageGuide && propertiesBox && missingStates && specimenBlock && matrixBlock);
 
-    // Default specimen detail
+    sendStepArtifact(api, params.jobId, {
+      filename: `airdata-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-phase1-structure.json`,
+      jsonData: {
+        family: fam.family,
+        sectionId: sectionFrame.id,
+        dimensions: { width: sectionFrame.width, height: sectionFrame.height },
+        nodeCount: countSubtreeNodes(sectionFrame),
+        directChildrenCount: directChildrenNames.length,
+        directChildrenNames,
+        structurePassed,
+        containers: {
+          headerBlock: Boolean(headerBlock),
+          usageGuide: Boolean(usageGuide),
+          propertiesBox: Boolean(propertiesBox),
+          missingStates: Boolean(missingStates),
+          specimenBlock: Boolean(specimenBlock),
+          matrixBlock: Boolean(matrixBlock)
+        }
+      },
+      stepName: `Phase 1: ${fam.family} Structure Inspection`
+    });
+
+    // Default specimen detail with fail-fast
+    let linkageFailedFast = false;
     let defaultInstanceVerified: boolean | 'UNKNOWN' = 'UNKNOWN';
     let defaultSpecimenDetail: StateDocFamilyResult['defaultSpecimenDetail'] = undefined;
     if (specimenBlock) {
       const defaultInst = findNodeDescendant<InstanceNode>(specimenBlock, n => n.type === 'INSTANCE');
       if (defaultInst) {
-        const mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
-        const mainCompId = mainComp ? mainComp.id : null;
-        const mainCompName = mainComp ? mainComp.name : null;
-        let isLinked: boolean | 'UNKNOWN' = 'UNKNOWN';
-        if (mainComp) {
-          isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
+        let mainComp: ComponentNode | null = defaultInst.mainComponent;
+        if (!mainComp) {
+          mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
         }
-        defaultInstanceVerified = isLinked;
-        defaultSpecimenDetail = {
-          instanceId: defaultInst.id,
-          instanceName: defaultInst.name,
-          mainComponentId: mainCompId,
-          mainComponentName: mainCompName,
-          isLinked
-        };
+        if (mainComp) {
+          const isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
+          defaultInstanceVerified = isLinked;
+          defaultSpecimenDetail = {
+            instanceId: defaultInst.id,
+            instanceName: defaultInst.name,
+            mainComponentId: mainComp.id,
+            mainComponentName: mainComp.name,
+            isLinked
+          };
+        } else {
+          defaultInstanceVerified = 'UNKNOWN';
+          defaultSpecimenDetail = {
+            instanceId: defaultInst.id,
+            instanceName: defaultInst.name,
+            mainComponentId: null,
+            mainComponentName: null,
+            isLinked: 'UNKNOWN'
+          };
+          linkageFailedFast = true;
+        }
       }
     }
 
-    // Matrix instances detail
+    // Matrix instances detail with fail-fast
     const matrixInstancesDetail: NonNullable<StateDocFamilyResult['matrixInstancesDetail']> = [];
     let matrixVerifiedCount = 0;
     let matrixUnknownCount = 0;
     if (matrixBlock) {
       const matrixInstances = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
-      for (const inst of matrixInstances) {
-        const mainComp = await safeGetAsyncMainComp(inst, 2000);
-        const mainCompId = mainComp ? mainComp.id : null;
-        const mainCompName = mainComp ? mainComp.name : null;
-        let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
+      for (let i = 0; i < matrixInstances.length; i++) {
+        const inst = matrixInstances[i];
+        if (linkageFailedFast) {
+          matrixUnknownCount++;
+          matrixInstancesDetail.push({
+            instanceId: inst.id,
+            instanceName: inst.name,
+            mainComponentId: null,
+            mainComponentName: null,
+            linkageStatus: 'UNKNOWN'
+          });
+          continue;
+        }
+
+        let mainComp: ComponentNode | null = inst.mainComponent;
+        if (!mainComp) {
+          mainComp = await safeGetAsyncMainComp(inst, 2000);
+        }
+
         if (mainComp) {
+          let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
           if (mainComp.parent && mainComp.parent.id === fam.masterSetId) {
             linkageStatus = 'VERIFIED';
             matrixVerifiedCount++;
           } else {
             linkageStatus = 'MISMATCH';
           }
+          matrixInstancesDetail.push({
+            instanceId: inst.id,
+            instanceName: inst.name,
+            mainComponentId: mainComp.id,
+            mainComponentName: mainComp.name,
+            linkageStatus
+          });
         } else {
-          linkageStatus = 'UNKNOWN';
+          linkageFailedFast = true;
           matrixUnknownCount++;
+          matrixInstancesDetail.push({
+            instanceId: inst.id,
+            instanceName: inst.name,
+            mainComponentId: null,
+            mainComponentName: null,
+            linkageStatus: 'UNKNOWN'
+          });
         }
-        matrixInstancesDetail.push({
-          instanceId: inst.id,
-          instanceName: inst.name,
-          mainComponentId: mainCompId,
-          mainComponentName: mainCompName,
-          linkageStatus
-        });
       }
     }
 
@@ -1109,8 +1353,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
     if (matrixInstancesCount === fam.variantCount) {
       if (uniqueMainCompIds.length === fam.variantCount) {
         variantsCoveragePassed = true;
-      } else if (matrixUnknownCount > 0 && uniqueMainCompIds.length + matrixUnknownCount >= fam.variantCount) {
-        variantsCoveragePassed = true;
+      } else if (matrixUnknownCount > 0) {
+        variantsCoveragePassed = false;
       }
     }
 
@@ -1124,6 +1368,26 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
     } else {
       linkagePassed = false;
     }
+
+    sendStepArtifact(api, params.jobId, {
+      filename: `airdata-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-phase2-linkage.json`,
+      jsonData: {
+        family: fam.family,
+        sectionId: sectionFrame.id,
+        masterSetId: fam.masterSetId,
+        defaultSpecimenDetail,
+        matrixInstancesCount,
+        uniqueMainCompIdsCount: uniqueMainCompIds.length,
+        uniqueMainCompIds,
+        matrixVerifiedCount,
+        matrixUnknownCount,
+        linkageFailedFast,
+        variantsCoveragePassed,
+        linkagePassed,
+        matrixInstancesDetail
+      },
+      stepName: `Phase 2: ${fam.family} Linkage & Variants`
+    });
 
     // Xuất ảnh tuần tự ở scale 1.0
     const famScreenshots: StateDocScreenshot[] = [];
@@ -1153,6 +1417,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
           };
           famScreenshots.push(shot);
           screenshots.push(shot);
+          sendStepArtifact(api, params.jobId, {
+            filename: shot.filename,
+            pngBase64: shot.pngBase64,
+            stepName: `Phase 3: ${fam.family} Header Export`
+          });
         } else {
           stuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block ${fam.family} (Scale: 1.0). Dừng batch.`;
         }
@@ -1187,6 +1456,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
           };
           famScreenshots.push(shot);
           screenshots.push(shot);
+          sendStepArtifact(api, params.jobId, {
+            filename: shot.filename,
+            pngBase64: shot.pngBase64,
+            stepName: `Phase 3: ${fam.family} Specimen Export`
+          });
         } else {
           stuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen ${fam.family} (Scale: 1.0). Dừng batch.`;
         }
@@ -1221,6 +1495,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
           };
           famScreenshots.push(shot);
           screenshots.push(shot);
+          sendStepArtifact(api, params.jobId, {
+            filename: shot.filename,
+            pngBase64: shot.pngBase64,
+            stepName: `Phase 3: ${fam.family} Matrix Export`
+          });
         } else {
           stuckStep = `exportAsync timeout (${durationMs}ms) trên Variant Matrix ${fam.family} (Scale: 1.0). Dừng batch.`;
         }

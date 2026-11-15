@@ -10,7 +10,7 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG', 'BUILD_STATES_DOCS', 'DIAGNOSE_STATES_DOCS'];
-const BUILD_BADGE = '20261110.1800-r25-batch1-v1';
+const BUILD_BADGE = '20261110.1830-r26-phased-v1';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {
@@ -276,22 +276,61 @@ async function handleRequest(req, res) {
     return;
   }
 
+  // 4b. Step Artifact Streaming (called incrementally after each phase/export)
+  if (req.method === 'POST' && pathname === '/api/bridge/artifact') {
+    try {
+      const body = await parseJsonBody(req);
+      const jobId = body.jobId;
+      const filename = body.filename;
+      const pngBase64 = body.pngBase64;
+      const jsonData = body.jsonData;
+      const stepName = body.stepName || 'step';
+
+      fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
+      let savedPath = null;
+      if (filename && pngBase64) {
+        savedPath = path.join(ARTIFACTS_DIR, filename);
+        fs.writeFileSync(savedPath, Buffer.from(pngBase64, 'base64'));
+      } else if (filename && jsonData) {
+        savedPath = path.join(ARTIFACTS_DIR, filename);
+        fs.writeFileSync(savedPath, JSON.stringify(jsonData, null, 2), 'utf8');
+      }
+
+      if (savedPath) {
+        if (activeJob && (!jobId || activeJob.id === jobId)) {
+          if (!activeJob.artifacts.includes(savedPath)) {
+            activeJob.artifacts.push(savedPath);
+          }
+        }
+        console.log(`[Bridge Server] Saved step artifact: ${filename} for job ${jobId || 'active'} (${stepName})`);
+      }
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, saved: Boolean(savedPath), filename }));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: String(err.message || err) }));
+    }
+    return;
+  }
+
   // 5. Plugin Complete (called by Figma plugin when job finishes)
   if (req.method === 'POST' && pathname === '/api/bridge/complete') {
     try {
       const body = await parseJsonBody(req);
       const jobId = body.jobId;
 
-      if (!activeJob || activeJob.id !== jobId) {
+      let targetJob = (activeJob && activeJob.id === jobId) ? activeJob : jobHistory.find(j => j.id === jobId);
+      if (!targetJob) {
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: `Job '${jobId}' not found or mismatch` }));
         return;
       }
 
-      activeJob.status = body.status === 'FAILED' ? 'FAILED' : (body.status === 'PARTIAL' ? 'PARTIAL' : 'COMPLETED');
-      activeJob.completedAt = new Date().toISOString();
-      activeJob.result = body.result || null;
-      activeJob.error = body.error || null;
+      targetJob.status = body.status === 'FAILED' ? 'FAILED' : (body.status === 'PARTIAL' ? 'PARTIAL' : 'COMPLETED');
+      targetJob.completedAt = new Date().toISOString();
+      targetJob.result = body.result || null;
+      targetJob.error = body.error || null;
 
       // Save artifacts to repo
       fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
@@ -386,15 +425,17 @@ async function handleRequest(req, res) {
         }
       }
 
-      activeJob.artifacts = savedArtifacts;
-      jobHistory.push({ ...activeJob });
+      targetJob.artifacts = Array.from(new Set([...(targetJob.artifacts || []), ...savedArtifacts]));
+      if (!jobHistory.some(j => j.id === targetJob.id)) {
+        jobHistory.push({ ...targetJob });
+      }
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({
         success: true,
         jobId,
-        status: activeJob.status,
-        artifactsSaved: savedArtifacts.length
+        status: targetJob.status,
+        artifactsSaved: targetJob.artifacts.length
       }));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });

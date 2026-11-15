@@ -10,6 +10,8 @@ const token = session.token;
 const batchArg = process.argv[2] || '1';
 const autoNext = process.argv.includes('--auto-next') || batchArg === 'all';
 const preserveExistingButton = process.argv.includes('--preserve-button');
+const familyIdx = process.argv.indexOf('--family');
+const targetFamily = familyIdx !== -1 ? process.argv[familyIdx + 1] : undefined;
 
 function request(method, path, body = null) {
   return new Promise((resolve, reject) => {
@@ -42,12 +44,13 @@ function request(method, path, body = null) {
 }
 
 async function executeSingleBatch(batchNum) {
-  console.log(`\n=== Starting BUILD_STATES_DOCS Job (Batch: ${batchNum}, preserveButton: ${preserveExistingButton}) ===`);
+  const famTag = targetFamily ? ` (Target Family: ${targetFamily})` : '';
+  console.log(`\n=== Starting BUILD_STATES_DOCS Job (Batch: ${batchNum}${famTag}, preserveButton: ${preserveExistingButton}) ===`);
 
   // 1. Post job
   const postRes = await request('POST', '/api/jobs', {
     action: 'BUILD_STATES_DOCS',
-    params: { batch: batchNum, preserveExistingButton }
+    params: { batch: batchNum, targetFamily, preserveExistingButton }
   });
   if (postRes.status !== 201 && postRes.status !== 200) {
     console.error('Failed to post job:', postRes);
@@ -117,12 +120,12 @@ async function executeSingleBatch(batchNum) {
       };
     }
 
-    if (elapsed > 180) {
-      console.error('Timeout after 180s waiting for job completion');
+    if (elapsed > 300) {
+      console.error('Timeout after 300s waiting for job completion');
       return {
         success: false,
         status: 'FAILED',
-        error: 'Timeout after 180s waiting for job completion',
+        error: 'Timeout after 300s waiting for job completion',
         jobId
       };
     }

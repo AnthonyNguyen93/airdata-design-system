@@ -142,7 +142,7 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
 
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1800-r25-batch1-v1' });
+  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1830-r26-phased-v1' });
 } catch (_) {}
 
 figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: string]: any }, props: OnMessageProperties) => {
@@ -306,7 +306,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
         action: 'CHECK_STATUS',
         jobId,
         status: 'OK',
-        codeBuild: '20261110.1800-r25-batch1-v1',
+        codeBuild: '20261110.1830-r26-phased-v1',
         docName: figma.root ? figma.root.name : '',
         currentPage: figma.currentPage ? figma.currentPage.name : '',
         fileKey: figma.fileKey || null,
@@ -364,10 +364,10 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
     try {
       currentStep = 'Xây dựng tài liệu trực quan States & Variants';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
-      const statesDocResult = await buildAirdataStatesDocs(figma, (message as any).params || {});
-      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', ...statesDocResult, jobId });
+      const statesDocResult = await buildAirdataStatesDocs(figma, { ...((message as any).params || {}), jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', ...statesDocResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -381,9 +381,9 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
       const diagResult = await diagnoseAirdataStatesDocs(figma);
-      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', ...diagResult, jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', ...diagResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -443,7 +443,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1800-r25-batch1-v1';
+const BUILD_CODE = '20261110.1830-r26-phased-v1';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -845,6 +845,28 @@ const uiHtml = `<!doctype html>
         figmaDocName = r.docName || '';
         const docEl = document.getElementById('diagDoc');
         if (docEl) docEl.textContent = (figmaDocName || 'Airdata') + ' (' + (figmaFileKey || 'undefined/preflight') + ')';
+        return;
+      }
+
+      if (r.type === 'STEP_ARTIFACT') {
+        fetch(BRIDGE_BASE + '/api/bridge/artifact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-airdata-token': bridgeToken
+          },
+          body: JSON.stringify({
+            jobId: r.jobId || currentJobId,
+            filename: r.filename,
+            pngBase64: r.pngBase64,
+            jsonData: r.jsonData,
+            stepName: r.stepName
+          })
+        }).then(() => {
+          updateDiag('4', 'Step Artifact Streamed', 'Đã lưu: ' + r.filename + ' (' + (r.stepName || '') + ')', 'success');
+        }).catch(err => {
+          console.warn('Failed to stream step artifact:', err);
+        });
         return;
       }
 
