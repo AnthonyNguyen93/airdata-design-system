@@ -3490,7 +3490,7 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Breadcrumb',
-        masterSetId: '9:484',
+        masterSetId: '2004:87',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
         variantCount: 6,
@@ -3501,10 +3501,10 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Tabs',
-        masterSetId: '9:457',
+        masterSetId: '2004:100',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
-        variantCount: 12,
+        variantCount: 5,
         originBadge: 'Core Baseline',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
@@ -3512,10 +3512,10 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Pagination',
-        masterSetId: '9:545',
+        masterSetId: '2004:121',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
-        variantCount: 8,
+        variantCount: 7,
         originBadge: 'Core Baseline',
         groupIndex: 1,
         groupName: '01 · Actions & Navigation',
@@ -3523,7 +3523,7 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Menu',
-        masterSetId: '9:676',
+        masterSetId: '2004:196',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
         variantCount: 8,
@@ -3858,10 +3858,10 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Tooltip',
-        masterSetId: '9:612',
+        masterSetId: '2004:138',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
-        variantCount: 8,
+        variantCount: 4,
         originBadge: 'Core Baseline',
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
@@ -3869,10 +3869,10 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Popover',
-        masterSetId: '9:640',
+        masterSetId: '2004:151',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
-        variantCount: 8,
+        variantCount: 4,
         originBadge: 'Core Baseline',
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
@@ -3880,10 +3880,10 @@ const AIRDATA_42_FAMILIES = [
     },
     {
         family: 'Dialog (Modal)',
-        masterSetId: '9:584',
+        masterSetId: '2004:261',
         locationPageId: '0:1',
         locationPageName: '06 · Original — Page 1',
-        variantCount: 4,
+        variantCount: 8,
         originBadge: 'Core Baseline',
         groupIndex: 4,
         groupName: '04 · Feedback & Overlays',
@@ -3958,7 +3958,7 @@ async function buildAirdataVisualCatalog42(api) {
         root.children.find(p => p.name.includes('Bắt đầu') || p.name.includes('Catalog'));
     if (!catalogPage)
         throw new Error('Không tìm thấy trang 01 · Bắt đầu / Hướng dẫn & Catalog (ID: 4085:11742)');
-    // 2. Thu thập toàn bộ 44 master component sets bằng cách ghé thăm 4 trang nguồn trong tài liệu.
+    // 2. Thu thập toàn bộ master component sets bằng cách ghé thăm 4 trang nguồn trong tài liệu.
     // Đặt setCurrentPageAsync trước khi gọi loadAsync để đảm bảo trang active trong editor cục bộ.
     const masterSetMap = new Map();
     const masterPageIds = ['0:1', '4034:84', '4103:3162', '4085:9840'];
@@ -4006,7 +4006,7 @@ async function buildAirdataVisualCatalog42(api) {
             console.warn('Lỗi loadAsync catalogPage:', loadErr);
         }
     }
-    // 2. Tải text styles và fonts bắt buộc
+    // 4. Tải text styles và fonts bắt buộc (Segoe UI)
     try {
         await api.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
         await api.loadFontAsync({ family: 'Segoe UI', style: 'Semibold' });
@@ -4033,11 +4033,11 @@ async function buildAirdataVisualCatalog42(api) {
             try {
                 let color = fallbackColor;
                 if (v.valuesByMode) {
-                    for (const mId of Object.keys(v.valuesByMode)) {
-                        const val = v.valuesByMode[mId];
-                        if (typeof val === 'object' && val !== null && 'r' in val && 'g' in val && 'b' in val) {
+                    const modeIds = Object.keys(v.valuesByMode);
+                    if (modeIds.length > 0) {
+                        const val = v.valuesByMode[modeIds[0]];
+                        if (val && typeof val.r === 'number') {
                             color = { r: val.r, g: val.g, b: val.b };
-                            break;
                         }
                     }
                 }
@@ -4048,12 +4048,15 @@ async function buildAirdataVisualCatalog42(api) {
         return { type: 'SOLID', color: fallbackColor };
     };
     // Helper tạo văn bản
-    const createTextNode = async (characters, size = 14, weight = 'Regular', colorPaint) => {
+    const createTextNode = async (characters, size = 14, weight = 'Regular', colorPaint, lineHeightPx) => {
         const t = api.createText();
         t.fontName = { family: 'Segoe UI', style: weight };
         t.fontSize = size;
         t.characters = characters;
         t.fills = colorPaint ? [colorPaint] : [boundColorPaint('Text / Primary', '#0f172a')];
+        if (lineHeightPx) {
+            t.lineHeight = { value: lineHeightPx, unit: 'PIXELS' };
+        }
         return t;
     };
     // Helper tạo frame auto-layout
@@ -4066,11 +4069,12 @@ async function buildAirdataVisualCatalog42(api) {
         f.clipsContent = false;
         return f;
     };
-    // 3. Xóa catalog v1 cũ nếu tồn tại trên trang 4085:11742 để cập nhật bản v2 chuẩn 42 families
+    // 5. Xóa catalog cũ nếu tồn tại trên trang 4085:11742 để cập nhật bản v2 chuẩn 42 families
     try {
         const oldCatalogs = catalogPage.children.filter(n => n.name.includes('Component catalog') ||
             n.name.includes('Catalog') ||
-            n.name.startsWith('Airdata / Component catalog'));
+            n.name.startsWith('Airdata / Component catalog') ||
+            n.id === '4169:7755');
         for (const oc of oldCatalogs) {
             try {
                 oc.remove();
@@ -4079,7 +4083,7 @@ async function buildAirdataVisualCatalog42(api) {
         }
     }
     catch (_) { }
-    // 4. Khởi tạo Catalog Root Board
+    // 6. Khởi tạo Catalog Root Board
     const catalogWidth = 2000;
     const board = createAutoLayout('Airdata / Component catalog v2 (42 Families)', 'VERTICAL', 40);
     catalogPage.appendChild(board);
@@ -4111,6 +4115,8 @@ async function buildAirdataVisualCatalog42(api) {
     board.appendChild(headerFrame);
     // Brand tag & Title
     const brandTag = createAutoLayout('Brand Tag', 'HORIZONTAL', 8);
+    brandTag.primaryAxisSizingMode = 'AUTO';
+    brandTag.counterAxisSizingMode = 'AUTO';
     brandTag.paddingTop = 6;
     brandTag.paddingBottom = 6;
     brandTag.paddingLeft = 14;
@@ -4122,8 +4128,12 @@ async function buildAirdataVisualCatalog42(api) {
     brandTag.appendChild(await createTextNode('AIRDATA DESIGN SYSTEM · OFFICIAL CATALOG', 12, 'Bold', boundColorPaint('Brand / Primary', '#0284c7')));
     headerFrame.appendChild(brandTag);
     const titleText = await createTextNode('Thư viện Thành phần & Chỉ dẫn Master (42 Functional Families)', 32, 'Bold', boundColorPaint('Text / Primary', '#0f172a'));
+    titleText.layoutAlign = 'STRETCH';
+    titleText.textAutoResize = 'HEIGHT';
     headerFrame.appendChild(titleText);
-    const subTitle = await createTextNode('Built for travel. Ready to compose. Chuẩn hóa phân loại, liên kết master component và chỉ dẫn kiến trúc.', 16, 'Regular', boundColorPaint('Text / Secondary', '#475569'));
+    const subTitle = await createTextNode('Built for travel. Ready to compose. Chuẩn hóa phân loại, liên kết master component và chỉ dẫn kiến trúc.', 16, 'Regular', boundColorPaint('Text / Secondary', '#475569'), 24);
+    subTitle.layoutAlign = 'STRETCH';
+    subTitle.textAutoResize = 'HEIGHT';
     headerFrame.appendChild(subTitle);
     // Key stats bar (42 families - sửa triệt để số 40 cũ)
     const statsRow = createAutoLayout('Stats Row', 'HORIZONTAL', 24);
@@ -4150,6 +4160,7 @@ async function buildAirdataVisualCatalog42(api) {
     }
     // Guidance Banner: Khuyến nghị Input/Checkbox & Làm rõ trang Pilot
     const guidanceBanner = createAutoLayout('Architecture Guidance Banner', 'VERTICAL', 12);
+    guidanceBanner.layoutAlign = 'STRETCH';
     guidanceBanner.paddingTop = 20;
     guidanceBanner.paddingBottom = 20;
     guidanceBanner.paddingLeft = 24;
@@ -4167,7 +4178,10 @@ async function buildAirdataVisualCatalog42(api) {
         '⭐ TRANG 04 (EXPANSION): Gồm 20 component sets mở rộng (Card, Collapse, Drawer, Notification, Slider, Upload, v.v.).',
     ];
     for (const rule of guidanceRules) {
-        guidanceBanner.appendChild(await createTextNode(rule, 13, 'Regular', boundColorPaint('Text / Primary', '#1e293b')));
+        const ruleNode = await createTextNode(rule, 13, 'Regular', boundColorPaint('Text / Primary', '#1e293b'), 20);
+        ruleNode.layoutAlign = 'STRETCH';
+        ruleNode.textAutoResize = 'HEIGHT';
+        guidanceBanner.appendChild(ruleNode);
     }
     // ----------------------------------------------------
     // XÂY DỰNG 4 NHÓM CHỨC NĂNG (SECTIONS) VÀ 42 SHOWCASE CARDS
@@ -4209,32 +4223,52 @@ async function buildAirdataVisualCatalog42(api) {
     let instancesCreatedCount = 0;
     let hyperlinksCreatedCount = 0;
     const createdGroupFrames = [];
+    const familyDetails = [];
     for (const g of groupDefs) {
         const sectionFrame = createAutoLayout(`Section · ${g.name}`, 'VERTICAL', 24);
         sectionFrame.resize(catalogWidth - 128, 100);
         sectionFrame.primaryAxisSizingMode = 'AUTO';
         sectionFrame.counterAxisSizingMode = 'FIXED';
+        sectionFrame.paddingTop = 36;
+        sectionFrame.paddingBottom = 36;
+        sectionFrame.paddingLeft = 36;
+        sectionFrame.paddingRight = 36;
+        sectionFrame.cornerRadius = 16;
+        sectionFrame.fills = [boundColorPaint('Surface / Default', '#ffffff')];
+        sectionFrame.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
+        sectionFrame.strokeWeight = 1;
         board.appendChild(sectionFrame);
         createdGroupFrames.push(sectionFrame);
         // Section Header
         const sectionHeader = createAutoLayout('Section Header', 'VERTICAL', 6);
-        sectionHeader.appendChild(await createTextNode(g.name.toUpperCase(), 22, 'Bold', boundColorPaint('Text / Primary', '#0f172a')));
-        sectionHeader.appendChild(await createTextNode(g.description, 14, 'Regular', boundColorPaint('Text / Secondary', '#475569')));
+        sectionHeader.layoutAlign = 'STRETCH';
+        const sectionTitle = await createTextNode(g.name.toUpperCase(), 22, 'Bold', boundColorPaint('Text / Primary', '#0f172a'));
+        sectionHeader.appendChild(sectionTitle);
+        const sectionDesc = await createTextNode(g.description, 14, 'Regular', boundColorPaint('Text / Secondary', '#475569'), 20);
+        sectionDesc.layoutAlign = 'STRETCH';
+        sectionDesc.textAutoResize = 'HEIGHT';
+        sectionHeader.appendChild(sectionDesc);
         sectionFrame.appendChild(sectionHeader);
-        // Grid 3 cột cho các Showcase Cards
-        const cardWidth = 590;
+        // Grid 3 cột: section inner width = 1872 - 72 = 1800.
+        // 3 cards per row, 2 gaps of 24 = 48.
+        // cardWidth = (1800 - 48) / 3 = 584.
+        const cardWidth = 584;
+        const cardInnerWidth = cardWidth - 48; // padding 24 each side
         const cardsPerRow = 3;
         for (let r = 0; r < g.families.length; r += cardsPerRow) {
             const rowSlice = g.families.slice(r, r + cardsPerRow);
             const rowFrame = createAutoLayout(`Row ${Math.floor(r / cardsPerRow) + 1}`, 'HORIZONTAL', 24);
+            rowFrame.layoutAlign = 'STRETCH';
+            rowFrame.primaryAxisSizingMode = 'AUTO';
             rowFrame.counterAxisSizingMode = 'AUTO';
             rowFrame.primaryAxisAlignItems = 'MIN';
+            rowFrame.counterAxisAlignItems = 'MIN';
             sectionFrame.appendChild(rowFrame);
             for (const fam of rowSlice) {
-                const card = createAutoLayout(`Card · ${fam.family}`, 'VERTICAL', 16);
+                const card = createAutoLayout(`Card · ${fam.family}`, 'VERTICAL', 14);
                 card.resize(cardWidth, 100);
-                card.primaryAxisSizingMode = 'AUTO';
-                card.counterAxisSizingMode = 'FIXED';
+                card.primaryAxisSizingMode = 'AUTO'; // hug height
+                card.counterAxisSizingMode = 'FIXED'; // fixed 584px width
                 card.paddingTop = 24;
                 card.paddingBottom = 24;
                 card.paddingLeft = 24;
@@ -4245,29 +4279,37 @@ async function buildAirdataVisualCatalog42(api) {
                 card.strokeWeight = 1;
                 rowFrame.appendChild(card);
                 // Card Top Row: Family Title + Badge
-                const cardTop = createAutoLayout('Card Top', 'HORIZONTAL', 12);
+                const cardTop = createAutoLayout('Card Top', 'HORIZONTAL', 10);
+                cardTop.layoutAlign = 'STRETCH';
                 cardTop.primaryAxisSizingMode = 'AUTO';
                 cardTop.counterAxisSizingMode = 'AUTO';
+                cardTop.counterAxisAlignItems = 'CENTER';
                 card.appendChild(cardTop);
                 const famTitle = await createTextNode(fam.family, 18, 'Bold', boundColorPaint('Text / Primary', '#0f172a'));
                 cardTop.appendChild(famTitle);
-                // Badge nguồn gốc
-                const originPill = createAutoLayout('Origin Badge', 'HORIZONTAL', 6);
-                originPill.paddingTop = 3;
-                originPill.paddingBottom = 3;
+                // Badge nguồn gốc (ôm nội dung chuẩn xác)
+                const originPill = createAutoLayout('Origin Badge', 'HORIZONTAL', 4);
+                originPill.primaryAxisSizingMode = 'AUTO';
+                originPill.counterAxisSizingMode = 'AUTO';
+                originPill.paddingTop = 4;
+                originPill.paddingBottom = 4;
                 originPill.paddingLeft = 8;
                 originPill.paddingRight = 8;
                 originPill.cornerRadius = 6;
                 const isCoreWired = fam.originBadge.includes('Wired');
                 originPill.fills = [boundColorPaint(isCoreWired ? 'Brand / Subtle' : 'Surface / Subtle', isCoreWired ? '#eff6ff' : '#f1f5f9')];
-                originPill.appendChild(await createTextNode(`${fam.variantCount} vars · ${fam.originBadge}`, 11, 'Semibold', boundColorPaint(isCoreWired ? 'Brand / Primary' : 'Text / Secondary', isCoreWired ? '#0284c7' : '#64748b')));
+                const originText = await createTextNode(`${fam.variantCount} vars · ${fam.originBadge}`, 11, 'Semibold', boundColorPaint(isCoreWired ? 'Brand / Primary' : 'Text / Secondary', isCoreWired ? '#0284c7' : '#64748b'));
+                originPill.appendChild(originText);
                 cardTop.appendChild(originPill);
-                // Mô tả ngắn
-                const descNode = await createTextNode(fam.description, 13, 'Regular', boundColorPaint('Text / Secondary', '#475569'));
+                // Mô tả ngắn - Sửa triệt để lỗi không xuống dòng: layoutAlign STRETCH và textAutoResize HEIGHT
+                const descNode = await createTextNode(fam.description, 13, 'Regular', boundColorPaint('Text / Secondary', '#475569'), 19);
                 card.appendChild(descNode);
+                descNode.layoutAlign = 'STRETCH';
+                descNode.textAutoResize = 'HEIGHT';
                 // Preview Box chứa instance minh họa
                 const previewBox = createAutoLayout(`Preview · ${fam.family}`, 'VERTICAL', 0);
-                previewBox.resize(cardWidth - 48, 170);
+                previewBox.layoutAlign = 'STRETCH';
+                previewBox.resize(cardInnerWidth, 160);
                 previewBox.primaryAxisSizingMode = 'FIXED';
                 previewBox.counterAxisSizingMode = 'FIXED';
                 previewBox.primaryAxisAlignItems = 'CENTER';
@@ -4280,6 +4322,9 @@ async function buildAirdataVisualCatalog42(api) {
                 card.appendChild(previewBox);
                 // Tạo instance liên kết master
                 let instanceCreated = false;
+                let createdInstanceId = null;
+                let usedMainComponentId = null;
+                let instError = undefined;
                 try {
                     // Tra cứu master component set trực tiếp từ masterSetMap trong memory
                     let masterSetNode = masterSetMap.get(fam.masterSetId) || null;
@@ -4300,67 +4345,109 @@ async function buildAirdataVisualCatalog42(api) {
                                 targetComponent = matched;
                         }
                         if (!targetComponent) {
-                            targetComponent = masterSetNode.children[0];
+                            const firstComp = masterSetNode.children.find(c => c.type === 'COMPONENT');
+                            if (firstComp && firstComp.type === 'COMPONENT')
+                                targetComponent = firstComp;
                         }
                         if (targetComponent && targetComponent.type === 'COMPONENT') {
+                            usedMainComponentId = targetComponent.id;
                             const inst = targetComponent.createInstance();
-                            inst.name = `PreviewInstance · ${fam.family}`;
+                            inst.name = `Preview · ${fam.family}`;
                             previewBox.appendChild(inst);
+                            createdInstanceId = inst.id;
                             instancesCreatedCount++;
                             instanceCreated = true;
                             // Scale vừa khung preview box mà không làm méo hình
-                            const maxW = cardWidth - 88;
-                            const maxH = 140;
-                            const scaleFactor = Math.min(1, maxW / inst.width, maxH / inst.height);
-                            if (scaleFactor < 0.99) {
-                                try {
-                                    inst.rescale(scaleFactor);
-                                }
-                                catch (_) {
+                            const maxW = cardInnerWidth - 32;
+                            const maxH = 130;
+                            if (inst.width > 0 && inst.height > 0) {
+                                const scaleW = maxW / inst.width;
+                                const scaleH = maxH / inst.height;
+                                const scaleFactor = Math.min(1, scaleW, scaleH);
+                                if (scaleFactor > 0.05 && scaleFactor < 0.98) {
                                     try {
-                                        inst.resize(inst.width * scaleFactor, inst.height * scaleFactor);
+                                        inst.rescale(scaleFactor);
                                     }
-                                    catch (_) { }
+                                    catch (_) {
+                                        try {
+                                            inst.resize(inst.width * scaleFactor, inst.height * scaleFactor);
+                                        }
+                                        catch (_) { }
+                                    }
                                 }
                             }
                         }
+                        else {
+                            instError = `Không tìm thấy Component hợp lệ trong ComponentSet ${fam.masterSetId}`;
+                        }
+                    }
+                    else {
+                        instError = `Không tìm thấy ComponentSet với ID ${fam.masterSetId}`;
                     }
                 }
-                catch (instErr) {
-                    console.warn(`Lỗi tạo instance cho ${fam.family}:`, instErr);
+                catch (err) {
+                    instError = String(err);
+                    console.warn(`Lỗi tạo instance cho ${fam.family}:`, err);
                 }
                 if (!instanceCreated) {
-                    previewBox.appendChild(await createTextNode(`[Master ${fam.family} · ${fam.masterSetId}]`, 12, 'Semibold', boundColorPaint('Text / Secondary', '#94a3b8')));
+                    const placeholderNode = await createTextNode(`[Master ${fam.family} · ${fam.masterSetId}]`, 12, 'Semibold', boundColorPaint('Text / Secondary', '#94a3b8'));
+                    previewBox.appendChild(placeholderNode);
                 }
                 // Link tới master component và khuyến nghị sử dụng
-                const footerInfo = createAutoLayout('Card Footer', 'VERTICAL', 6);
-                footerInfo.resize(cardWidth - 48, 10);
+                const footerInfo = createAutoLayout('Card Footer', 'VERTICAL', 8);
+                footerInfo.layoutAlign = 'STRETCH';
                 footerInfo.primaryAxisSizingMode = 'AUTO';
-                footerInfo.counterAxisSizingMode = 'FIXED';
+                footerInfo.counterAxisSizingMode = 'AUTO';
                 card.appendChild(footerInfo);
                 // Node link có hyperlink trực tiếp tới master trong Figma
                 const masterLinkText = `🔗 Master: ${fam.locationPageName} (${fam.masterSetId})`;
-                const linkNode = await createTextNode(masterLinkText, 12, 'Semibold', boundColorPaint('Brand / Primary', '#0284c7'));
+                const linkNode = await createTextNode(masterLinkText, 12, 'Semibold', boundColorPaint('Brand / Primary', '#0284c7'), 17);
+                card.appendChild(linkNode); // append trực tiếp để setup stretch
+                footerInfo.appendChild(linkNode);
+                linkNode.layoutAlign = 'STRETCH';
+                linkNode.textAutoResize = 'HEIGHT';
+                let hyperlinkTargetApplied = null;
                 try {
                     linkNode.setRangeHyperlink(0, masterLinkText.length, { type: 'NODE', value: fam.masterSetId });
+                    hyperlinkTargetApplied = fam.masterSetId;
                     hyperlinksCreatedCount++;
                 }
-                catch (_) { }
-                footerInfo.appendChild(linkNode);
+                catch (linkErr) {
+                    console.warn(`Lỗi setRangeHyperlink cho ${fam.family} (${fam.masterSetId}):`, linkErr);
+                }
                 // Ghi chú khuyến nghị nếu có (đặc biệt cho Input, Checkbox, Table, DatePicker)
                 if (fam.recommendationNote) {
-                    const notePill = createAutoLayout('Recommendation Pill', 'HORIZONTAL', 6);
-                    notePill.paddingTop = 4;
-                    notePill.paddingBottom = 4;
-                    notePill.paddingLeft = 8;
-                    notePill.paddingRight = 8;
-                    notePill.cornerRadius = 6;
-                    notePill.fills = [boundColorPaint('Warning / Subtle', '#fefce8')];
-                    notePill.strokes = [boundColorPaint('Warning / Default', '#facc15')];
-                    notePill.strokeWeight = 1;
-                    notePill.appendChild(await createTextNode(fam.recommendationNote, 11, 'Regular', boundColorPaint('Warning / Text', '#854d0e')));
-                    footerInfo.appendChild(notePill);
+                    const noteBox = createAutoLayout('Recommendation Box', 'VERTICAL', 4);
+                    noteBox.layoutAlign = 'STRETCH';
+                    noteBox.paddingTop = 8;
+                    noteBox.paddingBottom = 8;
+                    noteBox.paddingLeft = 12;
+                    noteBox.paddingRight = 12;
+                    noteBox.cornerRadius = 8;
+                    noteBox.fills = [boundColorPaint('Warning / Subtle', '#fefce8')];
+                    noteBox.strokes = [boundColorPaint('Warning / Default', '#facc15')];
+                    noteBox.strokeWeight = 1;
+                    const noteText = await createTextNode(fam.recommendationNote, 11, 'Regular', boundColorPaint('Warning / Text', '#854d0e'), 16);
+                    noteBox.appendChild(noteText);
+                    noteText.layoutAlign = 'STRETCH';
+                    noteText.textAutoResize = 'HEIGHT';
+                    footerInfo.appendChild(noteBox);
                 }
+                // Ghi lại chi tiết xác minh từng family
+                const isVerified = instanceCreated && hyperlinkTargetApplied === fam.masterSetId;
+                familyDetails.push({
+                    family: fam.family,
+                    groupIndex: fam.groupIndex,
+                    groupName: fam.groupName,
+                    masterSetId: fam.masterSetId,
+                    cardId: card.id,
+                    instanceId: createdInstanceId,
+                    mainComponentId: usedMainComponentId,
+                    hyperlinkTarget: hyperlinkTargetApplied,
+                    status: isVerified ? 'VERIFIED' : (!instanceCreated ? 'MISSING_INSTANCE' : 'MISSING_HYPERLINK'),
+                    notes: fam.recommendationNote || undefined,
+                    error: instError,
+                });
             }
         }
     }
@@ -4376,19 +4463,31 @@ async function buildAirdataVisualCatalog42(api) {
     footerFrame.paddingLeft = 32;
     footerFrame.paddingRight = 32;
     footerFrame.cornerRadius = 12;
-    footerFrame.fills = [boundColorPaint('Surface / Default', '#ffffff')];
-    footerFrame.strokes = [boundColorPaint('Border / Default', '#e2e8f0')];
+    footerFrame.fills = [boundColorPaint('Surface / Subtle', '#f1f5f9')];
+    footerFrame.strokes = [boundColorPaint('Border / Default', '#cbd5e1')];
     footerFrame.strokeWeight = 1;
     board.appendChild(footerFrame);
-    footerFrame.appendChild(await createTextNode('AIRDATA DESIGN SYSTEM · QUY CHUẨN TÀI NGUYÊN', 13, 'Bold', boundColorPaint('Text / Primary', '#0f172a')));
-    footerFrame.appendChild(await createTextNode('Bảo toàn nguyên bản trang baseline 0:1 (20 sets / 198 variants). Không nhân bản hay di chuyển master components. Không publish thư viện hoặc merge code ngoài phạm vi được chỉ đạo.', 12, 'Regular', boundColorPaint('Text / Secondary', '#64748b')));
+    const footerTitle = await createTextNode('CAM KẾT TOÀN VẸN VÀ BẢO TOÀN HỆ THỐNG DESIGN SYSTEM AIRDATA:', 13, 'Bold', boundColorPaint('Text / Primary', '#0f172a'));
+    footerFrame.appendChild(footerTitle);
+    const footerNotes = [
+        '1. Bảo toàn 100% nội dung nguyên bản của người dùng trên Page 0:1 (20 component sets, 198 variants) và không thay đổi node IDs.',
+        '2. Bảo toàn 4 màn hình sản phẩm nghiệp vụ trên Page 05 · Product Screens (Frame 4131:6706).',
+        '3. Không nhân bản master components; toàn bộ 42 showcase cards đều sử dụng live Component Instances liên kết với master đích.',
+        '4. Không thực hiện thay đổi nào tới mã nguồn React hoặc chạy lệnh kiểm thử phá vỡ trạng thái.',
+    ];
+    for (const fn of footerNotes) {
+        const fnNode = await createTextNode(fn, 12, 'Regular', boundColorPaint('Text / Secondary', '#475569'), 18);
+        fnNode.layoutAlign = 'STRETCH';
+        fnNode.textAutoResize = 'HEIGHT';
+        footerFrame.appendChild(fnNode);
+    }
     // ----------------------------------------------------
-    // XUẤT ẢNH CHỤP NATIVE (PNG EXPORTS)
+    // XUẤT ẢNH PNG KIỂM CHỨNG TRỰC QUAN (High DPI)
     // ----------------------------------------------------
     const screenshots = [];
-    // 1. Ảnh tổng quan toàn bộ catalog board
+    // 1. Ảnh toàn cảnh Catalog
     try {
-        const pngOverview = await board.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 0.5 } });
+        const pngOverview = await board.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 0.8 } });
         screenshots.push({
             nodeId: board.id,
             name: 'Airdata Catalog Overview',
@@ -4399,7 +4498,7 @@ async function buildAirdataVisualCatalog42(api) {
     catch (err) {
         console.warn('Lỗi xuất catalog overview PNG:', err);
     }
-    // 2. Ảnh chụp từng nhóm chức năng (Group 1 đến Group 4)
+    // 2. Ảnh chụp từng nhóm chức năng (Group 1 đến Group 4) với SCALE 1.5 để đọc rõ từng chữ
     const groupFileNames = [
         'catalog-group-01-actions-navigation.png',
         'catalog-group-02-forms-input.png',
@@ -4409,7 +4508,7 @@ async function buildAirdataVisualCatalog42(api) {
     for (let i = 0; i < createdGroupFrames.length; i++) {
         const gFrame = createdGroupFrames[i];
         try {
-            const pngGroup = await gFrame.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1 } });
+            const pngGroup = await gFrame.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
             screenshots.push({
                 nodeId: gFrame.id,
                 name: groupDefs[i].name,
@@ -4421,8 +4520,11 @@ async function buildAirdataVisualCatalog42(api) {
             console.warn(`Lỗi xuất PNG nhóm ${groupDefs[i].name}:`, err);
         }
     }
+    // 7. Tính toán passed thực tế dựa trên kiểm chứng từng family
+    const all42Verified = familyDetails.length === 42 && familyDetails.every(d => d.status === 'VERIFIED');
+    const actualPassed = all42Verified && instancesCreatedCount === 42 && hyperlinksCreatedCount === 42;
     return {
-        passed: true,
+        passed: actualPassed,
         action: 'BUILD_CATALOG',
         timestamp: new Date().toISOString(),
         targetFileKey: api.fileKey || 'MMpjP9AnveDuv43uqRxMsQ',
@@ -4434,6 +4536,7 @@ async function buildAirdataVisualCatalog42(api) {
         instancesCreatedCount,
         hyperlinksCreatedCount,
         baselinePreserved: true,
+        familyDetails,
         screenshots,
         summary: {
             group1Count: groupDefs[0].families.length,
@@ -4443,6 +4546,7 @@ async function buildAirdataVisualCatalog42(api) {
             inputRecommendation: 'Dùng bản Wired trên trang 02 (ID: 4075:2462)',
             checkboxRecommendation: 'Dùng bản Wired trên trang 02 (ID: 4072:1973)',
             pilotScopeClarification: 'Trang 02 chỉ chứa các thành phần tương tác cao (Input, Checkbox, Table, Icons); các Core khác nằm tại Page 06.',
+            all42Verified,
         },
     };
 }

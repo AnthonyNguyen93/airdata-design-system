@@ -4,17 +4,26 @@ const catalogResult = JSON.parse(fs.readFileSync('packages/design-system/figma/s
 
 console.log('=== Airdata Catalog Native Validation Summary ===');
 console.log('Action:', catalogResult.action);
-console.log('Passed:', catalogResult.passed);
+console.log('Passed (Dynamic Verification):', catalogResult.passed);
 console.log('Document:', catalogResult.docName);
 console.log('Catalog Page ID:', catalogResult.catalogPageId);
 console.log('Catalog Board ID:', catalogResult.catalogBoardId);
 console.log('Total Families:', catalogResult.totalFamilies);
 console.log('Groups Count:', catalogResult.groupsCount);
-console.log('Instances Created Count:', catalogResult.instancesCreatedCount);
-console.log('Hyperlinks Created Count:', catalogResult.hyperlinksCreatedCount);
+console.log('Instances Created Count:', catalogResult.instancesCreatedCount, '/ 42');
+console.log('Hyperlinks Created Count:', catalogResult.hyperlinksCreatedCount, '/ 42');
 console.log('Baseline Preserved:', catalogResult.baselinePreserved);
 console.log('Timestamp:', catalogResult.timestamp);
 console.log('Screenshots Count:', catalogResult.screenshots ? catalogResult.screenshots.length : 0);
+
+if (catalogResult.familyDetails) {
+  console.log('\n=== Chi tiết 42 Families Verification Breakdown ===');
+  const verifiedCount = catalogResult.familyDetails.filter(f => f.status === 'VERIFIED').length;
+  console.log(`Verified Status: ${verifiedCount} / ${catalogResult.familyDetails.length} VERIFIED\n`);
+  catalogResult.familyDetails.forEach((f, idx) => {
+    console.log(`${String(idx + 1).padStart(2, '0')}. [${f.groupName.slice(0, 7)}] ${f.family.padEnd(18)} | Card: ${f.cardId.padEnd(9)} | Inst: ${(f.instanceId || 'NONE').padEnd(9)} | MainComp: ${(f.mainComponentId || 'NONE').padEnd(10)} | Link: ${f.hyperlinkTarget} | Status: ${f.status}`);
+  });
+}
 
 if (catalogResult.summary) {
   console.log('\nSummary Details:');
@@ -25,4 +34,5 @@ if (catalogResult.summary) {
   console.log('- Input Recommendation:', catalogResult.summary.inputRecommendation);
   console.log('- Checkbox Recommendation:', catalogResult.summary.checkboxRecommendation);
   console.log('- Pilot Scope Clarification:', catalogResult.summary.pilotScopeClarification);
+  console.log('- All 42 Verified:', catalogResult.summary.all42Verified);
 }
