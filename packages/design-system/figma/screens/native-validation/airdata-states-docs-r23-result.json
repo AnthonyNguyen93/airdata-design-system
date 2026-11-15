@@ -1,0 +1,41 @@
+{
+  "jobId": "job-1794771091040-0a0a29fb",
+  "action": "BUILD_STATES_DOCS",
+  "status": "FAILED",
+  "pluginBuild": "20261110.1730-r23-states-docs-v7",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "createdAt": "2026-11-15T19:31:31.040Z",
+  "startedAt": "2026-11-15T19:31:52.372Z",
+  "completedAt": "2026-11-15T19:32:03.376Z",
+  "elapsedMs": 11004,
+  "nodeId": "4176:11126",
+  "nodeName": "DocSection · Button",
+  "dimensions": {
+    "width": 1280,
+    "height": 154
+  },
+  "error": "Unable to establish connection to Figma after 10 seconds. Please check your internet connection.",
+  "scope": {
+    "completed": [],
+    "partial": [
+      {
+        "family": "Button",
+        "nodeId": "4176:11126",
+        "pageId": "4034:84",
+        "variantsVerified": 15,
+        "linkageVerified": true,
+        "hasValidScreenshot": false,
+        "status": "PARTIAL"
+      }
+    ],
+    "unrun": [
+      "Tabs",
+      "Pagination",
+      "Input (wired)",
+      "Checkbox (wired)",
+      "DataTable",
+      "Select",
+      "DatePicker"
+    ]
+  }
+}
