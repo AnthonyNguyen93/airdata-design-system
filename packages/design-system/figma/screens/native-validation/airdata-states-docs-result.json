@@ -1,0 +1,51 @@
+{
+  "type": "RESULT",
+  "action": "BUILD_STATES_DOCS",
+  "codeBuild": "20261110.1715-r22-states-docs-v6",
+  "passed": false,
+  "status": "PARTIAL",
+  "timestamp": "2026-11-15T19:15:52.390Z",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "docName": "Airdata DS — 06B.2C Spike Test",
+  "requestedBatch": "1",
+  "stuckStep": "exportAsync timeout (15s) trên DocSection · Button. Dừng batch để bảo vệ canvas, không phát thêm export.",
+  "completedFamiliesCount": 0,
+  "totalTargetFamilies": 8,
+  "batchFamiliesCount": 3,
+  "completedFamilies": [],
+  "pendingFamilies": [
+    "Tabs",
+    "Pagination",
+    "Input (wired)",
+    "Checkbox (wired)",
+    "DataTable",
+    "Select",
+    "DatePicker"
+  ],
+  "partialFamilies": [
+    "Button"
+  ],
+  "baselinePreservedScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
+  "catalogPaginationHighlighted": true,
+  "sectionsCreated": [
+    {
+      "family": "Button",
+      "sectionId": "4176:11126",
+      "targetPageId": "4034:84",
+      "targetPageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "masterSetId": "1:548",
+      "expectedVariantsCount": 15,
+      "actualVariantsCount": 15,
+      "matrixInstancesCount": 15,
+      "matrixInstancesVerified": 15,
+      "defaultInstanceVerified": true,
+      "verifiedLinkage": true,
+      "catalogCardLinked": true,
+      "hasValidScreenshot": false,
+      "wasReused": true,
+      "status": "PARTIAL"
+    }
+  ],
+  "screenshots": [],
+  "jobId": "job-1794770007235-fb25bf82"
+}
