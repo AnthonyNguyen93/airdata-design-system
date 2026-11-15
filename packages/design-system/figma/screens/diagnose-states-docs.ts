@@ -419,7 +419,7 @@ async function diagnoseAirdataStatesDocs(api: PluginAPI): Promise<DiagnosticRepo
 
   return {
     action: 'DIAGNOSE_STATES_DOCS',
-    codeBuild: '20261110.1745-r24-diagnostics-v1',
+    codeBuild: '20261110.1800-r25-batch1-v1',
     timestamp: new Date().toISOString(),
     docName: root ? root.name : '',
     targetFileKey: 'MMpjP9AnveDuv43uqRxMsQ',

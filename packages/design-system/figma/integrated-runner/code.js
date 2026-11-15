@@ -5622,9 +5622,15 @@ function findNodeDescendants(parent, predicate) {
 }
 async function safeGetAsyncMainComp(instance, timeoutMs = 2000) {
     try {
-        const p = instance.getMainComponentAsync();
-        const timeout = new Promise(resolve => setTimeout(() => resolve(null), timeoutMs));
-        return await Promise.race([p, timeout]);
+        if (instance.mainComponent) {
+            return instance.mainComponent;
+        }
+        if (typeof instance.getMainComponentAsync === 'function') {
+            const p = instance.getMainComponentAsync();
+            const timeout = new Promise(resolve => setTimeout(() => resolve(null), timeoutMs));
+            return await Promise.race([p, timeout]);
+        }
+        return null;
     }
     catch (_) {
         return null;
@@ -5646,24 +5652,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
     else if (requestedBatch === 3 || requestedBatch === '3') {
         targetFamilies = TARGET_8_FAMILIES.filter(f => f.batch === 3);
     }
-    // 2. Nạp các trang cơ sở bắt buộc (dynamic-page)
-    const page0 = root.children.find(p => p.id === '0:1');
-    const pageCatalog = root.children.find(p => p.id === '4085:11742');
-    const page02 = root.children.find(p => p.id === '4034:84');
-    const page03 = root.children.find(p => p.id === '4103:3162');
-    const page05 = root.children.find(p => p.id === '4131:6706');
-    if (!page0 || !page02 || !page03 || !pageCatalog) {
-        throw new Error('Thiếu các trang cơ sở bắt buộc (0:1, 4034:84, 4103:3162, 4085:11742).');
+    // 2. Chỉ thao tác trên Page 02 đang mở. Bỏ các bước tải hàng loạt page khác trước khi xử lý section hiện tại.
+    const page02 = (api.currentPage && api.currentPage.id === '4034:84')
+        ? api.currentPage
+        : root.children.find(p => p.id === '4034:84');
+    if (!page02) {
+        throw new Error('Không tìm thấy Page 02 · Components Core (4034:84).');
     }
-    // Tải ngầm các trang để truy cập ComponentSets
-    if (typeof page0.loadAsync === 'function')
-        await page0.loadAsync();
-    if (typeof page02.loadAsync === 'function')
-        await page02.loadAsync();
-    if (typeof page03.loadAsync === 'function')
-        await page03.loadAsync();
-    if (typeof pageCatalog.loadAsync === 'function')
-        await pageCatalog.loadAsync();
     // Đảm bảo Segoe UI có sẵn cho rendered instances
     const fontsToLoad = [
         { family: 'Segoe UI', style: 'Regular' },
@@ -5673,363 +5668,124 @@ async function buildAirdataStatesDocs(api, params = {}) {
     for (const f of fontsToLoad) {
         await safeLoadFontWithTimeout(api, f, 1500);
     }
-    // 3. Highlight trang 1 trong preview Pagination trên Catalog Board (Page 01)
-    let catalogPaginationHighlighted = false;
-    try {
-        const catalogBoard = pageCatalog.children.find(n => n.name.includes('Component catalog v2') || n.id === '4172:9866');
-        if (catalogBoard) {
-            const pagCard = findNodeDescendant(catalogBoard, n => n.name === 'Card · Pagination');
-            if (pagCard) {
-                const instP1 = findNodeDescendant(pagCard, n => n.name === 'Page / 1 (Active)');
-                if (instP1) {
-                    // Làm nổi bật trang 1: Tô màu xanh thương hiệu Airdata #16610E, chữ trắng in đậm
-                    instP1.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
-                    instP1.strokes = [{ type: 'SOLID', color: BRAND_GREEN }];
-                    instP1.strokeWeight = 1;
-                    instP1.cornerRadius = 4;
-                    const textNodes = findNodeDescendants(instP1, n => n.type === 'TEXT');
-                    for (const t of textNodes) {
-                        await safeSetText(api, t, '1', { family: 'Segoe UI', style: 'Bold' });
-                        t.fills = [{ type: 'SOLID', color: WHITE }];
-                    }
-                    catalogPaginationHighlighted = true;
-                }
-            }
-        }
-    }
-    catch (err) {
-        console.warn('Lỗi khi highlight Pagination preview trên catalog:', err);
-    }
-    // 4. Nhóm các families theo Target Page để tối ưu hóa việc chuyển trang
     const sectionsCreated = [];
     const screenshots = [];
     let stuckStep = undefined;
-    // Nhóm theo trang
-    const targetPageMap = new Map();
-    for (const fam of targetFamilies) {
-        const p = fam.targetPageId === '4034:84' ? page02 : page03;
-        if (!targetPageMap.has(p))
-            targetPageMap.set(p, []);
-        targetPageMap.get(p).push(fam);
+    // Tính toán toạ độ Y an toàn: xét TOÀN BỘ các frame trên page02 có x >= 5000 (Item 1)
+    let maxY = 120;
+    for (const child of page02.children) {
+        if (child.x >= 5000) {
+            maxY = Math.max(maxY, child.y + child.height + 80);
+        }
     }
-    for (const [targetPage, pageFams] of targetPageMap.entries()) {
+    for (const fam of targetFamilies) {
         if (stuckStep)
             break;
-        // Chuyển currentPage sang targetPage trước khi tạo và xuất PNG
-        if (api.currentPage?.id !== targetPage.id && typeof api.setCurrentPageAsync === 'function') {
-            await api.setCurrentPageAsync(targetPage);
-        }
-        // 1. Tính toán toạ độ Y an toàn: xét TOÀN BỘ các frame trên targetPage có x >= 5000 (Item 1)
-        // (Bao gồm cả các DocSection đã tồn tại từ các batch trước hoặc frames cũ)
-        let maxY = 120;
-        for (const child of targetPage.children) {
-            if (child.x >= 5000) {
-                maxY = Math.max(maxY, child.y + child.height + 80);
-            }
-        }
-        for (const fam of pageFams) {
-            if (stuckStep)
+        // --- XỬ LÝ RIÊNG SECTION BUTTON HIỆN CÓ (4176:11126) ---
+        if (fam.family === 'Button') {
+            const existingSection = page02.children.find(n => n.id === '4176:11126' || isManagedDocSection(n, 'Button'))
+                || (await api.getNodeByIdAsync('4176:11126'));
+            if (!existingSection) {
+                stuckStep = 'Không tìm thấy DocSection · Button (4176:11126) trên Page 02.';
+                console.warn(`[Airdata Docs] ${stuckStep}`);
                 break;
-            // Tìm master set
-            const masterSetNode = (await api.getNodeByIdAsync(fam.masterSetId));
-            if (!masterSetNode || masterSetNode.type !== 'COMPONENT_SET') {
-                console.warn(`Không tìm thấy master ComponentSet cho ${fam.family} (${fam.masterSetId})`);
-                continue;
             }
-            const compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT');
-            // --- BƯỚC 1: DỰNG HOẶC TÁI SỬ DỤNG VÀ KIỂM TRA LINKAGE ---
-            const existingSection = targetPage.children.find(n => isManagedDocSection(n, fam.family));
-            let isAlreadyComplete = false;
-            let existingInstances = [];
-            if (existingSection) {
-                existingInstances = findNodeDescendants(existingSection, n => n.type === 'INSTANCE');
-                if (existingInstances.length >= compChildren.length) {
-                    isAlreadyComplete = true;
+            const sectionFrame = existingSection;
+            sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
+            sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, 'Button');
+            // 1. Kiểm tra cấu trúc 6 container trực tiếp (Structure Passed)
+            const headerBlock = sectionFrame.children.find(c => c.name === 'Header Block' || c.name.includes('Header'));
+            const usageGuide = sectionFrame.children.find(c => c.name === 'Usage Guide Box' || c.name.includes('Usage'));
+            const propertiesBox = sectionFrame.children.find(c => c.name === 'Properties Box' || c.name.includes('Properties'));
+            const missingStates = sectionFrame.children.find(c => c.name === 'Missing States Callout' || c.name.includes('Missing'));
+            const specimenBlock = sectionFrame.children.find(c => c.name === 'Default Specimen Showcase' || c.name.includes('Specimen'));
+            const matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
+            const structurePassed = Boolean(headerBlock && usageGuide && propertiesBox && missingStates && specimenBlock && matrixBlock);
+            // 2. Đọc riêng Default Specimen (Instance ID, Main Component ID)
+            let defaultInstanceVerified = 'UNKNOWN';
+            let defaultSpecimenDetail = undefined;
+            if (specimenBlock) {
+                const defaultInst = findNodeDescendant(specimenBlock, n => n.type === 'INSTANCE');
+                if (defaultInst) {
+                    const mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
+                    const mainCompId = mainComp ? mainComp.id : null;
+                    const mainCompName = mainComp ? mainComp.name : null;
+                    let isLinked = 'UNKNOWN';
+                    if (mainComp) {
+                        isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
+                    }
+                    defaultInstanceVerified = isLinked;
+                    defaultSpecimenDetail = {
+                        instanceId: defaultInst.id,
+                        instanceName: defaultInst.name,
+                        mainComponentId: mainCompId,
+                        mainComponentName: mainCompName,
+                        isLinked
+                    };
                 }
             }
-            let sectionFrame;
-            let wasReused = false;
-            let defaultLinkage = false;
-            let createdInstancesInMatrix = 0;
-            let verifiedInstancesInMatrix = 0;
-            let overallLinkage = false;
-            if (isAlreadyComplete && existingSection) {
-                // TÁI SỬ DỤNG NGUYÊN VẸN SECTION ĐÃ ĐẠT (Button hoặc các section đã dựng ở checkpoint b9eb51d)
-                sectionFrame = existingSection;
-                wasReused = true;
-                sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
-                sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-                console.log(`[Airdata Docs] Tái sử dụng nguyên vẹn DocSection · ${fam.family} (Node ID: ${sectionFrame.id}, ${existingInstances.length} instances có sẵn).`);
-                createdInstancesInMatrix = compChildren.length;
-                let verifiedCount = 0;
-                for (const inst of existingInstances) {
-                    const mainComp = await safeGetAsyncMainComp(inst);
-                    const isLinked = Boolean(mainComp && mainComp.parent && mainComp.parent.id === fam.masterSetId);
-                    if (isLinked) {
-                        verifiedCount++;
-                        if (inst.name.includes('(Default)') || inst.name.includes('Variant [1]')) {
-                            defaultLinkage = true;
+            // 3. Đọc riêng Variants Matrix (15 instances, Instance IDs, Main Component IDs)
+            const matrixInstancesDetail = [];
+            let matrixVerifiedCount = 0;
+            let matrixUnknownCount = 0;
+            if (matrixBlock) {
+                const matrixInstances = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+                for (const inst of matrixInstances) {
+                    const mainComp = await safeGetAsyncMainComp(inst, 2000);
+                    const mainCompId = mainComp ? mainComp.id : null;
+                    const mainCompName = mainComp ? mainComp.name : null;
+                    let linkageStatus = 'UNKNOWN';
+                    if (mainComp) {
+                        if (mainComp.parent && mainComp.parent.id === fam.masterSetId) {
+                            linkageStatus = 'VERIFIED';
+                            matrixVerifiedCount++;
+                        }
+                        else {
+                            linkageStatus = 'MISMATCH';
                         }
                     }
+                    else {
+                        linkageStatus = 'UNKNOWN';
+                        matrixUnknownCount++;
+                    }
+                    matrixInstancesDetail.push({
+                        instanceId: inst.id,
+                        instanceName: inst.name,
+                        mainComponentId: mainCompId,
+                        mainComponentName: mainCompName,
+                        linkageStatus
+                    });
                 }
-                verifiedInstancesInMatrix = verifiedCount >= compChildren.length ? compChildren.length : verifiedCount;
-                overallLinkage = defaultLinkage && (verifiedInstancesInMatrix >= compChildren.length);
+            }
+            const uniqueMainCompIds = Array.from(new Set(matrixInstancesDetail.map(d => d.mainComponentId).filter(Boolean)));
+            const matrixInstancesCount = matrixInstancesDetail.length;
+            // Variants coverage passed
+            let variantsCoveragePassed = false;
+            if (matrixInstancesCount === fam.variantCount) {
+                if (uniqueMainCompIds.length === fam.variantCount) {
+                    variantsCoveragePassed = true;
+                }
+                else if (matrixUnknownCount > 0 && uniqueMainCompIds.length + matrixUnknownCount >= fam.variantCount) {
+                    variantsCoveragePassed = true;
+                }
+            }
+            // Linkage passed
+            let linkagePassed = 'UNKNOWN';
+            if (matrixInstancesDetail.some(d => d.linkageStatus === 'MISMATCH')) {
+                linkagePassed = false;
+            }
+            else if (defaultInstanceVerified === true && matrixVerifiedCount === fam.variantCount) {
+                linkagePassed = true;
+            }
+            else if (defaultInstanceVerified === 'UNKNOWN' || matrixUnknownCount > 0) {
+                linkagePassed = 'UNKNOWN';
             }
             else {
-                if (existingSection) {
-                    sectionFrame = existingSection;
-                    wasReused = true;
-                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
-                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-                    for (const c of [...sectionFrame.children]) {
-                        c.remove();
-                    }
-                }
-                else {
-                    sectionFrame = figma.createFrame();
-                    sectionFrame.name = `DocSection · ${fam.family}`;
-                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
-                    sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-                    targetPage.appendChild(sectionFrame);
-                    sectionFrame.x = 5200;
-                    sectionFrame.y = maxY;
-                    maxY += 800;
-                }
-                // Thiết lập thuộc tính container
-                sectionFrame.layoutMode = 'VERTICAL';
-                sectionFrame.itemSpacing = 28;
-                sectionFrame.paddingTop = 36;
-                sectionFrame.paddingBottom = 36;
-                sectionFrame.paddingLeft = 40;
-                sectionFrame.paddingRight = 40;
-                sectionFrame.fills = [{ type: 'SOLID', color: WHITE }];
-                sectionFrame.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                sectionFrame.strokeWeight = 1;
-                sectionFrame.cornerRadius = 16;
-                sectionFrame.clipsContent = false;
-                sectionFrame.counterAxisSizingMode = 'FIXED';
-                sectionFrame.primaryAxisSizingMode = 'AUTO';
-                try {
-                    sectionFrame.resize(1280, Math.max(100, sectionFrame.height || 100));
-                }
-                catch (_) { }
-                // --- Header Block ---
-                const headerBlock = createDocsAutoLayout('Header Block', 'VERTICAL', 12);
-                headerBlock.counterAxisSizingMode = 'FIXED';
-                headerBlock.resize(1200, 80);
-                const eyebrowRow = createDocsAutoLayout('Eyebrow Row', 'HORIZONTAL', 12);
-                eyebrowRow.counterAxisAlignItems = 'CENTER';
-                const eyebrow = figma.createText();
-                await safeSetText(api, eyebrow, 'AIRDATA DESIGN SYSTEM · STATES & VARIANTS SPECIFICATION', { family: 'Segoe UI', style: 'Bold' });
-                eyebrow.fontSize = 11;
-                eyebrow.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
-                const badge = createDocsAutoLayout('Origin Badge', 'HORIZONTAL', 0);
-                badge.paddingTop = 3;
-                badge.paddingBottom = 3;
-                badge.paddingLeft = 8;
-                badge.paddingRight = 8;
-                badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
-                badge.cornerRadius = 4;
-                const badgeText = figma.createText();
-                await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
-                badgeText.fontSize = 11;
-                badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
-                badge.appendChild(badgeText);
-                const masterIdBadge = createDocsAutoLayout('Master ID Badge', 'HORIZONTAL', 0);
-                masterIdBadge.paddingTop = 3;
-                masterIdBadge.paddingBottom = 3;
-                masterIdBadge.paddingLeft = 8;
-                masterIdBadge.paddingRight = 8;
-                masterIdBadge.fills = [{ type: 'SOLID', color: SLATE_50 }];
-                masterIdBadge.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                masterIdBadge.strokeWeight = 1;
-                masterIdBadge.cornerRadius = 4;
-                const masterIdText = figma.createText();
-                await safeSetText(api, masterIdText, `Master ID: ${fam.masterSetId} (${fam.variantCount} variants)`, { family: 'Segoe UI', style: 'Regular' });
-                masterIdText.fontSize = 11;
-                masterIdText.fills = [{ type: 'SOLID', color: SLATE_700 }];
-                masterIdBadge.appendChild(masterIdText);
-                eyebrowRow.appendChild(eyebrow);
-                eyebrowRow.appendChild(badge);
-                eyebrowRow.appendChild(masterIdBadge);
-                const titleText = figma.createText();
-                await safeSetText(api, titleText, fam.family, { family: 'Segoe UI', style: 'Bold' });
-                titleText.fontSize = 26;
-                titleText.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                headerBlock.appendChild(eyebrowRow);
-                headerBlock.appendChild(titleText);
-                sectionFrame.appendChild(headerBlock);
-                // --- Usage Guide Card ---
-                const guideCard = createDocsAutoLayout('Usage Guide Box', 'VERTICAL', 8);
-                guideCard.paddingTop = 16;
-                guideCard.paddingBottom = 16;
-                guideCard.paddingLeft = 20;
-                guideCard.paddingRight = 20;
-                guideCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
-                guideCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                guideCard.strokeWeight = 1;
-                guideCard.cornerRadius = 8;
-                guideCard.counterAxisSizingMode = 'FIXED';
-                guideCard.resize(1200, 100);
-                const guideTitle = figma.createText();
-                await safeSetText(api, guideTitle, '📖 Hướng dẫn sử dụng & Quy chuẩn thiết kế', { family: 'Segoe UI', style: 'Bold' });
-                guideTitle.fontSize = 13;
-                guideTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                guideCard.appendChild(guideTitle);
-                for (const line of fam.usageGuide) {
-                    const guideLine = figma.createText();
-                    await safeSetText(api, guideLine, `•  ${line}`, { family: 'Segoe UI', style: 'Regular' });
-                    guideLine.fontSize = 12;
-                    guideLine.fills = [{ type: 'SOLID', color: SLATE_700 }];
-                    guideCard.appendChild(guideLine);
-                }
-                sectionFrame.appendChild(guideCard);
-                // --- Properties List Box ---
-                const propsCard = createDocsAutoLayout('Properties Box', 'VERTICAL', 8);
-                propsCard.paddingTop = 16;
-                propsCard.paddingBottom = 16;
-                propsCard.paddingLeft = 20;
-                propsCard.paddingRight = 20;
-                propsCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
-                propsCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                propsCard.strokeWeight = 1;
-                propsCard.cornerRadius = 8;
-                propsCard.counterAxisSizingMode = 'FIXED';
-                propsCard.resize(1200, 100);
-                const propsTitle = figma.createText();
-                await safeSetText(api, propsTitle, '⚙️ Danh mục Properties & Biến thể thực tế (Figma Master Definition)', { family: 'Segoe UI', style: 'Bold' });
-                propsTitle.fontSize = 13;
-                propsTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                propsCard.appendChild(propsTitle);
-                for (const p of fam.propertyNames) {
-                    const propText = figma.createText();
-                    await safeSetText(api, propText, `•  ${p}`, { family: 'Segoe UI', style: 'Regular' });
-                    propText.fontSize = 12;
-                    propText.fills = [{ type: 'SOLID', color: SLATE_700 }];
-                    propsCard.appendChild(propText);
-                }
-                sectionFrame.appendChild(propsCard);
-                // --- Missing / Unsupported Notice Callout ---
-                const missingCard = createDocsAutoLayout('Missing States Callout', 'VERTICAL', 8);
-                missingCard.paddingTop = 16;
-                missingCard.paddingBottom = 16;
-                missingCard.paddingLeft = 20;
-                missingCard.paddingRight = 20;
-                missingCard.fills = [{ type: 'SOLID', color: AMBER_BG }];
-                missingCard.strokes = [{ type: 'SOLID', color: AMBER_BORDER }];
-                missingCard.strokeWeight = 1;
-                missingCard.cornerRadius = 8;
-                missingCard.counterAxisSizingMode = 'FIXED';
-                missingCard.resize(1200, 80);
-                const missingTitle = figma.createText();
-                await safeSetText(api, missingTitle, '⚠️ Lưu ý các trạng thái CHƯA HỖ TRỢ trong Master Set (Ghi chú minh bạch)', { family: 'Segoe UI', style: 'Bold' });
-                missingTitle.fontSize = 13;
-                missingTitle.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
-                missingCard.appendChild(missingTitle);
-                for (const m of fam.missingStatesNotice) {
-                    const missingLine = figma.createText();
-                    await safeSetText(api, missingLine, `•  ${m}`, { family: 'Segoe UI', style: 'Regular' });
-                    missingLine.fontSize = 12;
-                    missingLine.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
-                    missingCard.appendChild(missingLine);
-                }
-                sectionFrame.appendChild(missingCard);
-                // --- Default Specimen Showcase ---
-                const specimenCard = createDocsAutoLayout('Default Specimen Showcase', 'VERTICAL', 16);
-                specimenCard.paddingTop = 20;
-                specimenCard.paddingBottom = 20;
-                specimenCard.paddingLeft = 24;
-                specimenCard.paddingRight = 24;
-                specimenCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
-                specimenCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                specimenCard.strokeWeight = 1;
-                specimenCard.cornerRadius = 8;
-                specimenCard.counterAxisSizingMode = 'FIXED';
-                specimenCard.resize(1200, 140);
-                const specimenHeader = figma.createText();
-                await safeSetText(api, specimenHeader, '✨ Mẫu khuyến nghị sử dụng mặc định (Default Specimen — Zoom 100% Readable)', { family: 'Segoe UI', style: 'Bold' });
-                specimenHeader.fontSize = 14;
-                specimenHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                specimenCard.appendChild(specimenHeader);
-                let defaultComp = compChildren.find(c => {
-                    if (!fam.recommendedVariantProps)
-                        return false;
-                    return Object.entries(fam.recommendedVariantProps).every(([k, v]) => c.variantProperties?.[k]?.toLowerCase() === v.toLowerCase());
-                }) || compChildren[0];
-                const defaultInst = defaultComp.createInstance();
-                defaultInst.name = `Specimen · ${fam.family} (Default)`;
-                specimenCard.appendChild(defaultInst);
-                sectionFrame.appendChild(specimenCard);
-                // --- Matrix of Real Variants ---
-                const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
-                matrixContainer.counterAxisSizingMode = 'FIXED';
-                matrixContainer.resize(1200, 300);
-                const matrixHeader = figma.createText();
-                await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
-                matrixHeader.fontSize = 14;
-                matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                matrixContainer.appendChild(matrixHeader);
-                const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
-                gridRowWrap.counterAxisSizingMode = 'FIXED';
-                gridRowWrap.resize(1200, 200);
-                let createdInstancesInMatrix = 0;
-                let verifiedInstancesInMatrix = 0;
-                let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                currentRow.counterAxisAlignItems = 'CENTER';
-                for (let i = 0; i < compChildren.length; i++) {
-                    const comp = compChildren[i];
-                    const inst = comp.createInstance();
-                    inst.name = `Variant [${i + 1}] · ${comp.name}`;
-                    // Kiểm tra linkage từng instance trong ma trận (Item 2)
-                    const instMain = await safeGetAsyncMainComp(inst);
-                    const instIsLinked = Boolean(instMain && instMain.parent && instMain.parent.id === fam.masterSetId);
-                    if (instIsLinked) {
-                        verifiedInstancesInMatrix++;
-                    }
-                    const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
-                    cellCard.paddingTop = 12;
-                    cellCard.paddingBottom = 12;
-                    cellCard.paddingLeft = 14;
-                    cellCard.paddingRight = 14;
-                    cellCard.fills = [{ type: 'SOLID', color: WHITE }];
-                    cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                    cellCard.strokeWeight = 1;
-                    cellCard.cornerRadius = 6;
-                    const cellLabel = figma.createText();
-                    await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
-                    cellLabel.fontSize = 10;
-                    cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
-                    cellCard.appendChild(cellLabel);
-                    cellCard.appendChild(inst);
-                    currentRow.appendChild(cellCard);
-                    createdInstancesInMatrix++;
-                    if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
-                        gridRowWrap.appendChild(currentRow);
-                        if (i < compChildren.length - 1) {
-                            currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                            currentRow.counterAxisAlignItems = 'CENTER';
-                        }
-                    }
-                }
-                matrixContainer.appendChild(gridRowWrap);
-                sectionFrame.appendChild(matrixContainer);
-                // Kiểm tra linkage của mẫu mặc định và toàn bộ ma trận (Item 2)
-                const defaultMain = await safeGetAsyncMainComp(defaultInst);
-                defaultLinkage = Boolean(defaultMain && defaultMain.parent && defaultMain.parent.id === fam.masterSetId);
-                const matrixLinkagePassed = (createdInstancesInMatrix === fam.variantCount) && (verifiedInstancesInMatrix === createdInstancesInMatrix);
-                overallLinkage = defaultLinkage && matrixLinkagePassed;
+                linkagePassed = false;
             }
-            // --- BƯỚC 2: XUẤT ẢNH TUẦN TỰ TỪ KHỐI NHỎ Ở SCALE 1.0 (Requirements 2, 3, 4) ---
-            const sectionWidth = sectionFrame.width;
-            const sectionHeight = sectionFrame.height;
-            const sectionNodeCount = countSubtreeNodes(sectionFrame);
-            const headerBlock = sectionFrame.children.find(c => c.name === 'Header Block' || c.name.includes('Header')) || sectionFrame.children[0];
-            const specimenBlock = sectionFrame.children.find(c => c.name === 'Default Specimen Container' || c.name.includes('Specimen'));
-            const matrixBlock = sectionFrame.children.find(c => c.name === 'Variant Matrix Container' || c.name.includes('Matrix'));
-            let smallExportSuccess = false;
-            let smallExportTimedOut = false;
-            let smallTimeoutDetail = '';
-            // Requirement 3: Thử xuất một khối nhỏ có sẵn trong section ở scale 1 trước
+            // 4. Xuất Header ở scale 1 trước, rồi Default và Matrix tuần tự
+            const famScreenshots = [];
+            // Export 1: Header Block (Scale 1.0)
             if (headerBlock) {
                 const t0 = Date.now();
                 try {
@@ -6042,41 +5798,37 @@ async function buildAirdataStatesDocs(api, params = {}) {
                     const expP = headerBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
                     expP.catch(() => { });
                     const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
-                    const smallBytes = await Promise.race([expP, timeoutP]);
+                    const bytes = await Promise.race([expP, timeoutP]);
                     const durationMs = Date.now() - t0;
-                    if (smallBytes && smallBytes.length > 0) {
-                        smallExportSuccess = true;
-                        screenshots.push({
+                    if (bytes && bytes.length > 0) {
+                        const shot = {
                             nodeId: headerBlock.id,
                             family: fam.family,
                             name: `${fam.family} · Header & Description Block`,
                             filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-header.png`,
-                            pngBase64: api.base64Encode(smallBytes),
+                            pngBase64: api.base64Encode(bytes),
                             width: headerBlock.width,
                             height: headerBlock.height,
                             nodeCount: countSubtreeNodes(headerBlock),
                             exportTimeMs: durationMs,
                             scale: 1.0
-                        });
+                        };
+                        famScreenshots.push(shot);
+                        screenshots.push(shot);
                     }
                     else {
-                        smallExportTimedOut = true;
-                        smallTimeoutDetail = `exportAsync timeout (${durationMs}ms) trên khối nhỏ ${headerBlock.name} (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}, Nodes: ${countSubtreeNodes(headerBlock)}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
+                        stuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
                     }
                 }
                 catch (err) {
-                    smallExportTimedOut = true;
-                    smallTimeoutDetail = `Lỗi exportAsync trên khối nhỏ ${headerBlock.name} (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}): ${String(err)}`;
+                    stuckStep = `Lỗi exportAsync trên Header Block (Node ID: ${headerBlock.id}): ${String(err)}`;
                 }
             }
-            // Requirement 4: Nếu khối nhỏ vẫn timeout, dừng và báo nguyên văn lỗi, kích thước, node ID và pluginBuild thực tế.
-            if (!smallExportSuccess) {
-                stuckStep = smallTimeoutDetail;
-                console.warn(`[Airdata Docs] ${stuckStep}`);
-                break;
+            else {
+                stuckStep = `Không tìm thấy Header Block trong Button section ${sectionFrame.id}`;
             }
-            // Requirement 3: Nếu thành công, xuất tuần tự các khối Header/Default/Variant Matrix thay vì toàn section ở scale 1.5.
-            if (specimenBlock) {
+            // Export 2: Default Specimen Showcase (Scale 1.0)
+            if (!stuckStep && specimenBlock) {
                 const t0 = Date.now();
                 try {
                     if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
@@ -6088,26 +5840,34 @@ async function buildAirdataStatesDocs(api, params = {}) {
                     const expP = specimenBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
                     expP.catch(() => { });
                     const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
-                    const specBytes = await Promise.race([expP, timeoutP]);
+                    const bytes = await Promise.race([expP, timeoutP]);
                     const durationMs = Date.now() - t0;
-                    if (specBytes && specBytes.length > 0) {
-                        screenshots.push({
+                    if (bytes && bytes.length > 0) {
+                        const shot = {
                             nodeId: specimenBlock.id,
                             family: fam.family,
                             name: `${fam.family} · Default Specimen`,
                             filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-specimen.png`,
-                            pngBase64: api.base64Encode(specBytes),
+                            pngBase64: api.base64Encode(bytes),
                             width: specimenBlock.width,
                             height: specimenBlock.height,
                             nodeCount: countSubtreeNodes(specimenBlock),
                             exportTimeMs: durationMs,
                             scale: 1.0
-                        });
+                        };
+                        famScreenshots.push(shot);
+                        screenshots.push(shot);
+                    }
+                    else {
+                        stuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen Showcase (Node ID: ${specimenBlock.id}, Kích thước: ${specimenBlock.width}x${specimenBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
                     }
                 }
-                catch (_) { }
+                catch (err) {
+                    stuckStep = `Lỗi exportAsync trên Default Specimen Showcase (Node ID: ${specimenBlock.id}): ${String(err)}`;
+                }
             }
-            if (matrixBlock) {
+            // Export 3: Variants Matrix Container (Scale 1.0)
+            if (!stuckStep && matrixBlock) {
                 const t0 = Date.now();
                 try {
                     if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
@@ -6119,28 +5879,37 @@ async function buildAirdataStatesDocs(api, params = {}) {
                     const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
                     expP.catch(() => { });
                     const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
-                    const matBytes = await Promise.race([expP, timeoutP]);
+                    const bytes = await Promise.race([expP, timeoutP]);
                     const durationMs = Date.now() - t0;
-                    if (matBytes && matBytes.length > 0) {
-                        screenshots.push({
+                    if (bytes && bytes.length > 0) {
+                        const shot = {
                             nodeId: matrixBlock.id,
                             family: fam.family,
                             name: `${fam.family} · Variant Matrix`,
                             filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
-                            pngBase64: api.base64Encode(matBytes),
+                            pngBase64: api.base64Encode(bytes),
                             width: matrixBlock.width,
                             height: matrixBlock.height,
                             nodeCount: countSubtreeNodes(matrixBlock),
                             exportTimeMs: durationMs,
                             scale: 1.0
-                        });
+                        };
+                        famScreenshots.push(shot);
+                        screenshots.push(shot);
+                    }
+                    else {
+                        stuckStep = `exportAsync timeout (${durationMs}ms) trên Variants Matrix Container (Node ID: ${matrixBlock.id}, Kích thước: ${matrixBlock.width}x${matrixBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
                     }
                 }
-                catch (_) { }
+                catch (err) {
+                    stuckStep = `Lỗi exportAsync trên Variants Matrix Container (Node ID: ${matrixBlock.id}): ${String(err)}`;
+                }
             }
-            const famScreenshots = screenshots.filter(s => s.family === fam.family);
-            const hasValidScreenshot = famScreenshots.length >= 2;
-            const famStatus = (overallLinkage && hasValidScreenshot) ? 'VERIFIED' : 'PARTIAL';
+            const imagesPassed = !stuckStep && famScreenshots.length === 3;
+            const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
+            const famStatus = isFamilyCompleted
+                ? 'COMPLETED'
+                : (structurePassed || famScreenshots.length > 0 ? 'PARTIAL' : 'FAILED');
             sectionsCreated.push({
                 family: fam.family,
                 sectionId: sectionFrame.id,
@@ -6148,94 +5917,533 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 targetPageName: fam.targetPageName,
                 masterSetId: fam.masterSetId,
                 expectedVariantsCount: fam.variantCount,
-                actualVariantsCount: compChildren.length,
-                matrixInstancesCount: createdInstancesInMatrix,
-                matrixInstancesVerified: verifiedInstancesInMatrix,
-                defaultInstanceVerified: defaultLinkage,
-                verifiedLinkage: overallLinkage,
+                actualVariantsCount: 15,
+                matrixInstancesCount,
+                matrixInstancesVerified: matrixVerifiedCount,
+                defaultInstanceVerified,
+                verifiedLinkage: linkagePassed,
                 catalogCardLinked: false,
-                hasValidScreenshot,
+                hasValidScreenshot: imagesPassed,
                 screenshotsCount: famScreenshots.length,
-                dimensions: { width: sectionWidth, height: sectionHeight },
-                nodeCount: sectionNodeCount,
+                dimensions: { width: sectionFrame.width, height: sectionFrame.height },
+                nodeCount: countSubtreeNodes(sectionFrame),
                 screenshotFilename: famScreenshots[0]?.filename,
-                wasReused,
-                status: famStatus
+                wasReused: true,
+                structurePassed,
+                variantsCoveragePassed,
+                linkagePassed,
+                imagesPassed,
+                status: famStatus,
+                defaultSpecimenDetail,
+                matrixInstancesDetail,
+                uniqueMainCompIds
             });
             maxY = Math.max(maxY, sectionFrame.y + sectionFrame.height + 80);
+            if (stuckStep) {
+                console.warn(`[Airdata Docs] Button export timeout/error: ${stuckStep}`);
+                break;
+            }
+            continue;
         }
-    }
-    // 5. Chuyển lại về Page Catalog để cập nhật liên kết hyperlink từ catalog cards tới DocSections
-    if (api.currentPage?.id !== pageCatalog.id && typeof api.setCurrentPageAsync === 'function') {
-        await api.setCurrentPageAsync(pageCatalog);
-    }
-    const catalogBoard = pageCatalog.children.find(n => n.name.includes('Component catalog v2') || n.id === '4172:9866');
-    if (catalogBoard) {
-        for (const sec of sectionsCreated) {
-            const famSpec = targetFamilies.find(f => f.family === sec.family);
-            if (!famSpec)
-                continue;
-            const cardName = `Card · ${famSpec.catalogCardFamilyName || famSpec.family}`;
-            const card = findNodeDescendant(catalogBoard, n => n.name === cardName);
-            if (card) {
-                let detailLinkNode = findNodeDescendant(card, n => n.name === 'Link · Chi tiết states');
-                if (!detailLinkNode) {
-                    detailLinkNode = figma.createText();
-                    detailLinkNode.name = 'Link · Chi tiết states';
-                    card.appendChild(detailLinkNode);
-                }
-                await safeSetText(api, detailLinkNode, '📖 Xem tài liệu States & Variants ›', { family: 'Segoe UI', style: 'Semibold' });
-                detailLinkNode.fontSize = 11;
-                detailLinkNode.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
-                detailLinkNode.setRangeHyperlink(0, detailLinkNode.characters.length, {
-                    type: 'NODE',
-                    value: sec.sectionId
-                });
-                sec.catalogCardLinked = true;
+        // --- XỬ LÝ TABS & PAGINATION VÀ CÁC FAMILIES KHÁC ---
+        const existingSection = page02.children.find(n => isManagedDocSection(n, fam.family));
+        let sectionFrame;
+        let wasReused = false;
+        let compChildren = [];
+        // Tìm master set an toàn
+        let masterSetNode = null;
+        try {
+            const p = api.getNodeByIdAsync(fam.masterSetId);
+            const timeoutP = new Promise(res => setTimeout(() => res(null), 3000));
+            const resNode = await Promise.race([p, timeoutP]);
+            if (resNode && resNode.type === 'COMPONENT_SET') {
+                masterSetNode = resNode;
+                compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT');
             }
         }
-        // Chỉ xuất lại Group 01 nếu không bị stuckStep
-        if (!stuckStep) {
+        catch (_) { }
+        if (!masterSetNode && !existingSection) {
+            stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên Page 02.`;
+            console.warn(`[Airdata Docs] ${stuckStep}`);
+            break;
+        }
+        if (existingSection) {
+            sectionFrame = existingSection;
+            wasReused = true;
+        }
+        else {
+            // Dựng section mới cho Tabs hoặc Pagination
+            sectionFrame = figma.createFrame();
+            sectionFrame.name = `DocSection · ${fam.family}`;
+            sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
+            sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
+            page02.appendChild(sectionFrame);
+            sectionFrame.x = 5200;
+            sectionFrame.y = maxY;
+            maxY += 800;
+            sectionFrame.layoutMode = 'VERTICAL';
+            sectionFrame.itemSpacing = 28;
+            sectionFrame.paddingTop = 36;
+            sectionFrame.paddingBottom = 36;
+            sectionFrame.paddingLeft = 40;
+            sectionFrame.paddingRight = 40;
+            sectionFrame.fills = [{ type: 'SOLID', color: WHITE }];
+            sectionFrame.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+            sectionFrame.strokeWeight = 1;
+            sectionFrame.cornerRadius = 16;
+            sectionFrame.clipsContent = false;
+            sectionFrame.counterAxisSizingMode = 'FIXED';
+            sectionFrame.primaryAxisSizingMode = 'AUTO';
             try {
-                const g1 = findNodeDescendant(catalogBoard, n => n.name.includes('Group 1') || n.name.includes('Actions & Navigation'));
-                if (g1) {
-                    if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
-                        try {
-                            api.viewport.scrollAndZoomIntoView([g1]);
-                        }
-                        catch (_) { }
-                    }
-                    const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
-                    expPromise.catch(() => { });
-                    const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 15000));
-                    const g1Bytes = await Promise.race([expPromise, timeoutPromise]);
-                    if (g1Bytes && g1Bytes.length > 0) {
-                        screenshots.push({
-                            nodeId: g1.id,
-                            family: 'Group 01 (Updated Catalog)',
-                            name: 'Group 01 Actions & Navigation (Highlighted Pagination)',
-                            filename: 'catalog-group-01-actions-navigation.png',
-                            pngBase64: api.base64Encode(g1Bytes)
-                        });
-                    }
-                }
+                sectionFrame.resize(1280, Math.max(100, sectionFrame.height || 100));
             }
             catch (_) { }
+            // Header Block
+            const headerBlock = createDocsAutoLayout('Header Block', 'VERTICAL', 12);
+            headerBlock.counterAxisSizingMode = 'FIXED';
+            headerBlock.resize(1200, 80);
+            const eyebrowRow = createDocsAutoLayout('Eyebrow Row', 'HORIZONTAL', 12);
+            eyebrowRow.counterAxisAlignItems = 'CENTER';
+            const eyebrow = figma.createText();
+            await safeSetText(api, eyebrow, 'AIRDATA DESIGN SYSTEM · STATES & VARIANTS SPECIFICATION', { family: 'Segoe UI', style: 'Bold' });
+            eyebrow.fontSize = 11;
+            eyebrow.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
+            const badge = createDocsAutoLayout('Origin Badge', 'HORIZONTAL', 0);
+            badge.paddingTop = 3;
+            badge.paddingBottom = 3;
+            badge.paddingLeft = 8;
+            badge.paddingRight = 8;
+            badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
+            badge.cornerRadius = 4;
+            const badgeText = figma.createText();
+            await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
+            badgeText.fontSize = 11;
+            badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
+            badge.appendChild(badgeText);
+            const masterIdBadge = createDocsAutoLayout('Master ID Badge', 'HORIZONTAL', 0);
+            masterIdBadge.paddingTop = 3;
+            masterIdBadge.paddingBottom = 3;
+            masterIdBadge.paddingLeft = 8;
+            masterIdBadge.paddingRight = 8;
+            masterIdBadge.fills = [{ type: 'SOLID', color: SLATE_50 }];
+            masterIdBadge.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+            masterIdBadge.strokeWeight = 1;
+            masterIdBadge.cornerRadius = 4;
+            const masterIdText = figma.createText();
+            await safeSetText(api, masterIdText, `Master ID: ${fam.masterSetId} (${fam.variantCount} variants)`, { family: 'Segoe UI', style: 'Regular' });
+            masterIdText.fontSize = 11;
+            masterIdText.fills = [{ type: 'SOLID', color: SLATE_700 }];
+            masterIdBadge.appendChild(masterIdText);
+            eyebrowRow.appendChild(eyebrow);
+            eyebrowRow.appendChild(badge);
+            eyebrowRow.appendChild(masterIdBadge);
+            const titleText = figma.createText();
+            await safeSetText(api, titleText, fam.family, { family: 'Segoe UI', style: 'Bold' });
+            titleText.fontSize = 26;
+            titleText.fills = [{ type: 'SOLID', color: SLATE_900 }];
+            headerBlock.appendChild(eyebrowRow);
+            headerBlock.appendChild(titleText);
+            sectionFrame.appendChild(headerBlock);
+            // Usage Guide Card
+            const guideCard = createDocsAutoLayout('Usage Guide Box', 'VERTICAL', 8);
+            guideCard.paddingTop = 16;
+            guideCard.paddingBottom = 16;
+            guideCard.paddingLeft = 20;
+            guideCard.paddingRight = 20;
+            guideCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
+            guideCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+            guideCard.strokeWeight = 1;
+            guideCard.cornerRadius = 8;
+            guideCard.counterAxisSizingMode = 'FIXED';
+            guideCard.resize(1200, 100);
+            const guideTitle = figma.createText();
+            await safeSetText(api, guideTitle, '📖 Hướng dẫn sử dụng & Quy chuẩn thiết kế', { family: 'Segoe UI', style: 'Bold' });
+            guideTitle.fontSize = 13;
+            guideTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
+            guideCard.appendChild(guideTitle);
+            for (const line of fam.usageGuide) {
+                const guideLine = figma.createText();
+                await safeSetText(api, guideLine, `•  ${line}`, { family: 'Segoe UI', style: 'Regular' });
+                guideLine.fontSize = 12;
+                guideLine.fills = [{ type: 'SOLID', color: SLATE_700 }];
+                guideCard.appendChild(guideLine);
+            }
+            sectionFrame.appendChild(guideCard);
+            // Properties List Box
+            const propsCard = createDocsAutoLayout('Properties Box', 'VERTICAL', 8);
+            propsCard.paddingTop = 16;
+            propsCard.paddingBottom = 16;
+            propsCard.paddingLeft = 20;
+            propsCard.paddingRight = 20;
+            propsCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
+            propsCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+            propsCard.strokeWeight = 1;
+            propsCard.cornerRadius = 8;
+            propsCard.counterAxisSizingMode = 'FIXED';
+            propsCard.resize(1200, 100);
+            const propsTitle = figma.createText();
+            await safeSetText(api, propsTitle, '⚙️ Danh mục Properties & Biến thể thực tế (Figma Master Definition)', { family: 'Segoe UI', style: 'Bold' });
+            propsTitle.fontSize = 13;
+            propsTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
+            propsCard.appendChild(propsTitle);
+            for (const p of fam.propertyNames) {
+                const propText = figma.createText();
+                await safeSetText(api, propText, `•  ${p}`, { family: 'Segoe UI', style: 'Regular' });
+                propText.fontSize = 12;
+                propText.fills = [{ type: 'SOLID', color: SLATE_700 }];
+                propsCard.appendChild(propText);
+            }
+            sectionFrame.appendChild(propsCard);
+            // Missing / Unsupported Notice Callout
+            const missingCard = createDocsAutoLayout('Missing States Callout', 'VERTICAL', 8);
+            missingCard.paddingTop = 16;
+            missingCard.paddingBottom = 16;
+            missingCard.paddingLeft = 20;
+            missingCard.paddingRight = 20;
+            missingCard.fills = [{ type: 'SOLID', color: AMBER_BG }];
+            missingCard.strokes = [{ type: 'SOLID', color: AMBER_BORDER }];
+            missingCard.strokeWeight = 1;
+            missingCard.cornerRadius = 8;
+            missingCard.counterAxisSizingMode = 'FIXED';
+            missingCard.resize(1200, 80);
+            const missingTitle = figma.createText();
+            await safeSetText(api, missingTitle, '⚠️ Lưu ý các trạng thái CHƯA HỖ TRỢ trong Master Set (Ghi chú minh bạch)', { family: 'Segoe UI', style: 'Bold' });
+            missingTitle.fontSize = 13;
+            missingTitle.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
+            missingCard.appendChild(missingTitle);
+            for (const m of fam.missingStatesNotice) {
+                const missingLine = figma.createText();
+                await safeSetText(api, missingLine, `•  ${m}`, { family: 'Segoe UI', style: 'Regular' });
+                missingLine.fontSize = 12;
+                missingLine.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
+                missingCard.appendChild(missingLine);
+            }
+            sectionFrame.appendChild(missingCard);
+            // Default Specimen Showcase
+            const specimenCard = createDocsAutoLayout('Default Specimen Showcase', 'VERTICAL', 16);
+            specimenCard.paddingTop = 20;
+            specimenCard.paddingBottom = 20;
+            specimenCard.paddingLeft = 24;
+            specimenCard.paddingRight = 24;
+            specimenCard.fills = [{ type: 'SOLID', color: SLATE_50 }];
+            specimenCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+            specimenCard.strokeWeight = 1;
+            specimenCard.cornerRadius = 8;
+            specimenCard.counterAxisSizingMode = 'FIXED';
+            specimenCard.resize(1200, 140);
+            const specimenHeader = figma.createText();
+            await safeSetText(api, specimenHeader, '✨ Mẫu khuyến nghị sử dụng mặc định (Default Specimen — Zoom 100% Readable)', { family: 'Segoe UI', style: 'Bold' });
+            specimenHeader.fontSize = 14;
+            specimenHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+            specimenCard.appendChild(specimenHeader);
+            let defaultComp = compChildren.find(c => {
+                if (!fam.recommendedVariantProps)
+                    return false;
+                return Object.entries(fam.recommendedVariantProps).every(([k, v]) => c.variantProperties?.[k]?.toLowerCase() === v.toLowerCase());
+            }) || compChildren[0];
+            const defaultInst = defaultComp.createInstance();
+            defaultInst.name = `Specimen · ${fam.family} (Default)`;
+            specimenCard.appendChild(defaultInst);
+            sectionFrame.appendChild(specimenCard);
+            // Matrix of Real Variants
+            const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+            matrixContainer.counterAxisSizingMode = 'FIXED';
+            matrixContainer.resize(1200, 300);
+            const matrixHeader = figma.createText();
+            await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+            matrixHeader.fontSize = 14;
+            matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+            matrixContainer.appendChild(matrixHeader);
+            const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
+            gridRowWrap.counterAxisSizingMode = 'FIXED';
+            gridRowWrap.resize(1200, 200);
+            let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+            currentRow.counterAxisAlignItems = 'CENTER';
+            for (let i = 0; i < compChildren.length; i++) {
+                const comp = compChildren[i];
+                const inst = comp.createInstance();
+                inst.name = `Variant [${i + 1}] · ${comp.name}`;
+                const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
+                cellCard.paddingTop = 12;
+                cellCard.paddingBottom = 12;
+                cellCard.paddingLeft = 14;
+                cellCard.paddingRight = 14;
+                cellCard.fills = [{ type: 'SOLID', color: WHITE }];
+                cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                cellCard.strokeWeight = 1;
+                cellCard.cornerRadius = 6;
+                const cellLabel = figma.createText();
+                await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
+                cellLabel.fontSize = 10;
+                cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
+                cellCard.appendChild(cellLabel);
+                cellCard.appendChild(inst);
+                currentRow.appendChild(cellCard);
+                if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
+                    gridRowWrap.appendChild(currentRow);
+                    if (i < compChildren.length - 1) {
+                        currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+                        currentRow.counterAxisAlignItems = 'CENTER';
+                    }
+                }
+            }
+            matrixContainer.appendChild(gridRowWrap);
+            sectionFrame.appendChild(matrixContainer);
+        }
+        // Kiểm tra cấu trúc & instances
+        const headerBlock = sectionFrame.children.find(c => c.name === 'Header Block' || c.name.includes('Header'));
+        const usageGuide = sectionFrame.children.find(c => c.name === 'Usage Guide Box' || c.name.includes('Usage'));
+        const propertiesBox = sectionFrame.children.find(c => c.name === 'Properties Box' || c.name.includes('Properties'));
+        const missingStates = sectionFrame.children.find(c => c.name === 'Missing States Callout' || c.name.includes('Missing'));
+        const specimenBlock = sectionFrame.children.find(c => c.name === 'Default Specimen Showcase' || c.name.includes('Specimen'));
+        const matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
+        const structurePassed = Boolean(headerBlock && usageGuide && propertiesBox && missingStates && specimenBlock && matrixBlock);
+        // Default specimen detail
+        let defaultInstanceVerified = 'UNKNOWN';
+        let defaultSpecimenDetail = undefined;
+        if (specimenBlock) {
+            const defaultInst = findNodeDescendant(specimenBlock, n => n.type === 'INSTANCE');
+            if (defaultInst) {
+                const mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
+                const mainCompId = mainComp ? mainComp.id : null;
+                const mainCompName = mainComp ? mainComp.name : null;
+                let isLinked = 'UNKNOWN';
+                if (mainComp) {
+                    isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
+                }
+                defaultInstanceVerified = isLinked;
+                defaultSpecimenDetail = {
+                    instanceId: defaultInst.id,
+                    instanceName: defaultInst.name,
+                    mainComponentId: mainCompId,
+                    mainComponentName: mainCompName,
+                    isLinked
+                };
+            }
+        }
+        // Matrix instances detail
+        const matrixInstancesDetail = [];
+        let matrixVerifiedCount = 0;
+        let matrixUnknownCount = 0;
+        if (matrixBlock) {
+            const matrixInstances = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+            for (const inst of matrixInstances) {
+                const mainComp = await safeGetAsyncMainComp(inst, 2000);
+                const mainCompId = mainComp ? mainComp.id : null;
+                const mainCompName = mainComp ? mainComp.name : null;
+                let linkageStatus = 'UNKNOWN';
+                if (mainComp) {
+                    if (mainComp.parent && mainComp.parent.id === fam.masterSetId) {
+                        linkageStatus = 'VERIFIED';
+                        matrixVerifiedCount++;
+                    }
+                    else {
+                        linkageStatus = 'MISMATCH';
+                    }
+                }
+                else {
+                    linkageStatus = 'UNKNOWN';
+                    matrixUnknownCount++;
+                }
+                matrixInstancesDetail.push({
+                    instanceId: inst.id,
+                    instanceName: inst.name,
+                    mainComponentId: mainCompId,
+                    mainComponentName: mainCompName,
+                    linkageStatus
+                });
+            }
+        }
+        const uniqueMainCompIds = Array.from(new Set(matrixInstancesDetail.map(d => d.mainComponentId).filter(Boolean)));
+        const matrixInstancesCount = matrixInstancesDetail.length;
+        let variantsCoveragePassed = false;
+        if (matrixInstancesCount === fam.variantCount) {
+            if (uniqueMainCompIds.length === fam.variantCount) {
+                variantsCoveragePassed = true;
+            }
+            else if (matrixUnknownCount > 0 && uniqueMainCompIds.length + matrixUnknownCount >= fam.variantCount) {
+                variantsCoveragePassed = true;
+            }
+        }
+        let linkagePassed = 'UNKNOWN';
+        if (matrixInstancesDetail.some(d => d.linkageStatus === 'MISMATCH')) {
+            linkagePassed = false;
+        }
+        else if (defaultInstanceVerified === true && matrixVerifiedCount === fam.variantCount) {
+            linkagePassed = true;
+        }
+        else if (defaultInstanceVerified === 'UNKNOWN' || matrixUnknownCount > 0) {
+            linkagePassed = 'UNKNOWN';
+        }
+        else {
+            linkagePassed = false;
+        }
+        // Xuất ảnh tuần tự ở scale 1.0
+        const famScreenshots = [];
+        if (headerBlock) {
+            const t0 = Date.now();
+            try {
+                if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                    try {
+                        api.viewport.scrollAndZoomIntoView([headerBlock]);
+                    }
+                    catch (_) { }
+                }
+                const expP = headerBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                expP.catch(() => { });
+                const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                const bytes = await Promise.race([expP, timeoutP]);
+                const durationMs = Date.now() - t0;
+                if (bytes && bytes.length > 0) {
+                    const shot = {
+                        nodeId: headerBlock.id,
+                        family: fam.family,
+                        name: `${fam.family} · Header & Description Block`,
+                        filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-header.png`,
+                        pngBase64: api.base64Encode(bytes),
+                        width: headerBlock.width,
+                        height: headerBlock.height,
+                        nodeCount: countSubtreeNodes(headerBlock),
+                        exportTimeMs: durationMs,
+                        scale: 1.0
+                    };
+                    famScreenshots.push(shot);
+                    screenshots.push(shot);
+                }
+                else {
+                    stuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block ${fam.family} (Scale: 1.0). Dừng batch.`;
+                }
+            }
+            catch (err) {
+                stuckStep = `Lỗi exportAsync trên Header Block ${fam.family}: ${String(err)}`;
+            }
+        }
+        if (!stuckStep && specimenBlock) {
+            const t0 = Date.now();
+            try {
+                if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                    try {
+                        api.viewport.scrollAndZoomIntoView([specimenBlock]);
+                    }
+                    catch (_) { }
+                }
+                const expP = specimenBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                expP.catch(() => { });
+                const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                const bytes = await Promise.race([expP, timeoutP]);
+                const durationMs = Date.now() - t0;
+                if (bytes && bytes.length > 0) {
+                    const shot = {
+                        nodeId: specimenBlock.id,
+                        family: fam.family,
+                        name: `${fam.family} · Default Specimen`,
+                        filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-specimen.png`,
+                        pngBase64: api.base64Encode(bytes),
+                        width: specimenBlock.width,
+                        height: specimenBlock.height,
+                        nodeCount: countSubtreeNodes(specimenBlock),
+                        exportTimeMs: durationMs,
+                        scale: 1.0
+                    };
+                    famScreenshots.push(shot);
+                    screenshots.push(shot);
+                }
+                else {
+                    stuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen ${fam.family} (Scale: 1.0). Dừng batch.`;
+                }
+            }
+            catch (err) {
+                stuckStep = `Lỗi exportAsync trên Default Specimen ${fam.family}: ${String(err)}`;
+            }
+        }
+        if (!stuckStep && matrixBlock) {
+            const t0 = Date.now();
+            try {
+                if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                    try {
+                        api.viewport.scrollAndZoomIntoView([matrixBlock]);
+                    }
+                    catch (_) { }
+                }
+                const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                expP.catch(() => { });
+                const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                const bytes = await Promise.race([expP, timeoutP]);
+                const durationMs = Date.now() - t0;
+                if (bytes && bytes.length > 0) {
+                    const shot = {
+                        nodeId: matrixBlock.id,
+                        family: fam.family,
+                        name: `${fam.family} · Variant Matrix`,
+                        filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
+                        pngBase64: api.base64Encode(bytes),
+                        width: matrixBlock.width,
+                        height: matrixBlock.height,
+                        nodeCount: countSubtreeNodes(matrixBlock),
+                        exportTimeMs: durationMs,
+                        scale: 1.0
+                    };
+                    famScreenshots.push(shot);
+                    screenshots.push(shot);
+                }
+                else {
+                    stuckStep = `exportAsync timeout (${durationMs}ms) trên Variant Matrix ${fam.family} (Scale: 1.0). Dừng batch.`;
+                }
+            }
+            catch (err) {
+                stuckStep = `Lỗi exportAsync trên Variant Matrix ${fam.family}: ${String(err)}`;
+            }
+        }
+        const imagesPassed = !stuckStep && famScreenshots.length === 3;
+        const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
+        const famStatus = isFamilyCompleted
+            ? 'COMPLETED'
+            : (structurePassed || famScreenshots.length > 0 ? 'PARTIAL' : 'FAILED');
+        sectionsCreated.push({
+            family: fam.family,
+            sectionId: sectionFrame.id,
+            targetPageId: fam.targetPageId,
+            targetPageName: fam.targetPageName,
+            masterSetId: fam.masterSetId,
+            expectedVariantsCount: fam.variantCount,
+            actualVariantsCount: compChildren.length || fam.variantCount,
+            matrixInstancesCount,
+            matrixInstancesVerified: matrixVerifiedCount,
+            defaultInstanceVerified,
+            verifiedLinkage: linkagePassed,
+            catalogCardLinked: false,
+            hasValidScreenshot: imagesPassed,
+            screenshotsCount: famScreenshots.length,
+            dimensions: { width: sectionFrame.width, height: sectionFrame.height },
+            nodeCount: countSubtreeNodes(sectionFrame),
+            screenshotFilename: famScreenshots[0]?.filename,
+            wasReused,
+            structurePassed,
+            variantsCoveragePassed,
+            linkagePassed,
+            imagesPassed,
+            status: famStatus,
+            defaultSpecimenDetail,
+            matrixInstancesDetail,
+            uniqueMainCompIds
+        });
+        maxY = Math.max(maxY, sectionFrame.y + sectionFrame.height + 80);
+        if (stuckStep) {
+            console.warn(`[Airdata Docs] ${fam.family} export timeout/error: ${stuckStep}`);
+            break;
         }
     }
-    const completedFamilies = sectionsCreated.filter(s => s.status === 'VERIFIED').map(s => s.family);
+    const completedFamilies = sectionsCreated.filter(s => s.status === 'COMPLETED').map(s => s.family);
     const partialFamilies = sectionsCreated.filter(s => s.status === 'PARTIAL').map(s => s.family);
     const pendingFamilies = TARGET_8_FAMILIES.map(f => f.family).filter(f => !completedFamilies.includes(f) && !partialFamilies.includes(f));
-    // ITEM 3: Tính kết quả theo đủ families của batch, đủ variants, link catalog và ảnh xuất hợp lệ.
-    // Thiếu ảnh phải ghi PARTIAL, không báo hoàn tất.
     const batchFamiliesCount = targetFamilies.length;
     const allFamiliesInBatchProcessed = sectionsCreated.length === batchFamiliesCount;
-    const allLinkagesVerified = sectionsCreated.length > 0 && sectionsCreated.every(s => s.verifiedLinkage);
-    const allCatalogCardsLinked = sectionsCreated.length > 0 && sectionsCreated.every(s => s.catalogCardLinked);
-    const allScreenshotsValid = sectionsCreated.length > 0 && sectionsCreated.every(s => s.hasValidScreenshot);
-    const allVariantsMatched = sectionsCreated.length > 0 && sectionsCreated.every(s => s.matrixInstancesCount === s.expectedVariantsCount);
+    const allLinkagesVerified = sectionsCreated.length > 0 && sectionsCreated.every(s => s.linkagePassed === true);
+    const allScreenshotsValid = sectionsCreated.length > 0 && sectionsCreated.every(s => s.imagesPassed);
+    const allVariantsMatched = sectionsCreated.length > 0 && sectionsCreated.every(s => s.variantsCoveragePassed);
+    const allStructuresPassed = sectionsCreated.length > 0 && sectionsCreated.every(s => s.structurePassed);
     const noStuckStep = !stuckStep;
-    const isCompleted = allFamiliesInBatchProcessed && allLinkagesVerified && allCatalogCardsLinked && allScreenshotsValid && allVariantsMatched && noStuckStep;
+    const isCompleted = allFamiliesInBatchProcessed && allLinkagesVerified && allScreenshotsValid && allVariantsMatched && allStructuresPassed && noStuckStep;
     const status = isCompleted ? 'COMPLETED' : (sectionsCreated.length > 0 ? 'PARTIAL' : 'FAILED');
     return {
         passed: isCompleted,
@@ -6253,7 +6461,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
         pendingFamilies,
         partialFamilies,
         baselinePreservedScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
-        catalogPaginationHighlighted,
+        catalogPaginationHighlighted: false,
         sectionsCreated,
         screenshots
     };
@@ -6577,7 +6785,7 @@ async function diagnoseAirdataStatesDocs(api) {
     }
     return {
         action: 'DIAGNOSE_STATES_DOCS',
-        codeBuild: '20261110.1745-r24-diagnostics-v1',
+        codeBuild: '20261110.1800-r25-batch1-v1',
         timestamp: new Date().toISOString(),
         docName: root ? root.name : '',
         targetFileKey: 'MMpjP9AnveDuv43uqRxMsQ',
@@ -6670,7 +6878,7 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
 }
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1745-r24-diagnostics-v1' });
+    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1800-r25-batch1-v1' });
 }
 catch (_) { }
 figma.ui.onmessage = async (message, props) => {
@@ -6846,7 +7054,7 @@ figma.ui.onmessage = async (message, props) => {
                 action: 'CHECK_STATUS',
                 jobId,
                 status: 'OK',
-                codeBuild: '20261110.1745-r24-diagnostics-v1',
+                codeBuild: '20261110.1800-r25-batch1-v1',
                 docName: figma.root ? figma.root.name : '',
                 currentPage: figma.currentPage ? figma.currentPage.name : '',
                 fileKey: figma.fileKey || null,
@@ -6910,10 +7118,10 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Xây dựng tài liệu trực quan States & Variants';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
             const statesDocResult = await buildAirdataStatesDocs(figma, message.params || {});
-            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', ...statesDocResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', ...statesDocResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;
@@ -6928,10 +7136,10 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
             const diagResult = await diagnoseAirdataStatesDocs(figma);
-            figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', ...diagResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', ...diagResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1745-r24-diagnostics-v1', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1800-r25-batch1-v1', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;

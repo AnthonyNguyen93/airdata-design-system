@@ -473,7 +473,7 @@ async function runTestMatrix() {
 
     // 5.5: UI HTML contains build identifier badge
     const uiContent = fs.readFileSync(path.join(root, 'figma/integrated-runner/ui.html'), 'utf8');
-    assert.ok(uiContent.includes('Build: 20261110.1745') || uiContent.includes('Build: 20261110.1730') || uiContent.includes('Build: 20261110.1715') || uiContent.includes('Build: 20261110.1700') || uiContent.includes('Build: 20261110.1645') || uiContent.includes('Build: 20261110.1630') || uiContent.includes('Build: 20261110.1600') || uiContent.includes('Build: 20261110.1530'), 'UI must contain build code');
+    assert.ok(uiContent.includes('Build: 20261110.1800') || uiContent.includes('Build: 20261110.1745') || uiContent.includes('Build: 20261110.1730') || uiContent.includes('Build: 20261110.1715') || uiContent.includes('Build: 20261110.1700') || uiContent.includes('Build: 20261110.1645') || uiContent.includes('Build: 20261110.1630') || uiContent.includes('Build: 20261110.1600') || uiContent.includes('Build: 20261110.1530'), 'UI must contain build code');
     assert.ok(uiContent.includes('[Thất bại tại:'), 'UI must display step on failure');
     console.log('  -> PASS: UI contains build badge and failure step display.\n');
   }
