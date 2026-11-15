@@ -364,7 +364,10 @@ async function safeLoadFontWithTimeout(api: PluginAPI, font: FontName, timeoutMs
 }
 
 async function safeSetText(api: PluginAPI, textNode: TextNode, chars: string, font?: FontName): Promise<void> {
-  const targetFont = font || { family: 'Segoe UI', style: 'Regular' };
+  const targetFont = font ? { ...font } : { family: 'Segoe UI', style: 'Regular' };
+  if (targetFont.style === 'SemiBold') {
+    targetFont.style = 'Semibold';
+  }
   try {
     if (typeof targetFont === 'object' && targetFont.family) {
       await safeLoadFontWithTimeout(api, targetFont, 2000);
@@ -463,7 +466,6 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
   const fontsToLoad: FontName[] = [
     { family: 'Segoe UI', style: 'Regular' },
     { family: 'Segoe UI', style: 'Semibold' },
-    { family: 'Segoe UI', style: 'SemiBold' },
     { family: 'Segoe UI', style: 'Bold' }
   ];
   for (const f of fontsToLoad) {
@@ -643,7 +645,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
       badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
       badge.cornerRadius = 4;
       const badgeText = figma.createText();
-      await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'SemiBold' });
+      await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
       badgeText.fontSize = 11;
       badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
       badge.appendChild(badgeText);
@@ -950,7 +952,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
           detailLinkNode.name = 'Link · Chi tiết states';
           card.appendChild(detailLinkNode);
         }
-        await safeSetText(api, detailLinkNode, '📖 Xem tài liệu States & Variants ›', { family: 'Segoe UI', style: 'SemiBold' });
+        await safeSetText(api, detailLinkNode, '📖 Xem tài liệu States & Variants ›', { family: 'Segoe UI', style: 'Semibold' });
         detailLinkNode.fontSize = 11;
         detailLinkNode.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
         detailLinkNode.setRangeHyperlink(0, detailLinkNode.characters.length, {

@@ -5549,7 +5549,10 @@ async function safeLoadFontWithTimeout(api, font, timeoutMs = 2000) {
     }
 }
 async function safeSetText(api, textNode, chars, font) {
-    const targetFont = font || { family: 'Segoe UI', style: 'Regular' };
+    const targetFont = font ? { ...font } : { family: 'Segoe UI', style: 'Regular' };
+    if (targetFont.style === 'SemiBold') {
+        targetFont.style = 'Semibold';
+    }
     try {
         if (typeof targetFont === 'object' && targetFont.family) {
             await safeLoadFontWithTimeout(api, targetFont, 2000);
@@ -5650,7 +5653,6 @@ async function buildAirdataStatesDocs(api, params = {}) {
     const fontsToLoad = [
         { family: 'Segoe UI', style: 'Regular' },
         { family: 'Segoe UI', style: 'Semibold' },
-        { family: 'Segoe UI', style: 'SemiBold' },
         { family: 'Segoe UI', style: 'Bold' }
     ];
     for (const f of fontsToLoad) {
@@ -5818,7 +5820,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
             badge.cornerRadius = 4;
             const badgeText = figma.createText();
-            await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'SemiBold' });
+            await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
             badgeText.fontSize = 11;
             badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
             badge.appendChild(badgeText);
@@ -6095,7 +6097,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                     detailLinkNode.name = 'Link · Chi tiết states';
                     card.appendChild(detailLinkNode);
                 }
-                await safeSetText(api, detailLinkNode, '📖 Xem tài liệu States & Variants ›', { family: 'Segoe UI', style: 'SemiBold' });
+                await safeSetText(api, detailLinkNode, '📖 Xem tài liệu States & Variants ›', { family: 'Segoe UI', style: 'Semibold' });
                 detailLinkNode.fontSize = 11;
                 detailLinkNode.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
                 detailLinkNode.setRangeHyperlink(0, detailLinkNode.characters.length, {
@@ -6242,7 +6244,7 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
 }
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '' });
+    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1715-r22-states-docs-v6' });
 }
 catch (_) { }
 figma.ui.onmessage = async (message, props) => {
@@ -6418,6 +6420,7 @@ figma.ui.onmessage = async (message, props) => {
                 action: 'CHECK_STATUS',
                 jobId,
                 status: 'OK',
+                codeBuild: '20261110.1715-r22-states-docs-v6',
                 docName: figma.root ? figma.root.name : '',
                 currentPage: figma.currentPage ? figma.currentPage.name : '',
                 fileKey: figma.fileKey || null,
@@ -6481,10 +6484,10 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Xây dựng tài liệu trực quan States & Variants';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
             const statesDocResult = await buildAirdataStatesDocs(figma, message.params || {});
-            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', ...statesDocResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1715-r22-states-docs-v6', ...statesDocResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1715-r22-states-docs-v6', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;
