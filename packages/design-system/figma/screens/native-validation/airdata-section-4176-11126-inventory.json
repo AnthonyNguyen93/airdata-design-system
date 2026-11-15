@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-11-15T19:55:58.427Z",
+  "jobId": "job-1794772557888-64899a04",
+  "action": "CHECK_STATUS",
+  "source": "native-figma-desktop",
+  "document": {
+    "name": "Airdata DS — 06B.2C Spike Test",
+    "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ"
+  },
+  "currentPage": {
+    "id": "4034:84",
+    "name": "02 · Components Core (Pilot / Airdata Evolution)"
+  },
+  "section": {
+    "nodeId": "4176:11126",
+    "nodeName": "DocSection · Button",
+    "pageId": "4034:84",
+    "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+    "position": {
+      "x": 5200,
+      "y": 120
+    },
+    "dimensions": {
+      "width": 1280,
+      "height": 1252
+    },
+    "metadata": {
+      "isManaged": true,
+      "managedFamily": "Button",
+      "airdataManagedDocSection": "v1",
+      "airdataDocSectionFamily": "Button"
+    },
+    "childrenCount": 6,
+    "directChildren": [
+      "Header Block",
+      "Usage Guide Box",
+      "Properties Box",
+      "Missing States Callout",
+      "Default Specimen Showcase",
+      "Variants Matrix Container"
+    ],
+    "instancesCount": 16,
+    "containers": {
+      "headerBlock": { "present": true, "name": "Header Block" },
+      "usageGuide": { "present": true, "name": "Usage Guide Box" },
+      "properties": { "present": true, "name": "Properties Box" },
+      "missingStates": { "present": true, "name": "Missing States Callout" },
+      "defaultSpecimen": { "present": true, "name": "Default Specimen Showcase" },
+      "variantsMatrix": { "present": true, "name": "Variants Matrix Container" }
+    }
+  }
+}

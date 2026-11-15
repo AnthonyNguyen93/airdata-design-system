@@ -323,6 +323,10 @@ async function handleRequest(req, res) {
           const docsPath = path.join(ARTIFACTS_DIR, 'airdata-states-docs-result.json');
           fs.writeFileSync(docsPath, JSON.stringify(body.result, null, 2), 'utf8');
           savedArtifacts.push(docsPath);
+        } else if (body.result.action === 'DIAGNOSE_STATES_DOCS') {
+          const diagPath = path.join(ARTIFACTS_DIR, 'airdata-diagnose-r24-result.json');
+          fs.writeFileSync(diagPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(diagPath);
         } else {
           const jsonPath = path.join(ARTIFACTS_DIR, 'airdata-integrated-result.json');
           fs.writeFileSync(jsonPath, JSON.stringify(body.result, null, 2), 'utf8');
