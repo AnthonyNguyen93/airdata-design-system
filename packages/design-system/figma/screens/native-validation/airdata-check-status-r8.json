@@ -1,11 +1,12 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794766219785-472c482a",
+  "jobId": "job-1794768008465-eea11a69",
   "status": "OK",
   "docName": "Airdata DS — 06B.2C Spike Test",
   "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
   "fileKey": null,
+  "verificationScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
   "pages": [
     {
       "index": 0,
@@ -41,6 +42,25 @@
       "index": 6,
       "id": "4016:847",
       "name": "07 · Archive / Scratch Spike"
+    }
+  ],
+  "existingDocSections": [
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4176:11126",
+      "nodeName": "DocSection · Button",
+      "x": 5200,
+      "y": 120,
+      "width": 1280,
+      "height": 154,
+      "childrenCount": 1,
+      "directChildren": [
+        "Header Block"
+      ],
+      "instancesCount": 0,
+      "isManaged": false,
+      "managedFamily": ""
     }
   ]
 }

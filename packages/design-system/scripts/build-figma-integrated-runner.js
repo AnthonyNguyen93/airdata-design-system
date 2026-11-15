@@ -255,64 +255,72 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
   }
 
   if (message.type === 'CHECK_STATUS') {
-    const existingDocSections = [];
-    if (figma.root) {
-      for (const p of figma.root.children) {
-        if (p.children) {
-          for (const c of p.children) {
-            if (c.name && (c.name.startsWith('DocSection ·') || c.name.includes('DocSection'))) {
-              const childSummary = [];
-              if ('children' in c && Array.isArray(c.children)) {
-                for (const sub of c.children) {
-                  childSummary.push(sub.name);
+    try {
+      const existingDocSections = [];
+      if (figma.root) {
+        for (const p of figma.root.children) {
+          try {
+            if (p.id === figma.currentPage?.id || (p as any).isLoaded) {
+              const children = p.children;
+              if (children) {
+                for (const c of children) {
+                  if (c.name && (c.name.startsWith('DocSection ·') || c.name.includes('DocSection'))) {
+                    const childNames = [];
+                    if ('children' in c && Array.isArray((c as any).children)) {
+                      for (const sub of (c as any).children) {
+                        childNames.push(sub.name);
+                      }
+                    }
+                    let instCount = 0;
+                    if ('findAll' in c && typeof (c as any).findAll === 'function') {
+                      try {
+                        const insts = (c as any).findAll((n: any) => n.type === 'INSTANCE');
+                        instCount = insts.length;
+                      } catch (_) {}
+                    }
+                    existingDocSections.push({
+                      pageId: p.id,
+                      pageName: p.name,
+                      nodeId: c.id,
+                      nodeName: c.name,
+                      x: c.x,
+                      y: c.y,
+                      width: c.width,
+                      height: c.height,
+                      childrenCount: childNames.length,
+                      directChildren: childNames,
+                      instancesCount: instCount,
+                      isManaged: c.getPluginData ? (c.getPluginData('airdataManagedDocSection') === 'v1') : false,
+                      managedFamily: c.getPluginData ? c.getPluginData('airdataDocSectionFamily') : ''
+                    });
+                  }
                 }
               }
-              let instCount = 0;
-              let instLinkedCount = 0;
-              if ('findAll' in c && typeof c.findAll === 'function') {
-                try {
-                  const insts = c.findAll(n => n.type === 'INSTANCE');
-                  instCount = insts.length;
-                  for (const inst of insts) {
-                    try {
-                      if (inst.mainComponent) instLinkedCount++;
-                    } catch (_) {}
-                  }
-                } catch (_) {}
-              }
-              existingDocSections.push({
-                pageId: p.id,
-                pageName: p.name,
-                nodeId: c.id,
-                nodeName: c.name,
-                x: c.x,
-                y: c.y,
-                width: c.width,
-                height: c.height,
-                childrenCount: childSummary.length,
-                directChildren: childSummary,
-                instancesCount: instCount,
-                instancesLinked: instLinkedCount,
-                isManaged: c.getPluginData ? (c.getPluginData('airdataManagedDocSection') === 'v1') : false,
-                managedFamily: c.getPluginData ? c.getPluginData('airdataDocSectionFamily') : ''
-              });
             }
-          }
+          } catch (_) {}
         }
       }
+      figma.ui.postMessage({
+        type: 'RESULT',
+        action: 'CHECK_STATUS',
+        jobId,
+        status: 'OK',
+        docName: figma.root ? figma.root.name : '',
+        currentPage: figma.currentPage ? figma.currentPage.name : '',
+        fileKey: figma.fileKey || null,
+        verificationScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
+        pages: figma.root ? figma.root.children.map((p, idx) => ({ index: idx, id: p.id, name: p.name })) : [],
+        existingDocSections
+      });
+    } catch (err) {
+      figma.ui.postMessage({
+        type: 'ERROR',
+        step: 'CHECK_STATUS',
+        action: 'CHECK_STATUS',
+        message: String(err),
+        jobId
+      });
     }
-    figma.ui.postMessage({
-      type: 'RESULT',
-      action: 'CHECK_STATUS',
-      jobId,
-      status: 'OK',
-      docName: figma.root ? figma.root.name : '',
-      currentPage: figma.currentPage ? figma.currentPage.name : '',
-      fileKey: figma.fileKey || null,
-      verificationScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
-      pages: figma.root ? figma.root.children.map((p, idx) => ({ index: idx, id: p.id, name: p.name })) : [],
-      existingDocSections
-    });
     return;
   }
 
@@ -417,7 +425,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1630-r19-states-docs-v3';
+const BUILD_CODE = '20261110.1700-r21-states-docs-v5';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>

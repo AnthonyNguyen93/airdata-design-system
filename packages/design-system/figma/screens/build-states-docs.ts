@@ -354,6 +354,7 @@ function isManagedDocSection(node: SceneNode, family?: string): boolean {
 async function safeLoadFontWithTimeout(api: PluginAPI, font: FontName, timeoutMs = 2000): Promise<boolean> {
   try {
     const loadPromise = api.loadFontAsync(font);
+    loadPromise.catch(() => {});
     const timeoutPromise = new Promise<'TIMEOUT'>(resolve => setTimeout(() => resolve('TIMEOUT'), timeoutMs));
     const res = await Promise.race([loadPromise, timeoutPromise]);
     return res !== 'TIMEOUT';
@@ -363,15 +364,16 @@ async function safeLoadFontWithTimeout(api: PluginAPI, font: FontName, timeoutMs
 }
 
 async function safeSetText(api: PluginAPI, textNode: TextNode, chars: string, font?: FontName): Promise<void> {
-  const targetFont = font || (textNode.fontName as FontName) || { family: 'Segoe UI', style: 'Regular' };
-  if (typeof targetFont === 'object' && targetFont.family) {
-    await safeLoadFontWithTimeout(api, targetFont);
-  }
+  const targetFont = font || { family: 'Segoe UI', style: 'Regular' };
   try {
+    if (typeof targetFont === 'object' && targetFont.family) {
+      await safeLoadFontWithTimeout(api, targetFont, 2000);
+      textNode.fontName = targetFont;
+    }
     textNode.characters = chars;
   } catch (_) {
     try {
-      await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' });
+      await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' }, 2000);
       textNode.fontName = { family: 'Segoe UI', style: 'Regular' };
       textNode.characters = chars;
     } catch (_) {}
@@ -457,15 +459,12 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
   if (typeof page03.loadAsync === 'function') await page03.loadAsync();
   if (typeof pageCatalog.loadAsync === 'function') await pageCatalog.loadAsync();
 
-  // Đảm bảo Segoe UI và Inter có sẵn cho rendered instances
+  // Đảm bảo Segoe UI có sẵn cho rendered instances
   const fontsToLoad: FontName[] = [
     { family: 'Segoe UI', style: 'Regular' },
+    { family: 'Segoe UI', style: 'Semibold' },
     { family: 'Segoe UI', style: 'SemiBold' },
-    { family: 'Segoe UI', style: 'Bold' },
-    { family: 'Inter', style: 'Regular' },
-    { family: 'Inter', style: 'Medium' },
-    { family: 'Inter', style: 'SemiBold' },
-    { family: 'Inter', style: 'Bold' }
+    { family: 'Segoe UI', style: 'Bold' }
   ];
   for (const f of fontsToLoad) {
     await safeLoadFontWithTimeout(api, f, 1500);
@@ -872,6 +871,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
           format: 'PNG',
           constraint: { type: 'SCALE', value: 1.5 }
         });
+        expPromise.catch(() => {});
         const timeoutPromise = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 15000));
         const pngBytes = await Promise.race([expPromise, timeoutPromise]);
         if (pngBytes && pngBytes.length > 0) {
@@ -970,6 +970,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: { batch?: number |
             try { (api as any).viewport.scrollAndZoomIntoView([g1]); } catch (_) {}
           }
           const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
+          expPromise.catch(() => {});
           const timeoutPromise = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 15000));
           const g1Bytes = await Promise.race([expPromise, timeoutPromise]);
           if (g1Bytes && g1Bytes.length > 0) {

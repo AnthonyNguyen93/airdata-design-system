@@ -5539,6 +5539,7 @@ function isManagedDocSection(node, family) {
 async function safeLoadFontWithTimeout(api, font, timeoutMs = 2000) {
     try {
         const loadPromise = api.loadFontAsync(font);
+        loadPromise.catch(() => { });
         const timeoutPromise = new Promise(resolve => setTimeout(() => resolve('TIMEOUT'), timeoutMs));
         const res = await Promise.race([loadPromise, timeoutPromise]);
         return res !== 'TIMEOUT';
@@ -5548,16 +5549,17 @@ async function safeLoadFontWithTimeout(api, font, timeoutMs = 2000) {
     }
 }
 async function safeSetText(api, textNode, chars, font) {
-    const targetFont = font || textNode.fontName || { family: 'Segoe UI', style: 'Regular' };
-    if (typeof targetFont === 'object' && targetFont.family) {
-        await safeLoadFontWithTimeout(api, targetFont);
-    }
+    const targetFont = font || { family: 'Segoe UI', style: 'Regular' };
     try {
+        if (typeof targetFont === 'object' && targetFont.family) {
+            await safeLoadFontWithTimeout(api, targetFont, 2000);
+            textNode.fontName = targetFont;
+        }
         textNode.characters = chars;
     }
     catch (_) {
         try {
-            await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' });
+            await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' }, 2000);
             textNode.fontName = { family: 'Segoe UI', style: 'Regular' };
             textNode.characters = chars;
         }
@@ -5644,15 +5646,12 @@ async function buildAirdataStatesDocs(api, params = {}) {
         await page03.loadAsync();
     if (typeof pageCatalog.loadAsync === 'function')
         await pageCatalog.loadAsync();
-    // Đảm bảo Segoe UI và Inter có sẵn cho rendered instances
+    // Đảm bảo Segoe UI có sẵn cho rendered instances
     const fontsToLoad = [
         { family: 'Segoe UI', style: 'Regular' },
+        { family: 'Segoe UI', style: 'Semibold' },
         { family: 'Segoe UI', style: 'SemiBold' },
-        { family: 'Segoe UI', style: 'Bold' },
-        { family: 'Inter', style: 'Regular' },
-        { family: 'Inter', style: 'Medium' },
-        { family: 'Inter', style: 'SemiBold' },
-        { family: 'Inter', style: 'Bold' }
+        { family: 'Segoe UI', style: 'Bold' }
     ];
     for (const f of fontsToLoad) {
         await safeLoadFontWithTimeout(api, f, 1500);
@@ -6021,6 +6020,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                     format: 'PNG',
                     constraint: { type: 'SCALE', value: 1.5 }
                 });
+                expPromise.catch(() => { });
                 const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 15000));
                 const pngBytes = await Promise.race([expPromise, timeoutPromise]);
                 if (pngBytes && pngBytes.length > 0) {
@@ -6117,6 +6117,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         catch (_) { }
                     }
                     const expPromise = g1.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.5 } });
+                    expPromise.catch(() => { });
                     const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 15000));
                     const g1Bytes = await Promise.race([expPromise, timeoutPromise]);
                     if (g1Bytes && g1Bytes.length > 0) {
@@ -6365,67 +6366,75 @@ figma.ui.onmessage = async (message, props) => {
         return;
     }
     if (message.type === 'CHECK_STATUS') {
-        const existingDocSections = [];
-        if (figma.root) {
-            for (const p of figma.root.children) {
-                if (p.children) {
-                    for (const c of p.children) {
-                        if (c.name && (c.name.startsWith('DocSection ·') || c.name.includes('DocSection'))) {
-                            const childSummary = [];
-                            if ('children' in c && Array.isArray(c.children)) {
-                                for (const sub of c.children) {
-                                    childSummary.push(sub.name);
-                                }
-                            }
-                            let instCount = 0;
-                            let instLinkedCount = 0;
-                            if ('findAll' in c && typeof c.findAll === 'function') {
-                                try {
-                                    const insts = c.findAll(n => n.type === 'INSTANCE');
-                                    instCount = insts.length;
-                                    for (const inst of insts) {
-                                        try {
-                                            if (inst.mainComponent)
-                                                instLinkedCount++;
+        try {
+            const existingDocSections = [];
+            if (figma.root) {
+                for (const p of figma.root.children) {
+                    try {
+                        if (p.id === figma.currentPage?.id || p.isLoaded) {
+                            const children = p.children;
+                            if (children) {
+                                for (const c of children) {
+                                    if (c.name && (c.name.startsWith('DocSection ·') || c.name.includes('DocSection'))) {
+                                        const childNames = [];
+                                        if ('children' in c && Array.isArray(c.children)) {
+                                            for (const sub of c.children) {
+                                                childNames.push(sub.name);
+                                            }
                                         }
-                                        catch (_) { }
+                                        let instCount = 0;
+                                        if ('findAll' in c && typeof c.findAll === 'function') {
+                                            try {
+                                                const insts = c.findAll((n) => n.type === 'INSTANCE');
+                                                instCount = insts.length;
+                                            }
+                                            catch (_) { }
+                                        }
+                                        existingDocSections.push({
+                                            pageId: p.id,
+                                            pageName: p.name,
+                                            nodeId: c.id,
+                                            nodeName: c.name,
+                                            x: c.x,
+                                            y: c.y,
+                                            width: c.width,
+                                            height: c.height,
+                                            childrenCount: childNames.length,
+                                            directChildren: childNames,
+                                            instancesCount: instCount,
+                                            isManaged: c.getPluginData ? (c.getPluginData('airdataManagedDocSection') === 'v1') : false,
+                                            managedFamily: c.getPluginData ? c.getPluginData('airdataDocSectionFamily') : ''
+                                        });
                                     }
                                 }
-                                catch (_) { }
                             }
-                            existingDocSections.push({
-                                pageId: p.id,
-                                pageName: p.name,
-                                nodeId: c.id,
-                                nodeName: c.name,
-                                x: c.x,
-                                y: c.y,
-                                width: c.width,
-                                height: c.height,
-                                childrenCount: childSummary.length,
-                                directChildren: childSummary,
-                                instancesCount: instCount,
-                                instancesLinked: instLinkedCount,
-                                isManaged: c.getPluginData ? (c.getPluginData('airdataManagedDocSection') === 'v1') : false,
-                                managedFamily: c.getPluginData ? c.getPluginData('airdataDocSectionFamily') : ''
-                            });
                         }
                     }
+                    catch (_) { }
                 }
             }
+            figma.ui.postMessage({
+                type: 'RESULT',
+                action: 'CHECK_STATUS',
+                jobId,
+                status: 'OK',
+                docName: figma.root ? figma.root.name : '',
+                currentPage: figma.currentPage ? figma.currentPage.name : '',
+                fileKey: figma.fileKey || null,
+                verificationScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
+                pages: figma.root ? figma.root.children.map((p, idx) => ({ index: idx, id: p.id, name: p.name })) : [],
+                existingDocSections
+            });
         }
-        figma.ui.postMessage({
-            type: 'RESULT',
-            action: 'CHECK_STATUS',
-            jobId,
-            status: 'OK',
-            docName: figma.root ? figma.root.name : '',
-            currentPage: figma.currentPage ? figma.currentPage.name : '',
-            fileKey: figma.fileKey || null,
-            verificationScope: 'METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.',
-            pages: figma.root ? figma.root.children.map((p, idx) => ({ index: idx, id: p.id, name: p.name })) : [],
-            existingDocSections
-        });
+        catch (err) {
+            figma.ui.postMessage({
+                type: 'ERROR',
+                step: 'CHECK_STATUS',
+                action: 'CHECK_STATUS',
+                message: String(err),
+                jobId
+            });
+        }
         return;
     }
     if (message.type === 'ORGANIZE_PAGES') {
