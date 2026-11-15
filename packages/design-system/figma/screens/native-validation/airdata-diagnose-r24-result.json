@@ -1,0 +1,164 @@
+{
+  "id": "job-1794771968510-19558b56",
+  "action": "DIAGNOSE_STATES_DOCS",
+  "status": "COMPLETED",
+  "createdAt": "2026-11-15T19:46:08.510Z",
+  "startedAt": "2026-11-15T19:46:52.397Z",
+  "completedAt": "2026-11-15T19:48:52.396Z",
+  "artifacts": [
+    "C:\\Users\\ADMIN\\Desktop\\Design System\\packages\\design-system\\figma\\screens\\native-validation\\airdata-integrated-result.json"
+  ],
+  "result": {
+    "type": "RESULT",
+    "action": "DIAGNOSE_STATES_DOCS",
+    "codeBuild": "20261110.1745-r24-diagnostics-v1",
+    "timestamp": "2026-11-15T19:48:52.398Z",
+    "docName": "Airdata DS — 06B.2C Spike Test",
+    "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+    "currentPage": {
+      "id": "4085:11742",
+      "name": "01 · Bắt đầu / Hướng dẫn & Catalog"
+    },
+    "pagesOverview": [
+      {
+        "id": "4085:11742",
+        "name": "01 · Bắt đầu / Hướng dẫn & Catalog",
+        "isLoaded": false
+      },
+      {
+        "id": "4034:84",
+        "name": "02 · Components Core (Pilot / Airdata Evolution)",
+        "isLoaded": false
+      },
+      {
+        "id": "4103:3162",
+        "name": "03 · Components Data & Forms (Airdata / States & DatePicker)",
+        "isLoaded": false
+      },
+      {
+        "id": "4085:9840",
+        "name": "04 · Components Expansion (Airdata / Expansion v1)",
+        "isLoaded": false
+      },
+      {
+        "id": "4131:6706",
+        "name": "05 · Product Screens (Airdata / Product Screens)",
+        "isLoaded": false
+      },
+      {
+        "id": "0:1",
+        "name": "06 · Original — Page 1",
+        "isLoaded": false
+      },
+      {
+        "id": "4016:847",
+        "name": "07 · Archive / Scratch Spike",
+        "isLoaded": false
+      }
+    ],
+    "milestones": [
+      {
+        "step": "LOAD_PAGE_CATALOG (4085:11742)",
+        "startedAt": "2026-11-15T19:46:52.406Z",
+        "durationMs": 3,
+        "status": "OK",
+        "detail": {
+          "id": "4085:11742",
+          "name": "01 · Bắt đầu / Hướng dẫn & Catalog",
+          "wasLoaded": false,
+          "isLoadedNow": false
+        }
+      },
+      {
+        "step": "LOAD_PAGE_02_COMPONENTS_CORE (4034:84)",
+        "startedAt": "2026-11-15T19:46:52.409Z",
+        "durationMs": 10983,
+        "status": "ERROR",
+        "error": "Unable to establish connection to Figma after 10 seconds. Please check your internet connection."
+      },
+      {
+        "step": "LOAD_PAGE_03_DATA_FORMS (4103:3162)",
+        "startedAt": "2026-11-15T19:47:03.392Z",
+        "durationMs": 11007,
+        "status": "ERROR",
+        "error": "Unable to establish connection to Figma after 10 seconds. Please check your internet connection."
+      },
+      {
+        "step": "LOAD_PAGE_0_BASELINE (0:1)",
+        "startedAt": "2026-11-15T19:47:14.399Z",
+        "durationMs": 10993,
+        "status": "ERROR",
+        "error": "Unable to establish connection to Figma after 10 seconds. Please check your internet connection."
+      },
+      {
+        "step": "LOAD_FONT (Segoe UI Regular)",
+        "startedAt": "2026-11-15T19:47:25.392Z",
+        "durationMs": 1,
+        "status": "OK",
+        "detail": {
+          "font": {
+            "family": "Segoe UI",
+            "style": "Regular"
+          },
+          "loaded": true
+        }
+      },
+      {
+        "step": "LOAD_FONT (Segoe UI Semibold)",
+        "startedAt": "2026-11-15T19:47:25.393Z",
+        "durationMs": 1,
+        "status": "OK",
+        "detail": {
+          "font": {
+            "family": "Segoe UI",
+            "style": "Semibold"
+          },
+          "loaded": true
+        }
+      },
+      {
+        "step": "LOAD_FONT (Segoe UI Bold)",
+        "startedAt": "2026-11-15T19:47:25.394Z",
+        "durationMs": 0,
+        "status": "OK",
+        "detail": {
+          "font": {
+            "family": "Segoe UI",
+            "style": "Bold"
+          },
+          "loaded": true
+        }
+      },
+      {
+        "step": "RESOLVE_MASTER_SET (1:548)",
+        "startedAt": "2026-11-15T19:47:25.394Z",
+        "durationMs": 27002,
+        "status": "ERROR",
+        "error": "Unable to establish connection to Figma after 10 seconds. Please check your internet connection."
+      },
+      {
+        "step": "INSPECT_SECTION (4176:11126)",
+        "startedAt": "2026-11-15T19:47:52.396Z",
+        "durationMs": 60002,
+        "status": "ERROR",
+        "error": "Unable to establish connection to Figma after 10 seconds. Please check your internet connection."
+      }
+    ],
+    "sectionInspection": {
+      "found": false,
+      "nodeId": "4176:11126"
+    },
+    "exportProbes": [],
+    "failingStep": "LOAD_PAGE_02_COMPONENTS_CORE (4034:84): Unable to establish connection to Figma after 10 seconds. Please check your internet connection.",
+    "summary": {
+      "sectionExists": false,
+      "hasManagementMetadata": false,
+      "isContentComplete": false,
+      "missingContentDescription": "Section 4176:11126 không tồn tại trên canvas",
+      "variantsCoverage": "0/15",
+      "failingApiCall": "LOAD_PAGE_02_COMPONENTS_CORE (4034:84): Unable to establish connection to Figma after 10 seconds. Please check your internet connection."
+    },
+    "jobId": "job-1794771968510-19558b56"
+  },
+  "error": null
+}
