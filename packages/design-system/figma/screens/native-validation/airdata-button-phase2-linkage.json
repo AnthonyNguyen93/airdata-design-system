@@ -1,0 +1,147 @@
+{
+  "family": "Button",
+  "sectionId": "4176:11126",
+  "masterSetId": "1:548",
+  "masterHydrated": false,
+  "masterVariantsCount": 0,
+  "masterVariants": [],
+  "defaultSpecimenDetail": {
+    "instanceId": "4180:11180",
+    "instanceName": "Specimen · Button (Default)",
+    "mainComponentId": null,
+    "mainComponentName": null,
+    "isLinked": "UNKNOWN",
+    "error": "Timeout sau 3004ms khi gọi getMainComponentAsync",
+    "resolveTimeMs": 3004
+  },
+  "matrixInstancesCount": 15,
+  "uniqueMainCompIdsCount": 0,
+  "uniqueMainCompIds": [],
+  "matrixVerifiedCount": 0,
+  "matrixUnknownCount": 15,
+  "linkageFailedFast": true,
+  "variantsCoveragePassed": false,
+  "linkagePassed": "UNKNOWN",
+  "matrixInstancesDetail": [
+    {
+      "instanceId": "4180:11188",
+      "instanceName": "Variant [1] · Variant=primary, Size=sm",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11194",
+      "instanceName": "Variant [2] · Variant=secondary, Size=sm",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11200",
+      "instanceName": "Variant [3] · Variant=subtle, Size=sm",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11207",
+      "instanceName": "Variant [4] · Variant=ghost, Size=sm",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11213",
+      "instanceName": "Variant [5] · Variant=danger, Size=sm",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11219",
+      "instanceName": "Variant [6] · Variant=primary, Size=md",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11226",
+      "instanceName": "Variant [7] · Variant=secondary, Size=md",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11232",
+      "instanceName": "Variant [8] · Variant=subtle, Size=md",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11238",
+      "instanceName": "Variant [9] · Variant=ghost, Size=md",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11245",
+      "instanceName": "Variant [10] · Variant=danger, Size=md",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11251",
+      "instanceName": "Variant [11] · Variant=primary, Size=lg",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11257",
+      "instanceName": "Variant [12] · Variant=secondary, Size=lg",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11264",
+      "instanceName": "Variant [13] · Variant=subtle, Size=lg",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11270",
+      "instanceName": "Variant [14] · Variant=ghost, Size=lg",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    },
+    {
+      "instanceId": "4180:11276",
+      "instanceName": "Variant [15] · Variant=danger, Size=lg",
+      "mainComponentId": null,
+      "mainComponentName": null,
+      "linkageStatus": "UNKNOWN",
+      "error": "Skipped due to earlier dependency failure (fail-fast)"
+    }
+  ]
+}

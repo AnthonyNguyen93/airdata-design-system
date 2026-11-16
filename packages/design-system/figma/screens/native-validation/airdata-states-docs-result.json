@@ -1,17 +1,17 @@
 {
   "type": "RESULT",
   "action": "BUILD_STATES_DOCS",
-  "codeBuild": "20261110.1715-r22-states-docs-v6",
+  "codeBuild": "20261110.1900-r27-async-maincomp-v1",
   "passed": false,
   "status": "PARTIAL",
-  "timestamp": "2026-11-15T19:15:52.390Z",
+  "timestamp": "2026-11-16T03:14:57.607Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "docName": "Airdata DS — 06B.2C Spike Test",
-  "requestedBatch": "1",
-  "stuckStep": "exportAsync timeout (15s) trên DocSection · Button. Dừng batch để bảo vệ canvas, không phát thêm export.",
+  "requestedBatch": 1,
+  "stuckStep": "Phase 2 Button chưa đạt: Timeout sau 3004ms khi gọi getMainComponentAsync. Dừng pipeline theo chỉ đạo.",
   "completedFamiliesCount": 0,
   "totalTargetFamilies": 8,
-  "batchFamiliesCount": 3,
+  "batchFamiliesCount": 1,
   "completedFamilies": [],
   "pendingFamilies": [
     "Tabs",
@@ -26,7 +26,7 @@
     "Button"
   ],
   "baselinePreservedScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
-  "catalogPaginationHighlighted": true,
+  "catalogPaginationHighlighted": false,
   "sectionsCreated": [
     {
       "family": "Button",
@@ -37,15 +37,171 @@
       "expectedVariantsCount": 15,
       "actualVariantsCount": 15,
       "matrixInstancesCount": 15,
-      "matrixInstancesVerified": 15,
-      "defaultInstanceVerified": true,
-      "verifiedLinkage": true,
-      "catalogCardLinked": true,
+      "matrixInstancesVerified": 0,
+      "defaultInstanceVerified": "UNKNOWN",
+      "verifiedLinkage": "UNKNOWN",
+      "catalogCardLinked": false,
       "hasValidScreenshot": false,
+      "screenshotsCount": 1,
+      "dimensions": {
+        "width": 1280,
+        "height": 1252
+      },
+      "nodeCount": 136,
+      "screenshotFilename": "docsection-button-header.png",
       "wasReused": true,
-      "status": "PARTIAL"
+      "structurePassed": true,
+      "variantsCoveragePassed": false,
+      "linkagePassed": "UNKNOWN",
+      "imagesPassed": false,
+      "status": "PARTIAL",
+      "defaultSpecimenDetail": {
+        "instanceId": "4180:11180",
+        "instanceName": "Specimen · Button (Default)",
+        "mainComponentId": null,
+        "mainComponentName": null,
+        "isLinked": "UNKNOWN",
+        "error": "Timeout sau 3004ms khi gọi getMainComponentAsync",
+        "resolveTimeMs": 3004
+      },
+      "matrixInstancesDetail": [
+        {
+          "instanceId": "4180:11188",
+          "instanceName": "Variant [1] · Variant=primary, Size=sm",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11194",
+          "instanceName": "Variant [2] · Variant=secondary, Size=sm",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11200",
+          "instanceName": "Variant [3] · Variant=subtle, Size=sm",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11207",
+          "instanceName": "Variant [4] · Variant=ghost, Size=sm",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11213",
+          "instanceName": "Variant [5] · Variant=danger, Size=sm",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11219",
+          "instanceName": "Variant [6] · Variant=primary, Size=md",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11226",
+          "instanceName": "Variant [7] · Variant=secondary, Size=md",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11232",
+          "instanceName": "Variant [8] · Variant=subtle, Size=md",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11238",
+          "instanceName": "Variant [9] · Variant=ghost, Size=md",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11245",
+          "instanceName": "Variant [10] · Variant=danger, Size=md",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11251",
+          "instanceName": "Variant [11] · Variant=primary, Size=lg",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11257",
+          "instanceName": "Variant [12] · Variant=secondary, Size=lg",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11264",
+          "instanceName": "Variant [13] · Variant=subtle, Size=lg",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11270",
+          "instanceName": "Variant [14] · Variant=ghost, Size=lg",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        },
+        {
+          "instanceId": "4180:11276",
+          "instanceName": "Variant [15] · Variant=danger, Size=lg",
+          "mainComponentId": null,
+          "mainComponentName": null,
+          "linkageStatus": "UNKNOWN",
+          "error": "Skipped due to earlier dependency failure (fail-fast)"
+        }
+      ],
+      "uniqueMainCompIds": []
     }
   ],
-  "screenshots": [],
-  "jobId": "job-1794770007235-fb25bf82"
+  "screenshots": [
+    {
+      "nodeId": "4180:11147",
+      "family": "Button",
+      "name": "Button · Header & Description Block",
+      "filename": "docsection-button-header.png",
+      "pngBase64": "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",
+      "width": 1200,
+      "height": 80,
+      "nodeCount": 8,
+      "exportTimeMs": 65,
+      "scale": 1
+    }
+  ],
+  "jobId": "job-1794798850738-5d1823c9"
 }
