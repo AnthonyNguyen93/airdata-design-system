@@ -58,7 +58,9 @@ const statesDocsTs = fs.readFileSync(path.join(screensDir, 'build-states-docs.ts
 const diagnoseDocsTs = fs.readFileSync(path.join(screensDir, 'diagnose-states-docs.ts'), 'utf8');
 
 // 4. Unified orchestration handler
+const BUILD_CODE = '20261116.1435-r30-catalog-guard-v1';
 const unifiedHandler = `
+const BUILD_CODE = '${BUILD_CODE}';
 const AIRDATA_RECOVERY_REFS = ${JSON.stringify(refs)};
 const AIRDATA_SCREEN_SPEC = ${JSON.stringify(scenarios)};
 
@@ -566,7 +568,6 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261116.1215-r29-matrix-layout-v2';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -1279,7 +1280,8 @@ fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify(manifest, nu
 const { execSync } = require('node:child_process');
 const zipPath = path.join(figmaDir, 'airdata-integrated-runner.zip');
 try {
-  execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${outDir}\\*' -DestinationPath '${zipPath}' -Force"`, { stdio: 'pipe' });
+  const zipFiles = [path.join(outDir, 'code.js'), path.join(outDir, 'ui.html'), path.join(outDir, 'manifest.json')].map(p => `'${p}'`).join(', ');
+  execSync(`powershell -NoProfile -Command "Compress-Archive -Path ${zipFiles} -DestinationPath '${zipPath}' -Force"`, { stdio: 'pipe' });
   console.log('Pre-built ZIP packaged at:', zipPath);
 } catch (e) {
   console.warn('Warning: Failed to create ZIP via PowerShell:', e.message);

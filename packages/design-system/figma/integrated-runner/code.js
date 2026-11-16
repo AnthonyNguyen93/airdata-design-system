@@ -5662,16 +5662,23 @@ async function verifyAndLinkCatalogCard(api, family, sectionId) {
     if (!cardId) {
         return { catalogCardLinked: 'UNKNOWN', catalogLinkDetails: `Chưa có cấu hình cardId cho family ${family}` };
     }
+    // Pre-check an toàn: Nếu currentPage không phải Page 01 (4085:11742), tuyệt đối không gọi
+    // api.getNodeByIdAsync qua trang vì Promise.race timeout ở JS không hủy được lời gọi nền C++ trong Figma core,
+    // dẫn tới nghẽn hàng đợi native và làm treo exportAsync tiếp theo.
+    if (api.currentPage?.id !== '4085:11742') {
+        return {
+            catalogCardLinked: 'UNKNOWN',
+            catalogCardId: cardId,
+            catalogLinkDetails: `Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)`
+        };
+    }
     try {
-        const nodeP = api.getNodeByIdAsync(cardId);
-        nodeP.catch(() => { });
-        const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 2000));
-        const cardNode = (await Promise.race([nodeP, timeoutP]));
+        const cardNode = await api.getNodeByIdAsync(cardId);
         if (!cardNode || cardNode.type !== 'FRAME') {
             return {
                 catalogCardLinked: 'UNKNOWN',
                 catalogCardId: cardId,
-                catalogLinkDetails: `Không truy cập được Catalog Card ${cardId} trên Page 01 (timeout sau 2000ms hoặc không tìm thấy)`
+                catalogLinkDetails: `Không truy cập được Catalog Card ${cardId} trên Page 01`
             };
         }
         // Kiểm tra xem cardNode đã có hyperlink trỏ tới sectionId chưa
@@ -5762,6 +5769,23 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         cardWidth = 373;
         gap = 16;
     }
+    // Pre-check: Nếu matrixBlock đã có layout Grid Rows tối ưu từ trước thì bảo toàn và dùng luôn
+    const existingGridRows = matrixBlock.children.find(c => c.name === 'Grid Rows');
+    if (existingGridRows) {
+        const existingRows = existingGridRows.children.filter(c => c.name.startsWith('Grid Row'));
+        if (existingRows.length > 0) {
+            const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell '));
+            const existingInsts = findNodeDescendants(existingGridRows, n => n.type === 'INSTANCE');
+            if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
+                return {
+                    matrixPassed: true,
+                    height: matrixBlock.height,
+                    details: `${fam.family} matrix đã có layout tối ưu (${existingRows.length} hàng), bảo toàn layout và instances hiện có`,
+                    rowFrames: existingRows
+                };
+            }
+        }
+    }
     // 2. Thu thập các instances và nhãn hiện có (giữ nguyên instance và linkage!)
     const cellFrames = findNodeDescendants(matrixBlock, n => n.type === 'FRAME' && n.name.startsWith('Cell '));
     const variantItems = [];
@@ -5782,6 +5806,23 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
             variantItems.push({ label: rawText, inst });
         }
     }
+    // Bổ sung đầy đủ 15 variants cho Button nếu bị thiếu 1 variant do reparent trước đó
+    if (fam.family.toLowerCase() === 'button' && variantItems.length === 14) {
+        const hasSecMd = variantItems.some(v => v.label.includes('Variant=secondary') && v.label.includes('Size=md'));
+        if (!hasSecMd && variantItems.length > 0) {
+            try {
+                const sampleInst = variantItems[0].inst;
+                const newInst = sampleInst.clone();
+                newInst.setProperties({ 'Variant': 'secondary', 'Size': 'md' });
+                newInst.name = 'Variant [7] · Variant=secondary, Size=md';
+                variantItems.splice(6, 0, { label: 'Variant=secondary, Size=md', inst: newInst });
+            }
+            catch (_) { }
+        }
+    }
+    // Preload fonts 1 lần trước khi tạo cards
+    await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Bold' }, 2000);
+    await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' }, 2000);
     // 3. Cấu hình Matrix Block AutoLayout: TỰ ĐỘNG TĂNG CHIỀU CAO (HUG)
     matrixBlock.layoutMode = 'VERTICAL';
     matrixBlock.itemSpacing = 20;
@@ -7436,6 +7477,7 @@ async function diagnoseAirdataStatesDocs(api) {
         }
     };
 }
+const BUILD_CODE = '20261116.1435-r30-catalog-guard-v1';
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {

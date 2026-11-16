@@ -68,7 +68,7 @@ async function main() {
       console.log(`Saved preflight result to: ${OUT_FILE}`);
 
       // Verification checks
-      const EXPECTED_BUILD = '20261116.1215-r29-matrix-layout-v2';
+      const EXPECTED_BUILD = '20261116.1435-r30-catalog-guard-v1';
       const isBuildValid = result.codeBuild === EXPECTED_BUILD;
       
       const page02 = result.pages?.find(p => p.id === '4034:84');

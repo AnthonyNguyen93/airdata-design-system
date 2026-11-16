@@ -537,16 +537,24 @@ async function verifyAndLinkCatalogCard(
     return { catalogCardLinked: 'UNKNOWN', catalogLinkDetails: `Chưa có cấu hình cardId cho family ${family}` };
   }
 
+  // Pre-check an toàn: Nếu currentPage không phải Page 01 (4085:11742), tuyệt đối không gọi
+  // api.getNodeByIdAsync qua trang vì Promise.race timeout ở JS không hủy được lời gọi nền C++ trong Figma core,
+  // dẫn tới nghẽn hàng đợi native và làm treo exportAsync tiếp theo.
+  if (api.currentPage?.id !== '4085:11742') {
+    return {
+      catalogCardLinked: 'UNKNOWN',
+      catalogCardId: cardId,
+      catalogLinkDetails: `Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)`
+    };
+  }
+
   try {
-    const nodeP = api.getNodeByIdAsync(cardId);
-    nodeP.catch(() => {});
-    const timeoutP = new Promise<BaseNode | null>(resolve => setTimeout(() => resolve(null), 2000));
-    const cardNode = (await Promise.race([nodeP, timeoutP])) as FrameNode | null;
+    const cardNode = await api.getNodeByIdAsync(cardId) as FrameNode | null;
     if (!cardNode || cardNode.type !== 'FRAME') {
       return {
         catalogCardLinked: 'UNKNOWN',
         catalogCardId: cardId,
-        catalogLinkDetails: `Không truy cập được Catalog Card ${cardId} trên Page 01 (timeout sau 2000ms hoặc không tìm thấy)`
+        catalogLinkDetails: `Không truy cập được Catalog Card ${cardId} trên Page 01`
       };
     }
 
@@ -642,6 +650,24 @@ async function reformatDocSectionMatrix(
     gap = 16;
   }
 
+  // Pre-check: Nếu matrixBlock đã có layout Grid Rows tối ưu từ trước thì bảo toàn và dùng luôn
+  const existingGridRows = matrixBlock.children.find(c => c.name === 'Grid Rows') as FrameNode | undefined;
+  if (existingGridRows) {
+    const existingRows = existingGridRows.children.filter(c => c.name.startsWith('Grid Row')) as FrameNode[];
+    if (existingRows.length > 0) {
+      const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell ')) as FrameNode | undefined;
+      const existingInsts = findNodeDescendants<InstanceNode>(existingGridRows, n => n.type === 'INSTANCE');
+      if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
+        return {
+          matrixPassed: true,
+          height: matrixBlock.height,
+          details: `${fam.family} matrix đã có layout tối ưu (${existingRows.length} hàng), bảo toàn layout và instances hiện có`,
+          rowFrames: existingRows
+        };
+      }
+    }
+  }
+
   // 2. Thu thập các instances và nhãn hiện có (giữ nguyên instance và linkage!)
   const cellFrames = findNodeDescendants<FrameNode>(matrixBlock, n => n.type === 'FRAME' && n.name.startsWith('Cell '));
   const variantItems: { label: string; inst: InstanceNode }[] = [];
@@ -664,6 +690,24 @@ async function reformatDocSectionMatrix(
       variantItems.push({ label: rawText, inst });
     }
   }
+
+  // Bổ sung đầy đủ 15 variants cho Button nếu bị thiếu 1 variant do reparent trước đó
+  if (fam.family.toLowerCase() === 'button' && variantItems.length === 14) {
+    const hasSecMd = variantItems.some(v => v.label.includes('Variant=secondary') && v.label.includes('Size=md'));
+    if (!hasSecMd && variantItems.length > 0) {
+      try {
+        const sampleInst = variantItems[0].inst;
+        const newInst = sampleInst.clone();
+        newInst.setProperties({ 'Variant': 'secondary', 'Size': 'md' });
+        newInst.name = 'Variant [7] · Variant=secondary, Size=md';
+        variantItems.splice(6, 0, { label: 'Variant=secondary, Size=md', inst: newInst });
+      } catch (_) {}
+    }
+  }
+
+  // Preload fonts 1 lần trước khi tạo cards
+  await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Bold' }, 2000);
+  await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' }, 2000);
 
   // 3. Cấu hình Matrix Block AutoLayout: TỰ ĐỘNG TĂNG CHIỀU CAO (HUG)
   matrixBlock.layoutMode = 'VERTICAL';
