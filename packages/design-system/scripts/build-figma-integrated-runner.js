@@ -142,7 +142,7 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
 
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1900-r27-async-maincomp-v1' });
+  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1930-r28-export-decoupled-v1' });
 } catch (_) {}
 
 figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: string]: any }, props: OnMessageProperties) => {
@@ -306,7 +306,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
         action: 'CHECK_STATUS',
         jobId,
         status: 'OK',
-        codeBuild: '20261110.1900-r27-async-maincomp-v1',
+        codeBuild: '20261110.1930-r28-export-decoupled-v1',
         docName: figma.root ? figma.root.name : '',
         currentPage: figma.currentPage ? figma.currentPage.name : '',
         fileKey: figma.fileKey || null,
@@ -365,9 +365,9 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       currentStep = 'Xây dựng tài liệu trực quan States & Variants';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
       const statesDocResult = await buildAirdataStatesDocs(figma, { ...((message as any).params || {}), jobId });
-      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', ...statesDocResult, jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', ...statesDocResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -381,11 +381,134 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
       const diagResult = await diagnoseAirdataStatesDocs(figma);
-      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', ...diagResult, jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', ...diagResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', message: String(error), jobId });
     } finally {
       pilotBusy = false;
+    }
+    return;
+  }
+
+  if (message.type === 'PROBE_LINKAGE') {
+    try {
+      const currentPageId = figma.currentPage ? figma.currentPage.id : '';
+      const currentPageName = figma.currentPage ? figma.currentPage.name : '';
+      const targetFamily = (message as any).params?.family || 'Button';
+      const masterSetId = (message as any).params?.masterSetId || '1:548';
+      const specimenInstId = (message as any).params?.instanceId || '4180:11180';
+
+      const probeResult: any = {
+        action: 'PROBE_LINKAGE',
+        timestamp: new Date().toISOString(),
+        currentPage: { id: currentPageId, name: currentPageName },
+        targetFamily,
+        masterSetId,
+        specimenInstId
+      };
+
+      if (currentPageId === '0:1' || currentPageName.includes('06')) {
+        // Step A: Currently on Page 06 (contains master Button 1:548)
+        const t0 = Date.now();
+        let masterNode: BaseNode | null = null;
+        let apiUsed = 'figma.getNodeByIdAsync';
+        try {
+          masterNode = await figma.getNodeByIdAsync(masterSetId);
+        } catch (e: any) {
+          probeResult.masterError = String(e?.message || e);
+        }
+        const durationMs = Date.now() - t0;
+        probeResult.step = 'PAGE_06_PROBE_MASTER';
+        probeResult.durationMs = durationMs;
+        probeResult.apiUsed = apiUsed;
+        probeResult.masterFound = Boolean(masterNode);
+        if (masterNode) {
+          probeResult.masterType = masterNode.type;
+          probeResult.masterName = masterNode.name;
+          if ('children' in masterNode) {
+            probeResult.variantsCount = (masterNode as any).children.length;
+            probeResult.variantIds = (masterNode as any).children.map((c: any) => c.id);
+            probeResult.variantNames = (masterNode as any).children.map((c: any) => c.name);
+          }
+        }
+      } else if (currentPageId === '4034:84' || currentPageName.includes('02')) {
+        // Step B: Currently on Page 02 (contains instance 4180:11180)
+        probeResult.step = 'PAGE_02_PROBE_INSTANCE';
+        
+        // Test 1: Read instance node
+        const tInst0 = Date.now();
+        let instNode: BaseNode | null = null;
+        try {
+          instNode = await figma.getNodeByIdAsync(specimenInstId);
+        } catch (e: any) {
+          probeResult.instError = String(e?.message || e);
+        }
+        probeResult.instResolveDurationMs = Date.now() - tInst0;
+        probeResult.instFound = Boolean(instNode);
+
+        // Test 2: Try getMainComponentAsync on instance
+        if (instNode && instNode.type === 'INSTANCE') {
+          const tAsync0 = Date.now();
+          try {
+            if (typeof (instNode as any).getMainComponentAsync === 'function') {
+              const p = (instNode as any).getMainComponentAsync();
+              p.catch(() => {});
+              const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 3500));
+              const mainComp = await Promise.race([p, timeoutP]);
+              probeResult.asyncResolveDurationMs = Date.now() - tAsync0;
+              probeResult.mainCompResolved = Boolean(mainComp);
+              if (mainComp) {
+                probeResult.mainComponentId = mainComp.id;
+                probeResult.mainComponentName = mainComp.name;
+                probeResult.mainComponentParentId = mainComp.parent ? mainComp.parent.id : null;
+                probeResult.isLinkedToMaster = Boolean(mainComp.parent && mainComp.parent.id === masterSetId);
+              } else {
+                probeResult.asyncError = 'Timeout sau ' + probeResult.asyncResolveDurationMs + 'ms khi gọi getMainComponentAsync';
+              }
+            }
+          } catch (e: any) {
+            probeResult.asyncResolveDurationMs = Date.now() - tAsync0;
+            probeResult.asyncError = String(e?.message || e);
+          }
+        }
+
+        // Test 3: Check if getNodeByIdAsync(masterSetId) now works on Page 02 after Page 06 was loaded in the same session
+        const tMaster0 = Date.now();
+        try {
+          const p = figma.getNodeByIdAsync(masterSetId);
+          p.catch(() => {});
+          const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 2000));
+          const masterFromP02 = await Promise.race([p, timeoutP]);
+          probeResult.masterFromP02DurationMs = Date.now() - tMaster0;
+          probeResult.masterResolvedFromP02 = Boolean(masterFromP02);
+          if (masterFromP02) {
+            probeResult.masterFromP02Type = masterFromP02.type;
+            probeResult.masterFromP02VariantsCount = ('children' in masterFromP02) ? (masterFromP02 as any).children.length : 0;
+          }
+        } catch (e: any) {
+          probeResult.masterFromP02DurationMs = Date.now() - tMaster0;
+          probeResult.masterFromP02Error = String(e?.message || e);
+        }
+      } else {
+        probeResult.step = 'UNKNOWN_PAGE';
+        probeResult.note = 'Đang ở trang ' + currentPageName + ' (' + currentPageId + '). Cần mở Page 06 (0:1) hoặc Page 02 (4034:84) để probe.';
+      }
+
+      figma.ui.postMessage({
+        type: 'RESULT',
+        action: 'PROBE_LINKAGE',
+        jobId,
+        codeBuild: '20261110.1930-r28-export-decoupled-v1',
+        ...probeResult
+      });
+    } catch (err) {
+      figma.ui.postMessage({
+        type: 'ERROR',
+        step: 'PROBE_LINKAGE',
+        action: 'PROBE_LINKAGE',
+        message: String(err),
+        jobId
+      });
     }
     return;
   }
@@ -443,7 +566,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1900-r27-async-maincomp-v1';
+const BUILD_CODE = '20261110.1930-r28-export-decoupled-v1';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>

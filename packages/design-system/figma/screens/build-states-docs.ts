@@ -481,7 +481,7 @@ async function safeGetAsyncMainComp(instance: InstanceNode, timeoutMs = 2500): P
       const res = await Promise.race([p, timeout]);
       const durationMs = Date.now() - t0;
       if (!res) {
-        return { comp: null, error: `Timeout sau ${durationMs}ms khi gọi getMainComponentAsync`, durationMs };
+        return { comp: null, error: `Runner timeout sau ${durationMs}ms khi gọi getMainComponentAsync (chưa xác minh master/linkage, không kết luận thiếu variants)`, durationMs };
       }
       return { comp: res as ComponentNode, durationMs };
     }
@@ -772,16 +772,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         stepName: 'Phase 2: Button Linkage & Variants'
       });
 
-      // Kiểm tra điều kiện chặn: chỉ xuất khối Phase 3 khi coverage & linkage đạt
-      if (!variantsCoveragePassed || linkagePassed !== true) {
-        const failureReason = linkageFailedFast
-          ? (defaultSpecimenDetail?.error || matrixInstancesDetail.find(d => d.error)?.error || 'Dependency resolution failed')
-          : `Variants coverage hoặc linkage chưa đạt (variantsCoverage: ${variantsCoveragePassed}, linkage: ${linkagePassed})`;
-        stuckStep = `Phase 2 Button chưa đạt: ${failureReason}. Dừng pipeline theo chỉ đạo.`;
-      }
-
-      // 4. Xuất Header ở scale 1 trước, rồi Default và Matrix tuần tự
+      // 4. Xuất ảnh tuần tự ở scale 1.0 (Tách biệt khỏi linkage: cho phép xuất ảnh chỉ đọc khi linkage UNKNOWN)
       const famScreenshots: StateDocScreenshot[] = [];
+      let exportStuckStep: string | undefined = undefined;
 
       // Export 1: Header Block (Scale 1.0)
       if (headerBlock) {
@@ -816,17 +809,17 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               stepName: 'Phase 3: Button Header Export'
             });
           } else {
-            stuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
+            exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block (Node ID: ${headerBlock.id}, Kích thước: ${headerBlock.width}x${headerBlock.height}, Scale: 1.0). Dừng chuỗi export.`;
           }
         } catch (err) {
-          stuckStep = `Lỗi exportAsync trên Header Block (Node ID: ${headerBlock.id}): ${String(err)}`;
+          exportStuckStep = `Lỗi exportAsync trên Header Block (Node ID: ${headerBlock.id}): ${String(err)}`;
         }
       } else {
-        stuckStep = `Không tìm thấy Header Block trong Button section ${sectionFrame.id}`;
+        exportStuckStep = `Không tìm thấy Header Block trong Button section ${sectionFrame.id}`;
       }
 
       // Export 2: Default Specimen Showcase (Scale 1.0)
-      if (!stuckStep && specimenBlock) {
+      if (!exportStuckStep && specimenBlock) {
         const t0 = Date.now();
         try {
           if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
@@ -858,15 +851,15 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               stepName: 'Phase 3: Button Specimen Export'
             });
           } else {
-            stuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen Showcase (Node ID: ${specimenBlock.id}, Kích thước: ${specimenBlock.width}x${specimenBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
+            exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen Showcase (Node ID: ${specimenBlock.id}, Kích thước: ${specimenBlock.width}x${specimenBlock.height}, Scale: 1.0). Dừng chuỗi export.`;
           }
         } catch (err) {
-          stuckStep = `Lỗi exportAsync trên Default Specimen Showcase (Node ID: ${specimenBlock.id}): ${String(err)}`;
+          exportStuckStep = `Lỗi exportAsync trên Default Specimen Showcase (Node ID: ${specimenBlock.id}): ${String(err)}`;
         }
       }
 
       // Export 3: Variants Matrix Container (Scale 1.0)
-      if (!stuckStep && matrixBlock) {
+      if (!exportStuckStep && matrixBlock) {
         const t0 = Date.now();
         try {
           if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
@@ -898,14 +891,18 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               stepName: 'Phase 3: Button Matrix Export'
             });
           } else {
-            stuckStep = `exportAsync timeout (${durationMs}ms) trên Variants Matrix Container (Node ID: ${matrixBlock.id}, Kích thước: ${matrixBlock.width}x${matrixBlock.height}, Scale: 1.0). Dừng batch theo chỉ đạo.`;
+            exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Variants Matrix Container (Node ID: ${matrixBlock.id}, Kích thước: ${matrixBlock.width}x${matrixBlock.height}, Scale: 1.0). Dừng chuỗi export.`;
           }
         } catch (err) {
-          stuckStep = `Lỗi exportAsync trên Variants Matrix Container (Node ID: ${matrixBlock.id}): ${String(err)}`;
+          exportStuckStep = `Lỗi exportAsync trên Variants Matrix Container (Node ID: ${matrixBlock.id}): ${String(err)}`;
         }
       }
 
-      const imagesPassed = !stuckStep && famScreenshots.length === 3;
+      if (exportStuckStep) {
+        stuckStep = exportStuckStep;
+      }
+
+      const imagesPassed = !exportStuckStep && famScreenshots.length === 3;
       const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
       const famStatus: 'COMPLETED' | 'PARTIAL' | 'FAILED' = isFamilyCompleted
         ? 'COMPLETED'
@@ -1418,17 +1415,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       stepName: `Phase 2: ${fam.family} Linkage & Variants`
     });
 
-    // Kiểm tra điều kiện chặn: chỉ xuất khối Phase 3 khi coverage & linkage đạt
-    if (!variantsCoveragePassed || linkagePassed !== true) {
-      const failureReason = linkageFailedFast
-        ? (defaultSpecimenDetail?.error || matrixInstancesDetail.find(d => d.error)?.error || 'Dependency resolution failed')
-        : `Variants coverage hoặc linkage chưa đạt (variantsCoverage: ${variantsCoveragePassed}, linkage: ${linkagePassed})`;
-      stuckStep = `Phase 2 ${fam.family} chưa đạt: ${failureReason}. Dừng pipeline theo chỉ đạo.`;
-    }
-
-    // Xuất ảnh tuần tự ở scale 1.0
+    // 4. Xuất ảnh tuần tự ở scale 1.0 (Tách biệt khỏi linkage: cho phép xuất ảnh chỉ đọc khi linkage UNKNOWN)
     const famScreenshots: StateDocScreenshot[] = [];
-    if (!stuckStep && headerBlock) {
+    let exportStuckStep: string | undefined = undefined;
+
+    if (headerBlock) {
       const t0 = Date.now();
       try {
         if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
@@ -1460,14 +1451,14 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             stepName: `Phase 3: ${fam.family} Header Export`
           });
         } else {
-          stuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block ${fam.family} (Scale: 1.0). Dừng batch.`;
+          exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Header Block ${fam.family} (Scale: 1.0). Dừng chuỗi export.`;
         }
       } catch (err) {
-        stuckStep = `Lỗi exportAsync trên Header Block ${fam.family}: ${String(err)}`;
+        exportStuckStep = `Lỗi exportAsync trên Header Block ${fam.family}: ${String(err)}`;
       }
     }
 
-    if (!stuckStep && specimenBlock) {
+    if (!exportStuckStep && specimenBlock) {
       const t0 = Date.now();
       try {
         if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
@@ -1499,14 +1490,14 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             stepName: `Phase 3: ${fam.family} Specimen Export`
           });
         } else {
-          stuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen ${fam.family} (Scale: 1.0). Dừng batch.`;
+          exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Default Specimen ${fam.family} (Scale: 1.0). Dừng chuỗi export.`;
         }
       } catch (err) {
-        stuckStep = `Lỗi exportAsync trên Default Specimen ${fam.family}: ${String(err)}`;
+        exportStuckStep = `Lỗi exportAsync trên Default Specimen ${fam.family}: ${String(err)}`;
       }
     }
 
-    if (!stuckStep && matrixBlock) {
+    if (!exportStuckStep && matrixBlock) {
       const t0 = Date.now();
       try {
         if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
@@ -1538,14 +1529,18 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             stepName: `Phase 3: ${fam.family} Matrix Export`
           });
         } else {
-          stuckStep = `exportAsync timeout (${durationMs}ms) trên Variant Matrix ${fam.family} (Scale: 1.0). Dừng batch.`;
+          exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Variant Matrix ${fam.family} (Scale: 1.0). Dừng chuỗi export.`;
         }
       } catch (err) {
-        stuckStep = `Lỗi exportAsync trên Variant Matrix ${fam.family}: ${String(err)}`;
+        exportStuckStep = `Lỗi exportAsync trên Variant Matrix ${fam.family}: ${String(err)}`;
       }
     }
 
-    const imagesPassed = !stuckStep && famScreenshots.length === 3;
+    if (exportStuckStep) {
+      stuckStep = exportStuckStep;
+    }
+
+    const imagesPassed = !exportStuckStep && famScreenshots.length === 3;
     const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
     const famStatus: 'COMPLETED' | 'PARTIAL' | 'FAILED' = isFamilyCompleted
       ? 'COMPLETED'
