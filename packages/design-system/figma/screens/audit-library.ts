@@ -350,8 +350,6 @@ async function auditAirdataLibrary(api: PluginAPI): Promise<AirdataLibraryAuditR
         try {
           if (typeof inst.getMainComponentAsync === 'function') {
             mainComp = await inst.getMainComponentAsync();
-          } else {
-            mainComp = inst.mainComponent;
           }
         } catch (err: any) {
           apiError = String(err?.message || err);

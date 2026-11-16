@@ -262,8 +262,6 @@ async function diagnoseAirdataStatesDocs(api: PluginAPI): Promise<DiagnosticRepo
           try {
             if (typeof (inst as any).getMainComponentAsync === 'function') {
               mainComp = await (inst as any).getMainComponentAsync();
-            } else {
-              mainComp = inst.mainComponent;
             }
           } catch (_) {}
 

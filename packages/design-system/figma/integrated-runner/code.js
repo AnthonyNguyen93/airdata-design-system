@@ -2557,9 +2557,6 @@ async function auditAirdataLibrary(api) {
                     if (typeof inst.getMainComponentAsync === 'function') {
                         mainComp = await inst.getMainComponentAsync();
                     }
-                    else {
-                        mainComp = inst.mainComponent;
-                    }
                 }
                 catch (err) {
                     apiError = String(err?.message || err);
@@ -3129,9 +3126,6 @@ async function auditAirdataExpansion(api, options = {}) {
                         try {
                             if (typeof node.getMainComponentAsync === 'function') {
                                 mainComp = await node.getMainComponentAsync();
-                            }
-                            else {
-                                mainComp = node.mainComponent;
                             }
                         }
                         catch (instErr) {
@@ -5620,20 +5614,25 @@ function findNodeDescendants(parent, predicate) {
     }
     return results;
 }
-async function safeGetAsyncMainComp(instance, timeoutMs = 2000) {
+async function safeGetAsyncMainComp(instance, timeoutMs = 2500) {
+    const t0 = Date.now();
     try {
-        if (instance.mainComponent) {
-            return instance.mainComponent;
-        }
         if (typeof instance.getMainComponentAsync === 'function') {
             const p = instance.getMainComponentAsync();
+            p.catch(() => { });
             const timeout = new Promise(resolve => setTimeout(() => resolve(null), timeoutMs));
-            return await Promise.race([p, timeout]);
+            const res = await Promise.race([p, timeout]);
+            const durationMs = Date.now() - t0;
+            if (!res) {
+                return { comp: null, error: `Timeout sau ${durationMs}ms khi gọi getMainComponentAsync`, durationMs };
+            }
+            return { comp: res, durationMs };
         }
-        return null;
+        return { comp: null, error: 'Không tìm thấy hàm getMainComponentAsync trên InstanceNode', durationMs: Date.now() - t0 };
     }
-    catch (_) {
-        return null;
+    catch (err) {
+        const durationMs = Date.now() - t0;
+        return { comp: null, error: String(err?.message || err), durationMs };
     }
 }
 function sendStepArtifact(api, jobId, payload) {
@@ -5759,10 +5758,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
             if (specimenBlock) {
                 const defaultInst = findNodeDescendant(specimenBlock, n => n.type === 'INSTANCE');
                 if (defaultInst) {
-                    let mainComp = defaultInst.mainComponent;
-                    if (!mainComp) {
-                        mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
-                    }
+                    const res = await safeGetAsyncMainComp(defaultInst, 2500);
+                    const mainComp = res.comp;
                     if (mainComp) {
                         const isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
                         defaultInstanceVerified = isLinked;
@@ -5771,7 +5768,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
                             instanceName: defaultInst.name,
                             mainComponentId: mainComp.id,
                             mainComponentName: mainComp.name,
-                            isLinked
+                            isLinked,
+                            resolveTimeMs: res.durationMs
                         };
                     }
                     else {
@@ -5781,7 +5779,9 @@ async function buildAirdataStatesDocs(api, params = {}) {
                             instanceName: defaultInst.name,
                             mainComponentId: null,
                             mainComponentName: null,
-                            isLinked: 'UNKNOWN'
+                            isLinked: 'UNKNOWN',
+                            error: res.error,
+                            resolveTimeMs: res.durationMs
                         };
                         linkageFailedFast = true;
                     }
@@ -5803,14 +5803,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
                             instanceName: inst.name,
                             mainComponentId: null,
                             mainComponentName: null,
-                            linkageStatus: 'UNKNOWN'
+                            linkageStatus: 'UNKNOWN',
+                            error: 'Skipped due to earlier dependency failure (fail-fast)'
                         });
                         continue;
                     }
-                    let mainComp = inst.mainComponent;
-                    if (!mainComp) {
-                        mainComp = await safeGetAsyncMainComp(inst, 2000);
-                    }
+                    const res = await safeGetAsyncMainComp(inst, 2500);
+                    const mainComp = res.comp;
                     if (mainComp) {
                         let linkageStatus = 'UNKNOWN';
                         if (mainComp.parent && mainComp.parent.id === fam.masterSetId) {
@@ -5825,7 +5824,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
                             instanceName: inst.name,
                             mainComponentId: mainComp.id,
                             mainComponentName: mainComp.name,
-                            linkageStatus
+                            linkageStatus,
+                            resolveTimeMs: res.durationMs
                         });
                     }
                     else {
@@ -5837,7 +5837,9 @@ async function buildAirdataStatesDocs(api, params = {}) {
                             instanceName: inst.name,
                             mainComponentId: null,
                             mainComponentName: null,
-                            linkageStatus: 'UNKNOWN'
+                            linkageStatus: 'UNKNOWN',
+                            error: res.error,
+                            resolveTimeMs: res.durationMs
                         });
                     }
                 }
@@ -5891,6 +5893,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 jsonData: phase2Linkage,
                 stepName: 'Phase 2: Button Linkage & Variants'
             });
+            // Kiểm tra điều kiện chặn: chỉ xuất khối Phase 3 khi coverage & linkage đạt
+            if (!variantsCoveragePassed || linkagePassed !== true) {
+                const failureReason = linkageFailedFast
+                    ? (defaultSpecimenDetail?.error || matrixInstancesDetail.find(d => d.error)?.error || 'Dependency resolution failed')
+                    : `Variants coverage hoặc linkage chưa đạt (variantsCoverage: ${variantsCoveragePassed}, linkage: ${linkagePassed})`;
+                stuckStep = `Phase 2 Button chưa đạt: ${failureReason}. Dừng pipeline theo chỉ đạo.`;
+            }
             // 4. Xuất Header ở scale 1 trước, rồi Default và Matrix tuần tự
             const famScreenshots = [];
             // Export 1: Header Block (Scale 1.0)
@@ -6397,10 +6406,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
         if (specimenBlock) {
             const defaultInst = findNodeDescendant(specimenBlock, n => n.type === 'INSTANCE');
             if (defaultInst) {
-                let mainComp = defaultInst.mainComponent;
-                if (!mainComp) {
-                    mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
-                }
+                const res = await safeGetAsyncMainComp(defaultInst, 2500);
+                const mainComp = res.comp;
                 if (mainComp) {
                     const isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
                     defaultInstanceVerified = isLinked;
@@ -6409,7 +6416,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         instanceName: defaultInst.name,
                         mainComponentId: mainComp.id,
                         mainComponentName: mainComp.name,
-                        isLinked
+                        isLinked,
+                        resolveTimeMs: res.durationMs
                     };
                 }
                 else {
@@ -6419,7 +6427,9 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         instanceName: defaultInst.name,
                         mainComponentId: null,
                         mainComponentName: null,
-                        isLinked: 'UNKNOWN'
+                        isLinked: 'UNKNOWN',
+                        error: res.error,
+                        resolveTimeMs: res.durationMs
                     };
                     linkageFailedFast = true;
                 }
@@ -6440,14 +6450,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         instanceName: inst.name,
                         mainComponentId: null,
                         mainComponentName: null,
-                        linkageStatus: 'UNKNOWN'
+                        linkageStatus: 'UNKNOWN',
+                        error: 'Skipped due to earlier dependency failure (fail-fast)'
                     });
                     continue;
                 }
-                let mainComp = inst.mainComponent;
-                if (!mainComp) {
-                    mainComp = await safeGetAsyncMainComp(inst, 2000);
-                }
+                const res = await safeGetAsyncMainComp(inst, 2500);
+                const mainComp = res.comp;
                 if (mainComp) {
                     let linkageStatus = 'UNKNOWN';
                     if (mainComp.parent && mainComp.parent.id === fam.masterSetId) {
@@ -6462,7 +6471,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         instanceName: inst.name,
                         mainComponentId: mainComp.id,
                         mainComponentName: mainComp.name,
-                        linkageStatus
+                        linkageStatus,
+                        resolveTimeMs: res.durationMs
                     });
                 }
                 else {
@@ -6473,7 +6483,9 @@ async function buildAirdataStatesDocs(api, params = {}) {
                         instanceName: inst.name,
                         mainComponentId: null,
                         mainComponentName: null,
-                        linkageStatus: 'UNKNOWN'
+                        linkageStatus: 'UNKNOWN',
+                        error: res.error,
+                        resolveTimeMs: res.durationMs
                     });
                 }
             }
@@ -6521,9 +6533,16 @@ async function buildAirdataStatesDocs(api, params = {}) {
             },
             stepName: `Phase 2: ${fam.family} Linkage & Variants`
         });
+        // Kiểm tra điều kiện chặn: chỉ xuất khối Phase 3 khi coverage & linkage đạt
+        if (!variantsCoveragePassed || linkagePassed !== true) {
+            const failureReason = linkageFailedFast
+                ? (defaultSpecimenDetail?.error || matrixInstancesDetail.find(d => d.error)?.error || 'Dependency resolution failed')
+                : `Variants coverage hoặc linkage chưa đạt (variantsCoverage: ${variantsCoveragePassed}, linkage: ${linkagePassed})`;
+            stuckStep = `Phase 2 ${fam.family} chưa đạt: ${failureReason}. Dừng pipeline theo chỉ đạo.`;
+        }
         // Xuất ảnh tuần tự ở scale 1.0
         const famScreenshots = [];
-        if (headerBlock) {
+        if (!stuckStep && headerBlock) {
             const t0 = Date.now();
             try {
                 if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
@@ -6892,9 +6911,6 @@ async function diagnoseAirdataStatesDocs(api) {
                         if (typeof inst.getMainComponentAsync === 'function') {
                             mainComp = await inst.getMainComponentAsync();
                         }
-                        else {
-                            mainComp = inst.mainComponent;
-                        }
                     }
                     catch (_) { }
                     let containerName = 'Root Subtree';
@@ -7136,7 +7152,7 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
 }
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1830-r26-phased-v1' });
+    figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1900-r27-async-maincomp-v1' });
 }
 catch (_) { }
 figma.ui.onmessage = async (message, props) => {
@@ -7312,7 +7328,7 @@ figma.ui.onmessage = async (message, props) => {
                 action: 'CHECK_STATUS',
                 jobId,
                 status: 'OK',
-                codeBuild: '20261110.1830-r26-phased-v1',
+                codeBuild: '20261110.1900-r27-async-maincomp-v1',
                 docName: figma.root ? figma.root.name : '',
                 currentPage: figma.currentPage ? figma.currentPage.name : '',
                 fileKey: figma.fileKey || null,
@@ -7376,10 +7392,10 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Xây dựng tài liệu trực quan States & Variants';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
             const statesDocResult = await buildAirdataStatesDocs(figma, { ...(message.params || {}), jobId });
-            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', ...statesDocResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', ...statesDocResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;
@@ -7394,10 +7410,10 @@ figma.ui.onmessage = async (message, props) => {
             currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
             figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
             const diagResult = await diagnoseAirdataStatesDocs(figma);
-            figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', ...diagResult, jobId });
+            figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', ...diagResult, jobId });
         }
         catch (error) {
-            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1830-r26-phased-v1', message: String(error), jobId });
+            figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1900-r27-async-maincomp-v1', message: String(error), jobId });
         }
         finally {
             pilotBusy = false;

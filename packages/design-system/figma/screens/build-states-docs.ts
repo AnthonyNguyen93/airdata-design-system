@@ -58,6 +58,8 @@ interface StateDocFamilyResult {
     mainComponentId: string | null;
     mainComponentName: string | null;
     isLinked: boolean | 'UNKNOWN';
+    error?: string;
+    resolveTimeMs?: number;
   };
   matrixInstancesDetail?: {
     instanceId: string;
@@ -65,6 +67,8 @@ interface StateDocFamilyResult {
     mainComponentId: string | null;
     mainComponentName: string | null;
     linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH';
+    error?: string;
+    resolveTimeMs?: number;
   }[];
   uniqueMainCompIds?: string[];
 }
@@ -461,19 +465,30 @@ function findNodeDescendants<T extends BaseNode>(parent: BaseNode, predicate: (n
   return results;
 }
 
-async function safeGetAsyncMainComp(instance: InstanceNode, timeoutMs = 2000): Promise<ComponentNode | null> {
+interface ResolveMainCompResult {
+  comp: ComponentNode | null;
+  error?: string;
+  durationMs: number;
+}
+
+async function safeGetAsyncMainComp(instance: InstanceNode, timeoutMs = 2500): Promise<ResolveMainCompResult> {
+  const t0 = Date.now();
   try {
-    if (instance.mainComponent) {
-      return instance.mainComponent;
-    }
     if (typeof (instance as any).getMainComponentAsync === 'function') {
       const p = (instance as any).getMainComponentAsync();
+      p.catch(() => {});
       const timeout = new Promise<null>(resolve => setTimeout(() => resolve(null), timeoutMs));
-      return await Promise.race([p, timeout]);
+      const res = await Promise.race([p, timeout]);
+      const durationMs = Date.now() - t0;
+      if (!res) {
+        return { comp: null, error: `Timeout sau ${durationMs}ms khi gọi getMainComponentAsync`, durationMs };
+      }
+      return { comp: res as ComponentNode, durationMs };
     }
-    return null;
-  } catch (_) {
-    return null;
+    return { comp: null, error: 'Không tìm thấy hàm getMainComponentAsync trên InstanceNode', durationMs: Date.now() - t0 };
+  } catch (err: any) {
+    const durationMs = Date.now() - t0;
+    return { comp: null, error: String(err?.message || err), durationMs };
   }
 }
 
@@ -621,10 +636,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       if (specimenBlock) {
         const defaultInst = findNodeDescendant<InstanceNode>(specimenBlock, n => n.type === 'INSTANCE');
         if (defaultInst) {
-          let mainComp: ComponentNode | null = defaultInst.mainComponent;
-          if (!mainComp) {
-            mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
-          }
+          const res = await safeGetAsyncMainComp(defaultInst, 2500);
+          const mainComp = res.comp;
           if (mainComp) {
             const isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
             defaultInstanceVerified = isLinked;
@@ -633,7 +646,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               instanceName: defaultInst.name,
               mainComponentId: mainComp.id,
               mainComponentName: mainComp.name,
-              isLinked
+              isLinked,
+              resolveTimeMs: res.durationMs
             };
           } else {
             defaultInstanceVerified = 'UNKNOWN';
@@ -642,7 +656,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               instanceName: defaultInst.name,
               mainComponentId: null,
               mainComponentName: null,
-              isLinked: 'UNKNOWN'
+              isLinked: 'UNKNOWN',
+              error: res.error,
+              resolveTimeMs: res.durationMs
             };
             linkageFailedFast = true;
           }
@@ -665,15 +681,14 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               instanceName: inst.name,
               mainComponentId: null,
               mainComponentName: null,
-              linkageStatus: 'UNKNOWN'
+              linkageStatus: 'UNKNOWN',
+              error: 'Skipped due to earlier dependency failure (fail-fast)'
             });
             continue;
           }
 
-          let mainComp: ComponentNode | null = inst.mainComponent;
-          if (!mainComp) {
-            mainComp = await safeGetAsyncMainComp(inst, 2000);
-          }
+          const res = await safeGetAsyncMainComp(inst, 2500);
+          const mainComp = res.comp;
 
           if (mainComp) {
             let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
@@ -688,7 +703,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               instanceName: inst.name,
               mainComponentId: mainComp.id,
               mainComponentName: mainComp.name,
-              linkageStatus
+              linkageStatus,
+              resolveTimeMs: res.durationMs
             });
           } else {
             // First dependency failure in matrix -> trip fail-fast
@@ -699,7 +715,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
               instanceName: inst.name,
               mainComponentId: null,
               mainComponentName: null,
-              linkageStatus: 'UNKNOWN'
+              linkageStatus: 'UNKNOWN',
+              error: res.error,
+              resolveTimeMs: res.durationMs
             });
           }
         }
@@ -753,6 +771,14 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         jsonData: phase2Linkage,
         stepName: 'Phase 2: Button Linkage & Variants'
       });
+
+      // Kiểm tra điều kiện chặn: chỉ xuất khối Phase 3 khi coverage & linkage đạt
+      if (!variantsCoveragePassed || linkagePassed !== true) {
+        const failureReason = linkageFailedFast
+          ? (defaultSpecimenDetail?.error || matrixInstancesDetail.find(d => d.error)?.error || 'Dependency resolution failed')
+          : `Variants coverage hoặc linkage chưa đạt (variantsCoverage: ${variantsCoveragePassed}, linkage: ${linkagePassed})`;
+        stuckStep = `Phase 2 Button chưa đạt: ${failureReason}. Dừng pipeline theo chỉ đạo.`;
+      }
 
       // 4. Xuất Header ở scale 1 trước, rồi Default và Matrix tuần tự
       const famScreenshots: StateDocScreenshot[] = [];
@@ -1264,10 +1290,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     if (specimenBlock) {
       const defaultInst = findNodeDescendant<InstanceNode>(specimenBlock, n => n.type === 'INSTANCE');
       if (defaultInst) {
-        let mainComp: ComponentNode | null = defaultInst.mainComponent;
-        if (!mainComp) {
-          mainComp = await safeGetAsyncMainComp(defaultInst, 2000);
-        }
+        const res = await safeGetAsyncMainComp(defaultInst, 2500);
+        const mainComp = res.comp;
         if (mainComp) {
           const isLinked = Boolean(mainComp.parent && mainComp.parent.id === fam.masterSetId);
           defaultInstanceVerified = isLinked;
@@ -1276,7 +1300,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             instanceName: defaultInst.name,
             mainComponentId: mainComp.id,
             mainComponentName: mainComp.name,
-            isLinked
+            isLinked,
+            resolveTimeMs: res.durationMs
           };
         } else {
           defaultInstanceVerified = 'UNKNOWN';
@@ -1285,7 +1310,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             instanceName: defaultInst.name,
             mainComponentId: null,
             mainComponentName: null,
-            isLinked: 'UNKNOWN'
+            isLinked: 'UNKNOWN',
+            error: res.error,
+            resolveTimeMs: res.durationMs
           };
           linkageFailedFast = true;
         }
@@ -1307,15 +1334,14 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             instanceName: inst.name,
             mainComponentId: null,
             mainComponentName: null,
-            linkageStatus: 'UNKNOWN'
+            linkageStatus: 'UNKNOWN',
+            error: 'Skipped due to earlier dependency failure (fail-fast)'
           });
           continue;
         }
 
-        let mainComp: ComponentNode | null = inst.mainComponent;
-        if (!mainComp) {
-          mainComp = await safeGetAsyncMainComp(inst, 2000);
-        }
+        const res = await safeGetAsyncMainComp(inst, 2500);
+        const mainComp = res.comp;
 
         if (mainComp) {
           let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
@@ -1330,7 +1356,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             instanceName: inst.name,
             mainComponentId: mainComp.id,
             mainComponentName: mainComp.name,
-            linkageStatus
+            linkageStatus,
+            resolveTimeMs: res.durationMs
           });
         } else {
           linkageFailedFast = true;
@@ -1340,7 +1367,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             instanceName: inst.name,
             mainComponentId: null,
             mainComponentName: null,
-            linkageStatus: 'UNKNOWN'
+            linkageStatus: 'UNKNOWN',
+            error: res.error,
+            resolveTimeMs: res.durationMs
           });
         }
       }
@@ -1389,9 +1418,17 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       stepName: `Phase 2: ${fam.family} Linkage & Variants`
     });
 
+    // Kiểm tra điều kiện chặn: chỉ xuất khối Phase 3 khi coverage & linkage đạt
+    if (!variantsCoveragePassed || linkagePassed !== true) {
+      const failureReason = linkageFailedFast
+        ? (defaultSpecimenDetail?.error || matrixInstancesDetail.find(d => d.error)?.error || 'Dependency resolution failed')
+        : `Variants coverage hoặc linkage chưa đạt (variantsCoverage: ${variantsCoveragePassed}, linkage: ${linkagePassed})`;
+      stuckStep = `Phase 2 ${fam.family} chưa đạt: ${failureReason}. Dừng pipeline theo chỉ đạo.`;
+    }
+
     // Xuất ảnh tuần tự ở scale 1.0
     const famScreenshots: StateDocScreenshot[] = [];
-    if (headerBlock) {
+    if (!stuckStep && headerBlock) {
       const t0 = Date.now();
       try {
         if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {

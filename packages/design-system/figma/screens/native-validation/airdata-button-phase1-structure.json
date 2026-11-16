@@ -1,0 +1,27 @@
+{
+  "family": "Button",
+  "sectionId": "4176:11126",
+  "dimensions": {
+    "width": 1280,
+    "height": 1252
+  },
+  "nodeCount": 136,
+  "directChildrenCount": 6,
+  "directChildrenNames": [
+    "Header Block",
+    "Usage Guide Box",
+    "Properties Box",
+    "Missing States Callout",
+    "Default Specimen Showcase",
+    "Variants Matrix Container"
+  ],
+  "structurePassed": true,
+  "containers": {
+    "headerBlock": true,
+    "usageGuide": true,
+    "propertiesBox": true,
+    "missingStates": true,
+    "specimenBlock": true,
+    "matrixBlock": true
+  }
+}

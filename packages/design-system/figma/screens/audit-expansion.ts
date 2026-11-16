@@ -344,8 +344,6 @@ async function auditAirdataExpansion(
             try {
               if (typeof node.getMainComponentAsync === 'function') {
                 mainComp = await node.getMainComponentAsync();
-              } else {
-                mainComp = node.mainComponent;
               }
             } catch (instErr) {
               mainComp = null;

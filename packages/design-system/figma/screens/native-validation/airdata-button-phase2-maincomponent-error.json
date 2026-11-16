@@ -1,0 +1,24 @@
+{
+  "id": "job-1794796161047-7317d16e",
+  "action": "BUILD_STATES_DOCS",
+  "targetFamily": "Button",
+  "status": "FAILED",
+  "codeBuild": "20261110.1830-r26-phased-v1",
+  "currentPage": "02 · Components Core (Pilot / Airdata Evolution) (4034:84)",
+  "phase1_structure": {
+    "status": "PASSED",
+    "artifact": "packages/design-system/figma/screens/native-validation/airdata-button-phase1-structure.json",
+    "sectionId": "4176:11126",
+    "dimensions": "1280x1252",
+    "nodeCount": 136,
+    "directChildrenCount": 6,
+    "structurePassed": true
+  },
+  "failingPhase": "Phase 2: Variant IDs & Linkage",
+  "failingStep": "Đọc riêng Default Specimen & Variants Matrix (line 624)",
+  "failingApi": "InstanceNode.mainComponent (synchronous getter rejected by Figma in documentAccess: dynamic-page)",
+  "error": "Error: in get_mainComponent: Cannot call with documentAccess: dynamic-page. Use node.getMainComponentAsync instead.",
+  "durationMs": 1500,
+  "canvasMutations": 0,
+  "section4176_11126_status": "INTACT"
+}
