@@ -91,8 +91,42 @@ async function executeSingleBatch(batchNum) {
       // Save result JSON
       const outDir = path.join(ROOT_DIR, 'figma/screens/native-validation');
       fs.mkdirSync(outDir, { recursive: true });
+
+      if (targetFamily) {
+        const famSlug = targetFamily.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const famJsonPath = path.join(outDir, `airdata-states-docs-family-${famSlug}-result.json`);
+        fs.writeFileSync(famJsonPath, JSON.stringify(job.result, null, 2), 'utf8');
+        console.log(`Saved family result JSON to: ${famJsonPath}`);
+      }
+
       const outJsonPath = path.join(outDir, `airdata-states-docs-batch-${batchNum}-result.json`);
-      fs.writeFileSync(outJsonPath, JSON.stringify(job.result, null, 2), 'utf8');
+      let combinedResult = job.result;
+      if (fs.existsSync(outJsonPath) && targetFamily) {
+        try {
+          const prev = JSON.parse(fs.readFileSync(outJsonPath, 'utf8'));
+          if (Array.isArray(prev.sectionsCreated)) {
+            const currentFam = (targetFamily || '').toLowerCase();
+            const filteredSections = prev.sectionsCreated.filter(s => (s.family || '').toLowerCase() !== currentFam);
+            const newSections = job.result?.sectionsCreated || [];
+            const mergedSections = [...filteredSections, ...newSections];
+
+            const completed = new Set([...(prev.completedFamilies || []), ...(job.result?.completedFamilies || [])]);
+            const partial = new Set([...(prev.partialFamilies || []), ...(job.result?.partialFamilies || [])]);
+            // Remove from partial if completed
+            for (const c of completed) partial.delete(c);
+
+            combinedResult = {
+              ...prev,
+              timestamp: new Date().toISOString(),
+              completedFamiliesCount: completed.size,
+              completedFamilies: Array.from(completed),
+              partialFamilies: Array.from(partial),
+              sectionsCreated: mergedSections
+            };
+          }
+        } catch (_) {}
+      }
+      fs.writeFileSync(outJsonPath, JSON.stringify(combinedResult, null, 2), 'utf8');
       console.log(`Saved result JSON to: ${outJsonPath}`);
 
       if (job.result?.sectionsCreated) {

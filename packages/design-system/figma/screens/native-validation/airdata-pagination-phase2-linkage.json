@@ -1,0 +1,87 @@
+{
+  "family": "Pagination",
+  "sectionId": "4183:11340",
+  "masterSetId": "2004:121",
+  "defaultSpecimenDetail": {
+    "instanceId": "4183:11367",
+    "instanceName": "Specimen · Pagination (Default)",
+    "mainComponentId": "2004:101",
+    "mainComponentName": "ItemType=page, ItemState=default",
+    "isLinked": true,
+    "resolveTimeMs": 0
+  },
+  "matrixInstancesCount": 7,
+  "uniqueMainCompIdsCount": 7,
+  "uniqueMainCompIds": [
+    "2004:101",
+    "2004:103",
+    "2004:105",
+    "2004:107",
+    "2004:109",
+    "2004:113",
+    "2004:117"
+  ],
+  "matrixVerifiedCount": 7,
+  "matrixUnknownCount": 0,
+  "linkageFailedFast": false,
+  "variantsCoveragePassed": true,
+  "linkagePassed": true,
+  "matrixInstancesDetail": [
+    {
+      "instanceId": "4183:11373",
+      "instanceName": "Variant [1] · ItemType=page, ItemState=default",
+      "mainComponentId": "2004:101",
+      "mainComponentName": "ItemType=page, ItemState=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4183:11377",
+      "instanceName": "Variant [2] · ItemType=page, ItemState=hover",
+      "mainComponentId": "2004:103",
+      "mainComponentName": "ItemType=page, ItemState=hover",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4183:11381",
+      "instanceName": "Variant [3] · ItemType=current, ItemState=default",
+      "mainComponentId": "2004:105",
+      "mainComponentName": "ItemType=current, ItemState=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4183:11386",
+      "instanceName": "Variant [4] · ItemType=ellipsis, ItemState=default",
+      "mainComponentId": "2004:107",
+      "mainComponentName": "ItemType=ellipsis, ItemState=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 1
+    },
+    {
+      "instanceId": "4183:11390",
+      "instanceName": "Variant [5] · ItemType=previous, ItemState=default",
+      "mainComponentId": "2004:109",
+      "mainComponentName": "ItemType=previous, ItemState=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4183:11395",
+      "instanceName": "Variant [6] · ItemType=previous, ItemState=disabled",
+      "mainComponentId": "2004:113",
+      "mainComponentName": "ItemType=previous, ItemState=disabled",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4183:11401",
+      "instanceName": "Variant [7] · ItemType=next, ItemState=default",
+      "mainComponentId": "2004:117",
+      "mainComponentName": "ItemType=next, ItemState=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794798812024-410fc8f2",
+  "jobId": "job-1794801647672-36535a93",
   "status": "OK",
-  "codeBuild": "20261110.1900-r27-async-maincomp-v1",
+  "codeBuild": "20261110.1930-r28-export-decoupled-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
   "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
   "fileKey": null,
