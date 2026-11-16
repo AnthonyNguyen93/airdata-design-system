@@ -142,7 +142,7 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
 
 figma.showUI(__html__, { width: 500, height: 660 });
 try {
-  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: '20261110.1930-r28-export-decoupled-v1' });
+  figma.ui.postMessage({ type: 'INIT', fileKey: figma.fileKey, docName: figma.root ? figma.root.name : '', codeBuild: BUILD_CODE });
 } catch (_) {}
 
 figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: string]: any }, props: OnMessageProperties) => {
@@ -306,7 +306,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
         action: 'CHECK_STATUS',
         jobId,
         status: 'OK',
-        codeBuild: '20261110.1930-r28-export-decoupled-v1',
+        codeBuild: BUILD_CODE,
         docName: figma.root ? figma.root.name : '',
         currentPage: figma.currentPage ? figma.currentPage.name : '',
         fileKey: figma.fileKey || null,
@@ -365,9 +365,9 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       currentStep = 'Xây dựng tài liệu trực quan States & Variants';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'BUILD_STATES_DOCS', phase: currentStep + '...', jobId });
       const statesDocResult = await buildAirdataStatesDocs(figma, { ...((message as any).params || {}), jobId });
-      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', ...statesDocResult, jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'BUILD_STATES_DOCS', codeBuild: BUILD_CODE, ...statesDocResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'BUILD_STATES_DOCS', codeBuild: BUILD_CODE, message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -381,9 +381,9 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
       currentStep = 'Chẩn đoán chỉ đọc States & Variants Docs';
       figma.ui.postMessage({ type: 'PROGRESS', action: 'DIAGNOSE_STATES_DOCS', phase: currentStep + '...', jobId });
       const diagResult = await diagnoseAirdataStatesDocs(figma);
-      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', ...diagResult, jobId });
+      figma.ui.postMessage({ type: 'RESULT', action: 'DIAGNOSE_STATES_DOCS', codeBuild: BUILD_CODE, ...diagResult, jobId });
     } catch (error) {
-      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: '20261110.1930-r28-export-decoupled-v1', message: String(error), jobId });
+      figma.ui.postMessage({ type: 'ERROR', step: currentStep, action: 'DIAGNOSE_STATES_DOCS', codeBuild: BUILD_CODE, message: String(error), jobId });
     } finally {
       pilotBusy = false;
     }
@@ -498,7 +498,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
         type: 'RESULT',
         action: 'PROBE_LINKAGE',
         jobId,
-        codeBuild: '20261110.1930-r28-export-decoupled-v1',
+        codeBuild: BUILD_CODE,
         ...probeResult
       });
     } catch (err) {
@@ -566,7 +566,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
 // UI with Segoe UI and clear workflow
-const BUILD_CODE = '20261110.1930-r28-export-decoupled-v1';
+const BUILD_CODE = '20261116.1215-r29-matrix-layout-v2';
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -1082,6 +1082,16 @@ const uiHtml = `<!doctype html>
           '- Nội dung đầy đủ: ' + (r.summary?.isContentComplete ? 'ĐẦY ĐỦ' : 'CHƯA ĐẦY ĐỦ') + '\\n' +
           '- Variants coverage: ' + (r.summary?.variantsCoverage || 'N/A') + '\\n' +
           '- Bước lỗi / timeout: ' + (r.summary?.failingApiCall || 'Không có');
+        reportBridgeResult(r, false, 'COMPLETED');
+        return;
+      }
+
+      if (r.action === 'PROBE_LINKAGE') {
+        status.textContent = 'BÁO CÁO PROBE LINKAGE:\\n' +
+          '- Bước: ' + (r.step || 'N/A') + '\\n' +
+          '- Trang: ' + (r.currentPage ? r.currentPage.name : '') + '\\n' +
+          '- Master resolved: ' + (r.masterFound || r.masterResolvedFromP02 ? 'CÓ' : 'KHÔNG') + '\\n' +
+          '- Instance linked: ' + (r.isLinkedToMaster ? 'CÓ' : 'KHÔNG');
         reportBridgeResult(r, false, 'COMPLETED');
         return;
       }

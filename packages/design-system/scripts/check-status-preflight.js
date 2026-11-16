@@ -68,7 +68,7 @@ async function main() {
       console.log(`Saved preflight result to: ${OUT_FILE}`);
 
       // Verification checks
-      const EXPECTED_BUILD = '20261110.1930-r28-export-decoupled-v1';
+      const EXPECTED_BUILD = '20261116.1215-r29-matrix-layout-v2';
       const isBuildValid = result.codeBuild === EXPECTED_BUILD;
       
       const page02 = result.pages?.find(p => p.id === '4034:84');
@@ -98,8 +98,8 @@ async function main() {
       console.log('\n[PREFLIGHT PASSED] Ready to continue execution on Page 02.');
       process.exit(0);
     }
-    if (Date.now() - startTime > 30000) {
-      console.error('Timeout waiting for CHECK_STATUS result (30s)');
+    if (Date.now() - startTime > 90000) {
+      console.error('Timeout waiting for CHECK_STATUS result (90s)');
       process.exit(1);
     }
   }

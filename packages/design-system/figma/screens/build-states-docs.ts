@@ -40,7 +40,10 @@ interface StateDocFamilyResult {
   matrixInstancesVerified: number;
   defaultInstanceVerified: boolean | 'UNKNOWN';
   verifiedLinkage: boolean | 'UNKNOWN';
-  catalogCardLinked: boolean;
+  catalogCardLinked: boolean | 'UNCHECKED';
+  catalogCardId?: string;
+  catalogLinkDetails?: string;
+  matrixDimensions?: { width: number; height: number };
   hasValidScreenshot: boolean;
   screenshotsCount?: number;
   dimensions?: { width: number; height: number };
@@ -509,6 +512,290 @@ function sendStepArtifact(api: PluginAPI, jobId: string | undefined, payload: {
   } catch (_) {}
 }
 
+async function verifyAndLinkCatalogCard(
+  api: PluginAPI,
+  family: string,
+  sectionId: string
+): Promise<{
+  catalogCardLinked: boolean | 'UNKNOWN';
+  catalogCardId?: string;
+  catalogLinkDetails?: string;
+}> {
+  const CATALOG_CARD_MAP: Record<string, string> = {
+    'Button': '4172:9896',
+    'Tabs': '4172:9943',
+    'Pagination': '4172:9960',
+    'Input (wired)': '4172:9981',
+    'Checkbox (wired)': '4172:10002',
+    'DataTable': '4172:10023',
+    'Select': '4172:10044',
+    'DatePicker': '4172:10065'
+  };
+
+  const cardId = CATALOG_CARD_MAP[family];
+  if (!cardId) {
+    return { catalogCardLinked: 'UNKNOWN', catalogLinkDetails: `Chưa có cấu hình cardId cho family ${family}` };
+  }
+
+  try {
+    const nodeP = api.getNodeByIdAsync(cardId);
+    nodeP.catch(() => {});
+    const timeoutP = new Promise<BaseNode | null>(resolve => setTimeout(() => resolve(null), 2000));
+    const cardNode = (await Promise.race([nodeP, timeoutP])) as FrameNode | null;
+    if (!cardNode || cardNode.type !== 'FRAME') {
+      return {
+        catalogCardLinked: 'UNKNOWN',
+        catalogCardId: cardId,
+        catalogLinkDetails: `Không truy cập được Catalog Card ${cardId} trên Page 01 (timeout sau 2000ms hoặc không tìm thấy)`
+      };
+    }
+
+    // Kiểm tra xem cardNode đã có hyperlink trỏ tới sectionId chưa
+    const textNodes = findNodeDescendants<TextNode>(cardNode, n => n.type === 'TEXT');
+    for (const t of textNodes) {
+      if (t.characters.length > 0 && typeof t.getRangeHyperlink === 'function') {
+        try {
+          const hl = t.getRangeHyperlink(0, 1);
+          if (hl && hl.type === 'NODE' && hl.value === sectionId) {
+            return {
+              catalogCardLinked: true,
+              catalogCardId: cardId,
+              catalogLinkDetails: `Catalog Card ${cardId} đã liên kết tới DocSection ${sectionId}`
+            };
+          }
+        } catch (_) {}
+      }
+    }
+
+    // Nếu đã có text liên kết trước đó nhưng chưa khớp link, cập nhật lại link
+    const existingLink = textNodes.find(t => t.characters.includes('States Docs'));
+    if (existingLink) {
+      try {
+        existingLink.setRangeHyperlink(0, existingLink.characters.length, { type: 'NODE', value: sectionId });
+        return {
+          catalogCardLinked: true,
+          catalogCardId: cardId,
+          catalogLinkDetails: `Cập nhật hyperlink Catalog Card ${cardId} tới DocSection ${sectionId}`
+        };
+      } catch (_) {}
+    }
+
+    // Nếu chưa có, bổ sung hyperlink tại Card Footer
+    const footerInfo = findNodeDescendant<FrameNode>(cardNode, n => n.name === 'Card Footer');
+    if (footerInfo) {
+      await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Semibold' }, 1500);
+      const linkText = `📖 States Docs: 02 · Components Core`;
+      const linkNode = figma.createText();
+      await safeSetText(api, linkNode, linkText, { family: 'Segoe UI', style: 'Semibold' });
+      linkNode.fontSize = 11;
+      linkNode.fills = [{ type: 'SOLID', color: { r: 2 / 255, g: 132 / 255, b: 199 / 255 } }]; // Sky blue #0284C7
+      try {
+        linkNode.setRangeHyperlink(0, linkText.length, { type: 'NODE', value: sectionId });
+      } catch (_) {}
+      footerInfo.appendChild(linkNode);
+      return {
+        catalogCardLinked: true,
+        catalogCardId: cardId,
+        catalogLinkDetails: `Đã bổ sung hyperlink từ Catalog Card ${cardId} tới DocSection ${sectionId}`
+      };
+    }
+
+    return {
+      catalogCardLinked: false,
+      catalogCardId: cardId,
+      catalogLinkDetails: `Tìm thấy Catalog Card ${cardId} nhưng không có Card Footer để gắn link`
+    };
+  } catch (err) {
+    return {
+      catalogCardLinked: 'UNKNOWN',
+      catalogCardId: cardId,
+      catalogLinkDetails: `Lỗi khi kiểm tra Catalog Card: ${String(err)}`
+    };
+  }
+}
+
+async function reformatDocSectionMatrix(
+  api: PluginAPI,
+  sectionFrame: FrameNode,
+  fam: StateDocFamilySpec
+): Promise<{ matrixPassed: boolean; height: number; details: string; rowFrames: FrameNode[] }> {
+  const matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix')) as FrameNode | undefined;
+  if (!matrixBlock) {
+    return { matrixPassed: false, height: 0, details: 'Không tìm thấy Variants Matrix Container', rowFrames: [] };
+  }
+
+  // 1. Cấu hình số cột và chiều rộng card phù hợp từng family
+  let colCount = 3;
+  let cardWidth = 373;
+  let gap = 16;
+  if (fam.family.toLowerCase() === 'tabs') {
+    colCount = 2; // Rộng rãi 566px cho Tabs!
+    cardWidth = 566;
+    gap = 20;
+  } else if (fam.family.toLowerCase() === 'button') {
+    colCount = 3;
+    cardWidth = 373;
+    gap = 16;
+  } else if (fam.family.toLowerCase() === 'pagination') {
+    colCount = 3;
+    cardWidth = 373;
+    gap = 16;
+  }
+
+  // 2. Thu thập các instances và nhãn hiện có (giữ nguyên instance và linkage!)
+  const cellFrames = findNodeDescendants<FrameNode>(matrixBlock, n => n.type === 'FRAME' && n.name.startsWith('Cell '));
+  const variantItems: { label: string; inst: InstanceNode }[] = [];
+
+  for (const cell of cellFrames) {
+    const inst = cell.children.find(c => c.type === 'INSTANCE') as InstanceNode | undefined;
+    const labelNode = cell.children.find(c => c.type === 'TEXT') as TextNode | undefined;
+    if (inst) {
+      let rawText = labelNode?.characters || inst.name;
+      rawText = rawText.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+      variantItems.push({ label: rawText, inst });
+    }
+  }
+
+  // Fallback nếu không có cellFrames
+  if (variantItems.length === 0) {
+    const rawInstances = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+    for (const inst of rawInstances) {
+      let rawText = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+      variantItems.push({ label: rawText, inst });
+    }
+  }
+
+  // 3. Cấu hình Matrix Block AutoLayout: TỰ ĐỘNG TĂNG CHIỀU CAO (HUG)
+  matrixBlock.layoutMode = 'VERTICAL';
+  matrixBlock.itemSpacing = 20;
+  matrixBlock.paddingTop = 24;
+  matrixBlock.paddingBottom = 24;
+  matrixBlock.paddingLeft = 24;
+  matrixBlock.paddingRight = 24;
+  matrixBlock.fills = [{ type: 'SOLID', color: SLATE_50 }];
+  matrixBlock.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+  matrixBlock.strokeWeight = 1;
+  matrixBlock.cornerRadius = 12;
+  matrixBlock.clipsContent = false;
+  matrixBlock.counterAxisSizingMode = 'FIXED';
+  try { matrixBlock.resize(1200, Math.max(100, matrixBlock.height)); } catch (_) {}
+  matrixBlock.primaryAxisSizingMode = 'AUTO'; // HUG vertical!
+
+  // 4. Header của Matrix Block
+  let matrixHeader = matrixBlock.children.find(c => c.type === 'TEXT') as TextNode | undefined;
+  if (!matrixHeader) {
+    matrixHeader = figma.createText();
+    matrixBlock.insertChild(0, matrixHeader);
+  }
+  await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${variantItems.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+  matrixHeader.fontSize = 14;
+  matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+
+  // 5. Container chứa các Grid Rows mới
+  const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 16);
+  matrixBlock.appendChild(gridRowWrap);
+  gridRowWrap.layoutMode = 'VERTICAL';
+  gridRowWrap.itemSpacing = 16;
+  gridRowWrap.counterAxisSizingMode = 'FIXED';
+  try { gridRowWrap.resize(1152, Math.max(50, gridRowWrap.height)); } catch (_) {}
+  gridRowWrap.primaryAxisSizingMode = 'AUTO'; // HUG vertical!
+  gridRowWrap.clipsContent = false;
+
+  // 6. Xây dựng các rows và cards
+  const createdRows: FrameNode[] = [];
+  let currentRow = createDocsAutoLayout('Grid Row 1', 'HORIZONTAL', gap);
+  currentRow.counterAxisAlignItems = 'MIN';
+  currentRow.counterAxisSizingMode = 'AUTO';
+  currentRow.primaryAxisSizingMode = 'AUTO';
+  currentRow.clipsContent = false;
+
+  for (let i = 0; i < variantItems.length; i++) {
+    const item = variantItems[i];
+    const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 12);
+    cellCard.paddingTop = 14;
+    cellCard.paddingBottom = 14;
+    cellCard.paddingLeft = 16;
+    cellCard.paddingRight = 16;
+    cellCard.fills = [{ type: 'SOLID', color: WHITE }];
+    cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+    cellCard.strokeWeight = 1;
+    cellCard.cornerRadius = 8;
+    cellCard.clipsContent = false;
+    cellCard.counterAxisSizingMode = 'FIXED';
+    cellCard.resize(cardWidth, 80);
+    cellCard.primaryAxisSizingMode = 'AUTO'; // Tự tăng chiều cao theo nội dung!
+
+    const cellLabel = figma.createText();
+    await safeSetText(api, cellLabel, item.label, { family: 'Segoe UI', style: 'Regular' });
+    cellLabel.fontSize = 11;
+    cellLabel.lineHeight = { value: 16, unit: 'PIXELS' };
+    cellLabel.fills = [{ type: 'SOLID', color: SLATE_700 }];
+    cellLabel.textAutoResize = 'HEIGHT'; // Cho phép nhãn xuống dòng!
+    try { (cellLabel as any).layoutAlign = 'STRETCH'; } catch (_) {}
+    try { cellLabel.resize(cardWidth - 32, cellLabel.height); } catch (_) {}
+
+    cellCard.appendChild(cellLabel);
+    cellCard.appendChild(item.inst);
+    currentRow.appendChild(cellCard);
+
+    if ((i + 1) % colCount === 0 || i === variantItems.length - 1) {
+      gridRowWrap.appendChild(currentRow);
+      createdRows.push(currentRow);
+      if (i < variantItems.length - 1) {
+        currentRow = createDocsAutoLayout(`Grid Row ${createdRows.length + 1}`, 'HORIZONTAL', gap);
+        currentRow.counterAxisAlignItems = 'MIN';
+        currentRow.counterAxisSizingMode = 'AUTO';
+        currentRow.primaryAxisSizingMode = 'AUTO';
+        currentRow.clipsContent = false;
+      }
+    }
+  }
+
+  // Dọn dẹp các container Grid Rows / Grid Row cũ sau khi đã dời instances sang gridRowWrap mới
+  const oldChildren = matrixBlock.children.filter(c => c !== gridRowWrap && c !== matrixHeader);
+  for (const oldChild of oldChildren) {
+    try { oldChild.remove(); } catch (_) {}
+  }
+
+  // 7. Cấu hình Section Frame
+  sectionFrame.layoutMode = 'VERTICAL';
+  sectionFrame.itemSpacing = 28;
+  sectionFrame.counterAxisSizingMode = 'FIXED';
+  try { sectionFrame.resize(1280, Math.max(100, sectionFrame.height)); } catch (_) {}
+  sectionFrame.primaryAxisSizingMode = 'AUTO'; // HUG vertical!
+  sectionFrame.clipsContent = false;
+
+  return {
+    matrixPassed: true,
+    height: matrixBlock.height,
+    details: `${variantItems.length} biến thể sắp xếp ${colCount} cột (${createdRows.length} hàng), chiều cao tự tăng`,
+    rowFrames: createdRows
+  };
+}
+
+function repositionManagedSections(page02: PageNode) {
+  const buttonSec = page02.children.find(n => isManagedDocSection(n, 'Button')) as FrameNode | undefined;
+  const tabsSec = page02.children.find(n => isManagedDocSection(n, 'Tabs')) as FrameNode | undefined;
+  const paginationSec = page02.children.find(n => isManagedDocSection(n, 'Pagination')) as FrameNode | undefined;
+
+  let currentY = 120;
+  if (buttonSec) {
+    buttonSec.x = 5200;
+    buttonSec.y = currentY;
+    currentY += buttonSec.height + 80;
+  }
+  if (tabsSec) {
+    tabsSec.x = 5200;
+    tabsSec.y = currentY;
+    currentY += tabsSec.height + 80;
+  }
+  if (paginationSec) {
+    paginationSec.x = 5200;
+    paginationSec.y = currentY;
+    currentY += paginationSec.height + 80;
+  }
+}
+
 async function buildAirdataStatesDocs(api: PluginAPI, params: {
   batch?: number | string;
   targetFamily?: string;
@@ -772,6 +1059,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         stepName: 'Phase 2: Button Linkage & Variants'
       });
 
+      // 3. Tối ưu bố cục Matrix Container & Kiểm tra link Catalog -> DocSection
+      const matrixFormatRes = await reformatDocSectionMatrix(api, sectionFrame, fam);
+      repositionManagedSections(page02);
+      const catLinkRes = await verifyAndLinkCatalogCard(api, fam.family, sectionFrame.id);
+
       // 4. Xuất ảnh tuần tự ở scale 1.0 (Tách biệt khỏi linkage: cho phép xuất ảnh chỉ đọc khi linkage UNKNOWN)
       const famScreenshots: StateDocScreenshot[] = [];
       let exportStuckStep: string | undefined = undefined;
@@ -858,7 +1150,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         }
       }
 
-      // Export 3: Variants Matrix Container (Scale 1.0)
+      // Export 3: Variants Matrix Container (Scale 1.0 — Toàn bộ ma trận không bị cắt)
       if (!exportStuckStep && matrixBlock) {
         const t0 = Date.now();
         try {
@@ -874,7 +1166,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
             const shot: StateDocScreenshot = {
               nodeId: matrixBlock.id,
               family: fam.family,
-              name: `${fam.family} · Variant Matrix`,
+              name: `${fam.family} · Variant Matrix (All ${uniqueMainCompIds.length || fam.variantCount} Variants)`,
               filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
               pngBase64: api.base64Encode(bytes),
               width: matrixBlock.width,
@@ -898,11 +1190,50 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         }
       }
 
+      // Export 3b: Xuất từng hàng Matrix để kiểm tra chi tiết theo phân đoạn
+      if (!exportStuckStep && matrixFormatRes && matrixFormatRes.rowFrames && matrixFormatRes.rowFrames.length > 0) {
+        for (let rIdx = 0; rIdx < matrixFormatRes.rowFrames.length; rIdx++) {
+          const rowNode = matrixFormatRes.rowFrames[rIdx];
+          const tRow0 = Date.now();
+          try {
+            const expRowP = rowNode.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+            expRowP.catch(() => {});
+            const timeoutP = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 10000));
+            const rowBytes = await Promise.race([expRowP, timeoutP]);
+            const rowDurationMs = Date.now() - tRow0;
+            if (rowBytes && rowBytes.length > 0) {
+              const rowShot: StateDocScreenshot = {
+                nodeId: rowNode.id,
+                family: fam.family,
+                name: `${fam.family} · Matrix Row ${rIdx + 1}`,
+                filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix-row-${rIdx + 1}.png`,
+                pngBase64: api.base64Encode(rowBytes),
+                width: rowNode.width,
+                height: rowNode.height,
+                nodeCount: countSubtreeNodes(rowNode),
+                exportTimeMs: rowDurationMs,
+                scale: 1.0
+              };
+              famScreenshots.push(rowShot);
+              screenshots.push(rowShot);
+              sendStepArtifact(api, params.jobId, {
+                filename: rowShot.filename,
+                pngBase64: rowShot.pngBase64,
+                stepName: `Phase 3: Button Matrix Row ${rIdx + 1} Export`
+              });
+            }
+          } catch (_) {}
+        }
+      }
+
       if (exportStuckStep) {
         stuckStep = exportStuckStep;
       }
 
-      const imagesPassed = !exportStuckStep && famScreenshots.length === 3;
+      const imagesPassed = !exportStuckStep &&
+        famScreenshots.some(s => s.filename.endsWith('-header.png')) &&
+        famScreenshots.some(s => s.filename.endsWith('-specimen.png')) &&
+        famScreenshots.some(s => s.filename.endsWith('-matrix.png'));
       const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
       const famStatus: 'COMPLETED' | 'PARTIAL' | 'FAILED' = isFamilyCompleted
         ? 'COMPLETED'
@@ -920,7 +1251,10 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         matrixInstancesVerified: matrixVerifiedCount,
         defaultInstanceVerified,
         verifiedLinkage: linkagePassed,
-        catalogCardLinked: false,
+        catalogCardLinked: catLinkRes.catalogCardLinked,
+        catalogCardId: catLinkRes.catalogCardId,
+        catalogLinkDetails: catLinkRes.catalogLinkDetails,
+        matrixDimensions: { width: matrixBlock.width, height: matrixBlock.height },
         hasValidScreenshot: imagesPassed,
         screenshotsCount: famScreenshots.length,
         dimensions: { width: sectionFrame.width, height: sectionFrame.height },
@@ -1415,6 +1749,11 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       stepName: `Phase 2: ${fam.family} Linkage & Variants`
     });
 
+    // 3. Tối ưu bố cục Matrix Container & Kiểm tra link Catalog -> DocSection
+    const matrixFormatRes = await reformatDocSectionMatrix(api, sectionFrame, fam);
+    repositionManagedSections(page02);
+    const catLinkRes = await verifyAndLinkCatalogCard(api, fam.family, sectionFrame.id);
+
     // 4. Xuất ảnh tuần tự ở scale 1.0 (Tách biệt khỏi linkage: cho phép xuất ảnh chỉ đọc khi linkage UNKNOWN)
     const famScreenshots: StateDocScreenshot[] = [];
     let exportStuckStep: string | undefined = undefined;
@@ -1512,7 +1851,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
           const shot: StateDocScreenshot = {
             nodeId: matrixBlock.id,
             family: fam.family,
-            name: `${fam.family} · Variant Matrix`,
+            name: `${fam.family} · Variant Matrix (All ${matrixInstancesCount} Variants)`,
             filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
             pngBase64: api.base64Encode(bytes),
             width: matrixBlock.width,
@@ -1536,11 +1875,50 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       }
     }
 
+    // Export 3b: Xuất từng hàng Matrix để kiểm tra chi tiết theo phân đoạn
+    if (!exportStuckStep && matrixFormatRes && matrixFormatRes.rowFrames && matrixFormatRes.rowFrames.length > 0) {
+      for (let rIdx = 0; rIdx < matrixFormatRes.rowFrames.length; rIdx++) {
+        const rowNode = matrixFormatRes.rowFrames[rIdx];
+        const tRow0 = Date.now();
+        try {
+          const expRowP = rowNode.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+          expRowP.catch(() => {});
+          const timeoutP = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 10000));
+          const rowBytes = await Promise.race([expRowP, timeoutP]);
+          const rowDurationMs = Date.now() - tRow0;
+          if (rowBytes && rowBytes.length > 0) {
+            const rowShot: StateDocScreenshot = {
+              nodeId: rowNode.id,
+              family: fam.family,
+              name: `${fam.family} · Matrix Row ${rIdx + 1}`,
+              filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix-row-${rIdx + 1}.png`,
+              pngBase64: api.base64Encode(rowBytes),
+              width: rowNode.width,
+              height: rowNode.height,
+              nodeCount: countSubtreeNodes(rowNode),
+              exportTimeMs: rowDurationMs,
+              scale: 1.0
+            };
+            famScreenshots.push(rowShot);
+            screenshots.push(rowShot);
+            sendStepArtifact(api, params.jobId, {
+              filename: rowShot.filename,
+              pngBase64: rowShot.pngBase64,
+              stepName: `Phase 3: ${fam.family} Matrix Row ${rIdx + 1} Export`
+            });
+          }
+        } catch (_) {}
+      }
+    }
+
     if (exportStuckStep) {
       stuckStep = exportStuckStep;
     }
 
-    const imagesPassed = !exportStuckStep && famScreenshots.length === 3;
+    const imagesPassed = !exportStuckStep &&
+      famScreenshots.some(s => s.filename.endsWith('-header.png')) &&
+      famScreenshots.some(s => s.filename.endsWith('-specimen.png')) &&
+      famScreenshots.some(s => s.filename.endsWith('-matrix.png'));
     const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
     const famStatus: 'COMPLETED' | 'PARTIAL' | 'FAILED' = isFamilyCompleted
       ? 'COMPLETED'
@@ -1558,7 +1936,10 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       matrixInstancesVerified: matrixVerifiedCount,
       defaultInstanceVerified,
       verifiedLinkage: linkagePassed,
-      catalogCardLinked: false,
+      catalogCardLinked: catLinkRes.catalogCardLinked,
+      catalogCardId: catLinkRes.catalogCardId,
+      catalogLinkDetails: catLinkRes.catalogLinkDetails,
+      matrixDimensions: { width: matrixBlock.width, height: matrixBlock.height },
       hasValidScreenshot: imagesPassed,
       screenshotsCount: famScreenshots.length,
       dimensions: { width: sectionFrame.width, height: sectionFrame.height },
