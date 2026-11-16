@@ -1,11 +1,11 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794775324006-2ddb8e9b",
+  "jobId": "job-1794794920653-4e67cd0d",
   "status": "OK",
-  "codeBuild": "20261110.1800-r25-batch1-v1",
+  "codeBuild": "20261110.1830-r26-phased-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
-  "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
+  "currentPage": "07 · Archive / Scratch Spike",
   "fileKey": null,
   "verificationScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
   "pages": [
@@ -45,49 +45,5 @@
       "name": "07 · Archive / Scratch Spike"
     }
   ],
-  "existingDocSections": [
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4176:11126",
-      "nodeName": "DocSection · Button",
-      "x": 5200,
-      "y": 120,
-      "width": 1280,
-      "height": 1252,
-      "childrenCount": 6,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase",
-        "Variants Matrix Container"
-      ],
-      "instancesCount": 16,
-      "isManaged": true,
-      "managedFamily": "Button"
-    },
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4183:11283",
-      "nodeName": "DocSection · Tabs",
-      "x": 5200,
-      "y": 1452,
-      "width": 1280,
-      "height": 780,
-      "childrenCount": 5,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase"
-      ],
-      "instancesCount": 1,
-      "isManaged": true,
-      "managedFamily": "Tabs"
-    }
-  ]
+  "existingDocSections": []
 }

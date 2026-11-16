@@ -1,0 +1,17 @@
+{
+  "id": "job-1794794945659-e378ad01",
+  "action": "BUILD_STATES_DOCS",
+  "status": "FAILED",
+  "codeBuild": "20261110.1830-r26-phased-v1",
+  "actualCurrentPage": "07 · Archive / Scratch Spike (4016:847)",
+  "targetPage": "02 · Components Core (Pilot / Airdata Evolution) (4034:84)",
+  "createdAt": "2026-11-16T02:09:05.659Z",
+  "startedAt": "2026-11-16T02:09:52.508Z",
+  "completedAt": "2026-11-16T02:09:52.518Z",
+  "durationMs": 10,
+  "failingStep": "Xây dựng tài liệu trực quan States & Variants (line 521: page02.children)",
+  "failingApi": "get_children (PageNode.children property getter in dynamic-page documentAccess mode)",
+  "error": "Error: in get_children: Cannot access property `children` on a page that has not been explicitly loaded. Remember to call `await page.loadAsync()` or `await figma.loadAllPagesAsync()' first.",
+  "canvasMutations": 0,
+  "section4176_11126_status": "INTACT"
+}
