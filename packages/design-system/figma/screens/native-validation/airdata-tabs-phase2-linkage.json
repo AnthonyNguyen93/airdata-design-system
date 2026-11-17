@@ -5,60 +5,65 @@
   "defaultSpecimenDetail": {
     "instanceId": "4183:11310",
     "instanceName": "Specimen · Tabs (Default)",
-    "mainComponentId": null,
-    "mainComponentName": null,
-    "isLinked": "UNKNOWN",
-    "error": "Runner timeout sau 2998ms khi gọi getMainComponentAsync (chưa xác minh master/linkage, không kết luận thiếu variants)",
-    "resolveTimeMs": 2998
+    "mainComponentId": "2004:88",
+    "mainComponentName": "Size=md, Orientation=horizontal, ItemState=active",
+    "isLinked": true,
+    "resolveTimeMs": 0
   },
   "matrixInstancesCount": 5,
-  "uniqueMainCompIdsCount": 0,
-  "uniqueMainCompIds": [],
-  "matrixVerifiedCount": 0,
-  "matrixUnknownCount": 5,
-  "linkageFailedFast": true,
-  "variantsCoveragePassed": false,
-  "linkagePassed": "UNKNOWN",
+  "uniqueMainCompIdsCount": 5,
+  "uniqueMainCompIds": [
+    "2004:88",
+    "2004:91",
+    "2004:93",
+    "2004:95",
+    "2004:97"
+  ],
+  "matrixVerifiedCount": 5,
+  "matrixUnknownCount": 0,
+  "linkageFailedFast": false,
+  "variantsCoveragePassed": true,
+  "linkagePassed": true,
   "matrixInstancesDetail": [
     {
       "instanceId": "4183:11317",
       "instanceName": "Variant [1] · Size=md, Orientation=horizontal, ItemState=active",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "2004:88",
+      "mainComponentName": "Size=md, Orientation=horizontal, ItemState=active",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4183:11322",
       "instanceName": "Variant [2] · Size=md, Orientation=horizontal, ItemState=default",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "2004:91",
+      "mainComponentName": "Size=md, Orientation=horizontal, ItemState=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4183:11326",
       "instanceName": "Variant [3] · Size=md, Orientation=horizontal, ItemState=hover",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "2004:93",
+      "mainComponentName": "Size=md, Orientation=horizontal, ItemState=hover",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4183:11331",
       "instanceName": "Variant [4] · Size=md, Orientation=horizontal, ItemState=disabled",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "2004:95",
+      "mainComponentName": "Size=md, Orientation=horizontal, ItemState=disabled",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4183:11335",
       "instanceName": "Variant [5] · Size=md, Orientation=vertical, ItemState=active",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "2004:97",
+      "mainComponentName": "Size=md, Orientation=vertical, ItemState=active",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     }
   ]
 }

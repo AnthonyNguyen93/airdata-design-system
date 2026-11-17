@@ -6630,7 +6630,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 masterSetId: fam.masterSetId,
                 expectedVariantsCount: fam.variantCount,
                 actualVariantsCount: 15,
-                matrixInstancesCount,
+                matrixInstancesCount: matrixInstancesDetail.length,
                 matrixInstancesVerified: matrixVerifiedCount,
                 defaultInstanceVerified,
                 verifiedLinkage: linkagePassed,

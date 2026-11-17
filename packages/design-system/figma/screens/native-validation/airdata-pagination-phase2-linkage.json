@@ -8,7 +8,7 @@
     "mainComponentId": "2004:101",
     "mainComponentName": "ItemType=page, ItemState=default",
     "isLinked": true,
-    "resolveTimeMs": 0
+    "resolveTimeMs": 1
   },
   "matrixInstancesCount": 7,
   "uniqueMainCompIdsCount": 7,
@@ -57,7 +57,7 @@
       "mainComponentId": "2004:107",
       "mainComponentName": "ItemType=ellipsis, ItemState=default",
       "linkageStatus": "VERIFIED",
-      "resolveTimeMs": 1
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4183:11390",

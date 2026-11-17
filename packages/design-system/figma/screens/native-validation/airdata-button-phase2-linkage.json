@@ -2,138 +2,319 @@
   "family": "Button",
   "sectionId": "4176:11126",
   "masterSetId": "1:548",
-  "masterHydrated": false,
-  "masterVariantsCount": 0,
-  "masterVariants": [],
+  "masterHydrated": true,
+  "masterVariantsCount": 15,
+  "masterVariants": [
+    {
+      "id": "1:488",
+      "name": "Variant=primary, Size=sm"
+    },
+    {
+      "id": "1:492",
+      "name": "Variant=secondary, Size=sm"
+    },
+    {
+      "id": "1:496",
+      "name": "Variant=subtle, Size=sm"
+    },
+    {
+      "id": "1:500",
+      "name": "Variant=ghost, Size=sm"
+    },
+    {
+      "id": "1:504",
+      "name": "Variant=danger, Size=sm"
+    },
+    {
+      "id": "1:508",
+      "name": "Variant=primary, Size=md"
+    },
+    {
+      "id": "1:512",
+      "name": "Variant=secondary, Size=md"
+    },
+    {
+      "id": "1:516",
+      "name": "Variant=subtle, Size=md"
+    },
+    {
+      "id": "1:520",
+      "name": "Variant=ghost, Size=md"
+    },
+    {
+      "id": "1:524",
+      "name": "Variant=danger, Size=md"
+    },
+    {
+      "id": "1:528",
+      "name": "Variant=primary, Size=lg"
+    },
+    {
+      "id": "1:532",
+      "name": "Variant=secondary, Size=lg"
+    },
+    {
+      "id": "1:536",
+      "name": "Variant=subtle, Size=lg"
+    },
+    {
+      "id": "1:540",
+      "name": "Variant=ghost, Size=lg"
+    },
+    {
+      "id": "1:544",
+      "name": "Variant=danger, Size=lg"
+    }
+  ],
+  "recoveryEvidence": {
+    "passed": true,
+    "actionTaken": "ALREADY_15",
+    "originalInstanceId": "4180:11226",
+    "targetInstanceId": "4180:11226",
+    "parentFoundWhere": "Variants Matrix Container",
+    "mainComponentVerified": true,
+    "mainComponentId": "1:512",
+    "mainComponentName": "Variant=secondary, Size=md",
+    "parentMasterSetId": "1:548",
+    "instancesBefore": [
+      "4180:11188",
+      "4180:11194",
+      "4180:11200",
+      "4180:11207",
+      "4180:11213",
+      "4180:11219",
+      "4180:11226",
+      "4180:11232",
+      "4180:11238",
+      "4180:11245",
+      "4180:11251",
+      "4180:11257",
+      "4180:11264",
+      "4180:11270",
+      "4180:11276"
+    ],
+    "instancesAfter": [
+      "4180:11188",
+      "4180:11194",
+      "4180:11200",
+      "4180:11207",
+      "4180:11213",
+      "4180:11219",
+      "4180:11226",
+      "4180:11232",
+      "4180:11238",
+      "4180:11245",
+      "4180:11251",
+      "4180:11257",
+      "4180:11264",
+      "4180:11270",
+      "4180:11276"
+    ]
+  },
+  "instancesBefore": [
+    "4180:11188",
+    "4180:11194",
+    "4180:11200",
+    "4180:11207",
+    "4180:11213",
+    "4180:11219",
+    "4180:11226",
+    "4180:11232",
+    "4180:11238",
+    "4180:11245",
+    "4180:11251",
+    "4180:11257",
+    "4180:11264",
+    "4180:11270",
+    "4180:11276"
+  ],
+  "instancesAfter": [
+    "4180:11188",
+    "4180:11194",
+    "4180:11200",
+    "4180:11207",
+    "4180:11213",
+    "4180:11219",
+    "4180:11226",
+    "4180:11232",
+    "4180:11238",
+    "4180:11245",
+    "4180:11251",
+    "4180:11257",
+    "4180:11264",
+    "4180:11270",
+    "4180:11276"
+  ],
   "defaultSpecimenDetail": {
     "instanceId": "4180:11180",
     "instanceName": "Specimen · Button (Default)",
-    "mainComponentId": null,
-    "mainComponentName": null,
-    "isLinked": "UNKNOWN",
-    "error": "Runner timeout sau 3009ms khi gọi getMainComponentAsync (chưa xác minh master/linkage, không kết luận thiếu variants)",
-    "resolveTimeMs": 3009
+    "mainComponentId": "1:508",
+    "mainComponentName": "Variant=primary, Size=md",
+    "isLinked": true,
+    "resolveTimeMs": 1
   },
-  "matrixInstancesCount": 14,
-  "uniqueMainCompIdsCount": 0,
-  "uniqueMainCompIds": [],
-  "matrixVerifiedCount": 0,
-  "matrixUnknownCount": 14,
-  "linkageFailedFast": true,
-  "variantsCoveragePassed": false,
-  "linkagePassed": "UNKNOWN",
+  "matrixInstancesCount": 15,
+  "uniqueMainCompIdsCount": 15,
+  "uniqueMainCompIds": [
+    "1:488",
+    "1:492",
+    "1:496",
+    "1:500",
+    "1:504",
+    "1:508",
+    "1:512",
+    "1:516",
+    "1:520",
+    "1:524",
+    "1:528",
+    "1:532",
+    "1:536",
+    "1:540",
+    "1:544"
+  ],
+  "expectedMasterIds": [
+    "1:488",
+    "1:492",
+    "1:496",
+    "1:500",
+    "1:504",
+    "1:508",
+    "1:512",
+    "1:516",
+    "1:520",
+    "1:524",
+    "1:528",
+    "1:532",
+    "1:536",
+    "1:540",
+    "1:544"
+  ],
+  "all15MasterVariantsCovered": true,
+  "matrixVerifiedCount": 15,
+  "matrixUnknownCount": 0,
+  "linkageFailedFast": false,
+  "variantsCoveragePassed": true,
+  "linkagePassed": true,
   "matrixInstancesDetail": [
-    {
-      "instanceId": "4180:11232",
-      "instanceName": "Variant [8] · Variant=subtle, Size=md",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11238",
-      "instanceName": "Variant [9] · Variant=ghost, Size=md",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11245",
-      "instanceName": "Variant [10] · Variant=danger, Size=md",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11251",
-      "instanceName": "Variant [11] · Variant=primary, Size=lg",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11257",
-      "instanceName": "Variant [12] · Variant=secondary, Size=lg",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11264",
-      "instanceName": "Variant [13] · Variant=subtle, Size=lg",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11270",
-      "instanceName": "Variant [14] · Variant=ghost, Size=lg",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
-    {
-      "instanceId": "4180:11276",
-      "instanceName": "Variant [15] · Variant=danger, Size=lg",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
-    },
     {
       "instanceId": "4180:11188",
       "instanceName": "Variant [1] · Variant=primary, Size=sm",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "1:488",
+      "mainComponentName": "Variant=primary, Size=sm",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4180:11194",
       "instanceName": "Variant [2] · Variant=secondary, Size=sm",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "1:492",
+      "mainComponentName": "Variant=secondary, Size=sm",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4180:11200",
       "instanceName": "Variant [3] · Variant=subtle, Size=sm",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "1:496",
+      "mainComponentName": "Variant=subtle, Size=sm",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4180:11207",
       "instanceName": "Variant [4] · Variant=ghost, Size=sm",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "1:500",
+      "mainComponentName": "Variant=ghost, Size=sm",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4180:11213",
       "instanceName": "Variant [5] · Variant=danger, Size=sm",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "1:504",
+      "mainComponentName": "Variant=danger, Size=sm",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     },
     {
       "instanceId": "4180:11219",
       "instanceName": "Variant [6] · Variant=primary, Size=md",
-      "mainComponentId": null,
-      "mainComponentName": null,
-      "linkageStatus": "UNKNOWN",
-      "error": "Skipped due to earlier dependency failure (fail-fast)"
+      "mainComponentId": "1:508",
+      "mainComponentName": "Variant=primary, Size=md",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11226",
+      "instanceName": "Variant [7] · Variant=secondary, Size=md",
+      "mainComponentId": "1:512",
+      "mainComponentName": "Variant=secondary, Size=md",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11232",
+      "instanceName": "Variant [8] · Variant=subtle, Size=md",
+      "mainComponentId": "1:516",
+      "mainComponentName": "Variant=subtle, Size=md",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11238",
+      "instanceName": "Variant [9] · Variant=ghost, Size=md",
+      "mainComponentId": "1:520",
+      "mainComponentName": "Variant=ghost, Size=md",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11245",
+      "instanceName": "Variant [10] · Variant=danger, Size=md",
+      "mainComponentId": "1:524",
+      "mainComponentName": "Variant=danger, Size=md",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11251",
+      "instanceName": "Variant [11] · Variant=primary, Size=lg",
+      "mainComponentId": "1:528",
+      "mainComponentName": "Variant=primary, Size=lg",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11257",
+      "instanceName": "Variant [12] · Variant=secondary, Size=lg",
+      "mainComponentId": "1:532",
+      "mainComponentName": "Variant=secondary, Size=lg",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11264",
+      "instanceName": "Variant [13] · Variant=subtle, Size=lg",
+      "mainComponentId": "1:536",
+      "mainComponentName": "Variant=subtle, Size=lg",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11270",
+      "instanceName": "Variant [14] · Variant=ghost, Size=lg",
+      "mainComponentId": "1:540",
+      "mainComponentName": "Variant=ghost, Size=lg",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4180:11276",
+      "instanceName": "Variant [15] · Variant=danger, Size=lg",
+      "mainComponentId": "1:544",
+      "mainComponentName": "Variant=danger, Size=lg",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
     }
   ]
 }

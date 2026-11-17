@@ -4,7 +4,7 @@
   "codeBuild": "20261110.1930-r28-export-decoupled-v1",
   "passed": true,
   "status": "COMPLETED",
-  "timestamp": "2026-11-16T04:02:53.034Z",
+  "timestamp": "2026-11-17T03:43:09.205Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "docName": "Airdata DS — 06B.2C Spike Test",
   "requestedBatch": 1,
@@ -41,12 +41,18 @@
       "matrixInstancesVerified": 15,
       "defaultInstanceVerified": true,
       "verifiedLinkage": true,
-      "catalogCardLinked": false,
+      "catalogCardLinked": "UNKNOWN",
+      "catalogCardId": "4172:9896",
+      "catalogLinkDetails": "Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)",
+      "matrixDimensions": {
+        "width": 1200,
+        "height": 651
+      },
       "hasValidScreenshot": true,
-      "screenshotsCount": 3,
+      "screenshotsCount": 8,
       "dimensions": {
         "width": 1280,
-        "height": 1252
+        "height": 1603
       },
       "nodeCount": 136,
       "screenshotFilename": "docsection-button-header.png",
@@ -62,7 +68,7 @@
         "mainComponentId": "1:508",
         "mainComponentName": "Variant=primary, Size=md",
         "isLinked": true,
-        "resolveTimeMs": 0
+        "resolveTimeMs": 1
       },
       "matrixInstancesDetail": [
         {
@@ -95,7 +101,7 @@
           "mainComponentId": "1:500",
           "mainComponentName": "Variant=ghost, Size=sm",
           "linkageStatus": "VERIFIED",
-          "resolveTimeMs": 1
+          "resolveTimeMs": 0
         },
         {
           "instanceId": "4180:11213",
@@ -216,14 +222,20 @@
       "matrixInstancesVerified": 5,
       "defaultInstanceVerified": true,
       "verifiedLinkage": true,
-      "catalogCardLinked": false,
+      "catalogCardLinked": "UNKNOWN",
+      "catalogCardId": "4172:9943",
+      "catalogLinkDetails": "Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)",
+      "matrixDimensions": {
+        "width": 1200,
+        "height": 431
+      },
       "hasValidScreenshot": true,
-      "screenshotsCount": 3,
+      "screenshotsCount": 6,
       "dimensions": {
         "width": 1280,
-        "height": 1108
+        "height": 1239
       },
-      "nodeCount": 57,
+      "nodeCount": 58,
       "screenshotFilename": "docsection-tabs-header.png",
       "wasReused": true,
       "structurePassed": true,
@@ -262,7 +274,7 @@
           "mainComponentId": "2004:93",
           "mainComponentName": "Size=md, Orientation=horizontal, ItemState=hover",
           "linkageStatus": "VERIFIED",
-          "resolveTimeMs": 1
+          "resolveTimeMs": 0
         },
         {
           "instanceId": "4183:11331",
@@ -301,12 +313,18 @@
       "matrixInstancesVerified": 7,
       "defaultInstanceVerified": true,
       "verifiedLinkage": true,
-      "catalogCardLinked": false,
+      "catalogCardLinked": "UNKNOWN",
+      "catalogCardId": "4172:9960",
+      "catalogLinkDetails": "Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)",
+      "matrixDimensions": {
+        "width": 1200,
+        "height": 403
+      },
       "hasValidScreenshot": true,
-      "screenshotsCount": 3,
+      "screenshotsCount": 6,
       "dimensions": {
         "width": 1280,
-        "height": 1108
+        "height": 1211
       },
       "nodeCount": 66,
       "screenshotFilename": "docsection-pagination-header.png",
@@ -322,7 +340,7 @@
         "mainComponentId": "2004:101",
         "mainComponentName": "ItemType=page, ItemState=default",
         "isLinked": true,
-        "resolveTimeMs": 0
+        "resolveTimeMs": 1
       },
       "matrixInstancesDetail": [
         {
@@ -355,7 +373,7 @@
           "mainComponentId": "2004:107",
           "mainComponentName": "ItemType=ellipsis, ItemState=default",
           "linkageStatus": "VERIFIED",
-          "resolveTimeMs": 1
+          "resolveTimeMs": 0
         },
         {
           "instanceId": "4183:11390",

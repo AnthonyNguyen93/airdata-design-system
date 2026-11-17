@@ -3,9 +3,9 @@
   "sectionId": "4176:11126",
   "dimensions": {
     "width": 1280,
-    "height": 1465
+    "height": 1603
   },
-  "nodeCount": 147,
+  "nodeCount": 136,
   "directChildrenCount": 6,
   "directChildrenNames": [
     "Header Block",

@@ -1,11 +1,11 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794836913078-a39c0049",
+  "jobId": "job-1794886751791-d2931d06",
   "status": "OK",
   "codeBuild": "20261116.1435-r30-catalog-guard-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
-  "currentPage": "01 · Bắt đầu / Hướng dẫn & Catalog",
+  "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
   "fileKey": null,
   "verificationScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
   "pages": [
@@ -45,5 +45,72 @@
       "name": "07 · Archive / Scratch Spike"
     }
   ],
-  "existingDocSections": []
+  "existingDocSections": [
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4176:11126",
+      "nodeName": "DocSection · Button",
+      "x": 5200,
+      "y": 120,
+      "width": 1280,
+      "height": 1603,
+      "childrenCount": 6,
+      "directChildren": [
+        "Header Block",
+        "Usage Guide Box",
+        "Properties Box",
+        "Missing States Callout",
+        "Default Specimen Showcase",
+        "Variants Matrix Container"
+      ],
+      "instancesCount": 16,
+      "isManaged": true,
+      "managedFamily": "Button"
+    },
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4183:11283",
+      "nodeName": "DocSection · Tabs",
+      "x": 5200,
+      "y": 1803,
+      "width": 1280,
+      "height": 1239,
+      "childrenCount": 6,
+      "directChildren": [
+        "Header Block",
+        "Usage Guide Box",
+        "Properties Box",
+        "Missing States Callout",
+        "Default Specimen Showcase",
+        "Variants Matrix Container"
+      ],
+      "instancesCount": 6,
+      "isManaged": true,
+      "managedFamily": "Tabs"
+    },
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4183:11340",
+      "nodeName": "DocSection · Pagination",
+      "x": 5200,
+      "y": 3122,
+      "width": 1280,
+      "height": 1108,
+      "childrenCount": 6,
+      "directChildren": [
+        "Header Block",
+        "Usage Guide Box",
+        "Properties Box",
+        "Missing States Callout",
+        "Default Specimen Showcase",
+        "Variants Matrix Container"
+      ],
+      "instancesCount": 8,
+      "isManaged": true,
+      "managedFamily": "Pagination"
+    }
+  ]
 }
