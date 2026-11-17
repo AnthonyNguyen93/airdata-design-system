@@ -154,12 +154,12 @@ async function executeSingleBatch(batchNum) {
       };
     }
 
-    if (elapsed > 300) {
-      console.error('Timeout after 300s waiting for job completion');
+    if (elapsed > 480) {
+      console.error('Timeout after 480s waiting for job completion');
       return {
         success: false,
         status: 'FAILED',
-        error: 'Timeout after 300s waiting for job completion',
+        error: 'Timeout after 480s waiting for job completion',
         jobId
       };
     }

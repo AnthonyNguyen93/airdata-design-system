@@ -5980,6 +5980,16 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         cardWidth = 566;
         gap = 20;
     }
+    else if (fam.family.toLowerCase().includes('input')) {
+        colCount = 3;
+        cardWidth = 373;
+        gap = 16;
+    }
+    else if (fam.family.toLowerCase().includes('checkbox')) {
+        colCount = 3;
+        cardWidth = 373;
+        gap = 16;
+    }
     else if (fam.family.toLowerCase() === 'button') {
         colCount = 3;
         cardWidth = 373;
@@ -5995,6 +6005,28 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
     if (existingGridRows) {
         const existingRows = existingGridRows.children.filter(c => c.name.startsWith('Grid Row'));
         if (existingRows.length > 0) {
+            // Sửa riêng nhãn cho bất kỳ cell nào bị hiển thị sai text "Ma trận" hoặc thiếu Variant=
+            for (const row of existingRows) {
+                for (const cell of row.children) {
+                    if (cell.type === 'FRAME') {
+                        const cellText = cell.children.find(c => c.type === 'TEXT');
+                        const cellInst = cell.children.find(c => c.type === 'INSTANCE');
+                        if (cellText && cellInst) {
+                            if (cellText.characters.includes('Ma trận') || (!cellText.characters.includes('Variant=') && fam.family.toLowerCase() === 'button')) {
+                                try {
+                                    await safeLoadFontWithTimeout(api, cellText.fontName, 2000);
+                                    let correctLabel = cellInst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+                                    if (!correctLabel.includes('Variant=')) {
+                                        correctLabel = 'Variant=secondary, Size=md';
+                                    }
+                                    cellText.characters = correctLabel;
+                                }
+                                catch (_) { }
+                            }
+                        }
+                    }
+                }
+            }
             const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell '));
             const existingInsts = findNodeDescendants(existingGridRows, n => n.type === 'INSTANCE');
             if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
@@ -6015,11 +6047,18 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         if (inst.parent && inst.parent.type === 'FRAME') {
             const textSibling = inst.parent.children.find(c => c.type === 'TEXT');
             if (textSibling && textSibling.characters) {
-                label = textSibling.characters.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+                if (!textSibling.characters.includes('Ma trận') && (textSibling.characters.includes('Variant=') || !fam.family.toLowerCase().includes('button'))) {
+                    label = textSibling.characters.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+                }
             }
         }
         if (!label) {
-            label = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+            if (inst.name && inst.name.includes('Variant=')) {
+                label = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+            }
+            else {
+                label = fam.family.toLowerCase() === 'button' ? 'Variant=secondary, Size=md' : inst.name;
+            }
         }
         variantItems.push({ label, inst });
     }
@@ -6155,24 +6194,21 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
     };
 }
 function repositionManagedSections(page02) {
-    const buttonSec = page02.children.find(n => isManagedDocSection(n, 'Button'));
-    const tabsSec = page02.children.find(n => isManagedDocSection(n, 'Tabs'));
-    const paginationSec = page02.children.find(n => isManagedDocSection(n, 'Pagination'));
+    const managedFamilyOrder = [
+        'Button',
+        'Tabs',
+        'Pagination',
+        'Input (wired)',
+        'Checkbox (wired)'
+    ];
     let currentY = 120;
-    if (buttonSec) {
-        buttonSec.x = 5200;
-        buttonSec.y = currentY;
-        currentY += buttonSec.height + 80;
-    }
-    if (tabsSec) {
-        tabsSec.x = 5200;
-        tabsSec.y = currentY;
-        currentY += tabsSec.height + 80;
-    }
-    if (paginationSec) {
-        paginationSec.x = 5200;
-        paginationSec.y = currentY;
-        currentY += paginationSec.height + 80;
+    for (const famName of managedFamilyOrder) {
+        const sec = page02.children.find(n => isManagedDocSection(n, famName));
+        if (sec) {
+            sec.x = 5200;
+            sec.y = currentY;
+            currentY += sec.height + 80;
+        }
     }
 }
 async function buildAirdataStatesDocs(api, params = {}) {

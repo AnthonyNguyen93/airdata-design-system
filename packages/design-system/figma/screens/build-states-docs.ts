@@ -896,6 +896,14 @@ async function reformatDocSectionMatrix(
     colCount = 2; // Rộng rãi 566px cho Tabs!
     cardWidth = 566;
     gap = 20;
+  } else if (fam.family.toLowerCase().includes('input')) {
+    colCount = 3;
+    cardWidth = 373;
+    gap = 16;
+  } else if (fam.family.toLowerCase().includes('checkbox')) {
+    colCount = 3;
+    cardWidth = 373;
+    gap = 16;
   } else if (fam.family.toLowerCase() === 'button') {
     colCount = 3;
     cardWidth = 373;
@@ -911,6 +919,28 @@ async function reformatDocSectionMatrix(
   if (existingGridRows) {
     const existingRows = existingGridRows.children.filter(c => c.name.startsWith('Grid Row')) as FrameNode[];
     if (existingRows.length > 0) {
+      // Sửa riêng nhãn cho bất kỳ cell nào bị hiển thị sai text "Ma trận" hoặc thiếu Variant=
+      for (const row of existingRows) {
+        for (const cell of row.children) {
+          if (cell.type === 'FRAME') {
+            const cellText = (cell as FrameNode).children.find(c => c.type === 'TEXT') as TextNode | undefined;
+            const cellInst = (cell as FrameNode).children.find(c => c.type === 'INSTANCE') as InstanceNode | undefined;
+            if (cellText && cellInst) {
+              if (cellText.characters.includes('Ma trận') || (!cellText.characters.includes('Variant=') && fam.family.toLowerCase() === 'button')) {
+                try {
+                  await safeLoadFontWithTimeout(api, cellText.fontName as FontName, 2000);
+                  let correctLabel = cellInst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+                  if (!correctLabel.includes('Variant=')) {
+                    correctLabel = 'Variant=secondary, Size=md';
+                  }
+                  cellText.characters = correctLabel;
+                } catch (_) {}
+              }
+            }
+          }
+        }
+      }
+
       const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell ')) as FrameNode | undefined;
       const existingInsts = findNodeDescendants<InstanceNode>(existingGridRows, n => n.type === 'INSTANCE');
       if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
@@ -933,11 +963,17 @@ async function reformatDocSectionMatrix(
     if (inst.parent && inst.parent.type === 'FRAME') {
       const textSibling = (inst.parent as FrameNode).children.find(c => c.type === 'TEXT') as TextNode | undefined;
       if (textSibling && textSibling.characters) {
-        label = textSibling.characters.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+        if (!textSibling.characters.includes('Ma trận') && (textSibling.characters.includes('Variant=') || !fam.family.toLowerCase().includes('button'))) {
+          label = textSibling.characters.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+        }
       }
     }
     if (!label) {
-      label = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+      if (inst.name && inst.name.includes('Variant=')) {
+        label = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim();
+      } else {
+        label = fam.family.toLowerCase() === 'button' ? 'Variant=secondary, Size=md' : inst.name;
+      }
     }
     variantItems.push({ label, inst });
   }
@@ -1070,25 +1106,22 @@ async function reformatDocSectionMatrix(
 }
 
 function repositionManagedSections(page02: PageNode) {
-  const buttonSec = page02.children.find(n => isManagedDocSection(n, 'Button')) as FrameNode | undefined;
-  const tabsSec = page02.children.find(n => isManagedDocSection(n, 'Tabs')) as FrameNode | undefined;
-  const paginationSec = page02.children.find(n => isManagedDocSection(n, 'Pagination')) as FrameNode | undefined;
+  const managedFamilyOrder = [
+    'Button',
+    'Tabs',
+    'Pagination',
+    'Input (wired)',
+    'Checkbox (wired)'
+  ];
 
   let currentY = 120;
-  if (buttonSec) {
-    buttonSec.x = 5200;
-    buttonSec.y = currentY;
-    currentY += buttonSec.height + 80;
-  }
-  if (tabsSec) {
-    tabsSec.x = 5200;
-    tabsSec.y = currentY;
-    currentY += tabsSec.height + 80;
-  }
-  if (paginationSec) {
-    paginationSec.x = 5200;
-    paginationSec.y = currentY;
-    currentY += paginationSec.height + 80;
+  for (const famName of managedFamilyOrder) {
+    const sec = page02.children.find(n => isManagedDocSection(n, famName)) as FrameNode | undefined;
+    if (sec) {
+      sec.x = 5200;
+      sec.y = currentY;
+      currentY += sec.height + 80;
+    }
   }
 }
 

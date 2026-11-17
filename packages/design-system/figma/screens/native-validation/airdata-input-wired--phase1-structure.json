@@ -1,0 +1,27 @@
+{
+  "family": "Input (wired)",
+  "sectionId": "4197:11529",
+  "dimensions": {
+    "width": 1280,
+    "height": 1228
+  },
+  "nodeCount": 142,
+  "directChildrenCount": 6,
+  "directChildrenNames": [
+    "Header Block",
+    "Usage Guide Box",
+    "Properties Box",
+    "Missing States Callout",
+    "Default Specimen Showcase",
+    "Variants Matrix Container"
+  ],
+  "structurePassed": true,
+  "containers": {
+    "headerBlock": true,
+    "usageGuide": true,
+    "propertiesBox": true,
+    "missingStates": true,
+    "specimenBlock": true,
+    "matrixBlock": true
+  }
+}

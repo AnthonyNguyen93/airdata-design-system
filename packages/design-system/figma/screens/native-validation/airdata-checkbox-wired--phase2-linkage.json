@@ -1,0 +1,132 @@
+{
+  "family": "Checkbox (wired)",
+  "sectionId": "4198:11710",
+  "masterSetId": "4072:1973",
+  "defaultSpecimenDetail": {
+    "instanceId": "4199:11740",
+    "instanceName": "Specimen · Checkbox (wired) (Default)",
+    "mainComponentId": "4072:1986",
+    "mainComponentName": "Size=md, State=default",
+    "isLinked": true,
+    "resolveTimeMs": 0
+  },
+  "matrixInstancesCount": 12,
+  "uniqueMainCompIdsCount": 12,
+  "uniqueMainCompIds": [
+    "4072:1974",
+    "4072:1977",
+    "4072:1980",
+    "4072:1983",
+    "4072:1986",
+    "4072:1989",
+    "4072:1992",
+    "4072:1995",
+    "4072:1998",
+    "4072:2001",
+    "4072:2004",
+    "4072:2007"
+  ],
+  "matrixVerifiedCount": 12,
+  "matrixUnknownCount": 0,
+  "linkageFailedFast": false,
+  "variantsCoveragePassed": true,
+  "linkagePassed": true,
+  "matrixInstancesDetail": [
+    {
+      "instanceId": "4199:11753",
+      "instanceName": "Variant [1] · Size=sm, State=default",
+      "mainComponentId": "4072:1974",
+      "mainComponentName": "Size=sm, State=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 1
+    },
+    {
+      "instanceId": "4199:11764",
+      "instanceName": "Variant [2] · Size=sm, State=hover",
+      "mainComponentId": "4072:1977",
+      "mainComponentName": "Size=sm, State=hover",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11775",
+      "instanceName": "Variant [3] · Size=sm, State=focus",
+      "mainComponentId": "4072:1980",
+      "mainComponentName": "Size=sm, State=focus",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11787",
+      "instanceName": "Variant [4] · Size=sm, State=disabled",
+      "mainComponentId": "4072:1983",
+      "mainComponentName": "Size=sm, State=disabled",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11798",
+      "instanceName": "Variant [5] · Size=md, State=default",
+      "mainComponentId": "4072:1986",
+      "mainComponentName": "Size=md, State=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11809",
+      "instanceName": "Variant [6] · Size=md, State=hover",
+      "mainComponentId": "4072:1989",
+      "mainComponentName": "Size=md, State=hover",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11821",
+      "instanceName": "Variant [7] · Size=md, State=focus",
+      "mainComponentId": "4072:1992",
+      "mainComponentName": "Size=md, State=focus",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11832",
+      "instanceName": "Variant [8] · Size=md, State=disabled",
+      "mainComponentId": "4072:1995",
+      "mainComponentName": "Size=md, State=disabled",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11843",
+      "instanceName": "Variant [9] · Size=lg, State=default",
+      "mainComponentId": "4072:1998",
+      "mainComponentName": "Size=lg, State=default",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11855",
+      "instanceName": "Variant [10] · Size=lg, State=hover",
+      "mainComponentId": "4072:2001",
+      "mainComponentName": "Size=lg, State=hover",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 1
+    },
+    {
+      "instanceId": "4199:11866",
+      "instanceName": "Variant [11] · Size=lg, State=focus",
+      "mainComponentId": "4072:2004",
+      "mainComponentName": "Size=lg, State=focus",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4199:11877",
+      "instanceName": "Variant [12] · Size=lg, State=disabled",
+      "mainComponentId": "4072:2007",
+      "mainComponentName": "Size=lg, State=disabled",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    }
+  ]
+}

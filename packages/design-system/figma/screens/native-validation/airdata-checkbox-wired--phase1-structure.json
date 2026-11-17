@@ -1,0 +1,27 @@
+{
+  "family": "Checkbox (wired)",
+  "sectionId": "4198:11710",
+  "dimensions": {
+    "width": 1280,
+    "height": 1180
+  },
+  "nodeCount": 178,
+  "directChildrenCount": 6,
+  "directChildrenNames": [
+    "Header Block",
+    "Usage Guide Box",
+    "Properties Box",
+    "Missing States Callout",
+    "Default Specimen Showcase",
+    "Variants Matrix Container"
+  ],
+  "structurePassed": true,
+  "containers": {
+    "headerBlock": true,
+    "usageGuide": true,
+    "propertiesBox": true,
+    "missingStates": true,
+    "specimenBlock": true,
+    "matrixBlock": true
+  }
+}

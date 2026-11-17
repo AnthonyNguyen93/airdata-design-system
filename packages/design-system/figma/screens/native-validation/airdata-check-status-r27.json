@@ -1,7 +1,7 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794886751791-d2931d06",
+  "jobId": "job-1794888870938-787b9ded",
   "status": "OK",
   "codeBuild": "20261116.1435-r30-catalog-guard-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
@@ -98,7 +98,7 @@
       "x": 5200,
       "y": 3122,
       "width": 1280,
-      "height": 1108,
+      "height": 1211,
       "childrenCount": 6,
       "directChildren": [
         "Header Block",
@@ -111,6 +111,50 @@
       "instancesCount": 8,
       "isManaged": true,
       "managedFamily": "Pagination"
+    },
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4197:11529",
+      "nodeName": "DocSection · Input (wired)",
+      "x": 5200,
+      "y": 4413,
+      "width": 1280,
+      "height": 1833,
+      "childrenCount": 6,
+      "directChildren": [
+        "Header Block",
+        "Usage Guide Box",
+        "Properties Box",
+        "Missing States Callout",
+        "Default Specimen Showcase",
+        "Variants Matrix Container"
+      ],
+      "instancesCount": 17,
+      "isManaged": true,
+      "managedFamily": "Input (wired)"
+    },
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4198:11710",
+      "nodeName": "DocSection · Checkbox (wired)",
+      "x": 5200,
+      "y": 6326,
+      "width": 1280,
+      "height": 1377,
+      "childrenCount": 6,
+      "directChildren": [
+        "Header Block",
+        "Usage Guide Box",
+        "Properties Box",
+        "Missing States Callout",
+        "Default Specimen Showcase",
+        "Variants Matrix Container"
+      ],
+      "instancesCount": 13,
+      "isManaged": true,
+      "managedFamily": "Checkbox (wired)"
     }
   ]
 }
