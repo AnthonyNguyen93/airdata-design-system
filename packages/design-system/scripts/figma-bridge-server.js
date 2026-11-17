@@ -9,7 +9,23 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
-const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG', 'BUILD_STATES_DOCS', 'DIAGNOSE_STATES_DOCS', 'PROBE_LINKAGE'];
+const ALLOWED_ACTIONS = [
+  'COMPOSE_SCREENS',
+  'AUDIT_RENDERING',
+  'REPAIR_RENDERING',
+  'RUN_ALL',
+  'CHECK_STATUS',
+  'AUDIT_LIBRARY',
+  'AUDIT_EXPANSION',
+  'ORGANIZE_PAGES',
+  'BUILD_CATALOG',
+  'BUILD_STATES_DOCS',
+  'DIAGNOSE_STATES_DOCS',
+  'PROBE_LINKAGE',
+  'AUDIT_PAGE_LAYOUT',
+  'REPAIR_PAGE_LAYOUT',
+  'AUDIT_ALL_ACTIVE_PAGES_LAYOUT'
+];
 const BUILD_BADGE = '20261117.1500-r31-toplevel-matrix-v1';
 
 // Ensure cryptographically secure random session token
@@ -366,6 +382,28 @@ async function handleRequest(req, res) {
           const diagPath = path.join(ARTIFACTS_DIR, 'airdata-diagnose-r24-result.json');
           fs.writeFileSync(diagPath, JSON.stringify(body.result, null, 2), 'utf8');
           savedArtifacts.push(diagPath);
+        } else if (body.result.action === 'AUDIT_PAGE_LAYOUT') {
+          const auditPath = path.join(ARTIFACTS_DIR, 'airdata-page02-layout-audit.json');
+          fs.writeFileSync(auditPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(auditPath);
+        } else if (body.result.action === 'REPAIR_PAGE_LAYOUT') {
+          const repairPath = path.join(ARTIFACTS_DIR, 'airdata-page02-layout-repair.json');
+          fs.writeFileSync(repairPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(repairPath);
+          if (body.result.auditBefore) {
+            const beforeAuditPath = path.join(ARTIFACTS_DIR, 'airdata-page02-layout-audit-before.json');
+            fs.writeFileSync(beforeAuditPath, JSON.stringify(body.result.auditBefore, null, 2), 'utf8');
+            savedArtifacts.push(beforeAuditPath);
+          }
+          if (body.result.auditAfter) {
+            const afterAuditPath = path.join(ARTIFACTS_DIR, 'airdata-page02-layout-audit-after.json');
+            fs.writeFileSync(afterAuditPath, JSON.stringify(body.result.auditAfter, null, 2), 'utf8');
+            savedArtifacts.push(afterAuditPath);
+          }
+        } else if (body.result.action === 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT') {
+          const multiPath = path.join(ARTIFACTS_DIR, 'airdata-multi-pages-layout-audit.json');
+          fs.writeFileSync(multiPath, JSON.stringify(body.result, null, 2), 'utf8');
+          savedArtifacts.push(multiPath);
         } else {
           const jsonPath = path.join(ARTIFACTS_DIR, 'airdata-integrated-result.json');
           fs.writeFileSync(jsonPath, JSON.stringify(body.result, null, 2), 'utf8');

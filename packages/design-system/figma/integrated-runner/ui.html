@@ -527,6 +527,35 @@
         return;
       }
 
+      if (r.action === 'AUDIT_PAGE_LAYOUT') {
+        status.textContent = 'KẾT QUẢ AUDIT BỐ CỤC (' + r.pageName + '):\n' +
+          '- Tổng nodes trên trang: ' + r.totalPageNodes + '\n' +
+          '- Vùng an toàn safeDocsX: ' + r.safeDocsX + '\n' +
+          '- Va chạm Managed vs Existing: ' + (r.collisionsCount ? r.collisionsCount.managedVsExisting : 0) + '\n' +
+          '- Va chạm Managed vs Managed: ' + (r.collisionsCount ? r.collisionsCount.managedVsManaged : 0) + '\n' +
+          '- Trạng thái: ' + (r.passed ? 'PASS (0 va chạm doc)' : 'CẦN DI DỜI');
+        reportBridgeResult(r, false, 'COMPLETED');
+        return;
+      }
+
+      if (r.action === 'REPAIR_PAGE_LAYOUT') {
+        status.textContent = 'KẾT QUẢ SỬA BỐ CỤC (' + r.pageName + '):\n' +
+          '- Vùng an toàn mới safeDocsX: ' + r.safeDocsX + '\n' +
+          '- Nodes đã di dời: ' + (r.movedNodes ? r.movedNodes.length : 0) + '\n' +
+          '- Va chạm sau sửa (Managed vs Existing): ' + (r.auditAfter?.collisionsCount ? r.auditAfter.collisionsCount.managedVsExisting : 0) + '\n' +
+          '- Va chạm sau sửa (Managed vs Managed): ' + (r.auditAfter?.collisionsCount ? r.auditAfter.collisionsCount.managedVsManaged : 0) + '\n' +
+          '- Trạng thái: ' + (r.passed ? 'HOÀN TẤT AN TOÀN' : 'PARTIAL');
+        reportBridgeResult(r, false, r.passed ? 'COMPLETED' : 'PARTIAL');
+        return;
+      }
+
+      if (r.action === 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT') {
+        status.textContent = 'KẾT QUẢ AUDIT ĐA TRANG:\n' +
+          (r.pages ? r.pages.map(p => '- ' + p.pageName + ': ' + p.status + (p.reason ? ' (' + p.reason + ')' : '')).join('\n') : 'Hoàn tất');
+        reportBridgeResult(r, false, 'COMPLETED');
+        return;
+      }
+
       if (r.action === 'RUN_ALL') {
         let msg = '=== KẾT QUẢ QUY TRÌNH TOÀN BỘ ===\n';
         if (r.recovery) {

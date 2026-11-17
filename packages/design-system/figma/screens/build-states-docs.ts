@@ -377,12 +377,33 @@ function isManagedDocSection(node: SceneNode, family?: string): boolean {
   if (isManaged) {
     return family ? nodeFamily === family : true;
   }
-  // Fallback nhận diện section r17 đã tạo trước khi có pluginData:
-  // Khung có tên bắt đầu bằng "DocSection · " và nằm ở toạ độ x >= 5000
+  // Fallback nhận diện section đã tạo:
   if (family) {
-    return node.name === `DocSection · ${family}` && node.x >= 5000;
+    return node.name === `DocSection · ${family}`;
   }
-  return node.name.startsWith('DocSection · ') && node.x >= 5000;
+  return node.name.startsWith('DocSection · ') || node.name.startsWith('DocSection ·');
+}
+
+function getSafeDocumentationX(page: PageNode): number {
+  let maxExistingX = 0;
+  for (const child of page.children) {
+    if (isManagedDocSection(child) || (child.name && child.name.includes('Documentation Header'))) {
+      continue;
+    }
+    let childRight = child.x + child.width;
+    try {
+      const renderBounds = (child as any).absoluteRenderBounds;
+      if (renderBounds && typeof renderBounds.x === 'number' && typeof renderBounds.width === 'number') {
+        childRight = Math.max(childRight, renderBounds.x + renderBounds.width);
+      }
+    } catch (_) {}
+    if (childRight > maxExistingX) {
+      maxExistingX = childRight;
+    }
+  }
+  const SAFE_MARGIN_X = 320;
+  const safeX = Math.ceil((maxExistingX + SAFE_MARGIN_X) / 80) * 80;
+  return Math.max(2400, safeX);
 }
 
 function countSubtreeNodes(node: SceneNode): number {
@@ -1154,11 +1175,23 @@ function repositionManagedSections(page02: PageNode) {
     'DataTable'
   ];
 
+  const safeDocsX = getSafeDocumentationX(page02);
   let currentY = 120;
+
+  const header = page02.children.find(n =>
+    (n.getPluginData && n.getPluginData('airdataManagedDocsHeader') === 'v1') ||
+    (n.name && n.name.includes('Documentation Header'))
+  );
+  if (header) {
+    header.x = safeDocsX;
+    header.y = currentY;
+    currentY += header.height + 80;
+  }
+
   for (const famName of managedFamilyOrder) {
     const sec = page02.children.find(n => isManagedDocSection(n, famName)) as FrameNode | undefined;
     if (sec) {
-      sec.x = 5200;
+      sec.x = safeDocsX;
       sec.y = currentY;
       currentY += sec.height + 80;
     }
@@ -1765,7 +1798,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
       sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
       page02.appendChild(sectionFrame);
-      sectionFrame.x = 5200;
+      const safeDocsX = getSafeDocumentationX(page02);
+      sectionFrame.x = safeDocsX;
       sectionFrame.y = maxY;
       maxY += 800;
 

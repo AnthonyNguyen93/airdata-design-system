@@ -5523,12 +5523,33 @@ function isManagedDocSection(node, family) {
     if (isManaged) {
         return family ? nodeFamily === family : true;
     }
-    // Fallback nhận diện section r17 đã tạo trước khi có pluginData:
-    // Khung có tên bắt đầu bằng "DocSection · " và nằm ở toạ độ x >= 5000
+    // Fallback nhận diện section đã tạo:
     if (family) {
-        return node.name === `DocSection · ${family}` && node.x >= 5000;
+        return node.name === `DocSection · ${family}`;
     }
-    return node.name.startsWith('DocSection · ') && node.x >= 5000;
+    return node.name.startsWith('DocSection · ') || node.name.startsWith('DocSection ·');
+}
+function getSafeDocumentationX(page) {
+    let maxExistingX = 0;
+    for (const child of page.children) {
+        if (isManagedDocSection(child) || (child.name && child.name.includes('Documentation Header'))) {
+            continue;
+        }
+        let childRight = child.x + child.width;
+        try {
+            const renderBounds = child.absoluteRenderBounds;
+            if (renderBounds && typeof renderBounds.x === 'number' && typeof renderBounds.width === 'number') {
+                childRight = Math.max(childRight, renderBounds.x + renderBounds.width);
+            }
+        }
+        catch (_) { }
+        if (childRight > maxExistingX) {
+            maxExistingX = childRight;
+        }
+    }
+    const SAFE_MARGIN_X = 320;
+    const safeX = Math.ceil((maxExistingX + SAFE_MARGIN_X) / 80) * 80;
+    return Math.max(2400, safeX);
 }
 function countSubtreeNodes(node) {
     if ('findAll' in node && typeof node.findAll === 'function') {
@@ -6242,11 +6263,19 @@ function repositionManagedSections(page02) {
         'Checkbox (wired)',
         'DataTable'
     ];
+    const safeDocsX = getSafeDocumentationX(page02);
     let currentY = 120;
+    const header = page02.children.find(n => (n.getPluginData && n.getPluginData('airdataManagedDocsHeader') === 'v1') ||
+        (n.name && n.name.includes('Documentation Header')));
+    if (header) {
+        header.x = safeDocsX;
+        header.y = currentY;
+        currentY += header.height + 80;
+    }
     for (const famName of managedFamilyOrder) {
         const sec = page02.children.find(n => isManagedDocSection(n, famName));
         if (sec) {
-            sec.x = 5200;
+            sec.x = safeDocsX;
             sec.y = currentY;
             currentY += sec.height + 80;
         }
@@ -6835,7 +6864,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
             sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
             sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
             page02.appendChild(sectionFrame);
-            sectionFrame.x = 5200;
+            const safeDocsX = getSafeDocumentationX(page02);
+            sectionFrame.x = safeDocsX;
             sectionFrame.y = maxY;
             maxY += 800;
             sectionFrame.layoutMode = 'VERTICAL';
@@ -7835,6 +7865,402 @@ async function diagnoseAirdataStatesDocs(api) {
         }
     };
 }
+function computeIntersection(bA, bB) {
+    const overlapX = Math.max(0, Math.min(bA.x + bA.width, bB.x + bB.width) - Math.max(bA.x, bB.x));
+    const overlapY = Math.max(0, Math.min(bA.y + bA.height, bB.y + bB.height) - Math.max(bA.y, bB.y));
+    if (overlapX > 0 && overlapY > 0) {
+        return {
+            x: Math.max(bA.x, bB.x),
+            y: Math.max(bA.y, bB.y),
+            width: overlapX,
+            height: overlapY,
+            area: overlapX * overlapY
+        };
+    }
+    return null;
+}
+function auditSinglePageLayout(page, api) {
+    const nodes = [];
+    const children = page.children || [];
+    for (const c of children) {
+        const bounds = {
+            x: c.x,
+            y: c.y,
+            width: c.width,
+            height: c.height
+        };
+        let renderBounds = null;
+        try {
+            const rb = c.absoluteRenderBounds;
+            if (rb && typeof rb.x === 'number' && typeof rb.width === 'number') {
+                renderBounds = {
+                    x: rb.x,
+                    y: rb.y,
+                    width: rb.width,
+                    height: rb.height
+                };
+            }
+        }
+        catch (_) { }
+        const effectiveMinX = renderBounds ? Math.min(bounds.x, renderBounds.x) : bounds.x;
+        const effectiveMinY = renderBounds ? Math.min(bounds.y, renderBounds.y) : bounds.y;
+        const effectiveMaxX = renderBounds ? Math.max(bounds.x + bounds.width, renderBounds.x + renderBounds.width) : (bounds.x + bounds.width);
+        const effectiveMaxY = renderBounds ? Math.max(bounds.y + bounds.height, renderBounds.y + renderBounds.height) : (bounds.y + bounds.height);
+        const effectiveBounds = {
+            x: effectiveMinX,
+            y: effectiveMinY,
+            width: effectiveMaxX - effectiveMinX,
+            height: effectiveMaxY - effectiveMinY
+        };
+        let isManaged = false;
+        let managedFamily = undefined;
+        let classification = 'OTHER';
+        if (c.type === 'FRAME' && ((c.getPluginData && c.getPluginData('airdataManagedDocSection') === 'v1') ||
+            c.name.startsWith('DocSection ·'))) {
+            isManaged = true;
+            classification = 'MANAGED_DOC_SECTION';
+            managedFamily = c.getPluginData ? (c.getPluginData('airdataDocSectionFamily') || '') : '';
+            if (!managedFamily && c.name.startsWith('DocSection ·')) {
+                managedFamily = c.name.replace(/^DocSection ·\s*/, '').trim();
+            }
+        }
+        else if (c.name.startsWith('Airdata ·') && c.name.includes('Documentation')) {
+            isManaged = true;
+            classification = 'MANAGED_DOCS_HEADER';
+        }
+        else if (c.name.includes('Variants Matrix Container') || c.name.includes('Matrix Container')) {
+            classification = 'ORPHAN_CONTAINER';
+        }
+        else if (c.type === 'COMPONENT_SET') {
+            classification = 'PILOT_COMPONENT_SET';
+        }
+        else if (c.type === 'FRAME' && (c.name.includes('Review') || c.name.includes('Pilot'))) {
+            classification = 'PILOT_REVIEW_FRAME';
+        }
+        else if (c.type === 'TEXT') {
+            classification = 'CANVAS_TEXT';
+        }
+        let subCount = 0;
+        if ('children' in c && Array.isArray(c.children)) {
+            subCount = c.children.length;
+        }
+        nodes.push({
+            id: c.id,
+            name: c.name,
+            type: c.type,
+            x: c.x,
+            y: c.y,
+            width: c.width,
+            height: c.height,
+            bounds,
+            renderBounds,
+            effectiveBounds,
+            classification,
+            isManaged,
+            managedFamily,
+            childrenCount: subCount
+        });
+    }
+    // Calculate envelopes
+    const nonManaged = nodes.filter(n => !n.isManaged);
+    const managed = nodes.filter(n => n.isManaged);
+    let extMinX = nonManaged.length > 0 ? Math.min(...nonManaged.map(n => n.effectiveBounds.x)) : 0;
+    let extMaxX = nonManaged.length > 0 ? Math.max(...nonManaged.map(n => n.effectiveBounds.x + n.effectiveBounds.width)) : 0;
+    let extMinY = nonManaged.length > 0 ? Math.min(...nonManaged.map(n => n.effectiveBounds.y)) : 0;
+    let extMaxY = nonManaged.length > 0 ? Math.max(...nonManaged.map(n => n.effectiveBounds.y + n.effectiveBounds.height)) : 0;
+    let docMinX = managed.length > 0 ? Math.min(...managed.map(n => n.effectiveBounds.x)) : 0;
+    let docMaxX = managed.length > 0 ? Math.max(...managed.map(n => n.effectiveBounds.x + n.effectiveBounds.width)) : 0;
+    let docMinY = managed.length > 0 ? Math.min(...managed.map(n => n.effectiveBounds.y)) : 0;
+    let docMaxY = managed.length > 0 ? Math.max(...managed.map(n => n.effectiveBounds.y + n.effectiveBounds.height)) : 0;
+    const SAFE_MARGIN_X = 320;
+    const safeDocsX = Math.max(2400, Math.ceil((extMaxX + SAFE_MARGIN_X) / 80) * 80);
+    // Detect pairwise collisions
+    const collisions = [];
+    for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+            const nA = nodes[i];
+            const nB = nodes[j];
+            const inter = computeIntersection(nA.effectiveBounds, nB.effectiveBounds);
+            if (inter) {
+                let collisionType = 'EXISTING_VS_EXISTING';
+                let severity = 'PRE_EXISTING_AUDIT_NOTE';
+                if (nA.isManaged && nB.isManaged) {
+                    collisionType = 'MANAGED_VS_MANAGED';
+                    severity = 'CONFIRMED_ERROR';
+                }
+                else if (nA.isManaged || nB.isManaged) {
+                    collisionType = 'MANAGED_VS_EXISTING';
+                    severity = 'CONFIRMED_ERROR';
+                }
+                collisions.push({
+                    nodeA: {
+                        id: nA.id,
+                        name: nA.name,
+                        type: nA.type,
+                        classification: nA.classification,
+                        bounds: nA.effectiveBounds
+                    },
+                    nodeB: {
+                        id: nB.id,
+                        name: nB.name,
+                        type: nB.type,
+                        classification: nB.classification,
+                        bounds: nB.effectiveBounds
+                    },
+                    collisionType,
+                    severity,
+                    intersection: inter
+                });
+            }
+        }
+    }
+    const managedVsExisting = collisions.filter(c => c.collisionType === 'MANAGED_VS_EXISTING').length;
+    const managedVsManaged = collisions.filter(c => c.collisionType === 'MANAGED_VS_MANAGED').length;
+    const existingVsExisting = collisions.filter(c => c.collisionType === 'EXISTING_VS_EXISTING').length;
+    const passed = managedVsExisting === 0 && managedVsManaged === 0;
+    return {
+        action: 'AUDIT_PAGE_LAYOUT',
+        status: passed ? 'PASS' : 'COLLISIONS_DETECTED',
+        pageId: page.id,
+        pageName: page.name,
+        timestamp: new Date().toISOString(),
+        totalPageNodes: nodes.length,
+        existingLibraryEnvelope: {
+            minX: extMinX,
+            maxX: extMaxX,
+            minY: extMinY,
+            maxY: extMaxY,
+            width: extMaxX - extMinX,
+            height: extMaxY - extMinY
+        },
+        managedDocsEnvelope: {
+            minX: docMinX,
+            maxX: docMaxX,
+            minY: docMinY,
+            maxY: docMaxY,
+            width: docMaxX - docMinX,
+            height: docMaxY - docMinY
+        },
+        safeDocsX,
+        nodes,
+        collisions,
+        collisionsCount: {
+            total: collisions.length,
+            managedVsExisting,
+            managedVsManaged,
+            existingVsExisting
+        },
+        passed
+    };
+}
+async function repairPage02Layout(api) {
+    const root = api.root;
+    if (!root)
+        throw new Error('Root document không tồn tại');
+    const page02 = (api.currentPage && api.currentPage.id === '4034:84')
+        ? api.currentPage
+        : root.children.find(p => p.id === '4034:84');
+    if (!page02)
+        throw new Error('Không tìm thấy Page 02 · Components Core (4034:84)');
+    // Step 1: Pre-repair audit
+    const auditBefore = auditSinglePageLayout(page02, api);
+    const safeDocsX = auditBefore.safeDocsX;
+    const movedNodes = [];
+    const orphanedContainersInspected = [];
+    // Step 2: Ensure fonts for documentation header
+    try {
+        await api.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
+        await api.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
+    }
+    catch (_) { }
+    // Step 3: Find or Create Documentation Zone Header
+    let headerFrame = page02.children.find(n => n.type === 'FRAME' && ((n.getPluginData && n.getPluginData('airdataManagedDocsHeader') === 'v1') ||
+        n.name === 'Airdata · Components Core Documentation Header'));
+    if (!headerFrame) {
+        headerFrame = api.createFrame();
+        headerFrame.name = 'Airdata · Components Core Documentation Header';
+        headerFrame.setPluginData('airdataManagedDocsHeader', 'v1');
+        page02.appendChild(headerFrame);
+        headerFrame.resizeWithoutConstraints(1280, 100);
+        headerFrame.fills = [{ type: 'SOLID', color: { r: 0.96, g: 0.97, b: 0.98 } }];
+        headerFrame.strokes = [{ type: 'SOLID', color: { r: 0.85, g: 0.88, b: 0.92 } }];
+        headerFrame.strokeWeight = 1;
+        headerFrame.cornerRadius = 8;
+        headerFrame.layoutMode = 'VERTICAL';
+        headerFrame.paddingLeft = 32;
+        headerFrame.paddingRight = 32;
+        headerFrame.paddingTop = 20;
+        headerFrame.paddingBottom = 20;
+        headerFrame.itemSpacing = 8;
+        const titleText = api.createText();
+        titleText.fontName = { family: 'Segoe UI', style: 'Bold' };
+        titleText.fontSize = 20;
+        titleText.characters = 'Airdata Design System · Components Core Documentation';
+        titleText.fills = [{ type: 'SOLID', color: { r: 0.09, g: 0.38, b: 0.05 } }]; // Brand green #16610E
+        headerFrame.appendChild(titleText);
+        const subText = api.createText();
+        subText.fontName = { family: 'Segoe UI', style: 'Regular' };
+        subText.fontSize = 13;
+        subText.characters = 'Native component specifications, usage guidelines, and live variant matrices (Dedicated Documentation Zone)';
+        subText.fills = [{ type: 'SOLID', color: { r: 0.3, g: 0.35, b: 0.4 } }];
+        headerFrame.appendChild(subText);
+    }
+    // Position the header
+    const oldHeaderX = headerFrame.x;
+    const oldHeaderY = headerFrame.y;
+    headerFrame.x = safeDocsX;
+    headerFrame.y = 120;
+    if (oldHeaderX !== headerFrame.x || oldHeaderY !== headerFrame.y) {
+        movedNodes.push({
+            id: headerFrame.id,
+            name: headerFrame.name,
+            from: { x: oldHeaderX, y: oldHeaderY },
+            to: { x: headerFrame.x, y: headerFrame.y },
+            width: headerFrame.width,
+            height: headerFrame.height
+        });
+    }
+    // Step 4: Reposition managed DocSections
+    const managedFamilyOrder = [
+        'Button',
+        'Tabs',
+        'Pagination',
+        'Input (wired)',
+        'Checkbox (wired)',
+        'DataTable'
+    ];
+    let currentY = headerFrame.y + headerFrame.height + 80;
+    for (const famName of managedFamilyOrder) {
+        const sec = page02.children.find(n => n.type === 'FRAME' && ((n.getPluginData && n.getPluginData('airdataManagedDocSection') === 'v1' && n.getPluginData('airdataDocSectionFamily') === famName) ||
+            n.name === `DocSection · ${famName}`));
+        if (sec) {
+            const oldX = sec.x;
+            const oldY = sec.y;
+            sec.x = safeDocsX;
+            sec.y = currentY;
+            movedNodes.push({
+                id: sec.id,
+                name: sec.name,
+                from: { x: oldX, y: oldY },
+                to: { x: sec.x, y: sec.y },
+                width: sec.width,
+                height: sec.height
+            });
+            currentY += sec.height + 80;
+        }
+    }
+    // Step 5: Check for orphaned matrix containers outside any section
+    for (const child of page02.children) {
+        if (child.name.includes('Variants Matrix Container') || child.name.includes('Matrix Container')) {
+            // Check if it's directly on page02 (outside any DocSection)
+            const orphanFamily = child.getPluginData ? child.getPluginData('airdataDocSectionFamily') : '';
+            orphanedContainersInspected.push({
+                id: child.id,
+                name: child.name,
+                actionTaken: 'RETAINED_LOGGED',
+                reason: `Found on page canvas at (${child.x}, ${child.y}). Preserved without deletion per data safety policy (family: ${orphanFamily || 'unknown'}).`
+            });
+        }
+    }
+    // Step 6: Post-repair audit
+    const auditAfter = auditSinglePageLayout(page02, api);
+    // Step 7: Export overview and section screenshots
+    const artifacts = [];
+    try {
+        // Export Documentation Zone Overview
+        const docNodesToCapture = page02.children.filter(n => (n.getPluginData && (n.getPluginData('airdataManagedDocSection') === 'v1' || n.getPluginData('airdataManagedDocsHeader') === 'v1')) ||
+            n.name.startsWith('DocSection ·') ||
+            n.name.includes('Documentation Header'));
+        if (headerFrame) {
+            const headerBytes = await headerFrame.exportAsync({
+                format: 'PNG',
+                constraint: { type: 'SCALE', value: 1.0 }
+            });
+            artifacts.push({
+                name: 'docsection-layout-zone-header',
+                format: 'PNG',
+                base64: figma.base64Encode(headerBytes),
+                width: headerFrame.width,
+                height: headerFrame.height
+            });
+        }
+    }
+    catch (_) { }
+    const repairPassed = auditAfter.collisionsCount.managedVsExisting === 0 && auditAfter.collisionsCount.managedVsManaged === 0;
+    return {
+        action: 'REPAIR_PAGE_LAYOUT',
+        status: repairPassed ? 'SUCCESS' : 'PARTIAL',
+        pageId: page02.id,
+        pageName: page02.name,
+        timestamp: new Date().toISOString(),
+        safeDocsX,
+        movedNodes,
+        orphanedContainersInspected,
+        auditBefore,
+        auditAfter,
+        passed: repairPassed,
+        artifacts
+    };
+}
+function auditAllActivePages(api) {
+    const root = api.root;
+    const pagesResult = [];
+    const targets = [
+        { id: '4085:11742', name: '01 · Bắt đầu / Hướng dẫn & Catalog' },
+        { id: '4034:84', name: '02 · Components Core (Pilot / Airdata Evolution)' },
+        { id: '4103:3162', name: '03 · Components Data & Forms (Airdata / States & DatePicker)' }
+    ];
+    for (const tgt of targets) {
+        const pageNode = root?.children.find(p => p.id === tgt.id);
+        if (!pageNode) {
+            pagesResult.push({
+                pageId: tgt.id,
+                pageName: tgt.name,
+                status: 'NOT_AUDITED',
+                reason: 'Page node not found in root.children'
+            });
+            continue;
+        }
+        // Only audit if it is the current page or already loaded in memory
+        const isCurrent = api.currentPage && api.currentPage.id === tgt.id;
+        const isLoaded = Boolean(pageNode.isLoaded);
+        if (isCurrent || isLoaded) {
+            try {
+                const audit = auditSinglePageLayout(pageNode, api);
+                pagesResult.push({
+                    pageId: tgt.id,
+                    pageName: tgt.name,
+                    status: audit.passed ? 'PASS' : 'COLLISIONS_DETECTED',
+                    audit
+                });
+            }
+            catch (err) {
+                pagesResult.push({
+                    pageId: tgt.id,
+                    pageName: tgt.name,
+                    status: 'ERROR',
+                    reason: String(err?.message || err)
+                });
+            }
+        }
+        else {
+            pagesResult.push({
+                pageId: tgt.id,
+                pageName: tgt.name,
+                status: 'NOT_AUDITED',
+                reason: 'Page not currently active/loaded in session. Cross-page synchronous load guarded to prevent queue deadlock.'
+            });
+        }
+    }
+    const hasCollisions = pagesResult.some(p => p.status === 'COLLISIONS_DETECTED');
+    const hasErrors = pagesResult.some(p => p.status === 'ERROR');
+    return {
+        action: 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT',
+        timestamp: new Date().toISOString(),
+        pages: pagesResult,
+        overallStatus: hasErrors ? 'PARTIAL' : (hasCollisions ? 'COLLISIONS_DETECTED' : 'PASS')
+    };
+}
 const BUILD_CODE = '20261117.1500-r31-toplevel-matrix-v1';
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
@@ -8298,6 +8724,103 @@ figma.ui.onmessage = async (message, props) => {
                 message: String(err),
                 jobId
             });
+        }
+        return;
+    }
+    if (message.type === 'AUDIT_PAGE_LAYOUT') {
+        if (pilotBusy)
+            return;
+        pilotBusy = true;
+        try {
+            await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+            currentStep = 'Kiểm tra va chạm bố cục (Layout Audit)';
+            postPilotProgress('Đang kiểm kê nội dung trang và tính va chạm...');
+            const targetPageId = message.params?.targetPageId || '4034:84';
+            const root = figma.root;
+            const targetPage = (figma.currentPage && figma.currentPage.id === targetPageId)
+                ? figma.currentPage
+                : root?.children.find(p => p.id === targetPageId);
+            if (!targetPage)
+                throw new Error('Không tìm thấy trang ' + targetPageId);
+            const auditResult = auditSinglePageLayout(targetPage, figma);
+            figma.ui.postMessage({
+                type: 'RESULT',
+                action: 'AUDIT_PAGE_LAYOUT',
+                jobId,
+                ...auditResult
+            });
+        }
+        catch (e) {
+            figma.ui.postMessage({
+                type: 'ERROR',
+                step: currentStep,
+                action: 'AUDIT_PAGE_LAYOUT',
+                message: String(e),
+                jobId
+            });
+        }
+        finally {
+            pilotBusy = false;
+        }
+        return;
+    }
+    if (message.type === 'REPAIR_PAGE_LAYOUT') {
+        if (pilotBusy)
+            return;
+        pilotBusy = true;
+        try {
+            await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+            currentStep = 'Sửa bố cục và di dời DocSections sang vùng an toàn';
+            postPilotProgress('Đang tính toán vùng trống an toàn và di dời DocSections...');
+            const repairResult = await repairPage02Layout(figma);
+            figma.ui.postMessage({
+                type: 'RESULT',
+                action: 'REPAIR_PAGE_LAYOUT',
+                jobId,
+                ...repairResult
+            });
+        }
+        catch (e) {
+            figma.ui.postMessage({
+                type: 'ERROR',
+                step: currentStep,
+                action: 'REPAIR_PAGE_LAYOUT',
+                message: String(e),
+                jobId
+            });
+        }
+        finally {
+            pilotBusy = false;
+        }
+        return;
+    }
+    if (message.type === 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT') {
+        if (pilotBusy)
+            return;
+        pilotBusy = true;
+        try {
+            await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+            currentStep = 'Rà soát bố cục các trang đang kích hoạt';
+            postPilotProgress('Đang kiểm tra bố cục các trang...');
+            const multiAudit = auditAllActivePages(figma);
+            figma.ui.postMessage({
+                type: 'RESULT',
+                action: 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT',
+                jobId,
+                ...multiAudit
+            });
+        }
+        catch (e) {
+            figma.ui.postMessage({
+                type: 'ERROR',
+                step: currentStep,
+                action: 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT',
+                message: String(e),
+                jobId
+            });
+        }
+        finally {
+            pilotBusy = false;
         }
         return;
     }

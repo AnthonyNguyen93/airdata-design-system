@@ -114,3 +114,4 @@ console.log('=== TEST SUITE: findTopLevelInstances helper verification ===');
 }
 
 console.log('\nALL 5 UNIT TESTS PASSED SUCCESSFULLY.');
+

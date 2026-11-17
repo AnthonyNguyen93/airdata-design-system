@@ -56,6 +56,8 @@ const organizePagesTs = fs.readFileSync(path.join(screensDir, 'organize-pages.ts
 const catalog42Ts = fs.readFileSync(path.join(screensDir, 'build-catalog-42.ts'), 'utf8');
 const statesDocsTs = fs.readFileSync(path.join(screensDir, 'build-states-docs.ts'), 'utf8');
 const diagnoseDocsTs = fs.readFileSync(path.join(screensDir, 'diagnose-states-docs.ts'), 'utf8');
+const layoutAuditRepairTs = fs.readFileSync(path.join(screensDir, 'layout-audit-repair.ts'), 'utf8')
+  .replace(/export\s+/g, '');
 
 // 4. Unified orchestration handler
 const BUILD_CODE = '20261117.1500-r31-toplevel-matrix-v1';
@@ -515,6 +517,96 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
     return;
   }
 
+  if (message.type === 'AUDIT_PAGE_LAYOUT') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+      currentStep = 'Kiểm tra va chạm bố cục (Layout Audit)';
+      postPilotProgress('Đang kiểm kê nội dung trang và tính va chạm...');
+      const targetPageId = message.params?.targetPageId || '4034:84';
+      const root = figma.root;
+      const targetPage = (figma.currentPage && figma.currentPage.id === targetPageId)
+        ? figma.currentPage
+        : root?.children.find(p => p.id === targetPageId);
+      if (!targetPage) throw new Error('Không tìm thấy trang ' + targetPageId);
+      const auditResult = auditSinglePageLayout(targetPage, figma);
+      figma.ui.postMessage({
+        type: 'RESULT',
+        action: 'AUDIT_PAGE_LAYOUT',
+        jobId,
+        ...auditResult
+      });
+    } catch (e) {
+      figma.ui.postMessage({
+        type: 'ERROR',
+        step: currentStep,
+        action: 'AUDIT_PAGE_LAYOUT',
+        message: String(e),
+        jobId
+      });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  if (message.type === 'REPAIR_PAGE_LAYOUT') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+      currentStep = 'Sửa bố cục và di dời DocSections sang vùng an toàn';
+      postPilotProgress('Đang tính toán vùng trống an toàn và di dời DocSections...');
+      const repairResult = await repairPage02Layout(figma);
+      figma.ui.postMessage({
+        type: 'RESULT',
+        action: 'REPAIR_PAGE_LAYOUT',
+        jobId,
+        ...repairResult
+      });
+    } catch (e) {
+      figma.ui.postMessage({
+        type: 'ERROR',
+        step: currentStep,
+        action: 'REPAIR_PAGE_LAYOUT',
+        message: String(e),
+        jobId
+      });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
+  if (message.type === 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT') {
+    if (pilotBusy) return;
+    pilotBusy = true;
+    try {
+      await assertAirdataDocumentPreflight(figma, 'MMpjP9AnveDuv43uqRxMsQ');
+      currentStep = 'Rà soát bố cục các trang đang kích hoạt';
+      postPilotProgress('Đang kiểm tra bố cục các trang...');
+      const multiAudit = auditAllActivePages(figma);
+      figma.ui.postMessage({
+        type: 'RESULT',
+        action: 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT',
+        jobId,
+        ...multiAudit
+      });
+    } catch (e) {
+      figma.ui.postMessage({
+        type: 'ERROR',
+        step: currentStep,
+        action: 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT',
+        message: String(e),
+        jobId
+      });
+    } finally {
+      pilotBusy = false;
+    }
+    return;
+  }
+
   // Hosted pilot actions (CHECK, APPLY, CONFIG)
   if (['CHECK', 'APPLY', 'CONFIG'].includes(message.type || '')) {
     await handleAirdataPilotMessage(message);
@@ -529,7 +621,7 @@ figma.ui.onmessage = async (message: { type?: string; jobId?: string; [key: stri
 };
 `;
 
-const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + catalog42Ts + '\n' + statesDocsTs + '\n' + diagnoseDocsTs + '\n' + unifiedHandler;
+const fullTs = v5Code + '\n' + recoveryTs + '\n' + composeTs + '\n' + postflightTs + '\n' + auditLibTs + '\n' + auditExpTs + '\n' + organizePagesTs + '\n' + catalog42Ts + '\n' + statesDocsTs + '\n' + diagnoseDocsTs + '\n' + layoutAuditRepairTs + '\n' + unifiedHandler;
 
 console.log('Transpiling integrated runner with TypeScript 5.6.2...');
 const compiled = ts.transpileModule(fullTs, {
@@ -1093,6 +1185,35 @@ const uiHtml = `<!doctype html>
           '- Trang: ' + (r.currentPage ? r.currentPage.name : '') + '\\n' +
           '- Master resolved: ' + (r.masterFound || r.masterResolvedFromP02 ? 'CÓ' : 'KHÔNG') + '\\n' +
           '- Instance linked: ' + (r.isLinkedToMaster ? 'CÓ' : 'KHÔNG');
+        reportBridgeResult(r, false, 'COMPLETED');
+        return;
+      }
+
+      if (r.action === 'AUDIT_PAGE_LAYOUT') {
+        status.textContent = 'KẾT QUẢ AUDIT BỐ CỤC (' + r.pageName + '):\\n' +
+          '- Tổng nodes trên trang: ' + r.totalPageNodes + '\\n' +
+          '- Vùng an toàn safeDocsX: ' + r.safeDocsX + '\\n' +
+          '- Va chạm Managed vs Existing: ' + (r.collisionsCount ? r.collisionsCount.managedVsExisting : 0) + '\\n' +
+          '- Va chạm Managed vs Managed: ' + (r.collisionsCount ? r.collisionsCount.managedVsManaged : 0) + '\\n' +
+          '- Trạng thái: ' + (r.passed ? 'PASS (0 va chạm doc)' : 'CẦN DI DỜI');
+        reportBridgeResult(r, false, 'COMPLETED');
+        return;
+      }
+
+      if (r.action === 'REPAIR_PAGE_LAYOUT') {
+        status.textContent = 'KẾT QUẢ SỬA BỐ CỤC (' + r.pageName + '):\\n' +
+          '- Vùng an toàn mới safeDocsX: ' + r.safeDocsX + '\\n' +
+          '- Nodes đã di dời: ' + (r.movedNodes ? r.movedNodes.length : 0) + '\\n' +
+          '- Va chạm sau sửa (Managed vs Existing): ' + (r.auditAfter?.collisionsCount ? r.auditAfter.collisionsCount.managedVsExisting : 0) + '\\n' +
+          '- Va chạm sau sửa (Managed vs Managed): ' + (r.auditAfter?.collisionsCount ? r.auditAfter.collisionsCount.managedVsManaged : 0) + '\\n' +
+          '- Trạng thái: ' + (r.passed ? 'HOÀN TẤT AN TOÀN' : 'PARTIAL');
+        reportBridgeResult(r, false, r.passed ? 'COMPLETED' : 'PARTIAL');
+        return;
+      }
+
+      if (r.action === 'AUDIT_ALL_ACTIVE_PAGES_LAYOUT') {
+        status.textContent = 'KẾT QUẢ AUDIT ĐA TRANG:\\n' +
+          (r.pages ? r.pages.map(p => '- ' + p.pageName + ': ' + p.status + (p.reason ? ' (' + p.reason + ')' : '')).join('\\n') : 'Hoàn tất');
         reportBridgeResult(r, false, 'COMPLETED');
         return;
       }
