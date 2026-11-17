@@ -10,7 +10,7 @@ const ARTIFACTS_DIR = path.join(ROOT_DIR, 'figma/screens/native-validation');
 const PORT = Number(process.env.AIRDATA_BRIDGE_PORT || 3846);
 const TARGET_FILE_KEY = 'MMpjP9AnveDuv43uqRxMsQ';
 const ALLOWED_ACTIONS = ['COMPOSE_SCREENS', 'AUDIT_RENDERING', 'REPAIR_RENDERING', 'RUN_ALL', 'CHECK_STATUS', 'AUDIT_LIBRARY', 'AUDIT_EXPANSION', 'ORGANIZE_PAGES', 'BUILD_CATALOG', 'BUILD_STATES_DOCS', 'DIAGNOSE_STATES_DOCS', 'PROBE_LINKAGE'];
-const BUILD_BADGE = '20261116.1435-r30-catalog-guard-v1';
+const BUILD_BADGE = '20261117.1500-r31-toplevel-matrix-v1';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {

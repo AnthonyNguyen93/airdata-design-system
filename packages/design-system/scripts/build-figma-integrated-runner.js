@@ -58,7 +58,7 @@ const statesDocsTs = fs.readFileSync(path.join(screensDir, 'build-states-docs.ts
 const diagnoseDocsTs = fs.readFileSync(path.join(screensDir, 'diagnose-states-docs.ts'), 'utf8');
 
 // 4. Unified orchestration handler
-const BUILD_CODE = '20261116.1435-r30-catalog-guard-v1';
+const BUILD_CODE = '20261117.1500-r31-toplevel-matrix-v1';
 const unifiedHandler = `
 const BUILD_CODE = '${BUILD_CODE}';
 const AIRDATA_RECOVERY_REFS = ${JSON.stringify(refs)};

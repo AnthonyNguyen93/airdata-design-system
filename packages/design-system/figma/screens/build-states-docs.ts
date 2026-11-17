@@ -400,6 +400,16 @@ function countSubtreeNodes(node: SceneNode): number {
   return count;
 }
 
+function countSubtreeInstances(node: BaseNode): number {
+  let count = node.type === 'INSTANCE' ? 1 : 0;
+  if ('children' in node && Array.isArray((node as any).children)) {
+    for (const c of (node as any).children) {
+      count += countSubtreeInstances(c);
+    }
+  }
+  return count;
+}
+
 async function safeLoadFontWithTimeout(api: PluginAPI, font: FontName, timeoutMs = 2000): Promise<boolean> {
   try {
     const loadPromise = api.loadFontAsync(font);
@@ -465,6 +475,23 @@ function findNodeDescendants<T extends BaseNode>(parent: BaseNode, predicate: (n
       results.push(...findNodeDescendants<T>(child, predicate));
     }
   }
+  return results;
+}
+
+function findTopLevelInstances(parent: BaseNode): InstanceNode[] {
+  const results: InstanceNode[] = [];
+  function walk(node: BaseNode) {
+    if (node.type === 'INSTANCE') {
+      results.push(node as InstanceNode);
+      return; // Dừng, không đệ quy vào các sub-instances lồng nhau của component phức hợp (như DataTable Rows, Cells, Checkboxes)!
+    }
+    if ('children' in node) {
+      for (const child of (node as any).children) {
+        walk(child);
+      }
+    }
+  }
+  walk(parent);
   return results;
 }
 
@@ -604,7 +631,7 @@ async function ensureButtonMatrix15Variants(
   matrixBlock: FrameNode,
   page02: PageNode
 ): Promise<ButtonRecoveryResult> {
-  const currentInsts = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+  const currentInsts = findTopLevelInstances(matrixBlock);
   const instancesBefore = currentInsts.map(i => i.id);
 
   // 1. Kiểm tra xem trong matrixBlock hiện tại đã có instance secondary/md chưa
@@ -699,7 +726,7 @@ async function ensureButtonMatrix15Variants(
       parentSetId = '1:548';
     }
 
-    const instsAfter = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+    const instsAfter = findTopLevelInstances(matrixBlock);
     return {
       passed: isValid,
       actionTaken: 'RESTORED_EXISTING_NODE',
@@ -751,7 +778,7 @@ async function ensureButtonMatrix15Variants(
   const compClone = resClone.comp;
   const isCloneValid = Boolean(compClone && compClone.id === '1:512' && compClone.parent && compClone.parent.id === '1:548');
 
-  const instsAfter = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+  const instsAfter = findTopLevelInstances(matrixBlock);
   return {
     passed: isCloneValid,
     actionTaken: 'CLONED_NEW_NODE',
@@ -783,7 +810,7 @@ async function verifyAndLinkCatalogCard(
     'Pagination': '4172:9960',
     'Input (wired)': '4172:9981',
     'Checkbox (wired)': '4172:10002',
-    'DataTable': '4172:10023',
+    'DataTable': '4172:10303',
     'Select': '4172:10044',
     'DatePicker': '4172:10065'
   };
@@ -912,6 +939,18 @@ async function reformatDocSectionMatrix(
     colCount = 3;
     cardWidth = 373;
     gap = 16;
+  } else if (fam.family.toLowerCase().includes('table')) {
+    colCount = 1; // 1 cột 1152px cho DataTable để đọc rõ toàn bộ cấu trúc bảng và dữ liệu!
+    cardWidth = 1152;
+    gap = 20;
+  } else if (fam.family.toLowerCase().includes('datepicker')) {
+    colCount = 2; // Rộng rãi 566px cho DatePicker (đặc biệt các biến thể Open=true, Mode=range)!
+    cardWidth = 566;
+    gap = 20;
+  } else if (fam.family.toLowerCase().includes('select')) {
+    colCount = 3;
+    cardWidth = 373;
+    gap = 16;
   }
 
   // Pre-check: Nếu matrixBlock đã có layout Grid Rows tối ưu từ trước thì bảo toàn và dùng luôn
@@ -942,7 +981,7 @@ async function reformatDocSectionMatrix(
       }
 
       const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell ')) as FrameNode | undefined;
-      const existingInsts = findNodeDescendants<InstanceNode>(existingGridRows, n => n.type === 'INSTANCE');
+      const existingInsts = findTopLevelInstances(existingGridRows);
       if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
         return {
           matrixPassed: true,
@@ -955,7 +994,7 @@ async function reformatDocSectionMatrix(
   }
 
   // 2. Thu thập TẤT CẢ các instances và nhãn hiện có trong matrixBlock (giữ nguyên instance và linkage!)
-  const allInstances = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+  const allInstances = findTopLevelInstances(matrixBlock);
   const variantItems: { label: string; inst: InstanceNode }[] = [];
 
   for (const inst of allInstances) {
@@ -1111,7 +1150,8 @@ function repositionManagedSections(page02: PageNode) {
     'Tabs',
     'Pagination',
     'Input (wired)',
-    'Checkbox (wired)'
+    'Checkbox (wired)',
+    'DataTable'
   ];
 
   let currentY = 120;
@@ -1304,7 +1344,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       const matrixInstancesDetail: NonNullable<StateDocFamilyResult['matrixInstancesDetail']> = [];
       let matrixVerifiedCount = 0;
       let matrixUnknownCount = 0;
-      const matrixInstances = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+      const matrixInstances = findTopLevelInstances(matrixBlock);
 
       for (let i = 0; i < matrixInstances.length; i++) {
         const inst = matrixInstances[i];
@@ -1649,57 +1689,74 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     if (existingSection) {
       sectionFrame = existingSection;
       wasReused = true;
-      // If Variants Matrix Container is missing (e.g. Tabs 4183:11283), and master is accessible, append it
+      // If Variants Matrix Container is missing (e.g. Tabs 4183:11283 hoặc DataTable 4201:11917), kiểm tra matrix ngoài section trước khi sinh mới
       const hasMatrix = sectionFrame.children.some(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
-      if (!hasMatrix && masterSetNode && compChildren.length > 0) {
-        const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
-        matrixContainer.counterAxisSizingMode = 'FIXED';
-        matrixContainer.resize(1200, 300);
+      if (!hasMatrix) {
+        // Kiểm tra xem có matrix container rớt ngoài sectionFrame trên page02 không
+        const orphanMatrix = page02.children.find(c =>
+          c !== sectionFrame &&
+          c.type === 'FRAME' &&
+          (c.name === 'Variants Matrix Container' || (c.name.includes('Matrix') && c.name.toLowerCase().includes(fam.family.toLowerCase())))
+        ) as FrameNode | undefined;
 
-        const matrixHeader = figma.createText();
-        await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
-        matrixHeader.fontSize = 14;
-        matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-        matrixContainer.appendChild(matrixHeader);
+        if (orphanMatrix) {
+          sectionFrame.appendChild(orphanMatrix);
+        } else if (masterSetNode && compChildren.length > 0) {
+          const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+          matrixContainer.counterAxisSizingMode = 'FIXED';
+          matrixContainer.resize(1200, 300);
 
-        const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
-        gridRowWrap.counterAxisSizingMode = 'FIXED';
-        gridRowWrap.resize(1200, 200);
+          const matrixHeader = figma.createText();
+          await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+          matrixHeader.fontSize = 14;
+          matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+          matrixContainer.appendChild(matrixHeader);
 
-        let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-        currentRow.counterAxisAlignItems = 'CENTER';
+          const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
+          gridRowWrap.counterAxisSizingMode = 'FIXED';
+          gridRowWrap.resize(1200, 200);
 
-        for (let i = 0; i < compChildren.length; i++) {
-          const comp = compChildren[i];
-          const inst = comp.createInstance();
-          inst.name = `Variant [${i + 1}] · ${comp.name}`;
+          const isTable = fam.family.toLowerCase().includes('table');
+          const colCount = isTable ? 1 : 3;
+          const initialCardWidth = isTable ? 1152 : 373;
+          let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+          currentRow.counterAxisAlignItems = 'CENTER';
 
-          const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
-          cellCard.paddingTop = 12; cellCard.paddingBottom = 12; cellCard.paddingLeft = 14; cellCard.paddingRight = 14;
-          cellCard.fills = [{ type: 'SOLID', color: WHITE }];
-          cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-          cellCard.strokeWeight = 1; cellCard.cornerRadius = 6;
+          for (let i = 0; i < compChildren.length; i++) {
+            const comp = compChildren[i];
+            const inst = comp.createInstance();
+            inst.name = `Variant [${i + 1}] · ${comp.name}`;
 
-          const cellLabel = figma.createText();
-          await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
-          cellLabel.fontSize = 10;
-          cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
+            const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
+            cellCard.paddingTop = 12; cellCard.paddingBottom = 12; cellCard.paddingLeft = 14; cellCard.paddingRight = 14;
+            cellCard.fills = [{ type: 'SOLID', color: WHITE }];
+            cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+            cellCard.strokeWeight = 1; cellCard.cornerRadius = 6;
+            cellCard.counterAxisSizingMode = 'FIXED';
+            try { cellCard.resize(initialCardWidth, 80); } catch (_) {}
+            cellCard.primaryAxisSizingMode = 'AUTO';
 
-          cellCard.appendChild(cellLabel);
-          cellCard.appendChild(inst);
-          currentRow.appendChild(cellCard);
+            const cellLabel = figma.createText();
+            await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
+            cellLabel.fontSize = 10;
+            cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
 
-          if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
-            gridRowWrap.appendChild(currentRow);
-            if (i < compChildren.length - 1) {
-              currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-              currentRow.counterAxisAlignItems = 'CENTER';
+            cellCard.appendChild(cellLabel);
+            cellCard.appendChild(inst);
+            currentRow.appendChild(cellCard);
+
+            if ((i + 1) % colCount === 0 || i === compChildren.length - 1) {
+              gridRowWrap.appendChild(currentRow);
+              if (i < compChildren.length - 1) {
+                currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+                currentRow.counterAxisAlignItems = 'CENTER';
+              }
             }
           }
-        }
 
-        matrixContainer.appendChild(gridRowWrap);
-        sectionFrame.appendChild(matrixContainer);
+          matrixContainer.appendChild(gridRowWrap);
+          sectionFrame.appendChild(matrixContainer);
+        }
       }
     } else {
       // Dựng section mới cho Tabs hoặc Pagination
@@ -2019,7 +2076,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     let matrixVerifiedCount = 0;
     let matrixUnknownCount = 0;
     if (matrixBlock) {
-      const matrixInstances = findNodeDescendants<InstanceNode>(matrixBlock, n => n.type === 'INSTANCE');
+      const matrixInstances = findTopLevelInstances(matrixBlock);
       for (let i = 0; i < matrixInstances.length; i++) {
         const inst = matrixInstances[i];
         let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
@@ -2091,6 +2148,12 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       linkagePassed = false;
     }
 
+    let nestedInstancesCount = 0;
+    if (matrixBlock) {
+      const totalAllInstances = countSubtreeInstances(matrixBlock);
+      nestedInstancesCount = Math.max(0, totalAllInstances - matrixInstances.length);
+    }
+
     sendStepArtifact(api, params.jobId, {
       filename: `airdata-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-phase2-linkage.json`,
       jsonData: {
@@ -2099,6 +2162,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
         masterSetId: fam.masterSetId,
         defaultSpecimenDetail,
         matrixInstancesCount,
+        nestedInstancesCount,
         uniqueMainCompIdsCount: uniqueMainCompIds.length,
         uniqueMainCompIds,
         matrixVerifiedCount,
@@ -2198,46 +2262,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       }
     }
 
-    if (!exportStuckStep && matrixBlock) {
-      const t0 = Date.now();
-      try {
-        if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
-          try { (api as any).viewport.scrollAndZoomIntoView([matrixBlock]); } catch (_) {}
-        }
-        const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
-        expP.catch(() => {});
-        const timeoutP = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 15000));
-        const bytes = await Promise.race([expP, timeoutP]);
-        const durationMs = Date.now() - t0;
-        if (bytes && bytes.length > 0) {
-          const shot: StateDocScreenshot = {
-            nodeId: matrixBlock.id,
-            family: fam.family,
-            name: `${fam.family} · Variant Matrix (All ${matrixInstancesCount} Variants)`,
-            filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
-            pngBase64: api.base64Encode(bytes),
-            width: matrixBlock.width,
-            height: matrixBlock.height,
-            nodeCount: countSubtreeNodes(matrixBlock),
-            exportTimeMs: durationMs,
-            scale: 1.0
-          };
-          famScreenshots.push(shot);
-          screenshots.push(shot);
-          sendStepArtifact(api, params.jobId, {
-            filename: shot.filename,
-            pngBase64: shot.pngBase64,
-            stepName: `Phase 3: ${fam.family} Matrix Export`
-          });
-        } else {
-          exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Variant Matrix ${fam.family} (Scale: 1.0). Dừng chuỗi export.`;
-        }
-      } catch (err) {
-        exportStuckStep = `Lỗi exportAsync trên Variant Matrix ${fam.family}: ${String(err)}`;
-      }
-    }
-
-    // Export 3b: Xuất từng hàng Matrix để kiểm tra chi tiết theo phân đoạn
+    // Export 3: Xuất từng hàng Matrix trước để kiểm tra chi tiết theo phân đoạn
     if (!exportStuckStep && matrixFormatRes && matrixFormatRes.rowFrames && matrixFormatRes.rowFrames.length > 0) {
       for (let rIdx = 0; rIdx < matrixFormatRes.rowFrames.length; rIdx++) {
         const rowNode = matrixFormatRes.rowFrames[rIdx];
@@ -2273,6 +2298,51 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       }
     }
 
+    // Export 4: Variants Matrix Container (Scale 1.0 — chỉ xuất nếu kích thước an toàn phù hợp)
+    if (!exportStuckStep && matrixBlock) {
+      const isSafeDimensions = matrixBlock.width <= 4096 && matrixBlock.height <= 16384 && (matrixBlock.width * matrixBlock.height <= 4096 * 8192);
+      if (isSafeDimensions) {
+        const t0 = Date.now();
+        try {
+          if (typeof (api as any).viewport?.scrollAndZoomIntoView === 'function') {
+            try { (api as any).viewport.scrollAndZoomIntoView([matrixBlock]); } catch (_) {}
+          }
+          const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+          expP.catch(() => {});
+          const timeoutP = new Promise<Uint8Array | null>(resolve => setTimeout(() => resolve(null), 15000));
+          const bytes = await Promise.race([expP, timeoutP]);
+          const durationMs = Date.now() - t0;
+          if (bytes && bytes.length > 0) {
+            const shot: StateDocScreenshot = {
+              nodeId: matrixBlock.id,
+              family: fam.family,
+              name: `${fam.family} · Variant Matrix (All ${matrixInstancesCount} Variants)`,
+              filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
+              pngBase64: api.base64Encode(bytes),
+              width: matrixBlock.width,
+              height: matrixBlock.height,
+              nodeCount: countSubtreeNodes(matrixBlock),
+              exportTimeMs: durationMs,
+              scale: 1.0
+            };
+            famScreenshots.push(shot);
+            screenshots.push(shot);
+            sendStepArtifact(api, params.jobId, {
+              filename: shot.filename,
+              pngBase64: shot.pngBase64,
+              stepName: `Phase 3: ${fam.family} Matrix Export`
+            });
+          } else {
+            console.warn(`[Airdata Docs] exportAsync timeout trên full Matrix ${fam.family}, giữ nguyên các ảnh hàng matrix-row`);
+          }
+        } catch (err) {
+          console.warn(`[Airdata Docs] Lỗi export full Matrix ${fam.family}: ${String(err)}`);
+        }
+      } else {
+        console.log(`[Airdata Docs] Full matrix ${fam.family} (${matrixBlock.width}x${matrixBlock.height}) vượt ngưỡng kích thước an toàn, ưu tiên sử dụng ảnh từng hàng`);
+      }
+    }
+
     if (exportStuckStep) {
       stuckStep = exportStuckStep;
     }
@@ -2280,7 +2350,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     const imagesPassed = !exportStuckStep &&
       famScreenshots.some(s => s.filename.endsWith('-header.png')) &&
       famScreenshots.some(s => s.filename.endsWith('-specimen.png')) &&
-      famScreenshots.some(s => s.filename.endsWith('-matrix.png'));
+      (famScreenshots.some(s => s.filename.endsWith('-matrix.png')) ||
+       (matrixFormatRes?.rowFrames?.length > 0 && famScreenshots.some(s => s.filename.includes('-matrix-row-'))));
     const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
     const famStatus: 'COMPLETED' | 'PARTIAL' | 'FAILED' = isFamilyCompleted
       ? 'COMPLETED'

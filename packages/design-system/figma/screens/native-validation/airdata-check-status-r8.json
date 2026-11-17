@@ -1,7 +1,7 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794888870938-787b9ded",
+  "jobId": "job-1794899746111-3b54b9b2",
   "status": "OK",
   "codeBuild": "20261116.1435-r30-catalog-guard-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
@@ -155,6 +155,27 @@
       "instancesCount": 13,
       "isManaged": true,
       "managedFamily": "Checkbox (wired)"
+    },
+    {
+      "pageId": "4034:84",
+      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+      "nodeId": "4201:11917",
+      "nodeName": "DocSection · DataTable",
+      "x": 5200,
+      "y": 7783,
+      "width": 1280,
+      "height": 756,
+      "childrenCount": 5,
+      "directChildren": [
+        "Header Block",
+        "Usage Guide Box",
+        "Properties Box",
+        "Missing States Callout",
+        "Default Specimen Showcase"
+      ],
+      "instancesCount": 45,
+      "isManaged": true,
+      "managedFamily": "DataTable"
     }
   ]
 }

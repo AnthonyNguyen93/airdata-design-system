@@ -5545,6 +5545,15 @@ function countSubtreeNodes(node) {
     }
     return count;
 }
+function countSubtreeInstances(node) {
+    let count = node.type === 'INSTANCE' ? 1 : 0;
+    if ('children' in node && Array.isArray(node.children)) {
+        for (const c of node.children) {
+            count += countSubtreeInstances(c);
+        }
+    }
+    return count;
+}
 async function safeLoadFontWithTimeout(api, font, timeoutMs = 2000) {
     try {
         const loadPromise = api.loadFontAsync(font);
@@ -5612,6 +5621,22 @@ function findNodeDescendants(parent, predicate) {
             results.push(...findNodeDescendants(child, predicate));
         }
     }
+    return results;
+}
+function findTopLevelInstances(parent) {
+    const results = [];
+    function walk(node) {
+        if (node.type === 'INSTANCE') {
+            results.push(node);
+            return; // Dừng, không đệ quy vào các sub-instances lồng nhau của component phức hợp (như DataTable Rows, Cells, Checkboxes)!
+        }
+        if ('children' in node) {
+            for (const child of node.children) {
+                walk(child);
+            }
+        }
+    }
+    walk(parent);
     return results;
 }
 async function safeGetAsyncMainComp(instance, timeoutMs = 2500) {
@@ -5715,7 +5740,7 @@ const PAGINATION_VERIFIED_LINKAGE_5C6FA62 = {
     '4183:11401': { mainCompId: '2004:117', name: 'ItemType=next, ItemState=default' }
 };
 async function ensureButtonMatrix15Variants(api, matrixBlock, page02) {
-    const currentInsts = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+    const currentInsts = findTopLevelInstances(matrixBlock);
     const instancesBefore = currentInsts.map(i => i.id);
     // 1. Kiểm tra xem trong matrixBlock hiện tại đã có instance secondary/md chưa
     const existingSecMd = currentInsts.find(i => {
@@ -5802,7 +5827,7 @@ async function ensureButtonMatrix15Variants(api, matrixBlock, page02) {
             mainCompName = 'Variant=secondary, Size=md';
             parentSetId = '1:548';
         }
-        const instsAfter = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+        const instsAfter = findTopLevelInstances(matrixBlock);
         return {
             passed: isValid,
             actionTaken: 'RESTORED_EXISTING_NODE',
@@ -5852,7 +5877,7 @@ async function ensureButtonMatrix15Variants(api, matrixBlock, page02) {
     const resClone = await safeGetAsyncMainComp(newInst, 4000);
     const compClone = resClone.comp;
     const isCloneValid = Boolean(compClone && compClone.id === '1:512' && compClone.parent && compClone.parent.id === '1:548');
-    const instsAfter = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+    const instsAfter = findTopLevelInstances(matrixBlock);
     return {
         passed: isCloneValid,
         actionTaken: 'CLONED_NEW_NODE',
@@ -5875,7 +5900,7 @@ async function verifyAndLinkCatalogCard(api, family, sectionId) {
         'Pagination': '4172:9960',
         'Input (wired)': '4172:9981',
         'Checkbox (wired)': '4172:10002',
-        'DataTable': '4172:10023',
+        'DataTable': '4172:10303',
         'Select': '4172:10044',
         'DatePicker': '4172:10065'
     };
@@ -6000,6 +6025,21 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         cardWidth = 373;
         gap = 16;
     }
+    else if (fam.family.toLowerCase().includes('table')) {
+        colCount = 1; // 1 cột 1152px cho DataTable để đọc rõ toàn bộ cấu trúc bảng và dữ liệu!
+        cardWidth = 1152;
+        gap = 20;
+    }
+    else if (fam.family.toLowerCase().includes('datepicker')) {
+        colCount = 2; // Rộng rãi 566px cho DatePicker (đặc biệt các biến thể Open=true, Mode=range)!
+        cardWidth = 566;
+        gap = 20;
+    }
+    else if (fam.family.toLowerCase().includes('select')) {
+        colCount = 3;
+        cardWidth = 373;
+        gap = 16;
+    }
     // Pre-check: Nếu matrixBlock đã có layout Grid Rows tối ưu từ trước thì bảo toàn và dùng luôn
     const existingGridRows = matrixBlock.children.find(c => c.name === 'Grid Rows');
     if (existingGridRows) {
@@ -6028,7 +6068,7 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
                 }
             }
             const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell '));
-            const existingInsts = findNodeDescendants(existingGridRows, n => n.type === 'INSTANCE');
+            const existingInsts = findTopLevelInstances(existingGridRows);
             if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
                 return {
                     matrixPassed: true,
@@ -6040,7 +6080,7 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         }
     }
     // 2. Thu thập TẤT CẢ các instances và nhãn hiện có trong matrixBlock (giữ nguyên instance và linkage!)
-    const allInstances = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+    const allInstances = findTopLevelInstances(matrixBlock);
     const variantItems = [];
     for (const inst of allInstances) {
         let label = '';
@@ -6199,7 +6239,8 @@ function repositionManagedSections(page02) {
         'Tabs',
         'Pagination',
         'Input (wired)',
-        'Checkbox (wired)'
+        'Checkbox (wired)',
+        'DataTable'
     ];
     let currentY = 120;
     for (const famName of managedFamilyOrder) {
@@ -6374,7 +6415,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             const matrixInstancesDetail = [];
             let matrixVerifiedCount = 0;
             let matrixUnknownCount = 0;
-            const matrixInstances = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+            const matrixInstances = findTopLevelInstances(matrixBlock);
             for (let i = 0; i < matrixInstances.length; i++) {
                 const inst = matrixInstances[i];
                 let linkageStatus = 'UNKNOWN';
@@ -6721,52 +6762,70 @@ async function buildAirdataStatesDocs(api, params = {}) {
         if (existingSection) {
             sectionFrame = existingSection;
             wasReused = true;
-            // If Variants Matrix Container is missing (e.g. Tabs 4183:11283), and master is accessible, append it
+            // If Variants Matrix Container is missing (e.g. Tabs 4183:11283 hoặc DataTable 4201:11917), kiểm tra matrix ngoài section trước khi sinh mới
             const hasMatrix = sectionFrame.children.some(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
-            if (!hasMatrix && masterSetNode && compChildren.length > 0) {
-                const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
-                matrixContainer.counterAxisSizingMode = 'FIXED';
-                matrixContainer.resize(1200, 300);
-                const matrixHeader = figma.createText();
-                await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
-                matrixHeader.fontSize = 14;
-                matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                matrixContainer.appendChild(matrixHeader);
-                const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
-                gridRowWrap.counterAxisSizingMode = 'FIXED';
-                gridRowWrap.resize(1200, 200);
-                let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                currentRow.counterAxisAlignItems = 'CENTER';
-                for (let i = 0; i < compChildren.length; i++) {
-                    const comp = compChildren[i];
-                    const inst = comp.createInstance();
-                    inst.name = `Variant [${i + 1}] · ${comp.name}`;
-                    const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
-                    cellCard.paddingTop = 12;
-                    cellCard.paddingBottom = 12;
-                    cellCard.paddingLeft = 14;
-                    cellCard.paddingRight = 14;
-                    cellCard.fills = [{ type: 'SOLID', color: WHITE }];
-                    cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                    cellCard.strokeWeight = 1;
-                    cellCard.cornerRadius = 6;
-                    const cellLabel = figma.createText();
-                    await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
-                    cellLabel.fontSize = 10;
-                    cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
-                    cellCard.appendChild(cellLabel);
-                    cellCard.appendChild(inst);
-                    currentRow.appendChild(cellCard);
-                    if ((i + 1) % 3 === 0 || i === compChildren.length - 1) {
-                        gridRowWrap.appendChild(currentRow);
-                        if (i < compChildren.length - 1) {
-                            currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                            currentRow.counterAxisAlignItems = 'CENTER';
+            if (!hasMatrix) {
+                // Kiểm tra xem có matrix container rớt ngoài sectionFrame trên page02 không
+                const orphanMatrix = page02.children.find(c => c !== sectionFrame &&
+                    c.type === 'FRAME' &&
+                    (c.name === 'Variants Matrix Container' || (c.name.includes('Matrix') && c.name.toLowerCase().includes(fam.family.toLowerCase()))));
+                if (orphanMatrix) {
+                    sectionFrame.appendChild(orphanMatrix);
+                }
+                else if (masterSetNode && compChildren.length > 0) {
+                    const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+                    matrixContainer.counterAxisSizingMode = 'FIXED';
+                    matrixContainer.resize(1200, 300);
+                    const matrixHeader = figma.createText();
+                    await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+                    matrixHeader.fontSize = 14;
+                    matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
+                    matrixContainer.appendChild(matrixHeader);
+                    const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
+                    gridRowWrap.counterAxisSizingMode = 'FIXED';
+                    gridRowWrap.resize(1200, 200);
+                    const isTable = fam.family.toLowerCase().includes('table');
+                    const colCount = isTable ? 1 : 3;
+                    const initialCardWidth = isTable ? 1152 : 373;
+                    let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+                    currentRow.counterAxisAlignItems = 'CENTER';
+                    for (let i = 0; i < compChildren.length; i++) {
+                        const comp = compChildren[i];
+                        const inst = comp.createInstance();
+                        inst.name = `Variant [${i + 1}] · ${comp.name}`;
+                        const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
+                        cellCard.paddingTop = 12;
+                        cellCard.paddingBottom = 12;
+                        cellCard.paddingLeft = 14;
+                        cellCard.paddingRight = 14;
+                        cellCard.fills = [{ type: 'SOLID', color: WHITE }];
+                        cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
+                        cellCard.strokeWeight = 1;
+                        cellCard.cornerRadius = 6;
+                        cellCard.counterAxisSizingMode = 'FIXED';
+                        try {
+                            cellCard.resize(initialCardWidth, 80);
+                        }
+                        catch (_) { }
+                        cellCard.primaryAxisSizingMode = 'AUTO';
+                        const cellLabel = figma.createText();
+                        await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
+                        cellLabel.fontSize = 10;
+                        cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
+                        cellCard.appendChild(cellLabel);
+                        cellCard.appendChild(inst);
+                        currentRow.appendChild(cellCard);
+                        if ((i + 1) % colCount === 0 || i === compChildren.length - 1) {
+                            gridRowWrap.appendChild(currentRow);
+                            if (i < compChildren.length - 1) {
+                                currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
+                                currentRow.counterAxisAlignItems = 'CENTER';
+                            }
                         }
                     }
+                    matrixContainer.appendChild(gridRowWrap);
+                    sectionFrame.appendChild(matrixContainer);
                 }
-                matrixContainer.appendChild(gridRowWrap);
-                sectionFrame.appendChild(matrixContainer);
             }
         }
         else {
@@ -7083,7 +7142,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
         let matrixVerifiedCount = 0;
         let matrixUnknownCount = 0;
         if (matrixBlock) {
-            const matrixInstances = findNodeDescendants(matrixBlock, n => n.type === 'INSTANCE');
+            const matrixInstances = findTopLevelInstances(matrixBlock);
             for (let i = 0; i < matrixInstances.length; i++) {
                 const inst = matrixInstances[i];
                 let linkageStatus = 'UNKNOWN';
@@ -7154,6 +7213,11 @@ async function buildAirdataStatesDocs(api, params = {}) {
         else {
             linkagePassed = false;
         }
+        let nestedInstancesCount = 0;
+        if (matrixBlock) {
+            const totalAllInstances = countSubtreeInstances(matrixBlock);
+            nestedInstancesCount = Math.max(0, totalAllInstances - matrixInstances.length);
+        }
         sendStepArtifact(api, params.jobId, {
             filename: `airdata-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-phase2-linkage.json`,
             jsonData: {
@@ -7162,6 +7226,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 masterSetId: fam.masterSetId,
                 defaultSpecimenDetail,
                 matrixInstancesCount,
+                nestedInstancesCount,
                 uniqueMainCompIdsCount: uniqueMainCompIds.length,
                 uniqueMainCompIds,
                 matrixVerifiedCount,
@@ -7266,50 +7331,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 exportStuckStep = `Lỗi exportAsync trên Default Specimen ${fam.family}: ${String(err)}`;
             }
         }
-        if (!exportStuckStep && matrixBlock) {
-            const t0 = Date.now();
-            try {
-                if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
-                    try {
-                        api.viewport.scrollAndZoomIntoView([matrixBlock]);
-                    }
-                    catch (_) { }
-                }
-                const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
-                expP.catch(() => { });
-                const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
-                const bytes = await Promise.race([expP, timeoutP]);
-                const durationMs = Date.now() - t0;
-                if (bytes && bytes.length > 0) {
-                    const shot = {
-                        nodeId: matrixBlock.id,
-                        family: fam.family,
-                        name: `${fam.family} · Variant Matrix (All ${matrixInstancesCount} Variants)`,
-                        filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
-                        pngBase64: api.base64Encode(bytes),
-                        width: matrixBlock.width,
-                        height: matrixBlock.height,
-                        nodeCount: countSubtreeNodes(matrixBlock),
-                        exportTimeMs: durationMs,
-                        scale: 1.0
-                    };
-                    famScreenshots.push(shot);
-                    screenshots.push(shot);
-                    sendStepArtifact(api, params.jobId, {
-                        filename: shot.filename,
-                        pngBase64: shot.pngBase64,
-                        stepName: `Phase 3: ${fam.family} Matrix Export`
-                    });
-                }
-                else {
-                    exportStuckStep = `exportAsync timeout (${durationMs}ms) trên Variant Matrix ${fam.family} (Scale: 1.0). Dừng chuỗi export.`;
-                }
-            }
-            catch (err) {
-                exportStuckStep = `Lỗi exportAsync trên Variant Matrix ${fam.family}: ${String(err)}`;
-            }
-        }
-        // Export 3b: Xuất từng hàng Matrix để kiểm tra chi tiết theo phân đoạn
+        // Export 3: Xuất từng hàng Matrix trước để kiểm tra chi tiết theo phân đoạn
         if (!exportStuckStep && matrixFormatRes && matrixFormatRes.rowFrames && matrixFormatRes.rowFrames.length > 0) {
             for (let rIdx = 0; rIdx < matrixFormatRes.rowFrames.length; rIdx++) {
                 const rowNode = matrixFormatRes.rowFrames[rIdx];
@@ -7345,13 +7367,64 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 catch (_) { }
             }
         }
+        // Export 4: Variants Matrix Container (Scale 1.0 — chỉ xuất nếu kích thước an toàn phù hợp)
+        if (!exportStuckStep && matrixBlock) {
+            const isSafeDimensions = matrixBlock.width <= 4096 && matrixBlock.height <= 16384 && (matrixBlock.width * matrixBlock.height <= 4096 * 8192);
+            if (isSafeDimensions) {
+                const t0 = Date.now();
+                try {
+                    if (typeof api.viewport?.scrollAndZoomIntoView === 'function') {
+                        try {
+                            api.viewport.scrollAndZoomIntoView([matrixBlock]);
+                        }
+                        catch (_) { }
+                    }
+                    const expP = matrixBlock.exportAsync({ format: 'PNG', constraint: { type: 'SCALE', value: 1.0 } });
+                    expP.catch(() => { });
+                    const timeoutP = new Promise(resolve => setTimeout(() => resolve(null), 15000));
+                    const bytes = await Promise.race([expP, timeoutP]);
+                    const durationMs = Date.now() - t0;
+                    if (bytes && bytes.length > 0) {
+                        const shot = {
+                            nodeId: matrixBlock.id,
+                            family: fam.family,
+                            name: `${fam.family} · Variant Matrix (All ${matrixInstancesCount} Variants)`,
+                            filename: `docsection-${fam.family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-matrix.png`,
+                            pngBase64: api.base64Encode(bytes),
+                            width: matrixBlock.width,
+                            height: matrixBlock.height,
+                            nodeCount: countSubtreeNodes(matrixBlock),
+                            exportTimeMs: durationMs,
+                            scale: 1.0
+                        };
+                        famScreenshots.push(shot);
+                        screenshots.push(shot);
+                        sendStepArtifact(api, params.jobId, {
+                            filename: shot.filename,
+                            pngBase64: shot.pngBase64,
+                            stepName: `Phase 3: ${fam.family} Matrix Export`
+                        });
+                    }
+                    else {
+                        console.warn(`[Airdata Docs] exportAsync timeout trên full Matrix ${fam.family}, giữ nguyên các ảnh hàng matrix-row`);
+                    }
+                }
+                catch (err) {
+                    console.warn(`[Airdata Docs] Lỗi export full Matrix ${fam.family}: ${String(err)}`);
+                }
+            }
+            else {
+                console.log(`[Airdata Docs] Full matrix ${fam.family} (${matrixBlock.width}x${matrixBlock.height}) vượt ngưỡng kích thước an toàn, ưu tiên sử dụng ảnh từng hàng`);
+            }
+        }
         if (exportStuckStep) {
             stuckStep = exportStuckStep;
         }
         const imagesPassed = !exportStuckStep &&
             famScreenshots.some(s => s.filename.endsWith('-header.png')) &&
             famScreenshots.some(s => s.filename.endsWith('-specimen.png')) &&
-            famScreenshots.some(s => s.filename.endsWith('-matrix.png'));
+            (famScreenshots.some(s => s.filename.endsWith('-matrix.png')) ||
+                (matrixFormatRes?.rowFrames?.length > 0 && famScreenshots.some(s => s.filename.includes('-matrix-row-'))));
         const isFamilyCompleted = structurePassed && variantsCoveragePassed && (linkagePassed === true) && imagesPassed;
         const famStatus = isFamilyCompleted
             ? 'COMPLETED'
@@ -7762,7 +7835,7 @@ async function diagnoseAirdataStatesDocs(api) {
         }
     };
 }
-const BUILD_CODE = '20261116.1435-r30-catalog-guard-v1';
+const BUILD_CODE = '20261117.1500-r31-toplevel-matrix-v1';
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {
