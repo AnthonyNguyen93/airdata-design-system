@@ -1,0 +1,27 @@
+{
+  "family": "DataTable",
+  "sectionId": "4201:11917",
+  "dimensions": {
+    "width": 1280,
+    "height": 1084
+  },
+  "nodeCount": 179,
+  "directChildrenCount": 6,
+  "directChildrenNames": [
+    "Header Block",
+    "Usage Guide Box",
+    "Properties Box",
+    "Missing States Callout",
+    "Default Specimen Showcase",
+    "Variants Matrix Container"
+  ],
+  "structurePassed": true,
+  "containers": {
+    "headerBlock": true,
+    "usageGuide": true,
+    "propertiesBox": true,
+    "missingStates": true,
+    "specimenBlock": true,
+    "matrixBlock": true
+  }
+}

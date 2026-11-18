@@ -129,7 +129,7 @@ export interface PageLayoutRepairReport {
   orphanedContainersInspected: {
     id: string;
     name: string;
-    actionTaken: 'RETAINED_LOGGED' | 'REMOVED_VERIFIED_DUPLICATE';
+    actionTaken: string;
     reason: string;
   }[];
   auditBefore: PageLayoutAuditReport;
@@ -141,6 +141,10 @@ export interface PageLayoutRepairReport {
     base64?: string;
     width?: number;
     height?: number;
+  }[];
+  screenshots?: {
+    filename: string;
+    pngBase64: string;
   }[];
 }
 
@@ -226,6 +230,9 @@ export function auditSinglePageLayout(page: PageNode, api?: PluginAPI): PageLayo
     } else if (c.name.startsWith('Airdata ·') && c.name.includes('Documentation')) {
       isManaged = true;
       classification = 'MANAGED_DOCS_HEADER';
+    } else if (c.name.startsWith('Staging · Generator Stray Fragments') || c.name.startsWith('Staging ·')) {
+      isManaged = true;
+      classification = 'MANAGED_DOC_SECTION';
     } else if (c.name.includes('Variants Matrix Container') || c.name.includes('Matrix Container')) {
       classification = 'ORPHAN_CONTAINER';
     } else if (c.type === 'COMPONENT_SET') {
@@ -371,12 +378,24 @@ export async function repairPage02Layout(api: PluginAPI): Promise<PageLayoutRepa
 
   if (!page02) throw new Error('Không tìm thấy Page 02 · Components Core (4034:84)');
 
-  // Step 1: Pre-repair audit
+  // Step 1: Pre-repair audit & capture pre-repair full overview
   const auditBefore = auditSinglePageLayout(page02, api);
   const safeDocsX = auditBefore.safeDocsX;
 
   const movedNodes: PageLayoutRepairReport['movedNodes'] = [];
   const orphanedContainersInspected: PageLayoutRepairReport['orphanedContainersInspected'] = [];
+  const screenshots: { filename: string; pngBase64: string }[] = [];
+
+  try {
+    const beforeBytes = await page02.exportAsync({
+      format: 'PNG',
+      constraint: { type: 'SCALE', value: 0.15 }
+    });
+    screenshots.push({
+      filename: 'airdata-page02-full-layout-overview-before.png',
+      pngBase64: figma.base64Encode(beforeBytes)
+    });
+  } catch (_) {}
 
   // Step 2: Ensure fonts for documentation header
   try {
@@ -479,16 +498,73 @@ export async function repairPage02Layout(api: PluginAPI): Promise<PageLayoutRepa
     }
   }
 
-  // Step 5: Check for orphaned matrix containers outside any section
-  for (const child of page02.children) {
-    if (child.name.includes('Variants Matrix Container') || child.name.includes('Matrix Container')) {
-      // Check if it's directly on page02 (outside any DocSection)
-      const orphanFamily = child.getPluginData ? child.getPluginData('airdataDocSectionFamily') : '';
+  // Step 5: Check and re-home orphaned matrix containers and stray fragments
+  const dtSec = page02.children.find(n => n.name === 'DocSection · DataTable') as FrameNode | undefined;
+  const orphanMatrix = page02.children.find(n => (n.id === '4202:12094' || n.name === 'Variants Matrix Container') && n.parent === page02) as FrameNode | undefined;
+
+  if (dtSec && orphanMatrix && !dtSec.children.some(c => c.name.includes('Variants Matrix Container'))) {
+    const oldPos = { x: orphanMatrix.x, y: orphanMatrix.y };
+    dtSec.appendChild(orphanMatrix);
+    orphanedContainersInspected.push({
+      id: orphanMatrix.id,
+      name: orphanMatrix.name,
+      actionTaken: 'ADOPTED_INTO_DATATABLE',
+      reason: `Adopted by DocSection · DataTable (${dtSec.id}) from (${oldPos.x}, ${oldPos.y}) into section frame at safe documentation zone.`
+    });
+    movedNodes.push({
+      id: orphanMatrix.id,
+      name: orphanMatrix.name,
+      from: oldPos,
+      to: { x: orphanMatrix.x, y: orphanMatrix.y },
+      width: orphanMatrix.width,
+      height: orphanMatrix.height
+    });
+  }
+
+  // Handle stray generator fragments at (0, 0)
+  const dt = page02.children.find(n => n.name === 'DocSection · DataTable') as FrameNode | undefined;
+  const bottomY = dt ? (dt.y + dt.height) : currentY;
+
+  let stagingFrame = page02.children.find(n => n.name === 'Staging · Generator Stray Fragments') as FrameNode | undefined;
+  if (stagingFrame) {
+    stagingFrame.x = safeDocsX;
+    stagingFrame.y = bottomY + 160;
+  }
+
+  const strayNodesAtZero = page02.children.filter(n =>
+    n.x === 0 && n.y === 0 &&
+    (n.name.includes('Usage Guide Box') || n.name.includes('Grid Row') || n.name.includes('Cell') || n.name === 'Text' || n.name.includes('Variant [') || n.name.includes('Variants Matrix')) &&
+    n.parent === page02
+  );
+
+  if (strayNodesAtZero.length > 0) {
+    if (!stagingFrame) {
+      stagingFrame = api.createFrame();
+      stagingFrame.name = 'Staging · Generator Stray Fragments';
+      page02.appendChild(stagingFrame);
+      stagingFrame.resizeWithoutConstraints(1280, 200);
+      stagingFrame.x = safeDocsX;
+      stagingFrame.y = bottomY + 160;
+      stagingFrame.fills = [];
+      stagingFrame.strokes = [{ type: 'SOLID', color: { r: 0.8, g: 0.85, b: 0.9 } }];
+      stagingFrame.strokeWeight = 1;
+    }
+    for (const stray of strayNodesAtZero) {
+      const oldPos = { x: stray.x, y: stray.y };
+      stagingFrame.appendChild(stray);
+      movedNodes.push({
+        id: stray.id,
+        name: stray.name,
+        from: oldPos,
+        to: { x: stray.x, y: stray.y },
+        width: stray.width,
+        height: stray.height
+      });
       orphanedContainersInspected.push({
-        id: child.id,
-        name: child.name,
-        actionTaken: 'RETAINED_LOGGED',
-        reason: `Found on page canvas at (${child.x}, ${child.y}). Preserved without deletion per data safety policy (family: ${orphanFamily || 'unknown'}).`
+        id: stray.id,
+        name: stray.name,
+        actionTaken: 'MOVED_TO_STAGING',
+        reason: `Moved from (0, 0) to Staging Frame at (${stagingFrame.x}, ${stagingFrame.y}) to clear overlap with Pilot Icon Review.`
       });
     }
   }
@@ -496,27 +572,67 @@ export async function repairPage02Layout(api: PluginAPI): Promise<PageLayoutRepa
   // Step 6: Post-repair audit
   const auditAfter = auditSinglePageLayout(page02, api);
 
-  // Step 7: Export overview and section screenshots
+  // Step 7: Export overview and verification screenshots
   const artifacts: PageLayoutRepairReport['artifacts'] = [];
   try {
-    // Export Documentation Zone Overview
-    const docNodesToCapture = page02.children.filter(n =>
-      (n.getPluginData && (n.getPluginData('airdataManagedDocSection') === 'v1' || n.getPluginData('airdataManagedDocsHeader') === 'v1')) ||
-      n.name.startsWith('DocSection ·') ||
-      n.name.includes('Documentation Header')
-    );
+    // 7a. Full page overview after repair
+    const afterOverviewBytes = await page02.exportAsync({
+      format: 'PNG',
+      constraint: { type: 'SCALE', value: 0.15 }
+    });
+    screenshots.push({
+      filename: 'airdata-page02-full-layout-overview-after.png',
+      pngBase64: figma.base64Encode(afterOverviewBytes)
+    });
 
+    // 7b. Documentation Zone Header
     if (headerFrame) {
       const headerBytes = await headerFrame.exportAsync({
         format: 'PNG',
         constraint: { type: 'SCALE', value: 1.0 }
       });
-      artifacts.push({
-        name: 'docsection-layout-zone-header',
+      screenshots.push({
+        filename: 'docsection-layout-zone-header.png',
+        pngBase64: figma.base64Encode(headerBytes)
+      });
+    }
+
+    // 7c. Pilot Checkbox frame (to prove it is now clear of Button overlap)
+    const pilotCheckbox = page02.children.find(n => n.id === '4072:1973');
+    if (pilotCheckbox) {
+      const chkBytes = await (pilotCheckbox as FrameNode).exportAsync({
         format: 'PNG',
-        base64: figma.base64Encode(headerBytes),
-        width: headerFrame.width,
-        height: headerFrame.height
+        constraint: { type: 'SCALE', value: 1.0 }
+      });
+      screenshots.push({
+        filename: 'airdata-page02-pilot-checkbox-cleared.png',
+        pngBase64: figma.base64Encode(chkBytes)
+      });
+    }
+
+    // 7d. Pilot Icon Review frame (to prove left side is clear)
+    const iconReview = page02.children.find(n => n.id === '4038:302');
+    if (iconReview) {
+      const iconBytes = await (iconReview as FrameNode).exportAsync({
+        format: 'PNG',
+        constraint: { type: 'SCALE', value: 1.0 }
+      });
+      screenshots.push({
+        filename: 'airdata-page02-left-icon-review-cleared.png',
+        pngBase64: figma.base64Encode(iconBytes)
+      });
+    }
+
+    // 7e. Repositioned DocSection Button
+    const secButton = page02.children.find(n => n.name === 'DocSection · Button');
+    if (secButton) {
+      const btnBytes = await (secButton as FrameNode).exportAsync({
+        format: 'PNG',
+        constraint: { type: 'SCALE', value: 0.5 }
+      });
+      screenshots.push({
+        filename: 'docsection-button-repositioned.png',
+        pngBase64: figma.base64Encode(btnBytes)
       });
     }
   } catch (_) {}
@@ -535,7 +651,8 @@ export async function repairPage02Layout(api: PluginAPI): Promise<PageLayoutRepa
     auditBefore,
     auditAfter,
     passed: repairPassed,
-    artifacts
+    artifacts,
+    screenshots
   };
 }
 
@@ -602,3 +719,4 @@ export function auditAllActivePages(api: PluginAPI): MultiPageAuditReport {
     overallStatus: hasErrors ? 'PARTIAL' : (hasCollisions ? 'COLLISIONS_DETECTED' : 'PASS')
   };
 }
+

@@ -1,0 +1,2447 @@
+{
+  "action": "AUDIT_PAGE_LAYOUT",
+  "status": "COLLISIONS_DETECTED",
+  "pageId": "4034:84",
+  "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
+  "timestamp": "2026-11-18T03:38:43.380Z",
+  "totalPageNodes": 40,
+  "existingLibraryEnvelope": {
+    "minX": 0,
+    "maxX": 7929,
+    "minY": -400,
+    "maxY": 3640,
+    "width": 7929,
+    "height": 4040
+  },
+  "managedDocsEnvelope": {
+    "minX": 5200,
+    "maxX": 6480,
+    "minY": 120,
+    "maxY": 8539,
+    "width": 1280,
+    "height": 8419
+  },
+  "safeDocsX": 8320,
+  "nodes": [
+    {
+      "id": "4038:101",
+      "name": "Pilot / Glyph / Utility / Home",
+      "type": "COMPONENT_SET",
+      "x": 1200,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1200,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1200,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1200,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:114",
+      "name": "Pilot / Glyph / Utility / Search",
+      "type": "COMPONENT_SET",
+      "x": 1440,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1440,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1440,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1440,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:127",
+      "name": "Pilot / Glyph / Utility / User",
+      "type": "COMPONENT_SET",
+      "x": 1680,
+      "y": 80,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1680,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1680,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1680,
+        "y": 80,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:140",
+      "name": "Pilot / Glyph / Utility / Settings",
+      "type": "COMPONENT_SET",
+      "x": 1200,
+      "y": 220,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1200,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1200,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1200,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:159",
+      "name": "Pilot / Glyph / Utility / Calendar",
+      "type": "COMPONENT_SET",
+      "x": 1440,
+      "y": 220,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1440,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1440,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1440,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:173",
+      "name": "Pilot / Glyph / Utility / Edit",
+      "type": "COMPONENT_SET",
+      "x": 1680,
+      "y": 220,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1680,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1680,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1680,
+        "y": 220,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:184",
+      "name": "Pilot / Glyph / Signature / Aircraft",
+      "type": "COMPONENT_SET",
+      "x": 1200,
+      "y": 360,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1200,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1200,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1200,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:203",
+      "name": "Pilot / Glyph / Signature / Airport",
+      "type": "COMPONENT_SET",
+      "x": 1440,
+      "y": 360,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1440,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1440,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1440,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:220",
+      "name": "Pilot / Glyph / Signature / Route",
+      "type": "COMPONENT_SET",
+      "x": 1680,
+      "y": 360,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1680,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1680,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1680,
+        "y": 360,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:240",
+      "name": "Pilot / Glyph / Signature / Map",
+      "type": "COMPONENT_SET",
+      "x": 1200,
+      "y": 500,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1200,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1200,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1200,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:265",
+      "name": "Pilot / Glyph / Signature / Radar",
+      "type": "COMPONENT_SET",
+      "x": 1440,
+      "y": 500,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1440,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1440,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1440,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:282",
+      "name": "Pilot / Glyph / Signature / FlightAnalytics",
+      "type": "COMPONENT_SET",
+      "x": 1680,
+      "y": 500,
+      "width": 200,
+      "height": 80,
+      "bounds": {
+        "x": 1680,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1680,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1680,
+        "y": 500,
+        "width": 200,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:301",
+      "name": "Pilot / Icon Slot",
+      "type": "COMPONENT_SET",
+      "x": 1200,
+      "y": 720,
+      "width": 260,
+      "height": 80,
+      "bounds": {
+        "x": 1200,
+        "y": 720,
+        "width": 260,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 1200,
+        "y": 720,
+        "width": 260,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 1200,
+        "y": 720,
+        "width": 260,
+        "height": 80
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4038:302",
+      "name": "Pilot / Icon Review",
+      "type": "FRAME",
+      "x": 80,
+      "y": 80,
+      "width": 880,
+      "height": 816,
+      "bounds": {
+        "x": 80,
+        "y": 80,
+        "width": 880,
+        "height": 816
+      },
+      "renderBounds": {
+        "x": 80,
+        "y": 80,
+        "width": 880,
+        "height": 816
+      },
+      "effectiveBounds": {
+        "x": 80,
+        "y": 80,
+        "width": 880,
+        "height": 816
+      },
+      "classification": "PILOT_REVIEW_FRAME",
+      "isManaged": false,
+      "childrenCount": 12
+    },
+    {
+      "id": "4042:814",
+      "name": "Pilot / Cell",
+      "type": "COMPONENT_SET",
+      "x": 2200,
+      "y": 80,
+      "width": 864,
+      "height": 208,
+      "bounds": {
+        "x": 2200,
+        "y": 80,
+        "width": 864,
+        "height": 208
+      },
+      "renderBounds": {
+        "x": 2200,
+        "y": 80,
+        "width": 864,
+        "height": 208
+      },
+      "effectiveBounds": {
+        "x": 2200,
+        "y": 80,
+        "width": 864,
+        "height": 208
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 8
+    },
+    {
+      "id": "4045:821",
+      "name": "Recovery / Pilot attempt 4042",
+      "type": "SECTION",
+      "x": 2200,
+      "y": -400,
+      "width": 800,
+      "height": 240,
+      "bounds": {
+        "x": 2200,
+        "y": -400,
+        "width": 800,
+        "height": 240
+      },
+      "renderBounds": null,
+      "effectiveBounds": {
+        "x": 2200,
+        "y": -400,
+        "width": 800,
+        "height": 240
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 2
+    },
+    {
+      "id": "4045:966",
+      "name": "Pilot / Row",
+      "type": "COMPONENT_SET",
+      "x": 2200,
+      "y": 400,
+      "width": 1824,
+      "height": 380,
+      "bounds": {
+        "x": 2200,
+        "y": 400,
+        "width": 1824,
+        "height": 380
+      },
+      "renderBounds": {
+        "x": 2200,
+        "y": 400,
+        "width": 1824,
+        "height": 380
+      },
+      "effectiveBounds": {
+        "x": 2200,
+        "y": 400,
+        "width": 1824,
+        "height": 380
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 8
+    },
+    {
+      "id": "4045:2249",
+      "name": "Pilot / DataTable",
+      "type": "COMPONENT_SET",
+      "x": 2200,
+      "y": 1100,
+      "width": 2728,
+      "height": 1798,
+      "bounds": {
+        "x": 2200,
+        "y": 1100,
+        "width": 2728,
+        "height": 1798
+      },
+      "renderBounds": {
+        "x": 2200,
+        "y": 1100,
+        "width": 2728,
+        "height": 1798
+      },
+      "effectiveBounds": {
+        "x": 2200,
+        "y": 1100,
+        "width": 2728,
+        "height": 1798
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 18
+    },
+    {
+      "id": "4045:2265",
+      "name": "Pilot / DatePicker",
+      "type": "COMPONENT_SET",
+      "x": 2200,
+      "y": 3018,
+      "width": 940,
+      "height": 126,
+      "bounds": {
+        "x": 2200,
+        "y": 3018,
+        "width": 940,
+        "height": 126
+      },
+      "renderBounds": {
+        "x": 2200,
+        "y": 3018,
+        "width": 940,
+        "height": 126
+      },
+      "effectiveBounds": {
+        "x": 2200,
+        "y": 3018,
+        "width": 940,
+        "height": 126
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4045:2338",
+      "name": "Pilot / Flight Form",
+      "type": "COMPONENT_SET",
+      "x": 2200,
+      "y": 3264,
+      "width": 1296,
+      "height": 376,
+      "bounds": {
+        "x": 2200,
+        "y": 3264,
+        "width": 1296,
+        "height": 376
+      },
+      "renderBounds": {
+        "x": 2200,
+        "y": 3264,
+        "width": 1296,
+        "height": 376
+      },
+      "effectiveBounds": {
+        "x": 2200,
+        "y": 3264,
+        "width": 1296,
+        "height": 376
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 2
+    },
+    {
+      "id": "4045:2339",
+      "name": "Pilot / Table & Form Review",
+      "type": "FRAME",
+      "x": 80,
+      "y": 1120,
+      "width": 1000,
+      "height": 2164,
+      "bounds": {
+        "x": 80,
+        "y": 1120,
+        "width": 1000,
+        "height": 2164
+      },
+      "renderBounds": {
+        "x": 80,
+        "y": 1120,
+        "width": 1000,
+        "height": 2164
+      },
+      "effectiveBounds": {
+        "x": 80,
+        "y": 1120,
+        "width": 1000,
+        "height": 2164
+      },
+      "classification": "PILOT_REVIEW_FRAME",
+      "isManaged": false,
+      "childrenCount": 12
+    },
+    {
+      "id": "4072:1973",
+      "name": "Pilot / Checkbox (wired)",
+      "type": "COMPONENT_SET",
+      "x": 5088,
+      "y": 80,
+      "width": 1142,
+      "height": 152,
+      "bounds": {
+        "x": 5088,
+        "y": 80,
+        "width": 1142,
+        "height": 152
+      },
+      "renderBounds": {
+        "x": 5088,
+        "y": 80,
+        "width": 1142,
+        "height": 152
+      },
+      "effectiveBounds": {
+        "x": 5088,
+        "y": 80,
+        "width": 1142,
+        "height": 152
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 12
+    },
+    {
+      "id": "4075:2462",
+      "name": "Pilot / Input (wired)",
+      "type": "COMPONENT_SET",
+      "x": 6665,
+      "y": 120,
+      "width": 1264,
+      "height": 560,
+      "bounds": {
+        "x": 6665,
+        "y": 120,
+        "width": 1264,
+        "height": 560
+      },
+      "renderBounds": {
+        "x": 6665,
+        "y": 120,
+        "width": 1264,
+        "height": 560
+      },
+      "effectiveBounds": {
+        "x": 6665,
+        "y": 120,
+        "width": 1264,
+        "height": 560
+      },
+      "classification": "PILOT_COMPONENT_SET",
+      "isManaged": false,
+      "childrenCount": 16
+    },
+    {
+      "id": "4176:11126",
+      "name": "DocSection · Button",
+      "type": "FRAME",
+      "x": 5200,
+      "y": 120,
+      "width": 1280,
+      "height": 1603,
+      "bounds": {
+        "x": 5200,
+        "y": 120,
+        "width": 1280,
+        "height": 1603
+      },
+      "renderBounds": {
+        "x": 5200,
+        "y": 120,
+        "width": 1280,
+        "height": 1603
+      },
+      "effectiveBounds": {
+        "x": 5200,
+        "y": 120,
+        "width": 1280,
+        "height": 1603
+      },
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
+      "managedFamily": "Button",
+      "childrenCount": 6
+    },
+    {
+      "id": "4178:11142",
+      "name": "Usage Guide Box",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 99,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 99
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 99
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 99
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 3
+    },
+    {
+      "id": "4178:11146",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 15,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 15
+      },
+      "renderBounds": null,
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 15
+      },
+      "classification": "CANVAS_TEXT",
+      "isManaged": false,
+      "childrenCount": 0
+    },
+    {
+      "id": "4183:11283",
+      "name": "DocSection · Tabs",
+      "type": "FRAME",
+      "x": 5200,
+      "y": 1803,
+      "width": 1280,
+      "height": 1239,
+      "bounds": {
+        "x": 5200,
+        "y": 1803,
+        "width": 1280,
+        "height": 1239
+      },
+      "renderBounds": {
+        "x": 5200,
+        "y": 1803,
+        "width": 1280,
+        "height": 1239
+      },
+      "effectiveBounds": {
+        "x": 5200,
+        "y": 1803,
+        "width": 1280,
+        "height": 1239
+      },
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
+      "managedFamily": "Tabs",
+      "childrenCount": 6
+    },
+    {
+      "id": "4183:11340",
+      "name": "DocSection · Pagination",
+      "type": "FRAME",
+      "x": 5200,
+      "y": 3122,
+      "width": 1280,
+      "height": 1211,
+      "bounds": {
+        "x": 5200,
+        "y": 3122,
+        "width": 1280,
+        "height": 1211
+      },
+      "renderBounds": {
+        "x": 5200,
+        "y": 3122,
+        "width": 1280,
+        "height": 1211
+      },
+      "effectiveBounds": {
+        "x": 5200,
+        "y": 3122,
+        "width": 1280,
+        "height": 1211
+      },
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
+      "managedFamily": "Pagination",
+      "childrenCount": 6
+    },
+    {
+      "id": "4187:11421",
+      "name": "Grid Row 3",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 373,
+      "height": 46,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 1
+    },
+    {
+      "id": "4187:11424",
+      "name": "Cell 8",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 373,
+      "height": 80,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 0
+    },
+    {
+      "id": "4187:11425",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 15,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 15
+      },
+      "renderBounds": null,
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 15
+      },
+      "classification": "CANVAS_TEXT",
+      "isManaged": false,
+      "childrenCount": 0
+    },
+    {
+      "id": "4197:11529",
+      "name": "DocSection · Input (wired)",
+      "type": "FRAME",
+      "x": 5200,
+      "y": 4413,
+      "width": 1280,
+      "height": 1833,
+      "bounds": {
+        "x": 5200,
+        "y": 4413,
+        "width": 1280,
+        "height": 1833
+      },
+      "renderBounds": {
+        "x": 5200,
+        "y": 4413,
+        "width": 1280,
+        "height": 1833
+      },
+      "effectiveBounds": {
+        "x": 5200,
+        "y": 4413,
+        "width": 1280,
+        "height": 1833
+      },
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
+      "managedFamily": "Input (wired)",
+      "childrenCount": 6
+    },
+    {
+      "id": "4198:11710",
+      "name": "DocSection · Checkbox (wired)",
+      "type": "FRAME",
+      "x": 5200,
+      "y": 6326,
+      "width": 1280,
+      "height": 1377,
+      "bounds": {
+        "x": 5200,
+        "y": 6326,
+        "width": 1280,
+        "height": 1377
+      },
+      "renderBounds": {
+        "x": 5200,
+        "y": 6326,
+        "width": 1280,
+        "height": 1377
+      },
+      "effectiveBounds": {
+        "x": 5200,
+        "y": 6326,
+        "width": 1280,
+        "height": 1377
+      },
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
+      "managedFamily": "Checkbox (wired)",
+      "childrenCount": 6
+    },
+    {
+      "id": "4201:11917",
+      "name": "DocSection · DataTable",
+      "type": "FRAME",
+      "x": 5200,
+      "y": 7783,
+      "width": 1280,
+      "height": 756,
+      "bounds": {
+        "x": 5200,
+        "y": 7783,
+        "width": 1280,
+        "height": 756
+      },
+      "renderBounds": {
+        "x": 5200,
+        "y": 7783,
+        "width": 1280,
+        "height": 756
+      },
+      "effectiveBounds": {
+        "x": 5200,
+        "y": 7783,
+        "width": 1280,
+        "height": 756
+      },
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
+      "managedFamily": "DataTable",
+      "childrenCount": 5
+    },
+    {
+      "id": "4202:12094",
+      "name": "Variants Matrix Container",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 300,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 300
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 300
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 300
+      },
+      "classification": "ORPHAN_CONTAINER",
+      "isManaged": false,
+      "childrenCount": 1
+    },
+    {
+      "id": "4202:12096",
+      "name": "Grid Rows",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 200,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 200
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 200
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 200
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 4
+    },
+    {
+      "id": "4202:13451",
+      "name": "Grid Row",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 100,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 0
+    },
+    {
+      "id": "4202:13452",
+      "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+      "type": "INSTANCE",
+      "x": 0,
+      "y": 0,
+      "width": 856,
+      "height": 244,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 856,
+        "height": 244
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 857,
+        "height": 244
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 857,
+        "height": 244
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 6
+    },
+    {
+      "id": "4202:13547",
+      "name": "Cell 13",
+      "type": "FRAME",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 100,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "renderBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "classification": "OTHER",
+      "isManaged": false,
+      "childrenCount": 0
+    },
+    {
+      "id": "4202:13548",
+      "name": "Text",
+      "type": "TEXT",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 15,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 15
+      },
+      "renderBounds": null,
+      "effectiveBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 15
+      },
+      "classification": "CANVAS_TEXT",
+      "isManaged": false,
+      "childrenCount": 0
+    }
+  ],
+  "collisions": [
+    {
+      "nodeA": {
+        "id": "4038:302",
+        "name": "Pilot / Icon Review",
+        "type": "FRAME",
+        "classification": "PILOT_REVIEW_FRAME",
+        "bounds": {
+          "x": 80,
+          "y": 80,
+          "width": 880,
+          "height": 816
+        }
+      },
+      "nodeB": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 80,
+        "y": 80,
+        "width": 880,
+        "height": 19,
+        "area": 16720
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4038:302",
+        "name": "Pilot / Icon Review",
+        "type": "FRAME",
+        "classification": "PILOT_REVIEW_FRAME",
+        "bounds": {
+          "x": 80,
+          "y": 80,
+          "width": 880,
+          "height": 816
+        }
+      },
+      "nodeB": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 80,
+        "y": 80,
+        "width": 880,
+        "height": 220,
+        "area": 193600
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4038:302",
+        "name": "Pilot / Icon Review",
+        "type": "FRAME",
+        "classification": "PILOT_REVIEW_FRAME",
+        "bounds": {
+          "x": 80,
+          "y": 80,
+          "width": 880,
+          "height": 816
+        }
+      },
+      "nodeB": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 80,
+        "y": 80,
+        "width": 880,
+        "height": 120,
+        "area": 105600
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4038:302",
+        "name": "Pilot / Icon Review",
+        "type": "FRAME",
+        "classification": "PILOT_REVIEW_FRAME",
+        "bounds": {
+          "x": 80,
+          "y": 80,
+          "width": 880,
+          "height": 816
+        }
+      },
+      "nodeB": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 80,
+        "y": 80,
+        "width": 20,
+        "height": 20,
+        "area": 400
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4038:302",
+        "name": "Pilot / Icon Review",
+        "type": "FRAME",
+        "classification": "PILOT_REVIEW_FRAME",
+        "bounds": {
+          "x": 80,
+          "y": 80,
+          "width": 880,
+          "height": 816
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 80,
+        "y": 80,
+        "width": 777,
+        "height": 164,
+        "area": 127428
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4038:302",
+        "name": "Pilot / Icon Review",
+        "type": "FRAME",
+        "classification": "PILOT_REVIEW_FRAME",
+        "bounds": {
+          "x": 80,
+          "y": 80,
+          "width": 880,
+          "height": 816
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 80,
+        "y": 80,
+        "width": 20,
+        "height": 20,
+        "area": 400
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4072:1973",
+        "name": "Pilot / Checkbox (wired)",
+        "type": "COMPONENT_SET",
+        "classification": "PILOT_COMPONENT_SET",
+        "bounds": {
+          "x": 5088,
+          "y": 80,
+          "width": 1142,
+          "height": 152
+        }
+      },
+      "nodeB": {
+        "id": "4176:11126",
+        "name": "DocSection · Button",
+        "type": "FRAME",
+        "classification": "MANAGED_DOC_SECTION",
+        "bounds": {
+          "x": 5200,
+          "y": 120,
+          "width": 1280,
+          "height": 1603
+        }
+      },
+      "collisionType": "MANAGED_VS_EXISTING",
+      "severity": "CONFIRMED_ERROR",
+      "intersection": {
+        "x": 5200,
+        "y": 120,
+        "width": 1030,
+        "height": 112,
+        "area": 115360
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46,
+        "area": 17158
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80,
+        "area": 29840
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 99,
+        "area": 118800
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 99,
+        "area": 118800
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 99,
+        "area": 9900
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 857,
+        "height": 99,
+        "area": 84843
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4178:11142",
+        "name": "Usage Guide Box",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 99
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 99,
+        "area": 9900
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "nodeB": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46,
+        "area": 17158
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "nodeB": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46,
+        "area": 17158
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "nodeB": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46,
+        "area": 17158
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "nodeB": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 46,
+        "area": 4600
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 46,
+        "area": 17158
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11421",
+        "name": "Grid Row 3",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 46
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 46,
+        "area": 4600
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "nodeB": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80,
+        "area": 29840
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "nodeB": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80,
+        "area": 29840
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "nodeB": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 80,
+        "area": 8000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 373,
+        "height": 80,
+        "area": 29840
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4187:11424",
+        "name": "Cell 8",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 373,
+          "height": 80
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 80,
+        "area": 8000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "nodeB": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 200,
+        "area": 240000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "nodeB": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 857,
+        "height": 244,
+        "area": 209108
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12094",
+        "name": "Variants Matrix Container",
+        "type": "FRAME",
+        "classification": "ORPHAN_CONTAINER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 300
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "nodeB": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 857,
+        "height": 200,
+        "area": 171400
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:12096",
+        "name": "Grid Rows",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 200
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "nodeB": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:13451",
+        "name": "Grid Row",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    },
+    {
+      "nodeA": {
+        "id": "4202:13452",
+        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
+        "type": "INSTANCE",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 857,
+          "height": 244
+        }
+      },
+      "nodeB": {
+        "id": "4202:13547",
+        "name": "Cell 13",
+        "type": "FRAME",
+        "classification": "OTHER",
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "collisionType": "EXISTING_VS_EXISTING",
+      "severity": "PRE_EXISTING_AUDIT_NOTE",
+      "intersection": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "area": 10000
+      }
+    }
+  ],
+  "collisionsCount": {
+    "total": 35,
+    "managedVsExisting": 1,
+    "managedVsManaged": 0,
+    "existingVsExisting": 34
+  },
+  "passed": false
+}

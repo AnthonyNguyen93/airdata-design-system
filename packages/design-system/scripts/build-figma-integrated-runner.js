@@ -60,7 +60,7 @@ const layoutAuditRepairTs = fs.readFileSync(path.join(screensDir, 'layout-audit-
   .replace(/export\s+/g, '');
 
 // 4. Unified orchestration handler
-const BUILD_CODE = '20261117.1500-r31-toplevel-matrix-v1';
+const BUILD_CODE = '20261118.1050-r32-datatable-fix-v1';
 const unifiedHandler = `
 const BUILD_CODE = '${BUILD_CODE}';
 const AIRDATA_RECOVERY_REFS = ${JSON.stringify(refs)};

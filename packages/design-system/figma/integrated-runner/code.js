@@ -5532,7 +5532,7 @@ function isManagedDocSection(node, family) {
 function getSafeDocumentationX(page) {
     let maxExistingX = 0;
     for (const child of page.children) {
-        if (isManagedDocSection(child) || (child.name && child.name.includes('Documentation Header'))) {
+        if (isManagedDocSection(child) || (child.name && (child.name.includes('Documentation Header') || child.name.startsWith('Staging ·')))) {
             continue;
         }
         let childRight = child.x + child.width;
@@ -6090,7 +6090,7 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
             }
             const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell '));
             const existingInsts = findTopLevelInstances(existingGridRows);
-            if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
+            if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && existingInsts.length >= fam.variantCount) {
                 return {
                     matrixPassed: true,
                     height: matrixBlock.height,
@@ -6254,18 +6254,20 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         rowFrames: createdRows
     };
 }
-function repositionManagedSections(page02) {
+function repositionManagedSections(targetPage) {
     const managedFamilyOrder = [
         'Button',
         'Tabs',
         'Pagination',
         'Input (wired)',
         'Checkbox (wired)',
-        'DataTable'
+        'DataTable',
+        'Select',
+        'DatePicker'
     ];
-    const safeDocsX = getSafeDocumentationX(page02);
+    const safeDocsX = getSafeDocumentationX(targetPage);
     let currentY = 120;
-    const header = page02.children.find(n => (n.getPluginData && n.getPluginData('airdataManagedDocsHeader') === 'v1') ||
+    const header = targetPage.children.find(n => (n.getPluginData && n.getPluginData('airdataManagedDocsHeader') === 'v1') ||
         (n.name && n.name.includes('Documentation Header')));
     if (header) {
         header.x = safeDocsX;
@@ -6273,7 +6275,7 @@ function repositionManagedSections(page02) {
         currentY += header.height + 80;
     }
     for (const famName of managedFamilyOrder) {
-        const sec = page02.children.find(n => isManagedDocSection(n, famName));
+        const sec = targetPage.children.find(n => isManagedDocSection(n, famName));
         if (sec) {
             sec.x = safeDocsX;
             sec.y = currentY;
@@ -6329,6 +6331,25 @@ async function buildAirdataStatesDocs(api, params = {}) {
     for (const fam of targetFamilies) {
         if (stuckStep)
             break;
+        const targetPage = (api.currentPage && api.currentPage.id === fam.targetPageId)
+            ? api.currentPage
+            : root.children.find(p => p.id === fam.targetPageId);
+        if (!targetPage) {
+            stuckStep = `Không tìm thấy trang đích ${fam.targetPageName} (${fam.targetPageId}).`;
+            console.warn(`[Airdata Docs] ${stuckStep}`);
+            break;
+        }
+        if (api.currentPage && api.currentPage.id !== fam.targetPageId) {
+            try {
+                api.currentPage = targetPage;
+                await new Promise(r => setTimeout(r, 200));
+            }
+            catch (switchErr) {
+                stuckStep = `Cần thao tác chọn trang ${fam.targetPageName} (${fam.targetPageId}): ${String(switchErr)}`;
+                console.warn(`[Airdata Docs] ${stuckStep}`);
+                break;
+            }
+        }
         // --- XỬ LÝ RIÊNG SECTION BUTTON HIỆN CÓ (4176:11126) ---
         if (fam.family === 'Button') {
             const existingSection = page02.children.find(n => n.id === '4176:11126' || isManagedDocSection(n, 'Button'))
@@ -6767,7 +6788,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             continue;
         }
         // --- XỬ LÝ TABS & PAGINATION VÀ CÁC FAMILIES KHÁC ---
-        const existingSection = page02.children.find(n => isManagedDocSection(n, fam.family));
+        const existingSection = targetPage.children.find(n => isManagedDocSection(n, fam.family));
         let sectionFrame;
         let wasReused = false;
         let compChildren = [];
@@ -6784,76 +6805,67 @@ async function buildAirdataStatesDocs(api, params = {}) {
         }
         catch (_) { }
         if (!masterSetNode && !existingSection) {
-            stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên Page 02.`;
+            stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên trang ${targetPage.name}.`;
             console.warn(`[Airdata Docs] ${stuckStep}`);
             break;
         }
         if (existingSection) {
             sectionFrame = existingSection;
             wasReused = true;
-            // If Variants Matrix Container is missing (e.g. Tabs 4183:11283 hoặc DataTable 4201:11917), kiểm tra matrix ngoài section trước khi sinh mới
-            const hasMatrix = sectionFrame.children.some(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
-            if (!hasMatrix) {
-                // Kiểm tra xem có matrix container rớt ngoài sectionFrame trên page02 không
-                const orphanMatrix = page02.children.find(c => c !== sectionFrame &&
+            let matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
+            if (!matrixBlock) {
+                // Kiểm tra xem có matrix container rớt ngoài sectionFrame trên targetPage không
+                const orphanMatrix = targetPage.children.find(c => c !== sectionFrame &&
                     c.type === 'FRAME' &&
                     (c.name === 'Variants Matrix Container' || (c.name.includes('Matrix') && c.name.toLowerCase().includes(fam.family.toLowerCase()))));
                 if (orphanMatrix) {
                     sectionFrame.appendChild(orphanMatrix);
+                    matrixBlock = orphanMatrix;
                 }
                 else if (masterSetNode && compChildren.length > 0) {
-                    const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
-                    matrixContainer.counterAxisSizingMode = 'FIXED';
-                    matrixContainer.resize(1200, 300);
+                    matrixBlock = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+                    matrixBlock.counterAxisSizingMode = 'FIXED';
+                    matrixBlock.resize(1200, 300);
                     const matrixHeader = figma.createText();
                     await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
                     matrixHeader.fontSize = 14;
                     matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-                    matrixContainer.appendChild(matrixHeader);
-                    const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
-                    gridRowWrap.counterAxisSizingMode = 'FIXED';
-                    gridRowWrap.resize(1200, 200);
-                    const isTable = fam.family.toLowerCase().includes('table');
-                    const colCount = isTable ? 1 : 3;
-                    const initialCardWidth = isTable ? 1152 : 373;
-                    let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                    currentRow.counterAxisAlignItems = 'CENTER';
+                    matrixBlock.appendChild(matrixHeader);
+                    sectionFrame.appendChild(matrixBlock);
+                }
+            }
+            // Đảm bảo đủ các variants thực tế: dùng lại instances đã có, chỉ tạo bổ sung khi thiếu (Mục 2)
+            if (matrixBlock && masterSetNode && compChildren.length > 0) {
+                // 1. Kiểm tra và nhận lại các instances rớt ngoài (như Variant [13] tại (0,0) hoặc trong Staging)
+                const strayVariants = targetPage.children.filter(c => c !== sectionFrame &&
+                    c.type === 'INSTANCE' &&
+                    (c.name.includes('Variant [') || c.name.includes(fam.family)));
+                const stagingFrame = targetPage.children.find(c => c.name.startsWith('Staging ·'));
+                if (stagingFrame) {
+                    const stagingStrays = stagingFrame.children.filter(c => c.type === 'INSTANCE' &&
+                        (c.name.includes('Variant [') || c.name.includes(fam.family)));
+                    strayVariants.push(...stagingStrays);
+                }
+                for (const stray of strayVariants) {
+                    matrixBlock.appendChild(stray);
+                }
+                // 2. Thu thập các instances hiện có trong matrix
+                const currentMatrixInsts = findTopLevelInstances(matrixBlock);
+                if (currentMatrixInsts.length < compChildren.length) {
+                    // Bổ sung các variants còn thiếu từ compChildren
                     for (let i = 0; i < compChildren.length; i++) {
                         const comp = compChildren[i];
-                        const inst = comp.createInstance();
-                        inst.name = `Variant [${i + 1}] · ${comp.name}`;
-                        const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
-                        cellCard.paddingTop = 12;
-                        cellCard.paddingBottom = 12;
-                        cellCard.paddingLeft = 14;
-                        cellCard.paddingRight = 14;
-                        cellCard.fills = [{ type: 'SOLID', color: WHITE }];
-                        cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-                        cellCard.strokeWeight = 1;
-                        cellCard.cornerRadius = 6;
-                        cellCard.counterAxisSizingMode = 'FIXED';
-                        try {
-                            cellCard.resize(initialCardWidth, 80);
-                        }
-                        catch (_) { }
-                        cellCard.primaryAxisSizingMode = 'AUTO';
-                        const cellLabel = figma.createText();
-                        await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
-                        cellLabel.fontSize = 10;
-                        cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
-                        cellCard.appendChild(cellLabel);
-                        cellCard.appendChild(inst);
-                        currentRow.appendChild(cellCard);
-                        if ((i + 1) % colCount === 0 || i === compChildren.length - 1) {
-                            gridRowWrap.appendChild(currentRow);
-                            if (i < compChildren.length - 1) {
-                                currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                                currentRow.counterAxisAlignItems = 'CENTER';
-                            }
+                        const compNorm = comp.name.trim().toLowerCase();
+                        const exists = currentMatrixInsts.some(inst => {
+                            const instNorm = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim().toLowerCase();
+                            return instNorm === compNorm;
+                        });
+                        if (!exists) {
+                            const inst = comp.createInstance();
+                            inst.name = `Variant [${i + 1}] · ${comp.name}`;
+                            matrixBlock.appendChild(inst);
                         }
                     }
-                    matrixContainer.appendChild(gridRowWrap);
-                    sectionFrame.appendChild(matrixContainer);
                 }
             }
         }
@@ -6863,8 +6875,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
             sectionFrame.name = `DocSection · ${fam.family}`;
             sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
             sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-            page02.appendChild(sectionFrame);
-            const safeDocsX = getSafeDocumentationX(page02);
+            targetPage.appendChild(sectionFrame);
+            const safeDocsX = getSafeDocumentationX(targetPage);
             sectionFrame.x = safeDocsX;
             sectionFrame.y = maxY;
             maxY += 800;
@@ -7171,8 +7183,9 @@ async function buildAirdataStatesDocs(api, params = {}) {
         const matrixInstancesDetail = [];
         let matrixVerifiedCount = 0;
         let matrixUnknownCount = 0;
+        let matrixInstances = [];
         if (matrixBlock) {
-            const matrixInstances = findTopLevelInstances(matrixBlock);
+            matrixInstances = findTopLevelInstances(matrixBlock);
             for (let i = 0; i < matrixInstances.length; i++) {
                 const inst = matrixInstances[i];
                 let linkageStatus = 'UNKNOWN';
@@ -7270,7 +7283,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
         });
         // 3. Tối ưu bố cục Matrix Container & Kiểm tra link Catalog -> DocSection
         const matrixFormatRes = await reformatDocSectionMatrix(api, sectionFrame, fam);
-        repositionManagedSections(page02);
+        repositionManagedSections(targetPage);
         const catLinkRes = await verifyAndLinkCatalogCard(api, fam.family, sectionFrame.id);
         // 4. Xuất ảnh tuần tự ở scale 1.0 (Tách biệt khỏi linkage: cho phép xuất ảnh chỉ đọc khi linkage UNKNOWN)
         const famScreenshots = [];
@@ -7928,6 +7941,10 @@ function auditSinglePageLayout(page, api) {
             isManaged = true;
             classification = 'MANAGED_DOCS_HEADER';
         }
+        else if (c.name.startsWith('Staging · Generator Stray Fragments') || c.name.startsWith('Staging ·')) {
+            isManaged = true;
+            classification = 'MANAGED_DOC_SECTION';
+        }
         else if (c.name.includes('Variants Matrix Container') || c.name.includes('Matrix Container')) {
             classification = 'ORPHAN_CONTAINER';
         }
@@ -8062,11 +8079,23 @@ async function repairPage02Layout(api) {
         : root.children.find(p => p.id === '4034:84');
     if (!page02)
         throw new Error('Không tìm thấy Page 02 · Components Core (4034:84)');
-    // Step 1: Pre-repair audit
+    // Step 1: Pre-repair audit & capture pre-repair full overview
     const auditBefore = auditSinglePageLayout(page02, api);
     const safeDocsX = auditBefore.safeDocsX;
     const movedNodes = [];
     const orphanedContainersInspected = [];
+    const screenshots = [];
+    try {
+        const beforeBytes = await page02.exportAsync({
+            format: 'PNG',
+            constraint: { type: 'SCALE', value: 0.15 }
+        });
+        screenshots.push({
+            filename: 'airdata-page02-full-layout-overview-before.png',
+            pngBase64: figma.base64Encode(beforeBytes)
+        });
+    }
+    catch (_) { }
     // Step 2: Ensure fonts for documentation header
     try {
         await api.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
@@ -8149,39 +8178,128 @@ async function repairPage02Layout(api) {
             currentY += sec.height + 80;
         }
     }
-    // Step 5: Check for orphaned matrix containers outside any section
-    for (const child of page02.children) {
-        if (child.name.includes('Variants Matrix Container') || child.name.includes('Matrix Container')) {
-            // Check if it's directly on page02 (outside any DocSection)
-            const orphanFamily = child.getPluginData ? child.getPluginData('airdataDocSectionFamily') : '';
+    // Step 5: Check and re-home orphaned matrix containers and stray fragments
+    const dtSec = page02.children.find(n => n.name === 'DocSection · DataTable');
+    const orphanMatrix = page02.children.find(n => (n.id === '4202:12094' || n.name === 'Variants Matrix Container') && n.parent === page02);
+    if (dtSec && orphanMatrix && !dtSec.children.some(c => c.name.includes('Variants Matrix Container'))) {
+        const oldPos = { x: orphanMatrix.x, y: orphanMatrix.y };
+        dtSec.appendChild(orphanMatrix);
+        orphanedContainersInspected.push({
+            id: orphanMatrix.id,
+            name: orphanMatrix.name,
+            actionTaken: 'ADOPTED_INTO_DATATABLE',
+            reason: `Adopted by DocSection · DataTable (${dtSec.id}) from (${oldPos.x}, ${oldPos.y}) into section frame at safe documentation zone.`
+        });
+        movedNodes.push({
+            id: orphanMatrix.id,
+            name: orphanMatrix.name,
+            from: oldPos,
+            to: { x: orphanMatrix.x, y: orphanMatrix.y },
+            width: orphanMatrix.width,
+            height: orphanMatrix.height
+        });
+    }
+    // Handle stray generator fragments at (0, 0)
+    const dt = page02.children.find(n => n.name === 'DocSection · DataTable');
+    const bottomY = dt ? (dt.y + dt.height) : currentY;
+    let stagingFrame = page02.children.find(n => n.name === 'Staging · Generator Stray Fragments');
+    if (stagingFrame) {
+        stagingFrame.x = safeDocsX;
+        stagingFrame.y = bottomY + 160;
+    }
+    const strayNodesAtZero = page02.children.filter(n => n.x === 0 && n.y === 0 &&
+        (n.name.includes('Usage Guide Box') || n.name.includes('Grid Row') || n.name.includes('Cell') || n.name === 'Text' || n.name.includes('Variant [') || n.name.includes('Variants Matrix')) &&
+        n.parent === page02);
+    if (strayNodesAtZero.length > 0) {
+        if (!stagingFrame) {
+            stagingFrame = api.createFrame();
+            stagingFrame.name = 'Staging · Generator Stray Fragments';
+            page02.appendChild(stagingFrame);
+            stagingFrame.resizeWithoutConstraints(1280, 200);
+            stagingFrame.x = safeDocsX;
+            stagingFrame.y = bottomY + 160;
+            stagingFrame.fills = [];
+            stagingFrame.strokes = [{ type: 'SOLID', color: { r: 0.8, g: 0.85, b: 0.9 } }];
+            stagingFrame.strokeWeight = 1;
+        }
+        for (const stray of strayNodesAtZero) {
+            const oldPos = { x: stray.x, y: stray.y };
+            stagingFrame.appendChild(stray);
+            movedNodes.push({
+                id: stray.id,
+                name: stray.name,
+                from: oldPos,
+                to: { x: stray.x, y: stray.y },
+                width: stray.width,
+                height: stray.height
+            });
             orphanedContainersInspected.push({
-                id: child.id,
-                name: child.name,
-                actionTaken: 'RETAINED_LOGGED',
-                reason: `Found on page canvas at (${child.x}, ${child.y}). Preserved without deletion per data safety policy (family: ${orphanFamily || 'unknown'}).`
+                id: stray.id,
+                name: stray.name,
+                actionTaken: 'MOVED_TO_STAGING',
+                reason: `Moved from (0, 0) to Staging Frame at (${stagingFrame.x}, ${stagingFrame.y}) to clear overlap with Pilot Icon Review.`
             });
         }
     }
     // Step 6: Post-repair audit
     const auditAfter = auditSinglePageLayout(page02, api);
-    // Step 7: Export overview and section screenshots
+    // Step 7: Export overview and verification screenshots
     const artifacts = [];
     try {
-        // Export Documentation Zone Overview
-        const docNodesToCapture = page02.children.filter(n => (n.getPluginData && (n.getPluginData('airdataManagedDocSection') === 'v1' || n.getPluginData('airdataManagedDocsHeader') === 'v1')) ||
-            n.name.startsWith('DocSection ·') ||
-            n.name.includes('Documentation Header'));
+        // 7a. Full page overview after repair
+        const afterOverviewBytes = await page02.exportAsync({
+            format: 'PNG',
+            constraint: { type: 'SCALE', value: 0.15 }
+        });
+        screenshots.push({
+            filename: 'airdata-page02-full-layout-overview-after.png',
+            pngBase64: figma.base64Encode(afterOverviewBytes)
+        });
+        // 7b. Documentation Zone Header
         if (headerFrame) {
             const headerBytes = await headerFrame.exportAsync({
                 format: 'PNG',
                 constraint: { type: 'SCALE', value: 1.0 }
             });
-            artifacts.push({
-                name: 'docsection-layout-zone-header',
+            screenshots.push({
+                filename: 'docsection-layout-zone-header.png',
+                pngBase64: figma.base64Encode(headerBytes)
+            });
+        }
+        // 7c. Pilot Checkbox frame (to prove it is now clear of Button overlap)
+        const pilotCheckbox = page02.children.find(n => n.id === '4072:1973');
+        if (pilotCheckbox) {
+            const chkBytes = await pilotCheckbox.exportAsync({
                 format: 'PNG',
-                base64: figma.base64Encode(headerBytes),
-                width: headerFrame.width,
-                height: headerFrame.height
+                constraint: { type: 'SCALE', value: 1.0 }
+            });
+            screenshots.push({
+                filename: 'airdata-page02-pilot-checkbox-cleared.png',
+                pngBase64: figma.base64Encode(chkBytes)
+            });
+        }
+        // 7d. Pilot Icon Review frame (to prove left side is clear)
+        const iconReview = page02.children.find(n => n.id === '4038:302');
+        if (iconReview) {
+            const iconBytes = await iconReview.exportAsync({
+                format: 'PNG',
+                constraint: { type: 'SCALE', value: 1.0 }
+            });
+            screenshots.push({
+                filename: 'airdata-page02-left-icon-review-cleared.png',
+                pngBase64: figma.base64Encode(iconBytes)
+            });
+        }
+        // 7e. Repositioned DocSection Button
+        const secButton = page02.children.find(n => n.name === 'DocSection · Button');
+        if (secButton) {
+            const btnBytes = await secButton.exportAsync({
+                format: 'PNG',
+                constraint: { type: 'SCALE', value: 0.5 }
+            });
+            screenshots.push({
+                filename: 'docsection-button-repositioned.png',
+                pngBase64: figma.base64Encode(btnBytes)
             });
         }
     }
@@ -8199,7 +8317,8 @@ async function repairPage02Layout(api) {
         auditBefore,
         auditAfter,
         passed: repairPassed,
-        artifacts
+        artifacts,
+        screenshots
     };
 }
 function auditAllActivePages(api) {
@@ -8261,7 +8380,7 @@ function auditAllActivePages(api) {
         overallStatus: hasErrors ? 'PARTIAL' : (hasCollisions ? 'COLLISIONS_DETECTED' : 'PASS')
     };
 }
-const BUILD_CODE = '20261117.1500-r31-toplevel-matrix-v1';
+const BUILD_CODE = '20261118.1050-r32-datatable-fix-v1';
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {

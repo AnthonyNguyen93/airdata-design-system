@@ -45,7 +45,7 @@ function request(method, reqPath, body = null) {
   });
 }
 
-async function runJob(action, params = {}, timeoutMs = 120000) {
+async function runJob(action, params = {}, timeoutMs = 300000) {
   console.log(`\n--- Posting job: ${action} ---`);
   const postRes = await request('POST', '/api/jobs', { action, params });
   if (postRes.status !== 201 && postRes.status !== 200) {
@@ -142,3 +142,4 @@ main().catch(err => {
   console.error('\n[FATAL ERROR]', err.message || err);
   process.exit(1);
 });
+

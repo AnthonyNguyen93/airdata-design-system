@@ -84,3 +84,4 @@ assert.equal(collisionAfter, null, 'Must have zero collision after moving to saf
 console.log('  -> PASS: Moving to safeDocsX eliminates collision completely.\n');
 
 console.log('ALL LAYOUT AUDIT & REPAIR UNIT TESTS PASSED.');
+

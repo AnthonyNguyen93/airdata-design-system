@@ -387,7 +387,7 @@ function isManagedDocSection(node: SceneNode, family?: string): boolean {
 function getSafeDocumentationX(page: PageNode): number {
   let maxExistingX = 0;
   for (const child of page.children) {
-    if (isManagedDocSection(child) || (child.name && child.name.includes('Documentation Header'))) {
+    if (isManagedDocSection(child) || (child.name && (child.name.includes('Documentation Header') || child.name.startsWith('Staging ·')))) {
       continue;
     }
     let childRight = child.x + child.width;
@@ -1003,7 +1003,7 @@ async function reformatDocSectionMatrix(
 
       const firstCell = existingRows[0].children.find(c => c.name.startsWith('Cell ')) as FrameNode | undefined;
       const existingInsts = findTopLevelInstances(existingGridRows);
-      if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && (fam.family.toLowerCase() !== 'button' || existingInsts.length >= 15)) {
+      if (firstCell && Math.abs(firstCell.width - cardWidth) < 20 && existingInsts.length >= fam.variantCount) {
         return {
           matrixPassed: true,
           height: matrixBlock.height,
@@ -1165,20 +1165,22 @@ async function reformatDocSectionMatrix(
   };
 }
 
-function repositionManagedSections(page02: PageNode) {
+function repositionManagedSections(targetPage: PageNode) {
   const managedFamilyOrder = [
     'Button',
     'Tabs',
     'Pagination',
     'Input (wired)',
     'Checkbox (wired)',
-    'DataTable'
+    'DataTable',
+    'Select',
+    'DatePicker'
   ];
 
-  const safeDocsX = getSafeDocumentationX(page02);
+  const safeDocsX = getSafeDocumentationX(targetPage);
   let currentY = 120;
 
-  const header = page02.children.find(n =>
+  const header = targetPage.children.find(n =>
     (n.getPluginData && n.getPluginData('airdataManagedDocsHeader') === 'v1') ||
     (n.name && n.name.includes('Documentation Header'))
   );
@@ -1189,7 +1191,7 @@ function repositionManagedSections(page02: PageNode) {
   }
 
   for (const famName of managedFamilyOrder) {
-    const sec = page02.children.find(n => isManagedDocSection(n, famName)) as FrameNode | undefined;
+    const sec = targetPage.children.find(n => isManagedDocSection(n, famName)) as FrameNode | undefined;
     if (sec) {
       sec.x = safeDocsX;
       sec.y = currentY;
@@ -1254,6 +1256,27 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
 
   for (const fam of targetFamilies) {
     if (stuckStep) break;
+
+    const targetPage = (api.currentPage && api.currentPage.id === fam.targetPageId)
+      ? api.currentPage
+      : root.children.find(p => p.id === fam.targetPageId);
+
+    if (!targetPage) {
+      stuckStep = `Không tìm thấy trang đích ${fam.targetPageName} (${fam.targetPageId}).`;
+      console.warn(`[Airdata Docs] ${stuckStep}`);
+      break;
+    }
+
+    if (api.currentPage && api.currentPage.id !== fam.targetPageId) {
+      try {
+        api.currentPage = targetPage;
+        await new Promise(r => setTimeout(r, 200));
+      } catch (switchErr) {
+        stuckStep = `Cần thao tác chọn trang ${fam.targetPageName} (${fam.targetPageId}): ${String(switchErr)}`;
+        console.warn(`[Airdata Docs] ${stuckStep}`);
+        break;
+      }
+    }
 
     // --- XỬ LÝ RIÊNG SECTION BUTTON HIỆN CÓ (4176:11126) ---
     if (fam.family === 'Button') {
@@ -1696,7 +1719,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     }
 
     // --- XỬ LÝ TABS & PAGINATION VÀ CÁC FAMILIES KHÁC ---
-    const existingSection = page02.children.find(n => isManagedDocSection(n, fam.family)) as FrameNode | undefined;
+    const existingSection = targetPage.children.find(n => isManagedDocSection(n, fam.family)) as FrameNode | undefined;
     let sectionFrame: FrameNode;
     let wasReused = false;
     let compChildren: ComponentNode[] = [];
@@ -1714,7 +1737,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     } catch (_) {}
 
     if (!masterSetNode && !existingSection) {
-      stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên Page 02.`;
+      stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên trang ${targetPage.name}.`;
       console.warn(`[Airdata Docs] ${stuckStep}`);
       break;
     }
@@ -1722,11 +1745,10 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     if (existingSection) {
       sectionFrame = existingSection;
       wasReused = true;
-      // If Variants Matrix Container is missing (e.g. Tabs 4183:11283 hoặc DataTable 4201:11917), kiểm tra matrix ngoài section trước khi sinh mới
-      const hasMatrix = sectionFrame.children.some(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix'));
-      if (!hasMatrix) {
-        // Kiểm tra xem có matrix container rớt ngoài sectionFrame trên page02 không
-        const orphanMatrix = page02.children.find(c =>
+      let matrixBlock = sectionFrame.children.find(c => c.name === 'Variants Matrix Container' || c.name.includes('Matrix')) as FrameNode | undefined;
+      if (!matrixBlock) {
+        // Kiểm tra xem có matrix container rớt ngoài sectionFrame trên targetPage không
+        const orphanMatrix = targetPage.children.find(c =>
           c !== sectionFrame &&
           c.type === 'FRAME' &&
           (c.name === 'Variants Matrix Container' || (c.name.includes('Matrix') && c.name.toLowerCase().includes(fam.family.toLowerCase())))
@@ -1734,61 +1756,60 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
 
         if (orphanMatrix) {
           sectionFrame.appendChild(orphanMatrix);
+          matrixBlock = orphanMatrix;
         } else if (masterSetNode && compChildren.length > 0) {
-          const matrixContainer = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
-          matrixContainer.counterAxisSizingMode = 'FIXED';
-          matrixContainer.resize(1200, 300);
+          matrixBlock = createDocsAutoLayout('Variants Matrix Container', 'VERTICAL', 16);
+          matrixBlock.counterAxisSizingMode = 'FIXED';
+          matrixBlock.resize(1200, 300);
 
           const matrixHeader = figma.createText();
           await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
           matrixHeader.fontSize = 14;
           matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
-          matrixContainer.appendChild(matrixHeader);
+          matrixBlock.appendChild(matrixHeader);
+          sectionFrame.appendChild(matrixBlock);
+        }
+      }
 
-          const gridRowWrap = createDocsAutoLayout('Grid Rows', 'VERTICAL', 12);
-          gridRowWrap.counterAxisSizingMode = 'FIXED';
-          gridRowWrap.resize(1200, 200);
+      // Đảm bảo đủ các variants thực tế: dùng lại instances đã có, chỉ tạo bổ sung khi thiếu (Mục 2)
+      if (matrixBlock && masterSetNode && compChildren.length > 0) {
+        // 1. Kiểm tra và nhận lại các instances rớt ngoài (như Variant [13] tại (0,0) hoặc trong Staging)
+        const strayVariants = targetPage.children.filter(c =>
+          c !== sectionFrame &&
+          c.type === 'INSTANCE' &&
+          (c.name.includes('Variant [') || c.name.includes(fam.family))
+        ) as InstanceNode[];
 
-          const isTable = fam.family.toLowerCase().includes('table');
-          const colCount = isTable ? 1 : 3;
-          const initialCardWidth = isTable ? 1152 : 373;
-          let currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-          currentRow.counterAxisAlignItems = 'CENTER';
+        const stagingFrame = targetPage.children.find(c => c.name.startsWith('Staging ·')) as FrameNode | undefined;
+        if (stagingFrame) {
+          const stagingStrays = stagingFrame.children.filter(c =>
+            c.type === 'INSTANCE' &&
+            (c.name.includes('Variant [') || c.name.includes(fam.family))
+          ) as InstanceNode[];
+          strayVariants.push(...stagingStrays);
+        }
 
+        for (const stray of strayVariants) {
+          matrixBlock.appendChild(stray);
+        }
+
+        // 2. Thu thập các instances hiện có trong matrix
+        const currentMatrixInsts = findTopLevelInstances(matrixBlock);
+        if (currentMatrixInsts.length < compChildren.length) {
+          // Bổ sung các variants còn thiếu từ compChildren
           for (let i = 0; i < compChildren.length; i++) {
             const comp = compChildren[i];
-            const inst = comp.createInstance();
-            inst.name = `Variant [${i + 1}] · ${comp.name}`;
-
-            const cellCard = createDocsAutoLayout(`Cell ${i + 1}`, 'VERTICAL', 8);
-            cellCard.paddingTop = 12; cellCard.paddingBottom = 12; cellCard.paddingLeft = 14; cellCard.paddingRight = 14;
-            cellCard.fills = [{ type: 'SOLID', color: WHITE }];
-            cellCard.strokes = [{ type: 'SOLID', color: SLATE_200 }];
-            cellCard.strokeWeight = 1; cellCard.cornerRadius = 6;
-            cellCard.counterAxisSizingMode = 'FIXED';
-            try { cellCard.resize(initialCardWidth, 80); } catch (_) {}
-            cellCard.primaryAxisSizingMode = 'AUTO';
-
-            const cellLabel = figma.createText();
-            await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
-            cellLabel.fontSize = 10;
-            cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
-
-            cellCard.appendChild(cellLabel);
-            cellCard.appendChild(inst);
-            currentRow.appendChild(cellCard);
-
-            if ((i + 1) % colCount === 0 || i === compChildren.length - 1) {
-              gridRowWrap.appendChild(currentRow);
-              if (i < compChildren.length - 1) {
-                currentRow = createDocsAutoLayout('Grid Row', 'HORIZONTAL', 16);
-                currentRow.counterAxisAlignItems = 'CENTER';
-              }
+            const compNorm = comp.name.trim().toLowerCase();
+            const exists = currentMatrixInsts.some(inst => {
+              const instNorm = inst.name.replace(/^Variant\s*\[\d+\]\s*[·•-]\s*/, '').trim().toLowerCase();
+              return instNorm === compNorm;
+            });
+            if (!exists) {
+              const inst = comp.createInstance();
+              inst.name = `Variant [${i + 1}] · ${comp.name}`;
+              matrixBlock.appendChild(inst);
             }
           }
-
-          matrixContainer.appendChild(gridRowWrap);
-          sectionFrame.appendChild(matrixContainer);
         }
       }
     } else {
@@ -1797,8 +1818,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       sectionFrame.name = `DocSection · ${fam.family}`;
       sectionFrame.setPluginData(PLUGIN_DATA_KEY_MANAGED, PLUGIN_DATA_VERSION);
       sectionFrame.setPluginData(PLUGIN_DATA_KEY_FAMILY, fam.family);
-      page02.appendChild(sectionFrame);
-      const safeDocsX = getSafeDocumentationX(page02);
+      targetPage.appendChild(sectionFrame);
+      const safeDocsX = getSafeDocumentationX(targetPage);
       sectionFrame.x = safeDocsX;
       sectionFrame.y = maxY;
       maxY += 800;
@@ -2109,8 +2130,9 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     const matrixInstancesDetail: NonNullable<StateDocFamilyResult['matrixInstancesDetail']> = [];
     let matrixVerifiedCount = 0;
     let matrixUnknownCount = 0;
+    let matrixInstances: InstanceNode[] = [];
     if (matrixBlock) {
-      const matrixInstances = findTopLevelInstances(matrixBlock);
+      matrixInstances = findTopLevelInstances(matrixBlock);
       for (let i = 0; i < matrixInstances.length; i++) {
         const inst = matrixInstances[i];
         let linkageStatus: 'VERIFIED' | 'UNKNOWN' | 'MISMATCH' = 'UNKNOWN';
@@ -2211,7 +2233,7 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
 
     // 3. Tối ưu bố cục Matrix Container & Kiểm tra link Catalog -> DocSection
     const matrixFormatRes = await reformatDocSectionMatrix(api, sectionFrame, fam);
-    repositionManagedSections(page02);
+    repositionManagedSections(targetPage);
     const catLinkRes = await verifyAndLinkCatalogCard(api, fam.family, sectionFrame.id);
 
     // 4. Xuất ảnh tuần tự ở scale 1.0 (Tách biệt khỏi linkage: cho phép xuất ảnh chỉ đọc khi linkage UNKNOWN)
