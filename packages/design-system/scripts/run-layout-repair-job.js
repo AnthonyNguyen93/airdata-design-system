@@ -14,6 +14,8 @@ const SESSION_FILE = path.join(ROOT_DIR, 'figma/.bridge-session.json');
 const session = JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8'));
 const token = session.token;
 const auditOnly = process.argv.includes('--audit-only');
+const pageArgIdx = process.argv.indexOf('--page');
+const targetPageArg = pageArgIdx !== -1 ? process.argv[pageArgIdx + 1] : undefined;
 
 function request(method, reqPath, body = null) {
   return new Promise((resolve, reject) => {
@@ -90,9 +92,10 @@ async function main() {
   console.log(`Plugin Build: ${checkStatusResult.codeBuild}`);
   console.log(`Current Page: ${checkStatusResult.currentPage} (ID: ${checkStatusResult.currentPageId || 'unknown'})`);
 
-  // Step 2: Audit Page 02 Layout
-  console.log('\n=== Step 2: AUDIT_PAGE_LAYOUT (Page 02: 4034:84) ===');
-  const auditReport = await runJob('AUDIT_PAGE_LAYOUT', { targetPageId: '4034:84' });
+  // Step 2: Audit Page Layout
+  const pageIdToAudit = targetPageArg || (checkStatusResult.currentPage?.includes('03') ? '4103:3162' : '4034:84');
+  console.log(`\n=== Step 2: AUDIT_PAGE_LAYOUT (Page: ${pageIdToAudit}) ===`);
+  const auditReport = await runJob('AUDIT_PAGE_LAYOUT', { targetPageId: pageIdToAudit });
   console.log(`Total page nodes: ${auditReport.totalPageNodes}`);
   console.log(`Existing library envelope: X[${auditReport.existingLibraryEnvelope?.minX} -> ${auditReport.existingLibraryEnvelope?.maxX}], Y[${auditReport.existingLibraryEnvelope?.minY} -> ${auditReport.existingLibraryEnvelope?.maxY}]`);
   console.log(`Computed Safe Docs X: ${auditReport.safeDocsX}`);

@@ -1246,13 +1246,8 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
   const screenshots: StateDocResult['screenshots'] = [];
   let stuckStep: string | undefined = undefined;
 
-  // Tính toán toạ độ Y an toàn: xét TOÀN BỘ các frame trên page02 có x >= 5000 (Item 1)
+  // Tính toán toạ độ Y ban đầu
   let maxY = 120;
-  for (const child of page02.children) {
-    if (child.x >= 5000) {
-      maxY = Math.max(maxY, child.y + child.height + 80);
-    }
-  }
 
   for (const fam of targetFamilies) {
     if (stuckStep) break;
@@ -1265,6 +1260,25 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
       stuckStep = `Không tìm thấy trang đích ${fam.targetPageName} (${fam.targetPageId}).`;
       console.warn(`[Airdata Docs] ${stuckStep}`);
       break;
+    }
+
+    // Đảm bảo targetPage được nạp nếu cần (dynamic-page mode)
+    if (typeof (targetPage as any).loadAsync === 'function' && !(targetPage as any).isLoaded) {
+      try { await (targetPage as any).loadAsync(); } catch (_) {}
+    }
+
+    // Tính toán toạ độ Y an toàn trên targetPage (x >= safeDocsX - 200) để tránh đè lên các section trước
+    const safeDocsX = getSafeDocumentationX(targetPage);
+    let targetPageMaxY = 120;
+    if (targetPage.children) {
+      for (const child of targetPage.children) {
+        if (child.x >= safeDocsX - 200) {
+          targetPageMaxY = Math.max(targetPageMaxY, child.y + child.height + 80);
+        }
+      }
+    }
+    if (maxY < targetPageMaxY) {
+      maxY = targetPageMaxY;
     }
 
     if (api.currentPage && api.currentPage.id !== fam.targetPageId) {
@@ -1728,17 +1742,78 @@ async function buildAirdataStatesDocs(api: PluginAPI, params: {
     let wasReused = false;
     let compChildren: ComponentNode[] = [];
 
-    // Tìm master set an toàn
+    // Tìm master set an toàn (hỗ trợ cross-page trong dynamic-page documentAccess)
     let masterSetNode: ComponentSetNode | null = null;
     try {
-      const p = api.getNodeByIdAsync(fam.masterSetId);
-      const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 3000));
-      const resNode = await Promise.race([p, timeoutP]);
+      let resNode: BaseNode | null = null;
+      // 1. Thử getNodeByIdAsync trước với timeout 5000ms
+      try {
+        const p = api.getNodeByIdAsync(fam.masterSetId);
+        const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 5000));
+        resNode = await Promise.race([p, timeoutP]);
+      } catch (_) {}
+
+      // 2. Nếu chưa tìm thấy và masterSetId thuộc trang khác (như Select 9:103 trên Page 06 0:1), nạp trang đó
+      if (!resNode && root && root.children) {
+        for (const p of root.children) {
+          const isSourcePage = p.id === '0:1' || p.name.includes('Original') || p.id === fam.targetPageId;
+          if (isSourcePage && typeof (p as any).loadAsync === 'function' && !(p as any).isLoaded) {
+            console.log(`[Airdata Docs] Đang nạp trang ${p.name} (${p.id}) để tìm master set ${fam.masterSetId}...`);
+            try { await (p as any).loadAsync(); } catch (_) {}
+          }
+          if ((p as any).isLoaded || p.id === api.currentPage?.id) {
+            try {
+              if (typeof (p as any).findOne === 'function') {
+                const found = (p as any).findOne((n: any) => n.id === fam.masterSetId && n.type === 'COMPONENT_SET');
+                if (found) {
+                  resNode = found;
+                  break;
+                }
+              }
+            } catch (_) {}
+          }
+        }
+
+        // 3. Thử lại getNodeByIdAsync sau khi đã load trang với timeout 10000ms
+        if (!resNode) {
+          try {
+            const p = api.getNodeByIdAsync(fam.masterSetId);
+            const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 10000));
+            resNode = await Promise.race([p, timeoutP]);
+          } catch (_) {}
+        }
+      }
+
+      // 4. Fallback đặc biệt: Nếu vẫn chưa thấy, tìm instance trong Catalog trên Page 01 để lấy master ComponentSet
+      if (!resNode && root && root.children) {
+        const catalogPage = root.children.find(p => p.id === '4085:11742' || p.name.includes('Catalog'));
+        if (catalogPage) {
+          if (typeof (catalogPage as any).loadAsync === 'function' && !(catalogPage as any).isLoaded) {
+            try { await (catalogPage as any).loadAsync(); } catch (_) {}
+          }
+          try {
+            const catalogInst = (catalogPage as any).findOne((n: any) =>
+              n.type === 'INSTANCE' &&
+              (n.name?.toLowerCase().includes(fam.family.toLowerCase()) || n.id === '4172:10151')
+            );
+            if (catalogInst && typeof catalogInst.getMainComponentAsync === 'function') {
+              const mainComp = await catalogInst.getMainComponentAsync();
+              if (mainComp && mainComp.parent && mainComp.parent.type === 'COMPONENT_SET') {
+                resNode = mainComp.parent;
+                console.log(`[Airdata Docs] Đã tìm thấy master set ${fam.family} qua Catalog instance:`, resNode.id);
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
       if (resNode && (resNode as BaseNode).type === 'COMPONENT_SET') {
         masterSetNode = resNode as ComponentSetNode;
         compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT') as ComponentNode[];
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn(`[Airdata Docs] Lỗi khi giải quyết master set ${fam.masterSetId}:`, err);
+    }
 
     if (!masterSetNode && !existingSection) {
       stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên trang ${targetPage.name}.`;

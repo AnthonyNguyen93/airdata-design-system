@@ -1,0 +1,27 @@
+{
+  "family": "DatePicker",
+  "sectionId": "4213:15259",
+  "dimensions": {
+    "width": 1280,
+    "height": 1084
+  },
+  "nodeCount": 1182,
+  "directChildrenCount": 6,
+  "directChildrenNames": [
+    "Header Block",
+    "Usage Guide Box",
+    "Properties Box",
+    "Missing States Callout",
+    "Default Specimen Showcase",
+    "Variants Matrix Container"
+  ],
+  "structurePassed": true,
+  "containers": {
+    "headerBlock": true,
+    "usageGuide": true,
+    "propertiesBox": true,
+    "missingStates": true,
+    "specimenBlock": true,
+    "matrixBlock": true
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "family": "DatePicker",
+  "sectionId": "4213:15259",
+  "masterSetId": "4103:5307",
+  "defaultSpecimenDetail": {
+    "instanceId": "4214:15285",
+    "instanceName": "Specimen · DatePicker (Default)",
+    "mainComponentId": "4103:4187",
+    "mainComponentName": "Mode=single, State=default, Open=false",
+    "isLinked": true,
+    "resolveTimeMs": 1
+  },
+  "matrixInstancesCount": 12,
+  "nestedInstancesCount": 408,
+  "uniqueMainCompIdsCount": 12,
+  "uniqueMainCompIds": [
+    "4103:4187",
+    "4103:4192",
+    "4103:4318",
+    "4103:4324",
+    "4103:4451",
+    "4103:4456",
+    "4103:4582",
+    "4103:4587",
+    "4103:4823",
+    "4103:4829",
+    "4103:5066",
+    "4103:5071"
+  ],
+  "matrixVerifiedCount": 12,
+  "matrixUnknownCount": 0,
+  "linkageFailedFast": false,
+  "variantsCoveragePassed": true,
+  "linkagePassed": true,
+  "matrixInstancesDetail": [
+    {
+      "instanceId": "4214:15294",
+      "instanceName": "Variant [1] · Mode=single, State=default, Open=false",
+      "mainComponentId": "4103:4187",
+      "mainComponentName": "Mode=single, State=default, Open=false",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15301",
+      "instanceName": "Variant [2] · Mode=single, State=default, Open=true",
+      "mainComponentId": "4103:4192",
+      "mainComponentName": "Mode=single, State=default, Open=true",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15429",
+      "instanceName": "Variant [3] · Mode=single, State=error, Open=false",
+      "mainComponentId": "4103:4318",
+      "mainComponentName": "Mode=single, State=error, Open=false",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15438",
+      "instanceName": "Variant [4] · Mode=single, State=error, Open=true",
+      "mainComponentId": "4103:4324",
+      "mainComponentName": "Mode=single, State=error, Open=true",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15567",
+      "instanceName": "Variant [5] · Mode=single, State=disabled, Open=false",
+      "mainComponentId": "4103:4451",
+      "mainComponentName": "Mode=single, State=disabled, Open=false",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15574",
+      "instanceName": "Variant [6] · Mode=single, State=disabled, Open=true",
+      "mainComponentId": "4103:4456",
+      "mainComponentName": "Mode=single, State=disabled, Open=true",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15703",
+      "instanceName": "Variant [7] · Mode=range, State=default, Open=false",
+      "mainComponentId": "4103:4582",
+      "mainComponentName": "Mode=range, State=default, Open=false",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15710",
+      "instanceName": "Variant [8] · Mode=range, State=default, Open=true",
+      "mainComponentId": "4103:4587",
+      "mainComponentName": "Mode=range, State=default, Open=true",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15948",
+      "instanceName": "Variant [9] · Mode=range, State=error, Open=false",
+      "mainComponentId": "4103:4823",
+      "mainComponentName": "Mode=range, State=error, Open=false",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:15957",
+      "instanceName": "Variant [10] · Mode=range, State=error, Open=true",
+      "mainComponentId": "4103:4829",
+      "mainComponentName": "Mode=range, State=error, Open=true",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:16196",
+      "instanceName": "Variant [11] · Mode=range, State=disabled, Open=false",
+      "mainComponentId": "4103:5066",
+      "mainComponentName": "Mode=range, State=disabled, Open=false",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4214:16203",
+      "instanceName": "Variant [12] · Mode=range, State=disabled, Open=true",
+      "mainComponentId": "4103:5071",
+      "mainComponentName": "Mode=range, State=disabled, Open=true",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    }
+  ]
+}

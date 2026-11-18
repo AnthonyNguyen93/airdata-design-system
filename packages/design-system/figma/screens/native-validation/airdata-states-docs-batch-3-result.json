@@ -4,15 +4,16 @@
   "codeBuild": "20261118.1050-r32-datatable-fix-v1",
   "passed": true,
   "status": "COMPLETED",
-  "timestamp": "2026-11-18T04:38:43.717Z",
+  "timestamp": "2026-11-18T06:56:47.339Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "docName": "Airdata DS — 06B.2C Spike Test",
   "requestedBatch": 3,
-  "completedFamiliesCount": 1,
+  "completedFamiliesCount": 2,
   "totalTargetFamilies": 8,
   "batchFamiliesCount": 1,
   "completedFamilies": [
-    "DataTable"
+    "DataTable",
+    "DatePicker"
   ],
   "pendingFamilies": [
     "Button",
@@ -233,6 +234,160 @@
         "4045:2144",
         "4045:2179",
         "4045:2214"
+      ]
+    },
+    {
+      "family": "DatePicker",
+      "sectionId": "4213:15259",
+      "targetPageId": "4103:3162",
+      "targetPageName": "03 · Components Data & Forms (Airdata / States & DatePicker)",
+      "masterSetId": "4103:5307",
+      "expectedVariantsCount": 12,
+      "actualVariantsCount": 12,
+      "matrixInstancesCount": 12,
+      "matrixInstancesVerified": 12,
+      "defaultInstanceVerified": true,
+      "verifiedLinkage": true,
+      "catalogCardLinked": "UNKNOWN",
+      "catalogCardId": "4172:10065",
+      "catalogLinkDetails": "Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)",
+      "matrixDimensions": {
+        "width": 1200,
+        "height": 3341
+      },
+      "hasValidScreenshot": true,
+      "screenshotsCount": 9,
+      "dimensions": {
+        "width": 1280,
+        "height": 4125
+      },
+      "nodeCount": 1184,
+      "screenshotFilename": "docsection-datepicker-header.png",
+      "wasReused": false,
+      "structurePassed": true,
+      "variantsCoveragePassed": true,
+      "linkagePassed": true,
+      "imagesPassed": true,
+      "status": "COMPLETED",
+      "defaultSpecimenDetail": {
+        "instanceId": "4214:15285",
+        "instanceName": "Specimen · DatePicker (Default)",
+        "mainComponentId": "4103:4187",
+        "mainComponentName": "Mode=single, State=default, Open=false",
+        "isLinked": true,
+        "resolveTimeMs": 1
+      },
+      "matrixInstancesDetail": [
+        {
+          "instanceId": "4214:15294",
+          "instanceName": "Variant [1] · Mode=single, State=default, Open=false",
+          "mainComponentId": "4103:4187",
+          "mainComponentName": "Mode=single, State=default, Open=false",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15301",
+          "instanceName": "Variant [2] · Mode=single, State=default, Open=true",
+          "mainComponentId": "4103:4192",
+          "mainComponentName": "Mode=single, State=default, Open=true",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15429",
+          "instanceName": "Variant [3] · Mode=single, State=error, Open=false",
+          "mainComponentId": "4103:4318",
+          "mainComponentName": "Mode=single, State=error, Open=false",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15438",
+          "instanceName": "Variant [4] · Mode=single, State=error, Open=true",
+          "mainComponentId": "4103:4324",
+          "mainComponentName": "Mode=single, State=error, Open=true",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15567",
+          "instanceName": "Variant [5] · Mode=single, State=disabled, Open=false",
+          "mainComponentId": "4103:4451",
+          "mainComponentName": "Mode=single, State=disabled, Open=false",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15574",
+          "instanceName": "Variant [6] · Mode=single, State=disabled, Open=true",
+          "mainComponentId": "4103:4456",
+          "mainComponentName": "Mode=single, State=disabled, Open=true",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15703",
+          "instanceName": "Variant [7] · Mode=range, State=default, Open=false",
+          "mainComponentId": "4103:4582",
+          "mainComponentName": "Mode=range, State=default, Open=false",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15710",
+          "instanceName": "Variant [8] · Mode=range, State=default, Open=true",
+          "mainComponentId": "4103:4587",
+          "mainComponentName": "Mode=range, State=default, Open=true",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15948",
+          "instanceName": "Variant [9] · Mode=range, State=error, Open=false",
+          "mainComponentId": "4103:4823",
+          "mainComponentName": "Mode=range, State=error, Open=false",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:15957",
+          "instanceName": "Variant [10] · Mode=range, State=error, Open=true",
+          "mainComponentId": "4103:4829",
+          "mainComponentName": "Mode=range, State=error, Open=true",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:16196",
+          "instanceName": "Variant [11] · Mode=range, State=disabled, Open=false",
+          "mainComponentId": "4103:5066",
+          "mainComponentName": "Mode=range, State=disabled, Open=false",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4214:16203",
+          "instanceName": "Variant [12] · Mode=range, State=disabled, Open=true",
+          "mainComponentId": "4103:5071",
+          "mainComponentName": "Mode=range, State=disabled, Open=true",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        }
+      ],
+      "uniqueMainCompIds": [
+        "4103:4187",
+        "4103:4192",
+        "4103:4318",
+        "4103:4324",
+        "4103:4451",
+        "4103:4456",
+        "4103:4582",
+        "4103:4587",
+        "4103:4823",
+        "4103:4829",
+        "4103:5066",
+        "4103:5071"
       ]
     }
   ],

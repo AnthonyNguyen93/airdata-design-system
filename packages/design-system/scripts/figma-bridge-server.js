@@ -26,7 +26,7 @@ const ALLOWED_ACTIONS = [
   'REPAIR_PAGE_LAYOUT',
   'AUDIT_ALL_ACTIVE_PAGES_LAYOUT'
 ];
-const BUILD_BADGE = '20261118.1050-r32-datatable-fix-v1';
+const BUILD_BADGE = '20261118.1405-r33-select-cross-page-v1';
 
 // Ensure cryptographically secure random session token
 function getOrCreateSessionToken(forceRotate = false) {

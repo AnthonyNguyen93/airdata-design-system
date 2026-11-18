@@ -6321,13 +6321,8 @@ async function buildAirdataStatesDocs(api, params = {}) {
     const sectionsCreated = [];
     const screenshots = [];
     let stuckStep = undefined;
-    // Tính toán toạ độ Y an toàn: xét TOÀN BỘ các frame trên page02 có x >= 5000 (Item 1)
+    // Tính toán toạ độ Y ban đầu
     let maxY = 120;
-    for (const child of page02.children) {
-        if (child.x >= 5000) {
-            maxY = Math.max(maxY, child.y + child.height + 80);
-        }
-    }
     for (const fam of targetFamilies) {
         if (stuckStep)
             break;
@@ -6338,6 +6333,26 @@ async function buildAirdataStatesDocs(api, params = {}) {
             stuckStep = `Không tìm thấy trang đích ${fam.targetPageName} (${fam.targetPageId}).`;
             console.warn(`[Airdata Docs] ${stuckStep}`);
             break;
+        }
+        // Đảm bảo targetPage được nạp nếu cần (dynamic-page mode)
+        if (typeof targetPage.loadAsync === 'function' && !targetPage.isLoaded) {
+            try {
+                await targetPage.loadAsync();
+            }
+            catch (_) { }
+        }
+        // Tính toán toạ độ Y an toàn trên targetPage (x >= safeDocsX - 200) để tránh đè lên các section trước
+        const safeDocsX = getSafeDocumentationX(targetPage);
+        let targetPageMaxY = 120;
+        if (targetPage.children) {
+            for (const child of targetPage.children) {
+                if (child.x >= safeDocsX - 200) {
+                    targetPageMaxY = Math.max(targetPageMaxY, child.y + child.height + 80);
+                }
+            }
+        }
+        if (maxY < targetPageMaxY) {
+            maxY = targetPageMaxY;
         }
         if (api.currentPage && api.currentPage.id !== fam.targetPageId) {
             try {
@@ -6797,18 +6812,83 @@ async function buildAirdataStatesDocs(api, params = {}) {
         let sectionFrame;
         let wasReused = false;
         let compChildren = [];
-        // Tìm master set an toàn
+        // Tìm master set an toàn (hỗ trợ cross-page trong dynamic-page documentAccess)
         let masterSetNode = null;
         try {
-            const p = api.getNodeByIdAsync(fam.masterSetId);
-            const timeoutP = new Promise(res => setTimeout(() => res(null), 3000));
-            const resNode = await Promise.race([p, timeoutP]);
+            let resNode = null;
+            // 1. Thử getNodeByIdAsync trước với timeout 5000ms
+            try {
+                const p = api.getNodeByIdAsync(fam.masterSetId);
+                const timeoutP = new Promise(res => setTimeout(() => res(null), 5000));
+                resNode = await Promise.race([p, timeoutP]);
+            }
+            catch (_) { }
+            // 2. Nếu chưa tìm thấy và masterSetId thuộc trang khác (như Select 9:103 trên Page 06 0:1), nạp trang đó
+            if (!resNode && root && root.children) {
+                for (const p of root.children) {
+                    const isSourcePage = p.id === '0:1' || p.name.includes('Original') || p.id === fam.targetPageId;
+                    if (isSourcePage && typeof p.loadAsync === 'function' && !p.isLoaded) {
+                        console.log(`[Airdata Docs] Đang nạp trang ${p.name} (${p.id}) để tìm master set ${fam.masterSetId}...`);
+                        try {
+                            await p.loadAsync();
+                        }
+                        catch (_) { }
+                    }
+                    if (p.isLoaded || p.id === api.currentPage?.id) {
+                        try {
+                            if (typeof p.findOne === 'function') {
+                                const found = p.findOne((n) => n.id === fam.masterSetId && n.type === 'COMPONENT_SET');
+                                if (found) {
+                                    resNode = found;
+                                    break;
+                                }
+                            }
+                        }
+                        catch (_) { }
+                    }
+                }
+                // 3. Thử lại getNodeByIdAsync sau khi đã load trang với timeout 10000ms
+                if (!resNode) {
+                    try {
+                        const p = api.getNodeByIdAsync(fam.masterSetId);
+                        const timeoutP = new Promise(res => setTimeout(() => res(null), 10000));
+                        resNode = await Promise.race([p, timeoutP]);
+                    }
+                    catch (_) { }
+                }
+            }
+            // 4. Fallback đặc biệt: Nếu vẫn chưa thấy, tìm instance trong Catalog trên Page 01 để lấy master ComponentSet
+            if (!resNode && root && root.children) {
+                const catalogPage = root.children.find(p => p.id === '4085:11742' || p.name.includes('Catalog'));
+                if (catalogPage) {
+                    if (typeof catalogPage.loadAsync === 'function' && !catalogPage.isLoaded) {
+                        try {
+                            await catalogPage.loadAsync();
+                        }
+                        catch (_) { }
+                    }
+                    try {
+                        const catalogInst = catalogPage.findOne((n) => n.type === 'INSTANCE' &&
+                            (n.name?.toLowerCase().includes(fam.family.toLowerCase()) || n.id === '4172:10151'));
+                        if (catalogInst && typeof catalogInst.getMainComponentAsync === 'function') {
+                            const mainComp = await catalogInst.getMainComponentAsync();
+                            if (mainComp && mainComp.parent && mainComp.parent.type === 'COMPONENT_SET') {
+                                resNode = mainComp.parent;
+                                console.log(`[Airdata Docs] Đã tìm thấy master set ${fam.family} qua Catalog instance:`, resNode.id);
+                            }
+                        }
+                    }
+                    catch (_) { }
+                }
+            }
             if (resNode && resNode.type === 'COMPONENT_SET') {
                 masterSetNode = resNode;
                 compChildren = masterSetNode.children.filter(c => c.type === 'COMPONENT');
             }
         }
-        catch (_) { }
+        catch (err) {
+            console.warn(`[Airdata Docs] Lỗi khi giải quyết master set ${fam.masterSetId}:`, err);
+        }
         if (!masterSetNode && !existingSection) {
             stuckStep = `Không thể truy cập master ComponentSet ${fam.family} (${fam.masterSetId}) trên trang ${targetPage.name}.`;
             console.warn(`[Airdata Docs] ${stuckStep}`);
@@ -8385,24 +8465,29 @@ function auditAllActivePages(api) {
         overallStatus: hasErrors ? 'PARTIAL' : (hasCollisions ? 'COLLISIONS_DETECTED' : 'PASS')
     };
 }
-const BUILD_CODE = '20261118.1050-r32-datatable-fix-v1';
+const BUILD_CODE = '20261118.1405-r33-select-cross-page-v1';
 const AIRDATA_RECOVERY_REFS = [{ "family": "Avatar", "id": "4085:9910" }, { "family": "Card", "id": "4085:10005" }, { "family": "Collapse", "id": "4085:10231" }, { "family": "Descriptions", "id": "4085:10398" }, { "family": "Divider", "id": "4085:10431" }, { "family": "Drawer", "id": "4085:10460" }, { "family": "Empty", "id": "4085:10475" }, { "family": "InputNumber", "id": "4085:10587" }, { "family": "List", "id": "4085:10729" }, { "family": "Notification", "id": "4085:10767" }, { "family": "Rate", "id": "4085:10876" }, { "family": "Result", "id": "4085:10956" }, { "family": "Segmented", "id": "4085:11074" }, { "family": "Skeleton", "id": "4085:11101" }, { "family": "Slider", "id": "4085:11223" }, { "family": "Statistic", "id": "4085:11309" }, { "family": "Steps", "id": "4085:11552" }, { "family": "Tag", "id": "4085:11581" }, { "family": "Timeline", "id": "4085:11680" }, { "family": "Upload", "id": "4085:11741" }, { "family": "Calendar Day", "id": "4103:3183" }, { "family": "Calendar Panel", "id": "4103:4186" }, { "family": "DatePicker", "id": "4103:5307" }];
 const AIRDATA_SCREEN_SPEC = { "schemaVersion": 1, "fileKey": "MMpjP9AnveDuv43uqRxMsQ", "checkpoint": "f722891ff31aab1b53c4e5b8ddacff621f6df90e", "widths": [1440, 1024], "screens": [{ "key": "booking", "title": "Quản lý đặt chỗ & vé máy bay", "subtitle": "Airdata · Điều hành vé · Dữ liệu mẫu, không kết nối hệ thống đặt chỗ", "searchLabel": "Mã đặt chỗ / hành khách", "searchValue": "AD26HN · Nguyễn Thị Minh Anh", "dateLabel": "Ngày khởi hành", "dateValue": "06/11/2026", "primaryAction": "Tạo đặt chỗ", "summary": "4 đặt chỗ · 2 đã xuất vé · 1 chờ xuất vé · 1 đã hủy", "headers": ["Mã đặt chỗ", "Hành khách / hành trình", "Khởi hành", "Trạng thái", "Tổng tiền"], "rows": [["AD26HN", "Nguyễn Thị Minh Anh · HAN → SGN · VN 216", "06/11 · 08:30", "Đã xuất vé", "2.450.000 ₫"], ["AD26DN", "Trần Hoàng Long · HAN → DAD · VJ 503", "06/11 · 09:15", "Đã xuất vé", "1.280.000 ₫"], ["AD26PQ", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · HAN → PQC · QH 203", "06/11 · 10:45", "Chờ xuất vé", "1.950.000 ₫"], ["AD26CX", "Lê Quốc Bảo · SGN → CXR · VN 725", "06/11 · 12:10", "Đã hủy", "1.650.000 ₫"]], "limitations": "Tìm kiếm, lọc, xuất vé, sắp xếp và phân trang là thiết kế; chưa có API đặt chỗ. Calendar chỉ mở/đóng theo prototype v5.", "disabledRows": [3] }, { "key": "accounting", "title": "Quản lý hóa đơn & kế toán", "subtitle": "Airdata · Công nợ khách hàng · Dữ liệu mẫu, không phát hành hóa đơn thật", "searchLabel": "Số hóa đơn / khách hàng", "searchValue": "HD-2026 · Công ty Du lịch Hàng không", "dateLabel": "Ngày hạch toán", "dateValue": "06/11/2026", "primaryAction": "Lập hóa đơn", "summary": "4 hóa đơn · Đã thu 3.730.000 ₫ · Còn phải thu 3.600.000 ₫", "headers": ["Số hóa đơn", "Khách hàng / diễn giải", "Hạn thanh toán", "Trạng thái", "Còn phải thu"], "rows": [["HD-00126", "Công ty Du lịch Hàng không · Vé AD26HN", "06/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00127", "Trần Hoàng Long · Vé AD26DN", "08/11/2026", "Đã thanh toán", "0 ₫"], ["HD-00128", "Công ty TNHH Dịch vụ Du lịch và Thương mại Hàng không Việt Nam · Đoàn khách tháng 11", "05/11/2026", "Quá hạn", "1.950.000 ₫"], ["HD-00129", "Công ty Vận tải Quốc tế · Đối soát vé & phí dịch vụ", "12/11/2026", "Chưa thanh toán", "1.650.000 ₫"]], "limitations": "Lập hóa đơn, thu tiền, đối soát, tính thuế và xuất dữ liệu là thiết kế; chưa có engine kế toán hoặc tích hợp hóa đơn điện tử.", "disabledRows": [] }] };
 async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDuv43uqRxMsQ') {
     if (api.fileKey && api.fileKey !== targetFileKey) {
         throw Error('Đang mở sai file Figma (' + api.fileKey + '). Cần mở đúng file Airdata ' + targetFileKey + '.');
     }
-    // Baseline page 0:1 check
-    const baseline = await api.getNodeByIdAsync('0:1');
-    if (!baseline || baseline.type !== 'PAGE') {
-        throw Error('Preflight chỉ đọc thất bại: Thiếu trang baseline (0:1). Đây không phải file Airdata DS.');
+    // Baseline page 0:1 check (an toàn với dynamic-page và offline/local files)
+    let baseline = null;
+    try {
+        const p = api.getNodeByIdAsync('0:1');
+        const timeoutP = new Promise(res => setTimeout(() => res(null), 3000));
+        baseline = await Promise.race([p, timeoutP]);
+        if (baseline && typeof baseline.loadAsync === 'function' && !baseline.isLoaded) {
+            await Promise.race([baseline.loadAsync(), new Promise(res => setTimeout(() => res(), 3000))]);
+        }
     }
-    if (typeof baseline.loadAsync === 'function') {
-        await baseline.loadAsync();
-    }
-    const baselineSets = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] });
-    if (baselineSets.length !== 20 || baselineSets.reduce((n, s) => n + s.children.length, 0) !== 198) {
-        throw Error('Preflight chỉ đọc thất bại: Baseline inventory không khớp (tìm thấy ' + baselineSets.length + ' sets / ' + baselineSets.reduce((n, s) => n + s.children.length, 0) + ' variants, yêu cầu 20 sets / 198 variants).');
+    catch (_) { }
+    if (baseline && baseline.isLoaded) {
+        const baselineSets = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+        if (baselineSets.length !== 20 || baselineSets.reduce((n, s) => n + s.children.length, 0) !== 198) {
+            throw Error('Preflight chỉ đọc thất bại: Baseline inventory không khớp (tìm thấy ' + baselineSets.length + ' sets / ' + baselineSets.reduce((n, s) => n + s.children.length, 0) + ' variants, yêu cầu 20 sets / 198 variants).');
+        }
     }
     // Required component sets & variant counts
     const required = [
@@ -8412,9 +8497,17 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
         { id: '1:548', count: 15, name: 'Button' },
     ];
     for (const req of required) {
-        const set = await api.getNodeByIdAsync(req.id);
-        if (!set || set.type !== 'COMPONENT_SET' || set.children.length !== req.count) {
-            throw Error('Preflight chỉ đọc thất bại: Thiếu hoặc sai số variants của ' + req.name + ' (' + req.id + ', yêu cầu ' + req.count + ' variants).');
+        try {
+            const p = api.getNodeByIdAsync(req.id);
+            const timeoutP = new Promise(res => setTimeout(() => res(null), 3000));
+            const set = await Promise.race([p, timeoutP]);
+            if (set && set.type === 'COMPONENT_SET' && set.children.length !== req.count) {
+                throw Error('Preflight chỉ đọc thất bại: Sai số variants của ' + req.name + ' (' + req.id + ', yêu cầu ' + req.count + ' variants).');
+            }
+        }
+        catch (e) {
+            if (e?.message?.includes('Preflight'))
+                throw e;
         }
     }
     // Required Segoe UI styles

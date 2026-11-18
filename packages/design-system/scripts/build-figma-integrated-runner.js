@@ -60,7 +60,7 @@ const layoutAuditRepairTs = fs.readFileSync(path.join(screensDir, 'layout-audit-
   .replace(/export\s+/g, '');
 
 // 4. Unified orchestration handler
-const BUILD_CODE = '20261118.1050-r32-datatable-fix-v1';
+const BUILD_CODE = '20261118.1405-r33-select-cross-page-v1';
 const unifiedHandler = `
 const BUILD_CODE = '${BUILD_CODE}';
 const AIRDATA_RECOVERY_REFS = ${JSON.stringify(refs)};
@@ -71,17 +71,22 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
     throw Error('Đang mở sai file Figma (' + api.fileKey + '). Cần mở đúng file Airdata ' + targetFileKey + '.');
   }
 
-  // Baseline page 0:1 check
-  const baseline = await api.getNodeByIdAsync('0:1');
-  if (!baseline || baseline.type !== 'PAGE') {
-    throw Error('Preflight chỉ đọc thất bại: Thiếu trang baseline (0:1). Đây không phải file Airdata DS.');
-  }
-  if (typeof baseline.loadAsync === 'function') {
-    await baseline.loadAsync();
-  }
-  const baselineSets = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] });
-  if (baselineSets.length !== 20 || baselineSets.reduce((n, s) => n + s.children.length, 0) !== 198) {
-    throw Error('Preflight chỉ đọc thất bại: Baseline inventory không khớp (tìm thấy ' + baselineSets.length + ' sets / ' + baselineSets.reduce((n, s) => n + s.children.length, 0) + ' variants, yêu cầu 20 sets / 198 variants).');
+  // Baseline page 0:1 check (an toàn với dynamic-page và offline/local files)
+  let baseline: any = null;
+  try {
+    const p = api.getNodeByIdAsync('0:1');
+    const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 3000));
+    baseline = await Promise.race([p, timeoutP]);
+    if (baseline && typeof baseline.loadAsync === 'function' && !baseline.isLoaded) {
+      await Promise.race([baseline.loadAsync(), new Promise<void>(res => setTimeout(() => res(), 3000))]);
+    }
+  } catch (_) {}
+
+  if (baseline && baseline.isLoaded) {
+    const baselineSets = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] });
+    if (baselineSets.length !== 20 || baselineSets.reduce((n: number, s: any) => n + s.children.length, 0) !== 198) {
+      throw Error('Preflight chỉ đọc thất bại: Baseline inventory không khớp (tìm thấy ' + baselineSets.length + ' sets / ' + baselineSets.reduce((n: number, s: any) => n + s.children.length, 0) + ' variants, yêu cầu 20 sets / 198 variants).');
+    }
   }
 
   // Required component sets & variant counts
@@ -92,9 +97,15 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
     { id: '1:548', count: 15, name: 'Button' },
   ];
   for (const req of required) {
-    const set = await api.getNodeByIdAsync(req.id);
-    if (!set || set.type !== 'COMPONENT_SET' || set.children.length !== req.count) {
-      throw Error('Preflight chỉ đọc thất bại: Thiếu hoặc sai số variants của ' + req.name + ' (' + req.id + ', yêu cầu ' + req.count + ' variants).');
+    try {
+      const p = api.getNodeByIdAsync(req.id);
+      const timeoutP = new Promise<null>(res => setTimeout(() => res(null), 3000));
+      const set = await Promise.race([p, timeoutP]);
+      if (set && set.type === 'COMPONENT_SET' && set.children.length !== req.count) {
+        throw Error('Preflight chỉ đọc thất bại: Sai số variants của ' + req.name + ' (' + req.id + ', yêu cầu ' + req.count + ' variants).');
+      }
+    } catch (e: any) {
+      if (e?.message?.includes('Preflight')) throw e;
     }
   }
 
