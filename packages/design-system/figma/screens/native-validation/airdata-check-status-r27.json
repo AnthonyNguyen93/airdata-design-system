@@ -1,7 +1,7 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794975519612-77c5f813",
+  "jobId": "job-1794976978641-cac419ad",
   "status": "OK",
   "codeBuild": "20261118.1050-r32-datatable-fix-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
@@ -164,7 +164,7 @@
       "x": 8320,
       "y": 7957,
       "width": 1280,
-      "height": 1084,
+      "height": 6485,
       "childrenCount": 6,
       "directChildren": [
         "Header Block",
@@ -174,7 +174,7 @@
         "Default Specimen Showcase",
         "Variants Matrix Container"
       ],
-      "instancesCount": 45,
+      "instancesCount": 471,
       "isManaged": true,
       "managedFamily": "DataTable"
     }
