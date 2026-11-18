@@ -6341,8 +6341,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
         }
         if (api.currentPage && api.currentPage.id !== fam.targetPageId) {
             try {
-                api.currentPage = targetPage;
-                await new Promise(r => setTimeout(r, 200));
+                if (typeof api.setCurrentPageAsync === 'function') {
+                    await api.setCurrentPageAsync(targetPage);
+                }
+                else {
+                    api.currentPage = targetPage;
+                }
+                await new Promise(r => setTimeout(r, 300));
             }
             catch (switchErr) {
                 stuckStep = `Cần thao tác chọn trang ${fam.targetPageName} (${fam.targetPageId}): ${String(switchErr)}`;

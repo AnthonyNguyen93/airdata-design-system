@@ -1,0 +1,32 @@
+{
+  "type": "RESULT",
+  "action": "BUILD_STATES_DOCS",
+  "codeBuild": "20261118.1050-r32-datatable-fix-v1",
+  "passed": false,
+  "status": "FAILED",
+  "timestamp": "2026-11-18T04:38:43.306Z",
+  "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
+  "docName": "Airdata DS — 06B.2C Spike Test",
+  "requestedBatch": 3,
+  "stuckStep": "Cần thao tác chọn trang 03 · Components Data & Forms (Airdata / States & DatePicker) (4103:3162): Error: in set_currentPage: Cannot call with documentAccess: dynamic-page. Use figma.setCurrentPageAsync instead.",
+  "completedFamiliesCount": 0,
+  "totalTargetFamilies": 8,
+  "batchFamiliesCount": 1,
+  "completedFamilies": [],
+  "pendingFamilies": [
+    "Button",
+    "Tabs",
+    "Pagination",
+    "Input (wired)",
+    "Checkbox (wired)",
+    "DataTable",
+    "Select",
+    "DatePicker"
+  ],
+  "partialFamilies": [],
+  "baselinePreservedScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
+  "catalogPaginationHighlighted": false,
+  "sectionsCreated": [],
+  "screenshots": [],
+  "jobId": "job-1794976679921-f5d9dc4f"
+}

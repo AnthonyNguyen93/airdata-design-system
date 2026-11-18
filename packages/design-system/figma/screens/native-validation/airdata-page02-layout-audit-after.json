@@ -1,27 +1,27 @@
 {
   "action": "AUDIT_PAGE_LAYOUT",
-  "status": "COLLISIONS_DETECTED",
+  "status": "PASS",
   "pageId": "4034:84",
   "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-  "timestamp": "2026-11-18T03:39:43.612Z",
-  "totalPageNodes": 32,
+  "timestamp": "2026-11-18T04:35:43.298Z",
+  "totalPageNodes": 31,
   "existingLibraryEnvelope": {
-    "minX": 0,
-    "maxX": 9600,
+    "minX": 80,
+    "maxX": 7929,
     "minY": -400,
-    "maxY": 9113,
-    "width": 9600,
-    "height": 9513
+    "maxY": 3640,
+    "width": 7849,
+    "height": 4040
   },
   "managedDocsEnvelope": {
     "minX": 8320,
     "maxX": 9600,
     "minY": 120,
-    "maxY": 9041,
+    "maxY": 14802,
     "width": 1280,
-    "height": 8921
+    "height": 14682
   },
-  "safeDocsX": 9920,
+  "safeDocsX": 8320,
   "nodes": [
     {
       "id": "4038:101",
@@ -870,58 +870,28 @@
       "x": 8320,
       "y": 7957,
       "width": 1280,
-      "height": 1084,
+      "height": 6485,
       "bounds": {
         "x": 8320,
         "y": 7957,
         "width": 1280,
-        "height": 1084
+        "height": 6485
       },
       "renderBounds": {
         "x": 8320,
         "y": 7957,
         "width": 1280,
-        "height": 1084
+        "height": 6485
       },
       "effectiveBounds": {
         "x": 8320,
         "y": 7957,
         "width": 1280,
-        "height": 1084
+        "height": 6485
       },
       "classification": "MANAGED_DOC_SECTION",
       "isManaged": true,
       "managedFamily": "DataTable",
-      "childrenCount": 6
-    },
-    {
-      "id": "4202:13452",
-      "name": "Variant [13] · State=loading, Density=compact, Selection=none",
-      "type": "INSTANCE",
-      "x": 0,
-      "y": 0,
-      "width": 856,
-      "height": 244,
-      "bounds": {
-        "x": 0,
-        "y": 0,
-        "width": 856,
-        "height": 244
-      },
-      "renderBounds": {
-        "x": 0,
-        "y": 0,
-        "width": 857,
-        "height": 244
-      },
-      "effectiveBounds": {
-        "x": 0,
-        "y": 0,
-        "width": 857,
-        "height": 244
-      },
-      "classification": "OTHER",
-      "isManaged": false,
       "childrenCount": 6
     },
     {
@@ -959,109 +929,38 @@
       "name": "Staging · Generator Stray Fragments",
       "type": "FRAME",
       "x": 8320,
-      "y": 8913,
+      "y": 14602,
       "width": 1280,
       "height": 200,
       "bounds": {
         "x": 8320,
-        "y": 8913,
+        "y": 14602,
         "width": 1280,
         "height": 200
       },
       "renderBounds": {
         "x": 8320,
-        "y": 8913,
+        "y": 14602,
         "width": 1280,
         "height": 200
       },
       "effectiveBounds": {
         "x": 8320,
-        "y": 8913,
+        "y": 14602,
         "width": 1280,
         "height": 200
       },
-      "classification": "OTHER",
-      "isManaged": false,
+      "classification": "MANAGED_DOC_SECTION",
+      "isManaged": true,
       "childrenCount": 9
     }
   ],
-  "collisions": [
-    {
-      "nodeA": {
-        "id": "4038:302",
-        "name": "Pilot / Icon Review",
-        "type": "FRAME",
-        "classification": "PILOT_REVIEW_FRAME",
-        "bounds": {
-          "x": 80,
-          "y": 80,
-          "width": 880,
-          "height": 816
-        }
-      },
-      "nodeB": {
-        "id": "4202:13452",
-        "name": "Variant [13] · State=loading, Density=compact, Selection=none",
-        "type": "INSTANCE",
-        "classification": "OTHER",
-        "bounds": {
-          "x": 0,
-          "y": 0,
-          "width": 857,
-          "height": 244
-        }
-      },
-      "collisionType": "EXISTING_VS_EXISTING",
-      "severity": "PRE_EXISTING_AUDIT_NOTE",
-      "intersection": {
-        "x": 80,
-        "y": 80,
-        "width": 777,
-        "height": 164,
-        "area": 127428
-      }
-    },
-    {
-      "nodeA": {
-        "id": "4201:11917",
-        "name": "DocSection · DataTable",
-        "type": "FRAME",
-        "classification": "MANAGED_DOC_SECTION",
-        "bounds": {
-          "x": 8320,
-          "y": 7957,
-          "width": 1280,
-          "height": 1084
-        }
-      },
-      "nodeB": {
-        "id": "4206:13552",
-        "name": "Staging · Generator Stray Fragments",
-        "type": "FRAME",
-        "classification": "OTHER",
-        "bounds": {
-          "x": 8320,
-          "y": 8913,
-          "width": 1280,
-          "height": 200
-        }
-      },
-      "collisionType": "MANAGED_VS_EXISTING",
-      "severity": "CONFIRMED_ERROR",
-      "intersection": {
-        "x": 8320,
-        "y": 8913,
-        "width": 1280,
-        "height": 128,
-        "area": 163840
-      }
-    }
-  ],
+  "collisions": [],
   "collisionsCount": {
-    "total": 2,
-    "managedVsExisting": 1,
+    "total": 0,
+    "managedVsExisting": 0,
     "managedVsManaged": 0,
-    "existingVsExisting": 1
+    "existingVsExisting": 0
   },
-  "passed": false
+  "passed": true
 }

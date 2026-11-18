@@ -1,9 +1,9 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794973547674-6a7730f7",
+  "jobId": "job-1794976306756-7e4e040b",
   "status": "OK",
-  "codeBuild": "20261117.1500-r31-toplevel-matrix-v1",
+  "codeBuild": "20261118.1050-r32-datatable-fix-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
   "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
   "fileKey": null,
@@ -164,7 +164,7 @@
       "x": 8320,
       "y": 7957,
       "width": 1280,
-      "height": 1084,
+      "height": 6485,
       "childrenCount": 6,
       "directChildren": [
         "Header Block",
@@ -174,7 +174,7 @@
         "Default Specimen Showcase",
         "Variants Matrix Container"
       ],
-      "instancesCount": 45,
+      "instancesCount": 471,
       "isManaged": true,
       "managedFamily": "DataTable"
     }

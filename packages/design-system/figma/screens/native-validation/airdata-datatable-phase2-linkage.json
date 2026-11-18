@@ -1,0 +1,187 @@
+{
+  "family": "DataTable",
+  "sectionId": "4201:11917",
+  "masterSetId": "4045:2249",
+  "defaultSpecimenDetail": {
+    "instanceId": "4202:11943",
+    "instanceName": "Specimen · DataTable (Default)",
+    "mainComponentId": "4045:967",
+    "mainComponentName": "State=populated, Density=comfortable, Selection=none",
+    "isLinked": true,
+    "resolveTimeMs": 1
+  },
+  "matrixInstancesCount": 18,
+  "nestedInstancesCount": 408,
+  "uniqueMainCompIdsCount": 18,
+  "uniqueMainCompIds": [
+    "4045:1895",
+    "4045:967",
+    "4045:1072",
+    "4045:1163",
+    "4045:1254",
+    "4045:1337",
+    "4045:1420",
+    "4045:1503",
+    "4045:1538",
+    "4045:1573",
+    "4045:1608",
+    "4045:1713",
+    "4045:1804",
+    "4045:1978",
+    "4045:2061",
+    "4045:2144",
+    "4045:2179",
+    "4045:2214"
+  ],
+  "matrixVerifiedCount": 18,
+  "matrixUnknownCount": 0,
+  "linkageFailedFast": false,
+  "variantsCoveragePassed": true,
+  "linkagePassed": true,
+  "matrixInstancesDetail": [
+    {
+      "instanceId": "4202:13452",
+      "instanceName": "Variant [13] · State=loading, Density=compact, Selection=none",
+      "mainComponentId": "4045:1895",
+      "mainComponentName": "State=loading, Density=compact, Selection=none",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:13553",
+      "instanceName": "Variant [1] · State=populated, Density=comfortable, Selection=none",
+      "mainComponentId": "4045:967",
+      "mainComponentName": "State=populated, Density=comfortable, Selection=none",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:13704",
+      "instanceName": "Variant [2] · State=populated, Density=comfortable, Selection=mixed",
+      "mainComponentId": "4045:1072",
+      "mainComponentName": "State=populated, Density=comfortable, Selection=mixed",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:13855",
+      "instanceName": "Variant [3] · State=populated, Density=comfortable, Selection=all",
+      "mainComponentId": "4045:1163",
+      "mainComponentName": "State=populated, Density=comfortable, Selection=all",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 1
+    },
+    {
+      "instanceId": "4209:14006",
+      "instanceName": "Variant [4] · State=loading, Density=comfortable, Selection=none",
+      "mainComponentId": "4045:1254",
+      "mainComponentName": "State=loading, Density=comfortable, Selection=none",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14101",
+      "instanceName": "Variant [5] · State=loading, Density=comfortable, Selection=mixed",
+      "mainComponentId": "4045:1337",
+      "mainComponentName": "State=loading, Density=comfortable, Selection=mixed",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14196",
+      "instanceName": "Variant [6] · State=loading, Density=comfortable, Selection=all",
+      "mainComponentId": "4045:1420",
+      "mainComponentName": "State=loading, Density=comfortable, Selection=all",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14291",
+      "instanceName": "Variant [7] · State=empty, Density=comfortable, Selection=none",
+      "mainComponentId": "4045:1503",
+      "mainComponentName": "State=empty, Density=comfortable, Selection=none",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14336",
+      "instanceName": "Variant [8] · State=empty, Density=comfortable, Selection=mixed",
+      "mainComponentId": "4045:1538",
+      "mainComponentName": "State=empty, Density=comfortable, Selection=mixed",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14381",
+      "instanceName": "Variant [9] · State=empty, Density=comfortable, Selection=all",
+      "mainComponentId": "4045:1573",
+      "mainComponentName": "State=empty, Density=comfortable, Selection=all",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14426",
+      "instanceName": "Variant [10] · State=populated, Density=compact, Selection=none",
+      "mainComponentId": "4045:1608",
+      "mainComponentName": "State=populated, Density=compact, Selection=none",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 1
+    },
+    {
+      "instanceId": "4209:14577",
+      "instanceName": "Variant [11] · State=populated, Density=compact, Selection=mixed",
+      "mainComponentId": "4045:1713",
+      "mainComponentName": "State=populated, Density=compact, Selection=mixed",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14728",
+      "instanceName": "Variant [12] · State=populated, Density=compact, Selection=all",
+      "mainComponentId": "4045:1804",
+      "mainComponentName": "State=populated, Density=compact, Selection=all",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14879",
+      "instanceName": "Variant [14] · State=loading, Density=compact, Selection=mixed",
+      "mainComponentId": "4045:1978",
+      "mainComponentName": "State=loading, Density=compact, Selection=mixed",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:14974",
+      "instanceName": "Variant [15] · State=loading, Density=compact, Selection=all",
+      "mainComponentId": "4045:2061",
+      "mainComponentName": "State=loading, Density=compact, Selection=all",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:15069",
+      "instanceName": "Variant [16] · State=empty, Density=compact, Selection=none",
+      "mainComponentId": "4045:2144",
+      "mainComponentName": "State=empty, Density=compact, Selection=none",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:15114",
+      "instanceName": "Variant [17] · State=empty, Density=compact, Selection=mixed",
+      "mainComponentId": "4045:2179",
+      "mainComponentName": "State=empty, Density=compact, Selection=mixed",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    },
+    {
+      "instanceId": "4209:15159",
+      "instanceName": "Variant [18] · State=empty, Density=compact, Selection=all",
+      "mainComponentId": "4045:2214",
+      "mainComponentName": "State=empty, Density=compact, Selection=all",
+      "linkageStatus": "VERIFIED",
+      "resolveTimeMs": 0
+    }
+  ]
+}

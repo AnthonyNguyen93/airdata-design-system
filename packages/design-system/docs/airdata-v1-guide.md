@@ -43,7 +43,7 @@ Luồng làm việc chuẩn của Airdata Design System được thiết kế th
   - DataTable: `4045:2249` (18 variants) tại Page 02 (`4034:84`)
   - Select: `9:103` (8 variants) tại Page 06 (`0:1`)
   - DatePicker: `4103:5307` (12 variants) tại Page 03 (`4103:3162`)
-  - Tabs: `2004:95` (5 variants) tại Page 06 (`0:1`)
+  - Tabs: `2004:100` (5 variants) tại Page 06 (`0:1`) — *Lưu ý: `2004:95` là ID của một variant cụ thể (`Size=md, Orientation=horizontal, ItemState=default`), master ComponentSet là `2004:100`.*
   - Pagination: `2004:121` (7 variants) tại Page 06 (`0:1`)
 
 ### Bước 3: Tra cứu tài liệu States & Variants (DocSections)
@@ -71,16 +71,16 @@ Luồng làm việc chuẩn của Airdata Design System được thiết kế th
 
 ## 2. Bảng theo dõi 8 Families trọng điểm v1
 
-| STT | Family Name | Master Set ID | Target Canvas Page | Variant Count | Trạng thái v1 | Link React Source | Tham chiếu Screen Frame (Page 05) |
+| STT | Family Name | Master Set ID | Target Canvas Page | Variant Count | Trạng thái v1 | Link React Source | Bằng chứng tham chiếu Screen Frame (Page 05: `4131:6706`) |
 |:---:|---|:---:|---|:---:|:---:|---|---|
-| 1 | **Button** | `1:548` | Page 02 (`4034:84`) | 15 | **Verified** | [Button/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Button/index.tsx) | `4131:6707` (Search CTA), `4131:7021` (Continue Booking) |
-| 2 | **Tabs** | `2004:95` | Page 02 (`4034:84`) | 5 | **Verified** | [Tabs/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Tabs/index.tsx) | `4131:6707` (Flight Type: One-way / Round-trip) |
-| 3 | **Pagination** | `2004:121` | Page 02 (`4034:84`) | 7 | **Verified** | [Pagination/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Pagination/index.tsx) | `4131:6707` (Flight Results Table Footer) |
-| 4 | **Input (wired)** | `4075:2462` | Page 02 (`4034:84`) | 16 | **Verified** | [Input/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Input/index.tsx) | `4131:6707` (Origin/Destination), `4131:7021` (Passenger Info) |
-| 5 | **Checkbox (wired)** | `4072:1973` | Page 02 (`4034:84`) | 12 | **Verified** | [Checkbox/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Checkbox/index.tsx) | `4131:6707` (Transit Stops Filter, Airlines Filter) |
-| 6 | **DataTable** | `4045:2249` | Page 02 (`4034:84`) | 18 | **Verified Phase 1** (r32 Fix) | [DataTable/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DataTable/index.tsx) | `4131:6707` (Flight List Table Grid) |
-| 7 | **Select** | `9:103` | Page 03 (`4103:3162`) | 8 | **Pending Batch 3** | [Select/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Select/index.tsx) | `4131:7021` (Title: Mr/Ms/Mrs, Nationality) |
-| 8 | **DatePicker** | `4103:5307` | Page 03 (`4103:3162`) | 12 | **Pending Batch 3** | [DatePicker/index.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DatePicker/index.tsx) | `4131:6707` (Departure Date, Return Date) |
+| 1 | **Button** | `1:548` | Page 02 (`4034:84`) | 15 | **Verified** | [Button/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Button/index.ts) · [Button.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Button/Button.tsx) | Có mặt tại cả 4 frames: `4131:6707`, `4131:7021`, `4131:7335`, `4131:7675` (container `Actions / linked Button` nút Primary & Secondary) |
+| 2 | **Tabs** | `2004:100` | Page 02 (`4034:84`) | 5 | **Verified** | [Tabs/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Tabs/index.ts) · [Tabs.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Tabs/Tabs.tsx) | *Chưa nhúng trong 4 screens mẫu hiện tại* (màn hình dựng theo layout phẳng không chia tab; master set độc lập) |
+| 3 | **Pagination** | `2004:121` | Page 02 (`4034:84`) | 7 | **Verified** | [Pagination/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Pagination/index.ts) · [Pagination.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Pagination/Pagination.tsx) | Có mặt tại cả 4 frames: `4131:6707`, `4131:7021`, `4131:7335`, `4131:7675` (khung `Pagination` tại bottom band của Table) |
+| 4 | **Input (wired)** | `4075:2462` | Page 02 (`4034:84`) | 16 | **Verified** | [Input/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Input/index.ts) · [Input.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Input/Input.tsx) | Có mặt tại cả 4 frames: `4131:6707`, `4131:7021`, `4131:7335`, `4131:7675` (khung `Search / wired Input` tìm kiếm vé & thông tin hành khách) |
+| 5 | **Checkbox (wired)** | `4072:1973` | Page 02 (`4034:84`) | 12 | **Verified** | [Checkbox/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Checkbox/index.ts) · [Checkbox.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Checkbox/Checkbox.tsx) | *Chưa nhúng trực tiếp trong 4 screens mẫu hiện tại* (các bộ lọc transit/airline trong prototype dùng text compact; master set độc lập) |
+| 6 | **DataTable** | `4045:2249` | Page 02 (`4034:84`) | 18 | **Phase 1 Verified** (r32) | [DataTable/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DataTable/index.ts) · [DataTable.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DataTable/DataTable.tsx) | Có mặt tại cả 4 frames: `4131:6707`, `4131:7021`, `4131:7335`, `4131:7675` (khung `Results / populated`, `Results / loading`, `Results / empty`) |
+| 7 | **Select** | `9:103` | Page 03 (`4103:3162`) | 8 | **Pending Batch 3** | [Select/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Select/index.ts) · [Select.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Select/Select.tsx) | *Chưa nhúng trong 4 screens mẫu hiện tại* (chờ hoàn thiện Batch 3 trên Page 03) |
+| 8 | **DatePicker** | `4103:5307` | Page 03 (`4103:3162`) | 12 | **Pending Batch 3** | [DatePicker/index.ts](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DatePicker/index.ts) · [DatePicker.tsx](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DatePicker/DatePicker.tsx) | Có mặt tại cả 4 frames: `4131:6707`, `4131:7021`, `4131:7335`, `4131:7675` (khung `Date / v5 DatePicker` chọn ngày bay `06/11/2026`) |
 
 ---
 
@@ -108,3 +108,4 @@ Tất cả các hình ảnh sau đã được tải, đọc trực tiếp bằng
 2. [airdata-page02-pilot-checkbox-cleared.png](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/screens/native-validation/airdata-page02-pilot-checkbox-cleared.png): Cụm `Pilot / Checkbox (wired)` gốc không còn bị bất kỳ card tài liệu nào đè lên, nhãn checkbox hiển thị sắc nét.
 3. [docsection-layout-zone-header.png](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/screens/native-validation/docsection-layout-zone-header.png): Khung tiêu đề tài liệu nhận diện thương hiệu Airdata (#16610E) tại đầu cột tài liệu.
 4. [docsection-button-repositioned.png](file:///c:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/screens/native-validation/docsection-button-repositioned.png): Toàn bộ 15 mẫu Button hiển thị trong 3 cột, nhãn Card 7 hiển thị chính xác `Variant=secondary, Size=md`, không clipping.
+
