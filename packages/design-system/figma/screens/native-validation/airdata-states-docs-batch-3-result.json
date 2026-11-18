@@ -4,16 +4,17 @@
   "codeBuild": "20261118.1050-r32-datatable-fix-v1",
   "passed": true,
   "status": "COMPLETED",
-  "timestamp": "2026-11-18T06:56:47.339Z",
+  "timestamp": "2026-11-18T07:53:40.524Z",
   "targetFileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "docName": "Airdata DS — 06B.2C Spike Test",
   "requestedBatch": 3,
-  "completedFamiliesCount": 2,
+  "completedFamiliesCount": 3,
   "totalTargetFamilies": 8,
   "batchFamiliesCount": 1,
   "completedFamilies": [
     "DataTable",
-    "DatePicker"
+    "DatePicker",
+    "Select"
   ],
   "pendingFamilies": [
     "Button",
@@ -249,21 +250,21 @@
       "defaultInstanceVerified": true,
       "verifiedLinkage": true,
       "catalogCardLinked": "UNKNOWN",
-      "catalogCardId": "4172:10065",
+      "catalogCardId": "4172:10210",
       "catalogLinkDetails": "Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)",
       "matrixDimensions": {
         "width": 1200,
-        "height": 3341
+        "height": 3503
       },
       "hasValidScreenshot": true,
-      "screenshotsCount": 9,
+      "screenshotsCount": 10,
       "dimensions": {
         "width": 1280,
-        "height": 4125
+        "height": 4287
       },
-      "nodeCount": 1184,
+      "nodeCount": 1185,
       "screenshotFilename": "docsection-datepicker-header.png",
-      "wasReused": false,
+      "wasReused": true,
       "structurePassed": true,
       "variantsCoveragePassed": true,
       "linkagePassed": true,
@@ -388,6 +389,124 @@
         "4103:4829",
         "4103:5066",
         "4103:5071"
+      ]
+    },
+    {
+      "family": "Select",
+      "sectionId": "4218:16504",
+      "targetPageId": "4103:3162",
+      "targetPageName": "03 · Components Data & Forms (Airdata / States & DatePicker)",
+      "masterSetId": "9:103",
+      "expectedVariantsCount": 8,
+      "actualVariantsCount": 8,
+      "matrixInstancesCount": 8,
+      "matrixInstancesVerified": 8,
+      "defaultInstanceVerified": true,
+      "verifiedLinkage": true,
+      "catalogCardLinked": "UNKNOWN",
+      "catalogCardId": "4172:10144",
+      "catalogLinkDetails": "Page 01 không phải currentPage trong phiên hiện tại (ghi nhận UNKNOWN để không làm nghẽn native export queue)",
+      "matrixDimensions": {
+        "width": 1200,
+        "height": 489
+      },
+      "hasValidScreenshot": true,
+      "screenshotsCount": 6,
+      "dimensions": {
+        "width": 1280,
+        "height": 1417
+      },
+      "nodeCount": 118,
+      "screenshotFilename": "docsection-select-header.png",
+      "wasReused": false,
+      "structurePassed": true,
+      "variantsCoveragePassed": true,
+      "linkagePassed": true,
+      "imagesPassed": true,
+      "status": "COMPLETED",
+      "defaultSpecimenDetail": {
+        "instanceId": "4218:16537",
+        "instanceName": "Specimen · Select (Default)",
+        "mainComponentId": "9:47",
+        "mainComponentName": "Size=md, State=default, Validation=default",
+        "isLinked": true,
+        "resolveTimeMs": 1
+      },
+      "matrixInstancesDetail": [
+        {
+          "instanceId": "4218:16548",
+          "instanceName": "Variant [1] · Size=md, State=default, Validation=default",
+          "mainComponentId": "9:47",
+          "mainComponentName": "Size=md, State=default, Validation=default",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16557",
+          "instanceName": "Variant [2] · Size=md, State=hover, Validation=default",
+          "mainComponentId": "9:54",
+          "mainComponentName": "Size=md, State=hover, Validation=default",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16566",
+          "instanceName": "Variant [3] · Size=md, State=focus, Validation=default",
+          "mainComponentId": "9:61",
+          "mainComponentName": "Size=md, State=focus, Validation=default",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16576",
+          "instanceName": "Variant [4] · Size=md, State=disabled, Validation=default",
+          "mainComponentId": "9:68",
+          "mainComponentName": "Size=md, State=disabled, Validation=default",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16585",
+          "instanceName": "Variant [5] · Size=md, State=default, Validation=error",
+          "mainComponentId": "9:75",
+          "mainComponentName": "Size=md, State=default, Validation=error",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16594",
+          "instanceName": "Variant [6] · Size=md, State=focus, Validation=error",
+          "mainComponentId": "9:82",
+          "mainComponentName": "Size=md, State=focus, Validation=error",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16604",
+          "instanceName": "Variant [7] · Size=sm, State=default, Validation=default",
+          "mainComponentId": "9:89",
+          "mainComponentName": "Size=sm, State=default, Validation=default",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        },
+        {
+          "instanceId": "4218:16613",
+          "instanceName": "Variant [8] · Size=lg, State=default, Validation=default",
+          "mainComponentId": "9:96",
+          "mainComponentName": "Size=lg, State=default, Validation=default",
+          "linkageStatus": "VERIFIED",
+          "resolveTimeMs": 0
+        }
+      ],
+      "uniqueMainCompIds": [
+        "9:47",
+        "9:54",
+        "9:61",
+        "9:68",
+        "9:75",
+        "9:82",
+        "9:89",
+        "9:96"
       ]
     }
   ],

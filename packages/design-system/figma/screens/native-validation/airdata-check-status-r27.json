@@ -1,11 +1,11 @@
 {
   "type": "RESULT",
   "action": "CHECK_STATUS",
-  "jobId": "job-1794976978641-cac419ad",
+  "jobId": "job-1794987600362-4aa4e79b",
   "status": "OK",
-  "codeBuild": "20261118.1050-r32-datatable-fix-v1",
+  "codeBuild": "20261118.1500-r35-page03-final-v1",
   "docName": "Airdata DS — 06B.2C Spike Test",
-  "currentPage": "02 · Components Core (Pilot / Airdata Evolution)",
+  "currentPage": "03 · Components Data & Forms (Airdata / States & DatePicker)",
   "fileKey": null,
   "verificationScope": "METADATA_ONLY (DocName, FileKey, Page IDs/Names). Chưa kiểm chứng sâu nội dung canvas baseline 0:1 và screens 05.",
   "pages": [
@@ -47,14 +47,14 @@
   ],
   "existingDocSections": [
     {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4176:11126",
-      "nodeName": "DocSection · Button",
-      "x": 8320,
-      "y": 294,
+      "pageId": "4103:3162",
+      "pageName": "03 · Components Data & Forms (Airdata / States & DatePicker)",
+      "nodeId": "4213:15259",
+      "nodeName": "DocSection · DatePicker",
+      "x": 5760,
+      "y": 120,
       "width": 1280,
-      "height": 1603,
+      "height": 4125,
       "childrenCount": 6,
       "directChildren": [
         "Header Block",
@@ -64,119 +64,9 @@
         "Default Specimen Showcase",
         "Variants Matrix Container"
       ],
-      "instancesCount": 16,
+      "instancesCount": 422,
       "isManaged": true,
-      "managedFamily": "Button"
-    },
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4183:11283",
-      "nodeName": "DocSection · Tabs",
-      "x": 8320,
-      "y": 1977,
-      "width": 1280,
-      "height": 1239,
-      "childrenCount": 6,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase",
-        "Variants Matrix Container"
-      ],
-      "instancesCount": 6,
-      "isManaged": true,
-      "managedFamily": "Tabs"
-    },
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4183:11340",
-      "nodeName": "DocSection · Pagination",
-      "x": 8320,
-      "y": 3296,
-      "width": 1280,
-      "height": 1211,
-      "childrenCount": 6,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase",
-        "Variants Matrix Container"
-      ],
-      "instancesCount": 8,
-      "isManaged": true,
-      "managedFamily": "Pagination"
-    },
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4197:11529",
-      "nodeName": "DocSection · Input (wired)",
-      "x": 8320,
-      "y": 4587,
-      "width": 1280,
-      "height": 1833,
-      "childrenCount": 6,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase",
-        "Variants Matrix Container"
-      ],
-      "instancesCount": 17,
-      "isManaged": true,
-      "managedFamily": "Input (wired)"
-    },
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4198:11710",
-      "nodeName": "DocSection · Checkbox (wired)",
-      "x": 8320,
-      "y": 6500,
-      "width": 1280,
-      "height": 1377,
-      "childrenCount": 6,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase",
-        "Variants Matrix Container"
-      ],
-      "instancesCount": 13,
-      "isManaged": true,
-      "managedFamily": "Checkbox (wired)"
-    },
-    {
-      "pageId": "4034:84",
-      "pageName": "02 · Components Core (Pilot / Airdata Evolution)",
-      "nodeId": "4201:11917",
-      "nodeName": "DocSection · DataTable",
-      "x": 8320,
-      "y": 7957,
-      "width": 1280,
-      "height": 6485,
-      "childrenCount": 6,
-      "directChildren": [
-        "Header Block",
-        "Usage Guide Box",
-        "Properties Box",
-        "Missing States Callout",
-        "Default Specimen Showcase",
-        "Variants Matrix Container"
-      ],
-      "instancesCount": 471,
-      "isManaged": true,
-      "managedFamily": "DataTable"
+      "managedFamily": "DatePicker"
     }
   ]
 }
