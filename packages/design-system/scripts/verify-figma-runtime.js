@@ -9,7 +9,7 @@
  * 4. Manifest compatibility and schema validation against source tokens and Phase 04A baseline
  * 5. Source counts (3 collections, 337 unique variables, 13 text styles, 4 effect styles)
  * 5B. Font style resolution engine:
- *     - Windows Segoe UI font resolution (500 -> Semibold semantic fallback when Medium is absent)
+ *     - Windows Airdata UI font resolution (500 -> Semibold semantic fallback when Medium is absent)
  *     - Exact match resolution when Medium is present
  *     - Family missing detection (FAMILY_MISSING) with zero silent substitution
  *     - Specific style missing detection (STYLE_MISSING)
@@ -132,15 +132,15 @@ class MockEffectStyle extends MockPluginDataStore {
 
 // Standard Windows available fonts simulation
 const DEFAULT_WINDOWS_AVAILABLE_FONTS = [
-  { fontName: { family: 'Segoe UI', style: 'Regular' } },
-  { fontName: { family: 'Segoe UI', style: 'Italic' } },
-  { fontName: { family: 'Segoe UI', style: 'Semilight' } },
-  { fontName: { family: 'Segoe UI', style: 'Semibold' } },
-  { fontName: { family: 'Segoe UI', style: 'Bold' } },
-  { fontName: { family: 'Segoe UI', style: 'Black' } },
-  { fontName: { family: 'Consolas', style: 'Regular' } },
-  { fontName: { family: 'Consolas', style: 'Bold' } },
-  { fontName: { family: 'Consolas', style: 'Italic' } }
+  { fontName: { family: 'Airdata UI', style: 'Regular' } },
+  { fontName: { family: 'Airdata UI', style: 'Italic' } },
+  { fontName: { family: 'Airdata UI', style: 'Semilight' } },
+  { fontName: { family: 'Airdata UI', style: 'SemiBold' } },
+  { fontName: { family: 'Airdata UI', style: 'Bold' } },
+  { fontName: { family: 'Airdata UI', style: 'Black' } },
+  { fontName: { family: 'Airdata UI', style: 'Regular' } },
+  { fontName: { family: 'Airdata UI', style: 'Bold' } },
+  { fontName: { family: 'Airdata UI', style: 'Italic' } }
 ];
 
 function createMockFigma(options = {}) {
@@ -335,48 +335,48 @@ async function verify() {
   const { mockFigma: fontTestFigma } = createMockFigma();
   global.figma = fontTestFigma;
 
-  // Test 1: Segoe UI 500 resolution on standard Windows font list (where Medium is absent)
+  // Test 1: Airdata UI 500 resolution on standard Windows font list (where Medium is absent)
   const resSegoe500Win = await pluginModule.resolveAndTestFont(
-    'Segoe UI',
+    'Airdata UI',
     500,
     'Medium',
     DEFAULT_WINDOWS_AVAILABLE_FONTS
   );
-  assert(resSegoe500Win.success, 'Segoe UI (500, "Medium") resolves successfully on Windows font list');
-  assert(resSegoe500Win.resolvedFont.style === 'Semibold', 'Segoe UI 500 maps to available style "Semibold" (semantic fallback)');
+  assert(resSegoe500Win.success, 'Airdata UI (500, "Medium") resolves successfully on Windows font list');
+  assert(resSegoe500Win.resolvedFont.style === 'SemiBold', 'Airdata UI 500 maps to available style "SemiBold" (semantic fallback)');
   assert(resSegoe500Win.resolutionType === 'SEMANTIC_FALLBACK', 'Resolution type correctly marked SEMANTIC_FALLBACK');
 
-  // Test 2: Segoe UI 500 resolution when "Medium" IS present (e.g. macOS / custom)
+  // Test 2: Airdata UI 500 resolution when "Medium" IS present (e.g. macOS / custom)
   const fontsWithMedium = [
     ...DEFAULT_WINDOWS_AVAILABLE_FONTS,
-    { fontName: { family: 'Segoe UI', style: 'Medium' } }
+    { fontName: { family: 'Airdata UI', style: 'Medium' } }
   ];
   const { mockFigma: figmaWithMedium } = createMockFigma({ availableFonts: fontsWithMedium });
   global.figma = figmaWithMedium;
   const resSegoe500Med = await pluginModule.resolveAndTestFont(
-    'Segoe UI',
+    'Airdata UI',
     500,
     'Medium',
     fontsWithMedium
   );
-  assert(resSegoe500Med.success && resSegoe500Med.resolvedFont.style === 'Medium', 'Segoe UI 500 maps to "Medium" (EXACT) when Medium is available');
+  assert(resSegoe500Med.success && resSegoe500Med.resolvedFont.style === 'Medium', 'Airdata UI 500 maps to "Medium" (EXACT) when Medium is available');
   assert(resSegoe500Med.resolutionType === 'EXACT', 'Resolution type correctly marked EXACT');
 
   // Test 3: Standard weights resolution on Windows font list
   global.figma = fontTestFigma;
-  const resSegoe400 = await pluginModule.resolveAndTestFont('Segoe UI', 400, 'Regular', DEFAULT_WINDOWS_AVAILABLE_FONTS);
-  const resSegoe600 = await pluginModule.resolveAndTestFont('Segoe UI', 600, 'Semibold', DEFAULT_WINDOWS_AVAILABLE_FONTS);
-  const resSegoe700 = await pluginModule.resolveAndTestFont('Segoe UI', 700, 'Bold', DEFAULT_WINDOWS_AVAILABLE_FONTS);
-  const resConsolas400 = await pluginModule.resolveAndTestFont('Consolas', 400, 'Regular', DEFAULT_WINDOWS_AVAILABLE_FONTS);
+  const resSegoe400 = await pluginModule.resolveAndTestFont('Airdata UI', 400, 'Regular', DEFAULT_WINDOWS_AVAILABLE_FONTS);
+  const resSegoe600 = await pluginModule.resolveAndTestFont('Airdata UI', 600, 'SemiBold', DEFAULT_WINDOWS_AVAILABLE_FONTS);
+  const resSegoe700 = await pluginModule.resolveAndTestFont('Airdata UI', 700, 'Bold', DEFAULT_WINDOWS_AVAILABLE_FONTS);
+  const resAirdata UI400 = await pluginModule.resolveAndTestFont('Airdata UI', 400, 'Regular', DEFAULT_WINDOWS_AVAILABLE_FONTS);
 
-  assert(resSegoe400.success && resSegoe400.resolvedFont.style === 'Regular', 'Segoe UI 400 resolves to "Regular"');
-  assert(resSegoe600.success && resSegoe600.resolvedFont.style === 'Semibold', 'Segoe UI 600 resolves to "Semibold"');
-  assert(resSegoe700.success && resSegoe700.resolvedFont.style === 'Bold', 'Segoe UI 700 resolves to "Bold"');
-  assert(resConsolas400.success && resConsolas400.resolvedFont.style === 'Regular', 'Consolas 400 resolves to "Regular"');
+  assert(resSegoe400.success && resSegoe400.resolvedFont.style === 'Regular', 'Airdata UI 400 resolves to "Regular"');
+  assert(resSegoe600.success && resSegoe600.resolvedFont.style === 'SemiBold', 'Airdata UI 600 resolves to "SemiBold"');
+  assert(resSegoe700.success && resSegoe700.resolvedFont.style === 'Bold', 'Airdata UI 700 resolves to "Bold"');
+  assert(resAirdata UI400.success && resAirdata UI400.resolvedFont.style === 'Regular', 'Airdata UI 400 resolves to "Regular"');
 
   // Test 4: Missing font family detection (FAMILY_MISSING) & zero silent substitution
-  const fontsWithoutSegoe = DEFAULT_WINDOWS_AVAILABLE_FONTS.filter(f => f.fontName.family !== 'Segoe UI');
-  const resMissingFamily = await pluginModule.resolveAndTestFont('Segoe UI', 400, 'Regular', fontsWithoutSegoe);
+  const fontsWithoutSegoe = DEFAULT_WINDOWS_AVAILABLE_FONTS.filter(f => f.fontName.family !== 'Airdata UI');
+  const resMissingFamily = await pluginModule.resolveAndTestFont('Airdata UI', 400, 'Regular', fontsWithoutSegoe);
   assert(!resMissingFamily.success, 'Resolution fails when font family is missing');
   assert(resMissingFamily.errorType === 'FAMILY_MISSING', 'Error type is strictly FAMILY_MISSING');
   assert(resMissingFamily.resolvedFont === null, 'Resolved font is null; zero silent font family substitution');
@@ -391,12 +391,12 @@ async function verify() {
 
   // Test 6: Read-only font diagnostics generation
   const diagnostics = await pluginModule.getFontDiagnostics(DEFAULT_WINDOWS_AVAILABLE_FONTS);
-  assert(diagnostics['Segoe UI'] && diagnostics['Segoe UI'].isFamilyAvailable, 'Diagnostics report Segoe UI family available');
-  assert(diagnostics['Segoe UI'].availableStyles.includes('Regular'), 'Diagnostics list Segoe UI Regular');
-  assert(diagnostics['Segoe UI'].availableStyles.includes('Semibold'), 'Diagnostics list Segoe UI Semibold');
-  assert(diagnostics['Segoe UI'].mapping[500].resolvedStyle === 'Semibold', 'Diagnostics mapping shows weight 500 -> Semibold');
-  assert(diagnostics['Consolas'] && diagnostics['Consolas'].isFamilyAvailable, 'Diagnostics report Consolas family available');
-  assert(diagnostics['Consolas'].mapping[400].resolvedStyle === 'Regular', 'Diagnostics mapping shows Consolas 400 -> Regular');
+  assert(diagnostics['Airdata UI'] && diagnostics['Airdata UI'].isFamilyAvailable, 'Diagnostics report Airdata UI family available');
+  assert(diagnostics['Airdata UI'].availableStyles.includes('Regular'), 'Diagnostics list Airdata UI Regular');
+  assert(diagnostics['Airdata UI'].availableStyles.includes('SemiBold'), 'Diagnostics list Airdata UI Semibold');
+  assert(diagnostics['Airdata UI'].mapping[500].resolvedStyle === 'SemiBold', 'Diagnostics mapping shows weight 500 -> Semibold');
+  assert(diagnostics['Airdata UI'] && diagnostics['Airdata UI'].isFamilyAvailable, 'Diagnostics report Airdata UI family available');
+  assert(diagnostics['Airdata UI'].mapping[400].resolvedStyle === 'Regular', 'Diagnostics mapping shows Airdata UI 400 -> Regular');
 
   // 6. Mock Runtime: Preflight / Dry-Run Engine
   console.log('\n6. Auditing Mock Runtime Preflight / Dry-Run:');
@@ -417,9 +417,9 @@ async function verify() {
   // Run Preflight on clean document with standard Windows fonts
   global.figma = figmaEnv;
   const preflightClean = await pluginModule.runPreflight();
-  assert(preflightClean.readyToImport, 'Preflight passes cleanly on Windows environment without blocking on Segoe UI Medium');
+  assert(preflightClean.readyToImport, 'Preflight passes cleanly on Windows environment without blocking on Airdata UI Medium');
   assert(preflightClean.fontCheck.available, 'fontCheck.available is true');
-  assert(preflightClean.fontCheck.fallbackNotices.length > 0, 'Preflight captures fallback notice for Segoe UI 500');
+  assert(preflightClean.fontCheck.fallbackNotices.length > 0, 'Preflight captures fallback notice for Airdata UI 500');
   assert(preflightClean.plan.collections.create.length === 3, 'Preflight plans to create 3 collections');
   assert(preflightClean.plan.variables.create === 337, 'Preflight plans to create 337 variables');
   assert(preflightClean.plan.textStyles.create === 13, 'Preflight plans to create 13 text styles');
@@ -443,9 +443,9 @@ async function verify() {
   const labelLgStyle = envState.textStyles.find(s => s.name === 'Typography / Label / Lg');
   const displayLgStyle = envState.textStyles.find(s => s.name === 'Typography / Display / Lg');
   const codeStyle = envState.textStyles.find(s => s.name === 'Typography / Code');
-  assert(labelLgStyle && labelLgStyle.fontName.style === 'Semibold', 'Label Lg text style created with resolved Semibold fontName');
+  assert(labelLgStyle && labelLgStyle.fontName.style === 'SemiBold', 'Label Lg text style created with resolved Semibold fontName');
   assert(displayLgStyle && displayLgStyle.fontName.style === 'Bold', 'Display Lg text style created with Bold fontName');
-  assert(codeStyle && codeStyle.fontName.family === 'Consolas', 'Code text style created with Consolas Regular');
+  assert(codeStyle && codeStyle.fontName.family === 'Airdata UI', 'Code text style created with Airdata UI Regular');
 
   // Verify collections in mock state
   assert(envState.collections.length === 3, 'Document contains exactly 3 collections');

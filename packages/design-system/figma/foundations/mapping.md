@@ -4,7 +4,7 @@ This document provides a human-readable bridge between the authoritative code de
 
 **Source of Truth:** Code Design Tokens (`packages/design-system/src/tokens/`)  
 **Sync Status:** Phase 04A Foundations Synchronized  
-**Fingerprint:** `864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4`
+**Fingerprint:** `7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc`
 
 ---
 
@@ -55,23 +55,23 @@ This document provides a human-readable bridge between the authoritative code de
 
 ---
 
-## 4. Typography Styles (13 Roles — Segoe UI Locked)
+## 4. Typography Styles (13 Roles — Airdata UI Locked)
 
 | Figma Text Style Name | Source Token Role | Family | Size | Weight | Line Height | Tracking |
 |---|---|---|---|---|---|---|
-| `Typography / Display / Lg` | `text.display.lg` | Segoe UI | 48px | 700 (Bold) | 60px (1.25) | -0.48px (-0.01em) |
-| `Typography / Heading / Xl` | `text.heading.xl` | Segoe UI | 32px | 700 (Bold) | 40px (1.25) | -0.32px (-0.01em) |
-| `Typography / Heading / Lg` | `text.heading.lg` | Segoe UI | 24px | 600 (Semibold) | 33px (1.375) | 0px |
-| `Typography / Heading / Md` | `text.heading.md` | Segoe UI | 20px | 600 (Semibold) | 27.5px (1.375) | 0px |
-| `Typography / Heading / Sm` | `text.heading.sm` | Segoe UI | 16px | 600 (Semibold) | 22px (1.375) | 0px |
-| `Typography / Body / Lg` | `text.body.lg` | Segoe UI | 18px | 400 (Regular) | 29.3px (1.625) | 0px |
-| `Typography / Body / Md` | `text.body.md` | Segoe UI | 16px | 400 (Regular) | 24px (1.5) | 0px |
-| `Typography / Body / Sm` | `text.body.sm` | Segoe UI | 14px | 400 (Regular) | 21px (1.5) | 0px |
-| `Typography / Label / Lg` | `text.label.lg` | Segoe UI | 16px | 500 (Medium) | 20px (1.25) | 0px |
-| `Typography / Label / Md` | `text.label.md` | Segoe UI | 14px | 500 (Medium) | 17.5px (1.25) | 0px |
-| `Typography / Label / Sm` | `text.label.sm` | Segoe UI | 12px | 500 (Medium) | 15px (1.25) | 0px |
-| `Typography / Caption` | `text.caption` | Segoe UI | 12px | 400 (Regular) | 18px (1.5) | 0px |
-| `Typography / Code` | `text.code` | Consolas | 14px | 400 (Regular) | 21px (1.5) | 0px |
+| `Typography / Display / Lg` | `text.display.lg` | Airdata UI | 48px | 700 (Bold) | 60px (1.25) | -0.48px (-0.01em) |
+| `Typography / Heading / Xl` | `text.heading.xl` | Airdata UI | 32px | 700 (Bold) | 40px (1.25) | -0.32px (-0.01em) |
+| `Typography / Heading / Lg` | `text.heading.lg` | Airdata UI | 24px | 600 (Semibold) | 33px (1.375) | 0px |
+| `Typography / Heading / Md` | `text.heading.md` | Airdata UI | 20px | 600 (Semibold) | 27.5px (1.375) | 0px |
+| `Typography / Heading / Sm` | `text.heading.sm` | Airdata UI | 16px | 600 (Semibold) | 22px (1.375) | 0px |
+| `Typography / Body / Lg` | `text.body.lg` | Airdata UI | 18px | 400 (Regular) | 29.3px (1.625) | 0px |
+| `Typography / Body / Md` | `text.body.md` | Airdata UI | 16px | 400 (Regular) | 24px (1.5) | 0px |
+| `Typography / Body / Sm` | `text.body.sm` | Airdata UI | 14px | 400 (Regular) | 21px (1.5) | 0px |
+| `Typography / Label / Lg` | `text.label.lg` | Airdata UI | 16px | 500 (Medium) | 20px (1.25) | 0px |
+| `Typography / Label / Md` | `text.label.md` | Airdata UI | 14px | 500 (Medium) | 17.5px (1.25) | 0px |
+| `Typography / Label / Sm` | `text.label.sm` | Airdata UI | 12px | 500 (Medium) | 15px (1.25) | 0px |
+| `Typography / Caption` | `text.caption` | Airdata UI | 12px | 400 (Regular) | 18px (1.5) | 0px |
+| `Typography / Code` | `text.code` | Airdata UI | 14px | 400 (Regular) | 21px (1.5) | 0px |
 
 ---
 

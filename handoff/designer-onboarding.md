@@ -33,7 +33,7 @@ The Figma foundation manifest (`figma/foundations/variables.json` and `figma/gen
 *(Layout grids, gutters, and motion curves are classified in `figma/foundations/metadata.json` as layout-grid and documentation metadata, not separate variable collections).*
 
 ### B. Typography & Text Styles (13 Locked Styles)
-- **Primary Typeface**: **Segoe UI** (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), with Consolas for monospace code.
+- **Primary Typeface**: **Airdata UI** (`'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), including technical text.
   *(Do NOT substitute with Inter, Roboto, Helvetica, or system defaults in Figma).*
 - **13 Locked Text Styles** (from `figma/foundations/text-styles.json`):
   1. `Typography / Display / Lg` (48px / 60px line-height, Bold 700)
@@ -48,7 +48,7 @@ The Figma foundation manifest (`figma/foundations/variables.json` and `figma/gen
   10. `Typography / Label / Md` (14px / 20px, Medium 500)
   11. `Typography / Label / Sm` (12px / 16px, Medium 500)
   12. `Typography / Caption` (12px / 16px, Regular 400)
-  13. `Typography / Code` (14px / 20px, Regular 400, Consolas monospace)
+  13. `Typography / Code` (14px / 20px, Regular 400, Airdata UI)
 
 ### C. Effect Styles (4 Locked Elevations)
 All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:
@@ -124,7 +124,7 @@ The React seed icons are authored on a 24×24 pixel-perfect grid with a 2px stro
   - `DS / Primitives` (165 variables)
   - `DS / Theme` (12 variables)
   - `DS / Semantic` (160 variables across `Light` and `Dark (Provisional)` modes)
-- [ ] **Step 5**: Import `packages/design-system/figma/foundations/text-styles.json` to create the 13 Segoe UI Text Styles.
+- [ ] **Step 5**: Import `packages/design-system/figma/foundations/text-styles.json` to create the 13 Airdata UI Text Styles.
 - [ ] **Step 6**: Import `packages/design-system/figma/foundations/effect-styles.json` to create the 4 Elevation Effect Styles.
 - [ ] **Step 7**: Run the Component Scaffold Importer using `packages/design-system/figma/components/metadata.json`.
 - [ ] **Step 8**: Verify that all 23 component sets have variant counts <= 165.

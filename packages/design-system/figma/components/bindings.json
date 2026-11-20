@@ -1,7 +1,7 @@
 {
   "$schema": "https://airdata.design/schema/figma-bindings-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+  "sourceFingerprint": "e6fd51fa59cbeab06c21f2c390840a9b86a82bfaed84759a00902fe03e8f4b77",
   "totalBindings": 687,
   "description": "Deterministic component-token bindings connecting code tokens to Figma variables and layer properties.",
   "bindings": [
@@ -491,7 +491,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -1011,7 +1011,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -2881,7 +2881,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -4101,7 +4101,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -4381,7 +4381,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -4641,7 +4641,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -6021,7 +6021,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -6171,7 +6171,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },
@@ -6791,7 +6791,7 @@
       "tokenType": "fontFamily",
       "sourceReference": "{theme.typography.family.sans}",
       "targetFigmaVariable": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "targetLayer": "Component Property Target",
       "status": "bound"
     },

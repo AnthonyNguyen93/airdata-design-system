@@ -9,7 +9,7 @@
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif);
 }
 
 /* --------------------------------------------------

@@ -12,7 +12,7 @@
  * 8. Elimination of redundant semantic spacing aliases (space.inset.*, space.gap.*)
  * 9. Zero component-specific spacing tokens (e.g. button.paddingX)
  * 10. Locked Phase 01B Color Foundation remains completely unaltered (#16610E)
- * 11. Locked Phase 01C Typography Foundation remains completely unaltered (Segoe UI system stack)
+ * 11. Locked Phase 01C Typography Foundation remains completely unaltered (Airdata UI system stack)
  * 12. Zero UI components or page layouts created
  */
 
@@ -142,10 +142,10 @@ if (corporateGreen === '#16610E') {
   pass = false;
 }
 
-// 7. Verify Phase 01C Typography Foundation is unchanged (Segoe UI system stack)
+// 7. Verify Phase 01C Typography Foundation is unchanged (Airdata UI system stack)
 const sansStack = primTypography.font?.family?.sans?.$value;
-if (sansStack && sansStack.startsWith('"Segoe UI"')) {
-  console.log('✓ Phase 01C Locked Typography Foundation verified: Segoe UI system stack.');
+if (sansStack && sansStack.startsWith('"Airdata UI"')) {
+  console.log('✓ Phase 01C Locked Typography Foundation verified: Airdata UI system stack.');
 } else {
   console.error(`✗ Typography stack altered! Found: ${sansStack}`);
   pass = false;

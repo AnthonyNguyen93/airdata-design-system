@@ -399,8 +399,8 @@ export async function repairPage02Layout(api: PluginAPI): Promise<PageLayoutRepa
 
   // Step 2: Ensure fonts for documentation header
   try {
-    await api.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
-    await api.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
+    await api.loadFontAsync({ family: 'Airdata UI', style: 'Bold' });
+    await api.loadFontAsync({ family: 'Airdata UI', style: 'Regular' });
   } catch (_) {}
 
   // Step 3: Find or Create Documentation Zone Header
@@ -429,14 +429,14 @@ export async function repairPage02Layout(api: PluginAPI): Promise<PageLayoutRepa
     headerFrame.itemSpacing = 8;
 
     const titleText = api.createText();
-    titleText.fontName = { family: 'Segoe UI', style: 'Bold' };
+    titleText.fontName = { family: 'Airdata UI', style: 'Bold' };
     titleText.fontSize = 20;
     titleText.characters = 'Airdata Design System · Components Core Documentation';
     titleText.fills = [{ type: 'SOLID', color: { r: 0.09, g: 0.38, b: 0.05 } }]; // Brand green #16610E
     headerFrame.appendChild(titleText);
 
     const subText = api.createText();
-    subText.fontName = { family: 'Segoe UI', style: 'Regular' };
+    subText.fontName = { family: 'Airdata UI', style: 'Regular' };
     subText.fontSize = 13;
     subText.characters = 'Native component specifications, usage guidelines, and live variant matrices (Dedicated Documentation Zone)';
     subText.fills = [{ type: 'SOLID', color: { r: 0.3, g: 0.35, b: 0.4 } }];

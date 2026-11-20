@@ -76,7 +76,7 @@ function annotate(file,s){
  s=s.replace(/\bitem\.node\.findAllWithCriteria/g,'pilotInstance(item.node).findAllWithCriteria');
  s=s.replace(/\b(table|form|owner|c|n)\.variantProperties\./g,'($1.variantProperties||{}).');
  s=s.replace(/\bdisplay\.characters/g,'pilotText(display).characters');
- s=s.replace("text.fontName.family !== 'Segoe UI'", "(text.fontName===figma.mixed||text.fontName.family !== 'Segoe UI')");
+ s=s.replace("text.fontName.family !== 'Airdata UI'", "(text.fontName===figma.mixed||text.fontName.family !== 'Airdata UI')");
  s=s.replace("pilotFrame(box).children.find(n => n.type === 'TEXT').characters", "pilotText(pilotFrame(box).children.find(n => n.type === 'TEXT')).characters");
  s=s.replace("const check=cells.findOne(n=>n.name==='Pilot Check'),mixed=cells.findOne(n=>n.name==='Pilot Mixed');", "const check=pilotFrame(cells.findOne(n=>n.name==='Pilot Check')),mixed=pilotFrame(cells.findOne(n=>n.name==='Pilot Mixed'));");
  s=s.replace('for(const c of cells.children)', 'for(const c of pilotVariants(cells))');

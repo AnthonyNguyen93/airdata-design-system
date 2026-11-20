@@ -18,7 +18,7 @@
  * - Zero personal access tokens or credentials.
  * - Default DRY RUN preflight mode before any writes.
  * - Dynamic font style resolution based on actual Figma available font records.
- * - Safe semantic fallback for Segoe UI 500 (Medium -> Semibold on Windows).
+ * - Safe semantic fallback for Airdata UI 500 (Medium -> Semibold on Windows).
  * - Distinguishes font family missing, specific style missing, and load failure.
  * - Zero silent font family substitutions.
  * - Preserves exact variable aliases across collections (Primitives -> Theme -> Semantic).
@@ -30,7 +30,7 @@
 const MANIFEST_METADATA = {
   "name": "@airdata/design-system-figma-foundations",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "summary": {
     "totalItems": 514,
     "primitivesCount": 165,
@@ -44,7 +44,7 @@ const MANIFEST_METADATA = {
 const VARIABLES_DATA = {
   "$schema": "https://airdata.design/schema/figma-variables-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "collections": [
     {
       "name": "DS / Primitives",
@@ -1937,10 +1937,10 @@ const VARIABLES_DATA = {
           "sourceToken": "font.family.mono",
           "sourceType": "fontFamily",
           "aliasOf": null,
-          "rawValue": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
-          "resolvedValue": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+          "rawValue": "\"Airdata UI\", ui-monospace, monospace",
+          "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
           "status": "stable",
-          "description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+          "description": "Technical text uses the product typeface. The mono token name remains available for existing consumers."
         },
         {
           "id": "var-primitive-font-family-sans",
@@ -1951,10 +1951,10 @@ const VARIABLES_DATA = {
           "sourceToken": "font.family.sans",
           "sourceType": "fontFamily",
           "aliasOf": null,
-          "rawValue": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
-          "resolvedValue": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "rawValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "status": "stable",
-          "description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+          "description": "Default and corporate font family for Airdata products, served with the package"
         },
         {
           "id": "var-primitive-font-letterSpacing-normal",
@@ -6404,13 +6404,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6519,13 +6519,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6634,13 +6634,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6749,13 +6749,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6864,13 +6864,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.mono}",
-              "resolvedValue": "{theme.typography.family.mono}",
+              "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.mono}",
-              "resolvedValue": "{theme.typography.family.mono}",
+              "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
               "status": "provisional"
             }
           }
@@ -6979,13 +6979,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7094,13 +7094,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7209,13 +7209,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7324,13 +7324,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7439,13 +7439,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7554,13 +7554,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7669,13 +7669,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7784,13 +7784,13 @@ const VARIABLES_DATA = {
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7894,11 +7894,11 @@ const VARIABLES_DATA = {
 const TEXT_STYLES_DATA = {
   "$schema": "https://airdata.design/schema/figma-text-styles-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "fontFamilyContract": {
-    "primarySans": "Segoe UI",
-    "primaryMono": "Consolas",
-    "availabilityNotice": "Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
+    "primarySans": "Airdata UI",
+    "primaryMono": "Airdata UI",
+    "availabilityNotice": "Sync contract requires Airdata UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
   },
   "stylesCount": 13,
   "styles": [
@@ -7906,8 +7906,8 @@ const TEXT_STYLES_DATA = {
       "id": "style-text-display-lg",
       "figmaName": "Typography / Display / Lg",
       "sourceTokenRole": "text.display.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 48,
       "fontWeight": 700,
       "fontWeightName": "Bold",
@@ -7923,15 +7923,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "700",
         "lineHeight": "1.25",
         "letterSpacing": "-0.01em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-xl",
       "figmaName": "Typography / Heading / Xl",
       "sourceTokenRole": "text.heading.xl",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 32,
       "fontWeight": 700,
       "fontWeightName": "Bold",
@@ -7947,18 +7947,18 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "700",
         "lineHeight": "1.25",
         "letterSpacing": "-0.01em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-lg",
       "figmaName": "Typography / Heading / Lg",
       "sourceTokenRole": "text.heading.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 24,
       "fontWeight": 600,
-      "fontWeightName": "Semibold",
+      "fontWeightName": "SemiBold",
       "lineHeight": 33,
       "lineHeightUnit": "PIXELS",
       "lineHeightMultiplier": 1.375,
@@ -7971,18 +7971,18 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "600",
         "lineHeight": "1.375",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-md",
       "figmaName": "Typography / Heading / Md",
       "sourceTokenRole": "text.heading.md",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 20,
       "fontWeight": 600,
-      "fontWeightName": "Semibold",
+      "fontWeightName": "SemiBold",
       "lineHeight": 27.5,
       "lineHeightUnit": "PIXELS",
       "lineHeightMultiplier": 1.375,
@@ -7995,18 +7995,18 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "600",
         "lineHeight": "1.375",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-sm",
       "figmaName": "Typography / Heading / Sm",
       "sourceTokenRole": "text.heading.sm",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 16,
       "fontWeight": 600,
-      "fontWeightName": "Semibold",
+      "fontWeightName": "SemiBold",
       "lineHeight": 22,
       "lineHeightUnit": "PIXELS",
       "lineHeightMultiplier": 1.375,
@@ -8019,15 +8019,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "600",
         "lineHeight": "1.375",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-body-lg",
       "figmaName": "Typography / Body / Lg",
       "sourceTokenRole": "text.body.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 18,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -8043,15 +8043,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "400",
         "lineHeight": "1.625",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-body-md",
       "figmaName": "Typography / Body / Md",
       "sourceTokenRole": "text.body.md",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 16,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -8067,15 +8067,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-body-sm",
       "figmaName": "Typography / Body / Sm",
       "sourceTokenRole": "text.body.sm",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 14,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -8091,15 +8091,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-label-lg",
       "figmaName": "Typography / Label / Lg",
       "sourceTokenRole": "text.label.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 16,
       "fontWeight": 500,
       "fontWeightName": "Medium",
@@ -8115,15 +8115,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "500",
         "lineHeight": "1.25",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-label-md",
       "figmaName": "Typography / Label / Md",
       "sourceTokenRole": "text.label.md",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 14,
       "fontWeight": 500,
       "fontWeightName": "Medium",
@@ -8139,15 +8139,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "500",
         "lineHeight": "1.25",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-label-sm",
       "figmaName": "Typography / Label / Sm",
       "sourceTokenRole": "text.label.sm",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 12,
       "fontWeight": 500,
       "fontWeightName": "Medium",
@@ -8163,15 +8163,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "500",
         "lineHeight": "1.25",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-caption",
       "figmaName": "Typography / Caption",
       "sourceTokenRole": "text.caption",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 12,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -8187,15 +8187,15 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-code",
       "figmaName": "Typography / Code",
       "sourceTokenRole": "text.code",
-      "fontFamily": "Consolas",
-      "fallbackStack": "{theme.typography.family.mono}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", ui-monospace, monospace",
       "fontSize": 14,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -8211,7 +8211,7 @@ const TEXT_STYLES_DATA = {
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.mono}"
+        "fontFamily": "\"Airdata UI\", ui-monospace, monospace"
       }
     }
   ]
@@ -8219,7 +8219,7 @@ const TEXT_STYLES_DATA = {
 const EFFECT_STYLES_DATA = {
   "$schema": "https://airdata.design/schema/figma-effect-styles-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "stylesCount": 4,
   "styles": [
     {
@@ -8416,7 +8416,7 @@ const ICONS_DATA = [
     "category": "Mono",
     "allowsAccent": false,
     "figmaName": "Icon / Mono / Calendar",
-    "standardSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-icon ds-icon--size-md ds-icon--tone-default\" focusable=\"false\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"16\" rx=\"2\"></rect><path d=\"M 3.5 9.5 H 20.5\"></path><path d=\"M 8 2.5 V 5.5 M 16 2.5 V 5.5\"></path><path d=\"M 8 13.5 H 8.01 M 12 13.5 H 12.01 M 16 13.5 H 16.01 M 8 17 H 8.01 M 12 17 H 12.01\"></path></svg>",
+    "standardSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-icon ds-icon--size-md ds-icon--tone-default\" focusable=\"false\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"1.5\"></rect><path d=\"M4 9.5h16M8 3v4m8-4v4\"></path><g fill=\"currentColor\" stroke=\"none\"><circle cx=\"8\" cy=\"13.2\" r=\"1\"></circle><circle cx=\"12\" cy=\"13.2\" r=\"1\"></circle><circle cx=\"16\" cy=\"13.2\" r=\"1\"></circle><circle cx=\"8\" cy=\"17\" r=\"1\"></circle><circle cx=\"12\" cy=\"17\" r=\"1\"></circle><circle cx=\"16\" cy=\"17\" r=\"1\"></circle></g></svg>",
     "accentSvg": null
   },
   {
@@ -8542,8 +8542,8 @@ const ICONS_DATA = [
     "category": "Signature",
     "allowsAccent": true,
     "figmaName": "Icon / Signature / Radar",
-    "standardSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-icon ds-icon--size-md ds-icon--tone-default\" focusable=\"false\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"></circle><path d=\"M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5\"></path><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M 12 12 L 19 6\"></path><path d=\"M 12 12 L 15.5 3\" stroke-dasharray=\"1.5 2\"></path><circle class=\"ds-icon__accent-fill\" cx=\"16\" cy=\"8\" r=\"1.75\"></circle><path class=\"ds-icon__accent\" d=\"M 16 8 L 19 6\"></path><circle class=\"ds-icon__accent-fill\" cx=\"13.5\" cy=\"10\" r=\"1\"></circle></svg>",
-    "accentSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-icon ds-icon--size-md ds-icon--tone-default ds-icon--accent\" focusable=\"false\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"></circle><path d=\"M 12 2.5 V 5 M 12 19 V 21.5 M 2.5 12 H 5 M 19 12 H 21.5\"></path><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M 12 12 L 19 6\"></path><path d=\"M 12 12 L 15.5 3\" stroke-dasharray=\"1.5 2\"></path><circle class=\"ds-icon__accent-fill\" cx=\"16\" cy=\"8\" r=\"1.75\"></circle><path class=\"ds-icon__accent\" d=\"M 16 8 L 19 6\"></path><circle class=\"ds-icon__accent-fill\" cx=\"13.5\" cy=\"10\" r=\"1\"></circle></svg>"
+    "standardSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-icon ds-icon--size-md ds-icon--tone-default\" focusable=\"false\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.25\"></circle><path class=\"ds-icon__accent\" d=\"M12 12.7l4.4-5.1\"></path><circle class=\"ds-icon__accent-fill\" fill=\"currentColor\" stroke=\"none\" cx=\"8.2\" cy=\"9.2\" r=\"1.2\"></circle></svg>",
+    "accentSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-icon ds-icon--size-md ds-icon--tone-default ds-icon--accent\" focusable=\"false\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.25\"></circle><path class=\"ds-icon__accent\" d=\"M12 12.7l4.4-5.1\"></path><circle class=\"ds-icon__accent-fill\" fill=\"currentColor\" stroke=\"none\" cx=\"8.2\" cy=\"9.2\" r=\"1.2\"></circle></svg>"
   },
   {
     "exportName": "FlightAnalyticsIcon",
@@ -11921,7 +11921,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "link",
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -11938,7 +11938,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Flight Operations",
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -11956,7 +11956,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -11973,7 +11973,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": null,
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -11991,7 +11991,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12008,7 +12008,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Icon / ChevronDown",
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12025,7 +12025,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Current page indicator",
         "sourceComponent": "Breadcrumb",
         "sourceFile": "src/components/Breadcrumb/Breadcrumb.tsx",
-        "sourceFingerprint": "adf22af2fac2fab394a743a08deffe4dbaed5206ec43d22ecfcb94ba1d843d88",
+        "sourceFingerprint": "46029b69c99de6dff070af64fe77c449fb594ea29ead1e0c09119c1b4fbd3268",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12098,7 +12098,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "md",
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12116,7 +12116,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "horizontal",
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12136,7 +12136,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "default",
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12154,7 +12154,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12172,7 +12172,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12189,7 +12189,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Telemetry",
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12207,7 +12207,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12224,7 +12224,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": null,
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12241,7 +12241,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "W3C Tab pattern",
         "sourceComponent": "Tabs",
         "sourceFile": "src/components/Tabs/Tabs.tsx",
-        "sourceFingerprint": "11aaacb253871278669c79f50007b354206e8c5afe9dd76fc8a31fd109f7c4a1",
+        "sourceFingerprint": "60a3e7cdc3d4821bd956a27e51ecffb7cad1df8809c3f0dbdc06a69f77458ff7",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12348,7 +12348,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "page",
         "sourceComponent": "Pagination",
         "sourceFile": "src/components/Pagination/Pagination.tsx",
-        "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+        "sourceFingerprint": "e9391cc9409dc5eb42b58a4f62f3aea93fb67cc472314db9d4a66b2a46b4ece5",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12368,7 +12368,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "default",
         "sourceComponent": "Pagination",
         "sourceFile": "src/components/Pagination/Pagination.tsx",
-        "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+        "sourceFingerprint": "e9391cc9409dc5eb42b58a4f62f3aea93fb67cc472314db9d4a66b2a46b4ece5",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12386,7 +12386,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Pagination",
         "sourceFile": "src/components/Pagination/Pagination.tsx",
-        "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+        "sourceFingerprint": "e9391cc9409dc5eb42b58a4f62f3aea93fb67cc472314db9d4a66b2a46b4ece5",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12403,7 +12403,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "1",
         "sourceComponent": "Pagination",
         "sourceFile": "src/components/Pagination/Pagination.tsx",
-        "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+        "sourceFingerprint": "e9391cc9409dc5eb42b58a4f62f3aea93fb67cc472314db9d4a66b2a46b4ece5",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12420,7 +12420,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Structural bar",
         "sourceComponent": "Pagination",
         "sourceFile": "src/components/Pagination/Pagination.tsx",
-        "sourceFingerprint": "773da5192407e138c6a09b6931ec938f5c80b509830371f9095aa8eb2897744c",
+        "sourceFingerprint": "e9391cc9409dc5eb42b58a4f62f3aea93fb67cc472314db9d4a66b2a46b4ece5",
         "classification": "structuralComposition",
         "documentationState": false,
         "structuralComposition": true,
@@ -12513,7 +12513,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "top",
         "sourceComponent": "Tooltip",
         "sourceFile": "src/components/Tooltip/Tooltip.tsx",
-        "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+        "sourceFingerprint": "12f7f21024b6f023ff9b80ea128f36f1a52cd2597413d55cd00c32b05e585eeb",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12532,7 +12532,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "center",
         "sourceComponent": "Tooltip",
         "sourceFile": "src/components/Tooltip/Tooltip.tsx",
-        "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+        "sourceFingerprint": "12f7f21024b6f023ff9b80ea128f36f1a52cd2597413d55cd00c32b05e585eeb",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12550,7 +12550,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Tooltip",
         "sourceFile": "src/components/Tooltip/Tooltip.tsx",
-        "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+        "sourceFingerprint": "12f7f21024b6f023ff9b80ea128f36f1a52cd2597413d55cd00c32b05e585eeb",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12567,7 +12567,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Flight status details",
         "sourceComponent": "Tooltip",
         "sourceFile": "src/components/Tooltip/Tooltip.tsx",
-        "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+        "sourceFingerprint": "12f7f21024b6f023ff9b80ea128f36f1a52cd2597413d55cd00c32b05e585eeb",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12584,7 +12584,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Trigger association",
         "sourceComponent": "Tooltip",
         "sourceFile": "src/components/Tooltip/Tooltip.tsx",
-        "sourceFingerprint": "b39ec84d7b69e43a32b04fd740bb60e3a1a21e1a95841a8a054ec2456e56ab2e",
+        "sourceFingerprint": "12f7f21024b6f023ff9b80ea128f36f1a52cd2597413d55cd00c32b05e585eeb",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12672,7 +12672,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "bottom",
         "sourceComponent": "Popover",
         "sourceFile": "src/components/Popover/Popover.tsx",
-        "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+        "sourceFingerprint": "f0672d7e72f87b1c5a88a7a94254797d6da55b885477059ad5e84062663f084e",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12691,7 +12691,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "start",
         "sourceComponent": "Popover",
         "sourceFile": "src/components/Popover/Popover.tsx",
-        "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+        "sourceFingerprint": "f0672d7e72f87b1c5a88a7a94254797d6da55b885477059ad5e84062663f084e",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12709,7 +12709,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Popover",
         "sourceFile": "src/components/Popover/Popover.tsx",
-        "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+        "sourceFingerprint": "f0672d7e72f87b1c5a88a7a94254797d6da55b885477059ad5e84062663f084e",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12727,7 +12727,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Popover",
         "sourceFile": "src/components/Popover/Popover.tsx",
-        "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+        "sourceFingerprint": "f0672d7e72f87b1c5a88a7a94254797d6da55b885477059ad5e84062663f084e",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12744,7 +12744,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Generic popover",
         "sourceComponent": "Popover",
         "sourceFile": "src/components/Popover/Popover.tsx",
-        "sourceFingerprint": "d8e0e4e511fa101a57fde8a1df799fcd0c3e3a0e80ec9f950f327875b4cd4eff",
+        "sourceFingerprint": "f0672d7e72f87b1c5a88a7a94254797d6da55b885477059ad5e84062663f084e",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12831,7 +12831,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "item",
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12851,7 +12851,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "default",
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -12869,7 +12869,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12887,7 +12887,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12904,7 +12904,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Export Flight Log",
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12922,7 +12922,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12939,7 +12939,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Icon / Download",
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12957,7 +12957,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": false,
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12974,7 +12974,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "⌘E",
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -12991,7 +12991,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "W3C Menu pattern",
         "sourceComponent": "Menu",
         "sourceFile": "src/components/Menu/Menu.tsx",
-        "sourceFingerprint": "81199197d13262a48ee8d752e7730b50753878949ffe68393522517cdaf5593d",
+        "sourceFingerprint": "b9a85609615571297a5ab2aa83b23078d5871cb68cca65b70c95ebc178d97c54",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -13091,7 +13091,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -13109,7 +13109,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "structuralComposition",
         "documentationState": false,
         "structuralComposition": true,
@@ -13126,7 +13126,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Update Waypoint Coordinate",
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -13144,7 +13144,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "structuralComposition",
         "documentationState": false,
         "structuralComposition": true,
@@ -13161,7 +13161,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Adjusting coordinates will re-sequence downstream navigation points.",
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "codeProp",
         "documentationState": false,
         "structuralComposition": false,
@@ -13179,7 +13179,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "structuralComposition",
         "documentationState": false,
         "structuralComposition": true,
@@ -13197,7 +13197,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": true,
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "structuralComposition",
         "documentationState": false,
         "structuralComposition": true,
@@ -13214,7 +13214,7 @@ const NAV_OVERLAYS_COMPONENTS_DATA = [
         "defaultValue": "Accessible modal dialog",
         "sourceComponent": "Dialog",
         "sourceFile": "src/components/Dialog/Dialog.tsx",
-        "sourceFingerprint": "ee6fb69e3e39c66b24972f01d21efa49ef178b0a31d62ec6befeb8e88904c8e0",
+        "sourceFingerprint": "b77f0276befba03cfcbdeed502b0ceada18d3dbb1403dc8850a37e610e93308b",
         "classification": "documentationState",
         "documentationState": true,
         "structuralComposition": false,
@@ -13619,9 +13619,9 @@ function safeSetPluginData(node, key, value) {
  */
 const WEIGHT_CANDIDATE_STYLES = {
   400: ['Regular', 'Normal', 'Book', 'Roman', '400'],
-  500: ['Medium', 'Semibold', 'SemiBold', 'Regular', '500'],
-  600: ['Semibold', 'SemiBold', 'Demi Bold', 'DemiBold', 'Bold', 'Medium', '600'],
-  700: ['Bold', 'Semibold', 'SemiBold', 'Black', '700']
+  500: ['Medium', 'SemiBold', 'SemiBold', 'Regular', '500'],
+  600: ['SemiBold', 'SemiBold', 'Demi Bold', 'DemiBold', 'Bold', 'Medium', '600'],
+  700: ['Bold', 'SemiBold', 'SemiBold', 'Black', '700']
 };
 
 /**
@@ -13749,10 +13749,10 @@ async function resolveAndTestFont(family, targetWeight, targetWeightName, availa
 }
 
 /**
- * Produces read-only font diagnostics for Segoe UI and Consolas.
+ * Produces read-only font diagnostics for Airdata UI.
  */
 async function getFontDiagnostics(availableFonts) {
-  const families = ['Segoe UI', 'Consolas'];
+  const families = ['Airdata UI'];
   const diagnostics = {};
 
   for (const family of families) {
@@ -13766,11 +13766,11 @@ async function getFontDiagnostics(availableFonts) {
     const availableStyles = familyRecords.map(f => f.fontName.style);
     const isFamilyAvailable = familyRecords.length > 0 || !availableFonts;
 
-    const weightsToTest = family === 'Segoe UI'
+    const weightsToTest = family === 'Airdata UI'
       ? [
           { weight: 400, name: 'Regular' },
           { weight: 500, name: 'Medium' },
-          { weight: 600, name: 'Semibold' },
+          { weight: 600, name: 'SemiBold' },
           { weight: 700, name: 'Bold' }
         ]
       : [
@@ -15311,7 +15311,7 @@ async function runImport(progressCallback) {
   }
 
   // Step 5: Text Styles (13 styles)
-  notify('textStyles', 5, 5, 'Importing 13 typography text styles (Segoe UI / Consolas)...');
+  notify('textStyles', 5, 5, 'Importing 13 typography text styles (Airdata UI)...');
   for (const sDef of TEXT_STYLES_DATA.styles) {
     let style = textStylesByName.get(sDef.figmaName);
 
@@ -15487,13 +15487,13 @@ async function runAudit() {
   const codeStyle = managedTextStyles.find(s => s.name === 'Typography / Code');
   const labelMd = managedTextStyles.find(s => s.name === 'Typography / Label / Md');
 
-  const displayLgOk = displayLg && displayLg.fontSize === 48 && displayLg.fontName.family === 'Segoe UI';
-  const codeStyleOk = codeStyle && codeStyle.fontName.family === 'Consolas';
-  const labelMdOk = labelMd && labelMd.fontName.family === 'Segoe UI';
+  const displayLgOk = displayLg && displayLg.fontSize === 48 && displayLg.fontName.family === 'Airdata UI';
+  const codeStyleOk = codeStyle && codeStyle.fontName.family === 'Airdata UI';
+  const labelMdOk = labelMd && labelMd.fontName.family === 'Airdata UI';
 
   addCheck(
     'text-styles',
-    'Exactly 13 typography text styles exist with locked Segoe UI / Consolas fonts',
+    'Exactly 13 typography text styles exist with locked Airdata UI fonts',
     managedTextStyles.length === 13 && displayLgOk && codeStyleOk && labelMdOk,
     `Found ${managedTextStyles.length}/13 styles (Display Lg: ${displayLg ? displayLg.fontName.family + ' ' + displayLg.fontName.style : 'Missing'}, Code: ${codeStyle ? codeStyle.fontName.family : 'Missing'}, Label Md: ${labelMd ? labelMd.fontName.family + ' ' + labelMd.fontName.style : 'Missing'})`
   );
@@ -15673,8 +15673,8 @@ async function runComponentsImport(progressCallback) {
     console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
 
-  // Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
-  currentOperation = 'Resolving and Loading Segoe UI Typography Fonts';
+  // Resolve and load all locked typography fonts (Airdata UI Regular, SemiBold, Bold)
+  currentOperation = 'Resolving and Loading Airdata UI Typography Fonts';
   const fontCheck = await checkFonts();
   if (!fontCheck.available) {
     throw new Error(`Typography fonts not available: ${fontCheck.missingFonts.map(m => m.message).join('; ')}`);
@@ -15692,10 +15692,10 @@ async function runComponentsImport(progressCallback) {
     }
   }
 
-  const resolvedRegularFont = styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
-  const resolvedLabelSmFont = styleFontMap.get('Typography / Label / Sm') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedLabelMdFont = styleFontMap.get('Typography / Label / Md') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedLabelLgFont = styleFontMap.get('Typography / Label / Lg') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedRegularFont = styleFontMap.get('Typography / Body / Md') || { family: 'Airdata UI', style: 'Regular' };
+  const resolvedLabelSmFont = styleFontMap.get('Typography / Label / Sm') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedLabelMdFont = styleFontMap.get('Typography / Label / Md') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedLabelLgFont = styleFontMap.get('Typography / Label / Lg') || { family: 'Airdata UI', style: 'SemiBold' };
 
   // Look up cached variables and styles
   const allVariables = await getExistingVariables();
@@ -15836,10 +15836,10 @@ async function runComponentsImport(progressCallback) {
     // 1. Ensure node's initial font (Inter Regular) is loaded before fontName reassignment
     await loadExistingTextNodeFonts(textNode);
 
-    // 2. Ensure target Segoe UI font is loaded
+    // 2. Ensure target Airdata UI font is loaded
     await figma.loadFontAsync(targetFont);
 
-    // 3. Set fontName to Segoe UI BEFORE setting characters
+    // 3. Set fontName to Airdata UI BEFORE setting characters
     textNode.fontName = targetFont;
 
     if (typeof options.fontSize === 'number') {
@@ -16118,7 +16118,7 @@ async function runComponentsImport(progressCallback) {
         leadingIconSlot.visible = false;
         c.appendChild(leadingIconSlot);
 
-        // Text label created with guaranteed Segoe UI font loading and assignment order
+        // Text label created with guaranteed Airdata UI font loading and assignment order
         const textStyleName = size === 'sm' ? 'Typography / Label / Sm' : size === 'lg' ? 'Typography / Label / Lg' : 'Typography / Label / Md';
         const targetFont = size === 'sm' ? resolvedLabelSmFont : size === 'lg' ? resolvedLabelLgFont : resolvedLabelMdFont;
         const textStyle = textStyleMap.get(textStyleName);
@@ -16368,7 +16368,7 @@ async function runComponentsImport(progressCallback) {
       c.primaryAxisSizingMode = 'AUTO';
       c.counterAxisSizingMode = 'FIXED';
 
-      // Label created with guaranteed Segoe UI font loading and assignment order
+      // Label created with guaranteed Airdata UI font loading and assignment order
       const labelStyle = textStyleMap.get('Typography / Label / Md');
       const lbl = await safeCreateText(c, {
         name: 'LabelText',
@@ -17567,7 +17567,7 @@ async function runAdvancedImport(progressCallback) {
     console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
 
-  // 2. Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
+  // 2. Resolve and load all locked typography fonts (Airdata UI Regular, SemiBold, Bold)
   const fontCheck = await checkFonts();
   if (!fontCheck.available) {
     throw new Error('Typography fonts not available: ' + fontCheck.missingFonts.map(m => m.message).join('; '));
@@ -17584,9 +17584,9 @@ async function runAdvancedImport(progressCallback) {
     }
   }
 
-  const resolvedBodyFont = styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
-  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedHeadingFont = styleFontMap.get('Typography / Heading / Sm') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedBodyFont = styleFontMap.get('Typography / Body / Md') || { family: 'Airdata UI', style: 'Regular' };
+  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedHeadingFont = styleFontMap.get('Typography / Heading / Sm') || { family: 'Airdata UI', style: 'SemiBold' };
 
   // Retrieve variables & styles
   let allVars = [];
@@ -19290,7 +19290,7 @@ async function runNavOverlaysImport(progressCallback) {
     console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
 
-  // 2. Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
+  // 2. Resolve and load all locked typography fonts (Airdata UI Regular, SemiBold, Bold)
   const fontCheck = await checkFonts();
   if (!fontCheck.available) {
     throw new Error('Typography fonts not available: ' + fontCheck.missingFonts.map(m => m.message).join('; '));
@@ -19307,10 +19307,10 @@ async function runNavOverlaysImport(progressCallback) {
     }
   }
 
-  const resolvedBodyFont = styleFontMap.get('Typography / Body / Sm') || styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
-  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || styleFontMap.get('Typography / Label / Sm') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedSemiboldFont = styleFontMap.get('Typography / Label / Lg') || styleFontMap.get('Typography / Heading / Lg') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedMonoFont = styleFontMap.get('Typography / Code') || { family: 'Consolas', style: 'Regular' };
+  const resolvedBodyFont = styleFontMap.get('Typography / Body / Sm') || styleFontMap.get('Typography / Body / Md') || { family: 'Airdata UI', style: 'Regular' };
+  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || styleFontMap.get('Typography / Label / Sm') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedSemiboldFont = styleFontMap.get('Typography / Label / Lg') || styleFontMap.get('Typography / Heading / Lg') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedMonoFont = styleFontMap.get('Typography / Code') || { family: 'Airdata UI', style: 'Regular' };
 
   let collections = [];
   try {
@@ -22228,7 +22228,7 @@ async function buildOrReconcileCellSet(section, varMap) {
     }
 
     if (tuple.Type === 'head') {
-      textNode.fontName = { family: 'Segoe UI', style: 'Semibold' };
+      textNode.fontName = { family: 'Airdata UI', style: 'SemiBold' };
       textNode.fontSize = 12;
       textNode.lineHeight = { value: 18, unit: 'PIXELS' };
       if (isNewText || !textNode.characters) {
@@ -22236,7 +22236,7 @@ async function buildOrReconcileCellSet(section, varMap) {
       }
       bindFillColor(textNode, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
     } else {
-      textNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+      textNode.fontName = { family: 'Airdata UI', style: 'Regular' };
       if (tuple.Size === 'sm') {
         textNode.fontSize = 12;
         textNode.lineHeight = { value: 18, unit: 'PIXELS' };
@@ -23043,7 +23043,7 @@ async function buildOrReconcileDataTableSet(section, cellSet, rowSet, checkboxSe
         setAirdataOwnership(emptyText, 'empty-text', 'Empty Text', 'text');
         emptyRow.appendChild(emptyText);
       }
-      emptyText.fontName = { family: 'Segoe UI', style: 'Regular' };
+      emptyText.fontName = { family: 'Airdata UI', style: 'Regular' };
       emptyText.fontSize = 14;
       emptyText.lineHeight = { value: 21, unit: 'PIXELS' };
       emptyText.characters = 'No data available.';
@@ -23328,7 +23328,7 @@ async function buildDataComponentsVisualQABoard(section, cellSet, rowSet, tableS
     setAirdataOwnership(titleText, 'board-title', 'Title', 'text');
     headerWrap.appendChild(titleText);
   }
-  titleText.fontName = { family: 'Segoe UI', style: 'Semibold' };
+  titleText.fontName = { family: 'Airdata UI', style: 'SemiBold' };
   titleText.fontSize = 20;
   titleText.lineHeight = { value: 28, unit: 'PIXELS' };
   titleText.characters = 'Table & DataTable Visual Verification Board (Phase 06B.2C)';
@@ -23341,7 +23341,7 @@ async function buildDataComponentsVisualQABoard(section, cellSet, rowSet, tableS
     setAirdataOwnership(descText, 'board-desc', 'Description', 'text');
     headerWrap.appendChild(descText);
   }
-  descText.fontName = { family: 'Segoe UI', style: 'Regular' };
+  descText.fontName = { family: 'Airdata UI', style: 'Regular' };
   descText.fontSize = 13;
   descText.lineHeight = { value: 20, unit: 'PIXELS' };
   descText.characters = 'Comprehensive visual verification: 42 Cell helpers, 16 Row helpers with disabled dual-styling, 12 Table variants, and 24 DataTable variants covering Populated, Selectable, Loading (16px Neutral 200 skeleton), Empty (text-only 32px padding-block), and 100% width Pagination.';
@@ -23377,7 +23377,7 @@ async function buildDataComponentsVisualQABoard(section, cellSet, rowSet, tableS
       setAirdataOwnership(cTitle, `${modelTag}-title`, 'Card Title', 'text');
       card.appendChild(cTitle);
     }
-    cTitle.fontName = { family: 'Segoe UI', style: 'Semibold' };
+    cTitle.fontName = { family: 'Airdata UI', style: 'SemiBold' };
     cTitle.fontSize = 15;
     cTitle.lineHeight = { value: 22, unit: 'PIXELS' };
     bindFillColor(cTitle, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
@@ -23556,8 +23556,8 @@ async function runDataComponentsPreflight() {
 
   // 1C. Verify required fonts without swallowing errors
   const requiredFonts = [
-    { family: 'Segoe UI', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Semibold' },
+    { family: 'Airdata UI', style: 'Regular' },
+    { family: 'Airdata UI', style: 'SemiBold' },
     { family: 'Inter', style: 'Regular' }
   ];
   for (const font of requiredFonts) {
@@ -23682,8 +23682,8 @@ async function runDataComponentsImport(progressCallback) {
   // Safe font loading before canvas mutation (do not swallow errors)
   for (const font of [
     { family: 'Inter', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Semibold' }
+    { family: 'Airdata UI', style: 'Regular' },
+    { family: 'Airdata UI', style: 'SemiBold' }
   ]) {
     await figma.loadFontAsync(font);
   }

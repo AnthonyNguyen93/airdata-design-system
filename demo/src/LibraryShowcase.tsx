@@ -155,7 +155,7 @@ export function LibraryShowcase() {
         display: 'flex',
         flexDirection: 'column',
         gap: '32px',
-        fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif",
+        fontFamily: "'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif",
       }}
     >
       {/* Header Intro */}

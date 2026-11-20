@@ -1,7 +1,7 @@
 {
   "$schema": "https://airdata.design/schema/figma-metadata-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "layout": {
     "breakpoints": [
       {
@@ -656,7 +656,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -1176,7 +1176,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -3046,7 +3046,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -4266,7 +4266,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -4546,7 +4546,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -4806,7 +4806,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -6186,7 +6186,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -6336,7 +6336,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },
@@ -6956,7 +6956,7 @@
         "tokenType": "fontFamily",
         "sourceReference": "{theme.typography.family.sans}",
         "targetFigmaVariable": null,
-        "resolvedValue": "{theme.typography.family.sans}",
+        "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
         "classification": "04B binding target",
         "status": "ready"
       },

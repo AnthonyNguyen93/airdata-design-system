@@ -115,7 +115,7 @@ function fixture() {
   const source=fs.readFileSync(path.join(__dirname,'figma-pilot-desktop.js'),'utf8')+fs.readFileSync(path.join(__dirname,'figma-pilot-visual-repair.js'),'utf8');
   const tokenNames=new Set([...source.matchAll(/'(Semantic \/ Color \/ [^']+|Primitive \/ (?:Color|Space) \/ [^']+|Radius \/ [^']+)'/g)].map(m=>m[1]));
   const variables=[...tokenNames].map((name,i)=>({name,id:`var:${i}`}));
-  const styles=['Typography / Body / Sm','Typography / Label / Sm','Typography / Heading / Lg','Typography / Heading / Md','Typography / Caption'].map((name,i)=>({name,id:`style:${i}`,fontName:{family:'Segoe UI',style:'Regular'}}));
+  const styles=['Typography / Body / Sm','Typography / Label / Sm','Typography / Heading / Lg','Typography / Heading / Md','Typography / Caption'].map((name,i)=>({name,id:`style:${i}`,fontName:{family:'Airdata UI',style:'Regular'}}));
   let creates=0;
   const create=ctor=>()=>{creates++;const n=new ctor();pilot.appendChild(n);return n;};
   const api={root:{children:[baseline,pilot]},currentPage:baseline,

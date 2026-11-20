@@ -109,12 +109,12 @@ async function assertAirdataDocumentPreflight(api: PluginAPI, targetFileKey = 'M
     }
   }
 
-  // Required Segoe UI styles
+  // Required Airdata UI styles
   const styles = await api.getLocalTextStylesAsync();
   for (const name of ['Typography / Heading / Lg', 'Typography / Body / Sm']) {
-    const found = styles.find(s => s.name === name && s.fontName?.family === 'Segoe UI');
+    const found = styles.find(s => s.name === name && s.fontName?.family === 'Airdata UI');
     if (!found) {
-      throw Error('Preflight chỉ đọc thất bại: Thiếu text style Segoe UI "' + name + '".');
+      throw Error('Preflight chỉ đọc thất bại: Thiếu text style Airdata UI "' + name + '".');
     }
   }
 
@@ -670,7 +670,7 @@ console.log('Figma SES sandbox safety verified (0 rejected import expressions).'
 
 fs.writeFileSync(path.join(outDir, 'code.js'), compiled.outputText, 'utf8');
 
-// UI with Segoe UI and clear workflow
+// UI with Airdata UI and clear workflow
 const uiHtml = `<!doctype html>
 <html lang="vi">
 <head>
@@ -678,7 +678,7 @@ const uiHtml = `<!doctype html>
   <title>Airdata · Integrated Master & Screen Runner</title>
   <style>
     body {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       margin: 0;
       padding: 16px;
       line-height: 1.5;
@@ -748,7 +748,7 @@ const uiHtml = `<!doctype html>
     pre#status {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      font-family: Consolas, monospace;
+      font-family: Airdata UI, monospace;
       font-size: 11px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -806,11 +806,11 @@ const uiHtml = `<!doctype html>
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding:6px 10px; background:#f1f5f9; border-radius:6px; border:1px solid #cbd5e1;">
     <span id="bridgeBadge" style="font-weight:600; color:#64748b; font-size:11px;">○ Bridge: Đang kết nối localhost:3846...</span>
-    <span style="font-family:Consolas,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: ${BUILD_CODE}</span>
+    <span style="font-family:Airdata UI,monospace; font-size:11px; color:#334155; background:#e2e8f0; padding:2px 8px; border-radius:12px; font-weight:600;">Build: ${BUILD_CODE}</span>
   </div>
 
   <!-- Real-time Diagnostic HUD -->
-  <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Consolas,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
+  <div id="diagBox" style="background:#0f172a; color:#f8fafc; border-radius:6px; padding:10px 12px; margin-bottom:12px; font-family:Airdata UI,monospace; font-size:11px; border:1px solid #334155; line-height:1.4;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; border-bottom:1px solid #1e293b; padding-bottom:4px;">
       <span style="font-weight:700; color:#38bdf8;">CHẨN ĐOÁN BRIDGE & MẠNG</span>
       <span id="diagBuildText" style="color:#94a3b8; font-size:10px;">${BUILD_CODE}</span>

@@ -115,12 +115,12 @@ Figma Variables do not support composite typography styles (font family + size +
 10. `Typography / Label / Md` (14px / 17.5px / Medium / 0px)
 11. `Typography / Label / Sm` (12px / 15px / Medium / 0px)
 12. `Typography / Caption` (12px / 18px / Regular / 0px)
-13. `Typography / Code` (14px / 21px / Regular / Consolas / 0px)
+13. `Typography / Code` (14px / 21px / Regular / Airdata UI / 0px)
 
 ### Font Availability Contract
-- **Locked Font:** **Segoe UI** is the locked production typeface for all sans-serif text roles; **Consolas** / SFMono is locked for code.
+- **Locked Font:** **Airdata UI** is the locked production typeface for all sans-serif text roles; **Airdata UI** / SFMono is locked for code.
 - **Desktop vs. Browser Figma:** Figma Desktop accesses local system fonts directly. Browser Figma requires the Figma Font Helper daemon.
-- **Fail-Stop Policy:** Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior (using `figma.loadFontAsync` with explicit abort/error notification), but live Figma runtime verification will occur when the plugin is executed within Figma.
+- **Fail-Stop Policy:** Sync contract requires Airdata UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior (using `figma.loadFontAsync` with explicit abort/error notification), but live Figma runtime verification will occur when the plugin is executed within Figma.
 
 ---
 

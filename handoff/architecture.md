@@ -20,7 +20,7 @@ graph TD
 
 ### Tier 1: Primitive Design Tokens (`src/tokens/primitives/`)
 - **Colors**: Palettes covering Neutral (Slate 0–950), Primary (Airdata Forest Green), Accent (Sky Blue), Success, Warning, Error, and Info.
-- **Typography**: System font stack led by **Segoe UI** (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), paired with strict font-size, line-height, and font-weight scales.
+- **Typography**: Self-hosted font stack led by **Airdata UI** (`'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), paired with strict font-size, line-height, and font-weight scales.
 - **Spacing**: 14-step geometric scale spanning from `0px` to `96px` (`0`, `2`, `4`, `8`, `12`, `16`, `20`, `24`, `32`, `40`, `48`, `64`, `80`, `96`).
 - **Border Radius**: 7-step geometric radius tokens from `0px` (`none`) to `9999px` (`full`), featuring standard application values `2px` (`xs`), `4px` (`sm`), `8px` (`md`), `12px` (`lg`), `16px` (`xl`), and `Full: 9999px`.
 - **Elevation**: 4 locked elevation tiers (`shadow.0` to `shadow.3`) combining soft ambient drop shadows and discrete key highlights.
@@ -59,7 +59,7 @@ The foundation sync kit maps design tokens into canonical Figma structures verif
 | **Primitives Collection** | `DS / Primitives` | **165 variables** | Single mode (`Value`). Colors, Spacing (14 steps), Radius (7 steps), Borders (3 steps), Breakpoints (3 steps). |
 | **Theme Collection** | `DS / Theme` | **12 variables** | Single mode (`Airdata`). Brand identity roles (`#16610E`), theme radii (`Radius / Sm`, `Radius / Md`, etc.). |
 | **Semantic Collection** | `DS / Semantic` | **160 variables** | **2 modes**: `Light` and `Dark (Provisional)`. Evaluates to 320 mode assignments across 160 unique variables. |
-| **Typography Styles** | Figma Text Styles | **13 styles** | Segoe UI hierarchy (`Display / Lg`, `Heading / Xl..Sm`, `Body / Lg..Sm`, `Label / Lg..Sm`, `Caption`, `Code`). |
+| **Typography Styles** | Figma Text Styles | **13 styles** | Airdata UI hierarchy (`Display / Lg`, `Heading / Xl..Sm`, `Body / Lg..Sm`, `Label / Lg..Sm`, `Caption`, `Code`). |
 | **Elevation Styles** | Figma Effect Styles | **4 styles** | Levels 0–3 (`Effect / Elevation / 0..3`). Elevation 0 is explicit flat reset; Levels 1–3 use 2 calibrated shadows. |
 | **Manifest Total** | `figma-foundations-manifest.json` | **514 items** | 165 primitives + 12 theme + 320 semantic mode items + 13 text styles + 4 effect styles = 514. |
 
@@ -72,7 +72,7 @@ The foundation sync kit maps design tokens into canonical Figma structures verif
 | **Styling Engine** | Vanilla CSS + CSS Custom Properties | **Zero runtime overhead.** Eliminates JS runtime cost, ensures compatibility with Next.js Server Components, and prevents CSS-in-JS hydration mismatches. Tailwind was rejected to maintain strict proprietary token boundaries. |
 | **Module Format** | CommonJS Only (`dist/index.js`) | Matches verified consumer baseline across internal Airdata toolchains. Misleading `module` / fake ESM claims were removed in Phase 03B to prevent duplicate runtime singletons. Native ESM distribution is planned for a subsequent minor release. |
 | **Public Stylesheet** | Package-root `styles.css` | Emitting `styles.css` at the package root allows consumers to write `import '@airdata/design-system/styles.css'` cleanly without referencing internal compiler folders like `dist/`. |
-| **Typography Family** | Segoe UI Primary | Segoe UI is the locked corporate font family for Airdata enterprise operations. Web font downloads (Inter/Roboto) are suppressed to maximize offline intranet performance. |
+| **Typography Family** | Airdata UI Primary | Airdata UI is the locked corporate font family for Airdata enterprise operations. Web font downloads (Inter/Roboto) are suppressed to maximize offline intranet performance. |
 | **Brand Primary Green** | `#16610E` (`--ds-color-primary-600`) | Distinctive aviation operations green providing optimal WCAG AA contrast ratio (> 4.5:1) against white surfaces. |
 | **Complex Component Architecture** | Structural Composition | Complex components (`DataTable`, `Dialog`) use nested subcomponents rather than Cartesian variant explosion matrices in Figma, capping variant complexity at <= 165 variants per component set. |
 

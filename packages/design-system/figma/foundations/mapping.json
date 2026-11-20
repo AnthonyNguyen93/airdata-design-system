@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "totalMappedItems": 354,
   "mappings": [
     {
@@ -961,7 +961,7 @@
       "collection": "DS / Primitives",
       "mode": "Value",
       "aliasOf": null,
-      "resolvedValue": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace"
+      "resolvedValue": "\"Airdata UI\", ui-monospace, monospace"
     },
     {
       "codeToken": "font.family.sans",
@@ -971,7 +971,7 @@
       "collection": "DS / Primitives",
       "mode": "Value",
       "aliasOf": null,
-      "resolvedValue": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "font.letterSpacing.normal",
@@ -2921,9 +2921,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.body.lg.fontSize",
@@ -2981,9 +2981,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.body.md.fontSize",
@@ -3041,9 +3041,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.body.sm.fontSize",
@@ -3101,9 +3101,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.caption.fontSize",
@@ -3161,9 +3161,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.mono}",
+      "lightValue": "\"Airdata UI\", ui-monospace, monospace",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.mono}"
+      "darkValue": "\"Airdata UI\", ui-monospace, monospace"
     },
     {
       "codeToken": "text.code.fontSize",
@@ -3221,9 +3221,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.display.lg.fontSize",
@@ -3281,9 +3281,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.heading.lg.fontSize",
@@ -3341,9 +3341,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.heading.md.fontSize",
@@ -3401,9 +3401,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.heading.sm.fontSize",
@@ -3461,9 +3461,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.heading.xl.fontSize",
@@ -3521,9 +3521,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.label.lg.fontSize",
@@ -3581,9 +3581,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.label.md.fontSize",
@@ -3641,9 +3641,9 @@
       "collection": "DS / Semantic",
       "mode": "Light & Dark (Provisional)",
       "lightAlias": null,
-      "lightValue": "{theme.typography.family.sans}",
+      "lightValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "darkAlias": null,
-      "darkValue": "{theme.typography.family.sans}"
+      "darkValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
     },
     {
       "codeToken": "text.label.sm.fontSize",
@@ -3701,7 +3701,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 700 (Bold) 48px / 60px"
+      "resolvedValue": "Airdata UI 700 (Bold) 48px / 60px"
     },
     {
       "codeToken": "text.heading.xl",
@@ -3711,7 +3711,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 700 (Bold) 32px / 40px"
+      "resolvedValue": "Airdata UI 700 (Bold) 32px / 40px"
     },
     {
       "codeToken": "text.heading.lg",
@@ -3721,7 +3721,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 600 (Semibold) 24px / 33px"
+      "resolvedValue": "Airdata UI 600 (SemiBold) 24px / 33px"
     },
     {
       "codeToken": "text.heading.md",
@@ -3731,7 +3731,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 600 (Semibold) 20px / 27.5px"
+      "resolvedValue": "Airdata UI 600 (SemiBold) 20px / 27.5px"
     },
     {
       "codeToken": "text.heading.sm",
@@ -3741,7 +3741,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 600 (Semibold) 16px / 22px"
+      "resolvedValue": "Airdata UI 600 (SemiBold) 16px / 22px"
     },
     {
       "codeToken": "text.body.lg",
@@ -3751,7 +3751,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 18px / 29.3px"
+      "resolvedValue": "Airdata UI 400 (Regular) 18px / 29.3px"
     },
     {
       "codeToken": "text.body.md",
@@ -3761,7 +3761,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 16px / 24px"
+      "resolvedValue": "Airdata UI 400 (Regular) 16px / 24px"
     },
     {
       "codeToken": "text.body.sm",
@@ -3771,7 +3771,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 14px / 21px"
+      "resolvedValue": "Airdata UI 400 (Regular) 14px / 21px"
     },
     {
       "codeToken": "text.label.lg",
@@ -3781,7 +3781,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 500 (Medium) 16px / 20px"
+      "resolvedValue": "Airdata UI 500 (Medium) 16px / 20px"
     },
     {
       "codeToken": "text.label.md",
@@ -3791,7 +3791,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 500 (Medium) 14px / 17.5px"
+      "resolvedValue": "Airdata UI 500 (Medium) 14px / 17.5px"
     },
     {
       "codeToken": "text.label.sm",
@@ -3801,7 +3801,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 500 (Medium) 12px / 15px"
+      "resolvedValue": "Airdata UI 500 (Medium) 12px / 15px"
     },
     {
       "codeToken": "text.caption",
@@ -3811,7 +3811,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 12px / 18px"
+      "resolvedValue": "Airdata UI 400 (Regular) 12px / 18px"
     },
     {
       "codeToken": "text.code",
@@ -3821,7 +3821,7 @@
       "collection": null,
       "mode": null,
       "aliasOf": null,
-      "resolvedValue": "Consolas 400 (Regular) 14px / 21px"
+      "resolvedValue": "Airdata UI 400 (Regular) 14px / 21px"
     },
     {
       "codeToken": "shadow.0",

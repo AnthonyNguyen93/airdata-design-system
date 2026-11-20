@@ -22,7 +22,7 @@
   overflow: hidden;
   vertical-align: middle;
   text-align: center;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   font-weight: 500;
   line-height: 1;
   background-color: #BFBFBF;
@@ -133,7 +133,7 @@
   border-radius: 8px;
   background-color: #FF4D4F;
   color: #FFFFFF;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, sans-serif);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;

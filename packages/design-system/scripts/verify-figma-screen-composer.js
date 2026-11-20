@@ -64,7 +64,7 @@ async function main(){
  const again=await compose(f.api,spec);assert.equal(again.created,0);assert.equal(again.reused,4);assert(snapshot(page)===content,'Rerun changed existing screen content/selection');assert(again.postflight.reusedUnchanged);
  page.children[0].setPluginData('airdataScreenStatus','building');
  await assert.rejects(()=>compose(f.api,spec),/Partial\/duplicate/);assert.equal(snapshot(page).includes('Designer title'),true);
- const missing=await prepared();missing.api.loadFontAsync=async()=>{throw Error('Missing Segoe UI');};const untouched=snapshot(missing.api.root);
+ const missing=await prepared();missing.api.loadFontAsync=async()=>{throw Error('Missing Airdata UI');};const untouched=snapshot(missing.api.root);
  await assert.rejects(()=>compose(missing.api,spec),/Missing Segoe/);assert.equal(snapshot(missing.api.root),untouched);
  const missingProp=await prepared();const inp=await missingProp.api.getNodeByIdAsync('4075:2462');const valueKey=Object.keys(inp.componentPropertyDefinitions).find(k=>k.startsWith('Value#'));delete inp.componentPropertyDefinitions[valueKey];const beforeProp=snapshot(missingProp.api.root);
  await assert.rejects(()=>compose(missingProp.api,spec),/Preflight missing property Value/);assert(snapshot(missingProp.api.root)===beforeProp,'Property preflight mutated document');

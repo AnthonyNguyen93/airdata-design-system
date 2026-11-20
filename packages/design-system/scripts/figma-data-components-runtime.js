@@ -625,7 +625,7 @@ async function buildOrReconcileCellSet(section, varMap) {
     }
 
     if (tuple.Type === 'head') {
-      textNode.fontName = { family: 'Segoe UI', style: 'Semibold' };
+      textNode.fontName = { family: 'Airdata UI', style: 'SemiBold' };
       textNode.fontSize = 12;
       textNode.lineHeight = { value: 18, unit: 'PIXELS' };
       if (isNewText || !textNode.characters) {
@@ -633,7 +633,7 @@ async function buildOrReconcileCellSet(section, varMap) {
       }
       bindFillColor(textNode, textSecondaryVar, { r: 0.28, g: 0.33, b: 0.41 });
     } else {
-      textNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+      textNode.fontName = { family: 'Airdata UI', style: 'Regular' };
       if (tuple.Size === 'sm') {
         textNode.fontSize = 12;
         textNode.lineHeight = { value: 18, unit: 'PIXELS' };
@@ -1440,7 +1440,7 @@ async function buildOrReconcileDataTableSet(section, cellSet, rowSet, checkboxSe
         setAirdataOwnership(emptyText, 'empty-text', 'Empty Text', 'text');
         emptyRow.appendChild(emptyText);
       }
-      emptyText.fontName = { family: 'Segoe UI', style: 'Regular' };
+      emptyText.fontName = { family: 'Airdata UI', style: 'Regular' };
       emptyText.fontSize = 14;
       emptyText.lineHeight = { value: 21, unit: 'PIXELS' };
       emptyText.characters = 'No data available.';
@@ -1725,7 +1725,7 @@ async function buildDataComponentsVisualQABoard(section, cellSet, rowSet, tableS
     setAirdataOwnership(titleText, 'board-title', 'Title', 'text');
     headerWrap.appendChild(titleText);
   }
-  titleText.fontName = { family: 'Segoe UI', style: 'Semibold' };
+  titleText.fontName = { family: 'Airdata UI', style: 'SemiBold' };
   titleText.fontSize = 20;
   titleText.lineHeight = { value: 28, unit: 'PIXELS' };
   titleText.characters = 'Table & DataTable Visual Verification Board (Phase 06B.2C)';
@@ -1738,7 +1738,7 @@ async function buildDataComponentsVisualQABoard(section, cellSet, rowSet, tableS
     setAirdataOwnership(descText, 'board-desc', 'Description', 'text');
     headerWrap.appendChild(descText);
   }
-  descText.fontName = { family: 'Segoe UI', style: 'Regular' };
+  descText.fontName = { family: 'Airdata UI', style: 'Regular' };
   descText.fontSize = 13;
   descText.lineHeight = { value: 20, unit: 'PIXELS' };
   descText.characters = 'Comprehensive visual verification: 42 Cell helpers, 16 Row helpers with disabled dual-styling, 12 Table variants, and 24 DataTable variants covering Populated, Selectable, Loading (16px Neutral 200 skeleton), Empty (text-only 32px padding-block), and 100% width Pagination.';
@@ -1774,7 +1774,7 @@ async function buildDataComponentsVisualQABoard(section, cellSet, rowSet, tableS
       setAirdataOwnership(cTitle, `${modelTag}-title`, 'Card Title', 'text');
       card.appendChild(cTitle);
     }
-    cTitle.fontName = { family: 'Segoe UI', style: 'Semibold' };
+    cTitle.fontName = { family: 'Airdata UI', style: 'SemiBold' };
     cTitle.fontSize = 15;
     cTitle.lineHeight = { value: 22, unit: 'PIXELS' };
     bindFillColor(cTitle, textPrimaryVar, { r: 0.06, g: 0.09, b: 0.16 });
@@ -1953,8 +1953,8 @@ async function runDataComponentsPreflight() {
 
   // 1C. Verify required fonts without swallowing errors
   const requiredFonts = [
-    { family: 'Segoe UI', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Semibold' },
+    { family: 'Airdata UI', style: 'Regular' },
+    { family: 'Airdata UI', style: 'SemiBold' },
     { family: 'Inter', style: 'Regular' }
   ];
   for (const font of requiredFonts) {
@@ -2079,8 +2079,8 @@ async function runDataComponentsImport(progressCallback) {
   // Safe font loading before canvas mutation (do not swallow errors)
   for (const font of [
     { family: 'Inter', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Semibold' }
+    { family: 'Airdata UI', style: 'Regular' },
+    { family: 'Airdata UI', style: 'SemiBold' }
   ]) {
     await figma.loadFontAsync(font);
   }

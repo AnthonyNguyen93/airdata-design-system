@@ -32,6 +32,7 @@ To consume the package:
    Your application's `node_modules/@airdata/design-system/` should contain only:
    - `dist/` (compiled CommonJS code and TypeScript declarations)
    - `styles.css` (canonical precompiled stylesheet)
+   - `fonts/` contains the two Airdata UI WOFF2 files and their license. Keep their paths relative to the stylesheet when serving static assets.
    - `package.json`, `README.md`, `CHANGELOG.md`
    *(Zero test suites, source files, or internal tooling are leaked into the bundle).*
 

@@ -20,7 +20,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 ## 2. Design & Token Synchronization Sign-Off
 
 - [x] **Figma Foundation Collections Locked**: 3 canonical variable collections (`DS / Primitives`: 165 variables, `DS / Theme`: 12 variables, `DS / Semantic`: 160 variables across 2 modes = 337 unique variables; 514 manifest items total).
-- [x] **Typography Fidelity**: 13 text styles strictly authored in Segoe UI (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`). Zero synthetic styles.
+- [x] Token và gói web dùng Airdata UI. Stylesheet chính tải cả hai kiểu đứng và nghiêng.
 - [x] **Brand Primary Accent**: Airdata Forest Green `#16610E` (`Brand / Primary`) tested for WCAG 2.1 AA contrast (> 4.5:1).
 - [x] **Elevations & Effects**: 4 locked elevation effect styles (`Effect / Elevation / 0` to `Effect / Elevation / 3`).
 - [x] **Variant Explosion Safeguards**: All 23 Figma component sets enforce <= 165 total variants.
@@ -57,7 +57,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 - [x] Kiểm tra 200 component set Figma (600 biến thể) và liên kết của 200 mẫu Accent.
 - [ ] Designer và Dev đối chiếu icon trên màn hình được triển khai với export React hoặc SVG đã chọn.
-- [ ] Designer chốt font và các độ đậm trước đợt thay typography. Kiểm tra dấu tiếng Việt, nhãn dài và cột số tiền.
+- [ ] Áp dụng Airdata UI cho toàn file Figma, kiểm tra kết quả plugin, dấu tiếng Việt, nhãn dài và cột số tiền trước khi publish. [Hướng dẫn Figma](../packages/design-system/figma/airdata-ui-migration/README.md)
 - [ ] Chủ thư viện kiểm tra quyền truy cập bằng tài khoản nhận bàn giao và ghi phiên bản publish nếu có.
 - [ ] Dev ghi commit, checksum gói và kết quả chạy thử trên ứng dụng nhận bàn giao.
 

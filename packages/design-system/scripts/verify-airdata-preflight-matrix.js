@@ -4,7 +4,7 @@
  * 1. Correct fileKey ('MMpjP9AnveDuv43uqRxMsQ') -> Preflight passes, execution proceeds.
  * 2. Wrong fileKey ('wrong-file-key') -> Preflight immediately blocks, 0 document mutations.
  * 3. fileKey is undefined:
- *    a. Valid Airdata document (baseline 0:1, 20 sets/198 variants, required sets, Segoe UI, tokens) -> PASS
+ *    a. Valid Airdata document (baseline 0:1, 20 sets/198 variants, required sets, Airdata UI, tokens) -> PASS
  *    b. Mismatched/invalid documents (missing baseline, wrong inventory, missing sets, missing styles, missing tokens, wrong collection) -> ALL BLOCKED, 0 mutations.
  * 4. Preflight is strictly executed before ANY write operation (including master repair in RUN_ALL_PIPELINE).
  */
@@ -349,7 +349,7 @@ async function runTestMatrix() {
     console.log('  -> PASS: Sub-case 3b.3 blocked (missing required Input 4075:2462).');
   }
 
-  // Sub-case 3b.4: Missing Segoe UI text style
+  // Sub-case 3b.4: Missing Airdata UI text style
   {
     const f = await buildValidAirdataFixture();
     delete f.api.fileKey;
@@ -361,9 +361,9 @@ async function runTestMatrix() {
     await f.api.ui.onmessage({ type: 'RUN_ALL_PIPELINE' }, { origin: 'test' });
     const err = messages.filter(m => m.type === 'ERROR').pop();
     assert.ok(err, 'Must fail when required text styles missing');
-    assert.ok(err.message.includes('Thiếu text style Segoe UI'), 'Error must identify missing style');
+    assert.ok(err.message.includes('Thiếu text style Airdata UI'), 'Error must identify missing style');
     assert.equal(snapshot(f.api.root), before, 'Zero mutations when text styles missing');
-    console.log('  -> PASS: Sub-case 3b.4 blocked (missing Segoe UI text style).');
+    console.log('  -> PASS: Sub-case 3b.4 blocked (missing Airdata UI text style).');
   }
 
   // Sub-case 3b.5: Missing required token

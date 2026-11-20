@@ -11,7 +11,7 @@
  * 7. Verification that premature component elevation tokens (elevation.card, raised, dropdown, popover, modal) are removed
  * 8. Zero component-level elevation tokens created (card.elevation, dialog.elevation, etc.)
  * 9. Locked Phase 01B Color Foundation remains completely unaltered (#16610E)
- * 10. Locked Phase 01C Typography Foundation remains completely unaltered (Segoe UI stack)
+ * 10. Locked Phase 01C Typography Foundation remains completely unaltered (Airdata UI stack)
  * 11. Locked Phase 01D Spacing Foundation remains completely unaltered (14 approved tokens)
  * 12. Locked Phase 01E Radius + Border Foundation remains completely unaltered (7 radius, 3 border widths)
  * 13. Zero UI components or page layouts created
@@ -163,8 +163,8 @@ if (corporateGreen === '#16610E') {
 
 // Typography:
 const sansStack = primTypography.font?.family?.sans?.$value;
-if (sansStack && sansStack.startsWith('"Segoe UI"')) {
-  console.log('  ✓ Phase 01C Locked Typography Foundation verified: Segoe UI system stack.');
+if (sansStack && sansStack.startsWith('"Airdata UI"')) {
+  console.log('  ✓ Phase 01C Locked Typography Foundation verified: Airdata UI system stack.');
 } else {
   console.error(`✗ Phase 01C Typography stack altered! Found: ${sansStack}`);
   pass = false;

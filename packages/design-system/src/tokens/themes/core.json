@@ -39,7 +39,7 @@
         "sans": {
           "$value": "{font.family.sans}",
           "$type": "fontFamily",
-          "$description": "Theme primary sans-serif product font role, resolving to corporate Segoe UI primitive"
+          "$description": "Theme primary sans-serif product font role, resolving to corporate Airdata UI primitive"
         },
         "mono": {
           "$value": "{font.family.mono}",

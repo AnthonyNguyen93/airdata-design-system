@@ -28,8 +28,8 @@
       --color-info-bg: #f0f9ff;
       --color-info-text: #075985;
       --color-info-border: #bae6fd;
-      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      --font-mono: 'Consolas', 'SF Mono', monospace;
+      --font-sans: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: 'Airdata UI', 'SF Mono', monospace;
       --radius-sm: 4px;
       --radius-md: 6px;
       --radius-lg: 8px;
@@ -482,7 +482,7 @@
           </div>
           <div class="kv-item">
             <span class="kv-label">Locked Font Contract</span>
-            <span class="kv-val" id="fontStatus">Resolving Segoe UI & Consolas...</span>
+            <span class="kv-val" id="fontStatus">Resolving Airdata UI & Airdata UI...</span>
           </div>
           <div class="kv-item">
             <span class="kv-label">Collision Strategy</span>
@@ -509,7 +509,7 @@
           </div>
           <div class="metric-box">
             <div class="metric-num">13</div>
-            <div class="metric-label">Typography Text Styles (Segoe UI & Consolas)</div>
+            <div class="metric-label">Typography Text Styles (Airdata UI & Airdata UI)</div>
           </div>
           <div class="metric-box">
             <div class="metric-num">4</div>
@@ -602,7 +602,7 @@
     <section class="tab-pane" id="tab-fonts">
       <div class="card">
         <div class="card-title">
-          <span>Segoe UI Diagnostics</span>
+          <span>Airdata UI Diagnostics</span>
           <span class="badge" id="segoeBadge">Checking...</span>
         </div>
         <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px;">Available font styles in Figma:</div>
@@ -626,7 +626,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Consolas Diagnostics</span>
+          <span>Airdata UI Diagnostics</span>
           <span class="badge" id="consolasBadge">Checking...</span>
         </div>
         <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px;">Available font styles in Figma:</div>
@@ -1817,8 +1817,8 @@
     }
 
     function renderFontDiagnostics(diagnostics, missingFonts) {
-      // Segoe UI
-      const segoe = diagnostics['Segoe UI'];
+      // Airdata UI
+      const segoe = diagnostics['Airdata UI'];
       const segoeBadge = document.getElementById('segoeBadge');
       const segoeChips = document.getElementById('segoeStylesList');
       const segoeTbody = document.getElementById('segoeMappingTbody');
@@ -1843,7 +1843,7 @@
         const weightRows = [
           { weight: 400, role: 'Body / Caption', targetName: 'Regular' },
           { weight: 500, role: 'Interactive Labels', targetName: 'Medium' },
-          { weight: 600, role: 'Section Headings', targetName: 'Semibold' },
+          { weight: 600, role: 'Section Headings', targetName: 'SemiBold' },
           { weight: 700, role: 'Display / Page Headings', targetName: 'Bold' }
         ];
 
@@ -1857,15 +1857,15 @@
           tr.innerHTML = `
             <td><strong>${r.role}</strong> (${r.weight})</td>
             <td><code>${r.targetName}</code></td>
-            <td><code>Segoe UI ${mapInfo.resolvedStyle || '—'}</code></td>
+            <td><code>Airdata UI ${mapInfo.resolvedStyle || '—'}</code></td>
             <td>${statusText}</td>
           `;
           segoeTbody.appendChild(tr);
         });
       }
 
-      // Consolas
-      const consolas = diagnostics['Consolas'];
+      // Airdata UI
+      const consolas = diagnostics['Airdata UI'];
       const consolasBadge = document.getElementById('consolasBadge');
       const consolasChips = document.getElementById('consolasStylesList');
       const consolasTbody = document.getElementById('consolasMappingTbody');
@@ -1896,7 +1896,7 @@
         tr.innerHTML = `
           <td><strong>Monospace Code</strong> (400)</td>
           <td><code>Regular</code></td>
-          <td><code>Consolas ${mapInfo.resolvedStyle || '—'}</code></td>
+          <td><code>Airdata UI ${mapInfo.resolvedStyle || '—'}</code></td>
           <td>${statusText}</td>
         `;
         consolasTbody.appendChild(tr);

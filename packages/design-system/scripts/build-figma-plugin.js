@@ -222,7 +222,7 @@ function build() {
  * - Zero personal access tokens or credentials.
  * - Default DRY RUN preflight mode before any writes.
  * - Dynamic font style resolution based on actual Figma available font records.
- * - Safe semantic fallback for Segoe UI 500 (Medium -> Semibold on Windows).
+ * - Safe semantic fallback for Airdata UI 500 (Medium -> Semibold on Windows).
  * - Distinguishes font family missing, specific style missing, and load failure.
  * - Zero silent font family substitutions.
  * - Preserves exact variable aliases across collections (Primitives -> Theme -> Semantic).
@@ -291,9 +291,9 @@ function safeSetPluginData(node, key, value) {
  */
 const WEIGHT_CANDIDATE_STYLES = {
   400: ['Regular', 'Normal', 'Book', 'Roman', '400'],
-  500: ['Medium', 'Semibold', 'SemiBold', 'Regular', '500'],
-  600: ['Semibold', 'SemiBold', 'Demi Bold', 'DemiBold', 'Bold', 'Medium', '600'],
-  700: ['Bold', 'Semibold', 'SemiBold', 'Black', '700']
+  500: ['Medium', 'SemiBold', 'SemiBold', 'Regular', '500'],
+  600: ['SemiBold', 'SemiBold', 'Demi Bold', 'DemiBold', 'Bold', 'Medium', '600'],
+  700: ['Bold', 'SemiBold', 'SemiBold', 'Black', '700']
 };
 
 /**
@@ -421,10 +421,10 @@ async function resolveAndTestFont(family, targetWeight, targetWeightName, availa
 }
 
 /**
- * Produces read-only font diagnostics for Segoe UI and Consolas.
+ * Produces read-only font diagnostics for Airdata UI.
  */
 async function getFontDiagnostics(availableFonts) {
-  const families = ['Segoe UI', 'Consolas'];
+  const families = ['Airdata UI'];
   const diagnostics = {};
 
   for (const family of families) {
@@ -438,11 +438,11 @@ async function getFontDiagnostics(availableFonts) {
     const availableStyles = familyRecords.map(f => f.fontName.style);
     const isFamilyAvailable = familyRecords.length > 0 || !availableFonts;
 
-    const weightsToTest = family === 'Segoe UI'
+    const weightsToTest = family === 'Airdata UI'
       ? [
           { weight: 400, name: 'Regular' },
           { weight: 500, name: 'Medium' },
-          { weight: 600, name: 'Semibold' },
+          { weight: 600, name: 'SemiBold' },
           { weight: 700, name: 'Bold' }
         ]
       : [
@@ -1983,7 +1983,7 @@ async function runImport(progressCallback) {
   }
 
   // Step 5: Text Styles (13 styles)
-  notify('textStyles', 5, 5, 'Importing 13 typography text styles (Segoe UI / Consolas)...');
+  notify('textStyles', 5, 5, 'Importing 13 typography text styles (Airdata UI)...');
   for (const sDef of TEXT_STYLES_DATA.styles) {
     let style = textStylesByName.get(sDef.figmaName);
 
@@ -2159,13 +2159,13 @@ async function runAudit() {
   const codeStyle = managedTextStyles.find(s => s.name === 'Typography / Code');
   const labelMd = managedTextStyles.find(s => s.name === 'Typography / Label / Md');
 
-  const displayLgOk = displayLg && displayLg.fontSize === 48 && displayLg.fontName.family === 'Segoe UI';
-  const codeStyleOk = codeStyle && codeStyle.fontName.family === 'Consolas';
-  const labelMdOk = labelMd && labelMd.fontName.family === 'Segoe UI';
+  const displayLgOk = displayLg && displayLg.fontSize === 48 && displayLg.fontName.family === 'Airdata UI';
+  const codeStyleOk = codeStyle && codeStyle.fontName.family === 'Airdata UI';
+  const labelMdOk = labelMd && labelMd.fontName.family === 'Airdata UI';
 
   addCheck(
     'text-styles',
-    'Exactly 13 typography text styles exist with locked Segoe UI / Consolas fonts',
+    'Exactly 13 typography text styles exist with locked Airdata UI fonts',
     managedTextStyles.length === 13 && displayLgOk && codeStyleOk && labelMdOk,
     \`Found \${managedTextStyles.length}/13 styles (Display Lg: \${displayLg ? displayLg.fontName.family + ' ' + displayLg.fontName.style : 'Missing'}, Code: \${codeStyle ? codeStyle.fontName.family : 'Missing'}, Label Md: \${labelMd ? labelMd.fontName.family + ' ' + labelMd.fontName.style : 'Missing'})\`
   );
@@ -2345,8 +2345,8 @@ async function runComponentsImport(progressCallback) {
     console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
 
-  // Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
-  currentOperation = 'Resolving and Loading Segoe UI Typography Fonts';
+  // Resolve and load all locked typography fonts (Airdata UI Regular, SemiBold, Bold)
+  currentOperation = 'Resolving and Loading Airdata UI Typography Fonts';
   const fontCheck = await checkFonts();
   if (!fontCheck.available) {
     throw new Error(\`Typography fonts not available: \${fontCheck.missingFonts.map(m => m.message).join('; ')}\`);
@@ -2364,10 +2364,10 @@ async function runComponentsImport(progressCallback) {
     }
   }
 
-  const resolvedRegularFont = styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
-  const resolvedLabelSmFont = styleFontMap.get('Typography / Label / Sm') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedLabelMdFont = styleFontMap.get('Typography / Label / Md') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedLabelLgFont = styleFontMap.get('Typography / Label / Lg') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedRegularFont = styleFontMap.get('Typography / Body / Md') || { family: 'Airdata UI', style: 'Regular' };
+  const resolvedLabelSmFont = styleFontMap.get('Typography / Label / Sm') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedLabelMdFont = styleFontMap.get('Typography / Label / Md') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedLabelLgFont = styleFontMap.get('Typography / Label / Lg') || { family: 'Airdata UI', style: 'SemiBold' };
 
   // Look up cached variables and styles
   const allVariables = await getExistingVariables();
@@ -2508,10 +2508,10 @@ async function runComponentsImport(progressCallback) {
     // 1. Ensure node's initial font (Inter Regular) is loaded before fontName reassignment
     await loadExistingTextNodeFonts(textNode);
 
-    // 2. Ensure target Segoe UI font is loaded
+    // 2. Ensure target Airdata UI font is loaded
     await figma.loadFontAsync(targetFont);
 
-    // 3. Set fontName to Segoe UI BEFORE setting characters
+    // 3. Set fontName to Airdata UI BEFORE setting characters
     textNode.fontName = targetFont;
 
     if (typeof options.fontSize === 'number') {
@@ -2790,7 +2790,7 @@ async function runComponentsImport(progressCallback) {
         leadingIconSlot.visible = false;
         c.appendChild(leadingIconSlot);
 
-        // Text label created with guaranteed Segoe UI font loading and assignment order
+        // Text label created with guaranteed Airdata UI font loading and assignment order
         const textStyleName = size === 'sm' ? 'Typography / Label / Sm' : size === 'lg' ? 'Typography / Label / Lg' : 'Typography / Label / Md';
         const targetFont = size === 'sm' ? resolvedLabelSmFont : size === 'lg' ? resolvedLabelLgFont : resolvedLabelMdFont;
         const textStyle = textStyleMap.get(textStyleName);
@@ -3040,7 +3040,7 @@ async function runComponentsImport(progressCallback) {
       c.primaryAxisSizingMode = 'AUTO';
       c.counterAxisSizingMode = 'FIXED';
 
-      // Label created with guaranteed Segoe UI font loading and assignment order
+      // Label created with guaranteed Airdata UI font loading and assignment order
       const labelStyle = textStyleMap.get('Typography / Label / Md');
       const lbl = await safeCreateText(c, {
         name: 'LabelText',
@@ -4239,7 +4239,7 @@ async function runAdvancedImport(progressCallback) {
     console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
 
-  // 2. Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
+  // 2. Resolve and load all locked typography fonts (Airdata UI Regular, SemiBold, Bold)
   const fontCheck = await checkFonts();
   if (!fontCheck.available) {
     throw new Error('Typography fonts not available: ' + fontCheck.missingFonts.map(m => m.message).join('; '));
@@ -4256,9 +4256,9 @@ async function runAdvancedImport(progressCallback) {
     }
   }
 
-  const resolvedBodyFont = styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
-  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedHeadingFont = styleFontMap.get('Typography / Heading / Sm') || { family: 'Segoe UI', style: 'Semibold' };
+  const resolvedBodyFont = styleFontMap.get('Typography / Body / Md') || { family: 'Airdata UI', style: 'Regular' };
+  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedHeadingFont = styleFontMap.get('Typography / Heading / Sm') || { family: 'Airdata UI', style: 'SemiBold' };
 
   // Retrieve variables & styles
   let allVars = [];
@@ -5962,7 +5962,7 @@ async function runNavOverlaysImport(progressCallback) {
     console.warn('[Airdata] Inter Regular default font load notice:', e);
   }
 
-  // 2. Resolve and load all locked typography fonts (Segoe UI Regular, Semibold, Bold, Consolas)
+  // 2. Resolve and load all locked typography fonts (Airdata UI Regular, SemiBold, Bold)
   const fontCheck = await checkFonts();
   if (!fontCheck.available) {
     throw new Error('Typography fonts not available: ' + fontCheck.missingFonts.map(m => m.message).join('; '));
@@ -5979,10 +5979,10 @@ async function runNavOverlaysImport(progressCallback) {
     }
   }
 
-  const resolvedBodyFont = styleFontMap.get('Typography / Body / Sm') || styleFontMap.get('Typography / Body / Md') || { family: 'Segoe UI', style: 'Regular' };
-  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || styleFontMap.get('Typography / Label / Sm') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedSemiboldFont = styleFontMap.get('Typography / Label / Lg') || styleFontMap.get('Typography / Heading / Lg') || { family: 'Segoe UI', style: 'Semibold' };
-  const resolvedMonoFont = styleFontMap.get('Typography / Code') || { family: 'Consolas', style: 'Regular' };
+  const resolvedBodyFont = styleFontMap.get('Typography / Body / Sm') || styleFontMap.get('Typography / Body / Md') || { family: 'Airdata UI', style: 'Regular' };
+  const resolvedLabelFont = styleFontMap.get('Typography / Label / Md') || styleFontMap.get('Typography / Label / Sm') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedSemiboldFont = styleFontMap.get('Typography / Label / Lg') || styleFontMap.get('Typography / Heading / Lg') || { family: 'Airdata UI', style: 'SemiBold' };
+  const resolvedMonoFont = styleFontMap.get('Typography / Code') || { family: 'Airdata UI', style: 'Regular' };
 
   let collections = [];
   try {

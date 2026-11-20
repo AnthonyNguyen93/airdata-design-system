@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  font-family: var(--ds-component-badge-font-family, var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif));
+  font-family: var(--ds-component-badge-font-family, var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif));
   font-weight: var(--ds-component-badge-font-weight, 500);
   border-radius: var(--ds-component-badge-radius-default, var(--ds-theme-radius-sm, 4px));
   border-style: solid;

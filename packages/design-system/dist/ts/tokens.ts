@@ -627,14 +627,14 @@ export const primitiveTokens = {
     "$description": "96px - Maximum page layout breathing room, expansive section padding"
   },
   "font.family.sans": {
-    "$value": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "$value": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
     "$type": "fontFamily",
-    "$description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+    "$description": "Default and corporate font family for Airdata products, served with the package"
   },
   "font.family.mono": {
-    "$value": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+    "$value": "\"Airdata UI\", ui-monospace, monospace",
     "$type": "fontFamily",
-    "$description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+    "$description": "Technical text uses the product typeface. The mono token name remains available for existing consumers."
   },
   "font.weight.regular": {
     "$value": "400",

@@ -16,9 +16,9 @@ The plugin produces **REAL editable native Figma vector nodes, components, compo
   - **Total: 337 unique variables** (accounting for 320 semantic mode value assignments).
 - **13 Typography Text Styles**:
   - Canonical roles from Display Lg to Code.
-  - Segoe UI (Regular, Medium, Semibold, Bold) and Consolas (Regular).
-  - **Dynamic Font Resolution Engine**: Queries available font records via `figma.listAvailableFontsAsync()`. Resolves weight 500 to `Semibold` when native `Medium` is absent (such as standard Windows Segoe UI), preserving interactive label emphasis without silent family substitution.
-  - **Fail-stop font policy**: Sync halts immediately if required font families (`Segoe UI`, `Consolas`) are missing locally.
+  - Airdata UI (Regular, Medium, Semibold, Bold) and Airdata UI (Regular).
+  - **Dynamic Font Resolution Engine**: Queries available font records via `figma.listAvailableFontsAsync()`. Resolves weight 500 to `Semibold` when native `Medium` is absent (such as standard Windows Airdata UI), preserving interactive label emphasis without silent family substitution.
+  - **Fail-stop font policy**: Sync halts immediately if required font families (`Airdata UI`, `Airdata UI`) are missing locally.
 - **4 Elevation Effect Styles**:
   - Level 0 (flat surface reset) through Level 3 (calibrated dual drop shadows).
 
@@ -168,8 +168,8 @@ The plugin produces **REAL editable native Figma vector nodes, components, compo
 - **Figma App**: **Figma Desktop app** is required for local plugin development manifest loading.
 - **Target File**: An open **Figma Design file** (`figma.editorType === 'figma'`). FigJam and Figma Slides are not supported.
 - **Required Fonts**:
-  - `Segoe UI` (Windows system font, weights: Regular, Semibold, Bold).
-  - `Consolas` (Windows system monospace font, weight: Regular).
+  - `Airdata UI` (Windows system font, weights: Regular, Semibold, Bold).
+  - `Airdata UI` (Windows system monospace font, weight: Regular).
 
 ---
 
@@ -224,7 +224,7 @@ The plugin **Airdata Design System — Foundations & Components** will appear un
 - Read-only 9-point verification of foundational collections, variables, aliases, and styles.
 
 ### Tab 4: Font Diagnostics
-- Displays discovered styles for Segoe UI and Consolas with role-to-style mappings.
+- Displays discovered styles for Airdata UI with role-to-style mappings.
 
 ### Tab 5: Icons & Components (Phase 06B.1)
 - **Preflight Requirement**: Verifies that Foundations collections (`DS / Primitives`, `DS / Theme`, `DS / Semantic`) are present before component import.

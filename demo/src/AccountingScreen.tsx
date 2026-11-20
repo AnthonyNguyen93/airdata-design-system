@@ -124,7 +124,7 @@ export function AccountingScreen({
       accessor: (row) => (
         <span
           style={{
-            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif)',
             fontWeight: 400,
             color: 'var(--ds-color-text-primary, #0F172A)',
           }}
@@ -184,7 +184,7 @@ export function AccountingScreen({
       accessor: (row) => (
         <span
           style={{
-            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif)',
             fontWeight: 400,
             color: 'var(--ds-color-text-primary, #0F172A)',
           }}
@@ -227,7 +227,7 @@ export function AccountingScreen({
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif)',
+        fontFamily: 'var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif)',
       }}
     >
       {/* 1. Header: Title & Subtitle */}
@@ -235,7 +235,7 @@ export function AccountingScreen({
         <h1
           style={{
             margin: '0 0 6px 0',
-            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif)',
             fontSize: targetWidth <= 1024 ? '24px' : '28px',
             fontWeight: 700,
             lineHeight: '32px',
@@ -247,7 +247,7 @@ export function AccountingScreen({
         <p
           style={{
             margin: 0,
-            fontFamily: 'var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif)',
+            fontFamily: 'var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif)',
             fontSize: '14px',
             lineHeight: '20px',
             color: 'var(--ds-color-text-secondary, #64748B)',

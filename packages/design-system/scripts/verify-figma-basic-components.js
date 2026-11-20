@@ -292,15 +292,15 @@ class MockEffectStyle extends MockPluginDataStore {
 }
 
 const DEFAULT_WINDOWS_AVAILABLE_FONTS = [
-  { fontName: { family: 'Segoe UI', style: 'Regular' } },
-  { fontName: { family: 'Segoe UI', style: 'Italic' } },
-  { fontName: { family: 'Segoe UI', style: 'Semilight' } },
-  { fontName: { family: 'Segoe UI', style: 'Semibold' } },
-  { fontName: { family: 'Segoe UI', style: 'Bold' } },
-  { fontName: { family: 'Segoe UI', style: 'Black' } },
-  { fontName: { family: 'Consolas', style: 'Regular' } },
-  { fontName: { family: 'Consolas', style: 'Bold' } },
-  { fontName: { family: 'Consolas', style: 'Italic' } },
+  { fontName: { family: 'Airdata UI', style: 'Regular' } },
+  { fontName: { family: 'Airdata UI', style: 'Italic' } },
+  { fontName: { family: 'Airdata UI', style: 'Semilight' } },
+  { fontName: { family: 'Airdata UI', style: 'SemiBold' } },
+  { fontName: { family: 'Airdata UI', style: 'Bold' } },
+  { fontName: { family: 'Airdata UI', style: 'Black' } },
+  { fontName: { family: 'Airdata UI', style: 'Regular' } },
+  { fontName: { family: 'Airdata UI', style: 'Bold' } },
+  { fontName: { family: 'Airdata UI', style: 'Italic' } },
   { fontName: { family: 'Inter', style: 'Regular' } }
 ];
 
@@ -628,7 +628,7 @@ async function runTests() {
   // 2. Unloaded fontName reassignment without loading current font strictly throws
   let unloadedFontReassignRejected = false;
   try {
-    freshTextNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+    freshTextNode.fontName = { family: 'Airdata UI', style: 'Regular' };
   } catch (err) {
     unloadedFontReassignRejected = err.message.includes('Cannot write to node with unloaded font "Inter Regular"');
   }
@@ -638,26 +638,26 @@ async function runTests() {
   await fontMockEnv.loadFontAsync({ family: 'Inter', style: 'Regular' });
   let unloadedTargetFontRejected = false;
   try {
-    freshTextNode.fontName = { family: 'Segoe UI', style: 'Bold' };
+    freshTextNode.fontName = { family: 'Airdata UI', style: 'Bold' };
   } catch (err) {
-    unloadedTargetFontRejected = err.message.includes('Cannot set fontName to unloaded font "Segoe UI Bold"');
+    unloadedTargetFontRejected = err.message.includes('Cannot set fontName to unloaded font "Airdata UI Bold"');
   }
   assert(unloadedTargetFontRejected, 'Setting fontName to unloaded target font strictly rejected');
 
   // 4. Loading both current and target font allows fontName reassignment and characters write
-  await fontMockEnv.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
-  freshTextNode.fontName = { family: 'Segoe UI', style: 'Bold' };
+  await fontMockEnv.loadFontAsync({ family: 'Airdata UI', style: 'Bold' });
+  freshTextNode.fontName = { family: 'Airdata UI', style: 'Bold' };
   freshTextNode.characters = 'Valid Text';
   assert(freshTextNode.characters === 'Valid Text' && freshTextNode.fontName.style === 'Bold', 'Valid characters write succeeds after font loading and assignment in exact order');
 
-  // 5. Test font fallback: Segoe UI Medium (500) -> Semibold on standard Windows font list
+  // 5. Test font fallback: Airdata UI Medium (500) -> Semibold on standard Windows font list
   global.figma = fontMockEnv;
   const fontDiagnostics = await pluginModule.checkFonts();
   assert(fontDiagnostics.available, 'checkFonts reports available === true with standard Windows fonts');
-  const segoeDiag = fontDiagnostics.diagnostics['Segoe UI'];
-  assert(segoeDiag && segoeDiag.mapping['500'], 'Segoe UI weight 500 mapping exists');
-  assert(segoeDiag.mapping['500'].resolvedStyle === 'Semibold', 'Segoe UI Medium (500) accurately resolves to Semibold fallback on standard Windows');
-  assert(segoeDiag.mapping['500'].resolutionType === 'SEMANTIC_FALLBACK', 'Segoe UI Medium (500) resolutionType is SEMANTIC_FALLBACK');
+  const segoeDiag = fontDiagnostics.diagnostics['Airdata UI'];
+  assert(segoeDiag && segoeDiag.mapping['500'], 'Airdata UI weight 500 mapping exists');
+  assert(segoeDiag.mapping['500'].resolvedStyle === 'SemiBold', 'Airdata UI Medium (500) accurately resolves to Semibold fallback on standard Windows');
+  assert(segoeDiag.mapping['500'].resolutionType === 'SEMANTIC_FALLBACK', 'Airdata UI Medium (500) resolutionType is SEMANTIC_FALLBACK');
 
   // 6. Mock Runtime Preflight / Dry-Run
   console.log('\n6. Auditing Mock Runtime Preflight / Dry-Run:');
@@ -890,8 +890,8 @@ async function runTests() {
 
   assert(allTextNodes.length > 0, `Found ${allTextNodes.length} native text nodes across all 8 component sets`);
 
-  const allUsingSegoe = allTextNodes.every(t => t.fontName && t.fontName.family === 'Segoe UI');
-  assert(allUsingSegoe, '100% of all text nodes across all 8 component sets use locked "Segoe UI" typography family');
+  const allUsingSegoe = allTextNodes.every(t => t.fontName && t.fontName.family === 'Airdata UI');
+  assert(allUsingSegoe, '100% of all text nodes across all 8 component sets use locked "Airdata UI" typography family');
 
   const zeroUsingInter = allTextNodes.every(t => !t.fontName || t.fontName.family !== 'Inter');
   assert(zeroUsingInter, 'Zero text nodes remain with default unloaded "Inter" family');

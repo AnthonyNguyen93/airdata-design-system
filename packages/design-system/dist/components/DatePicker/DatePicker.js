@@ -48,7 +48,7 @@ const WEEKDAY_FULL_NAMES_VI = [
  * Airdata Design System — DatePicker Component
  *
  * Single date and date range picker component adhering to the Airdata Design System
- * tokens, Segoe UI typography, and Phase 02A accessibility specifications.
+ * tokens, Airdata UI typography, and Phase 02A accessibility specifications.
  * Pinned to local calendar time (zero UTC timezone shift).
  */
 exports.DatePicker = React.forwardRef(function DatePicker(props, forwardedRef) {

@@ -4,7 +4,7 @@ This document provides a concise, authoritative human-readable mapping between p
 
 **Source of Truth:** Code + Tokens (`packages/design-system/src/components/` & `src/tokens/`)  
 **Sync Status:** Phase 04B Component Mapping Synchronized  
-**Fingerprint:** `ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73`  
+**Fingerprint:** `e6fd51fa59cbeab06c21f2c390840a9b86a82bfaed84759a00902fe03e8f4b77`  
 **Total Mapped Components:** 23  
 **Total Component Token Bindings:** 687  
 **Total Seed Icons:** 27  
@@ -100,6 +100,6 @@ All component text roles map strictly to the 13 locked Phase 04A text styles:
 - **Button lg / Tab lg:** `Typography / Label / Lg` (16px / Medium)
 - **Input Text / Textarea Text / Combobox Options:** `Typography / Body / Md` (16px / Regular)
 - **Table Cell / Breadcrumb / Menu Item / Popover:** `Typography / Body / Sm` (14px / Regular)
-- **Helper Text / Error Messages / Tooltip / Code:** `Typography / Caption` (12px / Regular) & `Typography / Code` (14px / Consolas)
+- **Helper Text / Error Messages / Tooltip / Code:** `Typography / Caption` (12px / Regular) & `Typography / Code` (14px / Airdata UI)
 - **Alert Title:** `Typography / Heading / Sm` (16px / Semibold)
 - **Dialog Title:** `Typography / Heading / Lg` (24px / Semibold)

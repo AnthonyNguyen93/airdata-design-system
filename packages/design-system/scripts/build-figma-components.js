@@ -1388,7 +1388,7 @@ All component text roles map strictly to the 13 locked Phase 04A text styles:
 - **Button lg / Tab lg:** \`Typography / Label / Lg\` (16px / Medium)
 - **Input Text / Textarea Text / Combobox Options:** \`Typography / Body / Md\` (16px / Regular)
 - **Table Cell / Breadcrumb / Menu Item / Popover:** \`Typography / Body / Sm\` (14px / Regular)
-- **Helper Text / Error Messages / Tooltip / Code:** \`Typography / Caption\` (12px / Regular) & \`Typography / Code\` (14px / Consolas)
+- **Helper Text / Error Messages / Tooltip / Code:** \`Typography / Caption\` (12px / Regular) & \`Typography / Code\` (14px / Airdata UI)
 - **Alert Title:** \`Typography / Heading / Sm\` (16px / Semibold)
 - **Dialog Title:** \`Typography / Heading / Lg\` (24px / Semibold)
 `;

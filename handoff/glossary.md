@@ -54,7 +54,7 @@ This glossary defines the authoritative technical and design terminology used ac
 - **Release Candidate (RC)**: A pre-release package build (`v0.1.0-rc.1`) that has passed all automated technical gates and packaging audits, pending formal executive authorization for publishing and git tagging.
 
 ## S
-- **Segoe UI**: The primary corporate typography family for Airdata web products (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`).
+- **Airdata UI**: The primary corporate typography family for Airdata web products (`'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`).
 - **Semantic Tokens (Tier 2)**: Design tokens that assign visual intent to raw primitives (e.g., `text.primary`, `surface.canvas`, `border.focus`).
 - **Signature Aviation Icons**: 6 proprietary icons (`AircraftIcon`, `AirportIcon`, `RouteIcon`, `MapIcon`, `RadarIcon`, `FlightAnalyticsIcon`) featuring distinctive aviation motifs and dual-tone brand green accent layers.
 - **Sort Target Icons**: The three official icons used for DataTable column sorting: `SortNeutralIcon`, `SortAscendingIcon`, and `SortDescendingIcon`.

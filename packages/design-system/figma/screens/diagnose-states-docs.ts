@@ -166,9 +166,9 @@ async function diagnoseAirdataStatesDocs(api: PluginAPI): Promise<DiagnosticRepo
 
   // --- MILESTONE 2: FONT LOADING TEST ---
   const fontsToTest: FontName[] = [
-    { family: 'Segoe UI', style: 'Regular' },
-    { family: 'Segoe UI', style: 'Semibold' },
-    { family: 'Segoe UI', style: 'Bold' }
+    { family: 'Airdata UI', style: 'Regular' },
+    { family: 'Airdata UI', style: 'SemiBold' },
+    { family: 'Airdata UI', style: 'Bold' }
   ];
   for (const f of fontsToTest) {
     await recordMilestone(`LOAD_FONT (${f.family} ${f.style})`, async () => {

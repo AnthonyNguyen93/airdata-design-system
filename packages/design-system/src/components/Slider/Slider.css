@@ -9,7 +9,7 @@
   height: 32px; /* standard 32px control height */
   box-sizing: border-box;
   user-select: none;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
 .ds-slider--with-marks {

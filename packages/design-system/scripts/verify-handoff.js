@@ -241,7 +241,7 @@ assert(designerOnboardingContent.includes('realFigmaPublishing: "NOT_PERFORMED"'
 assert(designerOnboardingContent.includes('UNVERIFIED / PENDING AUTHORIZATION'), 'Figma import checklist is explicitly flagged unverified / pending authorization');
 assert(designerOnboardingContent.includes('Local Plugin Scaffold'), 'Designer onboarding distinguishes local plugin scaffold');
 assert(designerOnboardingContent.includes('Runtime Import Verification') && designerOnboardingContent.includes('NOT PERFORMED'), 'Designer onboarding explicitly states runtime import is NOT PERFORMED');
-assert(designerOnboardingContent.includes('Segoe UI'), 'Designer onboarding specifies Segoe UI as primary font');
+assert(designerOnboardingContent.includes('Airdata UI'), 'Designer onboarding specifies Airdata UI as primary font');
 assert(designerOnboardingContent.includes('#16610E'), 'Designer onboarding specifies Airdata Forest Green #16610E');
 assert(designerOnboardingContent.includes('<= 165 total variants'), 'Designer onboarding enforces <= 165 variant ceiling');
 

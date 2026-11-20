@@ -14,6 +14,22 @@
  *   import '@airdata/design-system/styles.css';
  */
 
+@font-face {
+  font-family: "Airdata UI";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/airdata-ui.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Airdata UI";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/airdata-ui-italic.woff2") format("woff2");
+}
+
 /* ==========================================================================
    Tier 1: Primitives (Base Token Custom Properties)
    ========================================================================== */
@@ -159,8 +175,8 @@
   --ds-primitive-space-64: 4rem; /* 64px - Page layout block spacing, empty state padding */
   --ds-primitive-space-80: 5rem; /* 80px - Major page layout separation, generous marketing section spacing */
   --ds-primitive-space-96: 6rem; /* 96px - Maximum page layout breathing room, expansive section padding */
-  --ds-primitive-font-family-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif; /* Default and corporate font family for Airdata products, starting with Segoe UI system font */
-  --ds-primitive-font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; /* Monospace font stack for code, tabular numeric data, and technical metrics */
+  --ds-primitive-font-family-sans: "Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif; /* Default and corporate font family for Airdata products, served with the package */
+  --ds-primitive-font-family-mono: "Airdata UI", ui-monospace, monospace; /* Technical text uses the product typeface. The mono token name remains available for existing consumers. */
   --ds-primitive-font-weight-regular: 400; /* Standard weight for body text, descriptions, and code */
   --ds-primitive-font-weight-medium: 500; /* Interactive labels, form field labels, table headers */
   --ds-primitive-font-weight-semibold: 600; /* Section titles, card headers, modal titles */
@@ -3239,7 +3255,7 @@
   border-color: var(--ds-component-input-border-color-default, #CBD5E1);
   background-color: var(--ds-component-input-background-default, #FFFFFF);
   color: var(--ds-component-input-text-color-default, #0F172A);
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif);
   outline: none;
   cursor: pointer;
   user-select: none;
@@ -3378,7 +3394,7 @@
   border: 1px solid var(--ds-color-border-subtle, #E2E8F0);
   border-radius: var(--ds-radius-md, 8px);
   box-shadow: var(--ds-elevation-2, 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1));
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif);
   animation: ds-datepicker-fade-in 120ms ease-out;
 }
 
@@ -3636,7 +3652,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: 20px;
   line-height: 1;
   outline: none;
@@ -3738,7 +3754,7 @@
   height: 32px; /* standard 32px control height */
   box-sizing: border-box;
   user-select: none;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
 .ds-slider--with-marks {
@@ -3892,7 +3908,7 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
   box-sizing: border-box;
 }
 
@@ -4099,7 +4115,7 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  font-family: var(--ds-component-badge-font-family, var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif));
+  font-family: var(--ds-component-badge-font-family, var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif));
   font-weight: var(--ds-component-badge-font-weight, 500);
   border-radius: var(--ds-component-badge-radius-default, var(--ds-theme-radius-sm, 4px));
   border-style: solid;
@@ -4322,7 +4338,7 @@
   border-width: 1px;
   padding: var(--ds-component-alert-padding, 16px);
   gap: var(--ds-component-alert-gap, 12px);
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif);
   position: relative;
 }
 
@@ -4538,7 +4554,7 @@
    -------------------------------------------------- */
 
 .ds-spinner__label {
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif);
   font-size: var(--ds-component-spinner-label-font-size, 0.875rem);
   font-weight: var(--ds-component-spinner-label-font-weight, 400);
   color: var(--ds-component-spinner-color-label, var(--ds-color-text-secondary));
@@ -4604,7 +4620,7 @@
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif);
 }
 
 /* --------------------------------------------------
@@ -5577,7 +5593,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   outline: none;
 }
 
@@ -5784,7 +5800,7 @@
   box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
   box-sizing: border-box;
   pointer-events: auto;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
   transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }
@@ -6261,7 +6277,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   background-color: var(--ds-color-surface-default, #ffffff);
@@ -6489,7 +6505,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-muted, #64748b);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   border-color: var(--ds-color-border-subtle, #e2e8f0);
 }
@@ -6600,7 +6616,7 @@
   margin: 0;
   padding: 32px 16px;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   text-align: center;
@@ -6846,7 +6862,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   width: 100%;
@@ -7050,7 +7066,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -7076,7 +7092,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Prefix */
@@ -7189,7 +7205,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   position: relative;
@@ -7376,7 +7392,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   list-style: none;
@@ -7638,7 +7654,7 @@
   overflow: hidden;
   vertical-align: middle;
   text-align: center;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   font-weight: 500;
   line-height: 1;
   background-color: #BFBFBF;
@@ -7749,7 +7765,7 @@
   border-radius: 8px;
   background-color: #FF4D4F;
   color: #FFFFFF;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, sans-serif);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -7777,7 +7793,7 @@
   border-width: 1px;
   border-style: solid;
   border-radius: var(--air-radius-xs, 2px);
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   font-size: 12px;
   font-weight: 400;
   line-height: 20px;
@@ -7915,7 +7931,7 @@
   padding: 2px;
   border-radius: var(--air-radius-xs, 2px);
   background-color: rgba(0, 0, 0, 0.06);
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   user-select: none;
   vertical-align: middle;
   gap: 2px;
@@ -8071,7 +8087,7 @@
   background-color: #FAFAFA;
   border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
   color: #64748B;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   white-space: nowrap;
   user-select: none;
 }
@@ -8100,7 +8116,7 @@
   border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
   border-radius: var(--air-radius-xs, 2px);
   background-color: #FFFFFF;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   overflow: hidden;
 }
@@ -8292,7 +8308,7 @@
   background-color: var(--color-bg-container, #FFFFFF);
   border: 1px solid var(--color-border-subtle, #E2E8F0);
   border-radius: var(--radius-sm, 4px);
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -8442,7 +8458,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .ds-steps--horizontal {
@@ -8674,7 +8690,7 @@
   text-align: center;
   padding: 48px 32px;
   box-sizing: border-box;
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   width: 100%;
 }
 

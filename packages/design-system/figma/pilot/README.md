@@ -19,7 +19,7 @@ https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ?node-id=4045-2339&try-tool-r
   rejected before changes. For an already migrated pilot, a guarded fast path
   applies only content updates; it does not rerun construction tests or clone
   another library.
-- Segoe UI is retained. Native text repair must run in an editor session that
+- Airdata UI is retained. Native text repair must run in an editor session that
   can load the font. No substitute font is selected.
 
 The agent ran the hosted plugin through the connected browser in the target
@@ -89,7 +89,7 @@ The browser-run hosted result recorded:
 - In-scope missing Select/Pagination text styles: **0**.
 - All 16 Input variants retain LabelText references and correct Value/Placeholder
   references. Five existing fields were migrated; native Form values and labels
-  were visually checked after migration with Segoe UI preserved.
+  were visually checked after migration with Airdata UI preserved.
 - Disposable test roots were removed from the page; the original board remains
   editable component instances, not an imported raster.
 

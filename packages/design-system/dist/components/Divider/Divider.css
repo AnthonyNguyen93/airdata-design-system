@@ -8,7 +8,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-muted, #64748b);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   border-color: var(--ds-color-border-subtle, #e2e8f0);
 }

@@ -682,7 +682,7 @@ async function auditAirdataLibrary(api: PluginAPI): Promise<AirdataLibraryAuditR
       inlineTypography: {
         count: unstyledCount,
         totalTextLayers: textLayersInspected,
-        description: `${unstyledCount}/${textLayersInspected} text layers trong các variant mẫu của Page 1 mang font Segoe UI trực tiếp thay vì gán TextStyle ID.`,
+        description: `${unstyledCount}/${textLayersInspected} text layers trong các variant mẫu của Page 1 mang font Airdata UI trực tiếp thay vì gán TextStyle ID.`,
         samples: unstyledSamples,
         action: 'Lưu backlog gắn TextStyle cho các nhãn tài liệu variant mẫu; giữ nguyên baseline.',
       },

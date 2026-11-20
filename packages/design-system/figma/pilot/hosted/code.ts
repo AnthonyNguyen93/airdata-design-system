@@ -133,7 +133,7 @@ async function applyAirdataPilotConfig(figma:PluginAPI, config:PilotConfig, buil
 }
 
 
-/* Isolated Input adapter. Run in Desktop/hosted plugin with Segoe UI available. */
+/* Isolated Input adapter. Run in Desktop/hosted plugin with Airdata UI available. */
 async function wireAirdataPilotInputs(figma:PluginAPI, options:PilotInputOptions = {}) {
   if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') throw new Error('Đang mở sai file Airdata.');
   const page = figma.root.children.find(p => p.name === 'Pilot / Airdata Evolution');
@@ -287,7 +287,7 @@ async function verifyAirdataPilotInputWiring(figma:PluginAPI, setId:string) {
         const content = (variant.variantProperties||{}).Content;
         const box = instance.children.find(n => n.name === 'InputBox');
         const text = box && pilotFrame(box).children.find(n => n.type === 'TEXT');
-        if (!text || text.characters !== (content === 'value' ? value : hint) || (text.fontName===figma.mixed||text.fontName.family !== 'Segoe UI')) throw new Error('Input không khớp property: ' + variant.name);
+        if (!text || text.characters !== (content === 'value' ? value : hint) || (text.fontName===figma.mixed||text.fontName.family !== 'Airdata UI')) throw new Error('Input không khớp property: ' + variant.name);
         passed++;
       } finally { instance.remove(); }
     }
@@ -364,12 +364,12 @@ async function repairAirdataPilotTypography(figma:PluginAPI, apply = true, optio
   const sets=[];for(const id of ids){const n=(await figma.getNodeByIdAsync(id) as ComponentSetNode);if(!n||n.type!=='COMPONENT_SET'||n.parent!==page)throw new Error('Sai master Pilot.');sets.push(n);}
   const styles=await figma.getLocalTextStylesAsync();
   const body=styles.find(s=>s.name==='Typography / Body / Sm'),label=styles.find(s=>s.name==='Typography / Label / Md');
-  if(!body||!label||body.fontName.family!=='Segoe UI'||label.fontName.family!=='Segoe UI')throw new Error('Thiếu text style Airdata.');
+  if(!body||!label||body.fontName.family!=='Airdata UI'||label.fontName.family!=='Airdata UI')throw new Error('Thiếu text style Airdata.');
   const targets:{node:TextNode;style:TextStyle}[]=[],skipped:string[]=[],boxes:FrameNode[]=[];
   for(const set of sets)for(const t of set.findAllWithCriteria({types:['TEXT']})){
     if(t.textStyleId||!['PageNumber','ValueText'].includes(t.name))continue;
     const f=t.fontName;
-    const style=f!==figma.mixed&&f.family==='Segoe UI'&&t.fontSize===14?(t.name==='PageNumber'&&f.style==='Semibold'?label:t.name==='ValueText'&&f.style==='Regular'?body:null):null;
+    const style=f!==figma.mixed&&f.family==='Airdata UI'&&t.fontSize===14?(t.name==='PageNumber'&&f.style==='SemiBold'?label:t.name==='ValueText'&&f.style==='Regular'?body:null):null;
     if(style)targets.push({node:t,style});else skipped.push(t.id);
   }
   for(const set of sets.slice(1))for(const c of pilotVariants(set)){

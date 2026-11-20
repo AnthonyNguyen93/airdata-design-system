@@ -333,3 +333,7 @@ See repository documentation:
 ## License
 
 Private and proprietary. Unauthorized copying, distribution, or public publishing is strictly prohibited.
+
+## Font chữ
+
+Import `@airdata/design-system/styles.css` một lần ở entry point. Hai tệp WOFF2 Airdata UI (đứng và nghiêng, độ đậm 200–800) được đóng gói cùng CSS. Khi triển khai CSS tĩnh, giữ thư mục `fonts/` cạnh `styles.css` ở gốc package. [Giấy phép font](fonts/LICENSE.txt)

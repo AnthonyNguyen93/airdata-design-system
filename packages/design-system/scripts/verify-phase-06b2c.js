@@ -279,7 +279,7 @@ class MockTextNode extends MockBaseNode {
     super(name, 'TEXT');
     this.characters = '';
     this.fontSize = 14;
-    this.fontName = { family: 'Segoe UI', style: 'Regular' };
+    this.fontName = { family: 'Airdata UI', style: 'Regular' };
     this.lineHeight = { value: 20, unit: 'PIXELS' };
     this.textAutoResize = 'WIDTH_AND_HEIGHT';
   }
@@ -289,7 +289,7 @@ class MockTextNode extends MockBaseNode {
     const copy = new MockTextNode(this.name);
     copy.characters = this.characters;
     copy.fontSize = this.fontSize;
-    copy.fontName = JSON.parse(JSON.stringify(this.fontName || { family: 'Segoe UI', style: 'Regular' }));
+    copy.fontName = JSON.parse(JSON.stringify(this.fontName || { family: 'Airdata UI', style: 'Regular' }));
     copy.lineHeight = JSON.parse(JSON.stringify(this.lineHeight || { value: 20, unit: 'PIXELS' }));
     copy.textAutoResize = this.textAutoResize;
     this._copyPropertiesTo(copy);

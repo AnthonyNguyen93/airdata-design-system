@@ -613,14 +613,14 @@ Authoring layers for icon slot compositions in tables and forms:
 3. **Brand Identity**: The primary corporate brand color is **Airdata Forest Green (`#16610E`)**, mapped via `DS / Theme -> Brand / Primary`.
 
 #### B. Typography System & Actual Canvas Styles
-- **Primary Typefaces**: All text layers are grounded in **Segoe UI** (sans-serif) and **Consolas** (monospace code).
+- **Primary Typefaces**: All text layers are grounded in **Airdata UI** (sans-serif) and **Airdata UI** (monospace code).
 - **Foundation Typography Tokens (13 Baseline Styles)**:
   Derived from `figma/foundations/text-styles.json`:
   - Display: `Typography / Display / Lg` (48px / 60px, Bold 700)
   - Headings: `Typography / Heading / Xl` (32px / 40px), `Heading / Lg` (24px / 33px), `Heading / Md` (20px / 27.5px), `Heading / Sm` (16px / 22px)
   - Body: `Typography / Body / Lg` (18px / 29.3px), `Body / Md` (16px / 24px), `Body / Sm` (14px / 21px)
   - Labels: `Typography / Label / Lg` (16px / 20px), `Label / Md` (14px / 17.5px), `Label / Sm` (12px / 15px)
-  - Captions & Code: `Typography / Caption` (12px / 18px), `Typography / Code` (14px / 21px, Consolas)
+  - Captions & Code: `Typography / Caption` (12px / 18px), `Typography / Code` (14px / 21px, Airdata UI)
 - **Actual Canvas Expansion Text Styles**:
   The live canvas file contains additional expansion text styles created and bound to component text layers:
   - `Typography / Expansion / 24 / Regular` (bound on `Statistic` and `Result` values)

@@ -15,7 +15,7 @@ content, including long company names. `compose-screens.ts` creates a separate
 owned page with four frames: two screens at 1440px and 1024px. Each frame uses
 linked wired Input, DatePicker, Button and pilot DataTable instances, including
 populated, loading and empty specimens. No instances are detached. UI title,
-notes and summary text use existing Segoe UI text styles. New surfaces, text
+notes and summary text use existing Airdata UI text styles. New surfaces, text
 paints and spacing use existing Airdata variables. No master or baseline write
 operations are performed.
 

@@ -37,6 +37,6 @@ Số biến thể dưới đây lấy từ kiểm kê Figma tại mốc v1. Mở
 
 ## Kiểu chữ
 
-Token sans hiện ưu tiên Segoe UI rồi dùng font dự phòng của hệ điều hành. Phương án font mới đang chờ designer chốt tên và các độ đậm. Khi thay, cập nhật token nguồn và text styles cùng đợt, rồi kiểm tra dấu tiếng Việt, cột số tiền và nhãn dài ở kích thước sử dụng. [Token chữ gốc](../src/tokens/primitives/typography.json)
+Airdata UI là font dùng cho giao diện và dữ liệu kỹ thuật. Dev import `@airdata/design-system/styles.css` một lần để tải font theo ứng dụng. Dùng Regular 400 cho nội dung, Medium 500 cho nhãn, SemiBold 600 cho tiêu đề nhóm và Bold 700 cho tiêu đề chính. [Token chữ](../src/tokens/primitives/typography.json) · [Đổi font trong Figma](../figma/airdata-ui-migration/README.md)
 
 [Bàn giao theo vai trò](../../../handoff/README.md) · [Hồ sơ bố cục và kiểm kê tại mốc v1](https://github.com/AnthonyNguyen93/airdata-design-system/blob/6760fb180470cf58a23504fce298d42a4a9e91df/packages/design-system/docs/airdata-v1-guide.md)

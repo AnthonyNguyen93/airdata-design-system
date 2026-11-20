@@ -13,7 +13,7 @@
  * 8. Semantic color mapping and alias integrity
  * 9. Explicit "Dark (Provisional)" status labeling
  * 10. No fake brand modes or unapproved product themes
- * 11. All 13 canonical typography roles represented as Figma Text Styles with Segoe UI
+ * 11. All 13 canonical typography roles represented as Figma Text Styles with Airdata UI
  * 12. Font availability contract and fail-stop policy documented
  * 13. All 4 elevation levels (0–3) represented as Figma Effect Styles
  * 14. Layout foundations classified (Variable / Grid / Documentation-only)
@@ -221,12 +221,12 @@ function verify() {
 
   const displayStyle = textStylesData.styles.find(s => s.figmaName === 'Typography / Display / Lg');
   assert(displayStyle && displayStyle.fontSize === 48 && displayStyle.fontWeight === 700, 'Typography / Display / Lg has 48px / Bold (700)');
-  assert(displayStyle && displayStyle.fontFamily === 'Segoe UI', 'Typography / Display / Lg uses locked Segoe UI');
+  assert(displayStyle && displayStyle.fontFamily === 'Airdata UI', 'Typography / Display / Lg uses locked Airdata UI');
 
   const codeStyle = textStylesData.styles.find(s => s.figmaName === 'Typography / Code');
-  assert(codeStyle && codeStyle.fontFamily === 'Consolas', 'Typography / Code uses monospace font stack');
+  assert(codeStyle && codeStyle.fontFamily === 'Airdata UI', 'Typography / Code uses the Airdata UI technical-text role');
 
-  assert(readmeContent.includes('Segoe UI') && readmeContent.includes('locked production typeface'), 'README specifies Segoe UI locked font requirement');
+  assert(readmeContent.includes('Airdata UI') && readmeContent.includes('locked production typeface'), 'README specifies Airdata UI locked font requirement');
   assert(readmeContent.includes('fail-stop') || readmeContent.includes('MUST HALT IMMEDIATELY'), 'README documents fail-stop font availability policy');
 
   // 8. Auditing Effect Styles (Elevations 0–3)

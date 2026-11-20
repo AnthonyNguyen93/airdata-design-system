@@ -1,4 +1,4 @@
-/* Isolated Input adapter. Run in Desktop/hosted plugin with Segoe UI available. */
+/* Isolated Input adapter. Run in Desktop/hosted plugin with Airdata UI available. */
 async function wireAirdataPilotInputs(figma, options = {}) {
   if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') throw new Error('Đang mở sai file Airdata.');
   const page = figma.root.children.find(p => p.name === 'Pilot / Airdata Evolution');
@@ -150,7 +150,7 @@ async function verifyAirdataPilotInputWiring(figma, setId) {
         const content = variant.variantProperties.Content;
         const box = instance.children.find(n => n.name === 'InputBox');
         const text = box && box.children.find(n => n.type === 'TEXT');
-        if (!text || text.characters !== (content === 'value' ? value : hint) || text.fontName.family !== 'Segoe UI') throw new Error('Input không khớp property: ' + variant.name);
+        if (!text || text.characters !== (content === 'value' ? value : hint) || text.fontName.family !== 'Airdata UI') throw new Error('Input không khớp property: ' + variant.name);
         passed++;
       } finally { instance.remove(); }
     }

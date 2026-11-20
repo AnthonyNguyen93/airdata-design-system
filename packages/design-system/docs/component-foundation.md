@@ -31,7 +31,7 @@ All future components must consume locked Foundations according to their explici
 │                      │  `color.focus.*`)           │                   │
 ├──────────────────────┼─────────────────────────────┼───────────────────┤
 │ Typography           │ Semantic Typography Roles   │ Hardcoding        │
-│                      │ (`text.label.*`,            │ "Segoe UI",       │
+│                      │ (`text.label.*`,            │ "Airdata UI",       │
 │                      │  `text.body.*`,             │ raw pixel fonts   │
 │                      │  `text.heading.*`)          │                   │
 ├──────────────────────┼─────────────────────────────┼───────────────────┤
