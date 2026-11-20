@@ -1,6 +1,6 @@
 # Airdata Design System Monorepo
 
-Welcome to the Airdata Multi-Product Design System repository.
+[Bắt đầu bàn giao theo vai trò](./handoff/README.md) · [Hướng dẫn sử dụng file Figma](./packages/design-system/docs/airdata-v1-guide.md)
 
 This repository houses the core `@airdata/design-system` package, design tokens, multi-theme contracts, accessible component library, and aviation iconography system.
 
@@ -25,9 +25,9 @@ This repository houses the core `@airdata/design-system` package, design tokens,
 
 ## Current Status
 
-- **Foundations (01A–01H)**: Locked (Color, Typography, Spacing, Radius, Elevation, Layout, Motion).
+- **Foundations (01A–01H)**: Current token baseline for color, typography, spacing, radius, elevation, layout and motion.
 - **Components (02A–02J)**: Locked (Buttons, Forms, Feedback, Navigation, Overlays, Table/DataTable).
-- **Iconography (03A)**: Locked (27 seed icons with 6 Airdata signature aviation icons).
+- **Iconography (03A)**: React exports 27 named icons, including six signature aviation icons. The working Figma catalog contains 200 symbols in three styles.
 - **Distribution (03B)**: Private npm package configuration with single CSS entrypoint (`styles.css`).
 - **Figma Sync (04A & 04B)**: Locked foundations and components sync scaffolds with deterministic contracts.
 - **Release Readiness (05A)**: Release candidate packaging and integrity verified (`v0.1.0-rc.1`); candidate ready for internal evaluation.

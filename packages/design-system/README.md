@@ -15,10 +15,19 @@ Production-grade, token-driven, accessible React design system for Airdata multi
 
 ## Installation
 
-Install the package and its peer dependencies from the private Airdata registry:
+From the repository root, build the package and create the tarball:
 
 ```bash
-npm install @airdata/design-system react react-dom
+npm ci
+npm run build --workspace @airdata/design-system
+cd packages/design-system
+npm pack
+```
+
+Then install the tarball in the consuming application:
+
+```bash
+npm install /path/to/airdata-design-system-0.1.0.tgz react@18.3.1 react-dom@18.3.1
 ```
 
 ### Peer Dependencies
@@ -158,7 +167,9 @@ import {
 
 ## Iconography System
 
-The system ships **27 seed icons** on a canonical 24×24 grid with 2px rounded outlines:
+The [Figma icon catalog](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449) contains 200 symbols with three styles. Check the named React exports before importing a symbol.
+
+The React package ships **27 seed icons** on a canonical 24×24 grid with 2px rounded outlines:
 
 ```tsx
 import {

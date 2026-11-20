@@ -438,7 +438,9 @@ export interface DataTableProps<T> {
 
 ---
 
-## 3. Iconography System (27 Seed Icons)
+## 3. React icon exports (27 Seed Icons)
+
+The separate Figma catalog contains 200 symbols, each with Outline, Filled and Accent variants. [Kiểu hiển thị biểu tượng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449)
 
 The iconography system is defined under `src/components/Icon/`. All 27 icons are strictly source-derived:
 
@@ -497,7 +499,7 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 
 ---
 
-## 3. Figma Component Catalog (42 Functional Families, 63 Physical Sets, 545 Variants)
+## 4. Figma Component Catalog (42 Functional Families, 63 Physical Sets, 545 Variants)
 
 This section provides the official, authoritative catalog of all components available in the Airdata Figma file (`MMpjP9AnveDuv43uqRxMsQ`), fully validated through native bridge execution on Figma Desktop.
 

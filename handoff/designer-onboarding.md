@@ -82,9 +82,13 @@ Component sets utilize 6 standardized Figma property types matching TypeScript c
 
 ---
 
-## 4. Iconography System (27 Seed Icons)
+## 4. Biểu tượng trong Figma
 
-All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, rounded caps, and rounded joins:
+Mở **02.1 · Icons**, tìm tên nghiệp vụ hoặc tên tiếng Anh trong Assets. Chèn instance rồi đổi thuộc tính `Style`. Chọn Outline cho thao tác thường dùng, Filled cho mục đang chọn và Accent để nhấn chi tiết nghiệp vụ. Với vé hoặc tiền, dùng nhãn đi kèm. [Kiểu hiển thị biểu tượng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449) · [Bảng điểm nhấn](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1498)
+
+### React 0.1.0 · 27 seed icons
+
+The React seed icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, rounded caps, and rounded joins:
 
 | Category | Count | Accent Permitted? | Icon Export Names |
 |---|---|---|---|
@@ -102,8 +106,8 @@ All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, r
 
 - **Completed Sync**: Phase 04A and Phase 04B foundation and component mapping specifications are fully generated and locked in `figma/foundations/` and `figma/components/`.
 - **Local Plugin Scaffold**: A local importer plugin scaffold exists in `packages/design-system/figma/plugin/` for local developer testing.
-- **Runtime Import Verification**: Live in-Figma runtime execution of the plugin is **NOT PERFORMED**.
-- **Live Team Library Publishing**: **NOT PERFORMED** (`realFigmaPublishing: "NOT_PERFORMED"`). The official Airdata Team Library in Figma has not been published.
+- **Runtime Import Verification**: The original scaffold recorded **NOT PERFORMED** for its runtime verification. The working file now contains the component and icon boards linked above.
+- **Live Team Library Publishing**: **NOT PERFORMED** (`realFigmaPublishing: "NOT_PERFORMED"`). This manifest records the historical publication status. Confirm the current version and team access before rollout.
 - **Authentication & Permissions**: Live library publication must be performed directly by authorized organization designers/administrators logged in through approved enterprise SSO workflows. Implementers must never request or handle administrator credentials directly.
 
 ---

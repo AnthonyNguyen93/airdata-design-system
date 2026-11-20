@@ -1,6 +1,12 @@
 # Airdata Design System — Final Handoff & Governance
 
-Welcome to the authoritative handoff documentation for the **Airdata Design System** (`@airdata/design-system`). This directory contains the complete source-grounded specification, architectural blueprints, onboarding guides, component catalogs, governance policies, and troubleshooting manuals for both engineering and product design teams.
+| Vai trò | Bắt đầu từ đây |
+| --- | --- |
+| Thiết kế | [Tra cứu file Figma bằng tiếng Việt](../packages/design-system/docs/airdata-v1-guide.md). Chọn instance, ghi tên và trạng thái vào đặc tả màn hình. |
+| Phát triển | [Cài gói React, dùng CSS và tra các export](developer-onboarding.md). |
+| Sản phẩm, vận hành, QA | [Xem mẫu theo nghiệp vụ](../packages/design-system/docs/airdata-v1-guide.md). Đối chiếu thao tác với màn hình thực tế của dự án. |
+
+Figma có 200 biểu tượng, mỗi biểu tượng có 3 kiểu. Gói React 0.1.0 có 27 icon đặt tên. Quyết định font mới và điều kiện triển khai được theo dõi trong [checklist bàn giao](handoff-checklist.md).
 
 ---
 
@@ -11,7 +17,7 @@ The Airdata Design System is a production-grade, multi-product design system eng
 - **Package Name:** `@airdata/design-system`
 - **Current Version:** `0.1.0`
 - **Release Status:** `Candidate` (`v0.1.0-rc.1` — pre-release packaging complete; publishing pending formal authorization)
-- **Authoritative Source of Truth:** **Code + Tokens** (`src/tokens/`). Figma design assets are downstream consumer mappings.
+- **Authoritative Source of Truth:** **Code + Tokens** (`src/tokens/`). The live Figma catalog also contains design assets awaiting implementation.
 - **Theme Baseline:** **Light mode is the current approved production baseline.** Dark mode remains provisional.
 - **Figma Status:** Foundation and component synchronization layers are locked in local JSON manifests; live corporate Team Library publication is **NOT PERFORMED**.
 - **Package Distribution:** Private CommonJS package distributed via local audited tarball.

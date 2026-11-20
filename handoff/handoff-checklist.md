@@ -32,7 +32,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ## 3. Iconography System Sign-Off
 
-- [x] **27 Seed Icons Derived from Source**: Exact 1:1 parity between `src/components/Icon/index.ts`, Figma manifests, and release inventory.
+- [x] **27 Seed Icons Derived from Source**: The React entry point lists 27 seed icons for this package version.
 - [x] **6 Signature Aviation Icons**: `AircraftIcon`, `AirportIcon`, `RouteIcon`, `MapIcon`, `RadarIcon`, `FlightAnalyticsIcon` verified with dual-tone `accent` support.
 - [x] **14 Mono Utility Icons**: Strict monochrome enforcement; accents suppressed.
 - [x] **4 Status Icons**: `WarningIcon`, `InfoIcon`, `SuccessIcon`, `ErrorIcon`.
@@ -53,7 +53,15 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ---
 
-## 5. Formal Sign-Off Authorization
+## Bàn giao phiên bản đang sử dụng
+
+- [x] Kiểm tra 200 component set Figma (600 biến thể) và liên kết của 200 mẫu Accent.
+- [ ] Designer và Dev đối chiếu icon trên màn hình được triển khai với export React hoặc SVG đã chọn.
+- [ ] Designer chốt font và các độ đậm trước đợt thay typography. Kiểm tra dấu tiếng Việt, nhãn dài và cột số tiền.
+- [ ] Chủ thư viện kiểm tra quyền truy cập bằng tài khoản nhận bàn giao và ghi phiên bản publish nếu có.
+- [ ] Dev ghi commit, checksum gói và kết quả chạy thử trên ứng dụng nhận bàn giao.
+
+## 5. Formal Sign-Off Authorization · Phase 05B candidate
 
 | Role | Name | Department | Signature / Status | Date |
 |---|---|---|---|---|

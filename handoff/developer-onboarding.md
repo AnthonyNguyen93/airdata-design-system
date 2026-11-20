@@ -8,14 +8,16 @@ This guide provides step-by-step instructions for integrating `@airdata/design-s
 
 ### Local Audited Tarball Installation
 > [!IMPORTANT]
-> `@airdata/design-system` is an internal, proprietary library. It is **NOT** published to the public npm registry or GitHub Packages. Installation in consuming applications must be performed via the verified local release candidate tarball.
+> `@airdata/design-system` is an internal, proprietary library. It is **NOT** published to the public npm registry or GitHub Packages. Installation in consuming applications must be performed via a local tarball. Each new build needs its own release review and checksum.
 
 To consume the package:
 
 1. **Obtain the Audited Release Tarball**:
-   In the design system repository, run:
+   From the repository root, run:
    ```bash
-   npm run build
+   npm ci
+   npm run build --workspace @airdata/design-system
+   cd packages/design-system
    npm pack
    ```
    This generates `airdata-design-system-0.1.0.tgz` in the package root.
@@ -34,6 +36,10 @@ To consume the package:
    *(Zero test suites, source files, or internal tooling are leaked into the bundle).*
 
 ---
+
+### Map a Figma icon to React
+
+Look up the name in the [React export list](../packages/design-system/src/components/Icon/index.ts). `Calendar` maps to `CalendarIcon`. `RadarIcon` supports `accent`. For `TicketRefund` and `TicketExchange`, use the agreed SVG from Figma and preserve its 24 × 24 viewBox. For an icon-only button, name the button for the action it performs. The Figma property `Style` selects a visual variant. The [React icon props](../packages/design-system/src/components/Icon/Icon.types.ts) list the options supported by the package.
 
 ## 2. Environment & Compiler Configuration
 
