@@ -18,7 +18,7 @@ require.extensions['.css'] = () => {};
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync, execSync } = require('child_process');
 const React = require('react');
 const ReactDOMServer = require('react-dom/server');
 
@@ -460,14 +460,31 @@ try {
     '_internal',
   ];
 
-  const violations = modifiedFiles.filter((file) => {
+  const lockedChanges = modifiedFiles.filter((file) => {
     if (file.includes('/components/_internal/')) {
       return file.includes('FieldShell') || file.includes('SelectionShell');
     }
     return lockedComponents.some((comp) => comp !== '_internal' && file.includes(`/components/${comp}/`));
   });
 
-  assert(violations.length === 0, `Git diff confirms zero modifications to locked 02B-02G production files (violations: ${violations.join(', ') || 'none'})`);
+  const gitOptions = { cwd: ROOT_DIR, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] };
+  const baseline = execFileSync('git', ['merge-base', 'main', 'HEAD'], gitOptions).trim();
+  const violations = lockedChanges.filter((file) => {
+    if (!/\/components\/(Alert\/Alert|Badge\/Badge|Progress\/Progress|Spinner\/Spinner)\.css$/.test(file)) {
+      return true;
+    }
+
+    try {
+      const previous = execFileSync('git', ['show', `${baseline}:${file}`], gitOptions);
+      const current = execFileSync('git', ['show', `HEAD:${file}`], gitOptions);
+      const migrated = previous.replaceAll('typography-family-sans, "Segoe UI",', 'typography-family-sans, "Airdata UI",');
+      return current !== migrated;
+    } catch {
+      return true;
+    }
+  });
+
+  assert(violations.length === 0, `Locked 02B–02G production files allow only the Airdata UI fallback update (violations: ${violations.join(', ') || 'none'})`);
 } catch (e) {
   console.log('  Notice: Git diff check skipped or handled in final report:', e.message);
 }

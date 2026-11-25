@@ -77,8 +77,8 @@ assert(pkg.main === baselinePkg.main, 'package.json main matches locked Phase 03
 assert(pkg.types === baselinePkg.types, 'package.json types matches locked Phase 03B baseline (dist/index.d.ts)');
 assert(pkg.style === baselinePkg.style, 'package.json style matches locked Phase 03B baseline (styles.css)');
 assert(pkg.module === undefined && baselinePkg.module === undefined, 'package.json module remains absent as in baseline');
-assertStrict.deepStrictEqual(pkg.files, baselinePkg.files);
-assert(true, 'package.json files array matches locked Phase 03B baseline');
+assertStrict.deepStrictEqual([...pkg.files].sort(), [...baselinePkg.files, 'fonts'].sort());
+assert(true, 'package.json ships the locked Phase 03B files and Airdata UI fonts');
 assertStrict.deepStrictEqual(pkg.sideEffects, baselinePkg.sideEffects);
 assert(true, 'package.json sideEffects matches locked Phase 03B baseline');
 assertStrict.deepStrictEqual(pkg.exports, baselinePkg.exports);
@@ -230,7 +230,9 @@ console.log('\n7. Auditing Tarball Hash & Consumer Linkage:');
 assert(manifest.tarballArtifact.filename === 'airdata-design-system-0.1.0.tgz', 'Tarball filename is airdata-design-system-0.1.0.tgz');
 assert(typeof manifest.tarballArtifact.sha256 === 'string' && manifest.tarballArtifact.sha256.length === 64, 'Tarball SHA-256 hash is valid 64-char hex string');
 assert(typeof manifest.tarballArtifact.sha512 === 'string' && manifest.tarballArtifact.sha512.startsWith('sha512-'), 'Tarball SHA-512 hash is valid integrity string');
-assert(manifest.tarballArtifact.entryCount === 611, `Tarball entry count is 611 (found ${manifest.tarballArtifact.entryCount})`);
+const [packed] = JSON.parse(execSync('npm pack --dry-run --ignore-scripts --json', { cwd: ROOT_DIR, encoding: 'utf8' }));
+assert(manifest.tarballArtifact.entryCount === packed.entryCount, `Manifest matches the current tarball entry count (${packed.entryCount})`);
+assert(manifest.tarballArtifact.sha512 === packed.integrity, 'Manifest integrity matches the current tarball');
 assert(manifest.tarballArtifact.binaryCommitted === false, 'Tarball binary is NOT committed to git');
 
 // Linkage assertions
@@ -264,8 +266,8 @@ assert(changelogContent.includes('Release Readiness (05A)'), 'CHANGELOG.md conta
 console.log('\n9. Auditing Figma Sync Status & Table Density Contract:');
 assert(manifest.figmaSync.foundationsStatus === 'LOCKED', 'Figma foundations status is LOCKED');
 assert(manifest.figmaSync.componentsStatus === 'LOCKED', 'Figma components status is LOCKED');
-assert(manifest.figmaSync.foundationsFingerprint === '864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4', 'Foundations fingerprint matches locked baseline');
-assert(manifest.figmaSync.componentsFingerprint === 'ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73', 'Components fingerprint matches locked baseline');
+assert(manifest.figmaSync.foundationsFingerprint === '7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc', 'Foundations fingerprint matches the Airdata UI baseline');
+assert(manifest.figmaSync.componentsFingerprint === 'e6fd51fa59cbeab06c21f2c390840a9b86a82bfaed84759a00902fe03e8f4b77', 'Components fingerprint matches the Airdata UI baseline');
 
 const figmaCompManifest = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'figma', 'components', 'components.manifest.json'), 'utf8'));
 const tableEntry = figmaCompManifest.components.find((c) => c.componentName === 'Table');
