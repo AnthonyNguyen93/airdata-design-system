@@ -5,8 +5,9 @@ Mở [01 · Bắt đầu & Catalog](https://www.figma.com/design/MMpjP9AnveDuv43
 | Cần tra cứu | Vị trí trong Figma |
 | --- | --- |
 | Màu, khoảng cách, quy tắc trình bày | [Foundations · Nền tảng giao diện](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4224-705) |
-| Mẫu tiêu đề, nội dung, nhãn | [Typography · Kiểu chữ Airdata](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4224-706) |
+| Bộ chữ Airdata UI, 17 text style và cách áp dụng | [01.1 · Airdata UI](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695) |
 | Biểu tượng và tên tiếng Anh để tìm trong Assets | [Kiểu hiển thị biểu tượng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449) · [Bảng điểm nhấn](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1498) |
+| Logo 10 nền tảng với kiểu mặc định, rút gọn và Airdata | [02.2 · Logo mạng xã hội](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4313-776) |
 | Nút, ô nhập, bảng dữ liệu | [02 · Thành phần cốt lõi](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4034-84) |
 | Chọn giá trị, ngày hoặc khoảng ngày | [03 · Ngày tháng & bộ chọn](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4103-3162) |
 | Ví dụ theo nhóm | [Thao tác & điều hướng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4240-695) · [Nhập liệu & lựa chọn](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4240-696) · [Dữ liệu & nội dung](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4240-697) · [Phản hồi & lớp phủ](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4240-698) |
@@ -37,6 +38,6 @@ Số biến thể dưới đây lấy từ kiểm kê Figma tại mốc v1. Mở
 
 ## Kiểu chữ
 
-Airdata UI là font dùng cho giao diện và dữ liệu kỹ thuật. Dev import `@airdata/design-system/styles.css` một lần để tải font theo ứng dụng. Dùng Regular 400 cho nội dung, Medium 500 cho nhãn, SemiBold 600 cho tiêu đề nhóm và Bold 700 cho tiêu đề chính. [Token chữ](../src/tokens/primitives/typography.json) · [Đổi font trong Figma](../figma/airdata-ui-migration/README.md)
+Airdata UI là font dùng cho giao diện và dữ liệu kỹ thuật. Chọn `Body` cho nội dung, `Label` cho nhãn và nút, `Heading` cho tiêu đề và `Code` cho mã kỹ thuật. Dev import `@airdata/design-system/styles.css` một lần để nạp hai tệp WOFF2 đã đóng gói. [Token chữ](../src/tokens/primitives/typography.json) · [Thang chữ Airdata UI](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695)
 
 [Bàn giao theo vai trò](../../../handoff/README.md) · [Hồ sơ bố cục và kiểm kê tại mốc v1](https://github.com/AnthonyNguyen93/airdata-design-system/blob/6760fb180470cf58a23504fce298d42a4a9e91df/packages/design-system/docs/airdata-v1-guide.md)

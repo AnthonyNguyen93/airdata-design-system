@@ -48,7 +48,7 @@ Tránh nhầm lẫn giữa mã nguồn thư viện giao diện phục vụ ứng
 +-----------------------------------------------------------------------------------+
 | [A] Production Component Code (packages/design-system/src/components/)            |
 |     - Export công khai qua src/index.ts và dist/index.js                         |
-|     - 23 thư mục component + 27 Seed SVG Icons                                    |
+|     - 42 nhóm chức năng, thêm module Table và Icon với 27 icon đặt tên            |
 |     - Được định kiểu TypeScript (.types.ts) và CSS Modules/BEM (.css)             |
 +-----------------------------------------------------------------------------------+
 | [B] Design Tokens Pipeline (packages/design-system/src/tokens/)                   |

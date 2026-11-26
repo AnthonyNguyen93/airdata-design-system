@@ -57,11 +57,16 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 - [x] Kiểm tra 200 component set Figma (600 biến thể) và liên kết của 200 mẫu Accent.
 - [ ] Designer và Dev đối chiếu icon trên màn hình được triển khai với export React hoặc SVG đã chọn.
-- [ ] Áp dụng Airdata UI cho toàn file Figma, kiểm tra kết quả plugin, dấu tiếng Việt, nhãn dài và cột số tiền trước khi publish. [Hướng dẫn Figma](../packages/design-system/figma/airdata-ui-migration/README.md)
-- [ ] Chủ thư viện kiểm tra quyền truy cập bằng tài khoản nhận bàn giao và ghi phiên bản publish nếu có.
-- [ ] Dev ghi commit, checksum gói và kết quả chạy thử trên ứng dụng nhận bàn giao.
+- [x] File Figma đã dùng Airdata UI cho cả 17 text style. Đã xem dấu tiếng Việt, nhãn và cột tiền trên hai màn minh họa ở 1024 px. [Trang Airdata UI](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695)
+- [x] Danh mục logo mạng xã hội có 10 nền tảng và 30 biến thể trong file Figma. [Trang Logo mạng xã hội](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4313-776)
+- [ ] Chủ thư viện kiểm tra quyền, ghi lại phiên bản publish và thử dùng Assets từ tài khoản người nhận.
+- [ ] Engineering chốt nhánh đích và nơi lưu gói nội bộ cho cả Dev và CI. PR #2 đang là draft nhắm vào `anti/v1-states-variants-docs`. [PR #2](https://github.com/AnthonyNguyen93/airdata-design-system/pull/2)
+- [ ] Dev ghi commit nguồn, checksum gói và đường dẫn PR chạy thử trên ứng dụng nhận bàn giao.
+- [ ] Product và QA ghi kết quả nghiệm thu luồng thử, người xử lý các lỗi còn lại và hạn xác nhận.
 
 ## 5. Formal Sign-Off Authorization · Phase 05B candidate
+
+Hồ sơ dưới đây ghi nhận đợt Phase 05B ngày 19/10/2026. Kết quả tiếp nhận phiên bản hiện tại được ghi trong mục bàn giao phía trên.
 
 | Role | Name | Department | Signature / Status | Date |
 |---|---|---|---|---|

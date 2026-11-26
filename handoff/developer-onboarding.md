@@ -13,7 +13,9 @@ This guide provides step-by-step instructions for integrating `@airdata/design-s
 To consume the package:
 
 1. **Obtain the Audited Release Tarball**:
-   From the repository root, run:
+   Get `airdata-design-system-0.1.0.tgz` from the handoff owner. Compare its SHA-256 with the [release manifest](../packages/design-system/release/release-manifest.json). On macOS or Linux use `shasum -a 256 airdata-design-system-0.1.0.tgz`. On Windows PowerShell use `Get-FileHash airdata-design-system-0.1.0.tgz -Algorithm SHA256`.
+
+   To build a copy from the identified candidate commit, run these commands from the repository root and compare the resulting hash before distributing it:
    ```bash
    npm ci
    npm run build --workspace @airdata/design-system
@@ -23,10 +25,11 @@ To consume the package:
    This generates `airdata-design-system-0.1.0.tgz` in the package root.
 
 2. **Install in Your Application**:
-   Install the tarball along with the required React 18 peer dependencies:
+   On the application pilot branch, place the tarball in `vendor/` or the internal location provisioned by the team. Keep the relative path available to both developer machines and CI. With React and ReactDOM `^18.3.0` already installed, run:
    ```bash
-   npm install /path/to/airdata-design-system-0.1.0.tgz react@18.3.1 react-dom@18.3.1
+   npm install ./vendor/airdata-design-system-0.1.0.tgz
    ```
+   The isolated fixture used React and ReactDOM `18.3.1`.
 
 3. **Verify Installed Package Hygiene**:
    Your application's `node_modules/@airdata/design-system/` should contain only:
@@ -41,6 +44,8 @@ To consume the package:
 ### Map a Figma icon to React
 
 Look up the name in the [React export list](../packages/design-system/src/components/Icon/index.ts). `Calendar` maps to `CalendarIcon`. `RadarIcon` supports `accent`. For `TicketRefund` and `TicketExchange`, use the agreed SVG from Figma and preserve its 24 × 24 viewBox. For an icon-only button, name the button for the action it performs. The Figma property `Style` selects a visual variant. The [React icon props](../packages/design-system/src/components/Icon/Icon.types.ts) list the options supported by the package.
+
+For the 10 social brands, use the approved variant from the [Figma social logo catalog](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4313-776). Export the vector for integration as an application asset. This catalog is outside the 27 React icon exports.
 
 ## 2. Environment & Compiler Configuration
 
@@ -68,7 +73,7 @@ To ensure TypeScript resolves the package's subpath exports (`./tokens`, `./icon
 
 ### Public Package Subpaths & Export Map
 The package provides four locked, strictly verified entry points:
-- `@airdata/design-system`: Main CommonJS barrel exporting all 23 component families and core types.
+- `@airdata/design-system`: Main CommonJS barrel covering 42 functional families, plus supporting exports such as `Table` and `Icon`. The release manifest covers the original 23-module baseline. Check the [current barrel](../packages/design-system/src/components/index.ts) for exact names and the [parity matrix](../CODE_PARITY_V1.md) for the family mapping.
 - `@airdata/design-system/styles.css`: Package-root stylesheet with token CSS custom properties and resets.
 - `@airdata/design-system/tokens`: Direct access to compiled design token constants (`dist/ts/tokens.js`).
 - `@airdata/design-system/icons`: Dedicated icon subpath exporting all 27 verified SVG icons (`dist/components/Icon/index.js`).

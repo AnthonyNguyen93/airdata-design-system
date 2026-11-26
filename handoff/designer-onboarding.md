@@ -32,23 +32,24 @@ The Figma foundation manifest (`figma/foundations/variables.json` and `figma/gen
 
 *(Layout grids, gutters, and motion curves are classified in `figma/foundations/metadata.json` as layout-grid and documentation metadata, not separate variable collections).*
 
-### B. Typography & Text Styles (13 Locked Styles)
-- **Primary Typeface**: **Airdata UI** (`'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), including technical text.
-  *(Do NOT substitute with Inter, Roboto, Helvetica, or system defaults in Figma).*
-- **13 Locked Text Styles** (from `figma/foundations/text-styles.json`):
+### B. Typography & Text Styles
+- **Primary Typeface**: **Airdata UI**, including technical text. The shared Figma file has 17 styles, including 13 foundation roles and 4 expansion styles. The [live typography guide](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695) shows the actual style, size, line height and weight.
+- **13 Locked Text Styles** are tracked in the Phase 04A manifest. The values below are from the foundation roles in the shared file:
   1. `Typography / Display / Lg` (48px / 60px line-height, Bold 700)
   2. `Typography / Heading / Xl` (32px / 40px, Bold 700)
-  3. `Typography / Heading / Lg` (24px / 32px, Bold 700)
-  4. `Typography / Heading / Md` (20px / 28px, Semibold 600)
-  5. `Typography / Heading / Sm` (16px / 24px, Semibold 600)
-  6. `Typography / Body / Lg` (18px / 28px, Regular 400)
+  3. `Typography / Heading / Lg` (24px / 33px, SemiBold 600)
+  4. `Typography / Heading / Md` (20px / 27.5px, SemiBold 600)
+  5. `Typography / Heading / Sm` (16px / 22px, SemiBold 600)
+  6. `Typography / Body / Lg` (18px / 29.3px, Regular 400)
   7. `Typography / Body / Md` (16px / 24px, Regular 400)
-  8. `Typography / Body / Sm` (14px / 20px, Regular 400)
-  9. `Typography / Label / Lg` (16px / 24px, Medium 500)
-  10. `Typography / Label / Md` (14px / 20px, Medium 500)
-  11. `Typography / Label / Sm` (12px / 16px, Medium 500)
-  12. `Typography / Caption` (12px / 16px, Regular 400)
-  13. `Typography / Code` (14px / 20px, Regular 400, Airdata UI)
+  8. `Typography / Body / Sm` (14px / 21px, Regular 400)
+  9. `Typography / Label / Lg` (16px / 20px, SemiBold 600)
+  10. `Typography / Label / Md` (14px / 17.5px, SemiBold 600)
+  11. `Typography / Label / Sm` (12px / 15px, SemiBold 600)
+  12. `Typography / Caption` (12px / 18px, Regular 400)
+  13. `Typography / Code` (14px / 21px, Regular 400)
+
+Confirm the designer receiving the handoff can select Airdata UI. The desktop font bundle contains 14 TTF faces. Personal font availability and access to a published Figma library need to be checked from the recipient's account.
 
 ### C. Effect Styles (4 Locked Elevations)
 All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:
@@ -65,7 +66,7 @@ All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:
 
 ## 3. Locked Component Mappings (Phase 04B)
 
-Figma component sets are deterministically bound to the 23 production React component families:
+The Phase 04B synchronization manifest covers the 23 baseline React modules. For later component families, see the [code parity matrix](../CODE_PARITY_V1.md).
 
 ### A. Variant Explosion Guardrail
 - Every component set in Figma strictly enforces a ceiling of **<= 165 total variants**.

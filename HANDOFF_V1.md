@@ -1,5 +1,7 @@
 # Airdata Design System — v1 Final Handoff & Operating Guide
 
+This document records the original v1 inventory and the bridge checks performed at that milestone. For the current package scope, Figma pages, and team rollout steps, see the [current handoff guide](handoff/README.md).
+
 - **Document Version:** `1.0.0`
 - **Date:** 2026-11-13
 - **Git Branch:** `integrate/figma-local-bridge`

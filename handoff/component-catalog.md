@@ -1,6 +1,8 @@
 # Airdata Design System — Component Catalog & API Reference
 
-This document provides the definitive API and TypeScript interface reference for all **23 component families** and **27 seed icons** in `@airdata/design-system` v0.1.0.
+The API examples below cover the baseline. The [code parity matrix](../CODE_PARITY_V1.md) maps the 42 functional families and the [current package barrel](../packages/design-system/src/components/index.ts) lists the available exports.
+
+This document provides a TypeScript API reference for the original 23-module release baseline and 27 named icons in `@airdata/design-system` v0.1.0.
 
 All prop contracts are extracted directly from the locked source `.types.ts` files under `packages/design-system/src/components/`.
 
@@ -613,7 +615,7 @@ Authoring layers for icon slot compositions in tables and forms:
 3. **Brand Identity**: The primary corporate brand color is **Airdata Forest Green (`#16610E`)**, mapped via `DS / Theme -> Brand / Primary`.
 
 #### B. Typography System & Actual Canvas Styles
-- **Primary Typefaces**: All text layers are grounded in **Airdata UI** (sans-serif) and **Airdata UI** (monospace code).
+- **Primary Typeface**: Airdata UI is used for interface text and technical labels. The [Airdata UI style guide](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695) shows the 17 current styles.
 - **Foundation Typography Tokens (13 Baseline Styles)**:
   Derived from `figma/foundations/text-styles.json`:
   - Display: `Typography / Display / Lg` (48px / 60px, Bold 700)
