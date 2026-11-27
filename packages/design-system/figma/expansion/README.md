@@ -6,7 +6,7 @@ This batch extends the isolated Airdata file with 20 Ant-derived families and 93
 
 Use manifest.json and ant-Family.json in this folder. These files retain the source file and variant IDs and complete visible layer geometry for the selected variants. Do not repeat broad Ant or Airdata discovery. Only read a missing state or a changed node.
 
-The native source is the user-supplied Ant Design Community file: https://www.figma.com/design/dbvNE5aLRcNGpijITbzgEo/ . These are editable derivatives rebuilt from actual native trees, not imported published-library instances. Preserve source attribution and applicable original licensing on redistribution. No image-based Avatar/Card variants are included. Source vector geometry is retained; source font and visual colors are adapted to Segoe UI and Airdata semantic variables. Unsupported legacy negative padding is clamped to zero.
+The native source is the user-supplied Ant Design Community file: https://www.figma.com/design/dbvNE5aLRcNGpijITbzgEo/ . These are editable derivatives rebuilt from actual native trees, not imported published-library instances. Preserve source attribution and applicable original licensing on redistribution. No image-based Avatar/Card variants are included. Source vector geometry is retained; source font and visual colors are adapted to Airdata UI and Airdata semantic variables. Unsupported legacy negative padding is clamped to zero.
 
 ## Build and resume
 
@@ -23,7 +23,7 @@ Forty families is a v1 inventory, not proof that every permutation, interaction,
 
 ## Current native evidence
 
-The target file contains 20 new sets / 93 representative variants. The catalog contains 40 families / 299 variants and 100 editable instances; it uses the wired Input/Checkbox adapters. All 344 text nodes across the new masters were observed using Segoe UI with shared text-style IDs; no missing styles or other fonts were found in that scoped check. There are 1,139 observed bound-paint nodes across the new masters. Native smoke checks passed for all 20 families: one visible text binding was tested on a disposable instance where text exists; Rate/Skeleton were instance construction checks, not exhaustive interaction tests. All disposable instances were removed. The original 20-set/198-variant baseline inventory guard passed before and after construction and polish.
+The target file contains 20 new sets / 93 representative variants. The catalog contains 40 families / 299 variants and 100 editable instances; it uses the wired Input/Checkbox adapters. All 344 text nodes across the new masters were observed using Airdata UI with shared text-style IDs; no missing styles or other fonts were found in that scoped check. There are 1,139 observed bound-paint nodes across the new masters. Native smoke checks passed for all 20 families: one visible text binding was tested on a disposable instance where text exists; Rate/Skeleton were instance construction checks, not exhaustive interaction tests. All disposable instances were removed. The original 20-set/198-variant baseline inventory guard passed before and after construction and polish.
 
 Four catalog categories were visually reviewed; the corrective pass restored labels, source masks/corners and vector transparency, adapted booking content, and corrected custom Avatar and Drawer preview dimensions. These checks do not establish full state coverage, accessibility compliance, dark mode parity, React parity or production acceptance.
 

@@ -1,11 +1,11 @@
 {
   "$schema": "https://airdata.design/schema/figma-text-styles-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "fontFamilyContract": {
-    "primarySans": "Segoe UI",
-    "primaryMono": "Consolas",
-    "availabilityNotice": "Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
+    "primarySans": "Airdata UI",
+    "primaryMono": "Airdata UI",
+    "availabilityNotice": "Sync contract requires Airdata UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
   },
   "stylesCount": 13,
   "styles": [
@@ -13,8 +13,8 @@
       "id": "style-text-display-lg",
       "figmaName": "Typography / Display / Lg",
       "sourceTokenRole": "text.display.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 48,
       "fontWeight": 700,
       "fontWeightName": "Bold",
@@ -30,15 +30,15 @@
         "fontWeight": "700",
         "lineHeight": "1.25",
         "letterSpacing": "-0.01em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-xl",
       "figmaName": "Typography / Heading / Xl",
       "sourceTokenRole": "text.heading.xl",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 32,
       "fontWeight": 700,
       "fontWeightName": "Bold",
@@ -54,18 +54,18 @@
         "fontWeight": "700",
         "lineHeight": "1.25",
         "letterSpacing": "-0.01em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-lg",
       "figmaName": "Typography / Heading / Lg",
       "sourceTokenRole": "text.heading.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 24,
       "fontWeight": 600,
-      "fontWeightName": "Semibold",
+      "fontWeightName": "SemiBold",
       "lineHeight": 33,
       "lineHeightUnit": "PIXELS",
       "lineHeightMultiplier": 1.375,
@@ -78,18 +78,18 @@
         "fontWeight": "600",
         "lineHeight": "1.375",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-md",
       "figmaName": "Typography / Heading / Md",
       "sourceTokenRole": "text.heading.md",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 20,
       "fontWeight": 600,
-      "fontWeightName": "Semibold",
+      "fontWeightName": "SemiBold",
       "lineHeight": 27.5,
       "lineHeightUnit": "PIXELS",
       "lineHeightMultiplier": 1.375,
@@ -102,18 +102,18 @@
         "fontWeight": "600",
         "lineHeight": "1.375",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-heading-sm",
       "figmaName": "Typography / Heading / Sm",
       "sourceTokenRole": "text.heading.sm",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 16,
       "fontWeight": 600,
-      "fontWeightName": "Semibold",
+      "fontWeightName": "SemiBold",
       "lineHeight": 22,
       "lineHeightUnit": "PIXELS",
       "lineHeightMultiplier": 1.375,
@@ -126,15 +126,15 @@
         "fontWeight": "600",
         "lineHeight": "1.375",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-body-lg",
       "figmaName": "Typography / Body / Lg",
       "sourceTokenRole": "text.body.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 18,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -150,15 +150,15 @@
         "fontWeight": "400",
         "lineHeight": "1.625",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-body-md",
       "figmaName": "Typography / Body / Md",
       "sourceTokenRole": "text.body.md",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 16,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -174,15 +174,15 @@
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-body-sm",
       "figmaName": "Typography / Body / Sm",
       "sourceTokenRole": "text.body.sm",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 14,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -198,15 +198,15 @@
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-label-lg",
       "figmaName": "Typography / Label / Lg",
       "sourceTokenRole": "text.label.lg",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 16,
       "fontWeight": 500,
       "fontWeightName": "Medium",
@@ -222,15 +222,15 @@
         "fontWeight": "500",
         "lineHeight": "1.25",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-label-md",
       "figmaName": "Typography / Label / Md",
       "sourceTokenRole": "text.label.md",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 14,
       "fontWeight": 500,
       "fontWeightName": "Medium",
@@ -246,15 +246,15 @@
         "fontWeight": "500",
         "lineHeight": "1.25",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-label-sm",
       "figmaName": "Typography / Label / Sm",
       "sourceTokenRole": "text.label.sm",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 12,
       "fontWeight": 500,
       "fontWeightName": "Medium",
@@ -270,15 +270,15 @@
         "fontWeight": "500",
         "lineHeight": "1.25",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-caption",
       "figmaName": "Typography / Caption",
       "sourceTokenRole": "text.caption",
-      "fontFamily": "Segoe UI",
-      "fallbackStack": "{theme.typography.family.sans}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "fontSize": 12,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -294,15 +294,15 @@
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.sans}"
+        "fontFamily": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif"
       }
     },
     {
       "id": "style-text-code",
       "figmaName": "Typography / Code",
       "sourceTokenRole": "text.code",
-      "fontFamily": "Consolas",
-      "fallbackStack": "{theme.typography.family.mono}",
+      "fontFamily": "Airdata UI",
+      "fallbackStack": "\"Airdata UI\", ui-monospace, monospace",
       "fontSize": 14,
       "fontWeight": 400,
       "fontWeightName": "Regular",
@@ -318,7 +318,7 @@
         "fontWeight": "400",
         "lineHeight": "1.5",
         "letterSpacing": "0em",
-        "fontFamily": "{theme.typography.family.mono}"
+        "fontFamily": "\"Airdata UI\", ui-monospace, monospace"
       }
     }
   ]

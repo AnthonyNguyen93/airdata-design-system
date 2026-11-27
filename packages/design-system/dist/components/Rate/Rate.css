@@ -7,7 +7,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: 20px;
   line-height: 1;
   outline: none;

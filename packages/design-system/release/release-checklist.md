@@ -13,7 +13,7 @@ This checklist tracks the release readiness gates for `@airdata/design-system` v
 ---
 
 ## 2. Testing & Quality Assurance
-- [x] **Full Test Pipeline Pass**: `npm test` executes all 25 sequential commands with 0 failures.
+- [x] **Full Test Pipeline Pass** recorded after `npm test` completed all 26 commands with zero failures.
 - [x] **Next.js 14 Production Build**: `npm run build` in `qa/next14-fixture` compiles cleanly (5/5 static pages).
 - [x] **Clean Tarball Consumer Verification**: Local tarball installs into an isolated temporary consumer; SSR, root imports, and TypeScript compilation pass with zero errors.
 - [x] **Accessibility Audits**: Focus trapping, W3C ARIA combobox pattern, live-region alerts, and high-contrast dual focus rings pass automated checks.
@@ -21,9 +21,9 @@ This checklist tracks the release readiness gates for `@airdata/design-system` v
 ---
 
 ## 3. Package & Distribution Integrity
-- [x] **npm pack Hygiene**: Package bundle contains exactly 611 files (dist/, styles.css, package.json, README.md, CHANGELOG.md).
+- [x] `npm pack` verified 899 entries, including the Airdata UI WOFF2 files and font license.
 - [x] **Zero Private Leaks**: Internal development folders (`src/`, `qa/`, `scripts/`, `.temp*`, `.env`) are excluded from tarball.
-- [x] **Cryptographic Hashes Recorded**: SHA-256 (`b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1`) and SHA-512 recorded in manifest.
+- [x] The [release manifest](release-manifest.json) records the SHA-256 and SHA-512 hashes of the tested tarball.
 - [x] **Single Stylesheet Entrypoint**: `@airdata/design-system/styles.css` verified as self-contained with zero unresolved `@import` statements.
 - [x] **TypeScript Declarations Complete**: Emits `.d.ts` declaration maps with strong typing for all 23 components and 27 icons.
 - [x] **Peer Dependencies Contract**: Strictly requires `react: ^18.3.0` and `react-dom: ^18.3.0`.

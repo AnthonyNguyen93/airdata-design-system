@@ -47,7 +47,7 @@ try {
   let targetTarballPath = TARBALL_PATH;
   let generatedTarball = TARBALL_NAME;
 
-  if (overrideTarball && fs.existsSync(overrideTarball)) {
+  if (overrideTarball) {
     targetTarballPath = overrideTarball;
     generatedTarball = path.basename(overrideTarball);
     console.log(`1. Reusing exact pre-packed candidate tarball: ${generatedTarball}`);
@@ -62,7 +62,8 @@ try {
   }
 
   // Calculate and audit SHA-256 of the exact tarball being tested
-  const tarballSha256 = crypto.createHash('sha256').update(fs.readFileSync(targetTarballPath)).digest('hex');
+  const tarball = fs.readFileSync(targetTarballPath);
+  const tarballSha256 = crypto.createHash('sha256').update(tarball).digest('hex');
   console.log(`  ℹ Exact Tarball Filename: ${generatedTarball}`);
   console.log(`  ℹ Exact Tarball SHA-256: ${tarballSha256}`);
   if (process.env.AIRDATA_EXPECTED_SHA256) {
@@ -72,6 +73,7 @@ try {
   // 2. Create isolated consumer directory outside repository
   console.log('\n2. Creating isolated consumer directory outside repository:');
   tempConsumerDir = fs.mkdtempSync(path.join(os.tmpdir(), 'airdata-consumer-'));
+  fs.writeFileSync(path.join(tempConsumerDir, TARBALL_NAME), tarball);
   console.log(`  ℹ Temporary Consumer Path: ${tempConsumerDir}`);
 
   // 3. Write minimal package.json
@@ -88,7 +90,7 @@ try {
 
   // 4. Run real npm install of tarball + peer dependencies (React 18.3.1)
   console.log('\n3. Executing real "npm install <tarball> react@18.3.1 react-dom@18.3.1":');
-  const installCmd = `npm install "${TARBALL_PATH}" react@18.3.1 react-dom@18.3.1 --no-audit --no-fund`;
+  const installCmd = `npm install "./${TARBALL_NAME}" react@18.3.1 react-dom@18.3.1 --no-audit --no-fund`;
   execSync(installCmd, { cwd: tempConsumerDir, stdio: 'pipe' });
   assert(true, 'npm install completed successfully');
 

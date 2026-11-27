@@ -24,7 +24,7 @@
   background-color: #FAFAFA;
   border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
   color: #64748B;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   white-space: nowrap;
   user-select: none;
 }
@@ -53,7 +53,7 @@
   border: 1px solid var(--ds-component-input-border-color-default, #D9D9D9);
   border-radius: var(--air-radius-xs, 2px);
   background-color: #FFFFFF;
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   overflow: hidden;
 }

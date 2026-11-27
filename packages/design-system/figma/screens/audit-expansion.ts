@@ -403,7 +403,7 @@ async function auditAirdataExpansion(
       }
       const unstyledTextCount = totalTextNodes - boundToStyle;
       if (unstyledTextCount > 0) {
-        observations.push(`${unstyledTextCount}/${totalTextNodes} text layers sử dụng inline font Segoe UI thay vì gán TextStyle ID.`);
+        observations.push(`${unstyledTextCount}/${totalTextNodes} text layers sử dụng inline font Airdata UI thay vì gán TextStyle ID.`);
       }
       if (!fullyDeepInspected) {
         uninspected.push(`Đã quét mẫu chi tiết ${sampleVariants.length}/${variants.length} variants để tối ưu hiệu năng phiên audit.`);

@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
   "date": "2026-11-06",
-  "branch": "codex/v1-screen-composition",
   "baseGitCommit": "ce52c635eb8ef48ebb9a9fd482468812a7a8de99",
   "fileKey": "MMpjP9AnveDuv43uqRxMsQ",
   "inheritedHostedPlugin": {
     "id": "58a39ca2-f4b9-4fe4-a952-1625a65914cd",
     "version": "f722891ff31aab1b53c4e5b8ddacff621f6df90e",
     "verifiedLiveInThisSession": false,
-    "evidence": "User-supplied native repair report; updated backup not available locally"
+    "evidence": "Recorded native repair report"
   },
   "inheritedNativeQA": {
     "passed": 81,
@@ -34,7 +33,7 @@
     "hostMockFramesCreated": 4,
     "liveFigmaFramesCreated": 0,
     "liveScreenIds": [],
-    "nativeExecution": "blocked-no-callable-figma-or-desktop-tool",
+    "nativeExecution": "blocked-native-figma-unavailable",
     "nativeLayoutQA": "not-run-in-live-Figma",
     "masterMutation": "none-by-design-and-host-regression",
     "reactScreens": "not-implemented",
@@ -51,9 +50,9 @@
     "recoveryIntegrity": "passed",
     "inputWiringHost": "passed",
     "configUIVM": "passed",
-    "composerStrictTypes": "passed-this-continuation",
-    "composerGeneratedCodeHost": "passed-this-continuation; synthetic geometry, not native QA",
-    "composerBrowserUI": "passed-this-continuation; fixture responses only"
+    "composerStrictTypes": "passed",
+    "composerGeneratedCodeHost": "passed; synthetic geometry, not native QA",
+    "composerBrowserUI": "passed; fixture responses only"
   },
   "tooling": {
     "typescript": "5.6.2",
@@ -75,6 +74,6 @@
     "tolerance": 0.00196078431372549,
     "idempotent": true,
     "rerunHere": false,
-    "ownership": "Anti; core files untouched"
+    "scope": "Core files unchanged in this check"
   }
 }

@@ -1,4 +1,4 @@
-# Airdata Design System — Designer Onboarding Guide
+# Tài liệu bàn giao Designer · Airdata Design System
 
 This guide establishes the operating model, token bindings, component sets, and Figma synchronization protocols for product designers working on the Airdata Design System.
 
@@ -32,23 +32,24 @@ The Figma foundation manifest (`figma/foundations/variables.json` and `figma/gen
 
 *(Layout grids, gutters, and motion curves are classified in `figma/foundations/metadata.json` as layout-grid and documentation metadata, not separate variable collections).*
 
-### B. Typography & Text Styles (13 Locked Styles)
-- **Primary Typeface**: **Segoe UI** (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`), with Consolas for monospace code.
-  *(Do NOT substitute with Inter, Roboto, Helvetica, or system defaults in Figma).*
-- **13 Locked Text Styles** (from `figma/foundations/text-styles.json`):
+### B. Typography & Text Styles
+- **Primary Typeface**: **Airdata UI**, including technical text. The shared Figma file has 17 styles, including 13 foundation roles and 4 expansion styles. The [live typography guide](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695) shows the actual style, size, line height and weight.
+- **13 Locked Text Styles** are tracked in the Phase 04A manifest. The values below are from the foundation roles in the shared file:
   1. `Typography / Display / Lg` (48px / 60px line-height, Bold 700)
   2. `Typography / Heading / Xl` (32px / 40px, Bold 700)
-  3. `Typography / Heading / Lg` (24px / 32px, Bold 700)
-  4. `Typography / Heading / Md` (20px / 28px, Semibold 600)
-  5. `Typography / Heading / Sm` (16px / 24px, Semibold 600)
-  6. `Typography / Body / Lg` (18px / 28px, Regular 400)
+  3. `Typography / Heading / Lg` (24px / 33px, SemiBold 600)
+  4. `Typography / Heading / Md` (20px / 27.5px, SemiBold 600)
+  5. `Typography / Heading / Sm` (16px / 22px, SemiBold 600)
+  6. `Typography / Body / Lg` (18px / 29.3px, Regular 400)
   7. `Typography / Body / Md` (16px / 24px, Regular 400)
-  8. `Typography / Body / Sm` (14px / 20px, Regular 400)
-  9. `Typography / Label / Lg` (16px / 24px, Medium 500)
-  10. `Typography / Label / Md` (14px / 20px, Medium 500)
-  11. `Typography / Label / Sm` (12px / 16px, Medium 500)
-  12. `Typography / Caption` (12px / 16px, Regular 400)
-  13. `Typography / Code` (14px / 20px, Regular 400, Consolas monospace)
+  8. `Typography / Body / Sm` (14px / 21px, Regular 400)
+  9. `Typography / Label / Lg` (16px / 20px, SemiBold 600)
+  10. `Typography / Label / Md` (14px / 17.5px, SemiBold 600)
+  11. `Typography / Label / Sm` (12px / 15px, SemiBold 600)
+  12. `Typography / Caption` (12px / 18px, Regular 400)
+  13. `Typography / Code` (14px / 21px, Regular 400)
+
+Confirm the designer receiving the handoff can select Airdata UI. The desktop font bundle contains 14 TTF faces. Personal font availability and access to a published Figma library need to be checked from the recipient's account.
 
 ### C. Effect Styles (4 Locked Elevations)
 All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:
@@ -65,7 +66,7 @@ All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:
 
 ## 3. Locked Component Mappings (Phase 04B)
 
-Figma component sets are deterministically bound to the 23 production React component families:
+The Phase 04B synchronization manifest covers the 23 baseline React modules. For later component families, see the [code parity matrix](../CODE_PARITY_V1.md).
 
 ### A. Variant Explosion Guardrail
 - Every component set in Figma strictly enforces a ceiling of **<= 165 total variants**.
@@ -82,9 +83,13 @@ Component sets utilize 6 standardized Figma property types matching TypeScript c
 
 ---
 
-## 4. Iconography System (27 Seed Icons)
+## 4. Biểu tượng trong Figma
 
-All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, rounded caps, and rounded joins:
+Mở **02.1 · Icons**, tìm tên nghiệp vụ hoặc tên tiếng Anh trong Assets. Chèn instance rồi đổi thuộc tính `Style`. Chọn Outline cho thao tác thường dùng, Filled cho mục đang chọn và Accent để nhấn chi tiết nghiệp vụ. Với vé hoặc tiền, dùng nhãn đi kèm. [Kiểu hiển thị biểu tượng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449) · [Bảng điểm nhấn](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1498)
+
+### React 0.1.0 · 27 seed icons
+
+The React seed icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, rounded caps, and rounded joins:
 
 | Category | Count | Accent Permitted? | Icon Export Names |
 |---|---|---|---|
@@ -102,8 +107,8 @@ All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, r
 
 - **Completed Sync**: Phase 04A and Phase 04B foundation and component mapping specifications are fully generated and locked in `figma/foundations/` and `figma/components/`.
 - **Local Plugin Scaffold**: A local importer plugin scaffold exists in `packages/design-system/figma/plugin/` for local developer testing.
-- **Runtime Import Verification**: Live in-Figma runtime execution of the plugin is **NOT PERFORMED**.
-- **Live Team Library Publishing**: **NOT PERFORMED** (`realFigmaPublishing: "NOT_PERFORMED"`). The official Airdata Team Library in Figma has not been published.
+- **Runtime Import Verification**: The original scaffold recorded **NOT PERFORMED** for its runtime verification. The working file now contains the component and icon boards linked above.
+- **Live Team Library Publishing**: **NOT PERFORMED** (`realFigmaPublishing: "NOT_PERFORMED"`). This manifest records the historical publication status. Confirm the current version and team access before rollout.
 - **Authentication & Permissions**: Live library publication must be performed directly by authorized organization designers/administrators logged in through approved enterprise SSO workflows. Implementers must never request or handle administrator credentials directly.
 
 ---
@@ -120,7 +125,7 @@ All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, r
   - `DS / Primitives` (165 variables)
   - `DS / Theme` (12 variables)
   - `DS / Semantic` (160 variables across `Light` and `Dark (Provisional)` modes)
-- [ ] **Step 5**: Import `packages/design-system/figma/foundations/text-styles.json` to create the 13 Segoe UI Text Styles.
+- [ ] **Step 5**: Import `packages/design-system/figma/foundations/text-styles.json` to create the 13 Airdata UI Text Styles.
 - [ ] **Step 6**: Import `packages/design-system/figma/foundations/effect-styles.json` to create the 4 Elevation Effect Styles.
 - [ ] **Step 7**: Run the Component Scaffold Importer using `packages/design-system/figma/components/metadata.json`.
 - [ ] **Step 8**: Verify that all 23 component sets have variant counts <= 165.
@@ -128,4 +133,4 @@ All icons are authored on a 24×24 pixel-perfect grid with a 2px stroke width, r
 - [ ] **Step 10**: Conduct side-by-side visual audit against `qa/figma-components-preview.html`.
 - [ ] **Step 11**: Publish to Airdata Team Library with version label `v0.1.0-rc.1`.
 
-For full token definitions, consult the [Architecture Blueprint](architecture.md).
+For full token definitions, consult the [Architecture Blueprint](../docs/architecture.md).

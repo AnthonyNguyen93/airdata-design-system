@@ -223,7 +223,7 @@ Input and Textarea adhere to the canonical component size vocabulary: `sm`, `md`
 > **Input strictly utilizes `min-height` instead of fixed `height`.**  
 > While locked Buttons use fixed heights for exact mechanical tap symmetry, text entry controls must accommodate:
 > 1. **200% Browser Text Zoom**: Fixed height would clip descending diacritics or cause input text to collide with top/bottom boundaries.
-> 2. **Multi-line Vietnamese Font Metrics**: Segoe UI tone marks (`ệ`, `ặ`, `ỗ`) require safe line-box breathing room.
+> 2. **Multi-line Vietnamese Font Metrics**: Airdata UI tone marks (`ệ`, `ặ`, `ỗ`) require safe line-box breathing room.
 > At 100% zoom, `min-height: 40px` with box-sizing produces an exact 40.0px bounding box, achieving 1:1 pixel alignment with locked Buttons.
 
 ---
@@ -234,14 +234,14 @@ Typography strictly consumes existing Phase 01C semantic roles. Zero arbitrary f
 
 | Part | Component Size | Semantic Token Role | Font Family | Size / Line-Height | Weight |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Label** | `sm` | `text.label.sm` | Segoe UI stack | 12px / 1.250 | 500 (Medium) |
-| **Label** | `md`, `lg` | `text.label.md` | Segoe UI stack | 14px / 1.250 | 500 (Medium) |
-| **Control Text** | `sm` | `text.body.sm` | Segoe UI stack | 14px / 1.500 | 400 (Regular) |
-| **Control Text** | `md`, `lg` | `text.body.md` | Segoe UI stack | 16px / 1.500 | 400 (Regular) |
-| **Placeholder** | `sm` | `text.body.sm` | Segoe UI stack | 14px / 1.500 | 400 (Regular) |
-| **Placeholder** | `md`, `lg` | `text.body.md` | Segoe UI stack | 16px / 1.500 | 400 (Regular) |
-| **Helper Text** | all sizes | `text.caption` | Segoe UI stack | 12px / 1.500 | 400 (Regular) |
-| **Error Text** | all sizes | `text.caption` | Segoe UI stack | 12px / 1.500 | 400 (Regular) |
+| **Label** | `sm` | `text.label.sm` | Airdata UI stack | 12px / 1.250 | 500 (Medium) |
+| **Label** | `md`, `lg` | `text.label.md` | Airdata UI stack | 14px / 1.250 | 500 (Medium) |
+| **Control Text** | `sm` | `text.body.sm` | Airdata UI stack | 14px / 1.500 | 400 (Regular) |
+| **Control Text** | `md`, `lg` | `text.body.md` | Airdata UI stack | 16px / 1.500 | 400 (Regular) |
+| **Placeholder** | `sm` | `text.body.sm` | Airdata UI stack | 14px / 1.500 | 400 (Regular) |
+| **Placeholder** | `md`, `lg` | `text.body.md` | Airdata UI stack | 16px / 1.500 | 400 (Regular) |
+| **Helper Text** | all sizes | `text.caption` | Airdata UI stack | 12px / 1.500 | 400 (Regular) |
+| **Error Text** | all sizes | `text.caption` | Airdata UI stack | 12px / 1.500 | 400 (Regular) |
 
 ---
 

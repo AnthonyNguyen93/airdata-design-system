@@ -1,14 +1,18 @@
 import * as React from 'react';
 import { createIcon } from '../createIcon';
 
-/**
- * CalendarIcon — Date, schedule, and flight timeline icon.
- */
+/** Calendar date grid used for schedules and flight timelines. */
 export const CalendarIcon = createIcon('CalendarIcon', () => (
   <>
-    <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
-    <path d="M 3.5 9.5 H 20.5" />
-    <path d="M 8 2.5 V 5.5 M 16 2.5 V 5.5" />
-    <path d="M 8 13.5 H 8.01 M 12 13.5 H 12.01 M 16 13.5 H 16.01 M 8 17 H 8.01 M 12 17 H 12.01" />
+    <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
+    <path d="M4 9.5h16M8 3v4m8-4v4" />
+    <g fill="currentColor" stroke="none">
+      <circle cx="8" cy="13.2" r="1" />
+      <circle cx="12" cy="13.2" r="1" />
+      <circle cx="16" cy="13.2" r="1" />
+      <circle cx="8" cy="17" r="1" />
+      <circle cx="12" cy="17" r="1" />
+      <circle cx="16" cy="17" r="1" />
+    </g>
   </>
 ));

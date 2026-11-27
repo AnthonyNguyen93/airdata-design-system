@@ -314,8 +314,8 @@ async function captureFreshScreenshots() {
     if (preflight.computedBorderColor !== 'rgb(100, 116, 139)') {
       throw new Error(`FATAL: Select computed border-color must be rgb(100, 116, 139), got ${preflight.computedBorderColor}`);
     }
-    if (!preflight.computedFontFamily.includes('Segoe UI')) {
-      throw new Error(`FATAL: Select computed font-family must contain Segoe UI, got ${preflight.computedFontFamily}`);
+    if (!preflight.computedFontFamily.includes('Airdata UI')) {
+      throw new Error(`FATAL: Select computed font-family must contain Airdata UI, got ${preflight.computedFontFamily}`);
     }
     if (preflight.computedDuration !== '0.1s') {
       throw new Error(`FATAL: Select computed transition-duration must be 0.1s (100ms), got ${preflight.computedDuration}`);

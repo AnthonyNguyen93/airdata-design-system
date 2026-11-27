@@ -8,6 +8,7 @@
   "files": [
     "dist",
     "styles.css",
+    "fonts",
     "README.md",
     "CHANGELOG.md"
   ],

@@ -1,4 +1,6 @@
-# Airdata Design System — v1 Final Handoff & Operating Guide
+# Airdata Design System — v1 Inventory & Verification
+
+This document records the original v1 inventory and the bridge checks performed at that milestone. For the current package scope, Figma pages, and team rollout steps, see the [current release documentation](../handoff/README.md).
 
 - **Document Version:** `1.0.0`
 - **Date:** 2026-11-13

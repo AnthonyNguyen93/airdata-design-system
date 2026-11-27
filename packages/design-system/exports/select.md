@@ -323,8 +323,8 @@ Select aligns pixel-for-pixel with locked `Input` and `Button` sizing tiers acro
 
 ## 26. Typography Mapping
 
-- **Control Text (sm)**: `text.body.sm` ("Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif, 14px, line-height 20px, regular 400).
-- **Control Text (md & lg)**: `text.body.md` ("Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif, 16px, line-height 24px, regular 400).
+- **Control Text (sm)**: `text.body.sm` ("Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif, 14px, line-height 20px, regular 400).
+- **Control Text (md & lg)**: `text.body.md` ("Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif, 16px, line-height 24px, regular 400).
 - **Label**: Reuses locked `FieldShell` label roles (`text.label.sm` for sm, `text.label.md` for md/lg).
 - **Helper & Error Feedback**: Reuses locked `FieldShell` caption roles (`text.caption`).
 

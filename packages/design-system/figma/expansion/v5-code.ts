@@ -133,7 +133,7 @@ async function applyAirdataPilotConfig(figma:PluginAPI, config:PilotConfig, buil
 }
 
 
-/* Isolated Input adapter. Run in Desktop/hosted plugin with Segoe UI available. */
+/* Isolated Input adapter. Run in Desktop/hosted plugin with Airdata UI available. */
 async function wireAirdataPilotInputs(figma:PluginAPI, options:PilotInputOptions = {}) {
   if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ') throw new Error('Đang mở sai file Airdata.');
   const page = figma.root.children.find(p => p.name === 'Pilot / Airdata Evolution');
@@ -287,7 +287,7 @@ async function verifyAirdataPilotInputWiring(figma:PluginAPI, setId:string) {
         const content = (variant.variantProperties||{}).Content;
         const box = instance.children.find(n => n.name === 'InputBox');
         const text = box && pilotFrame(box).children.find(n => n.type === 'TEXT');
-        if (!text || text.characters !== (content === 'value' ? value : hint) || (text.fontName===figma.mixed||text.fontName.family !== 'Segoe UI')) throw new Error('Input không khớp property: ' + variant.name);
+        if (!text || text.characters !== (content === 'value' ? value : hint) || (text.fontName===figma.mixed||text.fontName.family !== 'Airdata UI')) throw new Error('Input không khớp property: ' + variant.name);
         passed++;
       } finally { instance.remove(); }
     }
@@ -364,12 +364,12 @@ async function repairAirdataPilotTypography(figma:PluginAPI, apply = true, optio
   const sets=[];for(const id of ids){const n=(await figma.getNodeByIdAsync(id) as ComponentSetNode);if(!n||n.type!=='COMPONENT_SET'||n.parent!==page)throw new Error('Sai master Pilot.');sets.push(n);}
   const styles=await figma.getLocalTextStylesAsync();
   const body=styles.find(s=>s.name==='Typography / Body / Sm'),label=styles.find(s=>s.name==='Typography / Label / Md');
-  if(!body||!label||body.fontName.family!=='Segoe UI'||label.fontName.family!=='Segoe UI')throw new Error('Thiếu text style Airdata.');
+  if(!body||!label||body.fontName.family!=='Airdata UI'||label.fontName.family!=='Airdata UI')throw new Error('Thiếu text style Airdata.');
   const targets:{node:TextNode;style:TextStyle}[]=[],skipped:string[]=[],boxes:FrameNode[]=[];
   for(const set of sets)for(const t of set.findAllWithCriteria({types:['TEXT']})){
     if(t.textStyleId||!['PageNumber','ValueText'].includes(t.name))continue;
     const f=t.fontName;
-    const style=f!==figma.mixed&&f.family==='Segoe UI'&&t.fontSize===14?(t.name==='PageNumber'&&f.style==='Semibold'?label:t.name==='ValueText'&&f.style==='Regular'?body:null):null;
+    const style=f!==figma.mixed&&f.family==='Airdata UI'&&t.fontSize===14?(t.name==='PageNumber'&&f.style==='SemiBold'?label:t.name==='ValueText'&&f.style==='Regular'?body:null):null;
     if(style)targets.push({node:t,style});else skipped.push(t.id);
   }
   for(const set of sets.slice(1))for(const c of pilotVariants(set)){
@@ -562,7 +562,7 @@ async function finishAirdataV5(refs:AirdataSetRef[]){
  }
  const color=(role:string,consumer?:SceneNode|PageNode)=>boundColorPaint(token('Semantic / Color / '+role),consumer);
  const brand=color('Text / Brand'),border=color('Border / Default');
- const textStyle=(bold=false,size=14)=>{const s=styles.find(s=>s.fontName.family==='Segoe UI'&&s.fontSize===size&&s.fontName.style===(bold?'Semibold':'Regular'));if(!s)throw Error('Thiếu style Segoe UI '+size);return s;};
+ const textStyle=(bold=false,size=14)=>{const s=styles.find(s=>s.fontName.family==='Airdata UI'&&s.fontSize===size&&s.fontName.style===(bold?'SemiBold':'Regular'));if(!s)throw Error('Thiếu style Airdata UI '+size);return s;};
  const made=<T extends BaseNode>(n:T):T=>{createdNodeIds.push(n.id);return n;};
  async function label(value:string,bold=false,size=14){const t=made(figma.createText()),s=textStyle(bold,size);t.fontName=s.fontName;await t.setTextStyleIdAsync(s.id);t.characters=value;t.fills=[color('Text / Primary')];return t;}
  function frame(name:string,width:number,direction:'HORIZONTAL'|'VERTICAL'='VERTICAL'){const n=made(figma.createFrame());n.name=name;n.fills=[];n.layoutMode=direction;n.resize(width,40);n.primaryAxisSizingMode=direction==='VERTICAL'?'AUTO':'FIXED';n.counterAxisSizingMode=direction==='VERTICAL'?'FIXED':'AUTO';n.itemSpacing=16;n.clipsContent=false;return n;}
@@ -651,7 +651,7 @@ async function finishAirdataV5(refs:AirdataSetRef[]){
  }
  let page=figma.root.children.find(p=>p.name==='Airdata / States & DatePicker');if(!page){page=made(figma.createPage());page.name='Airdata / States & DatePicker';}await figma.setCurrentPageAsync(page);const workPage=page;
  const resolveSet=(name:string,count:number)=>{const n=workPage.children.find(n=>n.name===name);if(n&&(n.type!=='COMPONENT_SET'||n.children.length!==count))throw Error('Bộ đang dở hoặc đã sửa: '+name);return n?.type==='COMPONENT_SET'?n:null;};
- function gridSet(components:ComponentNode[],name:string,x:number,y:number,cols=4){const set=made(figma.combineAsVariants(components,workPage));set.name=name;set.description='Airdata v1 / native editable '+name+'. Segoe UI and Airdata semantic tokens. Calendar dates are review specimens, not a production date-parsing engine.';const w=Math.max(...components.map(c=>c.width))+32,h=Math.max(...components.map(c=>c.height))+48;components.forEach((c,i)=>{c.x=24+(i%cols)*w;c.y=24+Math.floor(i/cols)*h;});set.resize(w*cols+48,h*Math.ceil(components.length/cols)+48);set.x=x;set.y=y;return set;}
+ function gridSet(components:ComponentNode[],name:string,x:number,y:number,cols=4){const set=made(figma.combineAsVariants(components,workPage));set.name=name;set.description='Airdata v1 / native editable '+name+'. Airdata UI and Airdata semantic tokens. Calendar dates are review specimens, not a production date-parsing engine.';const w=Math.max(...components.map(c=>c.width))+32,h=Math.max(...components.map(c=>c.height))+48;components.forEach((c,i)=>{c.x=24+(i%cols)*w;c.y=24+Math.floor(i/cols)*h;});set.resize(w*cols+48,h*Math.ceil(components.length/cols)+48);set.x=x;set.y=y;return set;}
  const dayStates=['default','today','selected','in-range','range-start','range-end','disabled','outside','hover','focus'];
  let day=resolveSet('Airdata / Calendar Day',dayStates.length);
  if(!day){const cs:ComponentNode[]=[];for(const state of dayStates){const c=made(figma.createComponent());c.name='State='+state;c.layoutMode='HORIZONTAL';c.primaryAxisAlignItems='CENTER';c.counterAxisAlignItems='CENTER';c.resize(36,36);c.primaryAxisSizingMode='FIXED';c.counterAxisSizingMode='FIXED';c.cornerRadius=4;c.fills=[];const t=await label('6',state==='selected');c.appendChild(t);
@@ -711,7 +711,7 @@ async function finishAirdataV5(refs:AirdataSetRef[]){
  const baseline=await figma.getNodeByIdAsync('0:1');if(!baseline||baseline.type!=='PAGE')throw Error('Thiếu baseline');await baseline.loadAsync();const oldSets=baseline.findAllWithCriteria({types:['COMPONENT_SET']});
  const total=oldSets.reduce((n,s)=>n+s.children.length,0)+8+Object.values(sets).reduce((n,s)=>n+s.children.length,0)+daySet.children.length+panelSet.children.length+pickerSet.children.length;
  for(const t of catalog.findAllWithCriteria({types:['TEXT']}))if(/^20 existing families \+ 20 Ant-derived families/.test(t.characters)){t.characters='20 existing Airdata families + 20 Ant-derived families + 3 Calendar/DatePicker families. Native editable variants and properties.';mutatedNodeIds.push(t.id);}
- for(const t of catalog.findAllWithCriteria({types:['TEXT']}))if(/^40 component families · 299 variants/.test(t.characters)||/^43 component families · \d+ variants/.test(t.characters)){t.characters='43 component families · '+total+' variants · Segoe UI · Airdata semantic tokens';mutatedNodeIds.push(t.id);}
+ for(const t of catalog.findAllWithCriteria({types:['TEXT']}))if(/^40 component families · 299 variants/.test(t.characters)||/^43 component families · \d+ variants/.test(t.characters)){t.characters='43 component families · '+total+' variants · Airdata UI · Airdata semantic tokens';mutatedNodeIds.push(t.id);}
  for(const [family,set]of Object.entries(sets)){const tile=catalog.findOne(n=>n.type==='FRAME'&&n.name===family+' / Showcase');if(!tile||tile.type!=='FRAME')continue;for(const t of tile.children)if(t.type==='TEXT'&&/^\d+ variants · Ant/.test(t.characters)){t.characters=set.children.length+' variants · Ant → Airdata / refined';mutatedNodeIds.push(t.id);}}
  if(!catalog.children.some(n=>n.name==='05 / Calendar & DatePicker')){const section=frame('05 / Calendar & DatePicker',1872);section.appendChild(await label('05 / Calendar & DatePicker',true,28));const row=frame('Calendar families',1872,'HORIZONTAL');row.itemSpacing=24;for(const [name,set]of [['Calendar Day',daySet],['Calendar Panel',panelSet],['DatePicker',pickerSet]]as const){const tile=frame(name+' / Showcase',608);tile.fills=[color('Surface / Default')];tile.paddingTop=24;tile.paddingLeft=24;tile.paddingRight=24;tile.paddingBottom=24;tile.appendChild(await label(name,true,24));tile.appendChild(await label(set.children.length+' native variants',false,14));const c=set.children.find(n=>n.type==='COMPONENT'&&(name!=='DatePicker'||n.name==='Mode=single, State=default, Open=true'));if(c&&c.type==='COMPONENT'){const i=made(c.createInstance());tile.appendChild(i);if(i.width>560)i.rescale(560/i.width);}row.appendChild(tile);}section.appendChild(row);const footer=catalog.children.findIndex(n=>n.name==='Scope & next checks');catalog.insertChild(footer>=0?footer:catalog.children.length,section);}
  if(await baselinePilotSnapshot()!==before)throw Error('Baseline đã thay đổi');

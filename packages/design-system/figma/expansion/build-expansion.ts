@@ -23,13 +23,13 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
  const styles=await figma.getLocalTextStylesAsync();
  for(const style of styles)await figma.loadFontAsync(style.fontName);
  const fonts=await figma.listAvailableFontsAsync();
- for(const style of ['Regular','Semibold']){if(!fonts.some(f=>f.fontName.family==='Segoe UI'&&f.fontName.style===style))throw Error('Thiếu Segoe UI '+style);await figma.loadFontAsync({family:'Segoe UI',style});}
+ for(const style of ['Regular','SemiBold']){if(!fonts.some(f=>f.fontName.family==='Airdata UI'&&f.fontName.style===style))throw Error('Thiếu Airdata UI '+style);await figma.loadFontAsync({family:'Airdata UI',style});}
  const made:string[]=[],results:ExpansionResult[]=[],newStyles:string[]=[],newSetIds=new Set<string>();
  const customStyles=new Map<string,TextStyle>();
  const textStyle=async(size:number,weight:number)=>{
-  const face=weight>=550?'Semibold':'Regular',key=size+'/'+face;
-  let style=customStyles.get(key)||styles.find(s=>s.fontName.family==='Segoe UI'&&s.fontName.style===face&&s.fontSize===size);
-  if(!style){const name='Typography / Expansion / '+size+' / '+face;style=styles.find(s=>s.name===name)||figma.createTextStyle();if(!style.name){style.name=name;}style.name=name;style.fontName={family:'Segoe UI',style:face};style.fontSize=size;style.lineHeight={unit:'PERCENT',value:150};newStyles.push(style.id);styles.push(style);}
+  const face=weight>=550?'SemiBold':'Regular',key=size+'/'+face;
+  let style=customStyles.get(key)||styles.find(s=>s.fontName.family==='Airdata UI'&&s.fontName.style===face&&s.fontSize===size);
+  if(!style){const name='Typography / Expansion / '+size+' / '+face;style=styles.find(s=>s.name===name)||figma.createTextStyle();if(!style.name){style.name=name;}style.name=name;style.fontName={family:'Airdata UI',style:face};style.fontSize=size;style.lineHeight={unit:'PERCENT',value:150};newStyles.push(style.id);styles.push(style);}
   customStyles.set(key,style);return style;
  };
  function resolveColorForConsumer(v:Variable,consumer?:SceneNode|PageNode):RGB{
@@ -138,7 +138,7 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
    for(let i=0;i<source.roots.length;i++){
     const root=source.roots[i];const n=await nodeAt(root.node,true);if(n.type!=='COMPONENT')throw Error('Sai loại component');
     n.name=root.name.includes('=')?root.name.replace(/,\s*/g,', '):'Variant=default';
-    n.description='Airdata '+source.family+'. Adapted from Ant Design native component '+root.id+'; Segoe UI and Airdata semantic variables. Source: https://www.figma.com/design/'+source.sourceFile+'/?node-id='+root.id.replace(':','-');
+    n.description='Airdata '+source.family+'. Adapted from Ant Design native component '+root.id+'; Airdata UI and Airdata semantic variables. Source: https://www.figma.com/design/'+source.sourceFile+'/?node-id='+root.id.replace(':','-');
     components.push(n);
    }
    const set=figma.combineAsVariants(components,targetPage);made.push(set.id);newSetIds.add(set.id);set.name=setName;set.description='Airdata v1 / '+source.family+'. '+components.length+' representative variants rebuilt as editable layers from Ant Design. Original variant structure is retained. '+source.sourceFile+' / '+source.sourceId+'. Library draft; code parity and complete state coverage pending.';
@@ -224,7 +224,7 @@ async function buildAirdataExpansion(sources:ExpansionSource[],polishExisting=fa
   const root=layout('Airdata / Component catalog v1',2000);catalogPage.appendChild(root);root.x=160;root.y=160;root.paddingTop=64;root.paddingBottom=64;root.paddingLeft=64;root.paddingRight=64;root.itemSpacing=32;fill(root,'Surface / Subtle');root.clipsContent=false;
   const header=layout('Airdata / Library overview',1872);fill(header,'Surface / Default');header.paddingTop=32;header.paddingBottom=32;header.paddingLeft=32;header.paddingRight=32;
   header.appendChild(await text('AIRDATA / DESIGN SYSTEM',14,true));header.appendChild(await text('Built for travel. Ready to compose.',40,true));
-  header.appendChild(await text('40 component families · '+all.reduce((sum,x)=>sum+x.node.children.length,0)+' variants · Segoe UI · Airdata semantic tokens',24,true));
+  header.appendChild(await text('40 component families · '+all.reduce((sum,x)=>sum+x.node.children.length,0)+' variants · Airdata UI · Airdata semantic tokens',24,true));
   header.appendChild(await text('20 existing families + 20 Ant-derived families. Editable components, native variant properties and exposed text.',16));
   header.appendChild(await text('Library draft v1 · Baseline preserved · Design acceptance and code parity pending',14));root.appendChild(header);
   const cats=[{name:'01 / Actions & navigation',names:['Button','IconButton','Breadcrumb','Tabs','Pagination','Menu','Steps','Segmented']},{name:'02 / Forms & input',names:['Input','Textarea','Checkbox','Radio','Switch','Select','Combobox','InputNumber','Slider','Rate','Upload']},{name:'03 / Data & content',names:['Avatar','Badge','Card','Collapse','Descriptions','Divider','List','Statistic','Tag','Timeline']},{name:'04 / Feedback & overlays',names:['Alert','Spinner','Progress','Tooltip','Popover','Dialog','Drawer','Notification','Result','Empty','Skeleton']}];

@@ -688,13 +688,13 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
     }
   }
 
-  // 4. Tải text styles và fonts bắt buộc (Segoe UI)
+  // 4. Tải text styles và fonts bắt buộc (Airdata UI)
   try {
-    await api.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
-    await api.loadFontAsync({ family: 'Segoe UI', style: 'Semibold' });
-    await api.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
+    await api.loadFontAsync({ family: 'Airdata UI', style: 'Regular' });
+    await api.loadFontAsync({ family: 'Airdata UI', style: 'SemiBold' });
+    await api.loadFontAsync({ family: 'Airdata UI', style: 'Bold' });
   } catch (fontErr) {
-    console.warn('Lỗi loadFontAsync Segoe UI:', fontErr);
+    console.warn('Lỗi loadFontAsync Airdata UI:', fontErr);
   }
 
   const variables = typeof api.variables?.getLocalVariablesAsync === 'function'
@@ -736,12 +736,12 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
   const createTextNode = async (
     characters: string,
     size = 14,
-    weight: 'Regular' | 'Semibold' | 'Bold' = 'Regular',
+    weight: 'Regular' | 'SemiBold' | 'Bold' = 'Regular',
     colorPaint?: SolidPaint,
     lineHeightPx?: number
   ): Promise<TextNode> => {
     const t = api.createText();
-    t.fontName = { family: 'Segoe UI', style: weight };
+    t.fontName = { family: 'Airdata UI', style: weight };
     t.fontSize = size;
     t.characters = characters;
     t.fills = colorPaint ? [colorPaint] : [boundColorPaint('Text / Primary', '#0f172a')];
@@ -776,12 +776,12 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
       if (textNode.fontName && typeof textNode.fontName === 'object' && 'family' in textNode.fontName) {
         await safeLoadFont(textNode.fontName as FontName);
       } else {
-        await safeLoadFont({ family: 'Segoe UI', style: 'Regular' });
+        await safeLoadFont({ family: 'Airdata UI', style: 'Regular' });
       }
       textNode.characters = newText;
     } catch (_) {
       try {
-        await safeLoadFont({ family: 'Segoe UI', style: 'Regular' });
+        await safeLoadFont({ family: 'Airdata UI', style: 'Regular' });
         textNode.characters = newText;
       } catch (_) {}
     }
@@ -1433,7 +1433,7 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
     { label: '42 Functional Families', sub: 'Đã bổ sung DatePicker & Table vào danh mục chuẩn' },
     { label: '44 Master Component Sets', sub: '20 baseline + 2 wired core + 1 table + 1 datepicker + 20 expansion' },
     { label: '469 Product Variants', sub: 'Tất cả đã chuẩn hóa biến thể và visual tokens' },
-    { label: 'Segoe UI & Airdata Tokens', sub: 'Bảo toàn tuyệt đối 100% token bindings' },
+    { label: 'Airdata UI & Airdata Tokens', sub: 'Bảo toàn tuyệt đối 100% token bindings' },
   ];
 
   for (const s of statPills) {
@@ -1605,7 +1605,7 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
         const originText = await createTextNode(
           `${fam.variantCount} vars · ${fam.originBadge}`,
           11,
-          'Semibold',
+          'SemiBold',
           boundColorPaint(isCoreWired ? 'Brand / Primary' : 'Text / Secondary', isCoreWired ? '#0284c7' : '#64748b')
         );
         originPill.appendChild(originText);
@@ -1804,7 +1804,7 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
         }
 
         if (!instanceCreated) {
-          const placeholderNode = await createTextNode(`[Master ${fam.family} · ${fam.masterSetId}]`, 12, 'Semibold', boundColorPaint('Text / Secondary', '#94a3b8'));
+          const placeholderNode = await createTextNode(`[Master ${fam.family} · ${fam.masterSetId}]`, 12, 'SemiBold', boundColorPaint('Text / Secondary', '#94a3b8'));
           previewBox.appendChild(placeholderNode);
         }
 
@@ -1817,7 +1817,7 @@ async function buildAirdataVisualCatalog42(api: PluginAPI): Promise<BuildCatalog
 
         // Node link có hyperlink trực tiếp tới master trong Figma
         const masterLinkText = `🔗 Master: ${fam.locationPageName} (${fam.masterSetId})`;
-        const linkNode = await createTextNode(masterLinkText, 12, 'Semibold', boundColorPaint('Brand / Primary', '#0284c7'), 17);
+        const linkNode = await createTextNode(masterLinkText, 12, 'SemiBold', boundColorPaint('Brand / Primary', '#0284c7'), 17);
         footerInfo.appendChild(linkNode);
         linkNode.layoutAlign = 'STRETCH';
         linkNode.textAutoResize = 'HEIGHT';

@@ -269,12 +269,12 @@ async function buildAirdataPilotDesktop(figma) {
   const after = baseline.findAllWithCriteria({ types: ['COMPONENT_SET'] }).map(n => [n.id, n.children.length]);
   if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error('Baseline changed unexpectedly; stop and inspect');
   const allText = review.findAllWithCriteria({ types: ['TEXT'] });
-  if (allText.some(t => t.getStyledTextSegments(['fontName']).some(s => s.fontName.family !== 'Segoe UI'))) throw new Error('Unexpected review font');
+  if (allText.some(t => t.getStyledTextSegments(['fontName']).some(s => s.fontName.family !== 'Airdata UI'))) throw new Error('Unexpected review font');
   review.setPluginData('airdataPilotComplete', 'v1');
   figma.viewport.scrollAndZoomIntoView([review]);
   return { reviewId: review.id, createdNodeIds, mutatedNodeIds,
     sets: { cells: cells.id, rows: rows.id, tables: tables.id, datePicker: dates.id, forms: forms.id },
     counts: { cellVariants: 8, rowVariants: 8, tableVariants: 18, dateVariants: 3, formVariants: 2 },
-    baselinePreserved: true, typography: 'Segoe UI', nativeVisualQAPending: true };
+    baselinePreserved: true, typography: 'Airdata UI', nativeVisualQAPending: true };
 }
 if (typeof module !== 'undefined') module.exports = { buildAirdataPilotDesktop };

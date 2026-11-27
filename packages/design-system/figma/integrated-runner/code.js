@@ -182,7 +182,7 @@ async function applyAirdataPilotConfig(figma, config, buildResult) {
     return { revision: config.revision, updated: changed.length, preservedDesignerEdits: preserved.length,
         changed, preserved, mutatedNodeIds: [review.id, ...operations.map(op => op.node.id)], nativeVisualQAPending: true };
 }
-/* Isolated Input adapter. Run in Desktop/hosted plugin with Segoe UI available. */
+/* Isolated Input adapter. Run in Desktop/hosted plugin with Airdata UI available. */
 async function wireAirdataPilotInputs(figma, options = {}) {
     if (figma.fileKey && figma.fileKey !== 'MMpjP9AnveDuv43uqRxMsQ')
         throw new Error('Đang mở sai file Airdata.');
@@ -392,7 +392,7 @@ async function verifyAirdataPilotInputWiring(figma, setId) {
                 const content = (variant.variantProperties || {}).Content;
                 const box = instance.children.find(n => n.name === 'InputBox');
                 const text = box && pilotFrame(box).children.find(n => n.type === 'TEXT');
-                if (!text || text.characters !== (content === 'value' ? value : hint) || (text.fontName === figma.mixed || text.fontName.family !== 'Segoe UI'))
+                if (!text || text.characters !== (content === 'value' ? value : hint) || (text.fontName === figma.mixed || text.fontName.family !== 'Airdata UI'))
                     throw new Error('Input không khớp property: ' + variant.name);
                 passed++;
             }
@@ -540,7 +540,7 @@ async function repairAirdataPilotTypography(figma, apply = true, options = {}) {
     }
     const styles = await figma.getLocalTextStylesAsync();
     const body = styles.find(s => s.name === 'Typography / Body / Sm'), label = styles.find(s => s.name === 'Typography / Label / Md');
-    if (!body || !label || body.fontName.family !== 'Segoe UI' || label.fontName.family !== 'Segoe UI')
+    if (!body || !label || body.fontName.family !== 'Airdata UI' || label.fontName.family !== 'Airdata UI')
         throw new Error('Thiếu text style Airdata.');
     const targets = [], skipped = [], boxes = [];
     for (const set of sets)
@@ -548,7 +548,7 @@ async function repairAirdataPilotTypography(figma, apply = true, options = {}) {
             if (t.textStyleId || !['PageNumber', 'ValueText'].includes(t.name))
                 continue;
             const f = t.fontName;
-            const style = f !== figma.mixed && f.family === 'Segoe UI' && t.fontSize === 14 ? (t.name === 'PageNumber' && f.style === 'Semibold' ? label : t.name === 'ValueText' && f.style === 'Regular' ? body : null) : null;
+            const style = f !== figma.mixed && f.family === 'Airdata UI' && t.fontSize === 14 ? (t.name === 'PageNumber' && f.style === 'SemiBold' ? label : t.name === 'ValueText' && f.style === 'Regular' ? body : null) : null;
             if (style)
                 targets.push({ node: t, style });
             else
@@ -835,8 +835,8 @@ async function finishAirdataV5(refs) {
     }
     const color = (role, consumer) => boundColorPaint(token('Semantic / Color / ' + role), consumer);
     const brand = color('Text / Brand'), border = color('Border / Default');
-    const textStyle = (bold = false, size = 14) => { const s = styles.find(s => s.fontName.family === 'Segoe UI' && s.fontSize === size && s.fontName.style === (bold ? 'Semibold' : 'Regular')); if (!s)
-        throw Error('Thiếu style Segoe UI ' + size); return s; };
+    const textStyle = (bold = false, size = 14) => { const s = styles.find(s => s.fontName.family === 'Airdata UI' && s.fontSize === size && s.fontName.style === (bold ? 'SemiBold' : 'Regular')); if (!s)
+        throw Error('Thiếu style Airdata UI ' + size); return s; };
     const made = (n) => { createdNodeIds.push(n.id); return n; };
     async function label(value, bold = false, size = 14) { const t = made(figma.createText()), s = textStyle(bold, size); t.fontName = s.fontName; await t.setTextStyleIdAsync(s.id); t.characters = value; t.fills = [color('Text / Primary')]; return t; }
     function frame(name, width, direction = 'VERTICAL') { const n = made(figma.createFrame()); n.name = name; n.fills = []; n.layoutMode = direction; n.resize(width, 40); n.primaryAxisSizingMode = direction === 'VERTICAL' ? 'AUTO' : 'FIXED'; n.counterAxisSizingMode = direction === 'VERTICAL' ? 'FIXED' : 'AUTO'; n.itemSpacing = 16; n.clipsContent = false; return n; }
@@ -1050,7 +1050,7 @@ async function finishAirdataV5(refs) {
     const workPage = page;
     const resolveSet = (name, count) => { const n = workPage.children.find(n => n.name === name); if (n && (n.type !== 'COMPONENT_SET' || n.children.length !== count))
         throw Error('Bộ đang dở hoặc đã sửa: ' + name); return n?.type === 'COMPONENT_SET' ? n : null; };
-    function gridSet(components, name, x, y, cols = 4) { const set = made(figma.combineAsVariants(components, workPage)); set.name = name; set.description = 'Airdata v1 / native editable ' + name + '. Segoe UI and Airdata semantic tokens. Calendar dates are review specimens, not a production date-parsing engine.'; const w = Math.max(...components.map(c => c.width)) + 32, h = Math.max(...components.map(c => c.height)) + 48; components.forEach((c, i) => { c.x = 24 + (i % cols) * w; c.y = 24 + Math.floor(i / cols) * h; }); set.resize(w * cols + 48, h * Math.ceil(components.length / cols) + 48); set.x = x; set.y = y; return set; }
+    function gridSet(components, name, x, y, cols = 4) { const set = made(figma.combineAsVariants(components, workPage)); set.name = name; set.description = 'Airdata v1 / native editable ' + name + '. Airdata UI and Airdata semantic tokens. Calendar dates are review specimens, not a production date-parsing engine.'; const w = Math.max(...components.map(c => c.width)) + 32, h = Math.max(...components.map(c => c.height)) + 48; components.forEach((c, i) => { c.x = 24 + (i % cols) * w; c.y = 24 + Math.floor(i / cols) * h; }); set.resize(w * cols + 48, h * Math.ceil(components.length / cols) + 48); set.x = x; set.y = y; return set; }
     const dayStates = ['default', 'today', 'selected', 'in-range', 'range-start', 'range-end', 'disabled', 'outside', 'hover', 'focus'];
     let day = resolveSet('Airdata / Calendar Day', dayStates.length);
     if (!day) {
@@ -1419,7 +1419,7 @@ async function finishAirdataV5(refs) {
         }
     for (const t of catalog.findAllWithCriteria({ types: ['TEXT'] }))
         if (/^40 component families · 299 variants/.test(t.characters) || /^43 component families · \d+ variants/.test(t.characters)) {
-            t.characters = '43 component families · ' + total + ' variants · Segoe UI · Airdata semantic tokens';
+            t.characters = '43 component families · ' + total + ' variants · Airdata UI · Airdata semantic tokens';
             mutatedNodeIds.push(t.id);
         }
     for (const [family, set] of Object.entries(sets)) {
@@ -1690,9 +1690,9 @@ async function composeAirdataScreens(api, spec) {
     const tableMasters = ['populated', 'loading', 'empty'].map(State => variant(table, { State, Density: 'comfortable', Selection: 'none' }));
     const styles = await api.getLocalTextStylesAsync(), variables = await api.variables.getLocalVariablesAsync();
     const style = (name) => {
-        const found = styles.find(s => s.name === name && s.fontName.family === 'Segoe UI');
+        const found = styles.find(s => s.name === name && s.fontName.family === 'Airdata UI');
         if (!found)
-            throw Error('Missing Airdata Segoe UI text style: ' + name);
+            throw Error('Missing Airdata Airdata UI text style: ' + name);
         return found;
     };
     const heading = style('Typography / Heading / Lg'), body = style('Typography / Body / Sm');
@@ -2287,7 +2287,7 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
                 if (!n.textStyleId || n.textStyleId === api.mixed)
                     add('text-style', n, 'Missing/mixed Airdata text style');
                 for (const seg of n.getStyledTextSegments(['fontName']))
-                    if (seg.fontName.family !== 'Segoe UI')
+                    if (seg.fontName.family !== 'Airdata UI')
                         add('font', n, seg.fontName.family);
                 if (n.hasMissingFont)
                     add('font', n, 'Missing installed font');
@@ -2352,7 +2352,7 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
         add('preservation', roots[0], 'Reused screen snapshot changed');
     return { scope: 'screen geometry, clipping, text, linkage, disposable resize, PNG exports; not full library QA',
         executed: true, passed: issues.length === 0, issues, screenshots, resizeProbes,
-        protectedUnchanged, reusedUnchanged, visualReview: 'pending-human-or-capable-agent-inspection-of-exported-PNGs' };
+        protectedUnchanged, reusedUnchanged, visualReview: 'pending-visual-review-of-exported-pngs' };
 }
 async function auditAirdataLibrary(api) {
     const issues = [];
@@ -2882,7 +2882,7 @@ async function auditAirdataLibrary(api) {
             inlineTypography: {
                 count: unstyledCount,
                 totalTextLayers: textLayersInspected,
-                description: `${unstyledCount}/${textLayersInspected} text layers trong các variant mẫu của Page 1 mang font Segoe UI trực tiếp thay vì gán TextStyle ID.`,
+                description: `${unstyledCount}/${textLayersInspected} text layers trong các variant mẫu của Page 1 mang font Airdata UI trực tiếp thay vì gán TextStyle ID.`,
                 samples: unstyledSamples,
                 action: 'Lưu backlog gắn TextStyle cho các nhãn tài liệu variant mẫu; giữ nguyên baseline.',
             },
@@ -3183,7 +3183,7 @@ async function auditAirdataExpansion(api, options = {}) {
             }
             const unstyledTextCount = totalTextNodes - boundToStyle;
             if (unstyledTextCount > 0) {
-                observations.push(`${unstyledTextCount}/${totalTextNodes} text layers sử dụng inline font Segoe UI thay vì gán TextStyle ID.`);
+                observations.push(`${unstyledTextCount}/${totalTextNodes} text layers sử dụng inline font Airdata UI thay vì gán TextStyle ID.`);
             }
             if (!fullyDeepInspected) {
                 uninspected.push(`Đã quét mẫu chi tiết ${sampleVariants.length}/${variants.length} variants để tối ưu hiệu năng phiên audit.`);
@@ -4057,14 +4057,14 @@ async function buildAirdataVisualCatalog42(api) {
             }
         }
     }
-    // 4. Tải text styles và fonts bắt buộc (Segoe UI)
+    // 4. Tải text styles và fonts bắt buộc (Airdata UI)
     try {
-        await api.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
-        await api.loadFontAsync({ family: 'Segoe UI', style: 'Semibold' });
-        await api.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
+        await api.loadFontAsync({ family: 'Airdata UI', style: 'Regular' });
+        await api.loadFontAsync({ family: 'Airdata UI', style: 'SemiBold' });
+        await api.loadFontAsync({ family: 'Airdata UI', style: 'Bold' });
     }
     catch (fontErr) {
-        console.warn('Lỗi loadFontAsync Segoe UI:', fontErr);
+        console.warn('Lỗi loadFontAsync Airdata UI:', fontErr);
     }
     const variables = typeof api.variables?.getLocalVariablesAsync === 'function'
         ? await api.variables.getLocalVariablesAsync()
@@ -4101,7 +4101,7 @@ async function buildAirdataVisualCatalog42(api) {
     // Helper tạo văn bản
     const createTextNode = async (characters, size = 14, weight = 'Regular', colorPaint, lineHeightPx) => {
         const t = api.createText();
-        t.fontName = { family: 'Segoe UI', style: weight };
+        t.fontName = { family: 'Airdata UI', style: weight };
         t.fontSize = size;
         t.characters = characters;
         t.fills = colorPaint ? [colorPaint] : [boundColorPaint('Text / Primary', '#0f172a')];
@@ -4135,13 +4135,13 @@ async function buildAirdataVisualCatalog42(api) {
                 await safeLoadFont(textNode.fontName);
             }
             else {
-                await safeLoadFont({ family: 'Segoe UI', style: 'Regular' });
+                await safeLoadFont({ family: 'Airdata UI', style: 'Regular' });
             }
             textNode.characters = newText;
         }
         catch (_) {
             try {
-                await safeLoadFont({ family: 'Segoe UI', style: 'Regular' });
+                await safeLoadFont({ family: 'Airdata UI', style: 'Regular' });
                 textNode.characters = newText;
             }
             catch (_) { }
@@ -4737,7 +4737,7 @@ async function buildAirdataVisualCatalog42(api) {
         { label: '42 Functional Families', sub: 'Đã bổ sung DatePicker & Table vào danh mục chuẩn' },
         { label: '44 Master Component Sets', sub: '20 baseline + 2 wired core + 1 table + 1 datepicker + 20 expansion' },
         { label: '469 Product Variants', sub: 'Tất cả đã chuẩn hóa biến thể và visual tokens' },
-        { label: 'Segoe UI & Airdata Tokens', sub: 'Bảo toàn tuyệt đối 100% token bindings' },
+        { label: 'Airdata UI & Airdata Tokens', sub: 'Bảo toàn tuyệt đối 100% token bindings' },
     ];
     for (const s of statPills) {
         const pill = createAutoLayout('Stat Card', 'VERTICAL', 4);
@@ -4891,7 +4891,7 @@ async function buildAirdataVisualCatalog42(api) {
                 originPill.cornerRadius = 6;
                 const isCoreWired = fam.originBadge.includes('Wired');
                 originPill.fills = [boundColorPaint(isCoreWired ? 'Brand / Subtle' : 'Surface / Subtle', isCoreWired ? '#eff6ff' : '#f1f5f9')];
-                const originText = await createTextNode(`${fam.variantCount} vars · ${fam.originBadge}`, 11, 'Semibold', boundColorPaint(isCoreWired ? 'Brand / Primary' : 'Text / Secondary', isCoreWired ? '#0284c7' : '#64748b'));
+                const originText = await createTextNode(`${fam.variantCount} vars · ${fam.originBadge}`, 11, 'SemiBold', boundColorPaint(isCoreWired ? 'Brand / Primary' : 'Text / Secondary', isCoreWired ? '#0284c7' : '#64748b'));
                 originPill.appendChild(originText);
                 cardTop.appendChild(originPill);
                 // Mô tả ngắn - Sửa triệt để lỗi không xuống dòng: layoutAlign STRETCH và textAutoResize HEIGHT
@@ -5099,7 +5099,7 @@ async function buildAirdataVisualCatalog42(api) {
                     console.warn(`Lỗi tạo instance cho ${fam.family}:`, err);
                 }
                 if (!instanceCreated) {
-                    const placeholderNode = await createTextNode(`[Master ${fam.family} · ${fam.masterSetId}]`, 12, 'Semibold', boundColorPaint('Text / Secondary', '#94a3b8'));
+                    const placeholderNode = await createTextNode(`[Master ${fam.family} · ${fam.masterSetId}]`, 12, 'SemiBold', boundColorPaint('Text / Secondary', '#94a3b8'));
                     previewBox.appendChild(placeholderNode);
                 }
                 // Link tới master component và khuyến nghị sử dụng
@@ -5110,7 +5110,7 @@ async function buildAirdataVisualCatalog42(api) {
                 card.appendChild(footerInfo);
                 // Node link có hyperlink trực tiếp tới master trong Figma
                 const masterLinkText = `🔗 Master: ${fam.locationPageName} (${fam.masterSetId})`;
-                const linkNode = await createTextNode(masterLinkText, 12, 'Semibold', boundColorPaint('Brand / Primary', '#0284c7'), 17);
+                const linkNode = await createTextNode(masterLinkText, 12, 'SemiBold', boundColorPaint('Brand / Primary', '#0284c7'), 17);
                 footerInfo.appendChild(linkNode);
                 linkNode.layoutAlign = 'STRETCH';
                 linkNode.textAutoResize = 'HEIGHT';
@@ -5594,9 +5594,9 @@ async function safeLoadFontWithTimeout(api, font, timeoutMs = 2000) {
     }
 }
 async function safeSetText(api, textNode, chars, font) {
-    const targetFont = font ? { ...font } : { family: 'Segoe UI', style: 'Regular' };
+    const targetFont = font ? { ...font } : { family: 'Airdata UI', style: 'Regular' };
     if (targetFont.style === 'SemiBold') {
-        targetFont.style = 'Semibold';
+        targetFont.style = 'SemiBold';
     }
     try {
         if (typeof targetFont === 'object' && targetFont.family) {
@@ -5607,8 +5607,8 @@ async function safeSetText(api, textNode, chars, font) {
     }
     catch (_) {
         try {
-            await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' }, 2000);
-            textNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+            await safeLoadFontWithTimeout(api, { family: 'Airdata UI', style: 'Regular' }, 2000);
+            textNode.fontName = { family: 'Airdata UI', style: 'Regular' };
             textNode.characters = chars;
         }
         catch (_) { }
@@ -5991,10 +5991,10 @@ async function verifyAndLinkCatalogCard(api, family, sectionId) {
         // Nếu chưa có, bổ sung hyperlink tại Card Footer
         const footerInfo = findNodeDescendant(cardNode, n => n.name === 'Card Footer');
         if (footerInfo) {
-            await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Semibold' }, 1500);
+            await safeLoadFontWithTimeout(api, { family: 'Airdata UI', style: 'SemiBold' }, 1500);
             const linkText = `📖 States Docs: 02 · Components Core`;
             const linkNode = figma.createText();
-            await safeSetText(api, linkNode, linkText, { family: 'Segoe UI', style: 'Semibold' });
+            await safeSetText(api, linkNode, linkText, { family: 'Airdata UI', style: 'SemiBold' });
             linkNode.fontSize = 11;
             linkNode.fills = [{ type: 'SOLID', color: { r: 2 / 255, g: 132 / 255, b: 199 / 255 } }]; // Sky blue #0284C7
             try {
@@ -6149,8 +6149,8 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         });
     }
     // Preload fonts 1 lần trước khi tạo cards
-    await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Bold' }, 2000);
-    await safeLoadFontWithTimeout(api, { family: 'Segoe UI', style: 'Regular' }, 2000);
+    await safeLoadFontWithTimeout(api, { family: 'Airdata UI', style: 'Bold' }, 2000);
+    await safeLoadFontWithTimeout(api, { family: 'Airdata UI', style: 'Regular' }, 2000);
     // 3. Cấu hình Matrix Block AutoLayout: TỰ ĐỘNG TĂNG CHIỀU CAO (HUG)
     matrixBlock.layoutMode = 'VERTICAL';
     matrixBlock.itemSpacing = 20;
@@ -6175,7 +6175,7 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
         matrixHeader = figma.createText();
         matrixBlock.insertChild(0, matrixHeader);
     }
-    await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${variantItems.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+    await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${variantItems.length} live instances liên kết master)`, { family: 'Airdata UI', style: 'Bold' });
     matrixHeader.fontSize = 14;
     matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
     // 5. Container chứa các Grid Rows mới
@@ -6248,7 +6248,7 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
                 cellCard.resize(spec.cardWidth, 80);
                 cellCard.primaryAxisSizingMode = 'AUTO';
                 const cellLabel = figma.createText();
-                await safeSetText(api, cellLabel, item.label, { family: 'Segoe UI', style: 'Regular' });
+                await safeSetText(api, cellLabel, item.label, { family: 'Airdata UI', style: 'Regular' });
                 cellLabel.fontSize = 11;
                 cellLabel.lineHeight = { value: 16, unit: 'PIXELS' };
                 cellLabel.fills = [{ type: 'SOLID', color: SLATE_700 }];
@@ -6291,7 +6291,7 @@ async function reformatDocSectionMatrix(api, sectionFrame, fam) {
             cellCard.resize(cardWidth, 80);
             cellCard.primaryAxisSizingMode = 'AUTO'; // Tự tăng chiều cao theo nội dung!
             const cellLabel = figma.createText();
-            await safeSetText(api, cellLabel, item.label, { family: 'Segoe UI', style: 'Regular' });
+            await safeSetText(api, cellLabel, item.label, { family: 'Airdata UI', style: 'Regular' });
             cellLabel.fontSize = 11;
             cellLabel.lineHeight = { value: 16, unit: 'PIXELS' };
             cellLabel.fills = [{ type: 'SOLID', color: SLATE_700 }];
@@ -6408,11 +6408,11 @@ async function buildAirdataStatesDocs(api, params = {}) {
     if (!page02) {
         throw new Error('Không tìm thấy Page 02 · Components Core (4034:84).');
     }
-    // Đảm bảo Segoe UI có sẵn cho rendered instances
+    // Đảm bảo Airdata UI có sẵn cho rendered instances
     const fontsToLoad = [
-        { family: 'Segoe UI', style: 'Regular' },
-        { family: 'Segoe UI', style: 'Semibold' },
-        { family: 'Segoe UI', style: 'Bold' }
+        { family: 'Airdata UI', style: 'Regular' },
+        { family: 'Airdata UI', style: 'SemiBold' },
+        { family: 'Airdata UI', style: 'Bold' }
     ];
     for (const f of fontsToLoad) {
         await safeLoadFontWithTimeout(api, f, 1500);
@@ -7047,7 +7047,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                     matrixBlock.counterAxisSizingMode = 'FIXED';
                     matrixBlock.resize(1200, 300);
                     const matrixHeader = figma.createText();
-                    await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+                    await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Airdata UI', style: 'Bold' });
                     matrixHeader.fontSize = 14;
                     matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
                     matrixBlock.appendChild(matrixHeader);
@@ -7129,7 +7129,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             const eyebrowRow = createDocsAutoLayout('Eyebrow Row', 'HORIZONTAL', 12);
             eyebrowRow.counterAxisAlignItems = 'CENTER';
             const eyebrow = figma.createText();
-            await safeSetText(api, eyebrow, 'AIRDATA DESIGN SYSTEM · STATES & VARIANTS SPECIFICATION', { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, eyebrow, 'AIRDATA DESIGN SYSTEM · STATES & VARIANTS SPECIFICATION', { family: 'Airdata UI', style: 'Bold' });
             eyebrow.fontSize = 11;
             eyebrow.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
             const badge = createDocsAutoLayout('Origin Badge', 'HORIZONTAL', 0);
@@ -7140,7 +7140,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             badge.fills = [{ type: 'SOLID', color: BRAND_GREEN_LIGHT }];
             badge.cornerRadius = 4;
             const badgeText = figma.createText();
-            await safeSetText(api, badgeText, fam.originBadge, { family: 'Segoe UI', style: 'Semibold' });
+            await safeSetText(api, badgeText, fam.originBadge, { family: 'Airdata UI', style: 'SemiBold' });
             badgeText.fontSize = 11;
             badgeText.fills = [{ type: 'SOLID', color: BRAND_GREEN }];
             badge.appendChild(badgeText);
@@ -7154,7 +7154,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             masterIdBadge.strokeWeight = 1;
             masterIdBadge.cornerRadius = 4;
             const masterIdText = figma.createText();
-            await safeSetText(api, masterIdText, `Master ID: ${fam.masterSetId} (${fam.variantCount} variants)`, { family: 'Segoe UI', style: 'Regular' });
+            await safeSetText(api, masterIdText, `Master ID: ${fam.masterSetId} (${fam.variantCount} variants)`, { family: 'Airdata UI', style: 'Regular' });
             masterIdText.fontSize = 11;
             masterIdText.fills = [{ type: 'SOLID', color: SLATE_700 }];
             masterIdBadge.appendChild(masterIdText);
@@ -7162,7 +7162,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             eyebrowRow.appendChild(badge);
             eyebrowRow.appendChild(masterIdBadge);
             const titleText = figma.createText();
-            await safeSetText(api, titleText, fam.family, { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, titleText, fam.family, { family: 'Airdata UI', style: 'Bold' });
             titleText.fontSize = 26;
             titleText.fills = [{ type: 'SOLID', color: SLATE_900 }];
             headerBlock.appendChild(eyebrowRow);
@@ -7181,13 +7181,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
             guideCard.counterAxisSizingMode = 'FIXED';
             guideCard.resize(1200, 100);
             const guideTitle = figma.createText();
-            await safeSetText(api, guideTitle, '📖 Hướng dẫn sử dụng & Quy chuẩn thiết kế', { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, guideTitle, '📖 Hướng dẫn sử dụng & Quy chuẩn thiết kế', { family: 'Airdata UI', style: 'Bold' });
             guideTitle.fontSize = 13;
             guideTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
             guideCard.appendChild(guideTitle);
             for (const line of fam.usageGuide) {
                 const guideLine = figma.createText();
-                await safeSetText(api, guideLine, `•  ${line}`, { family: 'Segoe UI', style: 'Regular' });
+                await safeSetText(api, guideLine, `•  ${line}`, { family: 'Airdata UI', style: 'Regular' });
                 guideLine.fontSize = 12;
                 guideLine.fills = [{ type: 'SOLID', color: SLATE_700 }];
                 guideCard.appendChild(guideLine);
@@ -7206,13 +7206,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
             propsCard.counterAxisSizingMode = 'FIXED';
             propsCard.resize(1200, 100);
             const propsTitle = figma.createText();
-            await safeSetText(api, propsTitle, '⚙️ Danh mục Properties & Biến thể thực tế (Figma Master Definition)', { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, propsTitle, '⚙️ Danh mục Properties & Biến thể thực tế (Figma Master Definition)', { family: 'Airdata UI', style: 'Bold' });
             propsTitle.fontSize = 13;
             propsTitle.fills = [{ type: 'SOLID', color: SLATE_900 }];
             propsCard.appendChild(propsTitle);
             for (const p of fam.propertyNames) {
                 const propText = figma.createText();
-                await safeSetText(api, propText, `•  ${p}`, { family: 'Segoe UI', style: 'Regular' });
+                await safeSetText(api, propText, `•  ${p}`, { family: 'Airdata UI', style: 'Regular' });
                 propText.fontSize = 12;
                 propText.fills = [{ type: 'SOLID', color: SLATE_700 }];
                 propsCard.appendChild(propText);
@@ -7231,13 +7231,13 @@ async function buildAirdataStatesDocs(api, params = {}) {
             missingCard.counterAxisSizingMode = 'FIXED';
             missingCard.resize(1200, 80);
             const missingTitle = figma.createText();
-            await safeSetText(api, missingTitle, '⚠️ Lưu ý các trạng thái CHƯA HỖ TRỢ trong Master Set (Ghi chú minh bạch)', { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, missingTitle, '⚠️ Lưu ý các trạng thái CHƯA HỖ TRỢ trong Master Set (Ghi chú minh bạch)', { family: 'Airdata UI', style: 'Bold' });
             missingTitle.fontSize = 13;
             missingTitle.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
             missingCard.appendChild(missingTitle);
             for (const m of fam.missingStatesNotice) {
                 const missingLine = figma.createText();
-                await safeSetText(api, missingLine, `•  ${m}`, { family: 'Segoe UI', style: 'Regular' });
+                await safeSetText(api, missingLine, `•  ${m}`, { family: 'Airdata UI', style: 'Regular' });
                 missingLine.fontSize = 12;
                 missingLine.fills = [{ type: 'SOLID', color: AMBER_TEXT }];
                 missingCard.appendChild(missingLine);
@@ -7256,7 +7256,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             specimenCard.counterAxisSizingMode = 'FIXED';
             specimenCard.resize(1200, 140);
             const specimenHeader = figma.createText();
-            await safeSetText(api, specimenHeader, '✨ Mẫu khuyến nghị sử dụng mặc định (Default Specimen — Zoom 100% Readable)', { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, specimenHeader, '✨ Mẫu khuyến nghị sử dụng mặc định (Default Specimen — Zoom 100% Readable)', { family: 'Airdata UI', style: 'Bold' });
             specimenHeader.fontSize = 14;
             specimenHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
             specimenCard.appendChild(specimenHeader);
@@ -7274,7 +7274,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
             matrixContainer.counterAxisSizingMode = 'FIXED';
             matrixContainer.resize(1200, 300);
             const matrixHeader = figma.createText();
-            await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Segoe UI', style: 'Bold' });
+            await safeSetText(api, matrixHeader, `📊 Ma trận các biến thể thực tế (${compChildren.length} live instances liên kết master)`, { family: 'Airdata UI', style: 'Bold' });
             matrixHeader.fontSize = 14;
             matrixHeader.fills = [{ type: 'SOLID', color: SLATE_900 }];
             matrixContainer.appendChild(matrixHeader);
@@ -7297,7 +7297,7 @@ async function buildAirdataStatesDocs(api, params = {}) {
                 cellCard.strokeWeight = 1;
                 cellCard.cornerRadius = 6;
                 const cellLabel = figma.createText();
-                await safeSetText(api, cellLabel, comp.name, { family: 'Segoe UI', style: 'Regular' });
+                await safeSetText(api, cellLabel, comp.name, { family: 'Airdata UI', style: 'Regular' });
                 cellLabel.fontSize = 10;
                 cellLabel.fills = [{ type: 'SOLID', color: SLATE_500 }];
                 cellCard.appendChild(cellLabel);
@@ -7874,9 +7874,9 @@ async function diagnoseAirdataStatesDocs(api) {
     });
     // --- MILESTONE 2: FONT LOADING TEST ---
     const fontsToTest = [
-        { family: 'Segoe UI', style: 'Regular' },
-        { family: 'Segoe UI', style: 'Semibold' },
-        { family: 'Segoe UI', style: 'Bold' }
+        { family: 'Airdata UI', style: 'Regular' },
+        { family: 'Airdata UI', style: 'SemiBold' },
+        { family: 'Airdata UI', style: 'Bold' }
     ];
     for (const f of fontsToTest) {
         await recordMilestone(`LOAD_FONT (${f.family} ${f.style})`, async () => {
@@ -8356,8 +8356,8 @@ async function repairPage02Layout(api) {
     catch (_) { }
     // Step 2: Ensure fonts for documentation header
     try {
-        await api.loadFontAsync({ family: 'Segoe UI', style: 'Bold' });
-        await api.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
+        await api.loadFontAsync({ family: 'Airdata UI', style: 'Bold' });
+        await api.loadFontAsync({ family: 'Airdata UI', style: 'Regular' });
     }
     catch (_) { }
     // Step 3: Find or Create Documentation Zone Header
@@ -8380,13 +8380,13 @@ async function repairPage02Layout(api) {
         headerFrame.paddingBottom = 20;
         headerFrame.itemSpacing = 8;
         const titleText = api.createText();
-        titleText.fontName = { family: 'Segoe UI', style: 'Bold' };
+        titleText.fontName = { family: 'Airdata UI', style: 'Bold' };
         titleText.fontSize = 20;
         titleText.characters = 'Airdata Design System · Components Core Documentation';
         titleText.fills = [{ type: 'SOLID', color: { r: 0.09, g: 0.38, b: 0.05 } }]; // Brand green #16610E
         headerFrame.appendChild(titleText);
         const subText = api.createText();
-        subText.fontName = { family: 'Segoe UI', style: 'Regular' };
+        subText.fontName = { family: 'Airdata UI', style: 'Regular' };
         subText.fontSize = 13;
         subText.characters = 'Native component specifications, usage guidelines, and live variant matrices (Dedicated Documentation Zone)';
         subText.fills = [{ type: 'SOLID', color: { r: 0.3, g: 0.35, b: 0.4 } }];
@@ -8683,12 +8683,12 @@ async function assertAirdataDocumentPreflight(api, targetFileKey = 'MMpjP9AnveDu
                 throw e;
         }
     }
-    // Required Segoe UI styles
+    // Required Airdata UI styles
     const styles = await api.getLocalTextStylesAsync();
     for (const name of ['Typography / Heading / Lg', 'Typography / Body / Sm']) {
-        const found = styles.find(s => s.name === name && s.fontName?.family === 'Segoe UI');
+        const found = styles.find(s => s.name === name && s.fontName?.family === 'Airdata UI');
         if (!found) {
-            throw Error('Preflight chỉ đọc thất bại: Thiếu text style Segoe UI "' + name + '".');
+            throw Error('Preflight chỉ đọc thất bại: Thiếu text style Airdata UI "' + name + '".');
         }
     }
     // Required Airdata tokens & spaces

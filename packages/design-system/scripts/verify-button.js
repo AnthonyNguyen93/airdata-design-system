@@ -392,7 +392,7 @@ const primColors = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'primitives'
 assert(primColors.brand?.airdata?.green?.$value === '#16610E', 'Phase 01B Locked Corporate Green verified: #16610E');
 
 const primTypo = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'primitives', 'typography.json'), 'utf8'));
-assert(primTypo.font?.family?.sans?.$value.includes('Segoe UI'), 'Phase 01C Locked Typography Foundation verified: Segoe UI system stack');
+assert(primTypo.font?.family?.sans?.$value.includes('Airdata UI'), 'Phase 01C Locked Typography Foundation verified: Airdata UI system stack');
 
 const primSpace = JSON.parse(fs.readFileSync(path.join(TOKENS_DIR, 'primitives', 'spacing.json'), 'utf8'));
 assert(Object.keys(primSpace.space).length === 14, 'Phase 01D Locked Spacing Foundation verified: 14 approved primitive tokens');

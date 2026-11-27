@@ -91,6 +91,7 @@ forbiddenSubpaths.forEach(sub => {
 // 3. Audit Files on Disk
 console.log('\n3. Auditing Target Artifacts on Disk:');
 const requiredFiles = [
+  ...['airdata-ui.woff2', 'airdata-ui-italic.woff2', 'LICENSE.txt'].map(f => path.join(ROOT_DIR, 'fonts', f)),
   path.join(ROOT_DIR, 'dist', 'index.js'),
   path.join(ROOT_DIR, 'dist', 'index.d.ts'),
   path.join(ROOT_DIR, 'dist', 'styles.css'),
@@ -120,6 +121,7 @@ assert(!pkg.sideEffects.includes('*.js'), 'sideEffects does not mark JS modules 
 // 6. Audit Package Content Allowlist
 console.log('\n6. Auditing Package Files Allowlist:');
 assert(Array.isArray(pkg.files), 'package.json defines "files" allowlist');
+assert(pkg.files.includes('fonts'), 'Webfonts and license are included in the distribution');
 assert(pkg.files.includes('dist'), '"files" includes "dist"');
 assert(pkg.files.includes('styles.css'), '"files" includes "styles.css"');
 assert(pkg.files.includes('README.md'), '"files" includes "README.md"');

@@ -16,7 +16,7 @@
   border-width: 1px;
   border-style: solid;
   border-radius: var(--air-radius-xs, 2px);
-  font-family: var(--ds-theme-typography-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif);
   font-size: 12px;
   font-weight: 400;
   line-height: 20px;

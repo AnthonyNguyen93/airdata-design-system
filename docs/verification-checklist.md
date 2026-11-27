@@ -1,4 +1,4 @@
-# Airdata Design System — Cross-Functional Handoff Checklist
+# Airdata Design System — Verification Checklist
 
 This checklist serves as the final quality and governance sign-off gate between the Design Systems Core Team, Frontend Engineering, Product Design, and Quality Assurance.
 
@@ -20,7 +20,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 ## 2. Design & Token Synchronization Sign-Off
 
 - [x] **Figma Foundation Collections Locked**: 3 canonical variable collections (`DS / Primitives`: 165 variables, `DS / Theme`: 12 variables, `DS / Semantic`: 160 variables across 2 modes = 337 unique variables; 514 manifest items total).
-- [x] **Typography Fidelity**: 13 text styles strictly authored in Segoe UI (`'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif`). Zero synthetic styles.
+- [x] Token và gói web dùng Airdata UI. Stylesheet chính tải cả hai kiểu đứng và nghiêng.
 - [x] **Brand Primary Accent**: Airdata Forest Green `#16610E` (`Brand / Primary`) tested for WCAG 2.1 AA contrast (> 4.5:1).
 - [x] **Elevations & Effects**: 4 locked elevation effect styles (`Effect / Elevation / 0` to `Effect / Elevation / 3`).
 - [x] **Variant Explosion Safeguards**: All 23 Figma component sets enforce <= 165 total variants.
@@ -32,7 +32,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ## 3. Iconography System Sign-Off
 
-- [x] **27 Seed Icons Derived from Source**: Exact 1:1 parity between `src/components/Icon/index.ts`, Figma manifests, and release inventory.
+- [x] **27 Seed Icons Derived from Source**: The React entry point lists 27 seed icons for this package version.
 - [x] **6 Signature Aviation Icons**: `AircraftIcon`, `AirportIcon`, `RouteIcon`, `MapIcon`, `RadarIcon`, `FlightAnalyticsIcon` verified with dual-tone `accent` support.
 - [x] **14 Mono Utility Icons**: Strict monochrome enforcement; accents suppressed.
 - [x] **4 Status Icons**: `WarningIcon`, `InfoIcon`, `SuccessIcon`, `ErrorIcon`.
@@ -43,7 +43,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ## 4. Documentation & Governance Sign-Off
 
-- [x] **Authoritative Documentation Location**: Root `handoff/` is established as the sole canonical documentation source; duplicate package-level directory removed.
+- [x] **Authoritative Documentation Location**: The four role and common documents are in `handoff/`. Technical reference and verification records are in `docs/`.
 - [x] **Real API Samples**: Code examples in `developer-onboarding.md` compiled and type-verified using `tsc` against real package entrypoints.
 - [x] **Accurate Registry Status**: Labeled `Unpublished — Internal release candidate`; no false claims of `private: true` in `package.json`.
 - [x] **Light/Dark Wording Compliance**: "Light mode is the current approved production baseline. Dark mode remains provisional."
@@ -53,7 +53,20 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ---
 
-## 5. Formal Sign-Off Authorization
+## Kiểm tra phiên bản hiện tại
+
+- [x] Kiểm tra 200 component set Figma (600 biến thể) và liên kết của 200 mẫu Accent.
+- [ ] Designer và Dev đối chiếu icon trên màn hình được triển khai với export React hoặc SVG đã chọn.
+- [x] File Figma đã dùng Airdata UI cho cả 17 text style. Đã xem dấu tiếng Việt, nhãn và cột tiền trên hai màn minh họa ở 1024 px. [Trang Airdata UI](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695)
+- [x] Danh mục logo mạng xã hội có 10 nền tảng và 30 biến thể trong file Figma. [Trang Logo mạng xã hội](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4313-776)
+- [ ] Chủ thư viện kiểm tra quyền, ghi lại phiên bản publish và thử dùng Assets từ tài khoản người nhận.
+- [ ] Engineering xác nhận nhánh đích và nơi lưu gói nội bộ cho Dev và CI. [PR #2](https://github.com/AnthonyNguyen93/airdata-design-system/pull/2)
+- [ ] Dev ghi commit nguồn, checksum gói và đường dẫn PR chạy thử trên ứng dụng nhận bàn giao.
+- [ ] Product và QA ghi kết quả nghiệm thu luồng thử, người xử lý các lỗi còn lại và hạn xác nhận.
+
+## 5. Formal Sign-Off Authorization · Phase 05B candidate
+
+Hồ sơ dưới đây ghi nhận đợt Phase 05B ngày 19/10/2026. Việc kiểm tra phiên bản hiện tại được ghi ở mục phía trên.
 
 | Role | Name | Department | Signature / Status | Date |
 |---|---|---|---|---|

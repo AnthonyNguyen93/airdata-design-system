@@ -1,11 +1,13 @@
 # Airdata Iconography System Specification (Phase 03A)
 
+This specification covers the 27 seed icons in the React package. The [Figma catalog](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449) contains 200 symbols in three styles. [Design-to-code workflow](../../../handoff/developer-onboarding.md)
+
 ## 1. Philosophy & Visual Direction
 
 The Airdata Iconography System is built on a **Hybrid Signature Iconography** philosophy:
 - **Base Style**: Rounded outline, technical, aviation-inspired, enterprise-grade, modern, and restrained.
 - **Signature Style**: Retains the identical base geometry while adding a controlled, semantic **Airdata Brand Accent layer** (`theme.brand.primary` / `#16610E`).
-- **Original Artwork**: Zero third-party icon libraries (no Lucide, Heroicons, Material Icons, FontAwesome, or traced assets). All vector paths are original, mathematically authored Airdata design system artwork.
+- **React seed artwork**: Zero third-party icon libraries (no Lucide, Heroicons, Material Icons, FontAwesome, or traced assets). All vector paths are original, mathematically authored Airdata design system artwork.
 
 ---
 

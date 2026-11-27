@@ -8,7 +8,7 @@
   margin: 0;
   padding: 0;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -34,7 +34,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   color: var(--ds-color-text-default, #0f172a);
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Airdata UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Prefix */

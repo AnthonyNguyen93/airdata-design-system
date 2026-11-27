@@ -114,6 +114,9 @@ function buildStyles() {
 `;
 
   let output = banner + '\n';
+  for (const [style, file] of [['normal', 'airdata-ui'], ['italic', 'airdata-ui-italic']]) {
+    output += `@font-face {\n  font-family: "Airdata UI";\n  font-style: ${style};\n  font-weight: 200 800;\n  font-display: swap;\n  src: url("./fonts/${file}.woff2") format("woff2");\n}\n\n`;
+  }
 
   // 1. Primitives
   output += `/* ==========================================================================\n   Tier 1: Primitives (Base Token Custom Properties)\n   ========================================================================== */\n\n`;
@@ -152,7 +155,7 @@ function buildStyles() {
   const distStylesPath = path.join(ROOT_DIR, 'dist', 'styles.css');
 
   fs.writeFileSync(rootStylesPath, output, 'utf8');
-  fs.writeFileSync(distStylesPath, output, 'utf8');
+  fs.writeFileSync(distStylesPath, output.replaceAll('url("./fonts/', 'url("../fonts/'), 'utf8');
 
   const byteSize = Buffer.byteLength(output, 'utf8');
   console.log(`[Airdata Styles] Successfully bundled ${bundledCount} component styles + 4 token tiers.`);

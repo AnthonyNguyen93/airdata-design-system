@@ -5,7 +5,7 @@ import './DatePicker.css';
  * Airdata Design System — DatePicker Component
  *
  * Single date and date range picker component adhering to the Airdata Design System
- * tokens, Segoe UI typography, and Phase 02A accessibility specifications.
+ * tokens, Airdata UI typography, and Phase 02A accessibility specifications.
  * Pinned to local calendar time (zero UTC timezone shift).
  */
 export declare const DatePicker: React.ForwardRefExoticComponent<DatePickerProps & React.RefAttributes<HTMLDivElement>>;

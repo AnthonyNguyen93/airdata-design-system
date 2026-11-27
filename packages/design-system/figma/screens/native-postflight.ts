@@ -97,7 +97,7 @@ async function auditAirdataScreens(api: PluginAPI, roots: FrameNode[], protected
         const parentBox = n.parent && 'absoluteBoundingBox' in n.parent ? n.parent.absoluteBoundingBox : null;
         if (parentBox && outside(rect,parentBox)) add('text-overflow',n,'Text exceeds its containing layer');
         if (!n.textStyleId || n.textStyleId === api.mixed) add('text-style', n, 'Missing/mixed Airdata text style');
-        for (const seg of n.getStyledTextSegments(['fontName'])) if (seg.fontName.family !== 'Segoe UI') add('font', n, seg.fontName.family);
+        for (const seg of n.getStyledTextSegments(['fontName'])) if (seg.fontName.family !== 'Airdata UI') add('font', n, seg.fontName.family);
         if (n.hasMissingFont) add('font', n, 'Missing installed font');
         // HEIGHT wrapping is used on new cells; no truncation is accepted as long-text proof.
         if (n.textTruncation === 'ENDING') add('text-truncation', n, 'Ellipsis requires visual review');
@@ -136,5 +136,5 @@ async function auditAirdataScreens(api: PluginAPI, roots: FrameNode[], protected
   if (!reusedUnchanged && roots[0]) add('preservation',roots[0],'Reused screen snapshot changed');
   return { scope:'screen geometry, clipping, text, linkage, disposable resize, PNG exports; not full library QA',
     executed:true, passed:issues.length===0, issues, screenshots, resizeProbes,
-    protectedUnchanged,reusedUnchanged,visualReview:'pending-human-or-capable-agent-inspection-of-exported-PNGs' };
+    protectedUnchanged,reusedUnchanged,visualReview:'pending-visual-review-of-exported-pngs' };
 }

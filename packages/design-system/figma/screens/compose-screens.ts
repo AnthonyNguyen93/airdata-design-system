@@ -52,8 +52,8 @@ async function composeAirdataScreens(api: PluginAPI, spec: AirdataScreenSpec) {
   const tableMasters = ['populated', 'loading', 'empty'].map(State => variant(table, { State, Density: 'comfortable', Selection: 'none' }));
   const styles = await api.getLocalTextStylesAsync(), variables = await api.variables.getLocalVariablesAsync();
   const style = (name: string) => {
-    const found = styles.find(s => s.name === name && s.fontName.family === 'Segoe UI');
-    if (!found) throw Error('Missing Airdata Segoe UI text style: ' + name);
+    const found = styles.find(s => s.name === name && s.fontName.family === 'Airdata UI');
+    if (!found) throw Error('Missing Airdata Airdata UI text style: ' + name);
     return found;
   };
   const heading = style('Typography / Heading / Lg'), body = style('Typography / Body / Sm');

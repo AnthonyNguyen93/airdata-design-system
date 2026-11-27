@@ -26,10 +26,10 @@
 
 ### 2.1. Chuẩn Hóa Typography Của Table: Header Cố Định & Body Động Theo Size
 * **Căn cứ source code:**
-  * [`table.json:L25-L29`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/tokens/components/table.json#L25-L29): `component.table.line-height = {font.lineHeight.normal}` $\rightarrow$ multiplier **`1.5`**.
-  * [`Table.css:L70-L80`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L70-L80): Header (`.ds-table-head`) có `font-size: var(--ds-component-table-header-font-size)` (**12px**) và `font-weight: var(--ds-component-table-header-font-weight)` (**600 Semibold**). Header **không bị ảnh hưởng bởi class `.ds-table--{size}`**, mà luôn giữ cố định ở mọi Table Size.
+  * [`table.json:L25-L29`](../src/tokens/components/table.json#L25-L29): `component.table.line-height = {font.lineHeight.normal}` $\rightarrow$ multiplier **`1.5`**.
+  * [`Table.css:L70-L80`](../src/components/Table/Table.css#L70-L80): Header (`.ds-table-head`) có `font-size: var(--ds-component-table-header-font-size)` (**12px**) và `font-weight: var(--ds-component-table-header-font-weight)` (**600 Semibold**). Header **không bị ảnh hưởng bởi class `.ds-table--{size}`**, mà luôn giữ cố định ở mọi Table Size.
   * Line-height của header resolve từ token chung: $12\text{px} \times 1.5 = \mathbf{18\text{px}}$.
-  * [`Table.css:L142-L154`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L142-L154): Chỉ các ô dữ liệu trong body (`.ds-table-cell`) mới thay đổi font size và line-height theo Table Size:
+  * [`Table.css:L142-L154`](../src/components/Table/Table.css#L142-L154): Chỉ các ô dữ liệu trong body (`.ds-table-cell`) mới thay đổi font size và line-height theo Table Size:
     * **Table Size `sm`:** Data cell mang font 12px (`var(--ds-primitive-font-size-xs)`) $\rightarrow$ Line-height $12\text{px} \times 1.5 = \mathbf{18\text{px}}$.
     * **Table Size `md`:** Data cell mang font 14px (`var(--ds-primitive-font-size-sm)`) $\rightarrow$ Line-height $14\text{px} \times 1.5 = \mathbf{21\text{px}}$.
     * **Table Size `lg`:** Data cell mang font 16px (`var(--ds-primitive-font-size-md)`) $\rightarrow$ Line-height $16\text{px} \times 1.5 = \mathbf{24\text{px}}$.
@@ -41,17 +41,17 @@
 
 ### 2.2. Chuẩn Hóa Kích Thước Ô, Min-Height & Căn Lề Sort Indicator
 * **Căn cứ source CSS:**
-  * [`Table.css:L128-L132`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L128-L132): `.ds-table-cell--comfortable`:
+  * [`Table.css:L128-L132`](../src/components/Table/Table.css#L128-L132): `.ds-table-cell--comfortable`:
     * Horizontal padding: `var(--ds-component-table-cell-padding-comfortable-x)` = `16px`.
     * Vertical padding: `var(--ds-component-table-cell-padding-comfortable-y)` = `12px`.
     * **CSS `min-height`:** **`44px`** (không phải 48px).
-  * [`Table.css:L136-L140`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L136-L140): `.ds-table-cell--compact`:
+  * [`Table.css:L136-L140`](../src/components/Table/Table.css#L136-L140): `.ds-table-cell--compact`:
     * Horizontal padding: `var(--ds-component-table-cell-padding-compact-x)` = `12px`.
     * Vertical padding: `var(--ds-component-table-cell-padding-compact-y)` = `8px`.
     * **CSS `min-height`:** **`34px`** (không phải 36px).
   * **Chiều cao render thực tế:** Chiều cao ô hiển thị trong trình duyệt là kết quả tổng hòa giữa `min-height`, padding trên/dưới và `line-height` của nội dung chữ (ví dụ: comfortable header $12 + 12 + 18 = 42\text{px} \rightarrow$ nhận `min-height: 44px`; body md $12 + 12 + 21 = 45\text{px} \rightarrow$ vượt `min-height: 44px`). Khi dựng Figma, kích thước cần đối chiếu trực quan với render thực tế trên trình duyệt.
 * **Căn lề và khoảng cách Sort Button:**
-  * [`Table.css:L94-L98`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L94-L98):
+  * [`Table.css:L94-L98`](../src/components/Table/Table.css#L94-L98):
     ```css
     .ds-table-head-sort-button {
       display: inline-flex;
@@ -61,14 +61,14 @@
     }
     ```
     Khoảng cách (gap) giữa chữ và biểu tượng sắp xếp là **`6px`** (`space-6`), không phải 4px.
-  * [`TableHead.tsx:L98-L107`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/TableHead.tsx#L98-L107): Cấu trúc DOM bên trong nút sắp xếp luôn tuân thủ thứ tự:
+  * [`TableHead.tsx:L98-L107`](../src/components/Table/TableHead.tsx#L98-L107): Cấu trúc DOM bên trong nút sắp xếp luôn tuân thủ thứ tự:
     $$\text{<span class="ds-table-head-label">\{children\}</span>} \quad + \quad \text{<span class="ds-table-head-sort-indicator">...</span>}$$
   * **Quy tắc căn lề `align=right` (`ds-table-cell--align-end`):** Text alignment trên thẻ `<th>` chuyển sang `right`. Nút bấm `inline-flex` trôi sang mép phải của ô, nhưng **thứ tự bên trong nút giữ nguyên vẹn: Text label đứng trước, Sort indicator đứng sau**. **Tuyệt đối KHÔNG tự đảo vị trí biểu tượng sang bên trái chữ**.
 
 ---
 
 ### 2.3. Phân Tách Lớp Nền Row & Lớp Disabled
-CSS ([`Table.css:L169-L204`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L169-L204)) thiết kế lớp nền (Background fill) và lớp Disabled hoàn toàn độc lập:
+CSS ([`Table.css:L169-L204`](../src/components/Table/Table.css#L169-L204)) thiết kế lớp nền (Background fill) và lớp Disabled hoàn toàn độc lập:
 * **Lớp Nền Row (Fill độc quyền):**
   * `Default`: Fill `#FFFFFF` (`Semantic / Color / Surface / Default`)
   * `Striped`: Fill `#F8FAFC` (`Semantic / Color / Surface / Subtle`)
@@ -86,9 +86,9 @@ CSS ([`Table.css:L169-L204`](file:///C:/Users/ADMIN/Desktop/Design%20System/pack
 ---
 
 ### 2.4. Hợp Đồng Dependencies Bằng ID Thực Tế
-* **Checkbox Master:** Trong mã nguồn builder Phase 06B.1 ([`build-figma-plugin.js:L3484-L3492`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js#L3484-L3492)), master mang `sourceId === 'Checkbox'`.
-* **Pagination Atomic Masters:** Trong Phase 06B.2B ([`build-figma-plugin.js:L6809`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js#L6809)), set mang `sourceId === 'airdata-pagination-set'`, các variants con mang `airdata-pagination-0` đến `6`.
-* **Thanh Phân Trang:** Lấy mẫu chính xác từ thuật toán [`getPaginationItems(1, 10, 1, 1)`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Pagination/Pagination.tsx#L53):
+* **Checkbox Master:** Trong mã nguồn builder Phase 06B.1 ([`build-figma-plugin.js:L3484-L3492`](../scripts/build-figma-plugin.js#L3484-L3492)), master mang `sourceId === 'Checkbox'`.
+* **Pagination Atomic Masters:** Trong Phase 06B.2B ([`build-figma-plugin.js:L6809`](../scripts/build-figma-plugin.js#L6809)), set mang `sourceId === 'airdata-pagination-set'`, các variants con mang `airdata-pagination-0` đến `6`.
+* **Thanh Phân Trang:** Lấy mẫu chính xác từ thuật toán [`getPaginationItems(1, 10, 1, 1)`](../src/components/Pagination/Pagination.tsx#L53):
   `prev (disabled)` $\rightarrow$ `1 (current)` $\rightarrow$ `2` $\rightarrow$ `3` $\rightarrow$ `4` $\rightarrow$ `5` $\rightarrow$ `… (ellipsis)` $\rightarrow$ `10` $\rightarrow$ `next (default)`.
 
 ---
@@ -104,18 +104,18 @@ CSS ([`Table.css:L169-L204`](file:///C:/Users/ADMIN/Desktop/Design%20System/pack
 
 ### 3.2. Bằng Chứng Thực Tế Về Khối Icon & Thất Bại Của 35 Variants Wrapper
 * **Thực trạng Variable Bindings trên 27 Seed Masters (06B.1):**
-  * Rà soát [`build-figma-plugin.js:L2630-L2680`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js#L2630-L2680) cho thấy các seed masters **đã có Variable Bindings** (`Semantic / Color / Text / Primary`, `Brand / Primary`, `Semantic / Color / Feedback / ...`).
+  * Rà soát [`build-figma-plugin.js:L2630-L2680`](../scripts/build-figma-plugin.js#L2630-L2680) cho thấy các seed masters **đã có Variable Bindings** (`Semantic / Color / Text / Primary`, `Brand / Primary`, `Semantic / Color / Feedback / ...`).
   * Tuy nhiên, các vector layers có cấu trúc không đồng nhất (1 layer trên `Home`, 5 layers trên `Airport`, 3 fill circles trên `MoreHorizontal`).
 * **Bằng chứng Native Swap thất bại trên Figma Desktop:**
   1. *Direct Swap:* `Home` $\rightarrow$ `Aircraft` (giữ màu) $\rightarrow$ `Airport` (mất màu layers 2–5, vạch/vòng tối) $\rightarrow$ `MoreHorizontal` (stroke áp lên fill layer tạo viền ngoài lõi tối) $\rightarrow$ `Home` (phục hồi).
-  2. *Accent Discrepancy:* Trên `Airport`, khi `Accent=false`, layer accent cross-path bị **ẩn hoàn toàn** do liên kết với thuộc tính `visible`, vi phạm hợp đồng React [`createIcon.tsx:L86`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Icon/createIcon.tsx#L86) (vốn yêu cầu giữ geometry và đổi màu về `currentColor`).
+  2. *Accent Discrepancy:* Trên `Airport`, khi `Accent=false`, layer accent cross-path bị **ẩn hoàn toàn** do liên kết với thuộc tính `visible`, vi phạm hợp đồng React [`createIcon.tsx:L86`](../src/components/Icon/createIcon.tsx#L86) (vốn yêu cầu giữ geometry và đổi màu về `currentColor`).
   3. *Minimal Wrapper Swap:* Thao tác trên component bọc nested instance với `Tone=error`, `Size=lg (24×24px)`:
      $$\text{Home (error)} \longrightarrow \text{Aircraft} \longrightarrow \text{Airport} \longrightarrow \text{MoreHorizontal} \longrightarrow \text{Home}$$
      Khi swap quay lại `Home`, **cánh cửa bị dính màu đen tối (`#0F172A`)**, không phục hồi được màu đồng nhất ban đầu.
 * **Quy kết kỹ thuật:**
   * **HỦY BỎ phương án sinh 35 wrapper variants.**
   * Làm rõ: **35 wrapper variants là một phương án thử nghiệm spike đã thất bại**, **hoàn toàn KHÔNG PHẢI là số lượng biến thể đã khóa trong baseline 04B** (04B quy định các properties `Size`, `Tone`, `Accent`, `Decorative`, `AccessibleTitle`, `Glyph` mà không chốt cứng ma trận 35 wrapper).
-  * Khối Icon được tách riêng xử lý theo **Change Proposal độc lập** ([`CHANGE-PROPOSAL-ICON.md`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/CHANGE-PROPOSAL-ICON.md)).
+  * Khối Icon được tách riêng xử lý theo **Change Proposal độc lập** ([`CHANGE-PROPOSAL-ICON.md`](CHANGE-PROPOSAL-ICON.md)).
   * **CHƯA duyệt Option C, CHƯA giảm scope Icon**. Bỏ các nhận định chủ quan như “cùng topology giữ màu 100%”, “0 nợ kỹ thuật” hay tuyên bố Selection Colors giải quyết đầy đủ Icon.
 
 ---
@@ -276,7 +276,7 @@ Gồm 12 composite variants đại diện cho ma trận Size $\times$ Density $\
   * Chiều cao thanh skeleton: **`16px`** (`height: 16px;`).
   * Màu nền skeleton: Token `component.data-table.loading.skeleton-bg` $\rightarrow$ **Neutral 200 (`#E2E8F0`)**.
   * Bo góc thanh skeleton: Token `component.data-table.loading.skeleton-radius` $\rightarrow$ `theme.radius.sm` (**`4px`**).
-  * Chiều rộng thanh skeleton theo cột ([`DataTable.css:L50-L60`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/DataTable/DataTable.css#L50-L60)):
+  * Chiều rộng thanh skeleton theo cột ([`DataTable.css:L50-L60`](../src/components/DataTable/DataTable.css#L50-L60)):
     * Cột dữ liệu đầu tiên (`--full`): **`90%`**.
     * Các cột dữ liệu thông thường: **`75%`**.
     * Cột dữ liệu cuối cùng (`--short`): **`45%`**.
@@ -340,9 +340,9 @@ Gồm 12 composite variants đại diện cho ma trận Size $\times$ Density $\
 
 ### 4.6. Phạm Vi File Dự Kiến Sửa Đổi & Acceptance Criteria
 * **Phạm vi file dự kiến sửa đổi:**
-  1. [`packages/design-system/scripts/build-figma-plugin.js`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js): Thêm builder function `buildTableFamily(targetPage, varMap)` dựng các component sets và specimen families theo đúng hợp đồng trên.
-  2. [`packages/design-system/figma/components/06b2c-components.manifest.json`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/components): **Tạo file manifest metadata mới riêng biệt cho Phase 06B.2C**. **TUYỆT ĐỐI KHÔNG sửa `components.manifest.json` vì đây là artifact đã bị khóa của Phase 04B**.
-  3. [`packages/design-system/figma/PHASE-06B.2C-PROPOSAL.md`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/PHASE-06B.2C-PROPOSAL.md): Cập nhật trạng thái thực tế sau khi triển khai.
+  1. [`packages/design-system/scripts/build-figma-plugin.js`](../scripts/build-figma-plugin.js): Thêm builder function `buildTableFamily(targetPage, varMap)` dựng các component sets và specimen families theo đúng hợp đồng trên.
+  2. [`packages/design-system/figma/components/06b2c-components.manifest.json`](components): **Tạo file manifest metadata mới riêng biệt cho Phase 06B.2C**. **TUYỆT ĐỐI KHÔNG sửa `components.manifest.json` vì đây là artifact đã bị khóa của Phase 04B**.
+  3. [`packages/design-system/figma/PHASE-06B.2C-PROPOSAL.md`](PHASE-06B.2C-PROPOSAL.md): Cập nhật trạng thái thực tế sau khi triển khai.
 * **Acceptance Criteria (Tiêu chí nghiệm thu):**
   1. Đủ 42 variants `Table / Cell` với đúng 6 dimension keys, typography chuẩn (Head 12/600/18; Data 12/14/16), gap sort 6px, fills transparent.
   2. Đủ 16 variants `Table / Row` trực giao, thể hiện chính xác `selected+disabled` (nền `#E8F5E5` + opacity 0.5) và `striped+disabled` (nền `#F8FAFC` + opacity 0.5).
@@ -354,7 +354,7 @@ Gồm 12 composite variants đại diện cho ma trận Size $\times$ Density $\
 
 ## 5. Trạng Thái Khối Icon (Phần B — Giữ Nguyên Trạng OPEN)
 
-* Khối Icon tiếp tục được duy trì ở trạng thái **MỞ (OPEN)** theo Change Proposal độc lập: [`packages/design-system/figma/CHANGE-PROPOSAL-ICON.md`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/CHANGE-PROPOSAL-ICON.md).
+* Khối Icon tiếp tục được duy trì ở trạng thái **MỞ (OPEN)** theo Change Proposal độc lập: [`packages/design-system/figma/CHANGE-PROPOSAL-ICON.md`](CHANGE-PROPOSAL-ICON.md).
 * **Kỷ luật nghiêm ngặt:**
   * **Tuyệt đối KHÔNG chạy thêm spike Icon nào.**
   * **Tuyệt đối KHÔNG sửa đổi 27 seed masters.**
@@ -367,14 +367,14 @@ Gồm 12 composite variants đại diện cho ma trận Size $\times$ Density $\
 
 | Hạng mục | Cơ sở kỹ thuật | Đối chiếu Manifest 04B | Phân Loại Trạng Thái |
 |---|---|---|---|
-| **Header Cố Định 12px/600/18px** | [`table.json:L56-L60`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/tokens/components/table.json#L56-L60), [`Table.css:L73-L74`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L73-L74) | Khác 04B (04B map sang `Label/Md` 14px) | **Xác minh từ source** |
-| **Body Size sm/md/lg (18/21/24px)** | [`Table.css:L142-L154`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L142-L154), line-height = 1.5 | Khớp bảng mã nguồn | **Xác minh từ source** |
-| **Sort Gap 6px & Không Đảo Vị Trí** | [`Table.css:L97`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L97), [`TableHead.tsx:L98-L107`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/TableHead.tsx#L98-L107) | Giữ nguyên thứ tự label trước, icon sau | **Xác minh từ source** |
-| **Cell Min-Height 44px / 34px** | [`Table.css:L131, L139`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L131), đối chiếu browser | Khớp quy định CSS | **Xác minh từ source** |
-| **Dependency Checkbox ('Checkbox')** | [`build-figma-plugin.js:L3484`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js#L3484) | Trùng logic builder Phase 06B.1 | **Xác minh từ source** |
-| **Dependency Pagination Set** | [`build-figma-plugin.js:L6809`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js#L6809) | Khớp logic builder Phase 06B.2B | **Xác minh từ source** |
-| **Thanh Phân Trang getPaginationItems** | [`Pagination.tsx:L53`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Pagination/Pagination.tsx#L53) | 9 nút atomic: prev (disabled), 1..5, ellipsis, 10, next | **Xác minh từ source** |
-| **Phân Tách Nền & Disabled** | [`Table.css:L169-L204`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Table/Table.css#L169-L204) | Disabled áp dụng opacity 0.5 đồng thời với nền | **Xác minh từ source** |
+| **Header Cố Định 12px/600/18px** | [`table.json:L56-L60`](../src/tokens/components/table.json#L56-L60), [`Table.css:L73-L74`](../src/components/Table/Table.css#L73-L74) | Khác 04B (04B map sang `Label/Md` 14px) | **Xác minh từ source** |
+| **Body Size sm/md/lg (18/21/24px)** | [`Table.css:L142-L154`](../src/components/Table/Table.css#L142-L154), line-height = 1.5 | Khớp bảng mã nguồn | **Xác minh từ source** |
+| **Sort Gap 6px & Không Đảo Vị Trí** | [`Table.css:L97`](../src/components/Table/Table.css#L97), [`TableHead.tsx:L98-L107`](../src/components/Table/TableHead.tsx#L98-L107) | Giữ nguyên thứ tự label trước, icon sau | **Xác minh từ source** |
+| **Cell Min-Height 44px / 34px** | [`Table.css:L131, L139`](../src/components/Table/Table.css#L131), đối chiếu browser | Khớp quy định CSS | **Xác minh từ source** |
+| **Dependency Checkbox ('Checkbox')** | [`build-figma-plugin.js:L3484`](../scripts/build-figma-plugin.js#L3484) | Trùng logic builder Phase 06B.1 | **Xác minh từ source** |
+| **Dependency Pagination Set** | [`build-figma-plugin.js:L6809`](../scripts/build-figma-plugin.js#L6809) | Khớp logic builder Phase 06B.2B | **Xác minh từ source** |
+| **Thanh Phân Trang getPaginationItems** | [`Pagination.tsx:L53`](../src/components/Pagination/Pagination.tsx#L53) | 9 nút atomic: prev (disabled), 1..5, ellipsis, 10, next | **Xác minh từ source** |
+| **Phân Tách Nền & Disabled** | [`Table.css:L169-L204`](../src/components/Table/Table.css#L169-L204) | Disabled áp dụng opacity 0.5 đồng thời với nền | **Xác minh từ source** |
 | **Cấu Trúc Helper Table/Cell 42 variants** | 24 head variants + 18 data variants | Đảm bảo truyền kích thước tường minh | **PROPOSED (Chờ duyệt contract)** |
 | **Cấu Trúc Helper Table/Row 16 variants** | 4 backgrounds $\times$ 2 disabled $\times$ 2 densities | Hỗ trợ độc lập selected+disabled và striped+disabled | **PROPOSED (Chờ duyệt contract)** |
 | **DataTable Skeleton Specs** | Cao 16px, nền `#E2E8F0` (Neutral 200), radius 4px, widths 90/75/45% | Khớp token DataTable.css | **Xác minh từ source** |
@@ -382,7 +382,7 @@ Gồm 12 composite variants đại diện cho ma trận Size $\times$ Density $\
 | **DataTable Non-Selectable Checkbox** | `disabled=true`, `checked` theo `selectedRowIds` | Không ép Checked=false | **Xác minh từ source** |
 | **DataTable Pagination Width** | `width: 100%` (fill container STRETCH) | Loại bỏ 1212px source contract claim | **Xác minh từ source** |
 | **Bảo Vệ Manifest Khóa 04B** | Xuất metadata sang file `06b2c-components.manifest.json` | Không sửa `components.manifest.json` | **Bảo toàn locked artifact** |
-| **Khối Icon & Change Proposal** | Giữ OPEN theo [`CHANGE-PROPOSAL-ICON.md`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/figma/CHANGE-PROPOSAL-ICON.md) | Không chạy spike, không sửa masters | **OPEN (Chưa chốt, không ngộ nhận ID)** |
+| **Khối Icon & Change Proposal** | Giữ OPEN theo [`CHANGE-PROPOSAL-ICON.md`](CHANGE-PROPOSAL-ICON.md) | Không chạy spike, không sửa masters | **OPEN (Chưa chốt, không ngộ nhận ID)** |
 | **Spike Manual Swap Benches (2 thẻ)** | Thẻ direct instance và wrapper bench | Giữ nguyên trạng làm bằng chứng | **Manual Evidence Preserved** |
 | **Trạng Thái Toàn Phase 06B.2C** | Chưa sửa builder, chưa sửa production | Không sửa baseline đã nghiệm thu | **CHƯA FINAL LOCK** |
 

@@ -2,7 +2,7 @@
 
 - **Document Version:** `1.8.0`
 - **Date:** 2026-11-14
-- **Git Branch:** `anti/v1-final-components` (based on `anti/v1-flow-feedback-expansion` at `ae75080`)
+- **Git baseline:** `ae75080`
 - **Target Figma File:** `MMpjP9AnveDuv43uqRxMsQ` (`Airdata DS — 06B.2C Spike Test`)
 - **Package Audited:** `@airdata/design-system` v0.1.0 (`packages/design-system/src/components/`)
 - **Coverage Status:** **Đủ source cho 42 families** (Full component source & API implementation; không đánh đồng với 100% visual/pixel parity)
@@ -48,7 +48,7 @@ Tránh nhầm lẫn giữa mã nguồn thư viện giao diện phục vụ ứng
 +-----------------------------------------------------------------------------------+
 | [A] Production Component Code (packages/design-system/src/components/)            |
 |     - Export công khai qua src/index.ts và dist/index.js                         |
-|     - 23 thư mục component + 27 Seed SVG Icons                                    |
+|     - 42 nhóm chức năng, thêm module Table và Icon với 27 icon đặt tên            |
 |     - Được định kiểu TypeScript (.types.ts) và CSS Modules/BEM (.css)             |
 +-----------------------------------------------------------------------------------+
 | [B] Design Tokens Pipeline (packages/design-system/src/tokens/)                   |
@@ -196,7 +196,7 @@ Quá trình kiểm tra đối chiếu trực tiếp giữa các ảnh chụp mà
 ## 6. Kế hoạch Triển khai & Backlog Ưu tiên
 
 ### Mức P0 — Đã Hoàn Thành (Screen Blocker Đã Được Giải Quyết)
-Thành phần cốt lõi duy nhất từng bị thiếu trên cả 4 frame canvas đã được triển khai hoàn chỉnh và kiểm chứng trên nhánh `anti/v1-react-screen-demo`:
+Thành phần cốt lõi duy nhất từng bị thiếu trên cả 4 frame canvas đã được triển khai hoàn chỉnh và kiểm chứng:
 
 1. **`DatePicker` Component (`Airdata / DatePicker`, `4103:5307`)**:
    - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/DatePicker/`, export công khai tại `@airdata/design-system`.
@@ -212,7 +212,7 @@ Thành phần cốt lõi duy nhất từng bị thiếu trên cả 4 frame canva
 ---
 
 ### Mức P0.5 — Đã Hoàn Thành (Foundation Expansion v1: 4 Components)
-Bổ sung hoàn chỉnh 4 components đa dụng nền tảng theo thư viện Figma hiện có trên nhánh `anti/v1-foundation-expansion`:
+Bổ sung hoàn chỉnh 4 components đa dụng nền tảng theo thư viện Figma hiện có:
 
 2. **`Card` Component (`Card`, `4085:10005`, 6 variants)**:
    - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Card/`, export công khai tại `@airdata/design-system`.
@@ -237,7 +237,7 @@ Bổ sung hoàn chỉnh 4 components đa dụng nền tảng theo thư viện Fi
 ---
 
 ### Mức P0.75 — Đã Hoàn Thành (Data Display Expansion v1: 4 Components)
-Bổ sung hoàn chỉnh 4 components trình diễn dữ liệu theo thư viện Figma hiện có trên nhánh `anti/v1-data-display-expansion`:
+Bổ sung hoàn chỉnh 4 components trình diễn dữ liệu theo thư viện Figma hiện có:
 
 6. **`Descriptions` Component (`Descriptions`, `4085:10398`, 2 variants)**:
    - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Descriptions/`, export công khai tại `@airdata/design-system`.
@@ -262,7 +262,7 @@ Bổ sung hoàn chỉnh 4 components trình diễn dữ liệu theo thư viện 
 ---
 
 ### Mức P0.85 — Đã Hoàn Thành (Input & Controls Expansion v1: 4 Components)
-Bổ sung hoàn chỉnh 4 components nhập liệu & điều khiển theo thư viện Figma hiện có trên nhánh `anti/v1-input-controls-expansion`:
+Bổ sung hoàn chỉnh 4 components nhập liệu & điều khiển theo thư viện Figma hiện có:
 
 10. **`Avatar` Component (`Avatar`, `4085:9910`, 6 variants)**:
     - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Avatar/`, export công khai tại `@airdata/design-system`.
@@ -288,7 +288,7 @@ Bổ sung hoàn chỉnh 4 components nhập liệu & điều khiển theo thư v
 ---
 
 ### Mức P0.95 — Đã Hoàn Thành (Flow & Feedback Expansion v1: 4 Components)
-Bổ sung hoàn chỉnh 4 components luồng tác vụ & phản hồi giao diện theo thư viện Figma hiện có trên nhánh `anti/v1-flow-feedback-expansion`:
+Bổ sung hoàn chỉnh 4 components luồng tác vụ & phản hồi giao diện theo thư viện Figma hiện có:
 
 14. **`Collapse` Component (`Collapse`, `4085:10231`, 24 variants)**:
     - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Collapse/`, export công khai tại `@airdata/design-system`.
@@ -316,7 +316,7 @@ Bổ sung hoàn chỉnh 4 components luồng tác vụ & phản hồi giao diệ
 ---
 
 ### Mức P2 — Đã Hoàn Thành (Final Components Expansion: 4 Components)
-Hoàn tất 100% độ phủ mã nguồn cho 4 components cuối cùng trong hệ thống theo native Figma artifacts trên nhánh `anti/v1-final-components`:
+Hoàn tất 100% độ phủ mã nguồn cho 4 components cuối cùng trong hệ thống theo native Figma artifacts:
 
 18. **`Rate` Component (`Rate`, `4085:10876`, 24 variants)**:
     - **Hiện trạng:** Đã hoàn thành trong `packages/design-system/src/components/Rate/`, export công khai tại `@airdata/design-system`.

@@ -15,6 +15,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
 };
 
@@ -24,6 +25,8 @@ const EXACT_ALLOWLIST = new Set([
   'demo/demo.css',
   'demo/dist/bundle.js',
   'packages/design-system/styles.css',
+  'packages/design-system/fonts/airdata-ui.woff2',
+  'packages/design-system/fonts/airdata-ui-italic.woff2',
   'packages/design-system/node_modules/react/umd/react.production.min.js',
   'packages/design-system/node_modules/react-dom/umd/react-dom.production.min.js',
 ]);

@@ -25,6 +25,7 @@
     "files": [
       "dist",
       "styles.css",
+      "fonts",
       "README.md",
       "CHANGELOG.md"
     ],
@@ -57,15 +58,15 @@
   },
   "tarballArtifact": {
     "filename": "airdata-design-system-0.1.0.tgz",
-    "sha256": "b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1",
-    "sha512": "sha512-CglrzqLF0zl341v/Q/dq+zW6LLP8tcZQB64KFENT4RTH3AbyWjtvv+50oQb/txGHxotfSoH48QBXJOfFBGHTIA==",
-    "shasum": "450ccf4802a5f86d912cf3c9e96e98480b4679a9",
-    "packedSizeBytes": 273667,
-    "unpackedSizeBytes": 1848772,
-    "entryCount": 611,
+    "sha256": "2da6b221d793c06f7554fa8db8c2873b9eb3eea5ad401126cb41f09bd8b99850",
+    "sha512": "sha512-kU+A4pVFa1q130igGGLqXgmYJ2EuikQx7TMthuj/nrzz0cDHEaL9CeH4wT1u79o+iyyJmm6D4fSRgJ2+z6lMFg==",
+    "shasum": "2ce6d8a5e281cf4c661bdd89469d6a7e58547117",
+    "packedSizeBytes": 538465,
+    "unpackedSizeBytes": 2675118,
+    "entryCount": 899,
     "binaryCommitted": false,
     "consumerTestedTarball": "airdata-design-system-0.1.0.tgz",
-    "consumerTestedSha256": "b913b8ce0d8d4a5c432bda2775123d794705ac6e88c5b1d568589fca7cf017f1",
+    "consumerTestedSha256": "2da6b221d793c06f7554fa8db8c2873b9eb3eea5ad401126cb41f09bd8b99850",
     "consumerVerificationStatus": "PASS"
   },
   "componentInventory": {
@@ -167,9 +168,9 @@
   },
   "figmaSync": {
     "foundationsStatus": "LOCKED",
-    "foundationsFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+    "foundationsFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
     "componentsStatus": "LOCKED",
-    "componentsFingerprint": "ce071c488887f83ca5facf3752ef54a94d21ab1764841f25d95c65f2e0f08d73",
+    "componentsFingerprint": "e6fd51fa59cbeab06c21f2c390840a9b86a82bfaed84759a00902fe03e8f4b77",
     "sourceOfTruth": "CODE + TOKENS",
     "realFigmaPublishing": "NOT_PERFORMED",
     "pluginScaffoldStatus": "LOCAL_CONTRACT_VERIFIED"
@@ -179,9 +180,9 @@
     "reactDom": "18.3.1",
     "nextjs": "14.2.15",
     "typescript": "5.6.2",
-    "node": "v24.18.0",
-    "npm": "11.16.0",
-    "os": "win32-x64"
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "os": "linux-x64"
   },
   "approvalGates": {
     "technical": "PASS",
@@ -192,8 +193,8 @@
   },
   "pipeline": {
     "preBuildStepsCount": 3,
-    "verificationScriptsCount": 22,
-    "totalSequentialCommandsCount": 25,
+    "verificationScriptsCount": 23,
+    "totalSequentialCommandsCount": 26,
     "testCommand": "npm test",
     "preBuildCommands": [
       "node scripts/build-tokens.js --validate-only",
@@ -222,7 +223,8 @@
       "node scripts/verify-package-distribution.js",
       "node scripts/verify-figma-foundations.js",
       "node scripts/verify-figma-components.js",
-      "node scripts/verify-release-readiness.js"
+      "node scripts/verify-release-readiness.js",
+      "node scripts/verify-handoff.js"
     ]
   }
 }

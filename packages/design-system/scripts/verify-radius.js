@@ -11,7 +11,7 @@
  * 7. Verification that redundant semantic radius pass-through tokens are completely removed
  * 8. Zero component tokens created (button.radius, input.radius, card.radius, etc.)
  * 9. Locked Phase 01B Color Foundation remains completely unaltered (#16610E)
- * 10. Locked Phase 01C Typography Foundation remains completely unaltered (Segoe UI system stack)
+ * 10. Locked Phase 01C Typography Foundation remains completely unaltered (Airdata UI system stack)
  * 11. Locked Phase 01D Spacing Foundation remains completely unaltered (14 approved tokens)
  * 12. Zero UI components or page layouts created
  */
@@ -218,8 +218,8 @@ if (corporateGreen === '#16610E') {
 
 // Typography:
 const sansStack = primTypography.font?.family?.sans?.$value;
-if (sansStack && sansStack.startsWith('"Segoe UI"')) {
-  console.log('  ✓ Phase 01C Locked Typography Foundation verified: Segoe UI system stack.');
+if (sansStack && sansStack.startsWith('"Airdata UI"')) {
+  console.log('  ✓ Phase 01C Locked Typography Foundation verified: Airdata UI system stack.');
 } else {
   console.error(`✗ Phase 01C Typography stack altered! Found: ${sansStack}`);
   pass = false;

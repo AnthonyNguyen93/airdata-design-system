@@ -409,17 +409,17 @@ function createMockFigma() {
     },
     listAvailableFontsAsync: async () => [
       { fontName: { family: 'Inter', style: 'Regular' } },
-      { fontName: { family: 'Segoe UI', style: 'Regular' } },
-      { fontName: { family: 'Segoe UI', style: 'Semibold' } },
-      { fontName: { family: 'Segoe UI', style: 'Bold' } },
-      { fontName: { family: 'Consolas', style: 'Regular' } }
+      { fontName: { family: 'Airdata UI', style: 'Regular' } },
+      { fontName: { family: 'Airdata UI', style: 'SemiBold' } },
+      { fontName: { family: 'Airdata UI', style: 'Bold' } },
+      { fontName: { family: 'Airdata UI', style: 'Regular' } }
     ],
 
     getLocalTextStylesAsync: async () => Array.from(textStyles.values()),
     getLocalTextStyles: () => Array.from(textStyles.values()),
     createTextStyle: () => {
       const id = genId('text_style');
-      const s = { id, name: '', fontName: { family: 'Segoe UI', style: 'Regular' }, fontSize: 14, lineHeight: { value: 20, unit: 'PIXELS' } };
+      const s = { id, name: '', fontName: { family: 'Airdata UI', style: 'Regular' }, fontSize: 14, lineHeight: { value: 20, unit: 'PIXELS' } };
       textStyles.set(id, s);
       return s;
     },
@@ -901,7 +901,7 @@ async function runTestSuite() {
   // Test 13B: Changing fontName without loading initial Inter Regular must also throw
   let errorThrownOnFontChange = false;
   try {
-    rawTextNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+    rawTextNode.fontName = { family: 'Airdata UI', style: 'Regular' };
   } catch (err) {
     errorThrownOnFontChange = true;
   }
@@ -909,11 +909,11 @@ async function runTestSuite() {
 
   // Test 13C: After loading Inter Regular and target font, reassignment and character write succeed
   await testFigma.loadFontAsync({ family: 'Inter', style: 'Regular' });
-  await testFigma.loadFontAsync({ family: 'Segoe UI', style: 'Regular' });
-  rawTextNode.fontName = { family: 'Segoe UI', style: 'Regular' };
+  await testFigma.loadFontAsync({ family: 'Airdata UI', style: 'Regular' });
+  rawTextNode.fontName = { family: 'Airdata UI', style: 'Regular' };
   rawTextNode.characters = 'Test characters succeeded';
   assert(rawTextNode.characters === 'Test characters succeeded', 'Writing characters succeeds once fonts are loaded and assigned');
-  assert(rawTextNode.fontName.family === 'Segoe UI', 'Final text typography is Segoe UI (not Inter)');
+  assert(rawTextNode.fontName.family === 'Airdata UI', 'Final text typography is Airdata UI (not Inter)');
 
   // -----------------------------------------------------------------------
   // TEST SECTION 14: Failed Import Recovery on Polluted Canvas & Unmarked Preservation

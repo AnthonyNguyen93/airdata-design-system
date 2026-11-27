@@ -57,7 +57,7 @@
   box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
   box-sizing: border-box;
   pointer-events: auto;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
   transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
   overflow: hidden;
 }

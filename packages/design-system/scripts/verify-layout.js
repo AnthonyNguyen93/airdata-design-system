@@ -130,7 +130,7 @@ assert(colorsJson.color?.neutral?.['0']?.$value === '#FFFFFF', 'Phase 01B Locked
 assert(colorsJson.color?.neutral?.['950']?.$value === '#020617', 'Phase 01B Locked Neutral 950 verified: #020617');
 
 const typoJson = JSON.parse(fs.readFileSync(path.join(PRIMITIVES_DIR, 'typography.json'), 'utf8'));
-assert(typoJson.font?.family?.sans?.$value.includes('Segoe UI'), 'Phase 01C Locked Typography Foundation verified: Segoe UI system stack');
+assert(typoJson.font?.family?.sans?.$value.includes('Airdata UI'), 'Phase 01C Locked Typography Foundation verified: Airdata UI system stack');
 
 const spaceJson = JSON.parse(fs.readFileSync(path.join(PRIMITIVES_DIR, 'spacing.json'), 'utf8'));
 assert(Object.keys(spaceJson.space).length === 14, 'Phase 01D Locked Spacing Foundation verified: 14 approved primitive tokens');

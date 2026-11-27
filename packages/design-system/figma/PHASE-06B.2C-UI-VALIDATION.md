@@ -2,13 +2,8 @@
 
 ## Checkpoint and scope
 
-Validation rerun on 2026-11-05 from commit
-`be6a379150e3a1abb0e4c3d196afe830a594e014`, branch
-`codex/06b2c-ui-recovery` (existing Draft PR #1).
-The initial checkout was clean at `c036cc8bc8c98aa05d0ca733fba8fe418fcbe16b`
-on `work`. The requested remote branch resolved to the exact requested commit;
-it was checked out without resetting or discarding files. No AGENTS.md files
-were found in the checkout or under /workspace.
+Validation was run on 2026-11-05 at commit
+`be6a379150e3a1abb0e4c3d196afe830a594e014` (draft PR #1).
 
 The original repair, based on `6997947a14a1de5b2d168715b3c373909d8a6454`,
 removed duplicate Navigation declarations in the ERROR handler that prevented

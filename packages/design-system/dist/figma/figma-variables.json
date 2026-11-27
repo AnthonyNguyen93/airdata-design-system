@@ -696,14 +696,14 @@
         "font": {
           "family": {
             "sans": {
-              "$value": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+              "$value": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "$type": "fontFamily",
-              "$description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+              "$description": "Default and corporate font family for Airdata products, served with the package"
             },
             "mono": {
-              "$value": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+              "$value": "\"Airdata UI\", ui-monospace, monospace",
               "$type": "fontFamily",
-              "$description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+              "$description": "Technical text uses the product typeface. The mono token name remains available for existing consumers."
             }
           },
           "weight": {
@@ -1828,7 +1828,7 @@
               "sans": {
                 "$value": "{font.family.sans}",
                 "$type": "fontFamily",
-                "$description": "Theme primary sans-serif product font role, resolving to corporate Segoe UI primitive"
+                "$description": "Theme primary sans-serif product font role, resolving to corporate Airdata UI primitive"
               },
               "mono": {
                 "$value": "{font.family.mono}",

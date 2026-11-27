@@ -234,6 +234,13 @@ function resolveRawValue(ref, flatPrimitives, themesData, flatSemantics) {
 
   const target = match[1];
 
+  if (target.startsWith('theme.typography.family.')) {
+    const role = target.slice('theme.typography.family.'.length);
+    const token = themesData.airdata?.theme?.typography?.family?.[role];
+    if (!token) throw new Error('Missing typography family role: ' + target);
+    return resolveRawValue(token.$value, flatPrimitives, themesData, flatSemantics);
+  }
+
   // If pointing to theme contract
   if (target.startsWith('theme.brand.')) {
     const prop = target.replace('theme.brand.', '');
@@ -635,12 +642,11 @@ function build() {
     // Weight names
     let fontWeightName = 'Regular';
     if (fontWeightNum >= 700) fontWeightName = 'Bold';
-    else if (fontWeightNum >= 600) fontWeightName = 'Semibold';
+    else if (fontWeightNum >= 600) fontWeightName = 'SemiBold';
     else if (fontWeightNum >= 500) fontWeightName = 'Medium';
 
     // Primary font family for Figma (strip quotes and fallback stacks)
-    const isMono = fontFamilyRef.includes('mono') || fontFamilyRaw.includes('SFMono') || fontFamilyRaw.includes('Consolas');
-    const primaryFamily = isMono ? 'Consolas' : 'Segoe UI';
+    const primaryFamily = fontFamilyRaw.split(',')[0].trim().replace(/^["']|["']$/g, '');
 
     // Figma Name formatting: e.g. "Typography / Heading / Xl"
     const parts = roleKey.split('.');
@@ -694,9 +700,9 @@ function build() {
     version: "0.1.0",
     sourceFingerprint,
     fontFamilyContract: {
-      primarySans: "Segoe UI",
-      primaryMono: "Consolas",
-      availabilityNotice: "Sync contract requires Segoe UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
+      primarySans: "Airdata UI",
+      primaryMono: "Airdata UI",
+      availabilityNotice: "Sync contract requires Airdata UI availability and prohibits silent font substitution. Local plugin scaffold implements planned fail-stop behavior."
     },
     stylesCount: textStyles.length,
     styles: textStyles
@@ -955,23 +961,23 @@ This document provides a human-readable bridge between the authoritative code de
 
 ---
 
-## 4. Typography Styles (13 Roles — Segoe UI Locked)
+## 4. Typography Styles (13 Roles — Airdata UI Locked)
 
 | Figma Text Style Name | Source Token Role | Family | Size | Weight | Line Height | Tracking |
 |---|---|---|---|---|---|---|
-| \`Typography / Display / Lg\` | \`text.display.lg\` | Segoe UI | 48px | 700 (Bold) | 60px (1.25) | -0.48px (-0.01em) |
-| \`Typography / Heading / Xl\` | \`text.heading.xl\` | Segoe UI | 32px | 700 (Bold) | 40px (1.25) | -0.32px (-0.01em) |
-| \`Typography / Heading / Lg\` | \`text.heading.lg\` | Segoe UI | 24px | 600 (Semibold) | 33px (1.375) | 0px |
-| \`Typography / Heading / Md\` | \`text.heading.md\` | Segoe UI | 20px | 600 (Semibold) | 27.5px (1.375) | 0px |
-| \`Typography / Heading / Sm\` | \`text.heading.sm\` | Segoe UI | 16px | 600 (Semibold) | 22px (1.375) | 0px |
-| \`Typography / Body / Lg\` | \`text.body.lg\` | Segoe UI | 18px | 400 (Regular) | 29.3px (1.625) | 0px |
-| \`Typography / Body / Md\` | \`text.body.md\` | Segoe UI | 16px | 400 (Regular) | 24px (1.5) | 0px |
-| \`Typography / Body / Sm\` | \`text.body.sm\` | Segoe UI | 14px | 400 (Regular) | 21px (1.5) | 0px |
-| \`Typography / Label / Lg\` | \`text.label.lg\` | Segoe UI | 16px | 500 (Medium) | 20px (1.25) | 0px |
-| \`Typography / Label / Md\` | \`text.label.md\` | Segoe UI | 14px | 500 (Medium) | 17.5px (1.25) | 0px |
-| \`Typography / Label / Sm\` | \`text.label.sm\` | Segoe UI | 12px | 500 (Medium) | 15px (1.25) | 0px |
-| \`Typography / Caption\` | \`text.caption\` | Segoe UI | 12px | 400 (Regular) | 18px (1.5) | 0px |
-| \`Typography / Code\` | \`text.code\` | Consolas | 14px | 400 (Regular) | 21px (1.5) | 0px |
+| \`Typography / Display / Lg\` | \`text.display.lg\` | Airdata UI | 48px | 700 (Bold) | 60px (1.25) | -0.48px (-0.01em) |
+| \`Typography / Heading / Xl\` | \`text.heading.xl\` | Airdata UI | 32px | 700 (Bold) | 40px (1.25) | -0.32px (-0.01em) |
+| \`Typography / Heading / Lg\` | \`text.heading.lg\` | Airdata UI | 24px | 600 (Semibold) | 33px (1.375) | 0px |
+| \`Typography / Heading / Md\` | \`text.heading.md\` | Airdata UI | 20px | 600 (Semibold) | 27.5px (1.375) | 0px |
+| \`Typography / Heading / Sm\` | \`text.heading.sm\` | Airdata UI | 16px | 600 (Semibold) | 22px (1.375) | 0px |
+| \`Typography / Body / Lg\` | \`text.body.lg\` | Airdata UI | 18px | 400 (Regular) | 29.3px (1.625) | 0px |
+| \`Typography / Body / Md\` | \`text.body.md\` | Airdata UI | 16px | 400 (Regular) | 24px (1.5) | 0px |
+| \`Typography / Body / Sm\` | \`text.body.sm\` | Airdata UI | 14px | 400 (Regular) | 21px (1.5) | 0px |
+| \`Typography / Label / Lg\` | \`text.label.lg\` | Airdata UI | 16px | 500 (Medium) | 20px (1.25) | 0px |
+| \`Typography / Label / Md\` | \`text.label.md\` | Airdata UI | 14px | 500 (Medium) | 17.5px (1.25) | 0px |
+| \`Typography / Label / Sm\` | \`text.label.sm\` | Airdata UI | 12px | 500 (Medium) | 15px (1.25) | 0px |
+| \`Typography / Caption\` | \`text.caption\` | Airdata UI | 12px | 400 (Regular) | 18px (1.5) | 0px |
+| \`Typography / Code\` | \`text.code\` | Airdata UI | 14px | 400 (Regular) | 21px (1.5) | 0px |
 
 ---
 

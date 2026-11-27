@@ -86,7 +86,7 @@ Button geometry uses the locked shared size vocabulary (`sm`, `md`, `lg`) and is
 | **`lg`** | `48px` (`3rem` / `space.48`) | `24px` (`space.24`) | `12px` (`space.12`) | `20px` (`space.20`) | `text.label.lg` (16px / Medium) | Exceeds 44px touch target |
 
 ### Geometry Rationale
-- **32px (`sm`)**: Standard enterprise table and data grid action density. Fully accommodates Segoe UI font metrics with Vietnamese tone marks without clipping or vertical overflow.
+- **32px (`sm`)**: Standard enterprise table and data grid action density. Fully accommodates Airdata UI font metrics with Vietnamese tone marks without clipping or vertical overflow.
 - **40px (`md`)**: Default form and general interface baseline. Aligns with standard 40px inputs for balanced form row composition.
 - **48px (`lg`)**: Prominent touch-friendly target for mobile viewports, sign-in screens, and kiosk interfaces. Meets and exceeds the preferred 44px touch target standard.
 

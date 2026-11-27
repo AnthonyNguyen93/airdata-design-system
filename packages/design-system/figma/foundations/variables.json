@@ -1,7 +1,7 @@
 {
   "$schema": "https://airdata.design/schema/figma-variables-v1.json",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "collections": [
     {
       "name": "DS / Primitives",
@@ -1894,10 +1894,10 @@
           "sourceToken": "font.family.mono",
           "sourceType": "fontFamily",
           "aliasOf": null,
-          "rawValue": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
-          "resolvedValue": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+          "rawValue": "\"Airdata UI\", ui-monospace, monospace",
+          "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
           "status": "stable",
-          "description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+          "description": "Technical text uses the product typeface. The mono token name remains available for existing consumers."
         },
         {
           "id": "var-primitive-font-family-sans",
@@ -1908,10 +1908,10 @@
           "sourceToken": "font.family.sans",
           "sourceType": "fontFamily",
           "aliasOf": null,
-          "rawValue": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
-          "resolvedValue": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "rawValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
           "status": "stable",
-          "description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+          "description": "Default and corporate font family for Airdata products, served with the package"
         },
         {
           "id": "var-primitive-font-letterSpacing-normal",
@@ -6361,13 +6361,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6476,13 +6476,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6591,13 +6591,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6706,13 +6706,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -6821,13 +6821,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.mono}",
-              "resolvedValue": "{theme.typography.family.mono}",
+              "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.mono}",
-              "resolvedValue": "{theme.typography.family.mono}",
+              "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
               "status": "provisional"
             }
           }
@@ -6936,13 +6936,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7051,13 +7051,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7166,13 +7166,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7281,13 +7281,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7396,13 +7396,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7511,13 +7511,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7626,13 +7626,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }
@@ -7741,13 +7741,13 @@
             "Light": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "stable"
             },
             "Dark (Provisional)": {
               "aliasOf": null,
               "rawReference": "{theme.typography.family.sans}",
-              "resolvedValue": "{theme.typography.family.sans}",
+              "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
               "status": "provisional"
             }
           }

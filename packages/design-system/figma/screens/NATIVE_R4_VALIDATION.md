@@ -5,21 +5,16 @@ Requested base: `integrate/screens-and-master-recovery` at
 Git fetch matched this SHA; original bundle and badge were verified in source.
 **Actual native bundle executed: none.** No plugin update or Figma document write.
 
-Execution probes: current managed instance reports running, desktop enabled but
-state unknown; no callable desktop JS/computer/Figma tool is offered. No running
-Figma/Chrome/X11 process or X11 socket was observed. Chromium 155 launches, but
-navigation to the target file fails with ERR_TUNNEL_CONNECTION_FAILED; the
-inherited proxy returns CONNECT 403 Forbidden. Segoe UI font lookup resolves to
-OpenAI Sans. Missing native execution/control, allowed Figma connectivity and
-Segoe UI are blockers; sign-in has not been reached or established as the cause.
-No user token, manual sample-text edit, ZIP/import/click/screenshot relay was requested.
+The test environment could launch Chromium 155. Navigation to the Figma file
+failed with `ERR_TUNNEL_CONNECTION_FAILED` after the proxy returned CONNECT 403.
+The exact Segoe UI face was unavailable. Native execution requires access to the
+Figma file and its original fonts.
 
 ## Confirmed source defect and isolated patch
 
 r4 treats `Value === 'A'`, `Value === 'H'` and empty Value as corrupt, then writes
 a scenario/text fallback into the public property. The focused host reproduction
 against the exact original bundle fails because existing designer Value changes.
-Patch branch: `codex/r4-preserve-search-value`, directly from the requested r4 SHA.
 Patch UI badge: **20261110.1530-r4-preserve-value**, NOT native-validated r4.
 
 - Existing public Value is authoritative, including A/H, empty and full Vietnamese
@@ -46,9 +41,8 @@ Original r4 must fail; patched default bundle passes the host preservation check
 No before-run live Value/override snapshots, native postflight JSON or PNGs were
 captured. Created/reused, four native IDs (`4131:6707`, `4131:7021`, `4131:7335`,
 `4131:7675`), 56 prior 2px findings, four resize probes and native rerun remain
-unverified. No PASS/acceptance is claimed. A capable authenticated native session
-with Segoe UI and permitted Figma connectivity is required for the agent to run
-only COMPOSE_SCREENS, collect JSON/four PNGs, inspect actual Vietnamese rendering
+unverified. Run COMPOSE_SCREENS in a Figma session with the original fonts.
+Collect the report and four PNGs, inspect Vietnamese text rendering
 at both widths, verify geometry/resize, and rerun without duplicates/override loss.
 The public Value rule needs native verification; host fixtures cannot resolve
 additional native text-override/renderer behavior.

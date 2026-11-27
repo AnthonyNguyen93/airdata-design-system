@@ -25,7 +25,7 @@ graph TD
 
 ### Stage 2: Design Review
 - Conducted jointly by Design Systems and Product Design teams.
-- Validates semantic token reuse, WCAG 2.1 AA contrast requirements, variant explosion boundaries (<= 165 variants), and Segoe UI typographic hierarchy.
+- Validates semantic token reuse, WCAG 2.1 AA contrast requirements, variant explosion boundaries (<= 165 variants), and Airdata UI typographic hierarchy.
 
 ### Stage 3: Token & Code Implementation
 - **Token-First Principle**: New styles or parameters must be introduced as JSON tokens under `src/tokens/` before any `.tsx` or `.css` implementation.
@@ -37,7 +37,7 @@ graph TD
 - *Note*: Remote automated CI runners (e.g. GitHub Actions) are a **proposed governance capability** for future repository infrastructure and are not currently configured.
 
 ### Stage 5: Documentation & Review Specimen
-- Update `handoff/component-catalog.md` and related handoff guides.
+- Update `docs/component-catalog.md` and the affected role documentation.
 - Regenerate visual review preview specimens (`qa/*-preview.html` and headless browser screenshot artifacts).
 
 ### Stage 6: Dual-Lead Approval Gate
@@ -59,7 +59,7 @@ graph TD
 
 | System Domain | Primary Owner | Secondary Reviewer | Scope of Authority |
 |---|---|---|---|
-| **Design Tokens** (`src/tokens/`) | Design Systems Lead | Brand Architect | Color palettes, Segoe UI typography scales, spacing, radius, elevations. |
+| **Design Tokens** (`src/tokens/`) | Design Systems Lead | Brand Architect | Color palettes, Airdata UI typography scales, spacing, radius, elevations. |
 | **Component Implementations** (`src/components/`) | Frontend Architecture Lead | Senior UI Engineer | Component logic, TypeScript props, DOM structure, keyboard accessibility. |
 | **Figma Synchronization** (`figma/`) | Design Technologist | Design Systems Lead | Variable collections, text styles, effect styles, component manifests, plugin code. |
 | **Distribution & Tooling** (`scripts/`, `release/`) | Engineering Lead | Frontend Architecture Lead | Build scripts, verifiers, npm packaging, export map, tarball verification. |
@@ -94,7 +94,7 @@ main (Accepted baseline commit: a48fde10a256...)
 
 1. **Branch Isolation**:
    - All phase and feature development occurs on designated `phase/*` branches.
-   - Developers and agents must **never** commit directly to `main`.
+   - Developers must **never** commit directly to `main`.
 2. **Main Branch Stability**:
    - `main` represents the locked, accepted baseline.
    - Integration into `main` requires passing all 26 local verification scripts, Next.js 14 fixture build, visual review, and explicit user lock authorization.

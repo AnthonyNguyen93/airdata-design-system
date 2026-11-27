@@ -1,6 +1,8 @@
 # Airdata Design System — Component Catalog & API Reference
 
-This document provides the definitive API and TypeScript interface reference for all **23 component families** and **27 seed icons** in `@airdata/design-system` v0.1.0.
+The API examples below cover the baseline. The [code parity matrix](../CODE_PARITY_V1.md) maps the 42 functional families and the [current package barrel](../packages/design-system/src/components/index.ts) lists the available exports.
+
+This document provides a TypeScript API reference for the original 23-module release baseline and 27 named icons in `@airdata/design-system` v0.1.0.
 
 All prop contracts are extracted directly from the locked source `.types.ts` files under `packages/design-system/src/components/`.
 
@@ -438,7 +440,9 @@ export interface DataTableProps<T> {
 
 ---
 
-## 3. Iconography System (27 Seed Icons)
+## 3. React icon exports (27 Seed Icons)
+
+The separate Figma catalog contains 200 symbols, each with Outline, Filled and Accent variants. [Kiểu hiển thị biểu tượng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449)
 
 The iconography system is defined under `src/components/Icon/`. All 27 icons are strictly source-derived:
 
@@ -497,7 +501,7 @@ export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
 
 ---
 
-## 3. Figma Component Catalog (42 Functional Families, 63 Physical Sets, 545 Variants)
+## 4. Figma Component Catalog (42 Functional Families, 63 Physical Sets, 545 Variants)
 
 This section provides the official, authoritative catalog of all components available in the Airdata Figma file (`MMpjP9AnveDuv43uqRxMsQ`), fully validated through native bridge execution on Figma Desktop.
 
@@ -611,14 +615,14 @@ Authoring layers for icon slot compositions in tables and forms:
 3. **Brand Identity**: The primary corporate brand color is **Airdata Forest Green (`#16610E`)**, mapped via `DS / Theme -> Brand / Primary`.
 
 #### B. Typography System & Actual Canvas Styles
-- **Primary Typefaces**: All text layers are grounded in **Segoe UI** (sans-serif) and **Consolas** (monospace code).
+- **Primary Typeface**: Airdata UI is used for interface text and technical labels. The [Airdata UI style guide](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695) shows the 17 current styles.
 - **Foundation Typography Tokens (13 Baseline Styles)**:
   Derived from `figma/foundations/text-styles.json`:
   - Display: `Typography / Display / Lg` (48px / 60px, Bold 700)
   - Headings: `Typography / Heading / Xl` (32px / 40px), `Heading / Lg` (24px / 33px), `Heading / Md` (20px / 27.5px), `Heading / Sm` (16px / 22px)
   - Body: `Typography / Body / Lg` (18px / 29.3px), `Body / Md` (16px / 24px), `Body / Sm` (14px / 21px)
   - Labels: `Typography / Label / Lg` (16px / 20px), `Label / Md` (14px / 17.5px), `Label / Sm` (12px / 15px)
-  - Captions & Code: `Typography / Caption` (12px / 18px), `Typography / Code` (14px / 21px, Consolas)
+  - Captions & Code: `Typography / Caption` (12px / 18px), `Typography / Code` (14px / 21px, Airdata UI)
 - **Actual Canvas Expansion Text Styles**:
   The live canvas file contains additional expansion text styles created and bound to component text layers:
   - `Typography / Expansion / 24 / Regular` (bound on `Statistic` and `Result` values)

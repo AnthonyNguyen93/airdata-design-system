@@ -2,7 +2,7 @@
   "$schema": "https://airdata.design/schema/figma-foundations-manifest-v1.json",
   "name": "@airdata/design-system-figma-foundations",
   "version": "0.1.0",
-  "sourceFingerprint": "864fc7e1057aaeb427a23187515b366df77284788ce015a80897c4de0642a6b4",
+  "sourceFingerprint": "7a92b8cc3bf45b9e2d9c30aee91da1d26575994a60761e0fa61bec2f685421bc",
   "summary": {
     "totalItems": 514,
     "primitivesCount": 165,
@@ -1257,9 +1257,9 @@
       "type": "STRING",
       "sourceToken": "font.family.mono",
       "aliasOf": null,
-      "resolvedValue": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+      "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
       "status": "stable",
-      "description": "Monospace font stack for code, tabular numeric data, and technical metrics"
+      "description": "Technical text uses the product typeface. The mono token name remains available for existing consumers."
     },
     {
       "id": "var-primitive-font-family-sans",
@@ -1270,9 +1270,9 @@
       "type": "STRING",
       "sourceToken": "font.family.sans",
       "aliasOf": null,
-      "resolvedValue": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
-      "description": "Default and corporate font family for Airdata products, starting with Segoe UI system font"
+      "description": "Default and corporate font family for Airdata products, served with the package"
     },
     {
       "id": "var-primitive-font-letterSpacing-normal",
@@ -4793,7 +4793,7 @@
       "type": "STRING",
       "sourceToken": "text.body.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -4806,7 +4806,7 @@
       "type": "STRING",
       "sourceToken": "text.body.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -4923,7 +4923,7 @@
       "type": "STRING",
       "sourceToken": "text.body.md.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -4936,7 +4936,7 @@
       "type": "STRING",
       "sourceToken": "text.body.md.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5053,7 +5053,7 @@
       "type": "STRING",
       "sourceToken": "text.body.sm.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5066,7 +5066,7 @@
       "type": "STRING",
       "sourceToken": "text.body.sm.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5183,7 +5183,7 @@
       "type": "STRING",
       "sourceToken": "text.caption.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5196,7 +5196,7 @@
       "type": "STRING",
       "sourceToken": "text.caption.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5313,7 +5313,7 @@
       "type": "STRING",
       "sourceToken": "text.code.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.mono}",
+      "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
       "status": "stable",
       "description": ""
     },
@@ -5326,7 +5326,7 @@
       "type": "STRING",
       "sourceToken": "text.code.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.mono}",
+      "resolvedValue": "\"Airdata UI\", ui-monospace, monospace",
       "status": "provisional",
       "description": ""
     },
@@ -5443,7 +5443,7 @@
       "type": "STRING",
       "sourceToken": "text.display.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5456,7 +5456,7 @@
       "type": "STRING",
       "sourceToken": "text.display.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5573,7 +5573,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5586,7 +5586,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5703,7 +5703,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.md.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5716,7 +5716,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.md.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5833,7 +5833,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.sm.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5846,7 +5846,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.sm.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -5963,7 +5963,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.xl.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -5976,7 +5976,7 @@
       "type": "STRING",
       "sourceToken": "text.heading.xl.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -6093,7 +6093,7 @@
       "type": "STRING",
       "sourceToken": "text.label.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -6106,7 +6106,7 @@
       "type": "STRING",
       "sourceToken": "text.label.lg.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -6223,7 +6223,7 @@
       "type": "STRING",
       "sourceToken": "text.label.md.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -6236,7 +6236,7 @@
       "type": "STRING",
       "sourceToken": "text.label.md.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -6353,7 +6353,7 @@
       "type": "STRING",
       "sourceToken": "text.label.sm.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "stable",
       "description": ""
     },
@@ -6366,7 +6366,7 @@
       "type": "STRING",
       "sourceToken": "text.label.sm.fontFamily",
       "aliasOf": null,
-      "resolvedValue": "{theme.typography.family.sans}",
+      "resolvedValue": "\"Airdata UI\", -apple-system, BlinkMacSystemFont, Roboto, \"Helvetica Neue\", Arial, sans-serif",
       "status": "provisional",
       "description": ""
     },
@@ -6483,7 +6483,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.display.lg",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 700 (Bold) 48px / 60px",
+      "resolvedValue": "Airdata UI 700 (Bold) 48px / 60px",
       "status": "stable",
       "description": "Display hero titles, high-impact splash numbers"
     },
@@ -6496,7 +6496,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.heading.xl",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 700 (Bold) 32px / 40px",
+      "resolvedValue": "Airdata UI 700 (Bold) 32px / 40px",
       "status": "stable",
       "description": "Primary page headlines, main dashboard view titles"
     },
@@ -6509,7 +6509,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.heading.lg",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 600 (Semibold) 24px / 33px",
+      "resolvedValue": "Airdata UI 600 (SemiBold) 24px / 33px",
       "status": "stable",
       "description": "Major section titles, modal headers, drawer titles"
     },
@@ -6522,7 +6522,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.heading.md",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 600 (Semibold) 20px / 27.5px",
+      "resolvedValue": "Airdata UI 600 (SemiBold) 20px / 27.5px",
       "status": "stable",
       "description": "Sub-section headers, card group titles, panel headers"
     },
@@ -6535,7 +6535,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.heading.sm",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 600 (Semibold) 16px / 22px",
+      "resolvedValue": "Airdata UI 600 (SemiBold) 16px / 22px",
       "status": "stable",
       "description": "Lead body paragraphs, emphasized callouts, subheadings"
     },
@@ -6548,7 +6548,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.body.lg",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 18px / 29.3px",
+      "resolvedValue": "Airdata UI 400 (Regular) 18px / 29.3px",
       "status": "stable",
       "description": "Lead paragraphs and long-form editorial reading"
     },
@@ -6561,7 +6561,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.body.md",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 16px / 24px",
+      "resolvedValue": "Airdata UI 400 (Regular) 16px / 24px",
       "status": "stable",
       "description": "Standard baseline body copy, descriptions, input values"
     },
@@ -6574,7 +6574,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.body.sm",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 14px / 21px",
+      "resolvedValue": "Airdata UI 400 (Regular) 14px / 21px",
       "status": "stable",
       "description": "Dense table cells, secondary descriptions, metadata"
     },
@@ -6587,7 +6587,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.label.lg",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 500 (Medium) 16px / 20px",
+      "resolvedValue": "Airdata UI 500 (Medium) 16px / 20px",
       "status": "stable",
       "description": "Prominent interactive labels, large buttons"
     },
@@ -6600,7 +6600,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.label.md",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 500 (Medium) 14px / 17.5px",
+      "resolvedValue": "Airdata UI 500 (Medium) 14px / 17.5px",
       "status": "stable",
       "description": "Standard form control labels, tabs, table column headers"
     },
@@ -6613,7 +6613,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.label.sm",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 500 (Medium) 12px / 15px",
+      "resolvedValue": "Airdata UI 500 (Medium) 12px / 15px",
       "status": "stable",
       "description": "Compact controls, small badges, auxiliary action tags"
     },
@@ -6626,7 +6626,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.caption",
       "aliasOf": null,
-      "resolvedValue": "Segoe UI 400 (Regular) 12px / 18px",
+      "resolvedValue": "Airdata UI 400 (Regular) 12px / 18px",
       "status": "stable",
       "description": "Captions, helper hints, legal text, timestamps"
     },
@@ -6639,7 +6639,7 @@
       "type": "TEXT_STYLE",
       "sourceToken": "text.code",
       "aliasOf": null,
-      "resolvedValue": "Consolas 400 (Regular) 14px / 21px",
+      "resolvedValue": "Airdata UI 400 (Regular) 14px / 21px",
       "status": "stable",
       "description": "Inline code snippets, tabular technical data, flight hex codes"
     },

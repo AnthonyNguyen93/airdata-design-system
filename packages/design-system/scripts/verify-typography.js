@@ -4,7 +4,7 @@
  * Verifies:
  * 1. DAG integrity and 0 circular references across Primitives -> Theme Roles -> Semantic
  * 2. Theme Typography Contract: semantic typography references theme.typography.family.* roles
- * 3. Segoe UI is corporate first-choice primitive, bound through Theme Role layer
+ * 3. Airdata UI is corporate first-choice primitive, bound through Theme Role layer
  * 4. Typography tokens contain ZERO color references
  * 5. Safe line-height on all semantic text roles (1.25 to 1.625)
  * 6. font.lineHeight.none has been removed from typography primitives
@@ -33,13 +33,13 @@ console.log('====================================================\n');
 
 let pass = true;
 
-// 1. Check Segoe UI primitive definition
+// 1. Check Airdata UI primitive definition
 const sansFamily = primTypography.font?.family?.sans?.$value;
-if (sansFamily && sansFamily.startsWith('"Segoe UI"')) {
-  console.log('✓ Segoe UI is corporate first-choice in font.family.sans:');
+if (sansFamily && sansFamily.startsWith('"Airdata UI"')) {
+  console.log('✓ Airdata UI is corporate first-choice in font.family.sans:');
   console.log('  ' + sansFamily);
 } else {
-  console.error('✗ Segoe UI missing from font.family.sans');
+  console.error('✗ Airdata UI missing from font.family.sans');
   pass = false;
 }
 
@@ -68,8 +68,8 @@ if (semString.includes('{font.family.sans}') || semString.includes('{font.family
 }
 
 // 4. Verify no hardcoded font family names in semantic typography
-if (semString.includes('Segoe UI')) {
-  console.error('✗ Hardcoded "Segoe UI" detected in semantic typography tokens!');
+if (semString.includes('Airdata UI')) {
+  console.error('✗ Hardcoded "Airdata UI" detected in semantic typography tokens!');
   pass = false;
 } else {
   console.log('✓ Zero hardcoded font families in semantic typography.');

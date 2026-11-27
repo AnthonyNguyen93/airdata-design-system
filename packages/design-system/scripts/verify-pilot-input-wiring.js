@@ -68,7 +68,7 @@ async function main(){
   assert.equal(errorForm.findOne(n=>n.name==='Placeholder').characters,'Nhập mã đặt chỗ');
   assert.equal(snapshot(f.baseline),baseline);
   const missing=await prepared();const before=missing.pilot.children.length;
-  missing.api.loadFontAsync=async()=>{throw Error('Missing Segoe UI');};
+  missing.api.loadFontAsync=async()=>{throw Error('Missing Airdata UI');};
   await assert.rejects(()=>wireAirdataPilotInputs(missing.api,{reviewId:missing.result.reviewId,formsId:missing.result.sets.forms,datesId:missing.result.sets.datePicker}),/Missing Segoe/);
   assert.equal(missing.pilot.children.length,before);
   const partial=await prepared();partial.pilot.appendChild(new SetNode('Pilot / Input (wired)'));

@@ -49,9 +49,9 @@ async function composeAirdataScreens(api, spec) {
     const tableMasters = ['populated', 'loading', 'empty'].map(State => variant(table, { State, Density: 'comfortable', Selection: 'none' }));
     const styles = await api.getLocalTextStylesAsync(), variables = await api.variables.getLocalVariablesAsync();
     const style = (name) => {
-        const found = styles.find(s => s.name === name && s.fontName.family === 'Segoe UI');
+        const found = styles.find(s => s.name === name && s.fontName.family === 'Airdata UI');
         if (!found)
-            throw Error('Missing Airdata Segoe UI text style: ' + name);
+            throw Error('Missing Airdata Airdata UI text style: ' + name);
         return found;
     };
     const heading = style('Typography / Heading / Lg'), body = style('Typography / Body / Sm');
@@ -646,7 +646,7 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
                 if (!n.textStyleId || n.textStyleId === api.mixed)
                     add('text-style', n, 'Missing/mixed Airdata text style');
                 for (const seg of n.getStyledTextSegments(['fontName']))
-                    if (seg.fontName.family !== 'Segoe UI')
+                    if (seg.fontName.family !== 'Airdata UI')
                         add('font', n, seg.fontName.family);
                 if (n.hasMissingFont)
                     add('font', n, 'Missing installed font');
@@ -711,7 +711,7 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
         add('preservation', roots[0], 'Reused screen snapshot changed');
     return { scope: 'screen geometry, clipping, text, linkage, disposable resize, PNG exports; not full library QA',
         executed: true, passed: issues.length === 0, issues, screenshots, resizeProbes,
-        protectedUnchanged, reusedUnchanged, visualReview: 'pending-human-or-capable-agent-inspection-of-exported-PNGs' };
+        protectedUnchanged, reusedUnchanged, visualReview: 'pending-visual-review-of-exported-pngs' };
 }
 /* Append this action to the hosted builder without replacing its existing actions. */
 function installAirdataScreenAction(api, spec) {

@@ -50,7 +50,7 @@
    -------------------------------------------------- */
 
 .ds-spinner__label {
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", -apple-system, sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", -apple-system, sans-serif);
   font-size: var(--ds-component-spinner-label-font-size, 0.875rem);
   font-weight: var(--ds-component-spinner-label-font-weight, 400);
   color: var(--ds-component-spinner-color-label, var(--ds-color-text-secondary));

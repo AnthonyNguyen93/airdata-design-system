@@ -5,7 +5,7 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  font-family: var(--ds-font-family-sans, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif);
+  font-family: var(--ds-font-family-sans, 'Airdata UI', -apple-system, BlinkMacSystemFont, sans-serif);
   box-sizing: border-box;
 }
 

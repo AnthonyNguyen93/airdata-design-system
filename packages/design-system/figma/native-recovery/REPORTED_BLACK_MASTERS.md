@@ -1,7 +1,7 @@
 # Native rendering defect — confirmed, not fixed
 
 Target: MMpjP9AnveDuv43uqRxMsQ, Expansion page 4085:9840.
-Reported by user after Codex screen-composition handoff cc85eac6686016b2a064b38e005b14979317a004 on codex/v1-screen-composition.
+Observed after screen composition at commit `cc85eac6686016b2a064b38e005b14979317a004`.
 
 Confirmed read-only samples:
 - Card set 4085:10005, component 4085:9911: fills[0].color is RGB(0,0,0) while its bound alias is VariableID:1:251.
@@ -19,7 +19,7 @@ Acceptance:
 1. Report before/after fill/stroke mismatch counts using each variable's resolveForConsumer on its actual owning node.
 2. Preserve alias IDs, paint opacity, node opacity, text values, main-component IDs, instance overrides and mode settings.
 3. Audit both masters and instances, including standalone native exports. Catalog-only preview QA is insufficient.
-4. Load exact fonts in the native execution session before touching Text nodes. Cloud MCP currently cannot load Segoe UI Regular; do not substitute Inter.
+4. Load exact fonts in the native execution session before touching Text nodes. At the time of the check, Segoe UI Regular was unavailable. Verify the required family before making text changes.
 5. Preserve baseline Page 1 (20 sets / 198 variants), token values, archive and all unmanaged content.
 6. Add source regression coverage, idempotent audit/repair, native visual evidence, and a measurable master-layout overlap check.
 

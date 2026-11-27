@@ -1,64 +1,31 @@
-# Airdata Design System — Final Handoff & Governance
+# Tài liệu bàn giao chung · Airdata Design System
 
-Welcome to the authoritative handoff documentation for the **Airdata Design System** (`@airdata/design-system`). This directory contains the complete source-grounded specification, architectural blueprints, onboarding guides, component catalogs, governance policies, and troubleshooting manuals for both engineering and product design teams.
+Airdata Design System cung cấp design tokens, thành phần giao diện và biểu tượng dùng chung cho các sản phẩm Airdata. Bản `@airdata/design-system@0.1.0` là bản dùng thử nội bộ, tương ứng với ứng viên phát hành `v0.1.0-rc.1`.
 
----
+## Tài liệu theo vai trò
 
-## 1. Executive Summary & Mission
+| Vai trò | Nội dung |
+| --- | --- |
+| DEV | Cài gói React, nạp CSS và webfont, tra component và kiểm tra tích hợp. [Tài liệu DEV](developer-onboarding.md) |
+| BA | Đặc tả luồng nghiệp vụ, trạng thái, nhãn và tiêu chí chấp nhận. [Tài liệu BA](ba-onboarding.md) |
+| Designer | Dùng component, biến thể, token và text style để thiết kế màn hình. [Tài liệu Designer](designer-onboarding.md) |
 
-The Airdata Design System is a production-grade, multi-product design system engineered specifically for high-consequence aviation telemetry, operations, and flight analytics platforms. Built token-first from day one, it establishes strict visual consistency, predictable density contracts, deterministic Figma synchronization, and enterprise accessibility standards across all Airdata web applications.
+## Hạng mục bàn giao
 
-- **Package Name:** `@airdata/design-system`
-- **Current Version:** `0.1.0`
-- **Release Status:** `Candidate` (`v0.1.0-rc.1` — pre-release packaging complete; publishing pending formal authorization)
-- **Authoritative Source of Truth:** **Code + Tokens** (`src/tokens/`). Figma design assets are downstream consumer mappings.
-- **Theme Baseline:** **Light mode is the current approved production baseline.** Dark mode remains provisional.
-- **Figma Status:** Foundation and component synchronization layers are locked in local JSON manifests; live corporate Team Library publication is **NOT PERFORMED**.
-- **Package Distribution:** Private CommonJS package distributed via local audited tarball.
+| Hạng mục | Phạm vi và tài liệu |
+| --- | --- |
+| Thư viện Figma | Thành phần, biến thể, biểu tượng và màn hình minh họa. [Catalog](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4085-11742) · [Màn hình minh họa](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4131-6706) |
+| Airdata UI | 17 text style trong file Figma. Gói font gồm 14 tệp TTF cho thiết kế và hai tệp WOFF2 cho web. [Trang Airdata UI](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695) |
+| Gói React | Gói `airdata-design-system-0.1.0.tgz` dành cho React 18.3.x, có stylesheet và 27 icon đặt tên. Bản xuất TypeScript là nguồn tra tên component và props. [Danh sách export](../packages/design-system/src/components/index.ts) · [Release manifest và SHA-256](../packages/design-system/release/release-manifest.json) |
+| Biểu tượng và logo | Danh mục Figma có 200 biểu tượng nghiệp vụ. Trang logo có 10 nền tảng với ba biến thể mỗi nền tảng. Designer cung cấp SVG của biến thể đã chốt khi ứng dụng cần asset ngoài danh sách export React. [Biểu tượng](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4268-1449) · [Logo mạng xã hội](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4313-776) |
 
----
+## Phân phối và áp dụng
 
-## 2. Documentation Sitemap
+- Engineering cung cấp gói `.tgz` nội bộ và mã SHA-256. Mỗi dự án ghi lại phiên bản gói đang dùng để Dev và CI cài cùng một bản.
+- Chủ thư viện Figma xác nhận quyền truy cập, font và phiên bản publish bằng tài khoản người nhận trước khi dùng Assets trong file dự án.
+- Chế độ sáng là chuẩn áp dụng hiện tại. Chế độ tối đang ở giai đoạn thử nghiệm. Phạm vi kiểm tra trình duyệt và trợ năng được ghi trong [ma trận tương thích](../packages/design-system/release/compatibility.json).
+- Việc áp dụng trên mỗi sản phẩm được xác nhận bằng frame thiết kế, bản chạy và kết quả kiểm thử luồng thực tế. [Checklist kiểm tra](../docs/verification-checklist.md)
 
-Every document in this suite is strictly derived from the locked codebase, production token schemas, and verified Figma mapping metadata:
+## Tham chiếu kỹ thuật
 
-| Document | Target Audience | Primary Focus |
-|---|---|---|
-| **[Airdata v1 Delivery & Handoff](../HANDOFF_V1.md)** | All Teams | Authoritative v1 delivery document with live Figma bridge reconciliation (63 physical sets, 545 variants, 42 functional families), native verified scope, and workflow starter guide. |
-| **[Architecture Blueprint](architecture.md)** | Architects & Leads | 5-tier token hierarchy, component architecture, CommonJS distribution, and core technical decisions. |
-| **[Developer Onboarding](developer-onboarding.md)** | Software Engineers | Local tarball install workflow, canonical CSS import, Next.js 14 App Router integration, real compiled API code samples, and SSR rules. |
-| **[Designer Onboarding](designer-onboarding.md)** | Product Designers | 3 locked Figma variable collections (Primitives: 165, Theme: 12, Semantic: 160 across 2 modes), 13 text styles (Segoe UI), 4 effect styles, brand color `#16610E`, variant safety limits, and unverified library publishing checklist. |
-| **[Component Catalog](component-catalog.md)** | All Teams | Complete API reference for all 23 component families and 27 source-derived icons, plus Figma Component Catalog (42 functional families, 63 physical sets, 545 variants) and usage guidelines. |
-| **[Governance & Versioning](governance.md)** | Engineering & Design Leads | 8-stage change lifecycle, ownership matrix, semantic versioning policy, drift prevention, and branch strategy. |
-| **[Troubleshooting Guide](troubleshooting.md)** | Developers & Integrators | Diagnostic recipes for missing styles, Next.js client boundaries, TypeScript module resolution, density errors, and theme switching. |
-| **[Handoff Checklist](handoff-checklist.md)** | QA & Product Owners | Cross-functional verification matrix for engineering, design, accessibility, and release execution. |
-| **[Glossary](glossary.md)** | All Teams | Canonical definitions of design system terms, token tiers, density contracts, and aviation iconography concepts. |
-
----
-
-## 3. Core Guardrails & Inviolable Principles
-
-1. **Source of Truth Priority**: Code and tokens are primary. Figma variables and component sets are generated from code contracts, never vice versa.
-2. **Single Stylesheet Entrypoint**: The entire design system stylesheet is emitted at package-root `styles.css` and imported canonically as `@airdata/design-system/styles.css`.
-3. **Table & DataTable Density**: Only `compact` and `comfortable` density options are permitted. Convenient terms such as `normal` or `relaxed` are strictly rejected by TypeScript and the runtime verifier.
-4. **Controlled Variant Explosion**: Figma component sets enforce a hard ceiling of <= 165 variants. Complex components (`DataTable`, `Dialog`) utilize structural composition rather than exponential Cartesian variant matrices.
-5. **Icon Integrity**: 27 icons authored on a 24×24 grid with 2px stroke. Accent layering (`accent={true}`) is strictly restricted to the 6 Signature Aviation icons. The 3 DataTable sort target icons are `SortNeutralIcon`, `SortAscendingIcon`, and `SortDescendingIcon`.
-6. **No Unsubstantiated Certification**: The system is designed for modern evergreen browsers and targeted for WCAG 2.1 AA accessibility; broad global browser or WCAG certifications are explicitly disclaimed unless verified by dedicated test suites.
-7. **Release Manifest Linkage**: For immutable build hashes, file counts, and consumer audit signatures, refer directly to `packages/design-system/release/release-manifest.json` and `packages/design-system/release/compatibility.json`.
-
----
-
-## 4. Verification & QA Automation
-
-The integrity of this handoff suite is continuously enforced by automated local audit scripts:
-
-```bash
-# Verify handoff documentation existence, links, and API accuracy
-node packages/design-system/scripts/verify-handoff.js
-
-# Verify release readiness, manifest synchronization, and tarball hygiene
-node packages/design-system/scripts/verify-release-readiness.js
-
-# Run full 26-command sequential test and audit pipeline
-npm test --prefix packages/design-system
-```
+[Kiến trúc](../docs/architecture.md) · [Catalog component](../docs/component-catalog.md) · [Đối chiếu Figma và React](../CODE_PARITY_V1.md) · [Quy trình thay đổi](../docs/governance.md) · [Xử lý sự cố](../docs/troubleshooting.md) · [Thuật ngữ](../docs/glossary.md)

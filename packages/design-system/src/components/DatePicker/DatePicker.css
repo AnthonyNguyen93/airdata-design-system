@@ -31,7 +31,7 @@
   border-color: var(--ds-component-input-border-color-default, #CBD5E1);
   background-color: var(--ds-component-input-background-default, #FFFFFF);
   color: var(--ds-component-input-text-color-default, #0F172A);
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif);
   outline: none;
   cursor: pointer;
   user-select: none;
@@ -170,7 +170,7 @@
   border: 1px solid var(--ds-color-border-subtle, #E2E8F0);
   border-radius: var(--ds-radius-md, 8px);
   box-shadow: var(--ds-elevation-2, 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1));
-  font-family: var(--ds-theme-typography-family-sans, "Segoe UI", sans-serif);
+  font-family: var(--ds-theme-typography-family-sans, "Airdata UI", sans-serif);
   animation: ds-datepicker-fade-in 120ms ease-out;
 }
 

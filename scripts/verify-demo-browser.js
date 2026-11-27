@@ -23,7 +23,7 @@ fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
 async function generateSideBySide(client, figmaFilename, reactFilename, outputPath, title, width, height) {
   const headerHeight = 44;
   const html = `
-    <div style="display: flex; flex-direction: column; width: ${width * 2}px; height: ${height + headerHeight}px; margin: 0; padding: 0; background: #0F172A; font-family: 'Segoe UI', sans-serif;">
+    <div style="display: flex; flex-direction: column; width: ${width * 2}px; height: ${height + headerHeight}px; margin: 0; padding: 0; background: #0F172A; font-family: 'Airdata UI', sans-serif;">
       <div style="display: flex; flex-direction: row; height: ${headerHeight}px; align-items: center; border-bottom: 2px solid #334155; box-sizing: border-box;">
         <div style="width: ${width}px; padding: 0 24px; font-size: 14px; font-weight: 700; color: #38BDF8; box-sizing: border-box; display: flex; align-items: center; gap: 8px;">
           <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #38BDF8;"></span>

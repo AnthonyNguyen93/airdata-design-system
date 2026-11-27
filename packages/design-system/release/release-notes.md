@@ -125,8 +125,8 @@ To set explicit expectations across engineering and design teams, the following 
 
 | Approval Gate | Status | Evaluator / Evidence |
 |---|---|---|
-| **Technical & Tests** | **PASS** | 25 sequential verification commands passed cleanly |
+| **Technical & Tests** | **PASS** | 26 build and verification commands passed |
 | **SSR & Next.js 14** | **PASS** | Clean Next.js 14.2.15 App Router production build succeeded |
-| **Figma Sync & Drift** | **PASS** | 175 component assertions & 18 foundation assertions passed |
-| **Package Hygiene** | **PASS** | `npm pack` audited (611 files, zero source/qa leaks) |
+| **Figma Sync & Drift** | **PASS** | 175 component assertions and 112 foundation assertions passed |
+| **Package Hygiene** | **PASS** | `npm pack` audited 899 entries, including the Airdata UI webfonts and license |
 | **Publishing Approval** | **PENDING** | Awaiting stakeholder review and registry access sign-off |

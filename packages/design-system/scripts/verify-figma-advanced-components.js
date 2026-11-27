@@ -300,15 +300,15 @@ class MockEffectStyle extends MockPluginDataStore {
 }
 
 const DEFAULT_WINDOWS_AVAILABLE_FONTS = [
-  { fontName: { family: 'Segoe UI', style: 'Regular' } },
-  { fontName: { family: 'Segoe UI', style: 'Italic' } },
-  { fontName: { family: 'Segoe UI', style: 'Semilight' } },
-  { fontName: { family: 'Segoe UI', style: 'Semibold' } },
-  { fontName: { family: 'Segoe UI', style: 'Bold' } },
-  { fontName: { family: 'Segoe UI', style: 'Black' } },
-  { fontName: { family: 'Consolas', style: 'Regular' } },
-  { fontName: { family: 'Consolas', style: 'Bold' } },
-  { fontName: { family: 'Consolas', style: 'Italic' } },
+  { fontName: { family: 'Airdata UI', style: 'Regular' } },
+  { fontName: { family: 'Airdata UI', style: 'Italic' } },
+  { fontName: { family: 'Airdata UI', style: 'Semilight' } },
+  { fontName: { family: 'Airdata UI', style: 'SemiBold' } },
+  { fontName: { family: 'Airdata UI', style: 'Bold' } },
+  { fontName: { family: 'Airdata UI', style: 'Black' } },
+  { fontName: { family: 'Airdata UI', style: 'Regular' } },
+  { fontName: { family: 'Airdata UI', style: 'Bold' } },
+  { fontName: { family: 'Airdata UI', style: 'Italic' } },
   { fontName: { family: 'Inter', style: 'Regular' } }
 ];
 

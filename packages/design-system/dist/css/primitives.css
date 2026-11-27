@@ -139,8 +139,8 @@
   --ds-primitive-space-64: 4rem; /* 64px - Page layout block spacing, empty state padding */
   --ds-primitive-space-80: 5rem; /* 80px - Major page layout separation, generous marketing section spacing */
   --ds-primitive-space-96: 6rem; /* 96px - Maximum page layout breathing room, expansive section padding */
-  --ds-primitive-font-family-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif; /* Default and corporate font family for Airdata products, starting with Segoe UI system font */
-  --ds-primitive-font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; /* Monospace font stack for code, tabular numeric data, and technical metrics */
+  --ds-primitive-font-family-sans: "Airdata UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif; /* Default and corporate font family for Airdata products, served with the package */
+  --ds-primitive-font-family-mono: "Airdata UI", ui-monospace, monospace; /* Technical text uses the product typeface. The mono token name remains available for existing consumers. */
   --ds-primitive-font-weight-regular: 400; /* Standard weight for body text, descriptions, and code */
   --ds-primitive-font-weight-medium: 500; /* Interactive labels, form field labels, table headers */
   --ds-primitive-font-weight-semibold: 600; /* Section titles, card headers, modal titles */
