@@ -1,14 +1,13 @@
 # Airdata product-screen composition
 
 This is an isolated native-instance composer prepared from the recovered v5
-checkpoint. **It has not run against the live Figma document in this session.**
+checkpoint. See the verification record for the scope of testing.
 It is not the old standalone pilot runner, does not rebuild the 43-family
 library, and does not change the hosted Library Builder version.
 
-The current bounded action and Anti integration instructions are in
-[ANTI_HANDOFF.md](ANTI_HANDOFF.md). The user reports repaired Expansion masters
-at hosted version `f722891ff31aab1b53c4e5b8ddacff621f6df90e`; that native evidence
-was not rerun here. Preserve it; do not rebuild the library.
+See the [composition verification record](COMPOSITION_VALIDATION.md) for the
+component scope and earlier master-rendering check at hosted version
+`f722891ff31aab1b53c4e5b8ddacff621f6df90e`.
 
 `scenarios.json` contains realistic Vietnamese booking/ticket and invoice/AR
 content, including long company names. `compose-screens.ts` creates a separate

@@ -711,7 +711,7 @@ async function auditAirdataScreens(api, roots, protectedUnchanged, reusedUnchang
         add('preservation', roots[0], 'Reused screen snapshot changed');
     return { scope: 'screen geometry, clipping, text, linkage, disposable resize, PNG exports; not full library QA',
         executed: true, passed: issues.length === 0, issues, screenshots, resizeProbes,
-        protectedUnchanged, reusedUnchanged, visualReview: 'pending-human-or-capable-agent-inspection-of-exported-PNGs' };
+        protectedUnchanged, reusedUnchanged, visualReview: 'pending-visual-review-of-exported-pngs' };
 }
 /* Append this action to the hosted builder without replacing its existing actions. */
 function installAirdataScreenAction(api, spec) {

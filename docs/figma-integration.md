@@ -1,19 +1,19 @@
-# Airdata Integration Handoff — Master Recovery & Screen Composition
+# Airdata Figma Integration — Master Recovery & Screen Composition
 
 - **Integration branch:** `integrate/screens-and-master-recovery`
-- **Source branches merged:**
-  - Anti generator recovery: `origin/anti/master-rendering-recovery` (`9f6b0298c30c4bce0b3a30098bacd398539377a2`)
-  - Codex screen composer: `origin/codex/v1-screen-composition` (`453fbc87ea85be3281e0bbb0d1089fd8de738eb4`)
+- **Integrated source commits**
+  - Master rendering recovery (`9f6b0298c30c4bce0b3a30098bacd398539377a2`)
+  - Screen composition (`453fbc87ea85be3281e0bbb0d1089fd8de738eb4`)
 - **Target document:** `MMpjP9AnveDuv43uqRxMsQ` (page `4085:9840` for Expansion, new page `Airdata / Product Screens` for compositions)
 
 ## Integrated Deliverables
 
-1. **Durable Generator Paint & Layout Recovery (Anti ownership):**
+1. **Generator Paint & Layout Recovery:**
    - Materialized resolved consumer RGB in `setBoundVariableForPaint` calls via `boundColorPaint(v, consumer)`, eliminating `{r:0,g:0,b:0}` fallback while retaining variable alias bindings across Light/Dark modes.
    - Master sets layout: added automatic 2-column non-overlapping repacking (`160px` gutter) in `finish-v5.ts` after variant growth.
    - Preserved `native-recovery` adapter in `packages/design-system/figma/native-recovery`.
 
-2. **Native Screen Composer & Postflight (Codex ownership):**
+2. **Native Screen Composer & Postflight:**
    - Composes Booking/Ticket and Invoice/AR screens at 1440px and 1024px using existing component instances (`Button 1:548`, `Input 4075:2462`, `Table 4045:2249`, `DatePicker 4103:5307`).
    - Read-only preflight and native postflight (bounds, clipping, responsive widths, column widths, disposable resize clones 1440↔1024, 1x PNG export).
 

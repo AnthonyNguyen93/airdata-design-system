@@ -317,7 +317,7 @@
         <span class="badge badge-neutral">Phase 05B</span>
         <span class="badge badge-candidate">v0.1.0-rc.1 Candidate</span>
         <span class="badge badge-pending">Unpublished — Internal Release Candidate</span>
-        <span class="badge badge-neutral">171/171 Handoff Checks PASS</span>
+        <span class="badge badge-neutral">Handoff Verification</span>
       </div>
       <h1 class="title">Final Handoff &amp; Governance Specification</h1>
       <p class="subtitle">
@@ -333,10 +333,10 @@
       <div class="metric-card accent-border">
         <div class="metric-header">
           <span class="metric-title">Documentation Suite</span>
-          <span class="badge badge-brand">9 Guides</span>
+          <span class="badge badge-brand">4 Documents</span>
         </div>
-        <div class="metric-value">9 / 9</div>
-        <p class="metric-desc">Complete set of markdown guides in <code class="inline-code">handoff/</code> covering architecture, onboarding, catalog, governance &amp; checklists.</p>
+        <div class="metric-value">4 / 4</div>
+        <p class="metric-desc">Four recipient documents in <code class="inline-code">handoff/</code> for the common release, DEV, BA and Designer.</p>
       </div>
 
       <div class="metric-card">
@@ -344,8 +344,8 @@
           <span class="metric-title">Component &amp; Icon Fidelity</span>
           <span class="badge badge-brand">100% Verified</span>
         </div>
-        <div class="metric-value">23 / 27</div>
-        <p class="metric-desc">23 public component families and 27 seed icons derived strictly from TypeScript source exports with zero invented names.</p>
+        <div class="metric-value">42 / 27</div>
+        <p class="metric-desc">42 functional component families and 27 named React icons.</p>
       </div>
 
       <div class="metric-card">
@@ -388,57 +388,27 @@
           <tbody>
             <tr>
               <td><strong><a href="../handoff/README.md" style="color: #16610E; text-decoration: none;">README.md</a></strong></td>
-              <td>All Stakeholders</td>
-              <td>Design system entry point, repository topology, quick reference, candidate safeguards, and support channels.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="../handoff/architecture.md" style="color: #16610E; text-decoration: none;">architecture.md</a></strong></td>
-              <td>Engineers &amp; Architects</td>
-              <td>4-tier token cascade, CSS architecture (zero hardcoded hex), component composition, SSR hydration boundaries.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
+              <td>All teams</td>
+              <td>Release scope, links, distribution and adoption checks.</td>
+              <td><span class="badge badge-brand">Available</span></td>
             </tr>
             <tr>
               <td><strong><a href="../handoff/developer-onboarding.md" style="color: #16610E; text-decoration: none;">developer-onboarding.md</a></strong></td>
-              <td>Frontend Developers</td>
-              <td>Verified local tarball workflow, package exports, real TypeScript API examples, Next.js 14 App Router integration.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
+              <td>DEV</td>
+              <td>Tarball installation, CSS, TypeScript and runtime verification.</td>
+              <td><span class="badge badge-brand">Available</span></td>
+            </tr>
+            <tr>
+              <td><strong><a href="../handoff/ba-onboarding.md" style="color: #16610E; text-decoration: none;">ba-onboarding.md</a></strong></td>
+              <td>BA</td>
+              <td>Workflow requirements, states and acceptance criteria.</td>
+              <td><span class="badge badge-brand">Available</span></td>
             </tr>
             <tr>
               <td><strong><a href="../handoff/designer-onboarding.md" style="color: #16610E; text-decoration: none;">designer-onboarding.md</a></strong></td>
-              <td>UI/UX Designers</td>
-              <td>Locked 04A Variables/Styles, 04B mappings, Segoe UI typography, brand #16610E, variant limits (&le; 165), Figma publish status.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="../handoff/component-catalog.md" style="color: #16610E; text-decoration: none;">component-catalog.md</a></strong></td>
-              <td>Designers &amp; Developers</td>
-              <td>Comprehensive inventory of 23 component families and 27 icons with source props, Figma mapping parity, and density bounds.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="../handoff/governance.md" style="color: #16610E; text-decoration: none;">governance.md</a></strong></td>
-              <td>System Leads &amp; Leads</td>
-              <td>8-stage change lifecycle, ownership matrix, breaking change deprecation, semantic versioning, and branch protections.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="../handoff/troubleshooting.md" style="color: #16610E; text-decoration: none;">troubleshooting.md</a></strong></td>
-              <td>Consumers</td>
-              <td>Common build errors, SSR hydration mismatches, CSS variable cascades, peer dependency conflicts, Next.js transpile rules.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="../handoff/handoff-checklist.md" style="color: #16610E; text-decoration: none;">handoff-checklist.md</a></strong></td>
-              <td>QA &amp; Release Leads</td>
-              <td>Pre-release and post-release sign-off gates, audit verification counts, candidate status, unverified Figma import checklist.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong><a href="../handoff/glossary.md" style="color: #16610E; text-decoration: none;">glossary.md</a></strong></td>
-              <td>Cross-Functional Team</td>
-              <td>Standardized terminology across Design Tokens, Component Properties, Density models, Packaging, and Governance.</td>
-              <td><span class="badge badge-brand">Verified</span></td>
+              <td>Designer</td>
+              <td>Figma components, Airdata UI, tokens and library access.</td>
+              <td><span class="badge badge-brand">Available</span></td>
             </tr>
           </tbody>
         </table>
@@ -500,7 +470,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <td><code class="inline-code">@airdata/design-system</code></td>
               <td><code class="inline-code">./dist/index.d.ts</code></td>
               <td><code class="inline-code">./dist/index.js</code></td>
-              <td>Main barrel exporting all 23 component families and 27 icons</td>
+              <td>Main barrel covering 42 functional families and 27 named icons</td>
             </tr>
             <tr>
               <td><code class="inline-code">@airdata/design-system/styles.css</code></td>
@@ -548,7 +518,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div style="font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Foundations (Phase 04A)</div>
             <div style="font-size: 1rem; font-weight: 700; color: #0F172A; margin: 0.25rem 0 0.5rem 0;">Locked Fingerprint</div>
             <p style="font-size: 0.75rem; color: #475569; margin: 0;">
-              3 Collections (165 Primitives, 12 Theme, 160 Semantic across 2 modes = 337 unique variables), 13 Text Styles (Segoe UI), 4 Effect Styles (514 manifest items total).
+              3 Collections (165 Primitives, 12 Theme, 160 Semantic across 2 modes = 337 unique variables), 13 baseline text styles (Airdata UI), 4 Effect Styles (514 manifest items total).
             </p>
           </div>
 
@@ -631,7 +601,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <h2 class="section-title">
           <span>🛡️</span> QA Audit &amp; Safeguards Dashboard
         </h2>
-        <span class="badge badge-brand">171 / 171 Checks PASSED</span>
+        <span class="badge badge-brand">Handoff Verification Checks</span>
       </div>
       <div class="section-body">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
@@ -639,7 +609,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span class="check-icon-pass">✓</span>
             <div>
               <strong>Documentation Existence &amp; Link Integrity</strong>
-              <div style="font-size: 0.75rem; color: #64748B;">All 9 handoff documents present in canonical root handoff/ (duplicate package directory removed). Internal markdown links resolve with 0 broken references.</div>
+              <div style="font-size: 0.75rem; color: #64748B;">The handoff directory contains four recipient documents. Technical references are maintained in docs/.</div>
             </div>
           </div>
 

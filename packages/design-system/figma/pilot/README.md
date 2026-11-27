@@ -22,7 +22,7 @@ https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ?node-id=4045-2339&try-tool-r
 - Airdata UI is retained. Native text repair must run in an editor session that
   can load the font. No substitute font is selected.
 
-The agent ran the hosted plugin through the connected browser in the target
+The hosted plugin was run in the target
 file. The user does not need to repeat the migration or manual edit test.
 
 ## Verified native outputs

@@ -2,7 +2,7 @@
 
 This document specifies the technical architecture of the Airdata Design System (`@airdata/design-system`). It details the token cascading model, component layer structure, package distribution strategy, and fundamental architectural guardrails.
 
-For practical setup instructions, refer to [Developer Onboarding](developer-onboarding.md) or [Designer Onboarding](designer-onboarding.md).
+For practical setup instructions, refer to [Developer Onboarding](../handoff/developer-onboarding.md) or [Designer Onboarding](../handoff/designer-onboarding.md).
 
 ---
 

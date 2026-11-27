@@ -136,5 +136,5 @@ async function auditAirdataScreens(api: PluginAPI, roots: FrameNode[], protected
   if (!reusedUnchanged && roots[0]) add('preservation',roots[0],'Reused screen snapshot changed');
   return { scope:'screen geometry, clipping, text, linkage, disposable resize, PNG exports; not full library QA',
     executed:true, passed:issues.length===0, issues, screenshots, resizeProbes,
-    protectedUnchanged,reusedUnchanged,visualReview:'pending-human-or-capable-agent-inspection-of-exported-PNGs' };
+    protectedUnchanged,reusedUnchanged,visualReview:'pending-visual-review-of-exported-pngs' };
 }

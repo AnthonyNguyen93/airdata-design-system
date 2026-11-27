@@ -176,4 +176,4 @@ Ensure mission-critical aviation cockpits operate with the approved light mode b
 <html data-theme="airdata" data-color-scheme="light">
 ```
 
-For further assistance, consult the [Developer Onboarding Guide](developer-onboarding.md) or submit a proposal via the [Governance Process](governance.md).
+For further assistance, consult the [Developer Onboarding Guide](../handoff/developer-onboarding.md) or submit a proposal via the [Governance Process](governance.md).

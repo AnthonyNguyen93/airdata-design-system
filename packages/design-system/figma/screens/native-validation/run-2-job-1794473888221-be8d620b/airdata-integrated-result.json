@@ -69,7 +69,7 @@
     ],
     "protectedUnchanged": true,
     "reusedUnchanged": true,
-    "visualReview": "pending-human-or-capable-agent-inspection-of-exported-PNGs"
+    "visualReview": "pending-visual-review-of-exported-pngs"
   },
   "evidence": "Execution context must be recorded: host mocks are not native proof; inspect exported PNGs in a real Figma run",
   "productionParity": false,

@@ -1,4 +1,4 @@
-# Airdata Design System — Designer Onboarding Guide
+# Tài liệu bàn giao Designer · Airdata Design System
 
 This guide establishes the operating model, token bindings, component sets, and Figma synchronization protocols for product designers working on the Airdata Design System.
 
@@ -133,4 +133,4 @@ The React seed icons are authored on a 24×24 pixel-perfect grid with a 2px stro
 - [ ] **Step 10**: Conduct side-by-side visual audit against `qa/figma-components-preview.html`.
 - [ ] **Step 11**: Publish to Airdata Team Library with version label `v0.1.0-rc.1`.
 
-For full token definitions, consult the [Architecture Blueprint](architecture.md).
+For full token definitions, consult the [Architecture Blueprint](../docs/architecture.md).

@@ -3,7 +3,7 @@
  *
  * Verifies:
  * 1. Single authoritative documentation source (root handoff/ exists, packages/design-system/handoff absent)
- * 2. Complete 9 handoff documents inventory & internal relative markdown link integrity
+ * 2. Four handoff documents, technical references, and relative Markdown link integrity
  * 3. Exact Phase 04A foundation counts from source manifest (165 primitives, 12 theme, 160 semantic, 2 modes, 13 text styles, 4 effects = 514 items)
  * 4. Complete 23 component families fidelity against production source
  * 5. Complete 27 seed icons fidelity against production exports (including 3 sort targets)
@@ -25,6 +25,7 @@ const { execSync } = require('child_process');
 const PKG_DIR = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(PKG_DIR, '..', '..');
 const CANONICAL_HANDOFF_DIR = path.join(REPO_ROOT, 'handoff');
+const REFERENCE_DIR = path.join(REPO_ROOT, 'docs');
 const DEPRECATED_PKG_HANDOFF_DIR = path.join(PKG_DIR, 'handoff');
 
 const PKG_PATH = path.join(PKG_DIR, 'package.json');
@@ -56,28 +57,23 @@ console.log('1. Auditing Documentation Ownership & Single Authoritative Source:'
 assert(fs.existsSync(CANONICAL_HANDOFF_DIR), `Canonical documentation exists at repo root: handoff/`);
 assert(!fs.existsSync(DEPRECATED_PKG_HANDOFF_DIR), `Deprecated duplicate directory absent: packages/design-system/handoff/`);
 
+const handoffDocs = ['README.md', 'ba-onboarding.md', 'designer-onboarding.md', 'developer-onboarding.md'];
+const referenceDocs = ['architecture.md', 'component-catalog.md', 'glossary.md', 'governance.md', 'troubleshooting.md', 'verification-checklist.md'];
 const expectedDocs = [
-  'README.md',
-  'architecture.md',
-  'developer-onboarding.md',
-  'designer-onboarding.md',
-  'component-catalog.md',
-  'governance.md',
-  'troubleshooting.md',
-  'handoff-checklist.md',
-  'glossary.md',
+  ...handoffDocs.map(file => path.join(CANONICAL_HANDOFF_DIR, file)),
+  ...referenceDocs.map(file => path.join(REFERENCE_DIR, file)),
 ];
+const actualHandoffDocs = fs.readdirSync(CANONICAL_HANDOFF_DIR).filter(file => file.endsWith('.md')).sort();
+assert(JSON.stringify(actualHandoffDocs) === JSON.stringify([...handoffDocs].sort()), 'Handoff has exactly the common, BA, DEV, and Designer documents');
 
-for (const doc of expectedDocs) {
-  const docPath = path.join(CANONICAL_HANDOFF_DIR, doc);
-  assert(fs.existsSync(docPath), `Document exists: handoff/${doc}`);
+for (const docPath of expectedDocs) {
+  assert(fs.existsSync(docPath), `Document exists: ${path.relative(REPO_ROOT, docPath)}`);
 }
 
 // 2. Audit Markdown Link Integrity
 console.log('\n2. Auditing Relative Markdown Link Integrity:');
 let linkErrors = 0;
-for (const doc of expectedDocs) {
-  const docPath = path.join(CANONICAL_HANDOFF_DIR, doc);
+for (const docPath of expectedDocs) {
   const content = fs.readFileSync(docPath, 'utf8');
   const linkMatches = [...content.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
   for (const match of linkMatches) {
@@ -92,9 +88,9 @@ for (const doc of expectedDocs) {
     }
     const cleanTarget = rawTarget.split('#')[0];
     if (cleanTarget) {
-      const resolvedPath = path.resolve(CANONICAL_HANDOFF_DIR, cleanTarget);
+      const resolvedPath = path.resolve(path.dirname(docPath), cleanTarget);
       if (!fs.existsSync(resolvedPath)) {
-        console.error(`  ✗ Dead link in ${doc}: "${rawTarget}" -> "${resolvedPath}" does not exist`);
+        console.error(`  ✗ Dead link in ${path.relative(REPO_ROOT, docPath)}: "${rawTarget}" -> "${resolvedPath}" does not exist`);
         linkErrors++;
       }
     }
@@ -130,7 +126,7 @@ assert(manifest.summary.totalItems === 514, 'Manifest totalItems is exactly 514'
 
 // Verify counts documented accurately in designer-onboarding.md and architecture.md
 const designerOnboardingContent = fs.readFileSync(path.join(CANONICAL_HANDOFF_DIR, 'designer-onboarding.md'), 'utf8');
-const archContent = fs.readFileSync(path.join(CANONICAL_HANDOFF_DIR, 'architecture.md'), 'utf8');
+const archContent = fs.readFileSync(path.join(REFERENCE_DIR, 'architecture.md'), 'utf8');
 
 assert(designerOnboardingContent.includes('165 unique variables'), 'Designer onboarding documents 165 primitive variables');
 assert(designerOnboardingContent.includes('12 unique variables'), 'Designer onboarding documents 12 theme variables');
@@ -146,7 +142,7 @@ assert(archContent.includes('514 items'), 'Architecture blueprint documents 514 
 
 // 4. Audit 23 Component Families Fidelity
 console.log('\n4. Auditing Component Families Fidelity:');
-const catalogContent = fs.readFileSync(path.join(CANONICAL_HANDOFF_DIR, 'component-catalog.md'), 'utf8');
+const catalogContent = fs.readFileSync(path.join(REFERENCE_DIR, 'component-catalog.md'), 'utf8');
 const expectedComponents = [
   'Button', 'IconButton', 'Input', 'Textarea', 'Checkbox', 'Radio', 'Switch',
   'Select', 'Combobox', 'Badge', 'Alert', 'Spinner', 'Progress', 'Breadcrumb',
@@ -248,10 +244,10 @@ assert(designerOnboardingContent.includes('<= 165 total variants'), 'Designer on
 // 10. Audit Zero Credentials Requested in Documentation
 console.log('\n10. Auditing Zero Credential Requests in Documentation:');
 let credentialLeak = false;
-for (const doc of expectedDocs) {
-  const content = fs.readFileSync(path.join(CANONICAL_HANDOFF_DIR, doc), 'utf8');
+for (const docPath of expectedDocs) {
+  const content = fs.readFileSync(docPath, 'utf8');
   if (content.toLowerCase().includes('provide credentials directly') || content.toLowerCase().includes('pending enterprise credentials')) {
-    console.error(`  ✗ Credential request found in ${doc}`);
+    console.error(`  ✗ Credential request found in ${path.relative(REPO_ROOT, docPath)}`);
     credentialLeak = true;
   }
 }
@@ -261,7 +257,7 @@ assert(designerOnboardingContent.includes('approved enterprise SSO workflows'), 
 
 // 11. Audit Governance Accuracy (Local Verifiers vs Proposed CI/CD)
 console.log('\n11. Auditing Governance Accuracy:');
-const governanceContent = fs.readFileSync(path.join(CANONICAL_HANDOFF_DIR, 'governance.md'), 'utf8');
+const governanceContent = fs.readFileSync(path.join(REFERENCE_DIR, 'governance.md'), 'utf8');
 assert(governanceContent.includes('Implemented & Enforced Locally'), 'Governance identifies local verifier (npm test) as implemented locally');
 assert(governanceContent.includes('proposed governance capability'), 'Governance explicitly marks remote CI as a proposed capability');
 assert(governanceContent.includes('proposed repository policies'), 'Governance marks remote GitHub branch protection as proposed repository policies');
@@ -279,12 +275,13 @@ assert(!devOnboardingContent.includes('private: true'), 'Developer onboarding do
 
 // 13. Audit Accessibility & Browser Support Statements
 console.log('\n13. Auditing Accessibility & Browser Support Statements:');
-assert(readmeContent.includes('Light mode is the current approved production baseline'), 'README specifies Light mode approved baseline');
-assert(readmeContent.includes('Dark mode remains provisional'), 'README specifies Dark mode remains provisional');
-assert(readmeContent.includes('No Unsubstantiated Certification'), 'README disclaims global certification claims');
+assert(readmeContent.includes('Chế độ sáng là chuẩn áp dụng hiện tại'), 'README specifies Light mode approved baseline');
+assert(readmeContent.includes('Chế độ tối đang ở giai đoạn thử nghiệm'), 'README specifies Dark mode remains provisional');
+assert(readmeContent.includes('../packages/design-system/release/compatibility.json'), 'README links to the verified browser and accessibility scope');
 
-for (const doc of expectedDocs) {
-  const content = fs.readFileSync(path.join(CANONICAL_HANDOFF_DIR, doc), 'utf8');
+for (const docPath of expectedDocs) {
+  const doc = path.relative(REPO_ROOT, docPath);
+  const content = fs.readFileSync(docPath, 'utf8');
   assert(!content.includes('certified for all browsers'), `Document ${doc} does not make fake browser certification claims`);
   assert(!content.includes('certified WCAG AAA'), `Document ${doc} does not make fake WCAG AAA certification claims`);
 }

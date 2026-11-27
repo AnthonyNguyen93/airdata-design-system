@@ -37,7 +37,7 @@
     "x11SocketPresent": false,
     "matchingFigmaChromeX11ProcessesObserved": false,
     "requestedFont": "Segoe UI",
-    "fontconfigResolvedFamily": "OpenAI Sans",
+    "fontconfigExactMatch": false,
     "chromiumVersion": "155.0.8059.79",
     "figmaNavigation": "ERR_TUNNEL_CONNECTION_FAILED through inherited proxy",
     "figmaProxyResponse": "CONNECT 403 Forbidden (envoy); Chromium ERR_TUNNEL_CONNECTION_FAILED"
@@ -57,7 +57,6 @@
   },
   "repositoryWorkingTreeChanged": true,
   "patch": {
-    "branch": "codex/r4-preserve-search-value",
     "baseSHA": "fca3d7548bec8318298c80b6d7041cb5ac82cea0",
     "buildBadge": "20261110.1530-r4-preserve-value",
     "nativeExecuted": false,

@@ -1,4 +1,4 @@
-# Airdata Design System — Cross-Functional Handoff Checklist
+# Airdata Design System — Verification Checklist
 
 This checklist serves as the final quality and governance sign-off gate between the Design Systems Core Team, Frontend Engineering, Product Design, and Quality Assurance.
 
@@ -43,7 +43,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ## 4. Documentation & Governance Sign-Off
 
-- [x] **Authoritative Documentation Location**: Root `handoff/` is established as the sole canonical documentation source; duplicate package-level directory removed.
+- [x] **Authoritative Documentation Location**: The four role and common documents are in `handoff/`. Technical reference and verification records are in `docs/`.
 - [x] **Real API Samples**: Code examples in `developer-onboarding.md` compiled and type-verified using `tsc` against real package entrypoints.
 - [x] **Accurate Registry Status**: Labeled `Unpublished — Internal release candidate`; no false claims of `private: true` in `package.json`.
 - [x] **Light/Dark Wording Compliance**: "Light mode is the current approved production baseline. Dark mode remains provisional."
@@ -53,20 +53,20 @@ This checklist serves as the final quality and governance sign-off gate between 
 
 ---
 
-## Bàn giao phiên bản đang sử dụng
+## Kiểm tra phiên bản hiện tại
 
 - [x] Kiểm tra 200 component set Figma (600 biến thể) và liên kết của 200 mẫu Accent.
 - [ ] Designer và Dev đối chiếu icon trên màn hình được triển khai với export React hoặc SVG đã chọn.
 - [x] File Figma đã dùng Airdata UI cho cả 17 text style. Đã xem dấu tiếng Việt, nhãn và cột tiền trên hai màn minh họa ở 1024 px. [Trang Airdata UI](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4321-695)
 - [x] Danh mục logo mạng xã hội có 10 nền tảng và 30 biến thể trong file Figma. [Trang Logo mạng xã hội](https://www.figma.com/design/MMpjP9AnveDuv43uqRxMsQ/?node-id=4313-776)
 - [ ] Chủ thư viện kiểm tra quyền, ghi lại phiên bản publish và thử dùng Assets từ tài khoản người nhận.
-- [ ] Engineering chốt nhánh đích và nơi lưu gói nội bộ cho cả Dev và CI. PR #2 đang là draft nhắm vào `anti/v1-states-variants-docs`. [PR #2](https://github.com/AnthonyNguyen93/airdata-design-system/pull/2)
+- [ ] Engineering xác nhận nhánh đích và nơi lưu gói nội bộ cho Dev và CI. [PR #2](https://github.com/AnthonyNguyen93/airdata-design-system/pull/2)
 - [ ] Dev ghi commit nguồn, checksum gói và đường dẫn PR chạy thử trên ứng dụng nhận bàn giao.
 - [ ] Product và QA ghi kết quả nghiệm thu luồng thử, người xử lý các lỗi còn lại và hạn xác nhận.
 
 ## 5. Formal Sign-Off Authorization · Phase 05B candidate
 
-Hồ sơ dưới đây ghi nhận đợt Phase 05B ngày 19/10/2026. Kết quả tiếp nhận phiên bản hiện tại được ghi trong mục bàn giao phía trên.
+Hồ sơ dưới đây ghi nhận đợt Phase 05B ngày 19/10/2026. Việc kiểm tra phiên bản hiện tại được ghi ở mục phía trên.
 
 | Role | Name | Department | Signature / Status | Date |
 |---|---|---|---|---|

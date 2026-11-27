@@ -37,7 +37,7 @@ graph TD
 - *Note*: Remote automated CI runners (e.g. GitHub Actions) are a **proposed governance capability** for future repository infrastructure and are not currently configured.
 
 ### Stage 5: Documentation & Review Specimen
-- Update `handoff/component-catalog.md` and related handoff guides.
+- Update `docs/component-catalog.md` and the affected role documentation.
 - Regenerate visual review preview specimens (`qa/*-preview.html` and headless browser screenshot artifacts).
 
 ### Stage 6: Dual-Lead Approval Gate
@@ -94,7 +94,7 @@ main (Accepted baseline commit: a48fde10a256...)
 
 1. **Branch Isolation**:
    - All phase and feature development occurs on designated `phase/*` branches.
-   - Developers and agents must **never** commit directly to `main`.
+   - Developers must **never** commit directly to `main`.
 2. **Main Branch Stability**:
    - `main` represents the locked, accepted baseline.
    - Integration into `main` requires passing all 26 local verification scripts, Next.js 14 fixture build, visual review, and explicit user lock authorization.

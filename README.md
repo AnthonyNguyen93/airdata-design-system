@@ -1,6 +1,6 @@
 # Airdata Design System Monorepo
 
-[Bắt đầu bàn giao theo vai trò](./handoff/README.md) · [Hướng dẫn sử dụng file Figma](./packages/design-system/docs/airdata-v1-guide.md)
+[Tài liệu bàn giao chung](./handoff/README.md) · [Hướng dẫn sử dụng file Figma](./packages/design-system/docs/airdata-v1-guide.md)
 
 This repository houses the core `@airdata/design-system` package, design tokens, multi-theme contracts, accessible component library, and aviation iconography system.
 

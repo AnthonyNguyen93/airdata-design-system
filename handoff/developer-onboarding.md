@@ -1,4 +1,4 @@
-# Airdata Design System — Developer Onboarding Guide
+# Tài liệu bàn giao DEV · Airdata Design System
 
 This guide provides step-by-step instructions for integrating `@airdata/design-system` into internal Airdata web applications, dashboards, and flight operations consoles.
 
@@ -390,4 +390,4 @@ Consuming engineers are responsible for:
 - Ensuring every `Dialog` instance has a discernible `DialogTitle` to satisfy WAI-ARIA modal dialog requirements.
 - Verifying custom data table cell renderings maintain high-contrast legibility in Windows Forced Colors mode (`forced-colors: active`).
 
-For full component specifications and property tables, proceed to the [Component Catalog](component-catalog.md).
+For full component specifications and property tables, proceed to the [Component Catalog](../docs/component-catalog.md).

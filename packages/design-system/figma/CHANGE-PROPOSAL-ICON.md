@@ -14,10 +14,10 @@
 Đạt được **Tính Trung Thực Màu Sắc (Color Fidelity)** và **Hiển Thị Hình Học / Accent Đúng Hợp Đồng React** khi designer thực hiện thao tác **Native Instance Swap** trên Figma Desktop giữa bất kỳ icon nào trong catalog 27 Seed Masters:
 1. **Bảo toàn Tone:** Khi một icon instance đã được gán Tone (ví dụ: `Brand`, `Error`, `Muted`), việc hoán đổi sang bất kỳ icon nào khác (`Home` $\rightarrow$ `Airport`, `MoreHorizontal`, v.v.) phải giữ đúng màu sắc trên toàn bộ nét vẽ/nét tô, không bị loang màu hoặc dính màu mặc định.
 2. **Khôi phục nguyên vẹn:** Khi hoán đổi vòng lặp quay lại icon ban đầu (`Home`), toàn bộ các chi tiết hình học (khung, mái, cánh cửa) phải phục hồi đồng nhất 100% màu ban đầu.
-3. **Hiển thị Accent đúng React Contract:** Khi `Accent=false`, đường viền cross-path của Signature Icon (như `Airport`) phải **giữ nguyên hình học và chuyển sang cùng màu Tone với icon**, thay vì bị ẩn hoàn toàn như hiện tại (đối chiếu [`createIcon.tsx:L86`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Icon/createIcon.tsx#L86)).
+3. **Hiển thị Accent đúng React Contract:** Khi `Accent=false`, đường viền cross-path của Signature Icon (như `Airport`) phải **giữ nguyên hình học và chuyển sang cùng màu Tone với icon**, thay vì bị ẩn hoàn toàn như hiện tại (đối chiếu [`createIcon.tsx:L86`](../src/components/Icon/createIcon.tsx#L86)).
 
 ### 1.2. Phân Tích Thực Trạng Builder & Bằng Chứng Thất Bại Trên Figma Desktop
-Căn cứ mã nguồn builder Phase 06B.1 ([`build-figma-plugin.js:L2630-L2680`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js#L2630-L2680)):
+Căn cứ mã nguồn builder Phase 06B.1 ([`build-figma-plugin.js:L2630-L2680`](../scripts/build-figma-plugin.js#L2630-L2680)):
 * **Hiện trạng Variable Bindings trên 27 Seed Masters:**
   * Các Status icons (`Success`, `Warning`, `Error`, `Info`): Được gán biến ngữ thái qua `bindStrokeColor(child, v)` với `v` thuộc nhóm `Semantic / Color / Feedback / {Status} / Icon`.
   * Các Signature icons (`Aircraft`, `Airport`, `Route`, `Map`, `Radar`, `FlightAnalytics`):
@@ -65,7 +65,7 @@ flowchart TD
 ### 2.2. Ưu Tiên 2: Tách Rời Thuộc Tính Accent Khỏi Visibility
 * **Vấn đề cốt lõi:**
   * Hiện tại trong `build-figma-plugin.js:L2660`: `child.componentPropertyReferences = { visible: accentPropKey }`.
-  * Hợp đồng React ([`createIcon.tsx:L86`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Icon/createIcon.tsx#L86)):
+  * Hợp đồng React ([`createIcon.tsx:L86`](../src/components/Icon/createIcon.tsx#L86)):
     ```tsx
     fill: isSignature && accent ? 'var(--ds-component-icon-accent, var(--ds-theme-brand-primary))' : 'currentColor'
     ```
@@ -90,7 +90,7 @@ Nếu cả Variable Modes lẫn Instance Swap đều không thể bảo toàn m�
 
 ## 3. Khảo Sát Masters & Instances Thực Sự Bị Ảnh Hưởng
 
-Để đảm bảo không suy diễn quan hệ phụ thuộc Figma từ React import, danh sách các đối tượng thực sự bị ảnh hưởng được rà soát trực tiếp từ mã nguồn builder [`build-figma-plugin.js`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/scripts/build-figma-plugin.js):
+Để đảm bảo không suy diễn quan hệ phụ thuộc Figma từ React import, danh sách các đối tượng thực sự bị ảnh hưởng được rà soát trực tiếp từ mã nguồn builder [`build-figma-plugin.js`](../scripts/build-figma-plugin.js):
 
 ### 3.1. Danh Sách 27 Seed Masters Bị Ảnh Hưởng Trực Tiếp
 Nằm trong Section `Airdata Design System / Icons` (Phase 06B.1):
@@ -99,16 +99,16 @@ Nằm trong Section `Airdata Design System / Icons` (Phase 06B.1):
 
 ### 3.2. Danh Sách Components Thực Sự Nhúng Instance Của Seed Masters (Qua `attachIcon`)
 Chỉ các components sau đây trong builder mới gọi `attachIcon` và tạo `master.createInstance()`:
-1. **[`Select`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Select/Select.tsx) (Phase 06B.2A — Line 4644):** Nhúng instance của `ChevronDownIcon` ($16 \times 16\text{px}$).
-2. **[`Combobox`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Combobox/Combobox.tsx) (Phase 06B.2A — Lines 4817, 4846, 4848):** Nhúng instances của `SearchIcon` ($16 \times 16\text{px}$), `CloseIcon` ($14 \times 14\text{px}$), `ChevronDownIcon` ($14 \times 14\text{px}$).
-3. **[`Alert`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Alert/Alert.tsx) (Phase 06B.2A — Lines 5024, 5063):** Nhúng instances của `SuccessIcon`, `WarningIcon`, `ErrorIcon`, `InfoIcon` ($20 \times 20\text{px}$) và `CloseIcon` ($16 \times 16\text{px}$).
-4. **[`Breadcrumb`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Breadcrumb/Breadcrumb.tsx) (Phase 06B.2B — Line 6343):** Nhúng `HomeIcon`, `AircraftIcon`, `AirportIcon` ($16 \times 16\text{px}$) trong các composite specimen items.
-5. **[`Menu`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Menu/Menu.tsx) (Phase 06B.2B — Line 7125):** Nhúng instance icon ($16 \times 16\text{px}$) trong demo items.
-6. **[`Dialog`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Dialog/Dialog.tsx) (Phase 06B.2B — Lines 7298, 7464, 7515):** Nhúng instance của `CloseIcon` ($16 \times 16\text{px}$).
+1. **[`Select`](../src/components/Select/Select.tsx) (Phase 06B.2A — Line 4644):** Nhúng instance của `ChevronDownIcon` ($16 \times 16\text{px}$).
+2. **[`Combobox`](../src/components/Combobox/Combobox.tsx) (Phase 06B.2A — Lines 4817, 4846, 4848):** Nhúng instances của `SearchIcon` ($16 \times 16\text{px}$), `CloseIcon` ($14 \times 14\text{px}$), `ChevronDownIcon` ($14 \times 14\text{px}$).
+3. **[`Alert`](../src/components/Alert/Alert.tsx) (Phase 06B.2A — Lines 5024, 5063):** Nhúng instances của `SuccessIcon`, `WarningIcon`, `ErrorIcon`, `InfoIcon` ($20 \times 20\text{px}$) và `CloseIcon` ($16 \times 16\text{px}$).
+4. **[`Breadcrumb`](../src/components/Breadcrumb/Breadcrumb.tsx) (Phase 06B.2B — Line 6343):** Nhúng `HomeIcon`, `AircraftIcon`, `AirportIcon` ($16 \times 16\text{px}$) trong các composite specimen items.
+5. **[`Menu`](../src/components/Menu/Menu.tsx) (Phase 06B.2B — Line 7125):** Nhúng instance icon ($16 \times 16\text{px}$) trong demo items.
+6. **[`Dialog`](../src/components/Dialog/Dialog.tsx) (Phase 06B.2B — Lines 7298, 7464, 7515):** Nhúng instance của `CloseIcon` ($16 \times 16\text{px}$).
 
 ### 3.3. Các Components KHÔNG Nhúng Instance Seed Masters (Chỉ Tạo Frame Slots Hoặc Expose Property)
-* **[`Button`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/Button/Button.tsx) (Phase 06B.1 — Lines 2772–2845):** Chỉ tạo các frame rỗng `LeadingIcon` và `TrailingIcon` với `visible = false` gắn với boolean properties; **không nhúng instance master nào**.
-* **[`IconButton`](file:///C:/Users/ADMIN/Desktop/Design%20System/packages/design-system/src/components/IconButton/IconButton.tsx) (Phase 06B.1 — Lines 2925–2971):** Tạo vector hình học trực tiếp từ SVG của `SettingsIcon` lồng trong `IconSlot` và gán thuộc tính `INSTANCE_SWAP`; **không tạo instance liên kết với seed master**.
+* **[`Button`](../src/components/Button/Button.tsx) (Phase 06B.1 — Lines 2772–2845):** Chỉ tạo các frame rỗng `LeadingIcon` và `TrailingIcon` với `visible = false` gắn với boolean properties; **không nhúng instance master nào**.
+* **[`IconButton`](../src/components/IconButton/IconButton.tsx) (Phase 06B.1 — Lines 2925–2971):** Tạo vector hình học trực tiếp từ SVG của `SettingsIcon` lồng trong `IconSlot` và gán thuộc tính `INSTANCE_SWAP`; **không tạo instance liên kết với seed master**.
 
 ---
 
