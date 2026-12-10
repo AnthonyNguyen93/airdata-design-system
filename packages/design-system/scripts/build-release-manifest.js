@@ -182,7 +182,7 @@ const releaseManifest = {
   versionDecision: 'Retain 0.1.0 as initial internal release candidate baseline; pre-1.0 evolution expected across product integrations',
   source: {
     sourceBaselineCommit: '43958450dc955f0c5c8eb0751bda8a07bec89e87',
-    candidateBranch: 'phase/05a-release-readiness',
+    candidateBranch: 'main',
     repository: 'https://github.com/AnthonyNguyen93/airdata-design-system.git',
     commitSemantics: {
       baselineCommit: 'Accepted main commit baseline from which Phase 05A originated',

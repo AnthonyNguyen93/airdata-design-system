@@ -1,5 +1,7 @@
 # Airdata latest checkpoint — v5
 
+> Checkpoint lịch sử của quá trình xây thư viện Figma v5. Xem [tài liệu bàn giao hiện hành](handoff/README.md) để lấy gói React, font Airdata UI và hướng dẫn theo vai trò.
+
 **43 component/helper families / 447 variants.** Includes complete states for seven control families and a native single/range Calendar and DatePicker library. The original 20-set / 198-variant baseline remains preserved. Native QA 81/81 passed; design acceptance is pending.
 
 Use the hosted Airdata · Library Builder in the existing Figma file:

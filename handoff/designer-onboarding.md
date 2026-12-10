@@ -49,7 +49,7 @@ The Figma foundation manifest (`figma/foundations/variables.json` and `figma/gen
   12. `Typography / Caption` (12px / 18px, Regular 400)
   13. `Typography / Code` (14px / 21px, Regular 400)
 
-Confirm the designer receiving the handoff can select Airdata UI. The desktop font bundle contains 14 TTF faces. Personal font availability and access to a published Figma library need to be checked from the recipient's account.
+Confirm the designer receiving the handoff can select Airdata UI. The [Airdata UI migration ZIP](../packages/design-system/figma/airdata-ui-migration.zip) contains 14 TTF faces in `desktop/`. Install them on the machine running Figma Desktop when Airdata UI is missing from the font picker. Personal font availability and access to a published Figma library need to be checked from the recipient's account.
 
 ### C. Effect Styles (4 Locked Elevations)
 All 4 elevation tiers are defined in `figma/foundations/effect-styles.json`:

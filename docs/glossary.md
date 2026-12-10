@@ -16,7 +16,7 @@ This glossary defines the authoritative technical and design terminology used ac
 ## C
 - **Cartesian Variant Matrix**: An anti-pattern in design systems where every possible permutation of size, variant, state, icon, and density is generated as an individual Figma variant. Airdata enforces a maximum variant limit of <= 165 per set to prevent file degradation.
 - **CommonJS (CJS)**: The official distribution module format of `@airdata/design-system` v0.1.0 (`dist/index.js`), using synchronous `require()` and `module.exports`.
-- **Component Tokens (Tier 3)**: Scoped CSS custom properties (`--ds-<component>-*`) declared for each of the 23 component families that map directly to semantic tokens.
+- **Component Tokens (Tier 3)**: Scoped CSS custom properties (`--ds-<component>-*`) that map directly to semantic tokens. The original Figma component mapping covers 23 modules.
 
 ## D
 - **DataTable**: An enterprise data grid primitive supporting sortable columns, row selection, pagination, loading skeletons, and strict dual-density display. Advanced spreadsheet features (virtualization, column drag-resize, inline editing) are explicitly out of scope.

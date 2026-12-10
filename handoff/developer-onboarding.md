@@ -25,7 +25,7 @@ To consume the package:
    This generates `airdata-design-system-0.1.0.tgz` in the package root.
 
 2. **Install in Your Application**:
-   On the application pilot branch, place the tarball in `vendor/` or the internal location provisioned by the team. Keep the relative path available to both developer machines and CI. With React and ReactDOM `^18.3.0` already installed, run:
+   On the application pilot branch, place the tarball in `vendor/` or the internal location provisioned by the team. Keep the relative path available to both developer machines and CI. If replacing an older tarball with the same `0.1.0` version and filename, run the install command again and verify the lockfile records the integrity of the new artifact. With React and ReactDOM `^18.3.0` already installed, run:
    ```bash
    npm install ./vendor/airdata-design-system-0.1.0.tgz
    ```
@@ -51,7 +51,7 @@ For the 10 social brands, use the approved variant from the [Figma social logo c
 
 ### Supported Runtime Baseline
 - **React & ReactDOM**: Peer dependency `^18.3.0` (Verified on `18.3.1`). *React 19 is explicitly NOT claimed or certified.*
-- **Next.js**: Fully supported on Next.js `14.2.x` App Router (Tested on `14.2.15`).
+- **Next.js**: The local App Router integration fixture was tested on `14.2.15`. Use a supported and patched framework version in your application.
 - **TypeScript**: TypeScript `5.x` (Tested on `5.6.2`, target: `ES2020`).
 
 ### TypeScript Configuration (`tsconfig.json`)
@@ -82,7 +82,7 @@ The package provides four locked, strictly verified entry points:
 
 ## 3. Stylesheet Integration
 
-Import the canonical design system stylesheet once at the application root:
+Import the canonical design system stylesheet once at the application root. Its `@font-face` declarations load Airdata UI directly from the package for interface and technical text. No desktop font installation is needed for web development. In the browser Network panel, confirm both `.woff2` files can be served and check that rendered text uses Airdata UI.
 
 ### In Next.js 14 App Router (`app/layout.tsx`):
 ```tsx

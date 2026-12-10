@@ -1,5 +1,7 @@
 # BÁO CÁO NGẮN – AIRDATA DESIGN SYSTEM
 
+> Báo cáo mốc nền tảng và nhóm form ban đầu. Xem [tài liệu bàn giao hiện hành](handoff/README.md) để tra phạm vi gói và quy trình áp dụng.
+
 ## 1. Mục tiêu công việc
 
 Xây dựng **Airdata Design System (hệ thống thiết kế dùng chung cho các sản phẩm Airdata)** nhằm chuẩn hóa giao diện, cách sử dụng thành phần UI và quy tắc thiết kế giữa **Design (thiết kế)** và **Development/DEV (phát triển phần mềm)**.
@@ -13,7 +15,7 @@ Mục tiêu cuối cùng là để các sản phẩm có thể sử dụng chung
 Đã xây dựng và khóa các quy chuẩn nền tảng gồm:
 
 - **Color system (hệ thống màu sắc)**: màu thương hiệu Airdata, màu trung tính, màu trạng thái.
-- **Typography (hệ thống chữ)**: sử dụng Segoe UI, quy định cỡ chữ, độ đậm và các cấp độ tiêu đề/nội dung.
+- **Typography (hệ thống chữ)**: bản bàn giao hiện hành dùng Airdata UI, quy định cỡ chữ, độ đậm và các cấp độ tiêu đề/nội dung.
 - **Spacing (khoảng cách)**: quy chuẩn khoảng cách giữa các thành phần.
 - **Radius (độ bo góc)**: quy định các mức bo góc.
 - **Elevation / Shadow (độ nổi / bóng đổ)**: quy định độ nổi của card, dropdown và các bề mặt.
@@ -75,10 +77,10 @@ Khi Design System hoàn thiện, mục tiêu không phải gửi một thư mụ
 - **Figma Library (thư viện Figma)** để Designer và DEV sử dụng cùng tên gọi, **variant (biến thể)** và **state (trạng thái)**.
 - **Versioning (quản lý phiên bản)** và **Changelog (lịch sử thay đổi)** để kiểm soát việc cập nhật.
 
-Mục tiêu sử dụng sau này sẽ đơn giản theo dạng:
+Với bản bàn giao nội bộ hiện hành, lưu tệp `.tgz` vào thư mục `vendor/` rồi cài gói:
 
 ```bash
-npm install @airdata/design-system
+npm install ./vendor/airdata-design-system-0.1.0.tgz
 ```
 
 Sau đó DEV có thể **import (nhập)** component trực tiếp vào dự án thay vì tự viết lại giao diện.

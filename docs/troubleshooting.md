@@ -168,7 +168,7 @@ npm install react@18.3.1 react-dom@18.3.1
 Applying `data-color-scheme="dark"` results in unstyled areas or mismatched contrasts.
 
 ### Root Cause:
-Light mode is the current approved production baseline. While semantic dark tokens exist under `[data-color-scheme="dark"]`, dark mode remains **provisional** and has not been certified across all 23 components for production release.
+Light mode is the current approved production baseline. While semantic dark tokens exist under `[data-color-scheme="dark"]`, dark mode remains **provisional** and has not been certified across the full component library for production release.
 
 ### Resolution:
 Ensure mission-critical aviation cockpits operate with the approved light mode baseline:

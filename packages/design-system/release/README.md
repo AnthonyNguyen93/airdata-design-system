@@ -32,17 +32,16 @@ Every release moves through four formal states:
 To deterministically re-verify this release candidate from repository source:
 
 ```bash
-# 1. Regenerate release manifest & compatibility metadata
-node scripts/build-release-manifest.js
+# Run from the repository root with the Node.js version in compatibility.json.
+npm ci
+npm run build --workspace @airdata/design-system
+(cd packages/design-system/qa/next14-fixture && npm ci && npm run build)
 
-# 2. Run full 25-step test pipeline including release readiness verifier
-npm test
+# Rebuild the release manifest for the verified package. This also tests a clean tarball install.
+npm run build:release --workspace @airdata/design-system
 
-# 3. Test clean npm install in an isolated consumer
-node scripts/verify-package-consumer.js
-
-# 4. Verify Next.js 14 production build
-cd qa/next14-fixture && npm run build
+# Run the full 26-command test pipeline.
+npm run test:tokens
 ```
 
 ---

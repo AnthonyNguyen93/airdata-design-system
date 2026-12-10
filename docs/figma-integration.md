@@ -1,5 +1,7 @@
 # Airdata Figma Integration — Master Recovery & Screen Composition
 
+> Historical integration record. For current fonts and Figma onboarding, see the [Designer handoff](../handoff/designer-onboarding.md).
+
 - **Integration branch:** `integrate/screens-and-master-recovery`
 - **Integrated source commits**
   - Master rendering recovery (`9f6b0298c30c4bce0b3a30098bacd398539377a2`)

@@ -2,6 +2,8 @@
 
 [Tài liệu bàn giao chung](./handoff/README.md) · [Hướng dẫn sử dụng file Figma](./packages/design-system/docs/airdata-v1-guide.md)
 
+Gói web dùng **Airdata UI** cho cả giao diện và chữ kỹ thuật. Import `@airdata/design-system/styles.css` để trình duyệt nạp hai webfont WOFF2 đi kèm gói. Hướng dẫn cài gói, kiểm tra SHA-256 và bộ font Figma nằm trong tài liệu bàn giao ở trên.
+
 This repository houses the core `@airdata/design-system` package, design tokens, multi-theme contracts, accessible component library, and aviation iconography system.
 
 ---

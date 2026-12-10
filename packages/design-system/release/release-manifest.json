@@ -7,7 +7,7 @@
   "versionDecision": "Retain 0.1.0 as initial internal release candidate baseline; pre-1.0 evolution expected across product integrations",
   "source": {
     "sourceBaselineCommit": "43958450dc955f0c5c8eb0751bda8a07bec89e87",
-    "candidateBranch": "phase/05a-release-readiness",
+    "candidateBranch": "main",
     "repository": "https://github.com/AnthonyNguyen93/airdata-design-system.git",
     "commitSemantics": {
       "baselineCommit": "Accepted main commit baseline from which Phase 05A originated",
@@ -58,15 +58,15 @@
   },
   "tarballArtifact": {
     "filename": "airdata-design-system-0.1.0.tgz",
-    "sha256": "2da6b221d793c06f7554fa8db8c2873b9eb3eea5ad401126cb41f09bd8b99850",
-    "sha512": "sha512-kU+A4pVFa1q130igGGLqXgmYJ2EuikQx7TMthuj/nrzz0cDHEaL9CeH4wT1u79o+iyyJmm6D4fSRgJ2+z6lMFg==",
-    "shasum": "2ce6d8a5e281cf4c661bdd89469d6a7e58547117",
-    "packedSizeBytes": 538465,
-    "unpackedSizeBytes": 2675118,
+    "sha256": "fecf74e5d64582dfeff6f6aa398df786836d213470aac8f4c82730c4c8d1ba81",
+    "sha512": "sha512-rSLMdFK751wg8OhKBUkn7hnHfqOzkflIkwJuYe7gH2BSV2QWj3bBzqx/3aVIkCYvOO82W7uMucWnH9D/kqZVzA==",
+    "shasum": "24faa42fc9efa3fd65fcd17399ff0b64ee40d5d2",
+    "packedSizeBytes": 538521,
+    "unpackedSizeBytes": 2675267,
     "entryCount": 899,
     "binaryCommitted": false,
     "consumerTestedTarball": "airdata-design-system-0.1.0.tgz",
-    "consumerTestedSha256": "2da6b221d793c06f7554fa8db8c2873b9eb3eea5ad401126cb41f09bd8b99850",
+    "consumerTestedSha256": "fecf74e5d64582dfeff6f6aa398df786836d213470aac8f4c82730c4c8d1ba81",
     "consumerVerificationStatus": "PASS"
   },
   "componentInventory": {
@@ -180,8 +180,8 @@
     "reactDom": "18.3.1",
     "nextjs": "14.2.15",
     "typescript": "5.6.2",
-    "node": "v24.22.3",
-    "npm": "11.19.1",
+    "node": "v24.18.0",
+    "npm": "11.16.0",
     "os": "linux-x64"
   },
   "approvalGates": {

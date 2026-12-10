@@ -9,7 +9,7 @@ This checklist serves as the final quality and governance sign-off gate between 
 - [x] **Package Identity & Versioning**: `name: "@airdata/design-system"`, `version: "0.1.0"` in `package.json`.
 - [x] **Truthful CommonJS Distribution**: `main: "dist/index.js"`, `types: "dist/index.d.ts"`; misleading `module` field is absent.
 - [x] **Export Map Fidelity**: `.` resolves to `dist/index.js`, `./styles.css` resolves to package-root `styles.css`, `./tokens` resolves to `dist/ts/tokens.js`, and `./icons` resolves to `dist/components/Icon/index.js`.
-- [x] **Single Stylesheet Entrypoint**: Compiled package-root `styles.css` includes all token custom properties, 23 component styles, and high-contrast rules without external runtime dependencies.
+- [x] **Single Stylesheet Entrypoint**: Compiled package-root `styles.css` includes all token custom properties, component styles, high-contrast rules, and local `@font-face` references to the two Airdata UI WOFF2 files.
 - [x] **Peer Dependencies**: `react: "^18.3.0"`, `react-dom: "^18.3.0"`. React 19 is explicitly disclaimed.
 - [x] **Clean Consumer Verification**: Packed tarball installs and imports cleanly into an isolated consumer fixture with zero bundle leakage (`src/`, `qa/`, `scripts/` excluded).
 - [x] **Next.js 14 App Router Build**: `qa/next14-fixture` compiles with 5/5 static pages prerendered and zero type/lint errors.

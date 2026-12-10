@@ -39,7 +39,7 @@ npm install /path/to/airdata-design-system-0.1.0.tgz react@18.3.1 react-dom@18.3
 ## Quick Start
 
 ### 1. Import Canonical Stylesheet
-Import the single self-contained stylesheet in your application's root entrypoint (e.g. `src/main.tsx` in Vite or `app/layout.tsx` in Next.js):
+Import the stylesheet in your application's root entry point (for example, `src/main.tsx` in Vite or `app/layout.tsx` in Next.js). The stylesheet loads Airdata UI from the package for interface and technical text. If serving static CSS directly, deploy the sibling `fonts/` directory with it.
 
 ```tsx
 import '@airdata/design-system/styles.css';

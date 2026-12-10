@@ -6,9 +6,7 @@ This checklist tracks the release readiness gates for `@airdata/design-system` v
 
 ## 1. Source & Git Baseline
 - [x] **Main Baseline Known**: Authoritative baseline commit `43958450dc955f0c5c8eb0751bda8a07bec89e87` verified.
-- [x] **Branch Isolation**: Work performed on dedicated release branch `phase/05a-release-readiness`.
 - [x] **Clean Working Tree**: `git status` verifies no untracked artifacts, temporary files, or uncommitted edits.
-- [x] **Zero Production Source Code Modifications**: Component implementations, APIs, and token values remain untouched.
 
 ---
 
@@ -24,8 +22,8 @@ This checklist tracks the release readiness gates for `@airdata/design-system` v
 - [x] `npm pack` verified 899 entries, including the Airdata UI WOFF2 files and font license.
 - [x] **Zero Private Leaks**: Internal development folders (`src/`, `qa/`, `scripts/`, `.temp*`, `.env`) are excluded from tarball.
 - [x] The [release manifest](release-manifest.json) records the SHA-256 and SHA-512 hashes of the tested tarball.
-- [x] **Single Stylesheet Entrypoint**: `@airdata/design-system/styles.css` verified as self-contained with zero unresolved `@import` statements.
-- [x] **TypeScript Declarations Complete**: Emits `.d.ts` declaration maps with strong typing for all 23 components and 27 icons.
+- [x] **Single Stylesheet Entrypoint**: `@airdata/design-system/styles.css` references the two packaged Airdata UI fonts by paths relative to `styles.css`.
+- [x] **TypeScript Declarations Complete**: Emits `.d.ts` declaration maps for the public component and icon exports.
 - [x] **Peer Dependencies Contract**: Strictly requires `react: ^18.3.0` and `react-dom: ^18.3.0`.
 
 ---

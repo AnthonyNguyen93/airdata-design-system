@@ -1,5 +1,7 @@
 # Airdata Design System — Code Parity Audit & Implementation Gap Analysis v1
 
+> Báo cáo kiểm tra được lưu theo baseline bên dưới. Các ghi nhận về font trong báo cáo thuộc mốc kiểm tra đó. Bản bàn giao hiện hành dùng Airdata UI. [Tài liệu bàn giao](handoff/README.md)
+
 - **Document Version:** `1.8.0`
 - **Date:** 2026-11-14
 - **Git baseline:** `ae75080`

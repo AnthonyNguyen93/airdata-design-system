@@ -113,7 +113,7 @@ main (Accepted baseline commit: a48fde10a256...)
 ## 5. Semantic Versioning Policy (Pre-1.0 Rules)
 
 For pre-release (`0.x.x`) evolution:
-- **`0.1.0` (Current Baseline)**: Initial release candidate baseline establishing foundations, 23 components, 27 icons, and local Figma synchronization.
+- **`0.1.0` (Current Baseline)**: Internal release candidate with Airdata UI, 42 functional React families, 27 named icons, and local Figma sync for the original 23-module baseline.
 - **Minor Bumps (`0.2.0`, `0.3.0`)**: Introduced when adding new component families, major features, or non-breaking API extensions.
 - **Patch Bumps (`0.1.1`, `0.1.2`)**: Bug fixes, documentation updates, accessibility fixes, and performance enhancements.
 - **Breaking Changes in 0.x**: Documented with clear deprecation notices and migration guides in `CHANGELOG.md`.

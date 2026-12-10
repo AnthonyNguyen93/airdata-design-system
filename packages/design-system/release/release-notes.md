@@ -5,13 +5,13 @@
 **Release Candidate:** `v0.1.0-rc.1`  
 **Status:** `Candidate` (Pre-release packaging and audits complete; publishing pending formal gate sign-off)  
 **Source Baseline Commit:** `43958450dc955f0c5c8eb0751bda8a07bec89e87`  
-**Candidate Branch:** `phase/05a-release-readiness`  
+**Candidate Branch:** `main`
 
 ---
 
 ## 1. Executive Summary & Purpose
 
-The **Airdata Design System (v0.1.0-rc.1)** marks the first consolidated internal baseline release candidate. It unites foundational design tokens, 23 enterprise UI component families, 27 seed iconography assets with signature aviation graphics, and an automated two-way Figma synchronization architecture.
+The **Airdata Design System (v0.1.0-rc.1)** marks the first consolidated internal baseline release candidate. It includes foundational design tokens, 42 functional React component families, 27 named icons, and Figma synchronization contracts for the original 23-module baseline. Airdata UI ships as two WOFF2 webfont files with the React package.
 
 This candidate is targeted specifically for **internal product adoption, integration validation, and design review** across Airdata web applications and flight telemetry dashboards.
 
@@ -22,19 +22,21 @@ This candidate is targeted specifically for **internal product adoption, integra
 ### A. Foundations (Phases 01A–01H)
 - **Design Tokens**: Canonical 5-tier architecture (Primitives, Theme Roles, Semantic Roles, Component Tokens, Component Styles).
 - **Color Scales**: Neutral palette (0–950), Airdata corporate green brand scale (`#16610E`), and semantic feedback palettes (success, warning, error, info).
-- **Typography**: 13 locked styles across Display, Heading, Body, Label, Caption, and Code scales with proportional relative line-heights.
+- **Typography**: Airdata UI for interface and technical text. 13 locked foundation styles across Display, Heading, Body, Label, Caption, and Code scales with proportional relative line-heights.
 - **Spacing & Rhythm**: Strict 4px/8px layout scale (0 to 96px).
 - **Elevation & Radius**: 4 locked elevation tiers (`shadow.0` to `shadow.3`) and 7 radius tiers (`radius.0` to `radius.full`).
 - **Focus Rings**: Accessible dual-ring contrast indicators (`--ds-theme-brand-focus` with 2px separation gap).
 
 ### B. Core UI Components (Phases 02A–02J)
-23 production component families implemented in React with Server Component compatibility and leaf-boundary interactive declarations:
+The original 23 core modules are implemented in React with Server Component compatibility and leaf-boundary interactive declarations:
 1. **Action**: `Button`, `IconButton` (loading states, icon integration, 3 size tiers).
 2. **Form Controls**: `Input`, `Textarea`, `Checkbox`, `Radio`, `Switch`, `Select`, `Combobox` (W3C ARIA 1.2 compliant, keyboard-navigable autocomplete).
 3. **Feedback & Status**: `Badge`, `Alert` (accessible live region roles), `Spinner`, `Progress` (determinate & indeterminate).
 4. **Navigation**: `Breadcrumb`, `Tabs` (horizontal & vertical, automatic & manual activation), `Pagination` (bounded calculation architecture).
 5. **Overlays**: `Tooltip` (non-modal hints), `Popover`, `Menu` (keyboard roving focus, outside click dismiss), `Dialog` modal (focus trapping, scroll locking).
 6. **Data Display**: `Table` semantic HTML primitive and `DataTable` composition supporting column sorting, multi-row selection, skeleton loading states, pagination footer, and dual density contracts (`compact` & `comfortable`).
+
+See the [component parity inventory](../../../CODE_PARITY_V1.md) and [current exports](../src/components/index.ts) for the 42-family package scope.
 
 ### C. Iconography System (Phase 03A)
 - **27 Seed Icons Derived from Source**:
@@ -55,7 +57,7 @@ This candidate is targeted specifically for **internal product adoption, integra
 
 Install the package and peer dependencies:
 ```bash
-npm install @airdata/design-system react@18.3.1 react-dom@18.3.1
+npm install ./vendor/airdata-design-system-0.1.0.tgz react@18.3.1 react-dom@18.3.1
 ```
 
 Import canonical stylesheet in root layout (`app/layout.tsx` or `src/main.tsx`):

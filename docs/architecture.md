@@ -33,7 +33,7 @@ graph TD
 - **High-Contrast Support**: Targets Windows Forced Colors (`@media (forced-colors: active)`) using standard CSS system color keywords (`Canvas`, `CanvasText`, `Highlight`, `ButtonText`).
 
 ### Tier 3: Component Tokens (`src/tokens/components/`)
-- Each of the 23 component families declares an isolated JSON token contract.
+- The original 23-module Figma sync baseline uses isolated component token contracts. See the [current package inventory](../CODE_PARITY_V1.md) for the wider React scope.
 - Component tokens inherit from semantic tokens via CSS custom property aliases (e.g., `--ds-button-primary-bg: var(--ds-color-primary-600)`).
 - Strict namespacing prevents style leakage: every CSS variable begins with `--ds-`.
 
@@ -72,7 +72,7 @@ The foundation sync kit maps design tokens into canonical Figma structures verif
 | **Styling Engine** | Vanilla CSS + CSS Custom Properties | **Zero runtime overhead.** Eliminates JS runtime cost, ensures compatibility with Next.js Server Components, and prevents CSS-in-JS hydration mismatches. Tailwind was rejected to maintain strict proprietary token boundaries. |
 | **Module Format** | CommonJS Only (`dist/index.js`) | Matches verified consumer baseline across internal Airdata toolchains. Misleading `module` / fake ESM claims were removed in Phase 03B to prevent duplicate runtime singletons. Native ESM distribution is planned for a subsequent minor release. |
 | **Public Stylesheet** | Package-root `styles.css` | Emitting `styles.css` at the package root allows consumers to write `import '@airdata/design-system/styles.css'` cleanly without referencing internal compiler folders like `dist/`. |
-| **Typography Family** | Airdata UI Primary | Airdata UI is the locked corporate font family for Airdata enterprise operations. Web font downloads (Inter/Roboto) are suppressed to maximize offline intranet performance. |
+| **Typography Family** | Airdata UI Primary | Airdata UI is the locked corporate font family for Airdata enterprise operations. Both webfonts are served from the installed package. The Code role also uses Airdata UI. |
 | **Brand Primary Green** | `#16610E` (`--ds-color-primary-600`) | Distinctive aviation operations green providing optimal WCAG AA contrast ratio (> 4.5:1) against white surfaces. |
 | **Complex Component Architecture** | Structural Composition | Complex components (`DataTable`, `Dialog`) use nested subcomponents rather than Cartesian variant explosion matrices in Figma, capping variant complexity at <= 165 variants per component set. |
 

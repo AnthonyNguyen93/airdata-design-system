@@ -21,7 +21,8 @@ Airdata Design System cung cấp design tokens, thành phần giao diện và bi
 
 ## Phân phối và áp dụng
 
-- Engineering cung cấp gói `.tgz` nội bộ và mã SHA-256. Mỗi dự án ghi lại phiên bản gói đang dùng để Dev và CI cài cùng một bản.
+- Engineering cung cấp gói `.tgz` nội bộ, commit nguồn và mã SHA-256. Mỗi dự án lưu cùng một tệp `.tgz` cho DEV và CI. Dùng SHA-256 để phân biệt các gói nội bộ cùng mang số phiên bản `0.1.0`.
+- DEV web nạp Airdata UI qua `@airdata/design-system/styles.css`. Bộ TTF dành cho Designer dùng trong Figma.
 - Chủ thư viện Figma xác nhận quyền truy cập, font và phiên bản publish bằng tài khoản người nhận trước khi dùng Assets trong file dự án.
 - Chế độ sáng là chuẩn áp dụng hiện tại. Chế độ tối đang ở giai đoạn thử nghiệm. Phạm vi kiểm tra trình duyệt và trợ năng được ghi trong [ma trận tương thích](../packages/design-system/release/compatibility.json).
 - Việc áp dụng trên mỗi sản phẩm được xác nhận bằng frame thiết kế, bản chạy và kết quả kiểm thử luồng thực tế. [Checklist kiểm tra](../docs/verification-checklist.md)
